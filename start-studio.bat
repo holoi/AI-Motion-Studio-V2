@@ -11,8 +11,11 @@ if errorlevel 1 (
   exit /b 1
 )
 
-for /f %%p in ('powershell -NoProfile -Command "$p=Start-Process -FilePath ''python'' -ArgumentList @(''tools/serve.py'',''%PORT%'') -WorkingDirectory ''%V2_ROOT%'' -WindowStyle Hidden -PassThru; $p.Id"') do set "STUDIO_PID=%%p"
->"%V2_ROOT%\run\studio.pid" echo %STUDIO_PID%
+for /f %%p in ('powershell -NoProfile -ExecutionPolicy Bypass -File "%V2_ROOT%\bin\start-studio.ps1" -Port %PORT% -Root "%V2_ROOT%"') do set "STUDIO_PID=%%p"
+if not defined STUDIO_PID (
+  echo Could not start the Studio server.
+  exit /b 1
+)
 
 powershell -NoProfile -Command "for($i=0;$i -lt 40;$i++){ try { $r=Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:%PORT%/v2/' -TimeoutSec 1; if($r.StatusCode -eq 200){ exit 0 } } catch { Start-Sleep -Milliseconds 250 } }; exit 1"
 if errorlevel 1 (
@@ -24,5 +27,5 @@ echo Studio PID %STUDIO_PID%
 echo Home:    http://127.0.0.1:%PORT%/v2/
 echo Studio:  http://127.0.0.1:%PORT%/studio/
 echo Gallery: http://127.0.0.1:%PORT%/tools/gallery.html
-start "" "http://127.0.0.1:%PORT%/v2/"
+powershell -NoProfile -Command "Start-Process 'http://127.0.0.1:%PORT%/v2/'" >nul 2>&1
 exit /b 0

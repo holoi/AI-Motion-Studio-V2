@@ -1,0 +1,74 @@
+{
+  "id": "test-scene",
+  "seed": 9,
+  "background": {
+    "wall": "#1f4a5c",
+    "wallDark": "#0c1c26",
+    "floor": "#0f2a38"
+  },
+  "characters": [
+    {
+      "name": "vet",
+      "id": "vet",
+      "x": 640,
+      "height": 760,
+      "faces": "boy"
+    },
+    {
+      "name": "boy",
+      "id": "boy",
+      "x": 1380,
+      "height": 570,
+      "seated": "chair",
+      "faces": "vet"
+    },
+    {
+      "name": "bella",
+      "species": "dog",
+      "x": 1050,
+      "height": 320,
+      "faces": "vet"
+    }
+  ],
+  "props": [
+    {
+      "kind": "counter",
+      "x": 250,
+      "color": "#5f7d8c"
+    }
+  ],
+  "script": [
+    {
+      "who": "bella",
+      "do": ["wagTail"]
+    },
+    {
+      "who": "vet",
+      "say": "Chào bạn! Đây là bản dựng V2 từ file scene JSON.",
+      "audio": "../../examples/voiceover/voice.wav"
+    },
+    {
+      "who": "boy",
+      "say": "Cảm ơn bác sĩ. Bé háo hức từ sáng tới giờ.",
+      "dur": 2.8
+    },
+    {
+      "together": [
+        {
+          "who": "vet",
+          "do": [["face", "front"], "wave"]
+        },
+        {
+          "who": "bella",
+          "do": ["bark"]
+        },
+        {
+          "who": "boy",
+          "do": ["standUp"]
+        }
+      ]
+    }
+  ],
+  "camera": true,
+  "captions": true
+}

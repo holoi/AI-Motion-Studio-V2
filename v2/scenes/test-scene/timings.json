@@ -1,0 +1,15 @@
+{
+ "duration": 14.0,
+ "lines": [
+  {
+   "start": 2.15,
+   "end": 7.27,
+   "text": "Chào bạn! Đây là bản dựng V2 từ file scene JSON."
+  },
+  {
+   "start": 7.52,
+   "end": 10.32,
+   "text": "Cảm ơn bác sĩ. Bé háo hức từ sáng tới giờ."
+  }
+ ]
+}

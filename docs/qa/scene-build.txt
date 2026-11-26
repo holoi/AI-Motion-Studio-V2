@@ -1,0 +1,5 @@
+D:\AI-Motion-Studio-V2\v2\scenes\test-scene\index.html
+  3 characters · 4 script entries · 1 voice lines · 14 s
+  voice.wav: vet at 2.15 s (5.12 s)
+next: sh tools/peek.sh v2\scenes\test-scene\index.html      # timings, warnings and a contact sheet
+EXIT_CODE=0

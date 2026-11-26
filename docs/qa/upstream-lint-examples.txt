@@ -1,0 +1,21 @@
+  ✓ conversation  0 errors, 0 warnings
+  ✓ conversation  check (no errors, no unexpected warnings)
+  ✓ hyperframes  0 errors, 0 warnings
+  ✓ hyperframes  check (no errors, no unexpected warnings)
+  ✓ voiceover  0 errors, 0 warnings
+  ✓ voiceover  check (no errors, no unexpected warnings)
+  ✓ scene-3d-generated  0 errors, 0 warnings
+  ✓ scene-3d-generated  check (no errors, no unexpected warnings)
+  ✓ scene-interact-generated  0 errors, 0 warnings
+  ✓ scene-interact-generated  check (no errors, no unexpected warnings)
+  ✓ scene-presenter-generated  0 errors, 0 warnings
+  ✓ scene-presenter-generated  check (no errors, no unexpected warnings)
+  ✓ scene-ride-generated  0 errors, 0 warnings
+  ✓ scene-ride-generated  check (no errors, no unexpected warnings)
+  ✓ scene-vertical-generated  0 errors, 0 warnings
+  ✓ scene-vertical-generated  check (no errors, no unexpected warnings)
+  ✓ scene-generated  0 errors, 0 warnings
+  ✓ scene-generated  check (no errors, no unexpected warnings)
+PASS
+rm: cannot remove '/tmp/lint-examples.v9khfx/scene-generated': Device or resource busy
+EXIT_CODE=1

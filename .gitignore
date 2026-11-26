@@ -4,6 +4,7 @@ __pycache__/
 !docs/*.png
 !evidence/*.png
 node_modules/
+.hyperframes/
 examples/scene*/*/
 !examples/scene*/voice/
 
@@ -11,6 +12,4 @@ examples/scene*/*/
 .venv/
 tmp/
 run/
-v2/scenes/*/
-!v2/scenes/*.json
 *.log

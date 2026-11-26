@@ -1,0 +1,2 @@
+[build] v0.81.0 · 23 modules · 0 baked configs → dist/character.iife.js (1357 KB), dist/character.slim.js (879 KB)
+EXIT_CODE=0

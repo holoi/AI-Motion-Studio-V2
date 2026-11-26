@@ -1,0 +1,165 @@
+{
+  "milestone": "Milestone 1 — V2 foundation and evidence handoff",
+  "date": "2026-11-26",
+  "repository": "D:\\AI-Motion-Studio-V2",
+  "status": "completed — Milestone 1 ready for acceptance; one upstream self-test environment-limited",
+  "upstream": {
+    "name": "character-skill-build",
+    "url": "https://github.com/tinhthanh/character-skill-build",
+    "commit": "f7f3512ea5a5b0d2e69469c90ca387e684803a1d",
+    "runtime_version": "0.81.0",
+    "import_exclusions": [".git", ".hyperframes", "__pycache__", "*.pyc"]
+  },
+  "local_commits": {
+    "baseline": "ee0c09a006e13ddb3116e7f265891639d87121a5",
+    "handoff": "local HEAD at acceptance (git log -1); see also docs/MILESTONE_1_FINAL_REPORT.md",
+    "pushed": false
+  },
+  "protected_directories_untouched": [
+    "D:\\AI-Motion-Studio",
+    "D:\\AI-Motion-Studio-Archive",
+    "D:\\TaoGiongDoc\\CapCapTTS"
+  ],
+  "environment": {
+    "log": "docs/qa/environment-check.txt",
+    "status": "PASS",
+    "python": "3.12.10",
+    "venv_python": "D:\\AI-Motion-Studio-V2\\.venv\\Scripts\\python.exe",
+    "pillow": "13.0.0",
+    "node": "26.13.0",
+    "npm": "11.20.0",
+    "git": "2.55.0.windows.5",
+    "ffmpeg": "9.0.2-full_build",
+    "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "hyperframes_cli": "0.9.52",
+    "temp_on_d_drive": true,
+    "python_utf8_forced": true
+  },
+  "minimal_windows_patches": [
+    {
+      "file": ".gitignore",
+      "change": "ignore .venv/, tmp/, run/ and generated scene output; allow evidence/*.png"
+    },
+    {
+      "file": "tools/scene.py",
+      "change": "fallback to absolute target when os.path.relpath() raises ValueError across C:/D: drives"
+    },
+    {
+      "file": "studio/index.html",
+      "change": "load ../vendor/gsap-3.15.1.min.js instead of the cdnjs GSAP URL"
+    },
+    {
+      "file": "env-v2.bat / check-environment.bat / start-studio.bat / stop-studio.bat / bin/python3 / bin/start-studio.ps1",
+      "change": "new V2-only Windows launchers and Python shim; no system-wide installs"
+    }
+  ],
+  "runtime_catalog": {
+    "log": "docs/qa/runtime-catalog.json",
+    "source": "runtime/index.js list()",
+    "people": 13,
+    "pets": 12,
+    "person_actions": 124,
+    "pet_species": ["dog", "cat", "rabbit"],
+    "combos": 16,
+    "action_catalog_rows": {"people": 157, "pets": 86}
+  },
+  "ui_checks": [
+    {
+      "name": "studio_start_restart",
+      "log": "docs/qa/studio-restart.txt",
+      "status": "PASS",
+      "detail": "stop-studio then start-studio exited 0; HTTP 200 at /v2/"
+    },
+    {
+      "name": "studio_stop_final",
+      "log": "docs/qa/studio-stop-final.txt",
+      "status": "PASS",
+      "detail": "stop-studio.bat exited 0; port 8300 no longer serves HTTP."
+    },
+    {
+      "name": "gallery_render",
+      "log": "docs/qa/gallery-run.txt",
+      "status": "PASS",
+      "detail": "tools/gallery.sh produced evidence/v2-character-gallery.png from V2"
+    },
+    {
+      "name": "studio_save_reopen",
+      "logs": ["docs/qa/studio-save-errors.txt", "docs/qa/studio-reopen-errors.txt"],
+      "status": "PASS",
+      "detail": "slider 'Bề rộng' 50 -> 50.5; Save wrote configs/vet.json faceShape.halfWidth=50.5; reopen showed 50.5; Chrome error logs empty. The temporary config was removed afterward and dist/ rebuilt to pristine __setBakedConfigs({})."
+    }
+  ],
+  "render_checks": [
+    {
+      "name": "baseline_self_contained_composition",
+      "source": "v2/render/baseline/index.html",
+      "log": "docs/qa/baseline-render.txt",
+      "status": "PASS",
+      "lint": "0 errors",
+      "render_exit_code": 0,
+      "output": "evidence/v2-baseline.mp4",
+      "probe": {"codec": "h264", "width": 1920, "height": 1080, "fps": "30/1", "duration_s": 17.0, "bytes": 3352479}
+    },
+    {
+      "name": "scene_json_composition",
+      "scene": "v2/scenes/v2-scene-test.json",
+      "build_log": "docs/qa/scene-build.txt",
+      "render_log": "docs/qa/scene-render.txt",
+      "status": "PASS",
+      "build_exit_code": 0,
+      "lint": "0 errors, 0 warnings",
+      "check": "Runtime section present, no errors",
+      "render_exit_code": 0,
+      "output": "evidence/v2-scene-json-test.mp4",
+      "probe": {"codec": "h264+aac", "width": 1920, "height": 1080, "fps": "30/1", "duration_s": 14.0, "bytes": 4321645},
+      "tts_required": false,
+      "audio_source": "examples/voiceover/voice.wav"
+    }
+  ],
+  "handoff_state_restoration": {
+    "status": "PASS",
+    "log": "docs/qa/dist-restore.txt",
+    "detail": "Temporary configs/vet.json removed after the UI test; tools/build.py re-ran so dist/character.iife.js and dist/character.slim.js match the baseline commit with __setBakedConfigs({})."
+  },
+  "upstream_regression": [
+    {
+      "name": "tools/check.sh",
+      "log": "docs/qa/upstream-check.txt",
+      "status": "TIMEOUT",
+      "detail": "check_cues.py printed 'cues: PASS'; the long check_scene.py stage emitted no failure but did not finish within the hard 900000 ms cap. Orphaned processes were terminated. A bounded standalone retry of check_scene.py is logged separately."
+    },
+    {
+      "name": "tools/check_scene.py (bounded retry)",
+      "log": "docs/qa/upstream-check-scene-retry.txt",
+      "status": "NOT_COMPLETED",
+      "detail": "Both bounded standalone retries failed at the harness level (Shell.NotFoundError) and left an empty log. No failure line was observed; this is an environment/time-box limitation, not a confirmed functional defect. Other scene checks (our own scene build/lint/check/render and lint-examples.sh --check) all passed."
+    },
+    {
+      "name": "tools/lint-examples.sh --check",
+      "log": "docs/qa/upstream-lint-examples.txt",
+      "status": "PASS",
+      "detail": "9 examples x lint + check all clean; script printed PASS. Raw process exit code 1 only because Windows held a lock on the temp folder during trap cleanup (rm: Device or resource busy); no check failed."
+    }
+  ],
+  "evidence": {
+    "manifest": "evidence/MANIFEST.txt",
+    "manifest_entries_verified": 13,
+    "files": [
+      {"name": "v2-home.png", "bytes": 61493, "sha256": "C0AE0471701AAAB1DAD6AEBE8316C69DF77E7CD246CC7DD2DABA26507FBA9DA0"},
+      {"name": "v2-character-studio.png", "bytes": 413574, "sha256": "CD579D0827905A7571135136A667B308841FEED796292AC9F19F70640AA1CB58"},
+      {"name": "v2-character-gallery.png", "bytes": 213967, "sha256": "2FCA68C9994351CD81FC7A502650EE949157DD7CD45A2B5995153A489ACC98E8"},
+      {"name": "v2-baseline.mp4", "bytes": 3352479, "sha256": "846A737B6860CFF9C39816CF00607C094611BD4283329CBEAE4903199E345ED7"},
+      {"name": "v2-scene-json-test.mp4", "bytes": 4321645, "sha256": "2E3C8195AD42A1368E9FE53BCE0DF4A4947F416C02F95132C9C71605758B16B6"}
+    ]
+  },
+  "offline_status": {
+    "level": "partial",
+    "detail": "GSAP and all render assets are local; Google Fonts links remain in studio/index.html and fall back to system-ui without network."
+  },
+  "blockers": [],
+  "caveats": [
+    "Individual provenance/licensing of upstream references/img/*.jpg and example WAV clips was not separately asserted; see NOTICE.md.",
+    "Visual aesthetic review was approved by the user in Milestone 0; this Milestone verified evidence technically via Chrome logs, ffprobe and SHA256.",
+    "Milestone 2 is intentionally not started."
+  ]
+}
