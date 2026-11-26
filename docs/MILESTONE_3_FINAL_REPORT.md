@@ -2,7 +2,7 @@
 
 **Ngày:** 2026-11-26  
 **Trạng thái chung:** **PARTIAL** — kỹ thuật, build, render và offline PASS; thẩm mỹ/nghiệm thu người dùng vẫn chờ duyệt trực tiếp  
-**Commit local:** `<M3_COMMIT>` · **chưa push**  
+**Commit implementation:** `602c39d6e136385769234a23412d7293ddcd191f` (docs-only commit ghi hash này ngay sau) · **chưa push**  
 **Nền tảng:** `character-skill-build@f7f3512ea5a5b0d2e69469c90ca387e684803a1d` · runtime `0.81.0` · HyperFrames `0.9.52` (`npx --offline`) · GSAP local `3.15.1` · handoff M1 `ef4246f` · implementation M2 `a1789a7` · docs M2 `fde2834`
 
 Milestone 3 giao Scene & Action Studio: dựng phân cảnh bằng Scene JSON thật thông qua `tools/scene.py`, dùng lại toàn bộ runtime/nhân vật/action của M2, render hai video nghiệm thu ở hai tỉ lệ, và dừng trước Milestone 4. Không xây Rig Engine mới, không vẽ lại nhân vật, không đổi Skeleton, không viết lại GSAP action, không đụng vào V1/archive/upstream clone/TaoGiongDoc.
