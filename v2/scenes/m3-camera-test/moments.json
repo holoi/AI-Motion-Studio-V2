@@ -1,0 +1,30 @@
+[
+ {
+  "t": 1.0,
+  "what": "opening",
+  "ask": [
+   "Does every character cast a visible shadow on the floor (a darker patch under or beside the feet)?",
+   "Do the characters take on the colour of the room light (not flat and pasted on)?",
+   "Do the pieces of furniture (tables, sofa, counters) cast shadows on the floor?",
+   "Is every piece of furniture (sofa, table, TV, counter, cabinet) either fully inside the frame or fully outside it, none cut in half by the left or right edge? (Ignore walls, trees, signs and pictures on walls.)",
+   "Is the side of each character that faces the main light brighter (or warmer) than the side away from it?"
+  ]
+ },
+ {
+  "t": 10.34,
+  "what": "a wave",
+  "ask": [
+   "Are a's hands inside the frame (not cut off by its edge)?"
+  ],
+  "check": {
+   "kind": "gesture",
+   "name": "wave",
+   "who": "a",
+   "times": [
+    10.0,
+    10.34,
+    10.67
+   ]
+  }
+ }
+]

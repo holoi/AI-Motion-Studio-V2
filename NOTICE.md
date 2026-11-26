@@ -24,7 +24,7 @@ The import copied the upstream tree except `.git`, `.hyperframes`, `__pycache__/
 | Pillow 13.0.0 | Installed only in `D:\AI-Motion-Studio-V2\.venv` for upstream image checks | HPND / historical Pillow license |
 | Be Vietnam Pro | No longer used: Google Fonts links were removed in Milestone 2; UI uses system fonts | SIL Open Font License 1.1 (not bundled, not requested at runtime) |
 
-`references/img/*.jpg` (lighting examples) and the WAV clips under `examples/*/voice/` and `examples/voiceover/` came with upstream. No separate provenance or license file for those individual media assets was found in the upstream commit; they remain under the repository's MIT notice, and their original speaker/recording provenance was not asserted by these handoffs. No new third-party media was added in Milestone 2.
+`references/img/*.jpg` (lighting examples) and the WAV clips under `examples/*/voice/` and `examples/voiceover/` came with upstream. No separate provenance or license file for those individual media assets was found in the upstream commit; they remain under the repository's MIT notice, and their original speaker/recording provenance was not asserted by these handoffs. No new third-party media was added in Milestone 2. Milestone 3 added only project-authored SVG backgrounds (`v2/data/backgrounds/*.svg`, CC0-1.0) and generated prop thumbnails (`v2/data/prop-thumbs/*.svg`); no external image, font, model or audio asset was imported.
 
 ## Evidence
 
@@ -48,7 +48,20 @@ Milestone 2:
 - `evidence/m2-character-action-test.mp4`
 - `evidence/m2-family-scene-test.mp4`
 
-Older `evidence/character-*` files were already present and approved in Milestone 0; they were preserved and their SHA256 hashes were verified against `evidence/MANIFEST.txt`. The Milestone 0/1 hashes are unchanged after Milestone 2. See `evidence/MANIFEST.txt` (20 entries) and `docs/qa/milestone-2-verification.json` for current hashes and technical checks.
+Milestone 3:
+
+- `evidence/m3-scene-studio.png`
+- `evidence/m3-background-library.png`
+- `evidence/m3-prop-library.png`
+- `evidence/m3-action-studio.png`
+- `evidence/m3-timeline.png`
+- `evidence/m3-story-contact-sheet.png`
+- `evidence/m3-family-story.mp4`
+- `evidence/m3-vertical-story.mp4`
+- `evidence/m3-family-story.scene.json`
+- `evidence/m3-vertical-story.scene.json`
+
+Older `evidence/character-*` files were already present and approved in Milestone 0; they were preserved and their SHA256 hashes were verified against `evidence/MANIFEST.txt`. The Milestone 0/1/2 hashes are unchanged after Milestone 3. See `evidence/MANIFEST.txt` (30 entries) and `docs/qa/milestone-2-verification.json` / `docs/qa/milestone-3-verification.json` for current hashes and technical checks.
 
 ## Changes made on top of upstream `f7f3512`
 
@@ -74,15 +87,26 @@ Older `evidence/character-*` files were already present and approved in Mileston
 8. `v2/render/action-test/`, `v2/scenes/m2-family-scene.json` and its generated composition — final action and user-character scene checks.
 9. Documentation: `docs/MILESTONE_2_FINAL_REPORT.md`, `docs/qa/milestone-2-verification.json` and M2 QA logs.
 
-No runtime, character definition, SVG geometry, skeleton, GSAP animation, action preset, facial expression or animal animation was rewritten. No new Rig Engine was introduced; no character is drawn from basic primitives, and no new per-character render function exists.
+### Milestone 3 (after `fde2834`)
+
+1. `tools/serve.py` — added Scene/Background/Render APIs with atomic project writes, build worker, render job logs/timeouts/cancel. Milestone 2 routes and payload shapes were left intact.
+2. `tools/v2_scene_data.py` — generated `v2/data/scene-library.json` (17 props, 10 held props, 157 actions, 12 moods, 16 combos) and 27 prop thumbnail SVGs from the existing runtime catalog.
+3. `tools/v2_scene_build.py` — validates with upstream `tools/scene.py`, compiles through the same tool, injects per-character config snapshots into the generated composition, and records `build.json`. No JS is evaluated from JSON and invalid asset IDs are errors, not silent defaults.
+4. `tools/m3_offline_check.py` — per-page offline check for Scene Studio and three M3 compositions; writes separate M3 results without touching M2 results.
+5. `v2/scene.html`, `v2/shell.css`, `v2/shared.js`, `v2/index.html` — desktop-first three-column Scene Studio with library tabs, properties, seven-track timeline, preview transport, save/open/import/export/undo/redo, validate/compile/preview/render modal and an M3 card/nav item.
+6. `v2/data/backgrounds/` — five original SVG backgrounds plus a vertical yard variant and full metadata; user imports are restricted to PNG/JPG/SVG data URLs and SVGs with scripts/external URLs/foreignObject are refused.
+7. `v2/scenes/m3-family-story.json`, `v2/scenes/m3-vertical-story.json`, `v2/scenes/m3-camera-test.json` and generated compositions — acceptance scenes plus a compiler-only 3D camera pan/zoom check; project metadata and snapshots live separately in `v2/data/scenes/`.
+8. Documentation: `docs/MILESTONE_3_FINAL_REPORT.md`, `docs/qa/milestone-3-verification.json`, M3 offline logs and evidence hashes in `evidence/MANIFEST.txt`.
+
+No runtime, character definition, SVG geometry, skeleton, GSAP animation, action preset, facial expression or animal animation was rewritten in Milestone 3. No new Rig Engine was introduced; no character is drawn from basic primitives, and no new per-character render function exists.
 
 ## Offline status
 
-**Full.** All V2 pages and the original Studio load JavaScript, fonts and assets locally; `tools/v2_offline_check.py` opened 7/7 pages with external DNS refused and recorded 0 external requests and 0 page errors. HyperFrames is pinned to the cached `0.9.52` and invoked with `npx --offline`. See `docs/qa/m2-offline-results.json`.
+**Full.** All V2 pages and the original Studio load JavaScript, fonts and assets locally; `tools/v2_offline_check.py` opened 7/7 M2 pages and `tools/m3_offline_check.py` opened 4/4 M3 pages with external DNS refused, recording 0 external requests and 0 page errors. HyperFrames is pinned to the cached `0.9.52` and invoked with `npx --offline`. See `docs/qa/m2-offline-results.json` and `docs/qa/m3-offline-results.json`; this is a technical check, not an aesthetic review.
 
 ## Git
 
-Baseline commit: `ee0c09a006e13ddb3116e7f265891639d87121a5`. Milestone 1 handoff: `ef4246f`. Milestone 2 implementation commit: `a1789a7dafc7a30ffbf07128ab0830c1eb2192c9` (followed by a docs-only commit recording this hash). No push was performed. Git ownership on this host requires a per-command override:
+Baseline commit: `ee0c09a006e13ddb3116e7f265891639d87121a5`. Milestone 1 handoff: `ef4246f`. Milestone 2 implementation commit: `a1789a7dafc7a30ffbf07128ab0830c1eb2192c9` (followed by a docs-only commit recording this hash). Milestone 3 implementation commit: `<M3_COMMIT>`. No push was performed. Git ownership on this host requires a per-command override:
 
 ```powershell
 git -c safe.directory='D:/AI-Motion-Studio-V2' -C 'D:\AI-Motion-Studio-V2' <command>

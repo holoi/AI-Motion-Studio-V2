@@ -1,0 +1,54 @@
+{
+  "id": "m3-vertical-story",
+  "seed": 31,
+  "width": 1080,
+  "height": 1920,
+  "background": {
+    "image": "../data/backgrounds/yard-vertical.svg",
+    "wallDark": "#e6f6fb"
+  },
+  "characters": [
+    {
+      "name": "me",
+      "id": "mother",
+      "x": 390,
+      "height": 700,
+      "faces": "con"
+    },
+    {
+      "name": "con",
+      "id": "u_character_15f55ff6",
+      "x": 720,
+      "height": 680,
+      "faces": "me"
+    }
+  ],
+  "script": [
+    {
+      "who": "con",
+      "say": "Mẹ ơi, sân nhà đẹp quá!",
+      "dur": 2.6,
+      "mood": "happy",
+      "shot": "wide"
+    },
+    {
+      "who": "me",
+      "say": "Ừ, hôm nay nắng đẹp lắm con.",
+      "dur": 2.8,
+      "mood": "happy",
+      "do": ["nod"],
+      "shot": "full"
+    },
+    {
+      "who": "con",
+      "say": "Con ở chơi một lát nha mẹ.",
+      "dur": 2.6,
+      "mood": "happy",
+      "do": ["wave"],
+      "shot": "chest"
+    }
+  ],
+  "camera": true,
+  "captions": true,
+  "gap": 0.15
+}

@@ -14,6 +14,7 @@ export function shell(active) {
     ['library.html', 'Thư viện nhân vật'],
     ['builder.html', 'Character Builder'],
     ['catalog.html', 'Asset Catalog'],
+    ['scene.html', 'Scene Studio <span class="badge m3">M3</span>'],
     ['index.html', 'Tổng quan'],
   ];
   document.body.insertAdjacentHTML('afterbegin', `

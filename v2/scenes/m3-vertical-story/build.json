@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "scene": "m3-vertical-story",
+  "output": "v2/scenes/m3-vertical-story",
+  "duration": 14.4,
+  "problems": [],
+  "warnings": [],
+  "snapshots": [
+    "u_character_15f55ff6"
+  ],
+  "info": {
+    "orientation": "vertical",
+    "aspectRatio": "9:16",
+    "backgroundImage": "../data/backgrounds/yard-vertical.svg",
+    "characters": 2,
+    "turns": 3,
+    "problems": 0
+  },
+  "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m3-vertical-story\\index.html\n  2 characters · 3 script entries · 0 voice lines · 14.4 s\nnext: sh tools/peek.sh v2\\scenes\\m3-vertical-story\\index.html      # timings, warnings and a contact sheet\n",
+  "indexSha256": "438f53ffaa4d1896185abad401b7b8412328138e2ccd6aa8f4cf4c111ceb54e7"
+}

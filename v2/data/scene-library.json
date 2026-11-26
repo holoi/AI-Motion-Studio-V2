@@ -1,0 +1,3784 @@
+{
+  "generatedBy": "tools/v2_scene_data.py",
+  "runtimeVersion": "0.81.0",
+  "upstream": "f7f3512ea5a5b0d2e69469c90ca387e684803a1d",
+  "counts": {
+    "props": 17,
+    "held": 10,
+    "actions": 157,
+    "expressions": 12,
+    "combos": 16
+  },
+  "speedLimits": {
+    "min": 0.5,
+    "max": 2.0,
+    "note": "Hệ số nhân độ dài action (giây) trong steps; không đổi runtime."
+  },
+  "camera": {
+    "shotValues": [
+      "face",
+      "chest",
+      "full",
+      "wide",
+      false
+    ],
+    "presets": [
+      {
+        "id": "wide",
+        "label": "Toàn cảnh",
+        "shot": "wide"
+      },
+      {
+        "id": "full",
+        "label": "Toàn thân",
+        "shot": "full"
+      },
+      {
+        "id": "chest",
+        "label": "Trung cảnh",
+        "shot": "chest"
+      },
+      {
+        "id": "face",
+        "label": "Cận cảnh",
+        "shot": "face"
+      }
+    ],
+    "limitNote": "2D: shot chỉ nhận face/chest/full/wide/false hoặc danh sách tên nhân vật; 3D: dùng set.view (pitch -8…15, yaw ±60, lens >= 400, distance > 50, blur 0…30)."
+  },
+  "props": [
+    {
+      "id": "stool",
+      "kind": "stool",
+      "name": "Stool",
+      "thumbnail": "/v2/data/prop-thumbs/stool.svg",
+      "category": "furniture",
+      "scale": 1.0,
+      "anchors": {
+        "seat": [
+          0.5,
+          0.55
+        ]
+      },
+      "compatibleActions": [
+        "sitDown",
+        "sit",
+        "standUp"
+      ],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "chair",
+      "kind": "chair",
+      "name": "Chair",
+      "thumbnail": "/v2/data/prop-thumbs/chair.svg",
+      "category": "furniture",
+      "scale": 1.0,
+      "anchors": {
+        "seat": [
+          0.5,
+          0.58
+        ]
+      },
+      "compatibleActions": [
+        "sitDown",
+        "sit",
+        "standUp"
+      ],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "table",
+      "kind": "table",
+      "name": "Table",
+      "thumbnail": "/v2/data/prop-thumbs/table.svg",
+      "category": "furniture",
+      "scale": 1.0,
+      "anchors": {
+        "top": [
+          0.5,
+          0.32
+        ]
+      },
+      "compatibleActions": [
+        "write",
+        "drink",
+        "readChart"
+      ],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "counter",
+      "kind": "counter",
+      "name": "Counter",
+      "thumbnail": "/v2/data/prop-thumbs/counter.svg",
+      "category": "furniture",
+      "scale": 1.0,
+      "anchors": {
+        "top": [
+          0.5,
+          0.32
+        ]
+      },
+      "compatibleActions": [
+        "payByQR",
+        "payByCard",
+        "wipeCounter"
+      ],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "plant",
+      "kind": "plant",
+      "name": "Plant",
+      "thumbnail": "/v2/data/prop-thumbs/plant.svg",
+      "category": "static",
+      "scale": 1.0,
+      "anchors": {
+        "base": [
+          0.5,
+          1
+        ]
+      },
+      "compatibleActions": [],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "laptop",
+      "kind": "laptop",
+      "name": "Laptop",
+      "thumbnail": "/v2/data/prop-thumbs/laptop.svg",
+      "category": "static",
+      "scale": 1.0,
+      "anchors": {
+        "base": [
+          0.5,
+          1
+        ]
+      },
+      "compatibleActions": [
+        "typing"
+      ],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "monitor",
+      "kind": "monitor",
+      "name": "Monitor",
+      "thumbnail": "/v2/data/prop-thumbs/monitor.svg",
+      "category": "static",
+      "scale": 1.0,
+      "anchors": {
+        "base": [
+          0.5,
+          1
+        ]
+      },
+      "compatibleActions": [],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "bowl",
+      "kind": "bowl",
+      "name": "Bowl",
+      "thumbnail": "/v2/data/prop-thumbs/bowl.svg",
+      "category": "static",
+      "scale": 1.0,
+      "anchors": {
+        "base": [
+          0.5,
+          1
+        ]
+      },
+      "compatibleActions": [
+        "pourDrink"
+      ],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "scale",
+      "kind": "scale",
+      "name": "Scale",
+      "thumbnail": "/v2/data/prop-thumbs/scale.svg",
+      "category": "static",
+      "scale": 1.0,
+      "anchors": {
+        "base": [
+          0.5,
+          1
+        ]
+      },
+      "compatibleActions": [
+        "weigh"
+      ],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "tree",
+      "kind": "tree",
+      "name": "Tree",
+      "thumbnail": "/v2/data/prop-thumbs/tree.svg",
+      "category": "static",
+      "scale": 1.0,
+      "anchors": {
+        "base": [
+          0.5,
+          1
+        ]
+      },
+      "compatibleActions": [],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "floorlamp",
+      "kind": "floorlamp",
+      "name": "Floorlamp",
+      "thumbnail": "/v2/data/prop-thumbs/floorlamp.svg",
+      "category": "static",
+      "scale": 1.0,
+      "anchors": {
+        "base": [
+          0.5,
+          1
+        ]
+      },
+      "compatibleActions": [],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "tv",
+      "kind": "tv",
+      "name": "Tv",
+      "thumbnail": "/v2/data/prop-thumbs/tv.svg",
+      "category": "static",
+      "scale": 1.0,
+      "anchors": {
+        "base": [
+          0.5,
+          1
+        ]
+      },
+      "compatibleActions": [],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "lamp",
+      "kind": "lamp",
+      "name": "Lamp",
+      "thumbnail": "/v2/data/prop-thumbs/lamp.svg",
+      "category": "static",
+      "scale": 1.0,
+      "anchors": {
+        "base": [
+          0.5,
+          1
+        ]
+      },
+      "compatibleActions": [],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "carrier",
+      "kind": "carrier",
+      "name": "Carrier",
+      "thumbnail": "/v2/data/prop-thumbs/carrier.svg",
+      "category": "animated",
+      "scale": 1.0,
+      "anchors": {
+        "base": [
+          0.5,
+          1
+        ],
+        "door": [
+          0.8,
+          0.5
+        ]
+      },
+      "compatibleActions": [
+        "leash",
+        "unleash"
+      ],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "scooter",
+      "kind": "scooter",
+      "name": "Scooter",
+      "thumbnail": "/v2/data/prop-thumbs/scooter.svg",
+      "category": "animated",
+      "scale": 1.0,
+      "anchors": {
+        "seat": [
+          0.5,
+          0.62
+        ]
+      },
+      "compatibleActions": [
+        "ride",
+        "getOff"
+      ],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "paystand",
+      "kind": "paystand",
+      "name": "Paystand",
+      "thumbnail": "/v2/data/prop-thumbs/paystand.svg",
+      "category": "furniture",
+      "scale": 1.0,
+      "anchors": {
+        "reader": [
+          0.5,
+          0.6
+        ]
+      },
+      "compatibleActions": [
+        "payByQR",
+        "payByCard"
+      ],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "xray",
+      "kind": "xray",
+      "name": "Xray",
+      "thumbnail": "/v2/data/prop-thumbs/xray.svg",
+      "category": "animated",
+      "scale": 1.0,
+      "anchors": {
+        "screen": [
+          0.5,
+          0.45
+        ]
+      },
+      "compatibleActions": [
+        "showXray"
+      ],
+      "interactionVerified": false,
+      "sceneField": "props[]",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    }
+  ],
+  "heldProps": [
+    {
+      "id": "held-cup",
+      "kind": "cup",
+      "name": "cup",
+      "thumbnail": "/v2/data/prop-thumbs/cup.svg",
+      "category": "held",
+      "scale": 1.0,
+      "anchors": {
+        "hand": "R"
+      },
+      "compatibleActions": [
+        "drink",
+        "pourDrink",
+        "hideItem",
+        "showItem",
+        "handOver"
+      ],
+      "interactionVerified": false,
+      "sceneField": "characters[].holds",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "held-clipboard",
+      "kind": "clipboard",
+      "name": "clipboard",
+      "thumbnail": "/v2/data/prop-thumbs/clipboard.svg",
+      "category": "held",
+      "scale": 1.0,
+      "anchors": {
+        "hand": "R"
+      },
+      "compatibleActions": [
+        "write",
+        "readChart",
+        "showItem"
+      ],
+      "interactionVerified": false,
+      "sceneField": "characters[].holds",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "held-phone",
+      "kind": "phone",
+      "name": "phone",
+      "thumbnail": "/v2/data/prop-thumbs/phone.svg",
+      "category": "held",
+      "scale": 1.0,
+      "anchors": {
+        "hand": "R"
+      },
+      "compatibleActions": [
+        "call",
+        "notify",
+        "tapPhone",
+        "showPhone",
+        "takeSelfie"
+      ],
+      "interactionVerified": false,
+      "sceneField": "characters[].holds",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "held-syringe",
+      "kind": "syringe",
+      "name": "syringe",
+      "thumbnail": "/v2/data/prop-thumbs/syringe.svg",
+      "category": "held",
+      "scale": 1.0,
+      "anchors": {
+        "hand": "R"
+      },
+      "compatibleActions": [
+        "inject"
+      ],
+      "interactionVerified": false,
+      "sceneField": "characters[].holds",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "held-pills",
+      "kind": "pills",
+      "name": "pills",
+      "thumbnail": "/v2/data/prop-thumbs/pills.svg",
+      "category": "held",
+      "scale": 1.0,
+      "anchors": {
+        "hand": "R"
+      },
+      "compatibleActions": [
+        "givePill"
+      ],
+      "interactionVerified": false,
+      "sceneField": "characters[].holds",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "held-leash",
+      "kind": "leash",
+      "name": "leash",
+      "thumbnail": "/v2/data/prop-thumbs/leash.svg",
+      "category": "held",
+      "scale": 1.0,
+      "anchors": {
+        "hand": "R"
+      },
+      "compatibleActions": [
+        "leash",
+        "unleash"
+      ],
+      "interactionVerified": false,
+      "sceneField": "characters[].holds",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "held-bag",
+      "kind": "bag",
+      "name": "bag",
+      "thumbnail": "/v2/data/prop-thumbs/bag.svg",
+      "category": "held",
+      "scale": 1.0,
+      "anchors": {
+        "hand": "R"
+      },
+      "compatibleActions": [
+        "handOverBag",
+        "takeBag"
+      ],
+      "interactionVerified": false,
+      "sceneField": "characters[].holds",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "held-card",
+      "kind": "card",
+      "name": "card",
+      "thumbnail": "/v2/data/prop-thumbs/card.svg",
+      "category": "held",
+      "scale": 1.0,
+      "anchors": {
+        "hand": "R"
+      },
+      "compatibleActions": [
+        "payByCard",
+        "giveChange"
+      ],
+      "interactionVerified": false,
+      "sceneField": "characters[].holds",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "held-stampcard",
+      "kind": "stampcard",
+      "name": "stampcard",
+      "thumbnail": "/v2/data/prop-thumbs/stampcard.svg",
+      "category": "held",
+      "scale": 1.0,
+      "anchors": {
+        "hand": "R"
+      },
+      "compatibleActions": [
+        "stampCard"
+      ],
+      "interactionVerified": false,
+      "sceneField": "characters[].holds",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "held-cash",
+      "kind": "cash",
+      "name": "cash",
+      "thumbnail": "/v2/data/prop-thumbs/cash.svg",
+      "category": "held",
+      "scale": 1.0,
+      "anchors": {
+        "hand": "R"
+      },
+      "compatibleActions": [
+        "giveChange",
+        "takeChange"
+      ],
+      "interactionVerified": false,
+      "sceneField": "characters[].holds",
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    }
+  ],
+  "actions": [
+    {
+      "id": "idle",
+      "action": "idle",
+      "kind": "action",
+      "group": "Đứng / nghỉ",
+      "thumbnail": null,
+      "steps": [
+        [
+          "idle",
+          1.6
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "wave",
+      "action": "wave",
+      "kind": "action",
+      "group": "Vẫy / chào",
+      "thumbnail": null,
+      "steps": [
+        "wave"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "thumbsUp",
+      "action": "thumbsUp",
+      "kind": "action",
+      "group": "Vẫy / chào",
+      "thumbnail": null,
+      "steps": [
+        "thumbsUp"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "point",
+      "action": "point",
+      "kind": "action",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        [
+          "point",
+          {
+            "x": 380,
+            "y": 190
+          }
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "present",
+      "action": "present",
+      "kind": "action",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        "present"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "nod",
+      "action": "nod",
+      "kind": "action",
+      "group": "Gật đầu / lắc đầu",
+      "thumbnail": null,
+      "steps": [
+        "nod"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "shake",
+      "action": "shake",
+      "kind": "action",
+      "group": "Gật đầu / lắc đầu",
+      "thumbnail": null,
+      "steps": [
+        "shake"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "shrug",
+      "action": "shrug",
+      "kind": "action",
+      "group": "Đứng / nghỉ",
+      "thumbnail": null,
+      "steps": [
+        "shrug"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "cheer",
+      "action": "cheer",
+      "kind": "action",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        "cheer"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "cheer narrow",
+      "action": "cheer",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "cheer",
+          {
+            "narrow": true
+          }
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "worry",
+      "action": "worry",
+      "kind": "action",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        "worry"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "mark !",
+      "action": "mark",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "mark",
+          "!"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "mark ?",
+      "action": "mark",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "mark",
+          "?"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "mark heart",
+      "action": "mark",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "mark",
+          "heart"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "mark sweat",
+      "action": "mark",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "mark",
+          "sweat"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "mark anger",
+      "action": "mark",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "mark",
+          "anger"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "mark music",
+      "action": "mark",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "mark",
+          "music"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "mark zzz",
+      "action": "mark",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "mark",
+          "zzz"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "express happy",
+      "action": "express",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "express",
+          "happy",
+          1.2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "express sad",
+      "action": "express",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "express",
+          "sad",
+          1.2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "express surprised",
+      "action": "express",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "express",
+          "surprised",
+          1.2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "express angry",
+      "action": "express",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "express",
+          "angry",
+          1.2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "express thinking",
+      "action": "express",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "express",
+          "thinking",
+          1.2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "express laughing",
+      "action": "express",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "express",
+          "laughing",
+          1.2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "express worried",
+      "action": "express",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "express",
+          "worried",
+          1.2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "express confused",
+      "action": "express",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "express",
+          "confused",
+          1.2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "express tired",
+      "action": "express",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "express",
+          "tired",
+          1.2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "express crying",
+      "action": "express",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "express",
+          "crying",
+          1.6
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "express embarrassed",
+      "action": "express",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "express",
+          "embarrassed",
+          1.4
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "express sleepy",
+      "action": "express",
+      "kind": "alias",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        [
+          "express",
+          "sleepy",
+          3
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "speak",
+      "action": "speak",
+      "kind": "action",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        [
+          "speak",
+          "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+          2.2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "explain",
+      "action": "explain",
+      "kind": "action",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        [
+          "explain",
+          "Đặt lịch qua app chỉ mất ba bước thôi.",
+          2.6
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "turn",
+      "action": "turn",
+      "kind": "action",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "turn",
+          "right",
+          1.2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "face right → front",
+      "action": "face",
+      "kind": "variant",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "face",
+          "right"
+        ],
+        "nod",
+        [
+          "face",
+          "front"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "lookAt",
+      "action": "lookAt",
+      "kind": "action",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 390,
+            "y": 150
+          },
+          {
+            "hold": 1.2
+          }
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "lookAt down → front",
+      "action": "lookAt",
+      "kind": "variant",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 260,
+            "y": 330
+          }
+        ],
+        [
+          "idle",
+          1
+        ],
+        [
+          "lookAt",
+          null
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "sit",
+      "action": "sit",
+      "kind": "action",
+      "group": "Ngồi / đứng dậy",
+      "thumbnail": null,
+      "steps": [
+        [
+          "sit",
+          1.4
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "sitDown → standUp",
+      "action": "sitDown",
+      "kind": "variant",
+      "group": "Ngồi / đứng dậy",
+      "thumbnail": null,
+      "steps": [
+        "sitDown",
+        "nod",
+        "standUp"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "ride → getOff",
+      "action": "ride",
+      "kind": "variant",
+      "group": "Ngồi / đứng dậy",
+      "thumbnail": null,
+      "steps": [
+        "ride",
+        [
+          "speak",
+          "Chào bà, em tới khám cho bé đây.",
+          1.8
+        ],
+        "getOff"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "march",
+      "action": "march",
+      "kind": "action",
+      "group": "Đi bộ / vào cảnh",
+      "thumbnail": null,
+      "steps": [
+        [
+          "march",
+          4
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "stroll",
+      "action": "stroll",
+      "kind": "action",
+      "group": "Đi bộ / vào cảnh",
+      "thumbnail": null,
+      "steps": [
+        [
+          "stroll",
+          4
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "stepInPlace",
+      "action": "stepInPlace",
+      "kind": "action",
+      "group": "Đi bộ / vào cảnh",
+      "thumbnail": null,
+      "steps": [
+        [
+          "stepInPlace",
+          4
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "walk",
+      "action": "walk",
+      "kind": "action",
+      "group": "Đi bộ / vào cảnh",
+      "thumbnail": null,
+      "steps": [
+        [
+          "walk",
+          4
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "walkForward",
+      "action": "walkForward",
+      "kind": "action",
+      "group": "Đi bộ / vào cảnh",
+      "thumbnail": null,
+      "steps": [
+        [
+          "walkForward",
+          6
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "walkAway → enter",
+      "action": "walkAway",
+      "kind": "variant",
+      "group": "Đi bộ / vào cảnh",
+      "thumbnail": null,
+      "steps": [
+        [
+          "walkAway",
+          6
+        ],
+        [
+          "enter",
+          "left",
+          300
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.56,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "drink",
+      "action": "drink",
+      "kind": "action",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        "drink"
+      ],
+      "stance": ".runtime-default",
+      "prop": "cup",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "payByQR",
+      "action": "payByQR",
+      "kind": "action",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "payByQR",
+          "@qr"
+        ]
+      ],
+      "stance": {
+        "dx": 78,
+        "on": 112
+      },
+      "prop": "phone",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "payByCard",
+      "action": "payByCard",
+      "kind": "action",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "payByCard",
+          "@reader"
+        ]
+      ],
+      "stance": {
+        "dx": 78,
+        "on": 112
+      },
+      "prop": "card",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "giveChange (person)",
+      "action": "giveChange",
+      "kind": "alias",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "giveChange",
+          "@person"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "cash",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "stampCard",
+      "action": "stampCard",
+      "kind": "action",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        "stampCard"
+      ],
+      "stance": ".runtime-default",
+      "prop": "stampcard",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "stampCard (person)",
+      "action": "stampCard",
+      "kind": "alias",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "stampCard",
+          "@person"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "stampcard",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "pourDrink",
+      "action": "pourDrink",
+      "kind": "action",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        "pourDrink"
+      ],
+      "stance": ".runtime-default",
+      "prop": "cup",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "wipeCounter",
+      "action": "wipeCounter",
+      "kind": "action",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "wipeCounter",
+          2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "write",
+      "action": "write",
+      "kind": "action",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "write",
+          1.2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "clipboard",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "hideItem → showItem",
+      "action": "hideItem",
+      "kind": "variant",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        [
+          "hideItem",
+          "R"
+        ],
+        [
+          "showItem",
+          "R"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "cup",
+      "durationHint": 1.56,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "handOver",
+      "action": "handOver",
+      "kind": "action",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "handOver",
+          "right"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "cup",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "take",
+      "action": "take",
+      "kind": "action",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "take",
+          "right"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "cup",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "call (speaking)",
+      "action": "call",
+      "kind": "alias",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        [
+          "call",
+          "Alo, phòng khám xin nghe.",
+          2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "phone",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "call (listening)",
+      "action": "call",
+      "kind": "alias",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        [
+          "call",
+          null,
+          2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "phone",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "phoneUp → explain → phoneDown",
+      "action": "phoneUp",
+      "kind": "variant",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        "phoneUp",
+        [
+          "explain",
+          "Dạ chiều nay ba giờ được không ạ?",
+          2.2
+        ],
+        "phoneDown"
+      ],
+      "stance": ".runtime-default",
+      "prop": "phone",
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "tapPhone → showPhone",
+      "action": "tapPhone",
+      "kind": "variant",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        [
+          "tapPhone",
+          1.4
+        ],
+        [
+          "showPhone",
+          1.6
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "phone",
+      "durationHint": 1.56,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "holdSign",
+      "action": "holdSign",
+      "kind": "action",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        [
+          "holdSign",
+          "Giảm 20%",
+          2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "holdSign (two lines + colour)",
+      "action": "holdSign",
+      "kind": "alias",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        [
+          "holdSign",
+          "Tiêm phòng|miễn phí",
+          2,
+          {
+            "color": "#2f9e8f"
+          }
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "clipboard",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "showSize small",
+      "action": "showSize",
+      "kind": "alias",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        [
+          "showSize",
+          "small"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "showSize medium",
+      "action": "showSize",
+      "kind": "alias",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        [
+          "showSize",
+          "medium"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "showSize big",
+      "action": "showSize",
+      "kind": "alias",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        [
+          "showSize",
+          "big"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "takeSelfie",
+      "action": "takeSelfie",
+      "kind": "action",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "takeSelfie",
+          1.6
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "phone",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "takeSelfie (with a person)",
+      "action": "takeSelfie",
+      "kind": "alias",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "takeSelfie",
+          1.6,
+          {
+            "with": "@person"
+          }
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "phone",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "takeSelfie (with a pet)",
+      "action": "takeSelfie",
+      "kind": "alias",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "takeSelfie",
+          1.6,
+          {
+            "with": "@pet"
+          }
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "phone",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "yawnStretch",
+      "action": "yawnStretch",
+      "kind": "action",
+      "group": "Đứng / nghỉ",
+      "thumbnail": null,
+      "steps": [
+        "yawnStretch"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "notify",
+      "action": "notify",
+      "kind": "action",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        [
+          "notify",
+          "Nhắc lịch tái khám: Thứ Bảy 9:00",
+          1.8
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "phone",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "notify → showPhone",
+      "action": "notify",
+      "kind": "variant",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        [
+          "notify",
+          [
+            "Kết quả xét nghiệm",
+            "Bé Milo khỏe mạnh"
+          ],
+          1.2
+        ],
+        [
+          "showPhone",
+          1.4
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "phone",
+      "durationHint": 1.56,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "typing",
+      "action": "typing",
+      "kind": "action",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "typing",
+          2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "clap",
+      "action": "clap",
+      "kind": "action",
+      "group": "Vẫy / chào",
+      "thumbnail": null,
+      "steps": [
+        [
+          "clap",
+          4
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "countFingers",
+      "action": "countFingers",
+      "kind": "action",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        [
+          "countFingers",
+          3
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "checkWatch",
+      "action": "checkWatch",
+      "kind": "action",
+      "group": "Lắng nghe / suy nghĩ",
+      "thumbnail": null,
+      "steps": [
+        "checkWatch"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "scratchHead",
+      "action": "scratchHead",
+      "kind": "action",
+      "group": "Lắng nghe / suy nghĩ",
+      "thumbnail": null,
+      "steps": [
+        "scratchHead"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "headInHands",
+      "action": "headInHands",
+      "kind": "action",
+      "group": "Lắng nghe / suy nghĩ",
+      "thumbnail": null,
+      "steps": [
+        [
+          "headInHands",
+          1.4
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "bow",
+      "action": "bow",
+      "kind": "action",
+      "group": "Vẫy / chào",
+      "thumbnail": null,
+      "steps": [
+        "bow"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "wai",
+      "action": "wai",
+      "kind": "action",
+      "group": "Vẫy / chào",
+      "thumbnail": null,
+      "steps": [
+        "wai"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "handshake",
+      "action": "handshake",
+      "kind": "action",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "handshake",
+          "right"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "ponder",
+      "action": "ponder",
+      "kind": "action",
+      "group": "Lắng nghe / suy nghĩ",
+      "thumbnail": null,
+      "steps": [
+        [
+          "ponder",
+          1.8
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "crossArms",
+      "action": "crossArms",
+      "kind": "action",
+      "group": "Đứng / nghỉ",
+      "thumbnail": null,
+      "steps": [
+        [
+          "crossArms",
+          2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "handsOnHips",
+      "action": "handsOnHips",
+      "kind": "action",
+      "group": "Đứng / nghỉ",
+      "thumbnail": null,
+      "steps": [
+        [
+          "handsOnHips",
+          2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "introduce",
+      "action": "introduce",
+      "kind": "action",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        "introduce"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "callOut",
+      "action": "callOut",
+      "kind": "action",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        "callOut"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "relief",
+      "action": "relief",
+      "kind": "action",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        "relief"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "startle",
+      "action": "startle",
+      "kind": "action",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        "startle"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "lookAround",
+      "action": "lookAround",
+      "kind": "action",
+      "group": "Lắng nghe / suy nghĩ",
+      "thumbnail": null,
+      "steps": [
+        "lookAround"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "hurry",
+      "action": "hurry",
+      "kind": "action",
+      "group": "Đi bộ / vào cảnh",
+      "thumbnail": null,
+      "steps": [
+        [
+          "hurry",
+          6
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "thumbsDown",
+      "action": "thumbsDown",
+      "kind": "action",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        "thumbsDown"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "stopSign",
+      "action": "stopSign",
+      "kind": "action",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        "stopSign"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "fingerWag",
+      "action": "fingerWag",
+      "kind": "action",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        "fingerWag"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "beckon",
+      "action": "beckon",
+      "kind": "action",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        "beckon"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "fingerHeart",
+      "action": "fingerHeart",
+      "kind": "action",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        "fingerHeart"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "vSign",
+      "action": "vSign",
+      "kind": "action",
+      "group": "Vẫy / chào",
+      "thumbnail": null,
+      "steps": [
+        "vSign"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "laugh",
+      "action": "laugh",
+      "kind": "action",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        "laugh"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "wipeTears",
+      "action": "wipeTears",
+      "kind": "action",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        "wipeTears"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "facepalm",
+      "action": "facepalm",
+      "kind": "action",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        "facepalm"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "shush",
+      "action": "shush",
+      "kind": "action",
+      "group": "Đứng / nghỉ",
+      "thumbnail": null,
+      "steps": [
+        "shush"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "okSign",
+      "action": "okSign",
+      "kind": "action",
+      "group": "Đứng / nghỉ",
+      "thumbnail": null,
+      "steps": [
+        "okSign"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "salute",
+      "action": "salute",
+      "kind": "action",
+      "group": "Đứng / nghỉ",
+      "thumbnail": null,
+      "steps": [
+        "salute"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "holding a cup: wipeTears",
+      "action": "wipeTears",
+      "kind": "variant",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        "wipeTears"
+      ],
+      "stance": ".runtime-default",
+      "prop": "cup",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "holding a cup: salute → okSign",
+      "action": "salute",
+      "kind": "variant",
+      "group": "Vẫy / chào",
+      "thumbnail": null,
+      "steps": [
+        "salute",
+        "okSign"
+      ],
+      "stance": ".runtime-default",
+      "prop": "cup",
+      "durationHint": 1.56,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "seated: laugh → shush → facepalm",
+      "action": "sitDown",
+      "kind": "variant",
+      "group": "Cảm xúc",
+      "thumbnail": null,
+      "steps": [
+        "sitDown",
+        "laugh",
+        "shush",
+        "facepalm",
+        "standUp"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 2.1,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "stroke (pet)",
+      "action": "stroke",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "stroke",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "listen (pet)",
+      "action": "listen",
+      "kind": "alias",
+      "group": "Lắng nghe / suy nghĩ",
+      "thumbnail": null,
+      "steps": [
+        [
+          "listen",
+          "@pet",
+          1.6
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "wearing mask + gloves + cap: inject (pet)",
+      "action": "inject",
+      "kind": "variant",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "inject",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "syringe",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "wearing mask: explain",
+      "action": "explain",
+      "kind": "variant",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        [
+          "explain",
+          "Đeo khẩu trang khi chăm sóc thú ốm nhé.",
+          2.4
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "inject (pet)",
+      "action": "inject",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "inject",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "syringe",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "sitDown → carry → explain (pet on the lap)",
+      "action": "sitDown",
+      "kind": "variant",
+      "group": "Ngồi / đứng dậy",
+      "thumbnail": null,
+      "steps": [
+        "sitDown",
+        [
+          "carry",
+          "@pet"
+        ],
+        [
+          "explain",
+          "Bé ngoan lắm, chờ chút nhé.",
+          2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "carry → putDown (pet)",
+      "action": "carry",
+      "kind": "variant",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "carry",
+          "@pet"
+        ],
+        "nod",
+        "putDown"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "examine ears (pet)",
+      "action": "examine",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "examine",
+          "@pet",
+          "ears"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "examine teeth (pet)",
+      "action": "examine",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "examine",
+          "@pet",
+          "teeth"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "giveTreat (pet)",
+      "action": "giveTreat",
+      "kind": "alias",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "giveTreat",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "giveTreat pill (pet)",
+      "action": "giveTreat",
+      "kind": "alias",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "giveTreat",
+          "@pet",
+          {
+            "kind": "pill"
+          }
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "weigh (pet on a scale)",
+      "action": "weigh",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "weigh",
+          "@pet",
+          "@scale"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "takeTemp (pet)",
+      "action": "takeTemp",
+      "kind": "alias",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "takeTemp",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "givePill (pet)",
+      "action": "givePill",
+      "kind": "alias",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "givePill",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "clipNails (pet)",
+      "action": "clipNails",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "clipNails",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "eyeDrops (pet)",
+      "action": "eyeDrops",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "eyeDrops",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "cleanEars (pet)",
+      "action": "cleanEars",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "cleanEars",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "scanChip (pet)",
+      "action": "scanChip",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "scanChip",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "offerHand (pet)",
+      "action": "offerHand",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "offerHand",
+          "@pet",
+          1.6
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "carry → offerCheek (pet)",
+      "action": "carry",
+      "kind": "variant",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "carry",
+          "@pet"
+        ],
+        [
+          "offerCheek",
+          1.6
+        ],
+        "putDown"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "brush (pet)",
+      "action": "brush",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "brush",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "kneel → stroke → standUp (pet)",
+      "action": "kneel",
+      "kind": "variant",
+      "group": "Ngồi / đứng dậy",
+      "thumbnail": null,
+      "steps": [
+        "kneel",
+        [
+          "stroke",
+          "@pet"
+        ],
+        "standUp"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "kneel (hold)",
+      "action": "kneel",
+      "kind": "alias",
+      "group": "Ngồi / đứng dậy",
+      "thumbnail": null,
+      "steps": [
+        "kneel",
+        [
+          "idle",
+          1.2
+        ],
+        "standUp"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "throwBall",
+      "action": "throwBall",
+      "kind": "action",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "throwBall",
+          "right",
+          300
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "leash → nod → unleash (pet)",
+      "action": "leash",
+      "kind": "variant",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "leash",
+          "@pet"
+        ],
+        "nod",
+        "unleash"
+      ],
+      "stance": ".runtime-default",
+      "prop": "leash",
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "bandage (pet)",
+      "action": "bandage",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "bandage",
+          "@pet"
+        ],
+        "nod"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.56,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "kneel → bandage → standUp (pet)",
+      "action": "kneel",
+      "kind": "variant",
+      "group": "Ngồi / đứng dậy",
+      "thumbnail": null,
+      "steps": [
+        "kneel",
+        [
+          "bandage",
+          "@pet"
+        ],
+        "standUp"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "putCone (pet)",
+      "action": "putCone",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "putCone",
+          "@pet"
+        ],
+        "nod"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.56,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "readChart",
+      "action": "readChart",
+      "kind": "action",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        [
+          "readChart",
+          2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "clipboard",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "showXray",
+      "action": "showXray",
+      "kind": "action",
+      "group": "Chỉ / giải thích",
+      "thumbnail": null,
+      "steps": [
+        [
+          "showXray",
+          {
+            "x": 385,
+            "y": 150
+          },
+          1.6
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "restrain (pet)",
+      "action": "restrain",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "restrain",
+          "@pet",
+          2.4
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "washHands",
+      "action": "washHands",
+      "kind": "action",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "washHands",
+          2
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "putOnGloves",
+      "action": "putOnGloves",
+      "kind": "action",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        "putOnGloves"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "putOnGloves → nod → takeOffGloves",
+      "action": "putOnGloves",
+      "kind": "variant",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        "putOnGloves",
+        "nod",
+        "takeOffGloves"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.74,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "combo greetCustomer",
+      "action": "greetCustomer",
+      "kind": "combo",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        "greetCustomer"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "combo goodNews",
+      "action": "goodNews",
+      "kind": "combo",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        "goodNews"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "combo badNews",
+      "action": "badNews",
+      "kind": "combo",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        "badNews"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "combo waitingImpatient",
+      "action": "waitingImpatient",
+      "kind": "combo",
+      "group": "Vẫy / chào",
+      "thumbnail": null,
+      "steps": [
+        "waitingImpatient"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "combo fullCheckup (pet)",
+      "action": "fullCheckup",
+      "kind": "combo",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "fullCheckup",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "clipboard",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "combo vaccinationVisit (pet on a scale)",
+      "action": "vaccinationVisit",
+      "kind": "combo",
+      "group": "Ngồi / đứng dậy",
+      "thumbnail": null,
+      "steps": [
+        [
+          "vaccinationVisit",
+          "@pet",
+          "@scale"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "syringe",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "combo groomingSession (pet)",
+      "action": "groomingSession",
+      "kind": "combo",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "groomingSession",
+          "@pet"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "combo prepForExam",
+      "action": "prepForExam",
+      "kind": "combo",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        "prepForExam"
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "combo celebrateWithKid (child)",
+      "action": "celebrateWithKid",
+      "kind": "combo",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "celebrateWithKid",
+          "@person"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "combo farewellOwner (person)",
+      "action": "farewellOwner",
+      "kind": "combo",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "farewellOwner",
+          "@person"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "bag",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "highFive (person)",
+      "action": "highFive",
+      "kind": "alias",
+      "group": "Vẫy / chào",
+      "thumbnail": null,
+      "steps": [
+        [
+          "highFive",
+          "@person"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "highFive (child)",
+      "action": "highFive",
+      "kind": "alias",
+      "group": "Vẫy / chào",
+      "thumbnail": null,
+      "steps": [
+        [
+          "highFive",
+          "@person"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "hug (person)",
+      "action": "hug",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "hug",
+          "@person"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "hug (child)",
+      "action": "hug",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "hug",
+          "@person"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "patShoulder (person)",
+      "action": "patShoulder",
+      "kind": "alias",
+      "group": "Khác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "patShoulder",
+          "@person"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "whisper (person)",
+      "action": "whisper",
+      "kind": "alias",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        [
+          "whisper",
+          "@person"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "whisper (child)",
+      "action": "whisper",
+      "kind": "alias",
+      "group": "Trò chuyện",
+      "thumbnail": null,
+      "steps": [
+        [
+          "whisper",
+          "@person"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": null,
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    },
+    {
+      "id": "handOverBag (person)",
+      "action": "handOverBag",
+      "kind": "alias",
+      "group": "Đạo cụ / tương tác",
+      "thumbnail": null,
+      "steps": [
+        [
+          "handOverBag",
+          "@person"
+        ]
+      ],
+      "stance": ".runtime-default",
+      "prop": "bag",
+      "durationHint": 1.38,
+      "version": 1,
+      "license": "MIT (upstream runtime, character-skill-build 0.81.0)",
+      "reviewStatus": "pending-runtime-check"
+    }
+  ],
+  "expressions": [
+    {
+      "id": "happy",
+      "name": "Vui",
+      "group": "Cảm xúc",
+      "reviewStatus": "runtime-supported",
+      "version": 1
+    },
+    {
+      "id": "sad",
+      "name": "Buồn",
+      "group": "Cảm xúc",
+      "reviewStatus": "runtime-supported",
+      "version": 1
+    },
+    {
+      "id": "surprised",
+      "name": "Bất ngờ",
+      "group": "Cảm xúc",
+      "reviewStatus": "runtime-supported",
+      "version": 1
+    },
+    {
+      "id": "angry",
+      "name": "Tức giận",
+      "group": "Cảm xúc",
+      "reviewStatus": "runtime-supported",
+      "version": 1
+    },
+    {
+      "id": "thinking",
+      "name": "Suy nghĩ",
+      "group": "Cảm xúc",
+      "reviewStatus": "runtime-supported",
+      "version": 1
+    },
+    {
+      "id": "laughing",
+      "name": "Cười",
+      "group": "Cảm xúc",
+      "reviewStatus": "runtime-supported",
+      "version": 1
+    },
+    {
+      "id": "worried",
+      "name": "Lo lắng",
+      "group": "Cảm xúc",
+      "reviewStatus": "runtime-supported",
+      "version": 1
+    },
+    {
+      "id": "confused",
+      "name": "Bối rối",
+      "group": "Cảm xúc",
+      "reviewStatus": "runtime-supported",
+      "version": 1
+    },
+    {
+      "id": "tired",
+      "name": "Mệt",
+      "group": "Cảm xúc",
+      "reviewStatus": "runtime-supported",
+      "version": 1
+    },
+    {
+      "id": "crying",
+      "name": "Khóc",
+      "group": "Cảm xúc",
+      "reviewStatus": "runtime-supported",
+      "version": 1
+    },
+    {
+      "id": "embarrassed",
+      "name": "Ngại",
+      "group": "Cảm xúc",
+      "reviewStatus": "runtime-supported",
+      "version": 1
+    },
+    {
+      "id": "sleepy",
+      "name": "Buồn ngủ",
+      "group": "Cảm xúc",
+      "reviewStatus": "runtime-supported",
+      "version": 1
+    }
+  ],
+  "combos": [
+    "greetCustomer",
+    "fullCheckup",
+    "vaccinationVisit",
+    "goodNews",
+    "badNews",
+    "waitingImpatient",
+    "dischargePet",
+    "groomingSession",
+    "prepForExam",
+    "assistedVaccination",
+    "checkoutCounter",
+    "farewellOwner",
+    "celebrateWithKid",
+    "happyDog",
+    "cozyCat",
+    "happyBunny"
+  ]
+}

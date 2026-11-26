@@ -2360,5 +2360,23 @@
   "explanation": {
     "galleryImage": "evidence/character-gallery.png (Milestone 0/1) chỉ chụp 7 con thú do khung nhìn/crop của tools/gallery.html; runtime list() trả về 12 loài.",
     "kinds": "action = một động tác đơn trong personActions; combo = chuỗi có tên trong combos; alias = cùng động tác với nhãn ngữ cảnh; variant = nhiều bước/đạo cụ/kiểu ngồi → xem steps."
+  },
+  "sceneStudio": {
+    "version": 1,
+    "sceneLibrary": "scene-library.json",
+    "backgrounds": "backgrounds/index.json",
+    "sceneIds": [
+      "m3-family-story",
+      "m3-vertical-story"
+    ],
+    "counts": {
+      "props": 17,
+      "heldProps": 10,
+      "actions": 157,
+      "expressions": 12,
+      "combos": 16,
+      "backgrounds": 5
+    },
+    "note": "Milestone 3 cross-reference generated from the unchanged runtime catalog; Scene Studio reads scene-library.json, not a new rig inventory."
   }
 }

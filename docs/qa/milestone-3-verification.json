@@ -1,0 +1,209 @@
+{
+  "milestone": 3,
+  "generatedAt": "2026-11-26",
+  "repository": "D:/AI-Motion-Studio-V2",
+  "platform": {
+    "upstream": "character-skill-build@f7f3512ea5a5b0d2e69469c90ca387e684803a1d",
+    "runtime": "0.81.0",
+    "hyperframes": "0.9.52",
+    "gsap": "3.15.1 (local)",
+    "m1Handoff": "ef4246f",
+    "m2Implementation": "a1789a7",
+    "m2Docs": "fde2834",
+    "m3Implementation": "<M3_COMMIT>"
+  },
+  "statuses": {
+    "TECHNICAL_STATUS": "PASS",
+    "CHARACTER_REGRESSION_STATUS": "PASS",
+    "BACKGROUND_LIBRARY_STATUS": "PARTIAL",
+    "PROP_LIBRARY_STATUS": "PARTIAL",
+    "ACTION_STUDIO_STATUS": "PASS",
+    "SCENE_EDITOR_STATUS": "PASS",
+    "TIMELINE_STATUS": "PASS",
+    "CAMERA_STATUS": "PARTIAL",
+    "SCENE_JSON_STATUS": "PASS",
+    "PROJECT_PERSISTENCE_STATUS": "PASS",
+    "RENDER_STATUS": "PASS",
+    "OFFLINE_STATUS": "PASS",
+    "VISUAL_REVIEW_STATUS": "PARTIAL",
+    "USER_ACCEPTANCE_STATUS": "PARTIAL"
+  },
+  "overallStatus": "PARTIAL",
+  "overallNote": "Kỹ thuật/build/render/offline PASS; thẩm mỹ và nghiệm thu người dùng vẫn chờ duyệt trực tiếp. Không tự xem ảnh/video trong quá trình kiểm chứng.",
+  "builds": [
+    {
+      "scene": "m3-family-story",
+      "sceneFile": "v2/scenes/m3-family-story.json",
+      "projectFile": "v2/data/scenes/m3-family-story.project.json",
+      "orientation": "landscape",
+      "size": "1920x1080",
+      "durationSeconds": 27.6,
+      "buildOk": true,
+      "indexSha256": "208fd6f57e0068a7b581709626a0d89dba79697058cb33256d92a498a9c7eb2d",
+      "characters": ["mother", "u_character_15f55ff6"],
+      "turns": 7,
+      "shots": ["wide", "full", "chest"],
+      "snapshotInjected": true
+    },
+    {
+      "scene": "m3-vertical-story",
+      "sceneFile": "v2/scenes/m3-vertical-story.json",
+      "projectFile": "v2/data/scenes/m3-vertical-story.project.json",
+      "orientation": "vertical",
+      "size": "1080x1920",
+      "durationSeconds": 14.4,
+      "buildOk": true,
+      "indexSha256": "438f53ffaa4d1896185abad401b7b8412328138e2ccd6aa8f4cf4c111ceb54e7",
+      "characters": ["mother", "u_character_15f55ff6"],
+      "turns": 3,
+      "shots": ["wide", "full", "chest"],
+      "snapshotInjected": true
+    },
+    {
+      "scene": "m3-camera-test",
+      "sceneFile": "v2/scenes/m3-camera-test.json",
+      "purpose": "QA compiler-only cho 3D set.view pan/zoom; không phải video nghiệm thu",
+      "durationSeconds": 16.2,
+      "buildOk": true,
+      "warnings": [],
+      "indexSha256": "d8b3369441fd740c1aca8cccea38fb1b525a4896f5d0a94a9887b9c1d7cd0c0c"
+    }
+  ],
+  "render": {
+    "mode": "UI POST /api/v2/render → worker cmd.exe → npx --offline hyperframes@0.9.52 render --fps 30 --strict",
+    "timeoutSeconds": 900,
+    "jobs": [
+      {
+        "id": "9adf69518e9b",
+        "scene": "m3-family-story",
+        "status": "done",
+        "seconds": 95.13,
+        "output": "v2/output/m3-family-story.mp4",
+        "log": "v2/render/jobs/9adf69518e9b.log",
+        "frames": 828
+      },
+      {
+        "id": "ca434c140b32",
+        "scene": "m3-vertical-story",
+        "status": "done",
+        "seconds": 41.93,
+        "output": "v2/output/m3-vertical-story.mp4",
+        "log": "v2/render/jobs/ca434c140b32.log",
+        "frames": 432
+      },
+      {
+        "id": "969d69012a41",
+        "scene": "m3-family-story",
+        "status": "error",
+        "reason": "cmd /c với danh sách đối số cắt nhầm dấu ngoặc của env-v2.bat",
+        "resolution": "render_worker đổi sang shell=True với chuỗi lệnh; Job 9adf69518e9b chạy lại thành công"
+      }
+    ],
+    "ffprobe": [
+      {
+        "file": "evidence/m3-family-story.mp4",
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "fps": "30/1",
+        "frames": 828,
+        "durationSeconds": 27.6,
+        "bytes": 6063457,
+        "sha256": "7402C072B6C5DF0FA946F67ADDD09ACEE8A29FD0E36337752ECF26099F191F38"
+      },
+      {
+        "file": "evidence/m3-vertical-story.mp4",
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": "30/1",
+        "frames": 432,
+        "durationSeconds": 14.4,
+        "bytes": 3088537,
+        "sha256": "824C8DBBE798ABFFCF95BA7E919C96BFA8531D71D32695CB46269BEF245D1520"
+      }
+    ],
+    "frameHashesDistinct": {
+      "m3-family-story": ["B179D283284B7C70", "B37CE145E0AB913E", "D13FA50CF2E81AB4", "B29DED416DABD6FD", "7D1B008B8C772AB2"],
+      "m3-vertical-story": ["75AD0CE763FE4E68", "FD7251FEFE8E2CF0", "C49FD2B8B6E7341D", "A8452A4D8B042903", "6682C0DFA5439462"]
+    },
+    "cancelEndpoint": "implemented and wired, but not exercised during the two successful acceptance renders"
+  },
+  "libraries": {
+    "backgrounds": {
+      "count": 5,
+      "ids": ["living-room", "kitchen", "yard", "street", "village"],
+      "verticalVariant": "yard-vertical.svg",
+      "reviewStatus": "pending-visual for all items",
+      "importTest": {
+        "validSvg": "201, metadata written, image uploads/test_import_bg.svg, reviewStatus pending-visual",
+        "scriptSvgRejected": "400 SVG contains script, external URL or foreignObject — refused",
+        "badPngRejected": "400 PNG signature mismatch",
+        "cleanup": "test index entry and uploaded file removed; original index restored"
+      }
+    },
+    "props": {
+      "count": 17,
+      "held": 10,
+      "thumbnails": 27,
+      "missingThumbnails": 0,
+      "interactionVerifiedCount": 0,
+      "note": "Không tuyên bố tương tác runtime cho prop chưa test; metadata anchors/compatible/license/review hiển thị trong UI."
+    },
+    "actions": {
+      "total": 157,
+      "kinds": { "action": 68, "alias": 58, "variant": 21, "combo": 10 },
+      "moods": 12,
+      "combos": 16,
+      "speedLimits": { "min": 0.5, "max": 2.0, "meaning": "hệ số nhân độ dài step/thoại, không đổi GSAP runtime" }
+    }
+  },
+  "uiFunctionalChecks": [
+    { "check": "save", "result": "POST /scenes ok; dirty=false" },
+    { "check": "add action to turn", "result": "turns 7 → 8 with walk; dirty=true" },
+    { "check": "undo / redo / undo", "result": "turns 8 → 7 → 8 → 7" },
+    { "check": "open scene", "result": "m3-family-story reopened, dirty=false, 7 turns" },
+    { "check": "speed clamp", "result": "0.1 → 0.5, 9 → 2.0, reset 1.0" },
+    { "check": "expression on range", "result": "new scene script moods ['surprised','happy']" },
+    { "check": "importData without persist", "result": "m3-import-test loaded, 2 turns, no file written" },
+    { "check": "export", "result": "two downloads: m3-import-test.scene.json and m3-import-test.project.json" },
+    { "check": "render modal", "result": "open with output v2/output/m3-family-story.mp4 and 27.6s @ 1920x1080 summary; close OK" },
+    { "check": "invalid asset validation", "result": "save rejected: characters[0].id: unknown character asset 'not_a_real_character'" },
+    { "check": "expression preview", "result": "exprPreview contains SVG, no page error" },
+    { "check": "transport", "result": "Play → playing=true, Pause → stopped, Stop → playhead=0" },
+    { "check": "timeline seek", "result": "seek(5.4) returned true; iframe timeline duration 26.96s vs compiled 27.6s (tail padding)" }
+  ],
+  "offline": {
+    "m2": "7/7 PASS, 0 external requests, 0 page errors (docs/qa/m2-offline-results.json, restored unchanged after rerun)",
+    "m3": "4/4 PASS, 0 external requests, 0 page errors (docs/qa/m3-offline-results.json)",
+    "pages": ["m3-scene-studio", "m3-family-composition", "m3-vertical-composition", "m3-camera-composition"],
+    "dnsPolicy": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"
+  },
+  "regression": {
+    "runtimeUnchanged": true,
+    "m2RoutesUnchanged": true,
+    "m2PagesOfflinePass": true,
+    "storageSeparation": "Scene JSON under v2/scenes; project metadata and snapshots under v2/data/scenes; library edits do not rewrite old scene snapshots",
+    "checkSceneScript": "tools/check_scene.py was started with a 240s cap, did not finish on Windows; child sh/serve/chrome processes were terminated. Recorded PARTIAL, not used as M3 evidence."
+  },
+  "evidence": {
+    "manifest": "evidence/MANIFEST.txt",
+    "files": [
+      { "name": "m3-scene-studio.png", "sha256": "0D7DF0DE0C2D4D9CDA868354472CDE92AB4A69A39C02D02C95B4FBD7822B2D60" },
+      { "name": "m3-background-library.png", "sha256": "4EBC7095AA16179A200FFAD71E700521890457E659B23C132AACED3DA7BC886C" },
+      { "name": "m3-prop-library.png", "sha256": "AC82C270D04B9B65E4B5B727C94A23A0DBCFEB5CD5F935462E2C26455EC86A0F" },
+      { "name": "m3-action-studio.png", "sha256": "955C89F85D7AD57B9AF040D44C555A09C6728A1D25BC10ECD66ABBDB4F7A8356" },
+      { "name": "m3-timeline.png", "sha256": "E11ADA2C7E8825BD49C01E71E879337A6A8D9736449C282D411932E5874BB769" },
+      { "name": "m3-story-contact-sheet.png", "sha256": "987CDF1EAFACD9B059A858285E8E8F2FFE2249662AAD2E2661BF00AAAC097144" },
+      { "name": "m3-family-story.mp4", "sha256": "7402C072B6C5DF0FA946F67ADDD09ACEE8A29FD0E36337752ECF26099F191F38" },
+      { "name": "m3-vertical-story.mp4", "sha256": "824C8DBBE798ABFFCF95BA7E919C96BFA8531D71D32695CB46269BEF245D1520" },
+      { "name": "m3-family-story.scene.json", "sha256": "34A5DC5382F54951802340849E8EA59DB635B915F8CF3C5DACF9858CC97833A6" },
+      { "name": "m3-vertical-story.scene.json", "sha256": "9C13E7127E94746DD6A5DDE34AA59A2B99FF3A065C2BBD44D6FEF21EED180709" }
+    ]
+  },
+  "visualReview": {
+    "agentViewedImagesOrVideos": false,
+    "technicalMethodsUsed": ["ffprobe", "SHA256", "Chrome console/network logs", "frame extraction and distinct frame hashes", "HyperFrames render logs"],
+    "reasonForPartial": "Người dùng cần tự duyệt ảnh/video để đánh giá bố cục, màu sắc, chuyển động, safe area dọc và cảm xúc."
+  }
+}

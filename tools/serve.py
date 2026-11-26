@@ -12,9 +12,10 @@ Khác `python3 -m http.server` ở hai điểm, cả hai đều từng gây lỗ
 
 Milestone 2 bổ sung API JSON filesystem cho dữ liệu nhân vật V2. Mọi ghi đều
 qua atomic replace, ID/đường dẫn bị kiểm soát chặt, và không đọc/thực thi JS.
+Milestone 3 thêm API Scene/Background/Render job; route Milestone 2 giữ nguyên.
 Chỉ nghe trên 127.0.0.1.
 """
-import base64, functools, glob, http.server, json, os, re, shutil, subprocess, sys, threading, urllib.parse
+import base64, functools, glob, http.server, json, os, re, shutil, subprocess, sys, threading, time, urllib.parse
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -27,9 +28,19 @@ V2_TRASH = os.path.join(V2_DATA, 'trash')
 V2_THUMBS = os.path.join(V2_DATA, 'thumbs')
 V2_PRESETS = os.path.join(GOC, 'v2', 'data', 'presets')
 CONFIGS = os.path.join(GOC, 'configs')
+# Milestone 3 — dữ liệu người dùng tách khỏi upstream; mọi đường dẫn đều nằm trong GOC.
+V2_SCENES = os.path.join(GOC, 'v2', 'data', 'scenes')
+V2_BACKGROUNDS = os.path.join(GOC, 'v2', 'data', 'backgrounds')
+V2_UPLOADS = os.path.join(V2_BACKGROUNDS, 'uploads')
+V2_COMPOSITIONS = os.path.join(GOC, 'v2', 'scenes')
+V2_OUTPUT = os.path.join(GOC, 'v2', 'output')
+V2_JOBS = os.path.join(GOC, 'v2', 'render', 'jobs')
 ID_RE = re.compile(r'^[a-z][a-z0-9_]{0,63}$')
+SCENE_ID_RE = re.compile(r'^[a-z][a-z0-9_-]{0,63}$')
 HEX_RE = re.compile(r'^#(?:[0-9a-f]{3}|[0-9a-f]{6})$', re.I)
 LOCK = threading.Lock()
+JOBS = {}
+RENDER_TIMEOUT = 900
 
 COLOR_KEYS = {'skin', 'skinShadow', 'hair', 'hairHighlight', 'top', 'topShadow', 'trousers', 'shoes', 'iris', 'lips',
               'cheeks', 'accent', 'outline', 'lineStroke', 'brows', 'mouthInside', 'tongue', 'teeth', 'hat', 'hatHighlight',
@@ -206,6 +217,223 @@ def rebuild_runtime():
     return True, ''
 
 
+# ────────────────────────── Milestone 3: Scene / Render ──────────────────────────
+
+def scene_tool():
+    module_dir = os.path.dirname(os.path.abspath(__file__))
+    if module_dir not in sys.path:
+        sys.path.insert(0, module_dir)
+    import v2_scene_build
+    return v2_scene_build
+
+
+def project_path(ident):
+    return os.path.join(V2_SCENES, ident + '.project.json')
+
+
+def scene_path(ident):
+    return os.path.join(V2_COMPOSITIONS, ident + '.json')
+
+
+def composition_path(ident):
+    return os.path.join(V2_COMPOSITIONS, ident)
+
+
+def read_project(ident):
+    return read_json(project_path(ident))
+
+
+def save_project(payload):
+    """Trả (project, error). Ghi scene JSON và project meta cùng lúc, atomic."""
+    if not isinstance(payload, dict):
+        return None, 'project must be an object'
+    ident = payload.get('id')
+    if not isinstance(ident, str) or not SCENE_ID_RE.fullmatch(ident):
+        return None, 'id: use lowercase letters, digits, underscore or hyphen'
+    scene = payload.get('scene')
+    snapshots = payload.get('snapshots') or {}
+    if not isinstance(snapshots, dict):
+        return None, 'snapshots must be an object'
+    problems, info = scene_tool().validate(scene, V2_COMPOSITIONS, snapshots)
+    if problems:
+        return None, '; '.join(problems[:12])
+    name = payload.get('name') or ident
+    if not isinstance(name, str) or not name.strip() or len(name) > 120:
+        return None, 'name: required, at most 120 characters'
+    old = read_project(ident) or {}
+    project = {
+        'id': ident, 'name': name.strip(),
+        'version': int(old.get('version') or 0) + 1,
+        'updatedAt': __import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(timespec='seconds'),
+        'sceneFile': f'v2/scenes/{ident}.json', 'scene': scene, 'snapshots': snapshots,
+        'ui': payload.get('ui') if isinstance(payload.get('ui'), dict) else (old.get('ui') or {}),
+    }
+    with LOCK:
+        atomic_write(scene_path(ident), json.dumps(scene, ensure_ascii=False, indent=2) + '\n')
+        atomic_write(project_path(ident), json.dumps(project, ensure_ascii=False, indent=2) + '\n')
+    return project, None
+
+
+def job_path(job_id):
+    return os.path.join(V2_JOBS, job_id + '.json')
+
+
+def write_job(job):
+    with LOCK:
+        atomic_write(job_path(job['id']), json.dumps(job, ensure_ascii=False, indent=2) + '\n')
+    JOBS[job['id']] = job
+
+
+def job_of(job_id):
+    if not isinstance(job_id, str) or not re.fullmatch(r'[a-z0-9]{1,24}', job_id):
+        return None
+    return JOBS.get(job_id) or read_json(job_path(job_id))
+
+
+def stop_process(job_id):
+    with LOCK:
+        proc = getattr(stop_process, 'procs', {}).pop(job_id, None)
+    if proc is None or proc.poll() is not None:
+        return
+    try:
+        if os.name == 'nt':
+            subprocess.run(['taskkill', '/PID', str(proc.pid), '/T', '/F'], capture_output=True, timeout=20)
+        else:
+            proc.terminate()
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
+def render_worker(job_id, ident, out_abs):
+    job = job_of(job_id) or {'id': job_id}
+    log_file = os.path.join(V2_JOBS, job_id + '.log')
+    os.makedirs(V2_JOBS, exist_ok=True)
+    env_bat = os.path.join(GOC, 'env-v2.bat')
+    comp = os.path.relpath(composition_path(ident), GOC).replace(os.sep, '/')
+    out = os.path.relpath(out_abs, GOC).replace(os.sep, '/')
+    if os.name == 'nt':
+        # shell=True cho cmd.exe tự xử lý dấu ngoặc kép; truyền ["cmd", "/c", script] qua
+        # CreateProcess làm cmd cắt nhầm ngoặc của env-v2.bat và job báo lỗi ngay ở 5%.
+        command = (f'call "{env_bat}" && cd /d "{GOC}" && '
+                   f'call npx.cmd --offline hyperframes@0.9.52 render "{comp}" -o "{out}" --fps 30 --strict')
+    else:
+        command = f'npx --offline hyperframes@0.9.52 render "{comp}" -o "{out}" --fps 30 --strict'
+    os.makedirs(os.path.dirname(out_abs), exist_ok=True)
+    started = time.time()
+    job.update({'status': 'running', 'progress': 5, 'startedAt': started, 'command': command})
+    write_job(job)
+    try:
+        proc = subprocess.Popen(command, cwd=GOC, shell=(os.name == 'nt'), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                text=True, encoding='utf-8', errors='replace', bufsize=1)
+        with LOCK:
+            getattr(stop_process, 'procs', {})[job_id] = proc
+        tail = []
+        with open(log_file, 'w', encoding='utf-8') as handle:
+            for line in proc.stdout:
+                handle.write(line)
+                tail.append(line.rstrip())
+                if len(tail) > 24: tail.pop(0)
+                progress = re.search(r'@hf-progress.*?"pct"\s*:\s*(\d+)', line)
+                capture = re.search(r'Capturing frame (\d+)/(\d+)', line)
+                if progress:
+                    job['progress'] = max(int(job.get('progress') or 0), min(100, int(progress.group(1))))
+                elif capture:
+                    job['progress'] = 25 + round(60 * int(capture.group(1)) / max(1, int(capture.group(2))))
+                job['logTail'] = tail
+                if (time.time() - started) > RENDER_TIMEOUT or job.get('cancelRequested'):
+                    job['status'] = 'timeout' if (time.time() - started) > RENDER_TIMEOUT else 'cancelled'
+                    stop_process(job_id)
+                    break
+            else:
+                job['returnCode'] = proc.wait(timeout=60)
+        if not job.get('cancelRequested') and job.get('status') == 'running':
+            job['status'] = 'done' if job.get('returnCode') == 0 and os.path.isfile(out_abs) else 'error'
+            job['progress'] = 100 if job['status'] == 'done' else job.get('progress', 0)
+    except (OSError, subprocess.TimeoutExpired, ValueError) as error:
+        job['status'], job['error'] = 'error', str(error)[:600]
+    finally:
+        stop_process(job_id)
+        job['finishedAt'] = time.time()
+        job['seconds'] = round(job['finishedAt'] - (job.get('startedAt') or job['finishedAt']), 2)
+        job['output'] = os.path.relpath(out_abs, GOC).replace(os.sep, '/')
+        job['log'] = os.path.relpath(log_file, GOC).replace(os.sep, '/')
+        write_job(job)
+
+
+def start_render(ident, output_rel=None):
+    project = read_project(ident)
+    if project is None:
+        return None, 'scene project not found'
+    if not os.path.isfile(os.path.join(composition_path(ident), 'index.html')):
+        return None, 'composition not compiled — call /build first'
+    ident_job = __import__('secrets').token_hex(6)
+    output_rel = output_rel or f'v2/output/{ident}.mp4'
+    output_rel = output_rel.replace('\\', '/').strip('/')
+    if not output_rel.startswith('v2/output/') or not output_rel.endswith('.mp4') or '..' in output_rel:
+        return None, 'output must be v2/output/<name>.mp4'
+    out_abs = os.path.abspath(os.path.join(GOC, output_rel))
+    job = {'id': ident_job, 'scene': ident, 'status': 'queued', 'progress': 0,
+           'output': output_rel, 'cancelRequested': False, 'logTail': []}
+    write_job(job)
+    threading.Thread(target=render_worker, args=(ident_job, ident, out_abs), daemon=True).start()
+    return job, None
+
+
+def import_background(payload):
+    """Chỉ nhận data URL PNG/JPG/SVG; SVG bị chặn script/URL ngoài."""
+    if not isinstance(payload, dict):
+        return None, 'payload must be an object'
+    ident = payload.get('id')
+    if not isinstance(ident, str) or not ID_RE.fullmatch(ident):
+        return None, 'id: use lowercase letters, digits and underscore'
+    data = str(payload.get('dataUrl') or '')
+    match = re.fullmatch(r'data:(image/(?:png|jpeg|svg\+xml));base64,(.+)', data, re.S)
+    if not match:
+        return None, 'dataUrl: only base64 PNG, JPG or SVG is accepted'
+    mime, encoded = match.groups()
+    try:
+        raw = base64.b64decode(encoded, validate=True)
+    except (ValueError, base64.binascii.Error):
+        return None, 'dataUrl: invalid base64'
+    if not 100 < len(raw) < 8_000_000:
+        return None, 'image must be between 100 bytes and 8 MB'
+    ext = {'image/png': '.png', 'image/jpeg': '.jpg', 'image/svg+xml': '.svg'}[mime]
+    if ext == '.png' and not raw.startswith(b'\x89PNG\r\n\x1a\n'):
+        return None, 'PNG signature mismatch'
+    if ext == '.jpg' and not raw.startswith(b'\xff\xd8\xff'):
+        return None, 'JPEG signature mismatch'
+    if ext == '.svg':
+        text = raw.decode('utf-8', errors='strict')
+        lowered = text.lower()
+        if ('<script' in lowered or 'javascript:' in lowered or 'foreignobject' in lowered
+                or re.search(r'\b(?:href|src)\s*=\s*["\']https?://', lowered)):
+            return None, 'SVG contains script, external URL or foreignObject — refused'
+    os.makedirs(V2_UPLOADS, exist_ok=True)
+    file_name = ident + ext
+    atomic_write_bytes(os.path.join(V2_UPLOADS, file_name), raw)
+    index_file = os.path.join(V2_BACKGROUNDS, 'index.json')
+    index = read_json(index_file, {'_about': '', 'version': 1, 'acceptedImport': [], 'items': []}) or {}
+    items = index.setdefault('items', [])
+    item = next((row for row in items if row.get('id') == ident), None)
+    if item is None:
+        item = {'id': ident}
+        items.append(item)
+    item.update({
+        'name': str(payload.get('name') or ident)[:80],
+        'group': str(payload.get('group') or 'Nhập từ máy'),
+        'image': 'uploads/' + file_name, 'thumbnail': 'uploads/' + file_name,
+        'width': payload.get('width') or 1920, 'height': payload.get('height') or 1080,
+        'aspectRatio': payload.get('aspectRatio') or '16:9',
+        'floorLine': payload.get('floorLine'),
+        'safeArea': payload.get('safeArea') or {'x': 0, 'y': 0, 'width': 1920, 'height': 1080},
+        'layers': payload.get('layers') or [{'name': 'imported', 'z': 0, 'note': 'Single image layer'}],
+        'source': 'Imported by user via Scene Studio', 'license': 'User-provided asset — verify before distribution',
+        'version': int(item.get('version') or 0) + 1, 'reviewStatus': 'pending-visual',
+    })
+    atomic_write(index_file, json.dumps(index, ensure_ascii=False, indent=2) + '\n')
+    return item, None
+
+
 class H(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
@@ -260,6 +488,41 @@ class H(http.server.SimpleHTTPRequestHandler):
                 return self._tra(404, {'error': 'not found'})
             record['liveConfig'] = read_json(os.path.join(CONFIGS, ident + '.json'), {})
             return self._tra(200, record)
+        # ── Milestone 3 ──
+        if path == '/api/v2/scenes':
+            items = []
+            for file in sorted(glob.glob(os.path.join(V2_SCENES, '*.project.json'))):
+                project = read_json(file, {}) or {}
+                ident = project.get('id')
+                build = read_json(os.path.join(V2_COMPOSITIONS, ident or '', 'build.json'), {}) if ident else {}
+                timings = read_json(os.path.join(V2_COMPOSITIONS, ident or '', 'timings.json'), {}) if ident else {}
+                output = f'v2/output/{ident}.mp4' if ident else ''
+                items.append({k: project.get(k) for k in ('id', 'name', 'version', 'updatedAt', 'sceneFile')} | {
+                    'built': bool(build.get('ok')), 'duration': timings.get('duration'),
+                    'rendered': os.path.isfile(os.path.join(GOC, output)) if ident else False})
+            return self._tra(200, {'scenes': items})
+        m = re.fullmatch(r'/api/v2/scenes/([a-z][a-z0-9_-]{0,63})', path)
+        if m:
+            ident = m.group(1)
+            project = read_project(ident)
+            if project is None:
+                return self._tra(404, {'error': 'not found'})
+            result = dict(project)
+            result['scene'] = read_json(scene_path(ident), project.get('scene'))
+            result['build'] = read_json(os.path.join(composition_path(ident), 'build.json'))
+            return self._tra(200, result)
+        if path == '/api/v2/render':
+            items = []
+            for file in sorted(glob.glob(os.path.join(V2_JOBS, '*.json'))):
+                job = read_json(file, {}) or {}
+                items.append({k: job.get(k) for k in ('id', 'scene', 'status', 'progress', 'output', 'seconds', 'error')})
+            return self._tra(200, {'jobs': items})
+        m = re.fullmatch(r'/api/v2/render/([a-z0-9]{1,24})', path)
+        if m:
+            job = job_of(m.group(1))
+            if job is None:
+                return self._tra(404, {'error': 'not found'})
+            return self._tra(200, job)
         return super().do_GET()
 
     def _create(self):
@@ -367,8 +630,82 @@ class H(http.server.SimpleHTTPRequestHandler):
         atomic_write_bytes(os.path.join(V2_THUMBS, ident + '.png'), raw)
         return self._tra(200, {'status': 'ok'})
 
+    def _save_scene(self):
+        try:
+            payload = self._body(12_000_000)
+        except (ValueError, UnicodeDecodeError) as error:
+            return self._tra(400, {'error': str(error)})
+        project, error = save_project(payload)
+        if error:
+            return self._tra(400, {'error': error})
+        return self._tra(200, {'status': 'ok', 'id': project['id'], 'version': project['version']})
+
+    def _build_scene(self, ident):
+        project = read_project(ident)
+        try:
+            payload = self._body(12_000_000)
+        except (ValueError, UnicodeDecodeError):
+            payload = {}
+        if isinstance(payload, dict) and payload.get('scene'):
+            project, error = save_project(payload)
+            if error:
+                return self._tra(400, {'error': error})
+        if project is None:
+            return self._tra(404, {'error': 'not found'})
+        scene_file = scene_path(ident)
+        if not os.path.isfile(scene_file):
+            return self._tra(400, {'error': 'scene JSON file missing — save the project first'})
+        try:
+            result = scene_tool().build(scene_file, composition_path(ident), project.get('snapshots') or {})
+        except (OSError, subprocess.TimeoutExpired, RuntimeError) as error:
+            return self._tra(500, {'error': str(error)[:800]})
+        self._tra(200 if result.get('ok') else 400, result)
+
+    def _render(self):
+        try:
+            payload = self._body(200_000)
+        except (ValueError, UnicodeDecodeError) as error:
+            return self._tra(400, {'error': str(error)})
+        ident = payload.get('id') if isinstance(payload, dict) else None
+        if not isinstance(ident, str) or not SCENE_ID_RE.fullmatch(ident):
+            return self._tra(400, {'error': 'id: invalid scene id'})
+        job, error = start_render(ident, payload.get('output'))
+        if error:
+            return self._tra(400, {'error': error})
+        return self._tra(202, {'status': 'accepted', 'job': job['id'], 'output': job['output']})
+
+    def _background(self):
+        try:
+            payload = self._body(12_000_000)
+        except (ValueError, UnicodeDecodeError) as error:
+            return self._tra(400, {'error': str(error)})
+        item, error = import_background(payload)
+        if error:
+            return self._tra(400, {'error': error})
+        return self._tra(201, {'status': 'ok', 'item': item})
+
     def do_POST(self):
         path = urllib.parse.urlsplit(self.path).path
+        if path == '/api/v2/scenes':
+            return self._save_scene()
+        if path == '/api/v2/backgrounds':
+            return self._background()
+        if path == '/api/v2/render':
+            return self._render()
+        m = re.fullmatch(r'/api/v2/scenes/([a-z][a-z0-9_-]{0,63})/build', path)
+        if m:
+            return self._build_scene(m.group(1))
+        m = re.fullmatch(r'/api/v2/render/([a-z0-9]{1,24})/cancel', path)
+        if m:
+            job = job_of(m.group(1))
+            if job is None:
+                return self._tra(404, {'error': 'not found'})
+            if job.get('status') in ('done', 'error', 'timeout', 'cancelled'):
+                return self._tra(200, {'status': job['status']})
+            job['cancelRequested'] = True
+            stop_process(job['id'])
+            write_job(job)
+            return self._tra(200, {'status': 'cancelling'})
         if path == '/api/v2/characters':
             return self._create()
         m = re.fullmatch(r'/api/v2/characters/([a-z][a-z0-9_]{0,63})/thumbnail', path)
@@ -423,7 +760,8 @@ class H(http.server.SimpleHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    for folder in (V2_DATA, V2_TRASH, V2_THUMBS, CONFIGS):
+    for folder in (V2_DATA, V2_TRASH, V2_THUMBS, CONFIGS,
+                   V2_SCENES, V2_UPLOADS, V2_OUTPUT, V2_JOBS):
         os.makedirs(folder, exist_ok=True)
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', CONG), functools.partial(H, directory=GOC))
     print(f'studio:  http://127.0.0.1:{CONG}/studio/', flush=True)

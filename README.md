@@ -1,6 +1,6 @@
-# AI-Motion-Studio V2 — Milestone 2
+# AI-Motion-Studio V2 — Milestone 3
 
-Lớp Character & Asset Studio thực dụng trên nền `character-skill-build@0.81.0`. Milestone 1 import upstream đã duyệt và dựng lại toàn bộ evidence bằng V2; Milestone 2 thêm thư viện nhân vật, Builder dùng config runtime thật, catalog lấy số liệu trực tiếp từ runtime, và đưa nhân vật do người dùng tạo vào Scene JSON rồi render MP4. Dừng trước Milestone 3. Không dùng lại mã V1, không đụng vào `D:\AI-Motion-Studio`, `D:\AI-Motion-Studio-Archive` hay `D:\TaoGiongDoc\CapCapTTS`.
+Lớp Scene & Action Studio thực dụng trên nền `character-skill-build@0.81.0`. Milestone 1 import upstream đã duyệt và dựng lại toàn bộ evidence bằng V2; Milestone 2 thêm thư viện nhân vật, Builder dùng config runtime thật, catalog lấy số liệu trực tiếp từ runtime; Milestone 3 thêm Scene Studio dựng phân cảnh bằng Scene JSON thật (`tools/scene.py`), background/prop/action/expression/timeline/camera và render hai video nghiệm thu. Dừng trước Milestone 4. Không dùng lại mã V1, không đụng vào `D:\AI-Motion-Studio`, `D:\AI-Motion-Studio-Archive` hay `D:\TaoGiongDoc\CapCapTTS`.
 
 ## Trạng thái
 
@@ -8,7 +8,8 @@ Lớp Character & Asset Studio thực dụng trên nền `character-skill-build@
 - Baseline V2: `ee0c09a006e13ddb3116e7f265891639d87121a5` · handoff M1: `ef4246f`
 - Runtime: `0.81.0` · 20 người (19 preset/upstream + 1 do Builder tạo), 12 thú, 124 động tác người, 16 combo
 - HyperFrames CLI `0.9.52` (pin qua `npx --offline`), GSAP local `3.15.1`, FFmpeg H.264
-- Offline: **Full** — 7/7 trang PASS, 0 request ngoài, 0 lỗi trang (`docs/qa/m2-offline-results.json`)
+- M3 Scene JSON: `m3-family-story` 27.6 s · `m3-vertical-story` 14.4 s · index SHA256 `208fd6f5…`/`438f53ff…`
+- Offline: **Full** — M2 7/7 + M3 4/4 trang PASS, 0 request ngoài, 0 lỗi trang (`docs/qa/m2-offline-results.json`, `docs/qa/m3-offline-results.json`)
 - Chưa push; chỉ có Git local
 
 ## Yêu cầu
@@ -44,6 +45,9 @@ Mặc định cổng `8300`; có thể chọn cổng khác: `call start-studio.b
 | `http://127.0.0.1:8300/v2/library.html` | Character Library: tìm kiếm, lọc nhóm, thumbnail, preview, action |
 | `http://127.0.0.1:8300/v2/builder.html` | Builder: chỉnh definition/config runtime thật, lưu vào thư viện |
 | `http://127.0.0.1:8300/v2/catalog.html` | Asset Catalog: người/thú/action/combo/gia đình/body/contact sheet |
+| `http://127.0.0.1:8300/v2/scene.html` | Scene & Action Studio (M3): thư viện/timeline/preview/validate/compile/render |
+| `http://127.0.0.1:8300/v2/scenes/m3-family-story/index.html` | Composition M3 ngang 1920×1080 |
+| `http://127.0.0.1:8300/v2/scenes/m3-vertical-story/index.html` | Composition M3 dọc 1080×1920 |
 | `http://127.0.0.1:8300/studio/` | Character Studio gốc (Milestone 1) |
 | `http://127.0.0.1:8300/tools/gallery.html` | Gallery gốc |
 | `http://127.0.0.1:8300/v2/render/baseline/index.html` | Composition baseline tự chứa |
@@ -64,12 +68,16 @@ AI-Motion-Studio-V2\
 │  └─ v2-records.js            # record sinh ra, không viết hàm render riêng
 ├─ v2\
 │  ├─ index.html, shell.css, shared.js        # V2 Shell thống nhất
-│  ├─ library.html, builder.html, catalog.html
-│  ├─ data\                    # catalog.json, body-profiles.json, character records
+│  ├─ library.html, builder.html, catalog.html, scene.html
+│  ├─ data\                    # catalog.json, body-profiles.json, scene-library.json
+│  ├─ data\backgrounds\        # 5 SVG gốc + uploads/ (import user)
+│  ├─ data\prop-thumbs\        # 27 thumbnail SVG cho 17 prop / held prop
+│  ├─ data\scenes\             # project meta + snapshot config (tách upstream)
 │  ├─ render\baseline\, render\action-test\   # composition tự chứa asset
-│  └─ scenes\                  # scene JSON (M1 + M2) và composition sinh ra
+│  └─ scenes\                  # scene JSON (M1/M2/M3) và composition sinh ra
 ├─ v2\data\characters\         # JSON người dùng + thumbs/ + trash/ (JSON filesystem)
-├─ evidence\                   # MANIFEST.txt + ảnh/video nghiệm thu M0/M1/M2
+├─ v2\output\                  # MP4 do UI render (job M3)
+├─ evidence\                   # MANIFEST.txt + ảnh/video nghiệm thu M0/M1/M2/M3
 ├─ docs\qa\                    # log kiểm thử thật
 ├─ bin\, env-v2.bat, start-studio.bat, stop-studio.bat, check-environment.bat
 └─ .venv\                      # venv riêng, không commit
@@ -82,7 +90,8 @@ Upstream README gốc được giữ tại `docs/UPSTREAM_README.md`; `CHANGELOG
 - 6 preset mới: `father`, `mother`, `young_man`, `young_woman`, `elder_man`, `elder_woman`; `boy`/`girl` gốc dùng cho trẻ em.
 - 8 body preset (`chibi`, `less_chibi`, `adult`, `child`, `elder`, `slim`, `balanced`, `stocky`) tác động nhóm config thật của runtime, không scale toàn bộ nhân vật. `torsoWidth` là definition key: preset `stocky` không đổi độ rộng vai (đã ghi trong UI và `v2/data/body-profiles.json`).
 - ID người dùng do server tạo `u_character_<hex>`; ID upstream/preset bị reserve, config được validate trước khi ghi, mọi ghi đều atomic.
-- API: `GET /api/v2/health`, `GET|POST /api/v2/characters`, `GET|PUT|DELETE /api/v2/characters/<id>`, `POST /api/v2/characters/<id>/thumbnail|trash|restore`, `POST /api/v2/rebuild`.
+- API M2: `GET /api/v2/health`, `GET|POST /api/v2/characters`, `GET|PUT|DELETE /api/v2/characters/<id>`, `POST /api/v2/characters/<id>/thumbnail|trash|restore`, `POST /api/v2/rebuild`.
+- API M3: `GET|POST /api/v2/scenes`, `GET /api/v2/scenes/<id>`, `POST /api/v2/scenes/<id>/build`, `GET /api/v2/render`, `POST /api/v2/render`, `GET /api/v2/render/<job>`, `POST /api/v2/render/<job>/cancel`, `POST /api/v2/backgrounds`. Scene lưu atomic: `v2/scenes/<id>.json` + `v2/data/scenes/<id>.project.json`; không eval JS từ JSON.
 
 Luồng nghiệm thu quan trọng: tạo trong Builder → lưu → restart server → mở lại config không đổi → dùng ID trong Scene JSON → build/render MP4. Chi tiết: `docs/qa/m2-persistence.txt`.
 
@@ -102,13 +111,23 @@ Dựng lại composition từ Scene JSON (cần `env-v2.bat` để có `sh` củ
 cmd /c "call D:\AI-Motion-Studio-V2\env-v2.bat && cd /d D:\AI-Motion-Studio-V2 && .venv\Scripts\python.exe tools\scene.py v2\scenes\m2-family-scene.json --force"
 ```
 
+Milestone 3 dùng builder riêng để validate schema upstream, compile, chèn snapshot config vào composition rồi ghi `build.json`:
+
+```bat
+cmd /c "call D:\AI-Motion-Studio-V2\env-v2.bat && cd /d D:\AI-Motion-Studio-V2 && .venv\Scripts\python.exe tools\v2_scene_build.py v2\scenes\m3-family-story.json --project v2\data\scenes\m3-family-story.project.json -o v2\scenes\m3-family-story"
+cmd /c "call D:\AI-Motion-Studio-V2\env-v2.bat && cd /d D:\AI-Motion-Studio-V2 && .venv\Scripts\python.exe tools\v2_scene_build.py v2\scenes\m3-vertical-story.json --project v2\data\scenes\m3-vertical-story.project.json -o v2\scenes\m3-vertical-story"
+```
+
+UI Scene Studio gọi cùng compiler qua `POST /api/v2/scenes/<id>/build`, rồi `POST /api/v2/render` chạy worker HyperFrames offline 30 fps với timeout 900 s; log nằm ở `v2/render/jobs/<job>.log`.
+
 ## Kiểm thử và evidence
 
 ```bat
 .venv\Scripts\python.exe tools\v2_offline_check.py
+.venv\Scripts\python.exe tools\m3_offline_check.py
 ```
 
-Suite offline chạy từng trang trong Chrome với DNS ngoại bị chặn, ghi `docs/qa/m2-offline-results.json`; có timeout 120 s/trang và báo `PARTIAL` nếu không hoàn tất.
+Suite offline chạy từng trang trong Chrome với DNS ngoại bị chặn, ghi `docs/qa/m2-offline-results.json` và `docs/qa/m3-offline-results.json`; có timeout riêng/trang và báo `PARTIAL` nếu không hoàn tất.
 
 - `docs/qa/m2-api-verification.txt` — API V2, 3 ca từ chối, sửa lỗi thumbnail nhị phân.
 - `docs/qa/m2-persistence.txt` — tạo bằng UI, restart, hash config không đổi, scene dùng ID người dùng.
@@ -116,10 +135,13 @@ Suite offline chạy từng trang trong Chrome với DNS ngoại bị chặn, gh
 - `docs/qa/m2-offline-results.json` — 7/7 trang PASS, 0 request ngoài.
 - `docs/qa/m2-action-lint.txt`, `m2-action-render.txt`, `m2-family-check.txt`, `m2-family-render.txt` — lint/check/render thật.
 - `docs/qa/m2-baseline-regression-render.txt` — render lại baseline M1, so sánh khung giải mã.
-- `evidence/MANIFEST.txt` — SHA256 mọi ảnh/video (20 entry); `docs/qa/milestone-2-verification.json` — bảng kết quả máy đọc được.
-- `docs/MILESTONE_1_FINAL_REPORT.md`, `docs/MILESTONE_2_FINAL_REPORT.md` — báo cáo nghiệm thu.
+- `evidence/MANIFEST.txt` — SHA256 mọi ảnh/video (30 entry); `docs/qa/milestone-2-verification.json`, `docs/qa/milestone-3-verification.json` — bảng kết quả máy đọc được.
+- `docs/MILESTONE_1_FINAL_REPORT.md`, `docs/MILESTONE_2_FINAL_REPORT.md`, `docs/MILESTONE_3_FINAL_REPORT.md` — báo cáo nghiệm thu.
+- `tools/check_scene.py` (self-test upstream) được thử có giới hạn 240 s nhưng không hoàn tất trên Windows; các tiến trình con đã dọn; kết quả ghi `PARTIAL` trong báo cáo M3. Không dùng làm bằng chứng M3.
 
 Evidence M2: `m2-character-library.png`, `m2-character-builder.png`, `m2-family-gallery.png`, `m2-body-proportions.png`, `m2-action-contact-sheet.png`, `m2-character-action-test.mp4`, `m2-family-scene-test.mp4`.
+
+Evidence M3: `m3-scene-studio.png`, `m3-background-library.png`, `m3-prop-library.png`, `m3-action-studio.png`, `m3-timeline.png`, `m3-story-contact-sheet.png`, `m3-family-story.mp4`, `m3-vertical-story.mp4`, `m3-family-story.scene.json`, `m3-vertical-story.scene.json`. Hai video M3 không có audio; kiểm tra kỹ thuật bằng ffprobe/SHA256/log và trích frame — thẩm mỹ vẫn chờ người dùng duyệt.
 
 Hai video M2 không có audio; `hyperframes check` ghi cảnh báo `film_silent`. Đây là composition kiểm chứng nhân vật/scene, không phải sản phẩm lồng tiếng. Việc duyệt thẩm mỹ ảnh/video vẫn thuộc người dùng.
 
@@ -133,13 +155,14 @@ Chỉ các mục sau khác `f7f3512`; không viết lại runtime, rig, SVG, ani
 4. `characters/index.js` — import adapter V2; mọi định nghĩa V2 đi qua `characters/v2-adapter.js`.
 5. Launcher Windows, venv riêng và `bin/python3`, `bin/start-studio.ps1`.
 6. `configs/vet.json` tạo tạm thời bởi test M1 rồi gỡ bỏ; `dist/` rebuilt về trạng thái upstream trước khi M2 bake preset/user config.
+7. M3: `tools/serve.py` thêm API Scene/Background/Render (route M2 giữ nguyên), `tools/v2_scene_data.py`, `tools/v2_scene_build.py`, `tools/m3_offline_check.py`, `v2/scene.html`, CSS/nav/card M3, SVG nền gốc, scene-library/prop-thumbs và hai Scene JSON A/B. Không sửa runtime/animation/preset/action gốc của M2.
 
 Chi tiết licensing và provenance: `NOTICE.md`.
 
 ## Trạng thái offline
 
-**Full.** GSAP, font và mọi asset render đều nạp từ local; `tools/v2_offline_check.py` xác nhận 7/7 trang với DNS ngoại bị từ chối, 0 request ngoài, 0 lỗi trang. HyperFrames chạy từ cache npm bằng `npx --offline hyperframes@0.9.52`.
+**Full.** GSAP, font và mọi asset render đều nạp từ local; `tools/v2_offline_check.py` xác nhận M2 7/7 trang, `tools/m3_offline_check.py` xác nhận M3 4/4 trang (Scene Studio + 3 composition) với DNS ngoại bị từ chối, 0 request ngoài, 0 lỗi trang. HyperFrames chạy từ cache npm bằng `npx --offline hyperframes@0.9.52`. Đây là kiểm tra kỹ thuật, không phải duyệt ảnh/video.
 
 ## Dừng đúng phạm vi
 
-Milestone 2 kết thúc tại bàn giao/nghiệm thu này. Chưa bắt đầu Milestone 3, chưa push, chưa chỉnh sửa các thư mục bảo toàn.
+Milestone 3 kết thúc tại bàn giao/nghiệm thu này. Chưa bắt đầu Milestone 4 (Director Studio/TTS cao cấp), chưa push, chưa chỉnh sửa các thư mục bảo toàn. Việc chấm điểm thẩm mỹ và nghiệm thu người dùng vẫn để lại cho người dùng.

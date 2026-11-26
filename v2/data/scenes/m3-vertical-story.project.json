@@ -1,0 +1,15 @@
+{
+  "id": "m3-vertical-story",
+  "name": "Sân nhà · phiên bản dọc",
+  "version": 1,
+  "updatedAt": "2026-11-26T00:00:00Z",
+  "sceneFile": "v2/scenes/m3-vertical-story.json",
+  "snapshots": {
+    "u_character_15f55ff6": {
+      "proportions": { "headSize": 1.37, "neckDrop": 9, "torsoScale": 0.94, "legScale": 0.68 },
+      "arms": { "upperArmLength": 1.09, "forearmLength": 0.7, "armThickness": 0.68, "handSize": 0.95, "restUpperArm": 19, "restForearm": -97 },
+      "legs": { "thighLength": 1.4, "shinLength": 1.25, "legThickness": 1, "legGap": 14, "footSize": 1 }
+    }
+  },
+  "ui": { "selected": null, "timelineZoom": 1, "lastTab": "backgrounds" }
+}

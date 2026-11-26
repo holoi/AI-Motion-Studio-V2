@@ -1,0 +1,45 @@
+{
+  "id": "m3-camera-test",
+  "seed": 7,
+  "width": 1920,
+  "height": 1080,
+  "set": {
+    "boxes": [
+      { "name": "table", "x": 300, "z": -560, "width": 360, "depth": 180, "height": 170 }
+    ],
+    "cutouts": [
+      { "kind": "plant", "x": -720, "z": -120, "height": 520, "color": "#b87956" }
+    ],
+    "camera": { "yaw": 0, "pitch": 6, "distance": 1700, "zoom": 1, "blur": 0 }
+  },
+  "characters": [
+    { "name": "a", "id": "default", "x": -300, "z": -320, "height": 700, "faces": "b" },
+    { "name": "b", "id": "mother", "x": 280, "z": -340, "height": 700, "faces": "a" }
+  ],
+  "script": [
+    {
+      "who": "a",
+      "say": "Má ơi, nhìn này — em lia máy từ trái sang phải.",
+      "dur": 2.6,
+      "view": { "yaw": -28, "pitch": 4, "distance": 1500, "zoom": 1, "dur": 2.6, "ease": "power2.inOut" }
+    },
+    {
+      "who": "b",
+      "say": "Ừ, rồi máy tiến lại gần và zoom vừa phải.",
+      "dur": 2.6,
+      "view": { "yaw": 18, "pitch": 6, "distance": 1120, "zoom": 1.25, "x": 60, "dur": 2.6, "ease": "power2.inOut" }
+    },
+    {
+      "who": "a",
+      "do": ["wave"],
+      "view": { "yaw": 0, "pitch": 6, "distance": 1700, "zoom": 1, "dur": 2.8 }
+    },
+    {
+      "who": "b",
+      "say": "Cận cảnh nhưng vẫn giữ đúng tỉ lệ cơ thể.",
+      "dur": 2.4,
+      "view": { "yaw": 0, "pitch": 6, "distance": 1250, "zoom": 1.15, "x": 180, "dur": 2.4 }
+    }
+  ],
+  "captions": true
+}

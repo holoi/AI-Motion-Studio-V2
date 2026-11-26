@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "scene": "m3-family-story",
+  "output": "v2/scenes/m3-family-story",
+  "duration": 27.6,
+  "problems": [],
+  "warnings": [],
+  "snapshots": [
+    "u_character_15f55ff6"
+  ],
+  "info": {
+    "orientation": "landscape",
+    "aspectRatio": "16:9",
+    "backgroundImage": "../data/backgrounds/living-room.svg",
+    "characters": 2,
+    "turns": 7,
+    "problems": 0
+  },
+  "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m3-family-story\\index.html\n  2 characters · 7 script entries · 0 voice lines · 27.6 s\nnext: sh tools/peek.sh v2\\scenes\\m3-family-story\\index.html      # timings, warnings and a contact sheet\n",
+  "indexSha256": "208fd6f57e0068a7b581709626a0d89dba79697058cb33256d92a498a9c7eb2d"
+}

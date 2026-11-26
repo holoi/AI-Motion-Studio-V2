@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "scene": "m3-camera-test",
+  "output": "v2/scenes/m3-camera-test",
+  "duration": 16.2,
+  "problems": [],
+  "warnings": [],
+  "snapshots": [],
+  "info": {
+    "orientation": "landscape",
+    "aspectRatio": "16:9",
+    "characters": 2,
+    "turns": 4,
+    "problems": 0
+  },
+  "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m3-camera-test\\index.html\n  2 characters · 4 script entries · 0 voice lines · 16.2 s\nnext: sh tools/peek.sh v2\\scenes\\m3-camera-test\\index.html      # timings, warnings and a contact sheet\n",
+  "indexSha256": "d8b3369441fd740c1aca8cccea38fb1b525a4896f5d0a94a9887b9c1d7cd0c0c"
+}

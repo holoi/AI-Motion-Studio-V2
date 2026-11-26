@@ -1,0 +1,68 @@
+{
+  "tool": "tools/m3_offline_check.py",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "base": "http://127.0.0.1:8300",
+  "dns_policy": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost",
+  "per_page_timeout_s": 150,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "m3-scene-studio",
+      "url": "http://127.0.0.1:8300/v2/scene.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.95,
+      "wait": [
+        "--wait",
+        "DONE,ERROR",
+        "--fail-on-error"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "m3-family-composition",
+      "url": "http://127.0.0.1:8300/v2/scenes/m3-family-story/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 6.72,
+      "wait": [
+        "--wait-js",
+        "!!window.__timelines && !!window.__timelines['m3-family-story']"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "m3-vertical-composition",
+      "url": "http://127.0.0.1:8300/v2/scenes/m3-vertical-story/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 2.49,
+      "wait": [
+        "--wait-js",
+        "!!window.__timelines && !!window.__timelines['m3-vertical-story']"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "m3-camera-composition",
+      "url": "http://127.0.0.1:8300/v2/scenes/m3-camera-test/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 2.67,
+      "wait": [
+        "--wait-js",
+        "!!window.__timelines && !!window.__timelines['m3-camera-test']"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    }
+  ],
+  "note": "Không tuyên bố này là visual review; chỉ kiểm tra request/JS offline."
+}

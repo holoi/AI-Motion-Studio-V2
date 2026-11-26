@@ -1,0 +1,146 @@
+{
+  "id": "m3-family-story",
+  "name": "Chuyện gia đình · con về nhà",
+  "version": 2,
+  "updatedAt": "2026-11-26T14:02:44+00:00",
+  "sceneFile": "v2/scenes/m3-family-story.json",
+  "scene": {
+    "id": "m3-family-story",
+    "seed": 23,
+    "width": 1920,
+    "height": 1080,
+    "background": {
+      "image": "../data/backgrounds/living-room.svg",
+      "wallDark": "#ecd6b9"
+    },
+    "characters": [
+      {
+        "name": "me",
+        "id": "mother",
+        "x": 1250,
+        "height": 760,
+        "faces": "con",
+        "holds": "cup"
+      },
+      {
+        "name": "con",
+        "id": "u_character_15f55ff6",
+        "x": 640,
+        "height": 760,
+        "faces": "me"
+      }
+    ],
+    "props": [
+      {
+        "kind": "table",
+        "x": 1250,
+        "height": 620,
+        "width": 260
+      },
+      {
+        "kind": "chair",
+        "x": 640,
+        "height": 760
+      }
+    ],
+    "script": [
+      {
+        "who": "con",
+        "enter": "left",
+        "say": "Mẹ ơi, con về rồi!",
+        "dur": 2.8,
+        "mood": "happy",
+        "shot": "wide"
+      },
+      {
+        "who": "me",
+        "say": "Con đi làm mệt chưa? Mẹ chờ con một lát rồi.",
+        "dur": 3.4,
+        "mood": "happy",
+        "shot": "full"
+      },
+      {
+        "who": "con",
+        "say": "Dạ hôm nay dài quá...",
+        "dur": 2.6,
+        "mood": "tired",
+        "shot": "chest"
+      },
+      {
+        "who": "me",
+        "say": "Ngồi xuống đây, uống chút nước đã.",
+        "dur": 3.2,
+        "mood": "worried",
+        "do": [
+          "point"
+        ],
+        "shot": "wide"
+      },
+      {
+        "together": [
+          {
+            "who": "con",
+            "do": [
+              "sitDown",
+              "nod"
+            ]
+          },
+          {
+            "who": "me",
+            "do": [
+              "drink"
+            ]
+          }
+        ]
+      },
+      {
+        "who": "con",
+        "say": "Cảm ơn mẹ. Con ở đây một lát nha.",
+        "dur": 3,
+        "mood": "happy",
+        "shot": "chest"
+      },
+      {
+        "who": "me",
+        "do": [
+          "standUp"
+        ],
+        "mood": "happy",
+        "shot": "wide"
+      }
+    ],
+    "camera": true,
+    "captions": true,
+    "gap": 0.15
+  },
+  "snapshots": {
+    "u_character_15f55ff6": {
+      "proportions": {
+        "headSize": 1.37,
+        "neckDrop": 9,
+        "torsoScale": 0.94,
+        "legScale": 0.68
+      },
+      "arms": {
+        "upperArmLength": 1.09,
+        "forearmLength": 0.7,
+        "armThickness": 0.68,
+        "handSize": 0.95,
+        "restUpperArm": 19,
+        "restForearm": -97
+      },
+      "legs": {
+        "thighLength": 1.4,
+        "shinLength": 1.25,
+        "legThickness": 1,
+        "legGap": 14,
+        "footSize": 1
+      }
+    }
+  },
+  "ui": {
+    "selected": null,
+    "timelineZoom": 1,
+    "lastTab": "characters"
+  }
+}

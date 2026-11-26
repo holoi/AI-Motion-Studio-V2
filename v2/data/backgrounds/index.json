@@ -1,0 +1,119 @@
+{
+  "_about": "Milestone 3 Background Library. Tất cả SVG là artwork gốc do dự án tạo, không dùng tài nguyên bên ngoài; không vẽ nhân vật vào bối cảnh. metadata mô tả đường sàn và vùng an toàn để Scene Studio đặt character/prop.",
+  "version": 1,
+  "acceptedImport": ["image/png", "image/jpeg", "image/svg+xml"],
+  "items": [
+    {
+      "id": "living-room",
+      "name": "Phòng khách",
+      "group": "Trong nhà",
+      "image": "living-room.svg",
+      "thumbnail": "living-room.svg",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "floorLine": 760,
+      "safeArea": { "x": 180, "y": 90, "width": 1560, "height": 920 },
+      "layers": [
+        { "name": "wall", "z": 0, "note": "Tường, cửa sổ, rèm" },
+        { "name": "floor", "z": 1, "note": "Sàn gỗ bắt đầu ở floorLine" },
+        { "name": "furniture", "z": 2, "note": "Sofa, bàn, thảm — phía sau nhân vật" },
+        { "name": "foreground", "z": 3, "note": "Cây và đèn đứng hai bên khung" }
+      ],
+      "source": "Original SVG authored for AI-Motion-Studio V2",
+      "license": "CC0-1.0 (project-authored artwork)",
+      "version": 1,
+      "reviewStatus": "pending-visual"
+    },
+    {
+      "id": "kitchen",
+      "name": "Nhà bếp",
+      "group": "Trong nhà",
+      "image": "kitchen.svg",
+      "thumbnail": "kitchen.svg",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "floorLine": 760,
+      "safeArea": { "x": 180, "y": 90, "width": 1560, "height": 920 },
+      "layers": [
+        { "name": "wall", "z": 0, "note": "Gạch và cửa sổ" },
+        { "name": "counter", "z": 1, "note": "Tủ bếp, bồn rửa, mặt bàn" },
+        { "name": "floor", "z": 2, "note": "Sàn bắt đầu ở floorLine" },
+        { "name": "foreground", "z": 3, "note": "Ghế đẩu và chậu cây" }
+      ],
+      "source": "Original SVG authored for AI-Motion-Studio V2",
+      "license": "CC0-1.0 (project-authored artwork)",
+      "version": 1,
+      "reviewStatus": "pending-visual"
+    },
+    {
+      "id": "yard",
+      "name": "Sân nhà",
+      "group": "Ngoài trời",
+      "image": "yard.svg",
+      "thumbnail": "yard.svg",
+      "verticalImage": "yard-vertical.svg",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "floorLine": 700,
+      "safeArea": { "x": 180, "y": 90, "width": 1560, "height": 930 },
+      "verticalSafeArea": { "x": 120, "y": 820, "width": 840, "height": 900 },
+      "layers": [
+        { "name": "sky", "z": 0, "note": "Bầu trời và mây" },
+        { "name": "house", "z": 1, "note": "Nhà và hàng rào" },
+        { "name": "ground", "z": 2, "note": "Cỏ và lối đi" },
+        { "name": "foreground", "z": 3, "note": "Cây lớn bên phải" }
+      ],
+      "source": "Original SVG authored for AI-Motion-Studio V2",
+      "license": "CC0-1.0 (project-authored artwork)",
+      "version": 1,
+      "reviewStatus": "pending-visual"
+    },
+    {
+      "id": "street",
+      "name": "Đường phố",
+      "group": "Ngoài trời",
+      "image": "street.svg",
+      "thumbnail": "street.svg",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "floorLine": 780,
+      "safeArea": { "x": 180, "y": 100, "width": 1560, "height": 920 },
+      "layers": [
+        { "name": "sky", "z": 0, "note": "Bầu trời" },
+        { "name": "buildings", "z": 1, "note": "Mặt tiền và cửa sổ" },
+        { "name": "pavement", "z": 2, "note": "Vỉa hè" },
+        { "name": "road", "z": 3, "note": "Đường và vạch kẻ" }
+      ],
+      "source": "Original SVG authored for AI-Motion-Studio V2",
+      "license": "CC0-1.0 (project-authored artwork)",
+      "version": 1,
+      "reviewStatus": "pending-visual"
+    },
+    {
+      "id": "village",
+      "name": "Làng quê",
+      "group": "Ngoài trời",
+      "image": "village.svg",
+      "thumbnail": "village.svg",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "floorLine": 690,
+      "safeArea": { "x": 180, "y": 100, "width": 1560, "height": 920 },
+      "layers": [
+        { "name": "sky", "z": 0, "note": "Bầu trời và nắng" },
+        { "name": "hills", "z": 1, "note": "Đồi và ruộng bậc thang" },
+        { "name": "houses", "z": 2, "note": "Nhà dân và cây" },
+        { "name": "path", "z": 3, "note": "Đường đất phía trước" }
+      ],
+      "source": "Original SVG authored for AI-Motion-Studio V2",
+      "license": "CC0-1.0 (project-authored artwork)",
+      "version": 1,
+      "reviewStatus": "pending-visual"
+    }
+  ]
+}

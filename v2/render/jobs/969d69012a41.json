@@ -1,0 +1,18 @@
+{
+  "id": "969d69012a41",
+  "scene": "m3-family-story",
+  "status": "error",
+  "progress": 5,
+  "output": "v2/output/m3-family-story.mp4",
+  "cancelRequested": false,
+  "logTail": [
+    "'\\\"D:\\AI-Motion-Studio-V2\\env-v2.bat\\\"' is not recognized as an internal or external command,",
+    "operable program or batch file."
+  ],
+  "startedAt": 1795701428.8381712,
+  "command": "cmd /c call \"D:\\AI-Motion-Studio-V2\\env-v2.bat\" && cd /d \"D:\\AI-Motion-Studio-V2\" && call npx.cmd --offline hyperframes@0.9.52 render \"v2/scenes/m3-family-story\" -o \"v2/output/m3-family-story.mp4\" --fps 30 --strict",
+  "returnCode": 1,
+  "finishedAt": 1795701428.8607893,
+  "seconds": 0.02,
+  "log": "v2/render/jobs/969d69012a41.log"
+}
