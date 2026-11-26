@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "path": "/api/v2/render",
+      "method": "POST",
+      "status": 400,
+      "body": "{\"error\": \"output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)\"}",
+      "json": {
+        "error": "output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)"
+      }
+    },
+    {
+      "path": "/api/v2/render",
+      "method": "POST",
+      "status": 400,
+      "body": "{\"error\": \"output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)\"}",
+      "json": {
+        "error": "output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)"
+      }
+    },
+    {
+      "path": "/api/v2/render",
+      "method": "POST",
+      "status": 400,
+      "body": "{\"error\": \"output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)\"}",
+      "json": {
+        "error": "output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)"
+      }
+    },
+    {
+      "path": "/api/v2/render",
+      "method": "POST",
+      "status": 400,
+      "body": "{\"error\": \"output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)\"}",
+      "json": {
+        "error": "output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)"
+      }
+    },
+    {
+      "path": "/api/v2/render",
+      "method": "POST",
+      "status": 400,
+      "body": "{\"error\": \"output must be relative and match v2/output/<name>.mp4\"}",
+      "json": {
+        "error": "output must be relative and match v2/output/<name>.mp4"
+      }
+    },
+    {
+      "path": "/api/v2/render",
+      "method": "POST",
+      "status": 400,
+      "body": "{\"error\": \"output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)\"}",
+      "json": {
+        "error": "output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)"
+      }
+    },
+    {
+      "path": "/api/v2/render",
+      "method": "POST",
+      "status": 400,
+      "body": "{\"error\": \"output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)\"}",
+      "json": {
+        "error": "output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)"
+      }
+    },
+    {
+      "path": "/api/v2/render",
+      "method": "POST",
+      "status": 400,
+      "body": "{\"error\": \"output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)\"}",
+      "json": {
+        "error": "output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)"
+      }
+    },
+    {
+      "path": "/api/v2/render",
+      "method": "POST",
+      "status": 400,
+      "body": "{\"error\": \"output must be a string like v2/output/<name>.mp4\"}",
+      "json": {
+        "error": "output must be a string like v2/output/<name>.mp4"
+      }
+    },
+    {
+      "path": "/api/v2/render",
+      "method": "POST",
+      "status": 400,
+      "body": "{\"error\": \"id: invalid scene id\"}",
+      "json": {
+        "error": "id: invalid scene id"
+      }
+    },
+    {
+      "path": "/api/v2/scenes/..%2F..%2Fserve/build",
+      "method": "POST",
+      "status": 404,
+      "body": "{\"error\": \"not found\"}",
+      "json": {
+        "error": "not found"
+      }
+    },
+    {
+      "path": "/api/v2/scenes",
+      "method": "POST",
+      "status": 400,
+      "body": "{\"error\": \"id: use lowercase letters, digits, underscore or hyphen\"}",
+      "json": {
+        "error": "id: use lowercase letters, digits, underscore or hyphen"
+      }
+    },
+    {
+      "path": "/v2/../../NOTICE.md",
+      "method": "GET",
+      "status": 404,
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: File not found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n",
+      "json": null
+    },
+    {
+      "path": "/v2/%2e%2e/%2e%2e/NOTICE.md",
+      "method": "GET",
+      "status": 404,
+      "body": "<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 404</p>\n        <p>Message: File not found.</p>\n        <p>Error code explanation: 404 - Nothing matches the given URI.</p>\n    </body>\n</html>\n",
+      "json": null
+    },
+    {
+      "path": "/api/v2/backgrounds",
+      "method": "POST",
+      "status": 400,
+      "body": "{\"error\": \"SVG contains script, external URL or foreignObject — refused\"}",
+      "json": {
+        "error": "SVG contains script, external URL or foreignObject — refused"
+      }
+    }
+  ],
+  "sideEffects": [],
+  "note": "All hostile inputs must be rejected before a render job or file is created."
+}

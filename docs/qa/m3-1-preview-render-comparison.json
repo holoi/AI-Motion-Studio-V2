@@ -1,0 +1,102 @@
+[
+  {
+    "scene": "m3-1-family-story",
+    "time": 5.4,
+    "preview": "m3-1-family-story-preview-1.png",
+    "mp4Frame": "m3-1-family-story-mp4-1.png",
+    "previewBytes": 168837,
+    "frameBytes": 303719,
+    "psnrR": 38.445911,
+    "psnrAverage": 39.025302
+  },
+  {
+    "scene": "m3-1-family-story",
+    "time": 8.2,
+    "preview": "m3-1-family-story-preview-2.png",
+    "mp4Frame": "m3-1-family-story-mp4-2.png",
+    "previewBytes": 188448,
+    "frameBytes": 381047,
+    "psnrR": 37.876528,
+    "psnrAverage": 38.485855
+  },
+  {
+    "scene": "m3-1-family-story",
+    "time": 13.5,
+    "preview": "m3-1-family-story-preview-3.png",
+    "mp4Frame": "m3-1-family-story-mp4-3.png",
+    "previewBytes": 184311,
+    "frameBytes": 343825,
+    "psnrR": 37.00659,
+    "psnrAverage": 37.7508
+  },
+  {
+    "scene": "m3-1-family-story",
+    "time": 20.7,
+    "preview": "m3-1-family-story-preview-4.png",
+    "mp4Frame": "m3-1-family-story-mp4-4.png",
+    "previewBytes": 152333,
+    "frameBytes": 279834,
+    "psnrR": 40.384562,
+    "psnrAverage": 40.639894
+  },
+  {
+    "scene": "m3-1-family-story",
+    "time": 27.2,
+    "preview": "m3-1-family-story-preview-5.png",
+    "mp4Frame": "m3-1-family-story-mp4-5.png",
+    "previewBytes": 166737,
+    "frameBytes": 279819,
+    "psnrR": 38.45183,
+    "psnrAverage": 38.9098
+  },
+  {
+    "scene": "m3-1-vertical-story",
+    "time": 5.4,
+    "preview": "m3-1-vertical-story-preview-1.png",
+    "mp4Frame": "m3-1-vertical-story-mp4-1.png",
+    "previewBytes": 165930,
+    "frameBytes": 323920,
+    "psnrR": 39.904277,
+    "psnrAverage": 40.263699
+  },
+  {
+    "scene": "m3-1-vertical-story",
+    "time": 7.2,
+    "preview": "m3-1-vertical-story-preview-2.png",
+    "mp4Frame": "m3-1-vertical-story-mp4-2.png",
+    "previewBytes": 143543,
+    "frameBytes": 295444,
+    "psnrR": 39.796496,
+    "psnrAverage": 40.283105
+  },
+  {
+    "scene": "m3-1-vertical-story",
+    "time": 9.7,
+    "preview": "m3-1-vertical-story-preview-3.png",
+    "mp4Frame": "m3-1-vertical-story-mp4-3.png",
+    "previewBytes": 146992,
+    "frameBytes": 306694,
+    "psnrR": 41.328852,
+    "psnrAverage": 41.474445
+  },
+  {
+    "scene": "m3-1-vertical-story",
+    "time": 11.8,
+    "preview": "m3-1-vertical-story-preview-4.png",
+    "mp4Frame": "m3-1-vertical-story-mp4-4.png",
+    "previewBytes": 185243,
+    "frameBytes": 306784,
+    "psnrR": 39.531788,
+    "psnrAverage": 39.715699
+  },
+  {
+    "scene": "m3-1-vertical-story",
+    "time": 13.8,
+    "preview": "m3-1-vertical-story-preview-5.png",
+    "mp4Frame": "m3-1-vertical-story-mp4-5.png",
+    "previewBytes": 140074,
+    "frameBytes": 300445,
+    "psnrR": 40.842545,
+    "psnrAverage": 41.010138
+  }
+]

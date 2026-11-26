@@ -1,0 +1,398 @@
+[
+  {
+    "case": "m3-1-family-story-1366-768",
+    "tabAndSelection": {
+      "tab": "actions",
+      "selected": {
+        "kind": "turn",
+        "index": 0
+      }
+    },
+    "actionSearch": {
+      "before": 157,
+      "after": 2,
+      "allMatch": true,
+      "groups": 13,
+      "kinds": 5,
+      "thumbs": 0
+    },
+    "seek": {
+      "seekOk": true,
+      "playhead": 5.4,
+      "timelineTime": 5.4,
+      "timeLabel": "5.4 / 29.8s"
+    },
+    "geometry": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "duration": {
+        "duration": 29.8,
+        "source": "composition data-duration",
+        "rawTimelineDuration": 29.23,
+        "previewSize": {
+          "width": 1920,
+          "height": 1080,
+          "scale": 0.169,
+          "mode": "fit"
+        }
+      },
+      "holderStyle": {
+        "width": "1920px",
+        "height": "1080px",
+        "transform": "translate(-50%, -50%) scale(0.1694)"
+      },
+      "rects": {
+        "wrap": {
+          "x": 337,
+          "y": 347,
+          "w": 692,
+          "h": 215
+        },
+        "holder": {
+          "x": 520.3759765625,
+          "y": 363.02398681640625,
+          "w": 325.248046875,
+          "h": 182.9520263671875
+        },
+        "frame": {
+          "x": 520.54541015625,
+          "y": 363.1933898925781,
+          "w": 324.9091796875,
+          "h": 182.61325073242188
+        },
+        "timeline": {
+          "x": 16,
+          "y": 618,
+          "w": 1334,
+          "h": 150
+        }
+      },
+      "aspect": {
+        "holder": 1.7777777777777777,
+        "frame": 1.7792201736969262
+      },
+      "cropFree": true,
+      "timelineFixedAtBottom": true,
+      "panels": {
+        "left": {
+          "clientHeight": 156,
+          "scrollHeight": 10756,
+          "overflowY": "auto"
+        },
+        "right": {
+          "clientHeight": 266,
+          "scrollHeight": 547,
+          "overflowY": "auto"
+        }
+      },
+      "selectedTimelineBlocks": 5
+    },
+    "selection": {
+      "selected": {
+        "kind": "turn",
+        "index": 0
+      },
+      "timelineBlocks": 5,
+      "rightTitle": "Shot #1"
+    }
+  },
+  {
+    "case": "m3-1-family-story-1920-1080",
+    "tabAndSelection": {
+      "tab": "actions",
+      "selected": {
+        "kind": "turn",
+        "index": 0
+      }
+    },
+    "actionSearch": {
+      "before": 157,
+      "after": 2,
+      "allMatch": true,
+      "groups": 13,
+      "kinds": 5,
+      "thumbs": 0
+    },
+    "seek": {
+      "seekOk": true,
+      "playhead": 5.4,
+      "timelineTime": 5.4,
+      "timeLabel": "5.4 / 29.8s"
+    },
+    "geometry": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "duration": {
+        "duration": 29.8,
+        "source": "composition data-duration",
+        "rawTimelineDuration": 29.23,
+        "previewSize": {
+          "width": 1920,
+          "height": 1080,
+          "scale": 0.342,
+          "mode": "fit"
+        }
+      },
+      "holderStyle": {
+        "width": "1920px",
+        "height": "1080px",
+        "transform": "translate(-50%, -50%) scale(0.3417)"
+      },
+      "rects": {
+        "wrap": {
+          "x": 481.46875,
+          "y": 361,
+          "w": 957.0625,
+          "h": 401
+        },
+        "holder": {
+          "x": 631.968017578125,
+          "y": 376.98199462890625,
+          "w": 656.06396484375,
+          "h": 369.0360107421875
+        },
+        "frame": {
+          "x": 632.3096923828125,
+          "y": 377.3236999511719,
+          "w": 655.380615234375,
+          "h": 368.3525695800781
+        },
+        "timeline": {
+          "x": 160.46875,
+          "y": 820,
+          "w": 1599.0625,
+          "h": 260
+        }
+      },
+      "aspect": {
+        "holder": 1.777777630763745,
+        "frame": 1.7792209675135666
+      },
+      "cropFree": true,
+      "timelineFixedAtBottom": true,
+      "panels": {
+        "left": {
+          "clientHeight": 342,
+          "scrollHeight": 10756,
+          "overflowY": "auto"
+        },
+        "right": {
+          "clientHeight": 452,
+          "scrollHeight": 547,
+          "overflowY": "auto"
+        }
+      },
+      "selectedTimelineBlocks": 5
+    },
+    "selection": {
+      "selected": {
+        "kind": "turn",
+        "index": 0
+      },
+      "timelineBlocks": 5,
+      "rightTitle": "Shot #1"
+    }
+  },
+  {
+    "case": "m3-1-vertical-story-1366-768",
+    "tabAndSelection": {
+      "tab": "actions",
+      "selected": {
+        "kind": "turn",
+        "index": 0
+      }
+    },
+    "actionSearch": {
+      "before": 157,
+      "after": 2,
+      "allMatch": true,
+      "groups": 13,
+      "kinds": 5,
+      "thumbs": 0
+    },
+    "seek": {
+      "seekOk": true,
+      "playhead": 5.4,
+      "timelineTime": 5.4,
+      "timeLabel": "5.4 / 14.4s"
+    },
+    "geometry": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "duration": {
+        "duration": 14.4,
+        "source": "composition data-duration",
+        "rawTimelineDuration": 13.85,
+        "previewSize": {
+          "width": 1080,
+          "height": 1920,
+          "scale": 0.095,
+          "mode": "fit"
+        }
+      },
+      "holderStyle": {
+        "width": "1080px",
+        "height": "1920px",
+        "transform": "translate(-50%, -50%) scale(0.0953)"
+      },
+      "rects": {
+        "wrap": {
+          "x": 337,
+          "y": 347,
+          "w": 692,
+          "h": 215
+        },
+        "holder": {
+          "x": 631.5379638671875,
+          "y": 363.0119934082031,
+          "w": 102.92401123046875,
+          "h": 182.97604370117188
+        },
+        "frame": {
+          "x": 631.63330078125,
+          "y": 363.1072998046875,
+          "w": 102.7333984375,
+          "h": 182.785400390625
+        },
+        "timeline": {
+          "x": 16,
+          "y": 618,
+          "w": 1334,
+          "h": 150
+        }
+      },
+      "aspect": {
+        "holder": 0.562499927031757,
+        "frame": 0.5620437858710359
+      },
+      "cropFree": true,
+      "timelineFixedAtBottom": true,
+      "panels": {
+        "left": {
+          "clientHeight": 156,
+          "scrollHeight": 10756,
+          "overflowY": "auto"
+        },
+        "right": {
+          "clientHeight": 266,
+          "scrollHeight": 547,
+          "overflowY": "auto"
+        }
+      },
+      "selectedTimelineBlocks": 3
+    },
+    "selection": {
+      "selected": {
+        "kind": "turn",
+        "index": 0
+      },
+      "timelineBlocks": 3,
+      "rightTitle": "Shot #1"
+    }
+  },
+  {
+    "case": "m3-1-vertical-story-1920-1080",
+    "tabAndSelection": {
+      "tab": "actions",
+      "selected": {
+        "kind": "turn",
+        "index": 0
+      }
+    },
+    "actionSearch": {
+      "before": 157,
+      "after": 2,
+      "allMatch": true,
+      "groups": 13,
+      "kinds": 5,
+      "thumbs": 0
+    },
+    "seek": {
+      "seekOk": true,
+      "playhead": 5.4,
+      "timelineTime": 5.4,
+      "timeLabel": "5.4 / 14.4s"
+    },
+    "geometry": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "duration": {
+        "duration": 14.4,
+        "source": "composition data-duration",
+        "rawTimelineDuration": 13.85,
+        "previewSize": {
+          "width": 1080,
+          "height": 1920,
+          "scale": 0.192,
+          "mode": "fit"
+        }
+      },
+      "holderStyle": {
+        "width": "1080px",
+        "height": "1920px",
+        "transform": "translate(-50%, -50%) scale(0.1922)"
+      },
+      "rects": {
+        "wrap": {
+          "x": 481.46875,
+          "y": 361,
+          "w": 957.0625,
+          "h": 401
+        },
+        "holder": {
+          "x": 856.2120361328125,
+          "y": 376.98797607421875,
+          "w": 207.5760498046875,
+          "h": 369.0240478515625
+        },
+        "frame": {
+          "x": 856.4041748046875,
+          "y": 377.18017578125,
+          "w": 207.191650390625,
+          "h": 368.6396484375
+        },
+        "timeline": {
+          "x": 160.46875,
+          "y": 820,
+          "w": 1599.0625,
+          "h": 260
+        }
+      },
+      "aspect": {
+        "holder": 0.5625000620235557,
+        "frame": 0.5620438584640001
+      },
+      "cropFree": true,
+      "timelineFixedAtBottom": true,
+      "panels": {
+        "left": {
+          "clientHeight": 342,
+          "scrollHeight": 10756,
+          "overflowY": "auto"
+        },
+        "right": {
+          "clientHeight": 452,
+          "scrollHeight": 547,
+          "overflowY": "auto"
+        }
+      },
+      "selectedTimelineBlocks": 3
+    },
+    "selection": {
+      "selected": {
+        "kind": "turn",
+        "index": 0
+      },
+      "timelineBlocks": 3,
+      "rightTitle": "Shot #1"
+    }
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "hyperframesVersion": "0.9.52",
+  "hyperframesVersionOk": true,
+  "builds": {
+    "m3-1-family-story": {
+      "ok": true,
+      "duration": 29.8,
+      "expected": 29.8,
+      "warnings": [],
+      "storyWarnings": []
+    },
+    "m3-1-vertical-story": {
+      "ok": true,
+      "duration": 14.4,
+      "expected": 14.4,
+      "warnings": [],
+      "storyWarnings": []
+    }
+  },
+  "buildsOk": true,
+  "job": {
+    "id": "06aa36edd558",
+    "scene": "m3-1-vertical-story",
+    "status": "done",
+    "output": "v2/output/m3-1-offline-check.mp4",
+    "progress": 100,
+    "seconds": 66.69,
+    "error": null
+  },
+  "probeOk": true,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 1080,
+        "height": 1920,
+        "r_frame_rate": "30/1",
+        "nb_frames": "432"
+      }
+    ],
+    "format": {
+      "duration": "14.400000",
+      "size": "3674577"
+    }
+  },
+  "outputSha256": "e7d116779dfe5a47a98ac3a2fc1e4e2d458f87234ceab3123b6fedefe37ced27",
+  "deliveredSha256": "a7dd5f3942c9940028551b3b96144bd5bc170bd04f8c53211522941ddbd2d448",
+  "identicalToDelivered": false,
+  "status": "PASS",
+  "networkPolicy": {
+    "hostFirewall": "unavailable (no admin rights)",
+    "serverProcess": "HTTP_PROXY/HTTPS_PROXY/ALL_PROXY=http://127.0.0.1:9, NO_PROXY=127.0.0.1,localhost",
+    "browserPages": "Chrome --offline DNS block, 0 external requests (docs/qa/m3-1-offline-results.json)",
+    "limitation": "Process-scoped proxy denial was used instead of a host-level firewall rule; this is not a claim of OS-wide network isolation."
+  }
+}

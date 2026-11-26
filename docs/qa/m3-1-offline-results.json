@@ -1,0 +1,137 @@
+{
+  "tool": "tools/m3_1_offline_check.py",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "base": "http://127.0.0.1:8300",
+  "dns_policy": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost",
+  "per_page_timeout_s": 150,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "v2-home",
+      "url": "http://127.0.0.1:8300/v2/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.12,
+      "wait": [
+        "--wait-js",
+        "document.title.includes('Studio')"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "v2-library",
+      "url": "http://127.0.0.1:8300/v2/library.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 2.86,
+      "wait": [
+        "--wait",
+        "DONE"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "v2-builder",
+      "url": "http://127.0.0.1:8300/v2/builder.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.15,
+      "wait": [
+        "--wait",
+        "DONE"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "v2-catalog",
+      "url": "http://127.0.0.1:8300/v2/catalog.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 3.77,
+      "wait": [
+        "--wait",
+        "DONE"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "studio",
+      "url": "http://127.0.0.1:8300/studio/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.84,
+      "wait": [
+        "--wait-js",
+        "document.title.includes('Studio nh')"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "m3-1-scene-studio",
+      "url": "http://127.0.0.1:8300/v2/scene.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 9.01,
+      "wait": [
+        "--wait-js",
+        "window.__m3 && window.__m3.durationInfo().rawTimelineDuration > 0"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "m3-1-family-composition",
+      "url": "http://127.0.0.1:8300/v2/scenes/m3-1-family-story/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 7.51,
+      "wait": [
+        "--wait-js",
+        "!!window.__timelines && !!window.__timelines['m3-1-family-story']"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "m3-1-vertical-composition",
+      "url": "http://127.0.0.1:8300/v2/scenes/m3-1-vertical-story/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 3.49,
+      "wait": [
+        "--wait-js",
+        "!!window.__timelines && !!window.__timelines['m3-1-vertical-story']"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "m3-family-regression",
+      "url": "http://127.0.0.1:8300/v2/scenes/m3-family-story/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 8.52,
+      "wait": [
+        "--wait-js",
+        "!!window.__timelines && !!window.__timelines['m3-family-story']"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    }
+  ],
+  "note": "This is an offline request/JS check, not visual review."
+}

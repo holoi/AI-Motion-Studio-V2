@@ -1,0 +1,171 @@
+{
+  "m3-1-family-story": {
+    "build": {
+      "ok": true,
+      "duration": 29.8,
+      "timelineDuration": 29.8,
+      "durationSource": "timings.json / composition data-duration",
+      "rawTimelineDuration": null,
+      "warnings": [],
+      "storyWarnings": [],
+      "captionLayout": {
+        "enabled": true,
+        "leftPercent": 50,
+        "widthPercent": 70,
+        "topPercent": null,
+        "bottomPercent": 4,
+        "fontSize": 44,
+        "color": "#f5f8fa",
+        "outline": true,
+        "background": true,
+        "align": "center",
+        "maxChars": 42,
+        "maxLines": 2,
+        "padding": 10,
+        "cameraFill": 0.66,
+        "cameraCenterY": 0.45,
+        "safeMargins": {
+          "top": 60,
+          "right": 80,
+          "bottom": 48,
+          "left": 80
+        },
+        "orientation": "landscape"
+      },
+      "info": {
+        "orientation": "landscape",
+        "aspectRatio": "16:9",
+        "backgroundImage": "../data/backgrounds/living-room.svg",
+        "characters": 2,
+        "turns": 6,
+        "problems": 0
+      }
+    },
+    "validate": {
+      "ok": true,
+      "problems": [],
+      "technicalWarnings": [],
+      "storyWarnings": [],
+      "info": {
+        "orientation": "landscape",
+        "aspectRatio": "16:9",
+        "backgroundImage": "../data/backgrounds/living-room.svg",
+        "characters": 2,
+        "turns": 6,
+        "problems": 0
+      }
+    },
+    "projectUi": {
+      "selected": null,
+      "timelineZoom": 1,
+      "lastTab": "characters",
+      "storyRules": {
+        "drinker": "con"
+      },
+      "captionLayout": {
+        "enabled": true,
+        "bottomPercent": 4,
+        "widthPercent": 70,
+        "fontSize": 44,
+        "color": "#f5f8fa",
+        "outline": true,
+        "background": true,
+        "align": "center",
+        "maxChars": 42,
+        "maxLines": 2,
+        "padding": 10,
+        "cameraFill": 0.66,
+        "cameraCenterY": 0.45,
+        "safeMargins": {
+          "top": 60,
+          "right": 80,
+          "bottom": 48,
+          "left": 80
+        }
+      }
+    }
+  },
+  "m3-1-vertical-story": {
+    "build": {
+      "ok": true,
+      "duration": 14.4,
+      "timelineDuration": 14.4,
+      "durationSource": "timings.json / composition data-duration",
+      "rawTimelineDuration": null,
+      "warnings": [],
+      "storyWarnings": [],
+      "captionLayout": {
+        "enabled": true,
+        "leftPercent": 50,
+        "widthPercent": 88,
+        "topPercent": 72,
+        "bottomPercent": null,
+        "fontSize": 52,
+        "color": "#f5f8fa",
+        "outline": true,
+        "background": true,
+        "align": "center",
+        "maxChars": 24,
+        "maxLines": 2,
+        "padding": 12,
+        "cameraFill": 0.58,
+        "cameraCenterY": 0.38,
+        "safeMargins": {
+          "top": 96,
+          "right": 48,
+          "bottom": 180,
+          "left": 48
+        },
+        "orientation": "vertical"
+      },
+      "info": {
+        "orientation": "vertical",
+        "aspectRatio": "9:16",
+        "backgroundImage": "../data/backgrounds/yard-vertical.svg",
+        "characters": 2,
+        "turns": 3,
+        "problems": 0
+      }
+    },
+    "validate": {
+      "ok": true,
+      "problems": [],
+      "technicalWarnings": [],
+      "storyWarnings": [],
+      "info": {
+        "orientation": "vertical",
+        "aspectRatio": "9:16",
+        "backgroundImage": "../data/backgrounds/yard-vertical.svg",
+        "characters": 2,
+        "turns": 3,
+        "problems": 0
+      }
+    },
+    "projectUi": {
+      "selected": null,
+      "timelineZoom": 1,
+      "lastTab": "backgrounds",
+      "captionLayout": {
+        "enabled": true,
+        "topPercent": 72,
+        "widthPercent": 88,
+        "fontSize": 52,
+        "color": "#f5f8fa",
+        "outline": true,
+        "background": true,
+        "align": "center",
+        "maxChars": 24,
+        "maxLines": 2,
+        "padding": 12,
+        "cameraFill": 0.58,
+        "cameraCenterY": 0.38,
+        "safeMargins": {
+          "top": 96,
+          "right": 48,
+          "bottom": 180,
+          "left": 48
+        }
+      }
+    }
+  }
+}

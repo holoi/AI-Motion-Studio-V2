@@ -1,0 +1,30 @@
+{
+  "job": "0308f217a9f8",
+  "pid": 33196,
+  "treeBefore": [
+    {
+      "pid": 30532,
+      "exists": true,
+      "name": "node"
+    },
+    {
+      "pid": 33196,
+      "exists": true,
+      "name": "cmd"
+    }
+  ],
+  "cancel": {
+    "status": "cancelled"
+  },
+  "finalStatus": "cancelled",
+  "finalProgress": 5,
+  "cancelRequested": true,
+  "cancelKill": {
+    "pid": 33196,
+    "killed": true,
+    "detail": "ERROR: The process \"33196\" not found."
+  },
+  "seconds": 1.38,
+  "remainingPids": [],
+  "outputExists": false
+}

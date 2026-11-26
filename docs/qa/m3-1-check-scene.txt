@@ -1,0 +1,426 @@
+  ✗ scene: the example scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 1091, in read_timings
+    chrome = subprocess.run(['sh', os.path.join(HERE, 'chrome.sh')], capture_output=True, text=True).stdout.strip()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hophu\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hophu\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\hophu\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+  ✗ scene: the presenter example does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = re
+  ✗ scene: the interaction example does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = re
+  ✗ scene: the vertical example does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = re
+  ✗ scene: a character that is not registered: the tool crashed instead of explaining — FileNotFoundError: [WinError 2] The system cannot find the file specified
+  ✗ scene: the 3D example scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: a 3D scene with enter / exit / seated does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: a 3D scene with an approach walk does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: a 3D scene with point / stroke does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: a 3D scene with screens and a phone call does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: a 3D scene with an exam and a carried pet does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: a scene with set.preset does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: a scene with vet-care steps does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: a split-screen call does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: a popup on a monitor does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: a scene with intro / outro cards does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: --no-intro / --no-outro: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: --no-grain: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: set.preset "park" does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: set.preset "street" does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: automatic views / marks / sounds: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: "camera": "auto": the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: script.py: a good script does not build: Users\hophu\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+  ✗ scene: light: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: acting: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: care: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: handover: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: sofa: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: portrait: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: pair: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: still: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: talk39: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: clinic40: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: living40: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: bare40: pawAtCone without a cone should fail with "not wearing the cone": 
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+  ✗ scene: care35: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: care38: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: gesture: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: gesture39: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: cheer: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: opening: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: stand: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: hook: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: a cat chasing its tail: the tool crashed instead of explaining — FileNotFoundError: [WinError 2] The system cannot find the file specified
+  ✗ scene: pets35: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: pets40b: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: desk39a: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: desk39b: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: desk39c: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: pets40a: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: pets40a_park: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: the riding example does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: outro42: the scene with an outro card does not build: Users\hophu\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+  ✗ scene: groom41: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: vacc41: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: desk41: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: far41: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: home41: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: combo37: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: checkup37: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: team38: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: pairs38: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+  ✗ scene: exam38: the scene does not build: Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3442, in <module>
+    main()
+  File "D:\AI-Motion-Studio-V2\tools\scene.py", line 3409, in main
+    timings = read_timings(out, target)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\tools
+scene: FAIL (63 problems)

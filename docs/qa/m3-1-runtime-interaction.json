@@ -1,0 +1,55 @@
+{
+  "scope": "Temporary m3-1-prop-check composition; delivered Scene JSONs and runtime code unchanged.",
+  "timelineDuration": {
+    "raw": 12.38,
+    "stage": 13.0,
+    "unit": "s"
+  },
+  "steps": [
+    {
+      "name": "walk",
+      "time": 6.9,
+      "seat": 0.0,
+      "itemR": 0.0,
+      "x": 160.0,
+      "itemOpacity": "0"
+    },
+    {
+      "name": "sit",
+      "time": 7.85,
+      "seat": 0.997952,
+      "itemR": 0.0,
+      "x": 160.0,
+      "itemOpacity": "0"
+    },
+    {
+      "name": "stand",
+      "time": 8.55,
+      "seat": 0.002048,
+      "itemR": 0.0,
+      "x": 160.0,
+      "itemOpacity": "0"
+    },
+    {
+      "name": "show-item",
+      "time": 9.4,
+      "seat": 0.0,
+      "itemR": 1.0,
+      "x": 160.0,
+      "itemOpacity": "1"
+    },
+    {
+      "name": "drink",
+      "time": 11.2,
+      "seat": 0.0,
+      "itemR": 1.0,
+      "x": 160.0,
+      "itemOpacity": "1"
+    }
+  ],
+  "holds": {
+    "L": false,
+    "R": true
+  },
+  "status": "PASS"
+}

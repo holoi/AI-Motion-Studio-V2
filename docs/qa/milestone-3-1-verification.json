@@ -1,0 +1,382 @@
+{
+  "milestone": "3.1",
+  "generatedAt": "2026-11-26",
+  "repository": "D:/AI-Motion-Studio-V2",
+  "overallStatus": "PARTIAL",
+  "technicalStatus": "PASS",
+  "overallNote": "Kỹ thuật, build, render, cancel, security và offline PASS. Thẩm mỹ và nghiệm thu người dùng vẫn PARTIAL; không tự nâng USER_ACCEPTANCE_STATUS lên PASS.",
+  "platform": {
+    "upstream": "character-skill-build@f7f3512ea5a5b0d2e69469c90ca387e684803a1d",
+    "runtime": "0.81.0",
+    "hyperframes": "0.9.52",
+    "gsap": "3.15.1 (local)",
+    "m3Implementation": "602c39d6e136385769234a23412d7293ddcd191f",
+    "m3Docs": "b729de5daa6f77c016642db370f9fb70e9df1d90",
+    "m31Implementation": "5fd934584f25f319f1a78efb3d3128f4dffdd9b4",
+    "m31Docs": "pending docs-only commit",
+    "pushed": false
+  },
+  "statuses": {
+    "TECHNICAL_STATUS": "PASS",
+    "PREVIEW_RENDER_MATCH_STATUS": "PASS",
+    "DURATION_STATUS": "PASS",
+    "CAPTION_LAYOUT_STATUS": "PASS",
+    "STORY_RULE_STATUS": "PASS",
+    "RUNTIME_INTERACTION_STATUS": "PASS",
+    "SCENE_EDITOR_STATUS": "PASS",
+    "CAMERA_FRAMING_STATUS": "PASS",
+    "SCENE_JSON_STATUS": "PASS",
+    "PROJECT_PERSISTENCE_STATUS": "PASS",
+    "RENDER_STATUS": "PASS",
+    "CANCEL_STATUS": "PASS",
+    "SECURITY_STATUS": "PASS",
+    "OFFLINE_STATUS": "PASS",
+    "CHECK_SCENE_STATUS": "PARTIAL",
+    "HOST_NETWORK_ISOLATION_STATUS": "PARTIAL",
+    "VISUAL_REVIEW_STATUS": "PARTIAL",
+    "USER_ACCEPTANCE_STATUS": "PARTIAL"
+  },
+  "durationPolicy": {
+    "authoritativeSources": [
+      "timings.json.duration",
+      "build.json.duration",
+      "composition root data-duration"
+    ],
+    "uiDurationsSeconds": {
+      "m3-1-family-story": 29.8,
+      "m3-1-vertical-story": 14.4
+    },
+    "rawGsapDebugSeconds": {
+      "m3-1-family-story": 29.23,
+      "m3-1-vertical-story": 13.85
+    },
+    "note": "tl.duration() is debug-only; the UI timeline, label and render duration use the authoritative source."
+  },
+  "builds": [
+    {
+      "scene": "m3-1-family-story",
+      "sceneFile": "v2/scenes/m3-1-family-story.json",
+      "projectFile": "v2/data/scenes/m3-1-family-story.project.json",
+      "orientation": "landscape",
+      "size": "1920x1080",
+      "durationSeconds": 29.8,
+      "buildOk": true,
+      "validateOk": true,
+      "problems": [],
+      "warnings": [],
+      "storyWarnings": [],
+      "indexSha256": "51af206495225d4b0be21ccd548c1c9d006059a0ee003a8af648db2fa61e0947",
+      "characters": ["mother", "u_character_15f55ff6"],
+      "turns": 6,
+      "shots": ["wide", "full", "chest"],
+      "captionLayout": {
+        "enabled": true,
+        "orientation": "landscape",
+        "bottomPercent": 4,
+        "topPercent": null,
+        "widthPercent": 70,
+        "fontSize": 44,
+        "cameraFill": 0.66,
+        "cameraCenterY": 0.45,
+        "safeMargins": {
+          "top": 60,
+          "right": 80,
+          "bottom": 48,
+          "left": 80
+        }
+      }
+    },
+    {
+      "scene": "m3-1-vertical-story",
+      "sceneFile": "v2/scenes/m3-1-vertical-story.json",
+      "projectFile": "v2/data/scenes/m3-1-vertical-story.project.json",
+      "orientation": "vertical",
+      "size": "1080x1920",
+      "durationSeconds": 14.4,
+      "buildOk": true,
+      "validateOk": true,
+      "problems": [],
+      "warnings": [],
+      "storyWarnings": [],
+      "indexSha256": "a8be865c8d68dc458960ee8f892ca04e7741d577a25cbb989666f10ebc963b1d",
+      "characters": ["mother", "u_character_15f55ff6"],
+      "turns": 3,
+      "shots": ["wide", "full", "chest"],
+      "captionLayout": {
+        "enabled": true,
+        "orientation": "vertical",
+        "topPercent": 72,
+        "bottomPercent": null,
+        "widthPercent": 88,
+        "fontSize": 52,
+        "cameraFill": 0.58,
+        "cameraCenterY": 0.38,
+        "safeMargins": {
+          "top": 96,
+          "right": 48,
+          "bottom": 180,
+          "left": 48
+        }
+      }
+    }
+  ],
+  "storyRules": {
+    "familyStory": "child showItem + drink; mother does not drink; no final standUp",
+    "silentSubstitution": false,
+    "proof": "docs/qa/m3-1-build-validation.json (storyWarnings=[], validate.ok=true)"
+  },
+  "render": {
+    "mode": "UI POST /api/v2/render -> worker cmd.exe -> npx --offline hyperframes@0.9.52 render --fps 30 --strict",
+    "timeoutSeconds": 900,
+    "jobs": [
+      {
+        "id": "f2e3c9dd7074",
+        "scene": "m3-1-family-story",
+        "status": "done",
+        "seconds": 182.21,
+        "output": "v2/output/m3-1-family-story.mp4"
+      },
+      {
+        "id": "4cc67bcd5e9a",
+        "scene": "m3-1-vertical-story",
+        "status": "done",
+        "seconds": 71.52,
+        "output": "v2/output/m3-1-vertical-story.mp4"
+      }
+    ],
+    "ffprobe": [
+      {
+        "file": "evidence/m3-1-family-story.mp4",
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "fps": "30/1",
+        "frames": 894,
+        "durationSeconds": 29.8,
+        "bytes": 6314534,
+        "sha256": "D5AB0DB04F606A503DDEF5DEA80C559654216A5D34F3A9794977074DC9185B86"
+      },
+      {
+        "file": "evidence/m3-1-vertical-story.mp4",
+        "codec": "h264",
+        "width": 1080,
+        "height": 1920,
+        "fps": "30/1",
+        "frames": 432,
+        "durationSeconds": 14.4,
+        "bytes": 3674022,
+        "sha256": "A7DD5F3942C9940028551B3B96144BD5BC170BD04F8C53211522941DDBD2D448"
+      }
+    ],
+    "audio": false
+  },
+  "previewRenderComparison": {
+    "status": "PASS",
+    "method": "Native-size browser preview vs decoded MP4 frame at the same timestamp; PSNR on full-resolution RGB.",
+    "detailFile": "docs/qa/m3-1-preview-render-comparison.json",
+    "sheet": "evidence/m3-1-preview-render-comparison.png",
+    "family": {
+      "timesSeconds": [5.4, 8.2, 13.5, 20.7, 27.2],
+      "psnrAverageRangeDb": [37.7508, 40.639894],
+      "at5_4SecondsDb": 39.025302
+    },
+    "vertical": {
+      "timesSeconds": [5.4, 7.2, 9.7, 11.8, 13.8],
+      "psnrAverageRangeDb": [39.715699, 41.474445],
+      "at5_4SecondsDb": 40.263699
+    }
+  },
+  "runtimeInteraction": {
+    "status": "PASS",
+    "scope": "Temporary m3-1-prop-check composition only; delivered scenes and runtime unchanged.",
+    "detailFile": "docs/qa/m3-1-runtime-interaction.json",
+    "sheet": "evidence/m3-1-prop-interaction-sheet.png",
+    "holds": {
+      "L": false,
+      "R": true
+    },
+    "steps": [
+      { "name": "walk", "time": 6.9, "seat": 0.0, "itemR": 0.0, "x": 160.0, "itemOpacity": "0" },
+      { "name": "sit", "time": 7.85, "seat": 0.997952, "itemR": 0.0, "x": 160.0, "itemOpacity": "0" },
+      { "name": "stand", "time": 8.55, "seat": 0.002048, "itemR": 0.0, "x": 160.0, "itemOpacity": "0" },
+      { "name": "showItem", "time": 9.4, "seat": 0.0, "itemR": 1.0, "x": 160.0, "itemOpacity": "1" },
+      { "name": "drink", "time": 11.2, "seat": 0.0, "itemR": 1.0, "x": 160.0, "itemOpacity": "1" }
+    ]
+  },
+  "uiDesktop": {
+    "status": "PASS",
+    "detailFile": "docs/qa/m3-1-ui-metrics.json",
+    "cases": [
+      {
+        "scene": "m3-1-family-story",
+        "viewport": [1366, 768],
+        "timelineBottom": 768,
+        "timelineFixedAtBottom": true,
+        "previewAspect": 1.7777777777777777,
+        "cropFree": true,
+        "labels": "5.4 / 29.8s",
+        "actionSearch": "157 -> 2",
+        "groups": 13,
+        "kinds": 5,
+        "selectedTimelineBlocks": 5,
+        "panelsScrollIndependent": true
+      },
+      {
+        "scene": "m3-1-family-story",
+        "viewport": [1920, 1080],
+        "timelineBottom": 1080,
+        "timelineFixedAtBottom": true,
+        "previewAspect": 1.777777630763745,
+        "cropFree": true,
+        "labels": "5.4 / 29.8s",
+        "actionSearch": "157 -> 2",
+        "groups": 13,
+        "kinds": 5,
+        "selectedTimelineBlocks": 5,
+        "panelsScrollIndependent": true
+      },
+      {
+        "scene": "m3-1-vertical-story",
+        "viewport": [1366, 768],
+        "timelineBottom": 768,
+        "timelineFixedAtBottom": true,
+        "previewAspect": 0.562499927031757,
+        "cropFree": true,
+        "labels": "5.4 / 14.4s",
+        "actionSearch": "157 -> 2",
+        "groups": 13,
+        "kinds": 5,
+        "selectedTimelineBlocks": 3,
+        "panelsScrollIndependent": true
+      },
+      {
+        "scene": "m3-1-vertical-story",
+        "viewport": [1920, 1080],
+        "timelineBottom": 1080,
+        "timelineFixedAtBottom": true,
+        "previewAspect": 0.5625000620235557,
+        "cropFree": true,
+        "labels": "5.4 / 14.4s",
+        "actionSearch": "157 -> 2",
+        "groups": 13,
+        "kinds": 5,
+        "selectedTimelineBlocks": 3,
+        "panelsScrollIndependent": true
+      }
+    ],
+    "seek": {
+      "seekOk": true,
+      "playhead": 5.4,
+      "timelineTime": 5.4
+    },
+    "vietnameseLabels": true,
+    "milestoneLabelsRemovedFromMainUi": true,
+    "debugMovedToAdvanced": true,
+    "speedWording": "he so nhan do dai step/thoai"
+  },
+  "security": {
+    "status": "PASS",
+    "detailFile": "docs/qa/m3-1-render-security.json",
+    "hostileCases": 15,
+    "rejectedCases": 15,
+    "sideEffects": [],
+    "covered": [
+      "path traversal in render output",
+      "absolute and backslash render output",
+      "shell metacharacters and command substitution",
+      "invalid scene id",
+      "scene build id escape",
+      "static URL traversal",
+      "SVG with script"
+    ]
+  },
+  "cancel": {
+    "status": "PASS",
+    "detailFile": "docs/qa/m3-1-render-cancel.json",
+    "job": "0308f217a9f8",
+    "pid": 33196,
+    "finalStatus": "cancelled",
+    "finalProgress": 5,
+    "cancelKill": {
+      "pid": 33196,
+      "killed": true,
+      "detail": "ERROR: The process \"33196\" not found."
+    },
+    "remainingPids": [],
+    "outputExists": false,
+    "note": "The kill is scoped to the job's recorded PID; no process-name-wide kill."
+  },
+  "offline": {
+    "status": "PASS",
+    "pagesFile": "docs/qa/m3-1-offline-results.json",
+    "renderFile": "docs/qa/m3-1-offline-render.json",
+    "dnsPolicy": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost",
+    "pages": {
+      "passed": 9,
+      "total": 9,
+      "externalRequests": 0,
+      "pageErrors": 0,
+      "preservedBaselines": [
+        "docs/qa/m2-offline-results.json",
+        "docs/qa/m3-offline-results.json"
+      ]
+    },
+    "compileRender": {
+      "hyperframesVersion": "0.9.52",
+      "buildsOk": true,
+      "job": "06aa36edd558",
+      "status": "done",
+      "probeOk": true,
+      "durationSeconds": 14.4,
+      "size": "1080x1920",
+      "frames": 432,
+      "identicalToDelivered": false,
+      "note": "Re-rendered file has the same technical parameters but a different hash; delivered MP4 remains the evidence."
+    },
+    "networkLimitation": "Process-scoped invalid proxy plus Chrome DNS block was used; host firewall changes require admin and were not applied. This is not a claim of OS-wide network isolation."
+  },
+  "checkScene": {
+    "status": "PARTIAL",
+    "detailFile": "docs/qa/m3-1-check-scene.txt",
+    "reason": "Upstream tools/scene.py calls 'sh tools/chrome.sh'; on this Windows host that raises FileNotFoundError [WinError 2].",
+    "action": "Bounded investigation only; upstream files untouched and not used as M3.1 evidence."
+  },
+  "regression": {
+    "runtimeUnchanged": true,
+    "upstreamPresetGeometrySkeletonUnchanged": true,
+    "m2RoutesPreserved": true,
+    "m3EvidencePreserved": true,
+    "m3ScenesAndMp4Unchanged": true,
+    "evidenceManifestOldEntriesUnchanged": true,
+    "upstreamCloneAndProtectedDirectoriesUntouched": true
+  },
+  "evidence": {
+    "manifest": "evidence/MANIFEST.txt",
+    "manifestEntries": 41,
+    "previousEntriesPreserved": 30,
+    "newEntries": 11,
+    "files": [
+      { "name": "m3-1-scene-studio.png", "bytes": 185192, "sha256": "A6323A9B3E8BC6A7952ACC0191C4C5517DE4A7CFB5B634573586702AF1B6B31A" },
+      { "name": "m3-1-scene-studio-1366.png", "bytes": 106036, "sha256": "A667688C2E25C2089247FF4257C91172C78B23FE252E5E62DB18F06D1B05A6AE" },
+      { "name": "m3-1-vertical-preview.png", "bytes": 155537, "sha256": "EDC47448CE446F764D39BB259A35B28BA335B62631FCA070A28139CAEA281B55" },
+      { "name": "m3-1-vertical-preview-1366.png", "bytes": 94339, "sha256": "EB5A0FF967B1094DF7ABF3F1512C689E1911CAEC2A3BF17F4923576AB011B935" },
+      { "name": "m3-1-preview-render-comparison.png", "bytes": 1479573, "sha256": "2093D7CF6186679EC732014286B630D0238BE31D9C8D529F723AEBF8763346CF" },
+      { "name": "m3-1-prop-interaction-sheet.png", "bytes": 493985, "sha256": "681E5DB1ACAAF57FA239466D8D238925D0D05387ABA94B27722D4BC874382A22" },
+      { "name": "m3-1-story-contact-sheet.png", "bytes": 372535, "sha256": "F56F25DAFCA10A1606C0882FB73963350B5C0382DA548D7A4F79D44F1CE81D22" },
+      { "name": "m3-1-family-story.mp4", "bytes": 6314534, "sha256": "D5AB0DB04F606A503DDEF5DEA80C559654216A5D34F3A9794977074DC9185B86" },
+      { "name": "m3-1-vertical-story.mp4", "bytes": 3674022, "sha256": "A7DD5F3942C9940028551B3B96144BD5BC170BD04F8C53211522941DDBD2D448" },
+      { "name": "m3-1-family-story.scene.json", "bytes": 1850, "sha256": "032695D3D79FDA5CBF0706F4BE3C6043668F9A3A39A1CCBA05CD7A1B9265FABA" },
+      { "name": "m3-1-vertical-story.scene.json", "bytes": 1002, "sha256": "D8D5A1188382BDAA0DDE3A2262E2D285A59062803C5AEF170848B008DA059971" }
+    ]
+  },
+  "visualReview": {
+    "status": "PARTIAL",
+    "agentReviewed": "UI screenshots and contact sheets for technical layout only.",
+    "notReviewed": "Final aesthetic approval of colour, motion, emotion, vertical safe area and overall story quality.",
+    "reason": "User visual acceptance has not been provided."
+  },
+  "userAcceptance": {
+    "status": "PARTIAL",
+    "reason": "Evidence is ready for user review; no user approval was granted in this handoff."
+  }
+}

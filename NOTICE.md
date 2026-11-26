@@ -61,7 +61,21 @@ Milestone 3:
 - `evidence/m3-family-story.scene.json`
 - `evidence/m3-vertical-story.scene.json`
 
-Older `evidence/character-*` files were already present and approved in Milestone 0; they were preserved and their SHA256 hashes were verified against `evidence/MANIFEST.txt`. The Milestone 0/1/2 hashes are unchanged after Milestone 3. See `evidence/MANIFEST.txt` (30 entries) and `docs/qa/milestone-2-verification.json` / `docs/qa/milestone-3-verification.json` for current hashes and technical checks.
+Milestone 3.1 (added, not replacing Milestone 3):
+
+- `evidence/m3-1-scene-studio.png`
+- `evidence/m3-1-scene-studio-1366.png`
+- `evidence/m3-1-vertical-preview.png`
+- `evidence/m3-1-vertical-preview-1366.png`
+- `evidence/m3-1-preview-render-comparison.png`
+- `evidence/m3-1-prop-interaction-sheet.png`
+- `evidence/m3-1-story-contact-sheet.png`
+- `evidence/m3-1-family-story.mp4`
+- `evidence/m3-1-vertical-story.mp4`
+- `evidence/m3-1-family-story.scene.json`
+- `evidence/m3-1-vertical-story.scene.json`
+
+Older `evidence/character-*` files were already present and approved in Milestone 0; they were preserved and their SHA256 hashes were verified against `evidence/MANIFEST.txt`. The Milestone 0/1/2/3 hashes are unchanged after Milestone 3.1. See `evidence/MANIFEST.txt` (41 entries: 30 older + 11 M3.1) and `docs/qa/milestone-2-verification.json`, `docs/qa/milestone-3-verification.json`, `docs/qa/milestone-3-1-verification.json` for current hashes and technical checks.
 
 ## Changes made on top of upstream `f7f3512`
 
@@ -98,15 +112,24 @@ Older `evidence/character-*` files were already present and approved in Mileston
 7. `v2/scenes/m3-family-story.json`, `v2/scenes/m3-vertical-story.json`, `v2/scenes/m3-camera-test.json` and generated compositions — acceptance scenes plus a compiler-only 3D camera pan/zoom check; project metadata and snapshots live separately in `v2/data/scenes/`.
 8. Documentation: `docs/MILESTONE_3_FINAL_REPORT.md`, `docs/qa/milestone-3-verification.json`, M3 offline logs and evidence hashes in `evidence/MANIFEST.txt`.
 
-No runtime, character definition, SVG geometry, skeleton, GSAP animation, action preset, facial expression or animal animation was rewritten in Milestone 3. No new Rig Engine was introduced; no character is drawn from basic primitives, and no new per-character render function exists.
+### Milestone 3.1 (after `5fd9345`)
+
+1. `tools/v2_scene_build.py` — orientation-aware caption layout and safe areas, disabled-caption handling, story-rule warnings, `durationSource`/`timelineDuration` build metadata and cross-drive `relpath` fallback. The authoritative duration comes from `timings.json`/`build.json`/`data-duration`; raw `tl.duration()` remains debug-only.
+2. `tools/serve.py` — `GET /api/v2/scenes/<id>/validate`, render output restricted to `v2/output/<name>.mp4`, containment/shell-safety checks, static path traversal blocked, SVG script/external URL/foreignObject refused, env-only render worker, locked jobs and cancel scoped to the job's recorded PID/tree with `cancelKill` logging.
+3. `v2/scene.html`, `v2/shell.css`, `v2/shared.js`, `v2/index.html` — crop-free fit preview at native 16:9/9:16, timeline using authoritative duration, fixed bottom timeline with independent panel scroll, action search/groups/selected state, subtitle controls, Vietnamese labels, main-UI Milestone labels removed, debug moved to Advanced and step/dialogue speed wording corrected.
+4. `tools/m3_1_offline_check.py` — per-page offline check for V2 pages, Scene Studio, two M3.1 compositions and an M3 regression composition; writes a new result file and preserves M2/M3 results.
+5. `v2/scenes/m3-1-family-story.json`, `v2/scenes/m3-1-vertical-story.json`, their project/snapshot files, generated compositions and two MP4s — final story has the child showing and drinking from the cup; the mother does not drink; there is no final `standUp`. The five-interaction proof used a temporary instrumented composition only.
+6. Documentation: `docs/MILESTONE_3_1_FINAL_REPORT.md`, `docs/qa/milestone-3-1-verification.json`, `docs/qa/m3-1-*.json`/`.txt` detail files and 11 new `evidence/MANIFEST.txt` entries.
+
+No runtime, character definition, SVG geometry, skeleton, GSAP animation, action preset, facial expression or animal animation was rewritten in Milestone 3 or 3.1. No new Rig Engine was introduced; no character is drawn from basic primitives, and no new per-character render function exists. Milestone 3.1 used only existing runtime V2 configuration and existing backgrounds.
 
 ## Offline status
 
-**Full.** All V2 pages and the original Studio load JavaScript, fonts and assets locally; `tools/v2_offline_check.py` opened 7/7 M2 pages and `tools/m3_offline_check.py` opened 4/4 M3 pages with external DNS refused, recording 0 external requests and 0 page errors. HyperFrames is pinned to the cached `0.9.52` and invoked with `npx --offline`. See `docs/qa/m2-offline-results.json` and `docs/qa/m3-offline-results.json`; this is a technical check, not an aesthetic review.
+**Full.** All V2 pages and the original Studio load JavaScript, fonts and assets locally; `tools/v2_offline_check.py` opened 7/7 M2 pages, `tools/m3_offline_check.py` opened 4/4 M3 pages and `tools/m3_1_offline_check.py` opened 9/9 M3.1 pages with external DNS refused, recording 0 external requests and 0 page errors. HyperFrames is pinned to the cached `0.9.52` and invoked with `npx --offline`. The M3.1 compile/render proof ran under a process-scoped invalid proxy plus Chrome DNS blocking; host firewall changes require admin and were not applied, so OS-wide network isolation is not claimed. See `docs/qa/m2-offline-results.json`, `docs/qa/m3-offline-results.json`, `docs/qa/m3-1-offline-results.json` and `docs/qa/m3-1-offline-render.json`; this is a technical check, not an aesthetic review.
 
 ## Git
 
-Baseline commit: `ee0c09a006e13ddb3116e7f265891639d87121a5`. Milestone 1 handoff: `ef4246f`. Milestone 2 implementation commit: `a1789a7dafc7a30ffbf07128ab0830c1eb2192c9` (followed by a docs-only commit recording this hash). Milestone 3 implementation commit: `602c39d6e136385769234a23412d7293ddcd191f` (followed by a docs-only commit recording this hash). No push was performed. Git ownership on this host requires a per-command override:
+Baseline commit: `ee0c09a006e13ddb3116e7f265891639d87121a5`. Milestone 1 handoff: `ef4246f`. Milestone 2 implementation commit: `a1789a7dafc7a30ffbf07128ab0830c1eb2192c9` (followed by a docs-only commit recording this hash). Milestone 3 implementation commit: `602c39d6e136385769234a23412d7293ddcd191f` (followed by a docs-only commit recording this hash). Milestone 3.1 implementation commit: `5fd934584f25f319f1a78efb3d3128f4dffdd9b4` (followed by a docs-only commit recording this hash). No push was performed. Git ownership on this host requires a per-command override:
 
 ```powershell
 git -c safe.directory='D:/AI-Motion-Studio-V2' -C 'D:\AI-Motion-Studio-V2' <command>
