@@ -1,0 +1,107 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Action review</title>
+<!-- TRANG DUYỆT ĐỘNG TÁC — mọi động tác của một nhân vật, chạy qua sequence() đúng như trong cảnh, chụp nhiều nhịp:
+       tools/actions.html?nv=<id>[&stance=turned][&only=nhãn,nhãn][&cols=6][&zoom=2]
+     Mỗi hàng một mục của tools/action-catalog.json (bước diễn mẫu, món đồ cầm, con thú trong tầm tay), mỗi cột một
+     thời điểm. Gọi động tác trực tiếp thì không thấy lỗi chỉ xảy ra trong sequence() (vd. lệnh `set` ở mốc 0 bị bỏ
+     qua): trang này dùng đúng đường đi của tools/scene.py. Hàng nào động tác báo lỗi thì hiện chữ đỏ. -->
+<script src="../vendor/gsap-3.15.1.min.js"></script>
+<body style="margin:0;background:#1d3a4b;font:12px system-ui;color:#cfe">
+<div id="sheet"></div>
+<script type="module">
+import { RigThu, createCharacter, createPet, createProp, sequence, seed } from '../runtime/index.js';
+const query = new URLSearchParams(location.search);
+const id = query.get('nv') || 'vet', isPet = id in RigThu.LOAI, turned = query.get('stance') === 'turned';
+const only = (query.get('only') || '').split(',').map((label) => label.trim()).filter(Boolean);
+const cols = Math.max(2, +(query.get('cols') || 6)), zoom = Math.min(4, Math.max(1, +(query.get('zoom') || 1))), cellW = 230 * zoom, cellH = 250 * zoom;
+const catalog = await (await fetch('action-catalog.json', { cache: 'no-store' })).json();
+const kind = isPet ? RigThu.LOAI[id].loai : null;
+const entries = (isPet ? catalog.pets : catalog.people)
+  .filter((entry) => !entry.species || entry.species === kind)
+  .filter((entry) => !only.length || only.includes(entry.label));
+const sheet = document.getElementById('sheet');
+const title = document.createElement('div');
+title.style.cssText = 'padding:8px 10px;font-size:15px;font-weight:600';
+title.textContent = `${id} · ${turned ? 'turned 3/4' : 'facing front'} · ${entries.length} actions · columns = moments through each action`;
+sheet.appendChild(title);
+let failures = 0;
+const failed = [];
+for (const entry of entries) {
+  const row = document.createElement('div'); row.style.cssText = 'display:flex;align-items:stretch;border-top:1px solid #2c5166';
+  const name = document.createElement('div'); name.style.cssText = 'width:150px;padding:8px;flex:none;font-weight:600'; name.textContent = entry.label;
+  row.appendChild(name); sheet.appendChild(row);
+  for (let column = 0; column < cols; column++) {
+    const cell = document.createElement('div'); cell.style.cssText = `position:relative;width:${cellW}px;height:${cellH}px;overflow:hidden;flex:none;border-left:1px solid #2c5166`;
+    row.appendChild(cell);
+    try {
+      seed(3);
+      let pet = null;
+      // Con vật đặt trong TẦM TAY (ngang bàn khám), ở phía tay phải — như trong bài kiểm tra tools/check.html.
+      if (entry.pet) {
+        const petHost = document.createElement('div'); petHost.style.cssText = `position:absolute;left:${115 * zoom}px;top:${(entry.petOnFloor ? 162 : 118) * zoom}px;width:${100 * zoom}px;height:${82 * zoom}px`;     // petOnFloor: con vật đứng dưới sàn (quỳ xuống mới với tới)
+        cell.appendChild(petHost); pet = createPet(petHost, { species: entry.pet, wear: entry.wear || [] }).rig;
+      }
+      const host = document.createElement('div'); host.style.cssText = isPet ? `position:absolute;left:${15 * zoom}px;top:${60 * zoom}px;width:${200 * zoom}px;height:${165 * zoom}px` : `position:absolute;left:${5 * zoom}px;top:${10 * zoom}px;width:${200 * zoom}px;height:${235 * zoom}px`;
+      cell.insertBefore(host, cell.firstChild);
+      // CON VẬT CẠNH MỘT NGƯỜI (đợt 35: liếm tay, chạy nấp): người `entry.person` đứng cạnh, cỡ thật so với con vật (host con vật
+      // = 0,43 × host người), sàn hai bên trùng nhau; vẽ SAU con vật (đứng trước nó) — con vật nấp sau chân người ấy.
+      let person = null;
+      // HAI NGƯỜI (đợt 38 C: đập tay, ôm, vỗ vai, thì thầm, đưa túi thuốc): người `entry.person` đứng bên phải, cách tâm
+      // `personGap` px (ô cao 235), cỡ `personScale` (trẻ con ~0,75) — chân cùng một sàn; "@person" trong các bước, "@self" (người
+      // của hàng) trong `personSteps`.
+      if (!isPet && entry.person) {
+        const tall = 235 * zoom * (entry.personScale || 1), gap = (entry.personGap || 84) * zoom, floor = 10 * zoom + 235 * zoom;
+        host.style.left = `${-30 * zoom}px`;
+        const personHost = document.createElement('div');
+        personHost.style.cssText = `position:absolute;left:${70 * zoom + gap - tall * 200 / 470}px;top:${floor - tall}px;width:${tall * 400 / 470}px;height:${tall}px`;
+        cell.insertBefore(personHost, entry.personFront ? null : host);
+        person = createCharacter(personHost, { id: entry.person, items: entry.personItems || null, itemsHidden: !!entry.personItemsHidden }).rig;
+      }
+      if (isPet && entry.person) {
+        const tall = 225 * zoom, petTall = tall * 0.43, floor = 10 * zoom + tall * 458 / 470;
+        host.style.cssText = `position:absolute;left:${20 * zoom}px;top:${floor - petTall * 292 / 330}px;width:${petTall * 400 / 330}px;height:${petTall}px`;
+        const personHost = document.createElement('div');
+        personHost.style.cssText = `position:absolute;left:${(entry.personAt || 150) * zoom - tall * 200 / 470}px;top:${10 * zoom}px;width:${tall * 400 / 470}px;height:${tall}px`;
+        cell.insertBefore(personHost, host.nextSibling);
+        person = createCharacter(personHost, { id: entry.person }).rig;
+      }
+      const rig = isPet ? createPet(host, { species: id, wear: entry.wear || [] }).rig
+        : createCharacter(host, { id, items: entry.items || null, itemsHidden: !!entry.itemsHidden, wear: entry.wearPerson || [] }).rig;
+      if (turned && !isPet) rig.state.facing = 0.55;
+      // "scale": một cái cân trên sàn, bên trái người (phía không có con vật) — `@scale` trong các bước (đợt 35: `weigh`).
+      let scale = null;
+      if (entry.scale) {
+        const scaleHost = document.createElement('div'); scaleHost.style.cssText = `position:absolute;left:${(5 - 62) * zoom}px;top:${10 * zoom}px;width:${200 * zoom}px;height:${235 * zoom}px`;
+        cell.insertBefore(scaleHost, cell.firstChild); scale = createProp(scaleHost, 'scale', { reading: entry.scale === true ? '4.2 kg' : String(entry.scale) });
+      }
+      // ĐẾ THANH TOÁN (đợt 39 A: quét QR, quẹt thẻ): `entry.stand` — một đạo cụ `paystand` đứng cạnh người, lệch `dx` đơn vị khung (400 × 470), mặt quầy cao `on`;
+      // `@qr` / `@reader` trong các bước là chỗ mã QR / máy quẹt thẻ của nó.
+      let stand = null;
+      if (entry.stand) {
+        const standHost = document.createElement('div'); standHost.style.cssText = `position:absolute;left:${(5 + entry.stand.dx * 0.5) * zoom}px;top:${10 * zoom}px;width:${200 * zoom}px;height:${235 * zoom}px`;
+        cell.insertBefore(standHost, cell.firstChild); stand = createProp(standHost, 'paystand', { on: entry.stand.on });
+      }
+      const steps = entry.steps.map((step) => (Array.isArray(step) ? step.map((arg) => (arg === '@pet' ? pet : arg === '@scale' ? scale : arg === '@person' ? person : arg === '@qr' && stand ? { x: stand.qr.x + entry.stand.dx, y: stand.qr.y } : arg === '@reader' && stand ? { x: stand.reader.x + entry.stand.dx, y: stand.reader.y } : arg)) : step));
+      // ĐỢT 39 C: chụp ảnh tự sướng cùng ai — `{ "with": "@person" }` (hay "@pet") trong tuỳ chọn của bước.
+      for (const step of steps) if (Array.isArray(step)) step.forEach((arg, n) => { if (arg && typeof arg === 'object' && !arg.svg && (arg.with === '@person' || arg.with === '@pet')) step[n] = { ...arg, with: arg.with === '@pet' ? pet : person }; });
+      const line = sequence(rig, steps);
+      const other = person && entry.personSteps ? sequence(person, entry.personSteps.map((step) => (Array.isArray(step) ? step.map((arg) => (arg === '@pet' || arg === '@self' ? rig : arg)) : step))) : null;
+      const at = line.duration() * (column + 0.5) / cols;
+      line.time(at); rig.render();
+      if (other) { other.time(Math.min(at, other.duration())); person.render(); }
+      const stamp = document.createElement('span'); stamp.style.cssText = 'position:absolute;right:4px;top:2px;color:#8fb3c4';
+      stamp.textContent = `${at.toFixed(2)} s`; cell.appendChild(stamp);
+    } catch (error) {
+      failures++;
+      failed.push(`${entry.label} @${column}: ${error.message || error}`);
+      cell.innerHTML = `<div style="color:#ff8a80;padding:8px;font-size:11px">${String(error.message || error).replace(/</g, '&lt;')}</div>`;
+    }
+  }
+}
+title.textContent += failures ? ` · ${failures} cells FAILED` : '';
+// Danh sách lỗi dạng chữ để tools/actions.sh in ra (không cần nhìn ảnh để biết hàng nào hỏng).
+const report = document.createElement('pre'); report.id = 'failures'; report.style.cssText = 'color:#ff8a80;padding:8px';
+report.textContent = failed.join('\n'); sheet.appendChild(report);
+document.title = failures ? 'ERROR' : 'DONE';
+</script>

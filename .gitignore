@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.png
+!docs/*.png
+!evidence/*.png
+node_modules/
+examples/scene*/*/
+!examples/scene*/voice/
+
+# V2 local runtime state
+.venv/
+tmp/
+run/
+v2/scenes/*/
+!v2/scenes/*.json
+*.log

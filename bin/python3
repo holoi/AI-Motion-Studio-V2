@@ -1,0 +1,4 @@
+#!/bin/sh
+# Minimal python3 shim for upstream *.sh tools on Windows.
+# Uses the V2-only virtual environment, never a machine-wide install.
+exec "D:/AI-Motion-Studio-V2/.venv/Scripts/python.exe" "$@"
