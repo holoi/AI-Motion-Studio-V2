@@ -94,6 +94,8 @@ def main():
     parser.add_argument('--scale', type=float, default=1, help='device pixel ratio of the screenshots (2: twice as many pixels each way)')
     parser.add_argument('--size-js', help='JavaScript evaluated after the page is finished; returns "W,H" for the screenshot')
     parser.add_argument('--log', help='write page errors here')
+    parser.add_argument('--offline', action='store_true', help='refuse every external DNS lookup (localhost still allowed) and record page-initiated external requests')
+    parser.add_argument('--network-log', help='with --offline: write page-initiated external requests here as JSON')
     parser.add_argument('--steps', help='a JSON file: a list of {"eval": "JS"} and {"screenshot": "out.png"} run in order once the page is finished; '
                                         'the values of the evals are printed as a JSON list (tools/light_side.py)')
     args = parser.parse_args()
@@ -107,8 +109,13 @@ def main():
     # "Directory not empty" và biến một lượt chạy thành công thành thất bại.
     profile = tempfile.mkdtemp(prefix='chrome-run-')
     try:
-        chrome = subprocess.Popen([args.chrome, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
-                                   '--remote-debugging-port=0', f'--user-data-dir={profile}', 'about:blank'],
+        chrome_args = [args.chrome, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
+                       '--remote-debugging-port=0', f'--user-data-dir={profile}']
+        if args.offline:
+            # Chặn DNS của mọi host trừ localhost — trang vẫn tải được qua serve.py nhưng không
+            # thể lấy font/script/ảnh từ mạng dù có sót link cũ.
+            chrome_args += ['--disable-background-networking', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost']
+        chrome = subprocess.Popen(chrome_args + ['about:blank'],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
         try:
             endpoint, started = None, time.time()
@@ -124,7 +131,12 @@ def main():
             session = tools.call('Target.attachToTarget', {'targetId': target, 'flatten': True})['sessionId']
             call = lambda method, params=None: tools.call(method, params, session)
             evaluate = lambda expression: call('Runtime.evaluate', {'expression': expression, 'returnByValue': True}).get('result', {}).get('value')
+            # Các bước có thể trả Promise (chờ lưu xong qua API) — cần awaitPromise để không đóng
+            # trình duyệt khi request vẫn còn đang bay.
+            evaluate_async = lambda expression: call('Runtime.evaluate', {'expression': expression, 'returnByValue': True,
+                                                                          'awaitPromise': True}).get('result', {}).get('value')
             call('Page.enable'); call('Runtime.enable')
+            if args.offline: call('Network.enable')
             call('Emulation.setDeviceMetricsOverride', {'width': width, 'height': height, 'deviceScaleFactor': args.scale, 'mobile': False})
             call('Page.navigate', {'url': args.url})
             title, deadline, crashed = '', time.time() + args.timeout, False
@@ -144,7 +156,7 @@ def main():
             if args.steps and ok:
                 values = []
                 for step in json.load(open(args.steps, encoding='utf-8')):
-                    if 'eval' in step: values.append(evaluate(step['eval']))
+                    if 'eval' in step: values.append(evaluate_async(step['eval']))
                     if 'screenshot' in step:
                         call('Runtime.evaluate', {'expression': 'new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))', 'awaitPromise': True})
                         with open(step['screenshot'], 'wb') as f: f.write(base64.b64decode(call('Page.captureScreenshot', {'format': 'png'})['data']))
@@ -159,6 +171,21 @@ def main():
                     errors.append(' '.join(str(a.get('value', a.get('description', ''))) for a in event['params'].get('args', [])))
             if args.log:
                 with open(args.log, 'w', encoding='utf-8') as f: f.write('\n'.join(errors) + ('\n' if errors else ''))
+            if args.network_log:
+                origin_match = re.match(r'https?://[^/]+', args.url)
+                origin = origin_match.group(0) if origin_match else ''
+                external = []
+                for event in tools.events:
+                    if event.get('method') != 'Network.requestWillBeSent': continue
+                    params = event['params']
+                    url = params.get('request', {}).get('url', '')
+                    initiator = params.get('initiator', {})
+                    if url.startswith(('data:', 'blob:', 'about:')) or url.startswith(origin): continue
+                    if initiator.get('url', '').startswith(origin):
+                        external.append({'url': url, 'type': initiator.get('type', 'other')})
+                with open(args.network_log, 'w', encoding='utf-8') as f:
+                    json.dump(external, f, ensure_ascii=False, indent=2)
+                    f.write('\n')
             if args.dump:
                 html = evaluate('"<!DOCTYPE html>" + document.documentElement.outerHTML') or ''
                 if args.dump == '-': sys.stdout.write(html)

@@ -11115,6 +11115,605 @@ const __default = {
 };
 return { default: __default };
 })();
+__m['characters/v2-records.js'] = (function () {
+const __default = [
+  {
+    "id": "elder_man",
+    "base": "default",
+    "name": "Người ông",
+    "group": "Gia đình",
+    "reviewStatus": "ready",
+    "source": "V2 preset — derived from upstream default + granny/grandpa age cues",
+    "license": "MIT (upstream-derived)",
+    "definition": {
+      "outfit": "plainCoat",
+      "hair": "bald",
+      "backHair": "low",
+      "beard": "moustache",
+      "faceExtras": [
+        "wrinkles",
+        "roundGlasses"
+      ],
+      "colors": {
+        "skin": "#dfb08c",
+        "skinShadow": "#c4916d",
+        "hair": "#e6e6e0",
+        "hairHighlight": "#ffffff",
+        "brows": "#d2d2cc",
+        "top": "#c8a24a",
+        "topShadow": "#a07d2b",
+        "innerShirt": "#f4f2ec",
+        "trousers": "#7d838d",
+        "shoes": "#4a3a30",
+        "accent": "#6b5a3a",
+        "lips": "#9b6a60",
+        "iris": "#2e1f14",
+        "lineStroke": "#7a5a10"
+      },
+      "restPose": {
+        "smile": 0.45,
+        "mouthOpen": 0.04,
+        "upperArmL": 10,
+        "upperArmR": 10,
+        "forearmL": -84,
+        "forearmR": -84
+      }
+    },
+    "config": {
+      "proportions": {
+        "headSize": 1.34,
+        "neckDrop": 16,
+        "torsoScale": 0.9,
+        "legScale": 0.62
+      },
+      "arms": {
+        "upperArmLength": 1.0,
+        "forearmLength": 0.78,
+        "armThickness": 0.88,
+        "handSize": 0.95,
+        "restUpperArm": 10,
+        "restForearm": -84
+      },
+      "legs": {
+        "thighLength": 1.22,
+        "shinLength": 1.12,
+        "legThickness": 0.98,
+        "legGap": 14,
+        "footSize": 1
+      },
+      "posture": {
+        "stoop": 0.55
+      },
+      "faceShape": {
+        "widestY": -7,
+        "jawSquareness": -0.25
+      },
+      "brows": {
+        "halfLength": 10.5,
+        "thickness": 2.6,
+        "arch": 1.4,
+        "taper": 0.5,
+        "slant": -4
+      }
+    }
+  },
+  {
+    "id": "elder_woman",
+    "base": "default",
+    "name": "Người bà",
+    "group": "Gia đình",
+    "reviewStatus": "ready",
+    "source": "V2 preset — derived from upstream default + granny age cues",
+    "license": "MIT (upstream-derived)",
+    "definition": {
+      "outfit": "shirt",
+      "hair": "bun",
+      "faceExtras": [
+        "wrinkles"
+      ],
+      "skirt": {
+        "kind": "skirt",
+        "length": 1.4,
+        "flare": 5
+      },
+      "colors": {
+        "skin": "#e7bd9c",
+        "skinShadow": "#cfa07e",
+        "hair": "#cfd3d8",
+        "hairHighlight": "#eef0f2",
+        "brows": "#a9adb3",
+        "top": "#9d86ad",
+        "topShadow": "#7d688f",
+        "innerShirt": "#f6f2f6",
+        "skirt": "#6d5a7d",
+        "trousers": "#e7bd9c",
+        "shoes": "#f4f4f2",
+        "accent": "#d6457a",
+        "lips": "#985663",
+        "iris": "#2e1f14"
+      },
+      "restPose": {
+        "smile": 0.7,
+        "mouthOpen": 0.04,
+        "upperArmL": 8,
+        "upperArmR": 8,
+        "forearmL": -10,
+        "forearmR": -10
+      }
+    },
+    "config": {
+      "proportions": {
+        "headSize": 1.34,
+        "neckDrop": 16,
+        "torsoScale": 0.9,
+        "legScale": 0.62
+      },
+      "arms": {
+        "upperArmLength": 1.0,
+        "forearmLength": 0.78,
+        "armThickness": 0.88,
+        "handSize": 0.95,
+        "restUpperArm": 8,
+        "restForearm": -10
+      },
+      "legs": {
+        "thighLength": 1.22,
+        "shinLength": 1.12,
+        "legThickness": 0.98,
+        "legGap": 14,
+        "footSize": 1
+      },
+      "posture": {
+        "stoop": 0.6,
+        "skirtLength": 1.4,
+        "skirtFlare": 5
+      },
+      "faceShape": {
+        "widestY": -7,
+        "jawSquareness": -0.25
+      },
+      "brows": {
+        "halfLength": 10.5,
+        "thickness": 2.6,
+        "arch": 1.4,
+        "taper": 0.5,
+        "slant": -4
+      }
+    }
+  },
+  {
+    "id": "father",
+    "base": "default",
+    "name": "Người cha",
+    "group": "Gia đình",
+    "reviewStatus": "ready",
+    "source": "V2 preset — derived from upstream default template",
+    "license": "MIT (upstream-derived)",
+    "definition": {
+      "outfit": "shirt",
+      "hair": "sidePart",
+      "beard": "shortBeard",
+      "colors": {
+        "skin": "#e8b991",
+        "skinShadow": "#cf9a72",
+        "hair": "#2b211c",
+        "hairHighlight": "#554237",
+        "brows": "#302620",
+        "top": "#30547c",
+        "topShadow": "#233e5e",
+        "innerShirt": "#f2f4f5",
+        "trousers": "#39414d",
+        "shoes": "#28252a",
+        "accent": "#2b3f63",
+        "lips": "#a8695d",
+        "iris": "#33251a"
+      },
+      "restPose": {
+        "smile": 0.35,
+        "mouthOpen": 0.05,
+        "upperArmL": 11,
+        "upperArmR": 11,
+        "forearmL": -72,
+        "forearmR": -72
+      }
+    },
+    "config": {
+      "proportions": {
+        "headSize": 1.24,
+        "neckDrop": 5,
+        "torsoScale": 1.0,
+        "legScale": 0.88
+      },
+      "arms": {
+        "upperArmLength": 1.02,
+        "forearmLength": 0.92,
+        "armThickness": 0.92,
+        "handSize": 1.0,
+        "restUpperArm": 14,
+        "restForearm": -72
+      },
+      "legs": {
+        "thighLength": 1.22,
+        "shinLength": 1.15,
+        "legThickness": 1.0,
+        "legGap": 14,
+        "footSize": 1
+      },
+      "faceShape": {
+        "halfWidth": 49,
+        "crownHeight": 54,
+        "chinLength": 58,
+        "jawSquareness": 0.42,
+        "chinWidth": 0.92
+      },
+      "brows": {
+        "halfLength": 11.2,
+        "thickness": 3.6,
+        "arch": 1.3,
+        "taper": 0.3,
+        "slant": 2
+      },
+      "features": {
+        "eyeSize": 0.86,
+        "noseSize": 1.12,
+        "mouthWidth": 1.4
+      }
+    }
+  },
+  {
+    "id": "mother",
+    "base": "default",
+    "name": "Người mẹ",
+    "group": "Gia đình",
+    "reviewStatus": "ready",
+    "source": "V2 preset — derived from upstream default template",
+    "license": "MIT (upstream-derived)",
+    "definition": {
+      "outfit": "coat",
+      "hair": "bob",
+      "colors": {
+        "skin": "#f1c9aa",
+        "skinShadow": "#d9a681",
+        "hair": "#3a2620",
+        "hairHighlight": "#6a4936",
+        "brows": "#4a3028",
+        "top": "#b6576a",
+        "topShadow": "#913f53",
+        "innerShirt": "#f8eef0",
+        "trousers": "#444b58",
+        "shoes": "#5a3a32",
+        "accent": "#d6788a",
+        "lips": "#b85c68",
+        "iris": "#3a2416",
+        "cheeks": "#eda6a0"
+      },
+      "restPose": {
+        "smile": 0.8,
+        "mouthOpen": 0.08,
+        "upperArmL": 9,
+        "upperArmR": 9,
+        "forearmL": -10,
+        "forearmR": -10
+      }
+    },
+    "config": {
+      "proportions": {
+        "headSize": 1.22,
+        "neckDrop": 5,
+        "torsoScale": 0.96,
+        "legScale": 0.9
+      },
+      "arms": {
+        "upperArmLength": 0.98,
+        "forearmLength": 0.88,
+        "armThickness": 0.78,
+        "handSize": 0.92,
+        "restUpperArm": 9,
+        "restForearm": -10
+      },
+      "legs": {
+        "thighLength": 1.2,
+        "shinLength": 1.16,
+        "legThickness": 0.92,
+        "legGap": 13,
+        "footSize": 0.95
+      },
+      "faceShape": {
+        "halfWidth": 47,
+        "crownHeight": 56,
+        "chinLength": 58,
+        "jawSquareness": -0.22,
+        "chinWidth": 0.82
+      },
+      "brows": {
+        "halfLength": 10.2,
+        "thickness": 2.4,
+        "arch": 3.4,
+        "taper": 0.5,
+        "slant": -1
+      },
+      "features": {
+        "eyeSize": 1.02,
+        "noseSize": 0.92,
+        "mouthWidth": 1.42
+      }
+    }
+  },
+  {
+    "id": "young_man",
+    "base": "default",
+    "name": "Nam thanh niên",
+    "group": "Gia đình",
+    "reviewStatus": "ready",
+    "source": "V2 preset — derived from upstream default template",
+    "license": "MIT (upstream-derived)",
+    "definition": {
+      "outfit": "tee",
+      "hair": "spiky",
+      "colors": {
+        "skin": "#ecc19c",
+        "skinShadow": "#d3a07a",
+        "hair": "#1d1a20",
+        "hairHighlight": "#4b424c",
+        "brows": "#262129",
+        "top": "#2f9e8f",
+        "topShadow": "#24796e",
+        "innerShirt": "#e9eef1",
+        "trousers": "#263248",
+        "shoes": "#f0f2f3",
+        "accent": "#2f9e8f",
+        "lips": "#a96156",
+        "iris": "#2f4f7a"
+      },
+      "restPose": {
+        "smile": 0.65,
+        "mouthOpen": 0.12,
+        "upperArmL": 8,
+        "upperArmR": 8,
+        "forearmL": -76,
+        "forearmR": -76
+      }
+    },
+    "config": {
+      "proportions": {
+        "headSize": 1.2,
+        "neckDrop": 4,
+        "torsoScale": 0.96,
+        "legScale": 0.9
+      },
+      "arms": {
+        "upperArmLength": 1.04,
+        "forearmLength": 0.92,
+        "armThickness": 0.8,
+        "handSize": 0.95,
+        "restUpperArm": 15,
+        "restForearm": -70
+      },
+      "legs": {
+        "thighLength": 1.22,
+        "shinLength": 1.18,
+        "legThickness": 0.9,
+        "legGap": 14,
+        "footSize": 1
+      },
+      "faceShape": {
+        "halfWidth": 46,
+        "crownHeight": 56,
+        "chinLength": 60,
+        "jawSquareness": 0.1,
+        "chinWidth": 0.88
+      },
+      "brows": {
+        "halfLength": 11,
+        "thickness": 3.1,
+        "arch": 2.1,
+        "taper": 0.4,
+        "slant": 3
+      }
+    }
+  },
+  {
+    "id": "young_woman",
+    "base": "default",
+    "name": "Nữ thanh niên",
+    "group": "Gia đình",
+    "reviewStatus": "ready",
+    "source": "V2 preset — derived from upstream default template",
+    "license": "MIT (upstream-derived)",
+    "definition": {
+      "outfit": "dress",
+      "hair": "ponytail",
+      "colors": {
+        "skin": "#f3cdb0",
+        "skinShadow": "#dbaa86",
+        "hair": "#4a3022",
+        "hairHighlight": "#80563c",
+        "brows": "#5a3a2c",
+        "top": "#7a5ab8",
+        "topShadow": "#5e4292",
+        "skirt": "#7a5ab8",
+        "trousers": "#f3cdb0",
+        "shoes": "#5a3a52",
+        "accent": "#e0a83a",
+        "lips": "#c05f70",
+        "iris": "#3a2416",
+        "cheeks": "#f0aaa4"
+      },
+      "restPose": {
+        "smile": 1,
+        "mouthOpen": 0.1,
+        "upperArmL": 8,
+        "upperArmR": 8,
+        "forearmL": -10,
+        "forearmR": -10
+      }
+    },
+    "config": {
+      "proportions": {
+        "headSize": 1.18,
+        "neckDrop": 3,
+        "torsoScale": 0.92,
+        "legScale": 0.94
+      },
+      "arms": {
+        "upperArmLength": 0.96,
+        "forearmLength": 0.86,
+        "armThickness": 0.72,
+        "handSize": 0.9,
+        "restUpperArm": 8,
+        "restForearm": -10
+      },
+      "legs": {
+        "thighLength": 1.26,
+        "shinLength": 1.2,
+        "legThickness": 0.86,
+        "legGap": 13,
+        "footSize": 0.92
+      },
+      "faceShape": {
+        "halfWidth": 45,
+        "crownHeight": 57,
+        "chinLength": 60,
+        "jawSquareness": -0.35,
+        "chinWidth": 0.7
+      },
+      "brows": {
+        "halfLength": 10,
+        "thickness": 2.2,
+        "arch": 4.2,
+        "taper": 0.55,
+        "slant": -1
+      },
+      "features": {
+        "eyeSize": 1.08,
+        "noseSize": 0.9,
+        "mouthWidth": 1.36
+      }
+    }
+  },
+  {
+    "name": "Gia đình V2 · Nam trưởng thành",
+    "group": "Gia đình",
+    "base": "default",
+    "definition": {
+      "outfit": "shirt",
+      "hair": "sidePart",
+      "colors": {
+        "skin": "#f2cdb0",
+        "hair": "#33261e",
+        "top": "#f6f7f9",
+        "topShadow": "#c9d0d9",
+        "trousers": "#2b3f63",
+        "shoes": "#22262e",
+        "accent": "#2b3f63",
+        "lips": "#a8695d",
+        "iris": "#2e1f14",
+        "brows": "#33261e",
+        "skinShadow": "#888888",
+        "hairHighlight": "#888888"
+      },
+      "restPose": {
+        "smile": 0.6,
+        "mouthOpen": 0.1
+      },
+      "faceExtras": []
+    },
+    "config": {
+      "proportions": {
+        "headSize": 1.37,
+        "neckDrop": 9,
+        "torsoScale": 0.94,
+        "legScale": 0.68
+      },
+      "arms": {
+        "upperArmLength": 1.09,
+        "forearmLength": 0.7,
+        "armThickness": 0.68,
+        "handSize": 0.95,
+        "restUpperArm": 19,
+        "restForearm": -97
+      },
+      "legs": {
+        "thighLength": 1.4,
+        "shinLength": 1.25,
+        "legThickness": 1,
+        "legGap": 14,
+        "footSize": 1
+      }
+    },
+    "id": "u_character_15f55ff6",
+    "reviewStatus": "draft",
+    "source": "V2 Character Builder",
+    "license": "MIT (upstream-derived)",
+    "thumbnail": "/v2/data/characters/thumbs/u_character_15f55ff6.png",
+    "createdAt": "2026-11-26T12:47:46+00:00",
+    "updatedAt": "2026-11-26T12:47:46+00:00",
+    "version": 1
+  }
+];
+return { default: __default };
+})();
+__m['characters/v2-adapter.js'] = (function () {
+const RECORDS = __m['characters/v2-records.js'].default;
+const PART_KEYS = ['roundGlasses', 'shortBeard', 'moustache', 'wrinkles', 'apronBib', 'cup', 'clipboard', 'phone', 'syringe', 'pills', 'leash', 'bag', 'card', 'stampcard', 'cash'];
+const HAIR_KEYS = ['crop', 'sidePart', 'bob', 'long', 'ponytail', 'bun', 'pigtails', 'curly', 'spiky', 'tufts', 'bald'];
+const OUTFIT_KEYS = ['scrubs', 'pawTunic', 'coat', 'plainCoat', 'tee', 'shirt', 'dress', 'hoodie', 'suit'];
+const BODY_KEYS = ['child', 'teen', 'adult', 'tall', 'stocky'];
+const FACE_EXTRA_KEYS = ['roundGlasses', 'wrinkles', 'apronBib'];
+function makeDefine(record) {
+  return (base, kit) => {
+    const d = record.definition || {};
+    const out = { ...base };
+    if (d.outfit) {
+      if (!OUTFIT_KEYS.includes(d.outfit)) throw new Error(`[v2] ${record.id}: unknown outfit "${d.outfit}"`);
+      Object.assign(out, kit.outfits[d.outfit]);
+    }
+    if (d.body) {
+      if (!BODY_KEYS.includes(d.body)) throw new Error(`[v2] ${record.id}: unknown body "${d.body}"`);
+      Object.assign(out, kit.bodies[d.body]);
+    }
+    if (d.hair) {
+      if (!HAIR_KEYS.includes(d.hair)) throw new Error(`[v2] ${record.id}: unknown hair "${d.hair}"`);
+      out.hair = kit.hair[d.hair]();
+    }
+    if (d.hat === false) out.hat = () => '';
+    if (d.backHair !== undefined) {
+      if (!['full', 'low', 'none'].includes(d.backHair)) throw new Error(`[v2] ${record.id}: bad backHair`);
+      out.backHair = d.backHair;
+    }
+    if (d.stoop !== undefined) out.stoop = d.stoop;
+    if (d.skirt !== undefined) out.skirt = d.skirt;
+    if (d.faceShape) out.faceShape = { ...d.faceShape };
+    if (d.brows) out.brows = { ...d.brows };
+    if (d.restPose) out.restPose = { ...(base.restPose || {}), ...d.restPose };
+    if (d.colors) out.colors = { ...(base.colors || {}), ...d.colors };
+    if (d.beard) {
+      if (!PART_KEYS.includes(d.beard)) throw new Error(`[v2] ${record.id}: unknown beard "${d.beard}"`);
+      out.beard = (p, c) => kit.parts[d.beard](c);
+    }
+    if (d.faceExtras && d.faceExtras.length) {
+      for (const key of d.faceExtras) if (!FACE_EXTRA_KEYS.includes(key)) throw new Error(`[v2] ${record.id}: unsupported faceExtra "${key}"`);
+      out.faceExtras = (p, c) => d.faceExtras.map((key) => kit.parts[key](c)).join('');
+    }
+    if (d.heldItemR) {
+      if (!PART_KEYS.includes(d.heldItemR)) throw new Error(`[v2] ${record.id}: unknown heldItemR "${d.heldItemR}"`);
+      out.heldItemR = (p, c) => kit.parts[d.heldItemR](c);
+    }
+    out.name = record.name || record.id;
+    return out;
+  };
+}
+function registerV2(record, register, id = record.id) {
+  register({ id, base: record.base || 'default', define: makeDefine(record) });
+  return id;
+}
+const __default = RECORDS.map((record) => ({
+  id: record.id,
+  base: record.base || 'default',
+  define: makeDefine(record),
+}));
+return { registerV2, default: __default };
+})();
 __m['characters/index.js'] = (function () {
 const receptionist = __m['characters/receptionist.js'].default;
 const barista = __m['characters/barista.js'].default;
@@ -11124,7 +11723,8 @@ const clerk = __m['characters/clerk.js'].default;
 const girl = __m['characters/girl.js'].default;
 const boy = __m['characters/boy.js'].default;
 const manager = __m['characters/manager.js'].default;
-const __default = [receptionist, barista, granny, grandpa, clerk, girl, boy, manager];
+const v2Characters = __m['characters/v2-adapter.js'].default;
+const __default = [receptionist, barista, granny, grandpa, clerk, girl, boy, manager, ...v2Characters];
 return { default: __default };
 })();
 __m['runtime/index.js'] = (function () {
@@ -11764,6 +12364,6 @@ dangKyDau(RigSVG, 'vet');
 for (const character of CUSTOM_CHARACTERS) registerCharacter(character);
 return { VERSION, GLOBAL_NAME, kit, validateConfig, registerCharacter, __setBakedConfigs, applyConfig, createCharacter, createPet, seed, list, sequence, shot, captions, conversation, RigSVG, RigThu, createProp, createSet, OVERVIEW, CAMERA_LIMITS, COMBOS, combo, expandCombo };
 })();
-__m['runtime/index.js'].__setBakedConfigs({});
+__m['runtime/index.js'].__setBakedConfigs({"elder_man": {"proportions": {"headSize": 1.34, "neckDrop": 16, "torsoScale": 0.9, "legScale": 0.62}, "arms": {"upperArmLength": 1.0, "forearmLength": 0.78, "armThickness": 0.88, "handSize": 0.95, "restUpperArm": 10, "restForearm": -84}, "legs": {"thighLength": 1.22, "shinLength": 1.12, "legThickness": 0.98, "legGap": 14, "footSize": 1}, "posture": {"stoop": 0.55}, "faceShape": {"widestY": -7, "jawSquareness": -0.25}, "brows": {"halfLength": 10.5, "thickness": 2.6, "arch": 1.4, "taper": 0.5, "slant": -4}}, "elder_woman": {"proportions": {"headSize": 1.34, "neckDrop": 16, "torsoScale": 0.9, "legScale": 0.62}, "arms": {"upperArmLength": 1.0, "forearmLength": 0.78, "armThickness": 0.88, "handSize": 0.95, "restUpperArm": 8, "restForearm": -10}, "legs": {"thighLength": 1.22, "shinLength": 1.12, "legThickness": 0.98, "legGap": 14, "footSize": 1}, "posture": {"stoop": 0.6, "skirtLength": 1.4, "skirtFlare": 5}, "faceShape": {"widestY": -7, "jawSquareness": -0.25}, "brows": {"halfLength": 10.5, "thickness": 2.6, "arch": 1.4, "taper": 0.5, "slant": -4}}, "father": {"proportions": {"headSize": 1.24, "neckDrop": 5, "torsoScale": 1.0, "legScale": 0.88}, "arms": {"upperArmLength": 1.02, "forearmLength": 0.92, "armThickness": 0.92, "handSize": 1.0, "restUpperArm": 14, "restForearm": -72}, "legs": {"thighLength": 1.22, "shinLength": 1.15, "legThickness": 1.0, "legGap": 14, "footSize": 1}, "faceShape": {"halfWidth": 49, "crownHeight": 54, "chinLength": 58, "jawSquareness": 0.42, "chinWidth": 0.92}, "brows": {"halfLength": 11.2, "thickness": 3.6, "arch": 1.3, "taper": 0.3, "slant": 2}, "features": {"eyeSize": 0.86, "noseSize": 1.12, "mouthWidth": 1.4}}, "mother": {"proportions": {"headSize": 1.22, "neckDrop": 5, "torsoScale": 0.96, "legScale": 0.9}, "arms": {"upperArmLength": 0.98, "forearmLength": 0.88, "armThickness": 0.78, "handSize": 0.92, "restUpperArm": 9, "restForearm": -10}, "legs": {"thighLength": 1.2, "shinLength": 1.16, "legThickness": 0.92, "legGap": 13, "footSize": 0.95}, "faceShape": {"halfWidth": 47, "crownHeight": 56, "chinLength": 58, "jawSquareness": -0.22, "chinWidth": 0.82}, "brows": {"halfLength": 10.2, "thickness": 2.4, "arch": 3.4, "taper": 0.5, "slant": -1}, "features": {"eyeSize": 1.02, "noseSize": 0.92, "mouthWidth": 1.42}}, "u_character_15f55ff6": {"proportions": {"headSize": 1.37, "neckDrop": 9, "torsoScale": 0.94, "legScale": 0.68}, "arms": {"upperArmLength": 1.09, "forearmLength": 0.7, "armThickness": 0.68, "handSize": 0.95, "restUpperArm": 19, "restForearm": -97}, "legs": {"thighLength": 1.4, "shinLength": 1.25, "legThickness": 1, "legGap": 14, "footSize": 1}}, "young_man": {"proportions": {"headSize": 1.2, "neckDrop": 4, "torsoScale": 0.96, "legScale": 0.9}, "arms": {"upperArmLength": 1.04, "forearmLength": 0.92, "armThickness": 0.8, "handSize": 0.95, "restUpperArm": 15, "restForearm": -70}, "legs": {"thighLength": 1.22, "shinLength": 1.18, "legThickness": 0.9, "legGap": 14, "footSize": 1}, "faceShape": {"halfWidth": 46, "crownHeight": 56, "chinLength": 60, "jawSquareness": 0.1, "chinWidth": 0.88}, "brows": {"halfLength": 11, "thickness": 3.1, "arch": 2.1, "taper": 0.4, "slant": 3}}, "young_woman": {"proportions": {"headSize": 1.18, "neckDrop": 3, "torsoScale": 0.92, "legScale": 0.94}, "arms": {"upperArmLength": 0.96, "forearmLength": 0.86, "armThickness": 0.72, "handSize": 0.9, "restUpperArm": 8, "restForearm": -10}, "legs": {"thighLength": 1.26, "shinLength": 1.2, "legThickness": 0.86, "legGap": 13, "footSize": 0.92}, "faceShape": {"halfWidth": 45, "crownHeight": 57, "chinLength": 60, "jawSquareness": -0.35, "chinWidth": 0.7}, "brows": {"halfLength": 10, "thickness": 2.2, "arch": 4.2, "taper": 0.55, "slant": -1}, "features": {"eyeSize": 1.08, "noseSize": 0.9, "mouthWidth": 1.36}}});
 return __m['runtime/index.js'];
 })();

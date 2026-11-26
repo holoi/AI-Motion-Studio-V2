@@ -1,0 +1,32 @@
+{
+  "id": "elder_man",
+  "base": "default",
+  "name": "Người ông",
+  "group": "Gia đình",
+  "reviewStatus": "ready",
+  "source": "V2 preset — derived from upstream default + granny/grandpa age cues",
+  "license": "MIT (upstream-derived)",
+  "definition": {
+    "outfit": "plainCoat",
+    "hair": "bald",
+    "backHair": "low",
+    "beard": "moustache",
+    "faceExtras": ["wrinkles", "roundGlasses"],
+    "colors": {
+      "skin": "#dfb08c", "skinShadow": "#c4916d",
+      "hair": "#e6e6e0", "hairHighlight": "#ffffff", "brows": "#d2d2cc",
+      "top": "#c8a24a", "topShadow": "#a07d2b", "innerShirt": "#f4f2ec",
+      "trousers": "#7d838d", "shoes": "#4a3a30", "accent": "#6b5a3a",
+      "lips": "#9b6a60", "iris": "#2e1f14", "lineStroke": "#7a5a10"
+    },
+    "restPose": { "smile": 0.45, "mouthOpen": 0.04, "upperArmL": 10, "upperArmR": 10, "forearmL": -84, "forearmR": -84 }
+  },
+  "config": {
+    "proportions": { "headSize": 1.34, "neckDrop": 16, "torsoScale": 0.9, "legScale": 0.62 },
+    "arms": { "upperArmLength": 1.0, "forearmLength": 0.78, "armThickness": 0.88, "handSize": 0.95, "restUpperArm": 10, "restForearm": -84 },
+    "legs": { "thighLength": 1.22, "shinLength": 1.12, "legThickness": 0.98, "legGap": 14, "footSize": 1 },
+    "posture": { "stoop": 0.55 },
+    "faceShape": { "widestY": -7, "jawSquareness": -0.25 },
+    "brows": { "halfLength": 10.5, "thickness": 2.6, "arch": 1.4, "taper": 0.5, "slant": -4 }
+  }
+}

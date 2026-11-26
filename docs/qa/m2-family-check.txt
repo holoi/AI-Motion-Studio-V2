@@ -1,0 +1,210 @@
+◆  Checking m2-family-scene
+[hyperframes] check: the report is saved to D:\AI-Motion-Studio-V2\v2\scenes\m2-family-scene\.hyperframes\artifacts\checks\30694593-2004-4155-a71b-c20363907195.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (AMD)" renderer="ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001636) Direct3D11 vs_5_0 ps_5_0, D3D11)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/138
+[hyperframes] check: craft 2/138
+[hyperframes] check: craft 3/138
+[hyperframes] check: craft 4/138
+[hyperframes] check: craft 5/138
+[hyperframes] check: craft 6/138
+[hyperframes] check: craft 7/138
+[hyperframes] check: craft 8/138
+[hyperframes] check: craft 9/138
+[hyperframes] check: craft 10/138
+[hyperframes] check: craft 11/138
+[hyperframes] check: craft 12/138
+[hyperframes] check: craft 13/138
+[hyperframes] check: craft 14/138
+[hyperframes] check: craft 15/138
+[hyperframes] check: craft 16/138
+[hyperframes] check: craft 17/138
+[hyperframes] check: craft 18/138
+[hyperframes] check: craft 19/138
+[hyperframes] check: craft 20/138
+[hyperframes] check: craft 21/138
+[hyperframes] check: craft 22/138
+[hyperframes] check: craft 23/138
+[hyperframes] check: craft 24/138
+[hyperframes] check: craft 25/138
+[hyperframes] check: craft 26/138
+[hyperframes] check: craft 27/138
+[hyperframes] check: craft 28/138
+[hyperframes] check: craft 29/138
+[hyperframes] check: craft 30/138
+[hyperframes] check: craft 31/138
+[hyperframes] check: craft 32/138
+[hyperframes] check: craft 33/138
+[hyperframes] check: craft 34/138
+[hyperframes] check: craft 35/138
+[hyperframes] check: craft 36/138
+[hyperframes] check: craft 37/138
+[hyperframes] check: craft 38/138
+[hyperframes] check: craft 39/138
+[hyperframes] check: craft 40/138
+[hyperframes] check: craft 41/138
+[hyperframes] check: craft 42/138
+[hyperframes] check: craft 43/138
+[hyperframes] check: craft 44/138
+[hyperframes] check: craft 45/138
+[hyperframes] check: craft 46/138
+[hyperframes] check: craft 47/138
+[hyperframes] check: craft 48/138
+[hyperframes] check: craft 49/138
+[hyperframes] check: craft 50/138
+[hyperframes] check: craft 51/138
+[hyperframes] check: craft 52/138
+[hyperframes] check: craft 53/138
+[hyperframes] check: craft 54/138
+[hyperframes] check: craft 55/138
+[hyperframes] check: craft 56/138
+[hyperframes] check: craft 57/138
+[hyperframes] check: craft 58/138
+[hyperframes] check: craft 59/138
+[hyperframes] check: craft 60/138
+[hyperframes] check: craft 61/138
+[hyperframes] check: craft 62/138
+[hyperframes] check: craft 63/138
+[hyperframes] check: craft 64/138
+[hyperframes] check: craft 65/138
+[hyperframes] check: craft 66/138
+[hyperframes] check: craft 67/138
+[hyperframes] check: craft 68/138
+[hyperframes] check: craft 69/138
+[hyperframes] check: craft 70/138
+[hyperframes] check: craft 71/138
+[hyperframes] check: craft 72/138
+[hyperframes] check: craft 73/138
+[hyperframes] check: craft 74/138
+[hyperframes] check: craft 75/138
+[hyperframes] check: craft 76/138
+[hyperframes] check: craft 77/138
+[hyperframes] check: craft 78/138
+[hyperframes] check: craft 79/138
+[hyperframes] check: craft 80/138
+[hyperframes] check: craft 81/138
+[hyperframes] check: craft 82/138
+[hyperframes] check: craft 83/138
+[hyperframes] check: craft 84/138
+[hyperframes] check: craft 85/138
+[hyperframes] check: craft 86/138
+[hyperframes] check: craft 87/138
+[hyperframes] check: craft 88/138
+[hyperframes] check: craft 89/138
+[hyperframes] check: craft 90/138
+[hyperframes] check: craft 91/138
+[hyperframes] check: craft 92/138
+[hyperframes] check: craft 93/138
+[hyperframes] check: craft 94/138
+[hyperframes] check: craft 95/138
+[hyperframes] check: craft 96/138
+[hyperframes] check: craft 97/138
+[hyperframes] check: craft 98/138
+[hyperframes] check: craft 99/138
+[hyperframes] check: craft 100/138
+[hyperframes] check: craft 101/138
+[hyperframes] check: craft 102/138
+[hyperframes] check: craft 103/138
+[hyperframes] check: craft 104/138
+[hyperframes] check: craft 105/138
+[hyperframes] check: craft 106/138
+[hyperframes] check: craft 107/138
+[hyperframes] check: craft 108/138
+[hyperframes] check: craft 109/138
+[hyperframes] check: craft 110/138
+[hyperframes] check: craft 111/138
+[hyperframes] check: craft 112/138
+[hyperframes] check: craft 113/138
+[hyperframes] check: craft 114/138
+[hyperframes] check: craft 115/138
+[hyperframes] check: craft 116/138
+[hyperframes] check: craft 117/138
+[hyperframes] check: craft 118/138
+[hyperframes] check: craft 119/138
+[hyperframes] check: craft 120/138
+[hyperframes] check: craft 121/138
+[hyperframes] check: craft 122/138
+[hyperframes] check: craft 123/138
+[hyperframes] check: craft 124/138
+[hyperframes] check: craft 125/138
+[hyperframes] check: craft 126/138
+[hyperframes] check: craft 127/138
+[hyperframes] check: craft 128/138
+[hyperframes] check: craft 129/138
+[hyperframes] check: craft 130/138
+[hyperframes] check: craft 131/138
+[hyperframes] check: craft 132/138
+[hyperframes] check: craft 133/138
+[hyperframes] check: craft 134/138
+[hyperframes] check: craft 135/138
+[hyperframes] check: craft 136/138
+[hyperframes] check: craft 137/138
+[hyperframes] check: craft 138/138
+[hyperframes] check: overlap 1/17
+[hyperframes] check: overlap 2/17
+[hyperframes] check: overlap 3/17
+[hyperframes] check: overlap 4/17
+[hyperframes] check: overlap 5/17
+[hyperframes] check: overlap 6/17
+[hyperframes] check: overlap 7/17
+[hyperframes] check: overlap 8/17
+[hyperframes] check: still running the overlap pass (0 s in this step)
+[hyperframes] check: overlap 9/17
+[hyperframes] check: overlap 10/17
+[hyperframes] check: overlap 11/17
+[hyperframes] check: overlap 12/17
+[hyperframes] check: overlap 13/17
+[hyperframes] check: overlap 14/17
+[hyperframes] check: overlap 15/17
+[hyperframes] check: overlap 16/17
+[hyperframes] check: overlap 17/17
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 0/0 text checks pass WCAG AA
+
+Craft
+  ⚠ film_silent: This 17 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.
+    index.html [data-composition-id] t=0s
+  0 error(s), 1 warning(s), 0 info(s)
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: D:\AI-Motion-Studio-V2\v2\scenes\m2-family-scene\.hyperframes\artifacts\checks\30694593-2004-4155-a71b-c20363907195.json
+Revision: none (unversioned)

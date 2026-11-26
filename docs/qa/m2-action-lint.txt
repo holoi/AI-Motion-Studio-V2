@@ -1,0 +1,3 @@
+◆  Linting action-test/index.html
+
+◇  0 errors, 0 warnings

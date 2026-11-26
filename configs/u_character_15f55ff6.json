@@ -1,0 +1,23 @@
+{
+  "proportions": {
+    "headSize": 1.37,
+    "neckDrop": 9,
+    "torsoScale": 0.94,
+    "legScale": 0.68
+  },
+  "arms": {
+    "upperArmLength": 1.09,
+    "forearmLength": 0.7,
+    "armThickness": 0.68,
+    "handSize": 0.95,
+    "restUpperArm": 19,
+    "restForearm": -97
+  },
+  "legs": {
+    "thighLength": 1.4,
+    "shinLength": 1.25,
+    "legThickness": 1,
+    "legGap": 14,
+    "footSize": 1
+  }
+}

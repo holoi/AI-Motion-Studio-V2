@@ -1,0 +1,24 @@
+Milestone 2 · API V2 kiểm thử bằng HTTP thật (tools/serve.py)
+Base: http://127.0.0.1:8311 (smoke) và http://127.0.0.1:8300 (chạy nghiệm thu)
+
+PASS create      POST /api/v2/characters        -> {"status":"ok","id":"u_character_7a897560"}
+PASS read        GET  /api/v2/characters/<id>   -> id khớp, version=1, liveConfig.proportions.headSize=1.24
+PASS update      PUT  /api/v2/characters/<id>   -> {"status":"ok","version":2}
+PASS thumbnail   POST /api/v2/characters/<id>/thumbnail -> {"status":"ok"}
+PASS trash       POST /api/v2/characters/<id>/trash     -> {"status":"ok"}
+PASS restore     POST /api/v2/characters/<id>/restore   -> {"status":"ok"}
+PASS delete      DELETE /api/v2/characters/<id>         -> {"status":"ok"}
+PASS health      GET /api/v2/health -> {"status":"ok","characters":0,"trash":0,"upstream":"f7f3512"}
+
+PASS reject invalid config key   {"config":{"proportions":{"bogus":1}}}
+  -> 400 {"error": "record.config.proportions.bogus: unsupported key"}
+PASS reject reserved upstream id {"id":"vet",...}
+  -> 400 {"error": "record.id: reserved upstream/preset id"}
+PASS reject path traversal id    {"id":"../evil",...}
+  -> 400 {"error": "record.id: use lowercase letters, digits and underscore"}
+
+Ghi chú: lúc đầu thumbnail ghi nhị phân qua atomic_write() (text mode) làm hỏng PNG;
+đã sửa bằng atomic_write_bytes() rồi kiểm lại magic byte trên nhân vật nghiệm thu.
+
+Builder UI (Chrome, không gọi API trực tiếp):
+PASS save từ /v2/builder.html -> u_character_15f55ff6, kèm thumbnail thật 21567 byte.

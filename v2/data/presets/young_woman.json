@@ -1,0 +1,29 @@
+{
+  "id": "young_woman",
+  "base": "default",
+  "name": "Nữ thanh niên",
+  "group": "Gia đình",
+  "reviewStatus": "ready",
+  "source": "V2 preset — derived from upstream default template",
+  "license": "MIT (upstream-derived)",
+  "definition": {
+    "outfit": "dress",
+    "hair": "ponytail",
+    "colors": {
+      "skin": "#f3cdb0", "skinShadow": "#dbaa86",
+      "hair": "#4a3022", "hairHighlight": "#80563c", "brows": "#5a3a2c",
+      "top": "#7a5ab8", "topShadow": "#5e4292", "skirt": "#7a5ab8",
+      "trousers": "#f3cdb0", "shoes": "#5a3a52", "accent": "#e0a83a",
+      "lips": "#c05f70", "iris": "#3a2416", "cheeks": "#f0aaa4"
+    },
+    "restPose": { "smile": 1, "mouthOpen": 0.1, "upperArmL": 8, "upperArmR": 8, "forearmL": -10, "forearmR": -10 }
+  },
+  "config": {
+    "proportions": { "headSize": 1.18, "neckDrop": 3, "torsoScale": 0.92, "legScale": 0.94 },
+    "arms": { "upperArmLength": 0.96, "forearmLength": 0.86, "armThickness": 0.72, "handSize": 0.9, "restUpperArm": 8, "restForearm": -10 },
+    "legs": { "thighLength": 1.26, "shinLength": 1.2, "legThickness": 0.86, "legGap": 13, "footSize": 0.92 },
+    "faceShape": { "halfWidth": 45, "crownHeight": 57, "chinLength": 60, "jawSquareness": -0.35, "chinWidth": 0.7 },
+    "brows": { "halfLength": 10, "thickness": 2.2, "arch": 4.2, "taper": 0.55, "slant": -1 },
+    "features": { "eyeSize": 1.08, "noseSize": 0.9, "mouthWidth": 1.36 }
+  }
+}

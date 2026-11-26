@@ -1,0 +1,91 @@
+{
+  "version": "1.0.0",
+  "source": "runtime/bodies.js, runtime/schema.js CONFIG_GROUPS, studio/params.js",
+  "note": "Mọi preset chỉ dùng nhóm/khoá config được runtime validateConfig chấp nhận. Không scale toàn bộ nhân vật; hostScale của upstream vẫn là lựa chọn riêng scene.",
+  "profiles": [
+    {
+      "id": "chibi",
+      "name": "Chibi",
+      "description": "Đầu rất to, thân và chân ngắn — giữ nguyên phong cách chibi của upstream.",
+      "config": {
+        "proportions": { "headSize": 1.68, "neckDrop": 16, "torsoScale": 0.8, "legScale": 0.52 },
+        "arms": { "upperArmLength": 0.78, "forearmLength": 0.62, "armThickness": 0.92, "handSize": 0.94, "restUpperArm": 9, "restForearm": -80 },
+        "legs": { "thighLength": 1.05, "shinLength": 1.0, "legThickness": 1.12, "legGap": 12, "footSize": 1.05 }
+      }
+    },
+    {
+      "id": "less_chibi",
+      "name": "Bớt chibi",
+      "description": "Đầu nhỏ hơn, tay chân dài hơn nhưng vẫn giữ nét hoạt hình.",
+      "config": {
+        "proportions": { "headSize": 1.24, "neckDrop": 6, "torsoScale": 0.95, "legScale": 0.84 },
+        "arms": { "upperArmLength": 0.88, "forearmLength": 0.88, "armThickness": 1.0, "handSize": 1.02, "restUpperArm": 14, "restForearm": -72 },
+        "legs": { "thighLength": 1.15, "shinLength": 1.12, "legThickness": 1.0, "legGap": 14, "footSize": 1.0 }
+      }
+    },
+    {
+      "id": "adult",
+      "name": "Người trưởng thành",
+      "description": "Bộ số người lớn chuẩn của runtime 0.81.0 (kit.bodies.adult).",
+      "config": {
+        "proportions": { "headSize": 1.37, "neckDrop": 9, "torsoScale": 0.94, "legScale": 0.68 },
+        "arms": { "upperArmLength": 1.09, "forearmLength": 0.7, "armThickness": 0.68, "handSize": 0.95, "restUpperArm": 19, "restForearm": -97 },
+        "legs": { "thighLength": 1.4, "shinLength": 1.25, "legThickness": 1, "legGap": 14, "footSize": 1 }
+      }
+    },
+    {
+      "id": "child",
+      "name": "Trẻ em",
+      "description": "Bộ số trẻ em chuẩn (kit.bodies.child); khi đứng cạnh người lớn nên dùng host thấp hơn.",
+      "config": {
+        "proportions": { "headSize": 1.62, "neckDrop": 15, "torsoScale": 0.8, "legScale": 0.5 },
+        "arms": { "upperArmLength": 0.8, "forearmLength": 0.62, "armThickness": 0.9, "handSize": 0.92, "restUpperArm": 9, "restForearm": -80 },
+        "legs": { "thighLength": 1.15, "shinLength": 1.1, "legThickness": 1.1, "legGap": 12, "footSize": 0.95 }
+      }
+    },
+    {
+      "id": "elder",
+      "name": "Người cao tuổi",
+      "description": "Cổ rụt, lưng hơi còng, chân ngắn hơn — dùng chung với wrinkles/stoop trong định nghĩa.",
+      "config": {
+        "proportions": { "headSize": 1.34, "neckDrop": 16, "torsoScale": 0.9, "legScale": 0.62 },
+        "arms": { "upperArmLength": 1.0, "forearmLength": 0.78, "armThickness": 0.88, "handSize": 0.95, "restUpperArm": 10, "restForearm": -84 },
+        "legs": { "thighLength": 1.22, "shinLength": 1.12, "legThickness": 0.98, "legGap": 14, "footSize": 1 },
+        "posture": { "stoop": 0.55 },
+        "faceShape": { "widestY": -7, "jawSquareness": -0.25 },
+        "brows": { "halfLength": 10.5, "thickness": 2.6, "arch": 1.4, "taper": 0.5, "slant": -4 }
+      }
+    },
+    {
+      "id": "slim",
+      "name": "Vóc dáng gầy",
+      "description": "Thân hẹp, tay chân mảnh, đầu nhỏ hơn — không đổi chiều cao host.",
+      "config": {
+        "proportions": { "headSize": 1.28, "neckDrop": 4, "torsoScale": 0.88, "legScale": 0.92 },
+        "arms": { "upperArmLength": 1.06, "forearmLength": 0.92, "armThickness": 0.74, "handSize": 0.9, "restUpperArm": 15, "restForearm": -70 },
+        "legs": { "thighLength": 1.2, "shinLength": 1.18, "legThickness": 0.82, "legGap": 14, "footSize": 0.95 }
+      }
+    },
+    {
+      "id": "balanced",
+      "name": "Vóc dáng cân đối",
+      "description": "Dáng đời thường ít chibi hơn cho video kể chuyện đời sống.",
+      "config": {
+        "proportions": { "headSize": 1.22, "neckDrop": 5, "torsoScale": 0.98, "legScale": 0.88 },
+        "arms": { "upperArmLength": 1.0, "forearmLength": 0.9, "armThickness": 0.86, "handSize": 0.98, "restUpperArm": 14, "restForearm": -72 },
+        "legs": { "thighLength": 1.22, "shinLength": 1.15, "legThickness": 0.98, "legGap": 14, "footSize": 1 }
+      }
+    },
+    {
+      "id": "stocky",
+      "name": "Vóc dáng đậm người",
+      "description": "Thân to, tay chân dày. Giới hạn: torsoWidth chỉ có trong definition, không phải config nên preset này không đổi độ rộng vai.",
+      "config": {
+        "proportions": { "headSize": 1.34, "neckDrop": 15, "torsoScale": 1.08, "legScale": 0.64 },
+        "arms": { "upperArmLength": 1.0, "forearmLength": 0.7, "armThickness": 1.05, "handSize": 1.08, "restUpperArm": 16, "restForearm": -72 },
+        "legs": { "thighLength": 1.3, "shinLength": 1.2, "legThickness": 1.4, "legGap": 17, "footSize": 1.1 },
+        "posture": { "stoop": 0.12 }
+      }
+    }
+  ]
+}

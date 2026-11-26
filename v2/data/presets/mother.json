@@ -1,0 +1,29 @@
+{
+  "id": "mother",
+  "base": "default",
+  "name": "Người mẹ",
+  "group": "Gia đình",
+  "reviewStatus": "ready",
+  "source": "V2 preset — derived from upstream default template",
+  "license": "MIT (upstream-derived)",
+  "definition": {
+    "outfit": "coat",
+    "hair": "bob",
+    "colors": {
+      "skin": "#f1c9aa", "skinShadow": "#d9a681",
+      "hair": "#3a2620", "hairHighlight": "#6a4936", "brows": "#4a3028",
+      "top": "#b6576a", "topShadow": "#913f53", "innerShirt": "#f8eef0",
+      "trousers": "#444b58", "shoes": "#5a3a32", "accent": "#d6788a",
+      "lips": "#b85c68", "iris": "#3a2416", "cheeks": "#eda6a0"
+    },
+    "restPose": { "smile": 0.8, "mouthOpen": 0.08, "upperArmL": 9, "upperArmR": 9, "forearmL": -10, "forearmR": -10 }
+  },
+  "config": {
+    "proportions": { "headSize": 1.22, "neckDrop": 5, "torsoScale": 0.96, "legScale": 0.9 },
+    "arms": { "upperArmLength": 0.98, "forearmLength": 0.88, "armThickness": 0.78, "handSize": 0.92, "restUpperArm": 9, "restForearm": -10 },
+    "legs": { "thighLength": 1.2, "shinLength": 1.16, "legThickness": 0.92, "legGap": 13, "footSize": 0.95 },
+    "faceShape": { "halfWidth": 47, "crownHeight": 56, "chinLength": 58, "jawSquareness": -0.22, "chinWidth": 0.82 },
+    "brows": { "halfLength": 10.2, "thickness": 2.4, "arch": 3.4, "taper": 0.5, "slant": -1 },
+    "features": { "eyeSize": 1.02, "noseSize": 0.92, "mouthWidth": 1.42 }
+  }
+}

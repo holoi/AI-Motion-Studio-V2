@@ -1,0 +1,17 @@
+Kiểm tra 8 body preset bằng CHÍNH hàm runtime validateConfig() trong dist/character.iife.js.
+Lệnh: node -e "... VGCharacter.validateConfig(profile.config,'person') ..."
+
+validateConfig in API function
+chibi ok
+less_chibi ok
+adult ok
+child ok
+elder ok
+slim ok
+balanced ok
+stocky ok
+
+Giới hạn đã ghi rõ trong v2/data/body-profiles.json và UI:
+- preset "stocky" đổi torsoScale / armThickness / legThickness nhưng KHÔNG đổi độ rộng vai,
+  vì torsoWidth là definition key của runtime, không phải khoá config.
+- Không preset nào dùng scale toàn bộ nhân vật; chiều cao sân khấu vẫn do host của scene quyết định.

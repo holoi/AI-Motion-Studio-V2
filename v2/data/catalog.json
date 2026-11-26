@@ -1,0 +1,2364 @@
+{
+  "generatedBy": "tools/v2_catalog.js — VGCharacter.list() từ dist/character.iife.js",
+  "runtimeVersion": "0.81.0",
+  "upstream": "f7f3512ea5a5b0d2e69469c90ca387e684803a1d",
+  "counts": {
+    "people": 20,
+    "pets": 12,
+    "personActions": 124,
+    "petActions": 3,
+    "combos": 16,
+    "expressions": 12,
+    "props": 17,
+    "v2Presets": 6
+  },
+  "people": [
+    {
+      "id": "default",
+      "name": "Default (plain adult)",
+      "v2": false
+    },
+    {
+      "id": "vet",
+      "name": "Veterinarian",
+      "v2": false
+    },
+    {
+      "id": "surgeon",
+      "name": "Surgeon",
+      "v2": false
+    },
+    {
+      "id": "nurse",
+      "name": "Nurse",
+      "v2": false
+    },
+    {
+      "id": "doctor",
+      "name": "Doctor with glasses",
+      "v2": false
+    },
+    {
+      "id": "receptionist",
+      "name": "Receptionist",
+      "v2": false
+    },
+    {
+      "id": "barista",
+      "name": "Barista",
+      "v2": false
+    },
+    {
+      "id": "granny",
+      "name": "Granny",
+      "v2": false
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa",
+      "v2": false
+    },
+    {
+      "id": "clerk",
+      "name": "Office clerk",
+      "v2": false
+    },
+    {
+      "id": "girl",
+      "name": "Girl",
+      "v2": false
+    },
+    {
+      "id": "boy",
+      "name": "Boy",
+      "v2": false
+    },
+    {
+      "id": "manager",
+      "name": "Manager",
+      "v2": false
+    },
+    {
+      "id": "elder_man",
+      "name": "elder_man",
+      "v2": true
+    },
+    {
+      "id": "elder_woman",
+      "name": "elder_woman",
+      "v2": true
+    },
+    {
+      "id": "father",
+      "name": "father",
+      "v2": true
+    },
+    {
+      "id": "mother",
+      "name": "mother",
+      "v2": true
+    },
+    {
+      "id": "young_man",
+      "name": "young_man",
+      "v2": true
+    },
+    {
+      "id": "young_woman",
+      "name": "young_woman",
+      "v2": true
+    },
+    {
+      "id": "u_character_15f55ff6",
+      "name": "u_character_15f55ff6",
+      "v2": false
+    }
+  ],
+  "pets": [
+    {
+      "id": "dog",
+      "name": "Dog (golden puppy)"
+    },
+    {
+      "id": "cat",
+      "name": "Cat (grey tabby)"
+    },
+    {
+      "id": "shiba",
+      "name": "Dog (shiba)"
+    },
+    {
+      "id": "orange_cat",
+      "name": "Cat (orange tabby)"
+    },
+    {
+      "id": "rabbit",
+      "name": "Rabbit"
+    },
+    {
+      "id": "corgi",
+      "name": "Dog (corgi)"
+    },
+    {
+      "id": "poodle",
+      "name": "Dog (poodle)"
+    },
+    {
+      "id": "husky",
+      "name": "Dog (husky)"
+    },
+    {
+      "id": "black_dog",
+      "name": "Dog (black)"
+    },
+    {
+      "id": "white_cat",
+      "name": "Cat (white)"
+    },
+    {
+      "id": "calico",
+      "name": "Cat (calico)"
+    },
+    {
+      "id": "black_cat",
+      "name": "Cat (black)"
+    }
+  ],
+  "personActions": [
+    "idle",
+    "wave",
+    "thumbsUp",
+    "point",
+    "present",
+    "nod",
+    "shake",
+    "shrug",
+    "march",
+    "stroll",
+    "stepInPlace",
+    "walkForward",
+    "walkAway",
+    "speak",
+    "explain",
+    "worry",
+    "express",
+    "turn",
+    "sit",
+    "cheer",
+    "drink",
+    "stroke",
+    "write",
+    "call",
+    "typing",
+    "listen",
+    "clap",
+    "countFingers",
+    "checkWatch",
+    "scratchHead",
+    "headInHands",
+    "bow",
+    "wai",
+    "examine",
+    "giveTreat",
+    "shine",
+    "ponder",
+    "crossArms",
+    "handsOnHips",
+    "introduce",
+    "callOut",
+    "relief",
+    "startle",
+    "lookAround",
+    "thumbsDown",
+    "stopSign",
+    "fingerWag",
+    "beckon",
+    "fingerHeart",
+    "vSign",
+    "brush",
+    "throwBall",
+    "takeTemp",
+    "laugh",
+    "wipeTears",
+    "facepalm",
+    "shush",
+    "okSign",
+    "salute",
+    "bandage",
+    "putCone",
+    "showXray",
+    "offerHand",
+    "offerCheek",
+    "clipNails",
+    "eyeDrops",
+    "cleanEars",
+    "scanChip",
+    "restrain",
+    "washHands",
+    "holdSign",
+    "showSize",
+    "yawnStretch",
+    "wipeCounter",
+    "walk",
+    "enter",
+    "exit",
+    "hurry",
+    "sitDown",
+    "standUp",
+    "face",
+    "hideItem",
+    "showItem",
+    "phoneDown",
+    "kneel",
+    "ride",
+    "getOff",
+    "lookAt",
+    "putOnGloves",
+    "handOver",
+    "take",
+    "carry",
+    "handshake",
+    "handOverPet",
+    "takePet",
+    "weigh",
+    "givePill",
+    "highFive",
+    "hug",
+    "patShoulder",
+    "whisper",
+    "hearWhisper",
+    "handOverBag",
+    "takeBag",
+    "joinSelfie",
+    "giveChange",
+    "takeChange",
+    "takeCard",
+    "pullToy",
+    "showPhone",
+    "tapPhone",
+    "phoneUp",
+    "inject",
+    "putDown",
+    "leash",
+    "unleash",
+    "notify",
+    "readChart",
+    "takeOffGloves",
+    "takeSelfie",
+    "payByQR",
+    "payByCard",
+    "stampCard",
+    "pourDrink"
+  ],
+  "petActions": [
+    "dog",
+    "cat",
+    "rabbit"
+  ],
+  "combos": [
+    "greetCustomer",
+    "fullCheckup",
+    "vaccinationVisit",
+    "goodNews",
+    "badNews",
+    "waitingImpatient",
+    "dischargePet",
+    "groomingSession",
+    "prepForExam",
+    "assistedVaccination",
+    "checkoutCounter",
+    "farewellOwner",
+    "celebrateWithKid",
+    "happyDog",
+    "cozyCat",
+    "happyBunny"
+  ],
+  "expressions": [
+    "happy",
+    "sad",
+    "surprised",
+    "angry",
+    "thinking",
+    "laughing",
+    "worried",
+    "confused",
+    "tired",
+    "crying",
+    "embarrassed",
+    "sleepy"
+  ],
+  "props": [
+    "stool",
+    "chair",
+    "table",
+    "counter",
+    "plant",
+    "laptop",
+    "monitor",
+    "bowl",
+    "scale",
+    "tree",
+    "floorlamp",
+    "tv",
+    "lamp",
+    "carrier",
+    "scooter",
+    "paystand",
+    "xray"
+  ],
+  "v2Presets": [
+    {
+      "id": "elder_man",
+      "name": "Người ông",
+      "group": "Gia đình",
+      "description": "V2 preset — derived from upstream default + granny/grandpa age cues"
+    },
+    {
+      "id": "elder_woman",
+      "name": "Người bà",
+      "group": "Gia đình",
+      "description": "V2 preset — derived from upstream default + granny age cues"
+    },
+    {
+      "id": "father",
+      "name": "Người cha",
+      "group": "Gia đình",
+      "description": "V2 preset — derived from upstream default template"
+    },
+    {
+      "id": "mother",
+      "name": "Người mẹ",
+      "group": "Gia đình",
+      "description": "V2 preset — derived from upstream default template"
+    },
+    {
+      "id": "young_man",
+      "name": "Nam thanh niên",
+      "group": "Gia đình",
+      "description": "V2 preset — derived from upstream default template"
+    },
+    {
+      "id": "young_woman",
+      "name": "Nữ thanh niên",
+      "group": "Gia đình",
+      "description": "V2 preset — derived from upstream default template"
+    }
+  ],
+  "demoRows": [
+    {
+      "label": "idle",
+      "kind": "action",
+      "steps": [
+        [
+          "idle",
+          1.6
+        ]
+      ]
+    },
+    {
+      "label": "wave",
+      "kind": "action",
+      "steps": [
+        "wave"
+      ]
+    },
+    {
+      "label": "thumbsUp",
+      "kind": "action",
+      "steps": [
+        "thumbsUp"
+      ]
+    },
+    {
+      "label": "point",
+      "kind": "action",
+      "steps": [
+        [
+          "point",
+          {
+            "x": 380,
+            "y": 190
+          }
+        ]
+      ]
+    },
+    {
+      "label": "present",
+      "kind": "action",
+      "steps": [
+        "present"
+      ]
+    },
+    {
+      "label": "nod",
+      "kind": "action",
+      "steps": [
+        "nod"
+      ]
+    },
+    {
+      "label": "shake",
+      "kind": "action",
+      "steps": [
+        "shake"
+      ]
+    },
+    {
+      "label": "shrug",
+      "kind": "action",
+      "steps": [
+        "shrug"
+      ]
+    },
+    {
+      "label": "cheer",
+      "kind": "action",
+      "steps": [
+        "cheer"
+      ]
+    },
+    {
+      "label": "cheer narrow",
+      "kind": "alias",
+      "steps": [
+        [
+          "cheer",
+          {
+            "narrow": true
+          }
+        ]
+      ]
+    },
+    {
+      "label": "worry",
+      "kind": "action",
+      "steps": [
+        "worry"
+      ]
+    },
+    {
+      "label": "mark !",
+      "kind": "alias",
+      "steps": [
+        [
+          "mark",
+          "!"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ]
+    },
+    {
+      "label": "mark ?",
+      "kind": "alias",
+      "steps": [
+        [
+          "mark",
+          "?"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ]
+    },
+    {
+      "label": "mark heart",
+      "kind": "alias",
+      "steps": [
+        [
+          "mark",
+          "heart"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ]
+    },
+    {
+      "label": "mark sweat",
+      "kind": "alias",
+      "steps": [
+        [
+          "mark",
+          "sweat"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ]
+    },
+    {
+      "label": "mark anger",
+      "kind": "alias",
+      "steps": [
+        [
+          "mark",
+          "anger"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ]
+    },
+    {
+      "label": "mark music",
+      "kind": "alias",
+      "steps": [
+        [
+          "mark",
+          "music"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ]
+    },
+    {
+      "label": "mark zzz",
+      "kind": "alias",
+      "steps": [
+        [
+          "mark",
+          "zzz"
+        ],
+        [
+          "idle",
+          1.2
+        ],
+        [
+          "mark",
+          null
+        ]
+      ]
+    },
+    {
+      "label": "express happy",
+      "kind": "alias",
+      "steps": [
+        [
+          "express",
+          "happy",
+          1.2
+        ]
+      ]
+    },
+    {
+      "label": "express sad",
+      "kind": "alias",
+      "steps": [
+        [
+          "express",
+          "sad",
+          1.2
+        ]
+      ]
+    },
+    {
+      "label": "express surprised",
+      "kind": "alias",
+      "steps": [
+        [
+          "express",
+          "surprised",
+          1.2
+        ]
+      ]
+    },
+    {
+      "label": "express angry",
+      "kind": "alias",
+      "steps": [
+        [
+          "express",
+          "angry",
+          1.2
+        ]
+      ]
+    },
+    {
+      "label": "express thinking",
+      "kind": "alias",
+      "steps": [
+        [
+          "express",
+          "thinking",
+          1.2
+        ]
+      ]
+    },
+    {
+      "label": "express laughing",
+      "kind": "alias",
+      "steps": [
+        [
+          "express",
+          "laughing",
+          1.2
+        ]
+      ]
+    },
+    {
+      "label": "express worried",
+      "kind": "alias",
+      "steps": [
+        [
+          "express",
+          "worried",
+          1.2
+        ]
+      ]
+    },
+    {
+      "label": "express confused",
+      "kind": "alias",
+      "steps": [
+        [
+          "express",
+          "confused",
+          1.2
+        ]
+      ]
+    },
+    {
+      "label": "express tired",
+      "kind": "alias",
+      "steps": [
+        [
+          "express",
+          "tired",
+          1.2
+        ]
+      ]
+    },
+    {
+      "label": "express crying",
+      "kind": "alias",
+      "steps": [
+        [
+          "express",
+          "crying",
+          1.6
+        ]
+      ]
+    },
+    {
+      "label": "express embarrassed",
+      "kind": "alias",
+      "steps": [
+        [
+          "express",
+          "embarrassed",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "express sleepy",
+      "kind": "alias",
+      "steps": [
+        [
+          "express",
+          "sleepy",
+          3
+        ]
+      ]
+    },
+    {
+      "label": "speak",
+      "kind": "action",
+      "steps": [
+        [
+          "speak",
+          "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+          2.2
+        ]
+      ]
+    },
+    {
+      "label": "explain",
+      "kind": "action",
+      "steps": [
+        [
+          "explain",
+          "Đặt lịch qua app chỉ mất ba bước thôi.",
+          2.6
+        ]
+      ]
+    },
+    {
+      "label": "turn",
+      "kind": "action",
+      "steps": [
+        [
+          "turn",
+          "right",
+          1.2
+        ]
+      ]
+    },
+    {
+      "label": "face right → front",
+      "kind": "variant",
+      "steps": [
+        [
+          "face",
+          "right"
+        ],
+        "nod",
+        [
+          "face",
+          "front"
+        ]
+      ]
+    },
+    {
+      "label": "lookAt",
+      "kind": "action",
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 390,
+            "y": 150
+          },
+          {
+            "hold": 1.2
+          }
+        ]
+      ]
+    },
+    {
+      "label": "lookAt down → front",
+      "kind": "variant",
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 260,
+            "y": 330
+          }
+        ],
+        [
+          "idle",
+          1
+        ],
+        [
+          "lookAt",
+          null
+        ]
+      ]
+    },
+    {
+      "label": "sit",
+      "kind": "action",
+      "steps": [
+        [
+          "sit",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "sitDown → standUp",
+      "kind": "variant",
+      "steps": [
+        "sitDown",
+        "nod",
+        "standUp"
+      ]
+    },
+    {
+      "label": "ride → getOff",
+      "kind": "variant",
+      "steps": [
+        "ride",
+        [
+          "speak",
+          "Chào bà, em tới khám cho bé đây.",
+          1.8
+        ],
+        "getOff"
+      ]
+    },
+    {
+      "label": "march",
+      "kind": "action",
+      "steps": [
+        [
+          "march",
+          4
+        ]
+      ]
+    },
+    {
+      "label": "stroll",
+      "kind": "action",
+      "steps": [
+        [
+          "stroll",
+          4
+        ]
+      ]
+    },
+    {
+      "label": "stepInPlace",
+      "kind": "action",
+      "steps": [
+        [
+          "stepInPlace",
+          4
+        ]
+      ]
+    },
+    {
+      "label": "walk",
+      "kind": "action",
+      "steps": [
+        [
+          "walk",
+          4
+        ]
+      ]
+    },
+    {
+      "label": "walkForward",
+      "kind": "action",
+      "steps": [
+        [
+          "walkForward",
+          6
+        ]
+      ]
+    },
+    {
+      "label": "walkAway → enter",
+      "kind": "variant",
+      "steps": [
+        [
+          "walkAway",
+          6
+        ],
+        [
+          "enter",
+          "left",
+          300
+        ]
+      ]
+    },
+    {
+      "label": "drink",
+      "kind": "action",
+      "steps": [
+        "drink"
+      ]
+    },
+    {
+      "label": "payByQR",
+      "kind": "action",
+      "steps": [
+        [
+          "payByQR",
+          "@qr"
+        ]
+      ]
+    },
+    {
+      "label": "payByCard",
+      "kind": "action",
+      "steps": [
+        [
+          "payByCard",
+          "@reader"
+        ]
+      ]
+    },
+    {
+      "label": "giveChange (person)",
+      "kind": "alias",
+      "steps": [
+        [
+          "giveChange",
+          "@person"
+        ]
+      ]
+    },
+    {
+      "label": "stampCard",
+      "kind": "action",
+      "steps": [
+        "stampCard"
+      ]
+    },
+    {
+      "label": "stampCard (person)",
+      "kind": "alias",
+      "steps": [
+        [
+          "stampCard",
+          "@person"
+        ]
+      ]
+    },
+    {
+      "label": "pourDrink",
+      "kind": "action",
+      "steps": [
+        "pourDrink"
+      ]
+    },
+    {
+      "label": "wipeCounter",
+      "kind": "action",
+      "steps": [
+        [
+          "wipeCounter",
+          2
+        ]
+      ]
+    },
+    {
+      "label": "write",
+      "kind": "action",
+      "steps": [
+        [
+          "write",
+          1.2
+        ]
+      ]
+    },
+    {
+      "label": "hideItem → showItem",
+      "kind": "variant",
+      "steps": [
+        [
+          "hideItem",
+          "R"
+        ],
+        [
+          "showItem",
+          "R"
+        ]
+      ]
+    },
+    {
+      "label": "handOver",
+      "kind": "action",
+      "steps": [
+        [
+          "handOver",
+          "right"
+        ]
+      ]
+    },
+    {
+      "label": "take",
+      "kind": "action",
+      "steps": [
+        [
+          "take",
+          "right"
+        ]
+      ]
+    },
+    {
+      "label": "call (speaking)",
+      "kind": "alias",
+      "steps": [
+        [
+          "call",
+          "Alo, phòng khám xin nghe.",
+          2
+        ]
+      ]
+    },
+    {
+      "label": "call (listening)",
+      "kind": "alias",
+      "steps": [
+        [
+          "call",
+          null,
+          2
+        ]
+      ]
+    },
+    {
+      "label": "phoneUp → explain → phoneDown",
+      "kind": "variant",
+      "steps": [
+        "phoneUp",
+        [
+          "explain",
+          "Dạ chiều nay ba giờ được không ạ?",
+          2.2
+        ],
+        "phoneDown"
+      ]
+    },
+    {
+      "label": "tapPhone → showPhone",
+      "kind": "variant",
+      "steps": [
+        [
+          "tapPhone",
+          1.4
+        ],
+        [
+          "showPhone",
+          1.6
+        ]
+      ]
+    },
+    {
+      "label": "holdSign",
+      "kind": "action",
+      "steps": [
+        [
+          "holdSign",
+          "Giảm 20%",
+          2
+        ]
+      ]
+    },
+    {
+      "label": "holdSign (two lines + colour)",
+      "kind": "alias",
+      "steps": [
+        [
+          "holdSign",
+          "Tiêm phòng|miễn phí",
+          2,
+          {
+            "color": "#2f9e8f"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "showSize small",
+      "kind": "alias",
+      "steps": [
+        [
+          "showSize",
+          "small"
+        ]
+      ]
+    },
+    {
+      "label": "showSize medium",
+      "kind": "alias",
+      "steps": [
+        [
+          "showSize",
+          "medium"
+        ]
+      ]
+    },
+    {
+      "label": "showSize big",
+      "kind": "alias",
+      "steps": [
+        [
+          "showSize",
+          "big"
+        ]
+      ]
+    },
+    {
+      "label": "takeSelfie",
+      "kind": "action",
+      "steps": [
+        [
+          "takeSelfie",
+          1.6
+        ]
+      ]
+    },
+    {
+      "label": "takeSelfie (with a person)",
+      "kind": "alias",
+      "steps": [
+        [
+          "takeSelfie",
+          1.6,
+          {
+            "with": "@person"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "takeSelfie (with a pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "takeSelfie",
+          1.6,
+          {
+            "with": "@pet"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "yawnStretch",
+      "kind": "action",
+      "steps": [
+        "yawnStretch"
+      ]
+    },
+    {
+      "label": "notify",
+      "kind": "action",
+      "steps": [
+        [
+          "notify",
+          "Nhắc lịch tái khám: Thứ Bảy 9:00",
+          1.8
+        ]
+      ]
+    },
+    {
+      "label": "notify → showPhone",
+      "kind": "variant",
+      "steps": [
+        [
+          "notify",
+          [
+            "Kết quả xét nghiệm",
+            "Bé Milo khỏe mạnh"
+          ],
+          1.2
+        ],
+        [
+          "showPhone",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "typing",
+      "kind": "action",
+      "steps": [
+        [
+          "typing",
+          2
+        ]
+      ]
+    },
+    {
+      "label": "clap",
+      "kind": "action",
+      "steps": [
+        [
+          "clap",
+          4
+        ]
+      ]
+    },
+    {
+      "label": "countFingers",
+      "kind": "action",
+      "steps": [
+        [
+          "countFingers",
+          3
+        ]
+      ]
+    },
+    {
+      "label": "checkWatch",
+      "kind": "action",
+      "steps": [
+        "checkWatch"
+      ]
+    },
+    {
+      "label": "scratchHead",
+      "kind": "action",
+      "steps": [
+        "scratchHead"
+      ]
+    },
+    {
+      "label": "headInHands",
+      "kind": "action",
+      "steps": [
+        [
+          "headInHands",
+          1.4
+        ]
+      ]
+    },
+    {
+      "label": "bow",
+      "kind": "action",
+      "steps": [
+        "bow"
+      ]
+    },
+    {
+      "label": "wai",
+      "kind": "action",
+      "steps": [
+        "wai"
+      ]
+    },
+    {
+      "label": "handshake",
+      "kind": "action",
+      "steps": [
+        [
+          "handshake",
+          "right"
+        ]
+      ]
+    },
+    {
+      "label": "ponder",
+      "kind": "action",
+      "steps": [
+        [
+          "ponder",
+          1.8
+        ]
+      ]
+    },
+    {
+      "label": "crossArms",
+      "kind": "action",
+      "steps": [
+        [
+          "crossArms",
+          2
+        ]
+      ]
+    },
+    {
+      "label": "handsOnHips",
+      "kind": "action",
+      "steps": [
+        [
+          "handsOnHips",
+          2
+        ]
+      ]
+    },
+    {
+      "label": "introduce",
+      "kind": "action",
+      "steps": [
+        "introduce"
+      ]
+    },
+    {
+      "label": "callOut",
+      "kind": "action",
+      "steps": [
+        "callOut"
+      ]
+    },
+    {
+      "label": "relief",
+      "kind": "action",
+      "steps": [
+        "relief"
+      ]
+    },
+    {
+      "label": "startle",
+      "kind": "action",
+      "steps": [
+        "startle"
+      ]
+    },
+    {
+      "label": "lookAround",
+      "kind": "action",
+      "steps": [
+        "lookAround"
+      ]
+    },
+    {
+      "label": "hurry",
+      "kind": "action",
+      "steps": [
+        [
+          "hurry",
+          6
+        ]
+      ]
+    },
+    {
+      "label": "thumbsDown",
+      "kind": "action",
+      "steps": [
+        "thumbsDown"
+      ]
+    },
+    {
+      "label": "stopSign",
+      "kind": "action",
+      "steps": [
+        "stopSign"
+      ]
+    },
+    {
+      "label": "fingerWag",
+      "kind": "action",
+      "steps": [
+        "fingerWag"
+      ]
+    },
+    {
+      "label": "beckon",
+      "kind": "action",
+      "steps": [
+        "beckon"
+      ]
+    },
+    {
+      "label": "fingerHeart",
+      "kind": "action",
+      "steps": [
+        "fingerHeart"
+      ]
+    },
+    {
+      "label": "vSign",
+      "kind": "action",
+      "steps": [
+        "vSign"
+      ]
+    },
+    {
+      "label": "laugh",
+      "kind": "action",
+      "steps": [
+        "laugh"
+      ]
+    },
+    {
+      "label": "wipeTears",
+      "kind": "action",
+      "steps": [
+        "wipeTears"
+      ]
+    },
+    {
+      "label": "facepalm",
+      "kind": "action",
+      "steps": [
+        "facepalm"
+      ]
+    },
+    {
+      "label": "shush",
+      "kind": "action",
+      "steps": [
+        "shush"
+      ]
+    },
+    {
+      "label": "okSign",
+      "kind": "action",
+      "steps": [
+        "okSign"
+      ]
+    },
+    {
+      "label": "salute",
+      "kind": "action",
+      "steps": [
+        "salute"
+      ]
+    },
+    {
+      "label": "holding a cup: wipeTears",
+      "kind": "variant",
+      "steps": [
+        "wipeTears"
+      ]
+    },
+    {
+      "label": "holding a cup: salute → okSign",
+      "kind": "variant",
+      "steps": [
+        "salute",
+        "okSign"
+      ]
+    },
+    {
+      "label": "seated: laugh → shush → facepalm",
+      "kind": "variant",
+      "steps": [
+        "sitDown",
+        "laugh",
+        "shush",
+        "facepalm",
+        "standUp"
+      ]
+    },
+    {
+      "label": "stroke (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "stroke",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "listen (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "listen",
+          "@pet",
+          1.6
+        ]
+      ]
+    },
+    {
+      "label": "wearing mask + gloves + cap: inject (pet)",
+      "kind": "variant",
+      "steps": [
+        [
+          "inject",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "wearing mask: explain",
+      "kind": "variant",
+      "steps": [
+        [
+          "explain",
+          "Đeo khẩu trang khi chăm sóc thú ốm nhé.",
+          2.4
+        ]
+      ]
+    },
+    {
+      "label": "inject (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "inject",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "sitDown → carry → explain (pet on the lap)",
+      "kind": "variant",
+      "steps": [
+        "sitDown",
+        [
+          "carry",
+          "@pet"
+        ],
+        [
+          "explain",
+          "Bé ngoan lắm, chờ chút nhé.",
+          2
+        ]
+      ]
+    },
+    {
+      "label": "carry → putDown (pet)",
+      "kind": "variant",
+      "steps": [
+        [
+          "carry",
+          "@pet"
+        ],
+        "nod",
+        "putDown"
+      ]
+    },
+    {
+      "label": "examine ears (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "examine",
+          "@pet",
+          "ears"
+        ]
+      ]
+    },
+    {
+      "label": "examine teeth (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "examine",
+          "@pet",
+          "teeth"
+        ]
+      ]
+    },
+    {
+      "label": "giveTreat (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "giveTreat",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "giveTreat pill (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "giveTreat",
+          "@pet",
+          {
+            "kind": "pill"
+          }
+        ]
+      ]
+    },
+    {
+      "label": "weigh (pet on a scale)",
+      "kind": "alias",
+      "steps": [
+        [
+          "weigh",
+          "@pet",
+          "@scale"
+        ]
+      ]
+    },
+    {
+      "label": "takeTemp (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "takeTemp",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "givePill (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "givePill",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "clipNails (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "clipNails",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "eyeDrops (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "eyeDrops",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "cleanEars (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "cleanEars",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "scanChip (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "scanChip",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "offerHand (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "offerHand",
+          "@pet",
+          1.6
+        ]
+      ]
+    },
+    {
+      "label": "carry → offerCheek (pet)",
+      "kind": "variant",
+      "steps": [
+        [
+          "carry",
+          "@pet"
+        ],
+        [
+          "offerCheek",
+          1.6
+        ],
+        "putDown"
+      ]
+    },
+    {
+      "label": "brush (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "brush",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "kneel → stroke → standUp (pet)",
+      "kind": "variant",
+      "steps": [
+        "kneel",
+        [
+          "stroke",
+          "@pet"
+        ],
+        "standUp"
+      ]
+    },
+    {
+      "label": "kneel (hold)",
+      "kind": "alias",
+      "steps": [
+        "kneel",
+        [
+          "idle",
+          1.2
+        ],
+        "standUp"
+      ]
+    },
+    {
+      "label": "throwBall",
+      "kind": "action",
+      "steps": [
+        [
+          "throwBall",
+          "right",
+          300
+        ]
+      ]
+    },
+    {
+      "label": "leash → nod → unleash (pet)",
+      "kind": "variant",
+      "steps": [
+        [
+          "leash",
+          "@pet"
+        ],
+        "nod",
+        "unleash"
+      ]
+    },
+    {
+      "label": "bandage (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "bandage",
+          "@pet"
+        ],
+        "nod"
+      ]
+    },
+    {
+      "label": "kneel → bandage → standUp (pet)",
+      "kind": "variant",
+      "steps": [
+        "kneel",
+        [
+          "bandage",
+          "@pet"
+        ],
+        "standUp"
+      ]
+    },
+    {
+      "label": "putCone (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "putCone",
+          "@pet"
+        ],
+        "nod"
+      ]
+    },
+    {
+      "label": "readChart",
+      "kind": "action",
+      "steps": [
+        [
+          "readChart",
+          2
+        ]
+      ]
+    },
+    {
+      "label": "showXray",
+      "kind": "action",
+      "steps": [
+        [
+          "showXray",
+          {
+            "x": 385,
+            "y": 150
+          },
+          1.6
+        ]
+      ]
+    },
+    {
+      "label": "restrain (pet)",
+      "kind": "alias",
+      "steps": [
+        [
+          "restrain",
+          "@pet",
+          2.4
+        ]
+      ]
+    },
+    {
+      "label": "washHands",
+      "kind": "action",
+      "steps": [
+        [
+          "washHands",
+          2
+        ]
+      ]
+    },
+    {
+      "label": "putOnGloves",
+      "kind": "action",
+      "steps": [
+        "putOnGloves"
+      ]
+    },
+    {
+      "label": "putOnGloves → nod → takeOffGloves",
+      "kind": "variant",
+      "steps": [
+        "putOnGloves",
+        "nod",
+        "takeOffGloves"
+      ]
+    },
+    {
+      "label": "combo greetCustomer",
+      "kind": "combo",
+      "steps": [
+        "greetCustomer"
+      ]
+    },
+    {
+      "label": "combo goodNews",
+      "kind": "combo",
+      "steps": [
+        "goodNews"
+      ]
+    },
+    {
+      "label": "combo badNews",
+      "kind": "combo",
+      "steps": [
+        "badNews"
+      ]
+    },
+    {
+      "label": "combo waitingImpatient",
+      "kind": "combo",
+      "steps": [
+        "waitingImpatient"
+      ]
+    },
+    {
+      "label": "combo fullCheckup (pet)",
+      "kind": "combo",
+      "steps": [
+        [
+          "fullCheckup",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "combo vaccinationVisit (pet on a scale)",
+      "kind": "combo",
+      "steps": [
+        [
+          "vaccinationVisit",
+          "@pet",
+          "@scale"
+        ]
+      ]
+    },
+    {
+      "label": "combo groomingSession (pet)",
+      "kind": "combo",
+      "steps": [
+        [
+          "groomingSession",
+          "@pet"
+        ]
+      ]
+    },
+    {
+      "label": "combo prepForExam",
+      "kind": "combo",
+      "steps": [
+        "prepForExam"
+      ]
+    },
+    {
+      "label": "combo celebrateWithKid (child)",
+      "kind": "combo",
+      "steps": [
+        [
+          "celebrateWithKid",
+          "@person"
+        ]
+      ]
+    },
+    {
+      "label": "combo farewellOwner (person)",
+      "kind": "combo",
+      "steps": [
+        [
+          "farewellOwner",
+          "@person"
+        ]
+      ]
+    },
+    {
+      "label": "highFive (person)",
+      "kind": "alias",
+      "steps": [
+        [
+          "highFive",
+          "@person"
+        ]
+      ]
+    },
+    {
+      "label": "highFive (child)",
+      "kind": "alias",
+      "steps": [
+        [
+          "highFive",
+          "@person"
+        ]
+      ]
+    },
+    {
+      "label": "hug (person)",
+      "kind": "alias",
+      "steps": [
+        [
+          "hug",
+          "@person"
+        ]
+      ]
+    },
+    {
+      "label": "hug (child)",
+      "kind": "alias",
+      "steps": [
+        [
+          "hug",
+          "@person"
+        ]
+      ]
+    },
+    {
+      "label": "patShoulder (person)",
+      "kind": "alias",
+      "steps": [
+        [
+          "patShoulder",
+          "@person"
+        ]
+      ]
+    },
+    {
+      "label": "whisper (person)",
+      "kind": "alias",
+      "steps": [
+        [
+          "whisper",
+          "@person"
+        ]
+      ]
+    },
+    {
+      "label": "whisper (child)",
+      "kind": "alias",
+      "steps": [
+        [
+          "whisper",
+          "@person"
+        ]
+      ]
+    },
+    {
+      "label": "handOverBag (person)",
+      "kind": "alias",
+      "steps": [
+        [
+          "handOverBag",
+          "@person"
+        ]
+      ]
+    }
+  ],
+  "petDemoRows": [
+    {
+      "label": "idle",
+      "kind": "action"
+    },
+    {
+      "label": "walk",
+      "kind": "action"
+    },
+    {
+      "label": "tiltHead",
+      "kind": "alias"
+    },
+    {
+      "label": "sitDown → standUp",
+      "kind": "variant"
+    },
+    {
+      "label": "lieDown → standUp",
+      "kind": "variant"
+    },
+    {
+      "label": "sleep",
+      "kind": "alias"
+    },
+    {
+      "label": "chew",
+      "kind": "alias"
+    },
+    {
+      "label": "mark zzz → sleep",
+      "kind": "variant"
+    },
+    {
+      "label": "express happy",
+      "kind": "alias"
+    },
+    {
+      "label": "express excited",
+      "kind": "alias"
+    },
+    {
+      "label": "express sad",
+      "kind": "alias"
+    },
+    {
+      "label": "express scared",
+      "kind": "alias"
+    },
+    {
+      "label": "express angry",
+      "kind": "alias"
+    },
+    {
+      "label": "express curious",
+      "kind": "alias"
+    },
+    {
+      "label": "express guilty",
+      "kind": "alias"
+    },
+    {
+      "label": "express pain",
+      "kind": "alias"
+    },
+    {
+      "label": "express sleepy",
+      "kind": "alias"
+    },
+    {
+      "label": "mood sad → walk",
+      "kind": "variant"
+    },
+    {
+      "label": "unwell",
+      "kind": "alias"
+    },
+    {
+      "label": "scratchItch",
+      "kind": "alias"
+    },
+    {
+      "label": "limp",
+      "kind": "alias"
+    },
+    {
+      "label": "tremble",
+      "kind": "alias"
+    },
+    {
+      "label": "eat",
+      "kind": "alias"
+    },
+    {
+      "label": "drink",
+      "kind": "action"
+    },
+    {
+      "label": "cough",
+      "kind": "alias"
+    },
+    {
+      "label": "openMouth",
+      "kind": "alias"
+    },
+    {
+      "label": "shakeOff",
+      "kind": "alias"
+    },
+    {
+      "label": "sneeze",
+      "kind": "alias"
+    },
+    {
+      "label": "pant",
+      "kind": "alias"
+    },
+    {
+      "label": "yawn",
+      "kind": "alias"
+    },
+    {
+      "label": "rub",
+      "kind": "alias"
+    },
+    {
+      "label": "greet",
+      "kind": "alias"
+    },
+    {
+      "label": "play",
+      "kind": "alias"
+    },
+    {
+      "label": "goIn → comeOut",
+      "kind": "variant"
+    },
+    {
+      "label": "fetch",
+      "kind": "alias"
+    },
+    {
+      "label": "wearing cone + bandage: limp",
+      "kind": "variant"
+    },
+    {
+      "label": "shiverAtVet",
+      "kind": "alias"
+    },
+    {
+      "label": "struggle (squirm on the floor)",
+      "kind": "alias"
+    },
+    {
+      "label": "struggle (in the boy's arms)",
+      "kind": "alias"
+    },
+    {
+      "label": "groggy",
+      "kind": "alias"
+    },
+    {
+      "label": "wearing cone: pawAtCone",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: wagTail",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: bark",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: sit",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: jump",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: beg",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: givePaw",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: sniff",
+      "kind": "variant"
+    },
+    {
+      "label": "combo happyDog",
+      "kind": "combo"
+    },
+    {
+      "label": "combo cozyCat",
+      "kind": "combo"
+    },
+    {
+      "label": "combo happyBunny",
+      "kind": "combo"
+    },
+    {
+      "label": "dog: playBow",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: howl",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: dig",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: carryToy (rope)",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: carryToy (bone)",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: carryToy to a person",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: leanOnLeg",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: tugOfWar",
+      "kind": "variant"
+    },
+    {
+      "label": "rabbit: hop",
+      "kind": "variant"
+    },
+    {
+      "label": "rabbit: thump",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: meow",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: purr",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: lickPaw",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: stretch",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: hiss",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: tailSwish",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: pounce",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: groomFace",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: loaf",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: slowBlink",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: batToy",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: archBack",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: sitInBox",
+      "kind": "variant"
+    },
+    {
+      "label": "rabbit: binky",
+      "kind": "variant"
+    },
+    {
+      "label": "rabbit: flop",
+      "kind": "variant"
+    },
+    {
+      "label": "rabbit: periscope",
+      "kind": "variant"
+    },
+    {
+      "label": "rabbit: noseTwitch",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: rollOver",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: rollOver",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: chaseTail",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: knead",
+      "kind": "variant"
+    },
+    {
+      "label": "dog: lick",
+      "kind": "variant"
+    },
+    {
+      "label": "cat: lick",
+      "kind": "variant"
+    },
+    {
+      "label": "hide",
+      "kind": "alias"
+    },
+    {
+      "label": "rabbit: eatCarrot",
+      "kind": "variant"
+    }
+  ],
+  "explanation": {
+    "galleryImage": "evidence/character-gallery.png (Milestone 0/1) chỉ chụp 7 con thú do khung nhìn/crop của tools/gallery.html; runtime list() trả về 12 loài.",
+    "kinds": "action = một động tác đơn trong personActions; combo = chuỗi có tên trong combos; alias = cùng động tác với nhãn ngữ cảnh; variant = nhiều bước/đạo cụ/kiểu ngồi → xem steps."
+  }
+}

@@ -1,0 +1,32 @@
+Milestone 2 · Nhân vật do Builder tạo, restart server, mở lại
+
+1. Tạo bằng UI /v2/builder.html (Chrome headless, các bước trong tmp/m2-builder-save-steps.json):
+   name = "Gia đình V2 · Nam trưởng thành"
+   group = "Gia đình", base = "default", profile = "adult", hair = "sidePart", outfit = "shirt"
+   Lưu vào thư viện -> id = u_character_15f55ff6, version = 1
+
+2. Trước restart (GET /api/v2/characters/u_character_15f55ff6):
+   liveConfig = {"proportions":{"headSize":1.37,"neckDrop":9,"torsoScale":0.94,"legScale":0.68},
+                 "arms":{"upperArmLength":1.09,"forearmLength":0.7,"armThickness":0.68,"handSize":0.95,
+                         "restUpperArm":19,"restForearm":-97},
+                 "legs":{"thighLength":1.4,"shinLength":1.25,"legThickness":1,"legGap":14,"footSize":1}}
+   SHA256(config JSON) = 1852522db8bd4508226111dc138d800d046c7061b2e1d3fe86e72cf6017f4980
+
+3. Dừng hoàn toàn tiến trình serve.py 8300, khởi động lại từ cùng tools/serve.py.
+   GET lại /api/v2/characters/u_character_15f55ff6 -> cùng id/name/group/version.
+   SHA256(config JSON) = 1852522db8bd4508226111dc138d800d046c7061b2e1d3fe86e72cf6017f4980  (KHÔNG ĐỔI)
+
+4. Vật lý trên đĩa:
+   v2/data/characters/u_character_15f55ff6.json      1376 byte
+   v2/data/characters/thumbs/u_character_15f55ff6.png 21567 byte, magic 89 50 4E 47 0D 0A 1A 0A
+   configs/u_character_15f55ff6.json                 403 byte (do generator tạo)
+   dist/character.slim.js chứa "u_character_15f55ff6" và "1.37" (baked config)
+
+5. Mở lại trong Builder (/v2/builder.html?id=u_character_15f55ff6):
+   title DONE, recordId = u_character_15f55ff6, tên hiển thị đúng, preview có <svg>.
+   evidence/m2-character-builder.png được chụp từ lần mở lại này.
+
+6. Scene JSON dùng ID này (không thay bằng nhân vật mặc định):
+   v2/scenes/m2-family-scene/index.html chứa:
+   VGCharacter.createCharacter($('nguoidung'), { id: "u_character_15f55ff6" }).rig
+   Render MP4 thành công -> evidence/m2-family-scene-test.mp4

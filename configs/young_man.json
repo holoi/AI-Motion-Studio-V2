@@ -1,0 +1,37 @@
+{
+  "proportions": {
+    "headSize": 1.2,
+    "neckDrop": 4,
+    "torsoScale": 0.96,
+    "legScale": 0.9
+  },
+  "arms": {
+    "upperArmLength": 1.04,
+    "forearmLength": 0.92,
+    "armThickness": 0.8,
+    "handSize": 0.95,
+    "restUpperArm": 15,
+    "restForearm": -70
+  },
+  "legs": {
+    "thighLength": 1.22,
+    "shinLength": 1.18,
+    "legThickness": 0.9,
+    "legGap": 14,
+    "footSize": 1
+  },
+  "faceShape": {
+    "halfWidth": 46,
+    "crownHeight": 56,
+    "chinLength": 60,
+    "jawSquareness": 0.1,
+    "chinWidth": 0.88
+  },
+  "brows": {
+    "halfLength": 11,
+    "thickness": 3.1,
+    "arch": 2.1,
+    "taper": 0.4,
+    "slant": 3
+  }
+}

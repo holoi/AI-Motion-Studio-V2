@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V2 · Thư viện nhân vật</title>
+<link rel="stylesheet" href="shell.css">
+<script src="../vendor/gsap-3.15.1.min.js"></script>
+</head>
+<body>
+<main class="shell-main">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Milestone 2 · Character library</span>
+      <h1>Thư viện nhân vật</h1>
+      <p>Tất cả nhân vật được dựng trực tiếp bằng runtime. Tìm kiếm, lọc nhóm, mở xem toàn thân/khuôn mặt, thử động tác, tạo bản sao, đổi tên, lưu lại và quản lý thùng rác.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn primary" href="builder.html">+ Tạo nhân vật</a>
+      <button class="btn" id="importBtn">Nhập JSON</button>
+    </div>
+  </div>
+
+  <div class="notice" id="notice" hidden></div>
+
+  <div class="toolbar">
+    <div class="field"><label for="search">Tìm kiếm theo tên hoặc ID</label><input type="search" id="search" placeholder="father, elder_woman, u_character_…"></div>
+    <div class="field small"><label for="group">Nhóm</label><select id="group"><option value="">Tất cả</option><option>Upstream</option><option>Gia đình</option><option>Người dùng</option><option value="__trash">Thùng rác</option></select></div>
+    <button class="btn" id="reloadBtn">Tải lại</button>
+  </div>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head"><h2>Danh sách</h2><span class="muted mono" id="count"></span></div>
+      <div class="panel-body"><div class="grid-cards" id="cards"></div></div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-head"><h2>Xem trước</h2><span class="tag" id="stateTag">—</span></div>
+      <div class="panel-body">
+        <div class="preview-stage grid-on" id="stage"><div id="preview"></div></div>
+        <div class="preview-bar">
+          <div class="tabs" id="viewTabs"><button class="active" data-view="body">Toàn thân</button><button data-view="face">Khuôn mặt</button></div>
+          <span class="muted mono" id="previewId"></span>
+        </div>
+        <div class="group-title">Thử động tác</div>
+        <div class="btn-row" id="actions"></div>
+        <div class="group-title">Thông tin &amp; lưu</div>
+        <div class="field"><label for="editName">Tên hiển thị</label><input type="text" id="editName"><span class="muted" id="dirtyLabel"><span class="clean-dot"></span>Đã lưu</span></div>
+        <div class="btn-row" style="margin-top:12px">
+          <button class="btn primary" id="saveBtn" disabled>Lưu tên</button>
+          <a class="btn" id="editBtn" href="#">Chỉnh trong Builder</a>
+          <button class="btn" id="dupBtn" disabled>Nhân bản</button>
+          <button class="btn" id="exportBtn" disabled>Xuất JSON</button>
+        </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="btn danger" id="trashBtn" disabled>Bỏ vào thùng rác</button>
+          <button class="btn" id="restoreBtn" disabled>Khôi phục</button>
+          <button class="btn danger" id="deleteBtn" disabled>Xoá vĩnh viễn</button>
+        </div>
+        <p class="muted" style="font-size:12px;margin-top:14px">Động tác được thử ở đây là tập đã kiểm tra trên mẫu trưởng thành, trẻ em và người cao tuổi; không khẳng định mọi action tương thích mọi nhân vật.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script type="module">
+import { shell, api, post, put, del, esc, status, note, mount, setView, play, pngOf, downloadJson, pickJson, FULL_VIEW } from './shared.js';
+import RECORDS from '../characters/v2-records.js';
+
+shell('library.html');
+const $ = (id) => document.getElementById(id);
+const TESTED_ACTIONS = ['idle', 'wave', 'nod', 'speak', 'point', 'cheer'];
+let records = [], selected = null, rig = null, thumbCache = new Map(), dirty = false, view = 'body';
+
+const upstreamName = (id) => id;
+function mergeRecords(catalog, users) {
+  const fromRecords = new Map(RECORDS.map((r) => [r.id, r]));
+  const out = catalog.people.map((p) => {
+    const r = fromRecords.get(p.id);
+    return { id: p.id, name: p.name || upstreamName(p.id), group: r?.group || 'Upstream', definition: r?.definition || {}, base: r?.base || 'default', version: 1, upstream: !r, source: r?.source || 'upstream' };
+  });
+  for (const user of users.characters || []) {
+    const idx = out.findIndex((x) => x.id === user.id);
+    const item = { ...(fromRecords.get(user.id) || {}), ...user, group: user.group || 'Người dùng' };
+    if (idx >= 0) out[idx] = item; else out.push(item);
+  }
+  return out;
+}
+
+async function load() {
+  note('');
+  try {
+    const [catalog, users] = await Promise.all([fetch('/v2/data/catalog.json').then((r) => r.json()), api('/characters')]);
+    records = mergeRecords(catalog, users);
+    status(`${records.length} nhân vật · ${users.characters.filter((u) => u.trashed).length} trong thùng rác`);
+    render();
+  } catch (error) { note(esc(error.message), 'err'); status('Lỗi tải dữ liệu', true); }
+}
+
+function visible() {
+  const q = $('search').value.trim().toLowerCase();
+  const group = $('group').value;
+  return records.filter((r) => {
+    if (group === '__trash') return !!r.trashed;
+    if (r.trashed) return false;
+    if (group && r.group !== group) return false;
+    return !q || r.id.toLowerCase().includes(q) || String(r.name).toLowerCase().includes(q);
+  });
+}
+
+async function thumbnail(record) {
+  const key = record.id + ':' + (record.version || 1) + ':' + (record.updatedAt || '');
+  if (thumbCache.has(key)) return thumbCache.get(key);
+  const host = document.createElement('div');
+  host.style.cssText = 'position:absolute;left:-9999px;top:0;width:400px;height:470px';
+  document.body.appendChild(host);
+  try {
+    const r = await mount(host, record);
+    const url = await pngOf(r, 260, 306);
+    thumbCache.set(key, url);
+    return url;
+  } finally { host.remove(); }
+}
+
+async function render() {
+  const list = visible();
+  $('count').textContent = `${list.length} / ${records.length}`;
+  const cards = $('cards');
+  cards.innerHTML = '';
+  const pending = [];
+  for (const record of list) {
+    const card = document.createElement('button');
+    card.className = 'char-card' + (selected?.id === record.id ? ' selected' : '');
+    card.innerHTML = `<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><span class="name">${esc(record.name)}</span>
+      <span class="meta"><span class="mono">${esc(record.id)}</span><span>${record.trashed ? '🗑' : esc(record.group)}</span></span>
+      <span class="meta"><span class="tag ${record.trashed ? 'trash' : record.reviewStatus || (record.upstream ? 'ready' : 'draft')}">${record.trashed ? 'Trash' : record.reviewStatus || (record.upstream ? 'upstream' : 'draft')}</span><span>v${record.version || 1}</span></span>`;
+    card.onclick = () => select(record);
+    cards.appendChild(card);
+    pending.push(thumbnail(record).then((url) => { card.querySelector('img').src = url; }).catch((error) => {
+      card.classList.add('empty'); card.title = String(error && error.message || error);
+      note('Lỗi thumbnail ' + esc(record.id) + ': ' + esc(String(error && error.message || error)), 'warn');
+    }));
+  }
+  await Promise.all(pending);
+  document.title = 'DONE';
+}
+
+async function select(record) {
+  selected = record; dirty = false;
+  $('dirtyLabel').innerHTML = '<span class="clean-dot"></span>Đã lưu';
+  $('saveBtn').disabled = true;
+  $('editName').value = record.name || '';
+  $('previewId').textContent = record.id;
+  render();
+  try {
+    rig = await mount($('preview'), record);
+    setView(rig, view);
+    const user = !record.upstream && !record.trashed;
+    $('editBtn').href = `builder.html?id=${encodeURIComponent(record.id)}`;
+    $('dupBtn').disabled = !user;
+    $('exportBtn').disabled = false;
+    $('trashBtn').disabled = !user;
+    $('restoreBtn').disabled = !record.trashed;
+    $('deleteBtn').disabled = !record.trashed;
+    $('stateTag').textContent = record.trashed ? 'Trong thùng rác' : record.upstream ? 'Upstream' : 'Người dùng';
+    status('Đã dựng ' + record.id);
+  } catch (error) { note(esc(error.message), 'err'); status('Lỗi dựng nhân vật', true); }
+}
+
+$('actions').innerHTML = TESTED_ACTIONS.map((a) => `<button class="btn small" data-action="${a}">${a}</button>`).join('');
+$('actions').onclick = (event) => {
+  const a = event.target.dataset.action;
+  if (!a || !rig) return;
+  try { play(rig, a); status('Đang diễn: ' + a); } catch (error) { note(esc(error.message), 'warn'); }
+};
+$('viewTabs').onclick = (event) => {
+  const v = event.target.dataset.view;
+  if (!v) return;
+  view = v;
+  [...$('viewTabs').children].forEach((b) => b.classList.toggle('active', b.dataset.view === v));
+  setView(rig, v);
+};
+$('search').oninput = render;
+$('group').onchange = render;
+$('reloadBtn').onclick = load;
+$('editName').oninput = () => {
+  dirty = true;
+  $('dirtyLabel').innerHTML = '<span class="dirty-dot"></span>Chưa lưu';
+  $('saveBtn').disabled = !selected || !!selected.upstream;
+};
+$('saveBtn').onclick = async () => {
+  if (!selected || selected.upstream) return;
+  try {
+    const result = await put('/characters/' + selected.id, { name: $('editName').value.trim() });
+    selected.name = $('editName').value.trim(); selected.version = result.version;
+    dirty = false; $('dirtyLabel').innerHTML = '<span class="clean-dot"></span>Đã lưu'; $('saveBtn').disabled = true;
+    thumbCache.clear(); await load(); status('Đã lưu tên');
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+$('dupBtn').onclick = async () => {
+  if (!selected) return;
+  try {
+    const copy = { name: (selected.name || 'Nhân vật') + ' (bản sao)', definition: selected.definition, config: selected.config || {}, group: selected.group || 'Người dùng' };
+    const result = await post('/characters', copy);
+    status('Đã tạo ' + result.id); await load();
+    select(records.find((r) => r.id === result.id));
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+$('exportBtn').onclick = () => { if (selected) downloadJson(selected.id + '.json', selected); };
+$('trashBtn').onclick = async () => { try { await post(`/characters/${selected.id}/trash`); await load(); } catch (e) { note(esc(e.message), 'err'); } };
+$('restoreBtn').onclick = async () => { try { await post(`/characters/${selected.id}/restore`); await load(); } catch (e) { note(esc(e.message), 'err'); } };
+$('deleteBtn').onclick = async () => { try { await del('/characters/' + selected.id); await load(); } catch (e) { note(esc(e.message), 'err'); } };
+$('importBtn').onclick = async () => {
+  try {
+    const data = await pickJson();
+    delete data.id; delete data.trashed; delete data.liveConfig; delete data.createdAt; delete data.updatedAt; delete data.version;
+    const result = await post('/characters', data);
+    status('Đã nhập ' + result.id); await load();
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+window.addEventListener('beforeunload', (event) => { if (dirty) { event.preventDefault(); event.returnValue = ''; } });
+load();
+</script>
+</body>
+</html>

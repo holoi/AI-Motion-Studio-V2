@@ -1,0 +1,108 @@
+{
+  "tool": "tools/v2_offline_check.py",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "base": "http://127.0.0.1:8300",
+  "dns_policy": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost",
+  "per_page_timeout_s": 120,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "v2-home",
+      "url": "http://127.0.0.1:8300/v2/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.8,
+      "wait": [
+        "--wait-js",
+        "document.title.includes('Milestone 2')"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "v2-library",
+      "url": "http://127.0.0.1:8300/v2/library.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 2.51,
+      "wait": [
+        "--wait",
+        "DONE"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "v2-builder",
+      "url": "http://127.0.0.1:8300/v2/builder.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.98,
+      "wait": [
+        "--wait",
+        "DONE"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "v2-catalog",
+      "url": "http://127.0.0.1:8300/v2/catalog.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 3.19,
+      "wait": [
+        "--wait",
+        "DONE"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "studio",
+      "url": "http://127.0.0.1:8300/studio/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.78,
+      "wait": [
+        "--wait-js",
+        "document.title.includes('Studio nh')"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "m2-action-test",
+      "url": "http://127.0.0.1:8300/v2/render/action-test/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 4.25,
+      "wait": [
+        "--wait-js",
+        "!!window.__timelines && !!window.__timelines['m2-action-test']"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "m2-family-scene",
+      "url": "http://127.0.0.1:8300/v2/scenes/m2-family-scene/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 6.44,
+      "wait": [
+        "--wait-js",
+        "!!window.__timelines && !!window.__timelines['m2-family-scene']"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    }
+  ]
+}

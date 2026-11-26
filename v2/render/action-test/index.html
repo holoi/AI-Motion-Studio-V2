@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>M2 · Kiểm tra động tác trên ba lứa tuổi</title>
+<style>
+  html, body { margin: 0; background: #08131b; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: system-ui, sans-serif; color: #eaf4f7; }
+  #nen { position: absolute; inset: 0; background: linear-gradient(160deg, #16394a 0%, #07131c 72%); }
+  #san { position: absolute; left: 0; right: 0; bottom: 0; height: 210px; background: #0d2635; border-top: 2px solid #1d4659; }
+  h1 { position: absolute; left: 110px; top: 72px; margin: 0; font-size: 68px; letter-spacing: -1px; }
+  p { position: absolute; left: 114px; top: 164px; margin: 0; font-size: 30px; color: #93c4cf; }
+  .slot { position: absolute; bottom: 150px; }
+  .cap { position: absolute; bottom: 74px; width: 520px; text-align: center; font-size: 26px; color: #b9dbe2; }
+  /* Trẻ em có host thấp hơn — không scale toàn bộ nhân vật. */
+  #adult { left: 90px; height: 760px; }
+  #child { left: 730px; height: 570px; }
+  #elder { left: 1320px; height: 760px; }
+  #cap-adult { left: 40px; } #cap-child { left: 690px; } #cap-elder { left: 1280px; }
+  #bar { position: absolute; left: 110px; bottom: 28px; width: 1700px; height: 8px; background: #163343; border-radius: 4px; overflow: hidden; }
+  #bar > i { display: block; height: 100%; width: 0; background: #45c6b2; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="m2-action-test" data-start="0" data-duration="18" data-width="1920" data-height="1080">
+  <div id="nen" class="clip" data-start="0" data-duration="18" data-track-index="0"></div>
+  <div id="san" class="clip" data-start="0" data-duration="18" data-track-index="1"></div>
+  <h1 id="m2-action-title" class="clip" data-start="0" data-duration="18" data-track-index="2">Milestone 2 · kiểm tra động tác</h1>
+  <p id="m2-action-subtitle" class="clip" data-start="0" data-duration="18" data-track-index="3">Trưởng thành · trẻ em · người cao tuổi — cùng một runtime, cùng một bộ action</p>
+  <div id="adult" class="clip slot" data-start="0" data-duration="18" data-track-index="4"></div>
+  <div id="child" class="clip slot" data-start="0" data-duration="18" data-track-index="5"></div>
+  <div id="elder" class="clip slot" data-start="0" data-duration="18" data-track-index="6"></div>
+  <div id="cap-adult" class="cap clip" data-start="0" data-duration="18" data-track-index="7">father · adult</div>
+  <div id="cap-child" class="cap clip" data-start="0" data-duration="18" data-track-index="8">boy · child</div>
+  <div id="cap-elder" class="cap clip" data-start="0" data-duration="18" data-track-index="9">elder_man · elderly</div>
+  <div id="bar" class="clip" data-start="0" data-duration="18" data-track-index="10"><i></i></div>
+
+  <script src="gsap.min.js"></script>
+  <script src="character.slim.js"></script>
+  <script>
+    VGCharacter.seed(11);
+    const adult = VGCharacter.createCharacter(document.getElementById('adult'), { id: 'father' }).rig;
+    const child = VGCharacter.createCharacter(document.getElementById('child'), { id: 'boy' }).rig;
+    const elder = VGCharacter.createCharacter(document.getElementById('elder'), { id: 'elder_man' }).rig;
+
+    const aAdult = VGCharacter.sequence(adult, [['idle', 0.6], 'wave', ['explain', 'Chào bạn, mình là người trưởng thành.', 3.4], 'nod', 'point', ['idle', 1.4]]);
+    const aChild = VGCharacter.sequence(child, [['idle', 1.0], 'cheer', ['explain', 'Mình là trẻ em nha!', 3.2], 'wave', 'point', ['idle', 1.6]]);
+    const aElder = VGCharacter.sequence(elder, [['idle', 1.4], 'nod', ['explain', 'Chào cháu, ông nghe đây.', 3.6], 'wave', 'thumbsUp', ['idle', 1.4]]);
+
+    const tl = gsap.timeline({ paused: true });
+    tl.add(aAdult.paused(false), 0);
+    tl.add(aChild.paused(false), 0);
+    tl.add(aElder.paused(false), 0);
+    tl.to('#bar > i', { width: '100%', duration: 18, ease: 'none' }, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines['m2-action-test'] = tl;
+  </script>
+</div>
+</body>
+</html>

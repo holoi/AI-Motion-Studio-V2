@@ -1,0 +1,158 @@
+{
+  "milestone": 2,
+  "date": "2026-11-26",
+  "status": "PASS",
+  "scope": "Character & Asset Studio thực dụng: library, builder dùng config runtime thật, catalog lấy số liệu từ runtime, nhân vật người dùng đi vào Scene JSON và MP4. Dừng trước Milestone 3.",
+  "versions": {
+    "upstream_commit": "f7f3512ea5a5b0d2e69469c90ca387e684803a1d",
+    "runtime": "0.81.0",
+    "hyperframes_cli": "0.9.52 (pin bằng npx --offline hyperframes@0.9.52)",
+    "gsap_local": "3.15.1",
+    "baseline_commit": "ee0c09a006e13ddb3116e7f265891639d87121a5"
+  },
+  "runtime_inventory": {
+    "source": "VGCharacter.list() trong dist/character.iife.js, sinh ra v2/data/catalog.json",
+    "people": 20,
+    "pets": 12,
+    "person_actions": 124,
+    "pet_actions": 3,
+    "combos": 16,
+    "expressions": 12,
+    "props": 17,
+    "v2_presets": 6,
+    "demo_rows_people": 157,
+    "demo_rows_pets": 86,
+    "note": "19 người trước khi thêm nhân vật người dùng; 20 sau khi Builder lưu u_character_15f55ff6. 12 thú theo runtime; ảnh gallery cũ chỉ chụp 7 thú do khung nhìn/crop."
+  },
+  "changes": [
+    {"file": "characters/v2-adapter.js", "detail": "MỘT adapter data-driven cho mọi nhân vật V2; export registerV2() dùng chung cho preview của Builder."},
+    {"file": "characters/v2-records.js, tools/v2_generate_characters.py, configs/<id>.json", "detail": "6 preset + mọi nhân vật người dùng thành record/config; build.py bake vào bundle."},
+    {"file": "tools/v2_catalog.js, v2/data/catalog.json", "detail": "Sinh catalog từ runtime, phân loại action/combo/alias/variant."},
+    {"file": "tools/serve.py", "detail": "API V2 filesystem + atomic replace, validate config/ID, thumbnail nhị phân, trash/restore, rebuild runtime+catalog."},
+    {"file": "v2/shell.css, v2/shared.js, v2/library.html, v2/builder.html, v2/catalog.html, v2/index.html", "detail": "V2 Shell thống nhất, UI tiếng Việt, desktop-first, không tài nguyên mạng."},
+    {"file": "tools/chrome_run.py", "detail": "Thêm --offline (chặn DNS ngoài localhost), --network-log, --steps có awaitPromise."},
+    {"file": "tools/v2_offline_check.py", "detail": "Suite offline có timeout từng trang; báo PARTIAL nếu không hoàn tất."},
+    {"file": "studio/index.html", "detail": "Bỏ Google Fonts, dùng system-ui."},
+    {"file": "v2/render/action-test/index.html, v2/scenes/m2-family-scene.json", "detail": "Composition nghiệm thu action và scene có ID người dùng."}
+  ],
+  "api_checks": {
+    "log": "docs/qa/m2-api-verification.txt",
+    "status": "PASS",
+    "operations": ["create", "get", "update", "thumbnail", "trash", "restore", "permanent-delete", "health", "rebuild"],
+    "rejected": ["invalid config key", "reserved upstream id", "path traversal id"],
+    "note": "Sửa lỗi ghi thumbnail nhị phân bằng atomic_write_bytes(); PNG hợp lệ trên nhân vật nghiệm thu."
+  },
+  "persistence_check": {
+    "log": "docs/qa/m2-persistence.txt",
+    "status": "PASS",
+    "character_id": "u_character_15f55ff6",
+    "created_by": "Builder UI (/v2/builder.html), không phải API trực tiếp",
+    "name": "Gia đình V2 · Nam trưởng thành",
+    "group": "Gia đình",
+    "version": 1,
+    "config_sha256_before_restart": "1852522db8bd4508226111dc138d800d046c7061b2e1d3fe86e72cf6017f4980",
+    "config_sha256_after_restart": "1852522db8bd4508226111dc138d800d046c7061b2e1d3fe86e72cf6017f4980",
+    "thumbnail": {"bytes": 21567, "png_magic": "89504e470d0a1a0a"},
+    "baked_into_bundle": true,
+    "reopened_in_builder": true,
+    "used_in_scene_json": true
+  },
+  "ui_checks": [
+    {"name": "library", "url": "/v2/library.html", "status": "PASS", "detail": "title DONE; 20 thẻ / 20 thumbnail PNG (>1000 ký tự data URI); log Chrome rỗng."},
+    {"name": "builder", "url": "/v2/builder.html", "status": "PASS", "detail": "title DONE; preview SVG thật; lưu từ UI thành u_character_15f55ff6; mở lại đúng config."},
+    {"name": "catalog", "url": "/v2/catalog.html", "status": "PASS", "detail": "title DONE; 19 người + 12 thú (trước user), 157 dòng demo, 8 ô gia đình, 8 body preset, 18 ảnh contact sheet."},
+    {"name": "view_switch", "status": "PASS", "detail": "Nút Toàn thân/Khuôn mặt đổi viewBox bằng khung mặt của studio/params.js; không cắt đầu/chân."},
+    {"name": "dirty_state", "status": "PASS", "detail": "Builder/Library hiện rõ 'Chưa lưu' / 'Đã lưu' và chặn rời trang khi có thay đổi."},
+    {"name": "navigation_back_to_library", "status": "PASS", "detail": "Builder và Catalog đều có liên kết về Thư viện; sau lưu có liên kết 'Về thư viện'."}
+  ],
+  "asset_catalog": {
+    "status": "PASS",
+    "source": "VGCharacter.list() (không copy báo cáo)",
+    "pet_explanation": "Gallery M0/M1 chụp 7 thú do crop; runtime list() trả 12 loài.",
+    "kinds": "action = động tác đơn trong personActions; combo = chuỗi có tên trong combos; alias = nhãn ngữ cảnh; variant = nhiều bước/đạo cụ/kiểu ngồi (xem steps)."
+  },
+  "body_profiles": {
+    "status": "PASS",
+    "count": 8,
+    "ids": ["chibi", "less_chibi", "adult", "child", "elder", "slim", "balanced", "stocky"],
+    "validation_log": "docs/qa/m2-body-profiles-validation.txt",
+    "detail": "Tất cả 8 config qua validateConfig('person'); tác động proportions/arms/legs/posture/faceShape/brows thật; không scale toàn bộ nhân vật.",
+    "limitation": "torsoWidth là definition key, không phải config key: preset stocky không đổi độ rộng vai. Đã ghi rõ trong UI và JSON."
+  },
+  "action_test": {
+    "status": "PASS",
+    "source": "v2/render/action-test/index.html",
+    "lint_log": "docs/qa/m2-action-lint.txt",
+    "render_log": "docs/qa/m2-action-render.txt",
+    "lint": "0 errors, 0 warnings",
+    "render_exit_code": 0,
+    "output": "evidence/m2-character-action-test.mp4",
+    "characters_tested": ["father (adult)", "boy (child)", "elder_man (elderly)"],
+    "sample_actions": ["idle", "wave", "explain", "nod", "point", "cheer", "thumbsUp"],
+    "probe": {"codec": "h264", "width": 1920, "height": 1080, "frames": 540, "duration_s": 18.0, "bytes": 3912781},
+    "claim_scope": "Chỉ khẳng định các action mẫu đã thử trên 3 nhân vật này; không khẳng định mọi action tương thích mọi nhân vật."
+  },
+  "scene_test": {
+    "status": "PASS",
+    "scene_json": "v2/scenes/m2-family-scene.json",
+    "generated_html": "v2/scenes/m2-family-scene/index.html",
+    "check_log": "docs/qa/m2-family-check.txt",
+    "render_log": "docs/qa/m2-family-render.txt",
+    "check": "Check passed, 0 errors; 1 warning film_silent (không có audio) + 1 info audio_none.",
+    "render_exit_code": 0,
+    "uses_user_character": true,
+    "character_id": "u_character_15f55ff6",
+    "cast": ["u_character_15f55ff6 (Builder)", "boy (child)", "elder_man (elderly)"],
+    "build": "3 characters · 5 script entries · 0 voice lines · 17.2 s",
+    "output": "evidence/m2-family-scene-test.mp4",
+    "probe": {"codec": "h264", "width": 1920, "height": 1080, "frames": 516, "duration_s": 17.2, "bytes": 4878689}
+  },
+  "offline": {
+    "level": "full",
+    "status": "PASS",
+    "results": "docs/qa/m2-offline-results.json",
+    "pages": ["v2-home", "v2-library", "v2-builder", "v2-catalog", "studio", "m2-action-test", "m2-family-scene"],
+    "dns_policy": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost",
+    "external_requests": 0,
+    "page_errors": 0,
+    "per_page_timeout_s": 120,
+    "google_fonts_removed": true,
+    "fonts": "system-ui / -apple-system / Segoe UI",
+    "hyperframes_cache": "npx --offline hyperframes@0.9.52 --version -> 0.9.52"
+  },
+  "baseline_visual_regression": {
+    "status": "PASS",
+    "log": "docs/qa/m2-baseline-regression-render.txt",
+    "method": "Render lại v2/render/baseline bằng HyperFrames 0.9.52 offline, trích khung 1s/8s/16s từ evidence/v2-baseline.mp4 và so sánh decoded PNG.",
+    "frames": [
+      {"at_s": 1, "old_sha256": "5E03657F403B7D864D25EC20EAAF5D1AC6CD9D94C9823655F121F4B227352E20", "new_sha256": "5E03657F403B7D864D25EC20EAAF5D1AC6CD9D94C9823655F121F4B227352E20", "exact": true},
+      {"at_s": 8, "mean_channel_delta": [0.082, 0.059, 0.089]},
+      {"at_s": 16, "mean_channel_delta": [0.07, 0.049, 0.075]}
+    ],
+    "tolerance": "mean channel delta < 0.25/255 (biến đổi mã hoá H.264); khung 1 khớp chính xác."
+  },
+  "timeout_policy": {
+    "status": "PASS",
+    "detail": "Mỗi lượt Chrome/offline có timeout 120 s; HyperFrames check/render chạy dưới timeout 300–600 s; subprocess.TimeoutExpired được ghi thành PARTIAL/FAIL thay vì treo suite."
+  },
+  "evidence": {
+    "manifest": "evidence/MANIFEST.txt",
+    "manifest_entries": 20,
+    "milestone_0_1_entries_unchanged": true,
+    "files": [
+      {"name": "m2-character-library.png", "bytes": 320062, "sha256": "3EB59BD62F6E177C95621C460C038CA465DBE81B0B9923E9FAF97F953B28FBF7"},
+      {"name": "m2-character-builder.png", "bytes": 108462, "sha256": "9DFFC703DE652A1F4B824B7FFD73564D1ADD31A7265EFE2A71ED7DAE5BEA9F90"},
+      {"name": "m2-family-gallery.png", "bytes": 115731, "sha256": "03A9C9A2E8A3D85BE63854587079F36AF3D651B380F3302EAE3BCDCE23468A71"},
+      {"name": "m2-body-proportions.png", "bytes": 114702, "sha256": "E998C2B0074E1DF5C32E2033C2121180FEDC642F6089C110FC01E3E72A9E85E6"},
+      {"name": "m2-action-contact-sheet.png", "bytes": 156590, "sha256": "0F631A9ABBF14630FAC9753227EB789E9DB410EBF82D68DF7D2FE8387F440E46"},
+      {"name": "m2-character-action-test.mp4", "bytes": 3912781, "sha256": "56C710759F7FB303FCFAC2259E32E0A1A1971C08DD849B06336B27E876DEC660"},
+      {"name": "m2-family-scene-test.mp4", "bytes": 4878689, "sha256": "06640883A1B6E3BA4A9D63CF6D6D3F3A23C363536E86E8ACF873C8C15E625A5A"}
+    ]
+  },
+  "caveats": [
+    "Hai video M2 không có audio; HyperFrames check ghi 1 warning film_silent. Đây là composition kiểm chứng nhân vật/scene, không phải sản phẩm có lồng tiếng.",
+    "Nghiệm thu hình ảnh/video bằng Chrome logs, ffprobe, SHA256, frame extraction; việc duyệt thẩm mỹ trực quan vẫn thuộc người dùng.",
+    "Preset stocky không đổi độ rộng vai do giới hạn của runtime 0.81.0; đã ghi rõ trong UI."
+  ],
+  "blockers": []
+}

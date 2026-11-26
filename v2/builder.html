@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V2 · Character Builder</title>
+<link rel="stylesheet" href="shell.css">
+<script src="../vendor/gsap-3.15.1.min.js"></script>
+</head>
+<body>
+<main class="shell-main">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Milestone 2 · Character builder</span>
+      <h1>Character Builder</h1>
+      <p>Mọi điều khiển ở đây ghi vào định nghĩa hoặc bộ số mà runtime <code>0.81.0</code> thật sự dùng. Không có nút trang trí, không vẽ lại hình học, không scale toàn bộ nhân vật.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="library.html">← Về thư viện</a>
+      <button class="btn" id="newBtn">+ Mới</button>
+      <button class="btn primary" id="saveBtn">Lưu vào thư viện</button>
+    </div>
+  </div>
+
+  <div class="notice" id="notice" hidden></div>
+
+  <div class="layout-wide">
+    <section class="panel">
+      <div class="panel-head"><h2>Xem trước trực tiếp</h2><span id="dirtyState"><span class="dirty-dot"></span>Chưa lưu</span></div>
+      <div class="panel-body">
+        <div class="preview-stage grid-on" id="stage"><div id="preview"></div></div>
+        <div class="preview-bar">
+          <div class="tabs" id="viewTabs"><button class="active" data-view="body">Toàn thân</button><button data-view="face">Khuôn mặt</button></div>
+          <span class="muted mono" id="recordId">chưa lưu</span>
+        </div>
+        <div class="group-title">Thử động tác trên bản đang sửa</div>
+        <div class="btn-row" id="actions"></div>
+        <p class="muted" style="font-size:12px;margin:12px 0 0">Bộ động tác rút gọn đã kiểm tra trên trưởng thành (<code>father</code>), trẻ em (<code>boy</code>) và cao tuổi (<code>elder_man</code>).</p>
+      </div>
+    </section>
+
+    <div>
+      <section class="panel">
+        <div class="panel-head"><h2>Thông tin</h2></div>
+        <div class="panel-body">
+          <div class="field"><label for="name">Tên nhân vật</label><input type="text" id="name" placeholder="Ví dụ: Nam giới trung niên"></div>
+          <div class="field" style="margin-top:10px"><label for="group">Nhóm</label><input type="text" id="group" value="Người dùng"></div>
+          <div class="grid controls" style="margin-top:10px">
+            <div class="field"><label for="base">Base (runtime đã đăng ký)</label><select id="base"></select></div>
+            <div class="field"><label for="outfit">Trang phục (kit.outfits)</label><select id="outfit"></select></div>
+            <div class="field"><label for="hair">Tóc (kit.hair)</label><select id="hair"></select></div>
+            <div class="field"><label for="bodyFit">Dáng (kit.bodies)</label><select id="bodyFit"></select></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:16px">
+        <div class="panel-head"><h2>Body preset · 8 lựa chọn</h2><span class="tag">ghi vào config thật</span></div>
+        <div class="panel-body">
+          <div class="field"><label for="profile">Preset tỉ lệ</label><select id="profile"></select></div>
+          <p class="muted" id="profileNote" style="font-size:12px"></p>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:16px">
+        <div class="panel-head"><h2>Chi tiết bộ số</h2><span class="tag">runtime config</span></div>
+        <div class="panel-body"><div class="controls" id="sliders"></div></div>
+      </section>
+
+      <section class="panel" style="margin-top:16px">
+        <div class="panel-head"><h2>Màu &amp; nét mặt</h2></div>
+        <div class="panel-body">
+          <div class="controls" id="colors"></div>
+          <div class="btn-row" style="margin-top:12px" id="extras"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+import { shell, api, post, put, esc, status, note, mount, setView, play, pngOf } from './shared.js';
+import { registerCharacter } from '../runtime/index.js';
+import { registerV2 } from '../characters/v2-adapter.js';
+import { CONFIG_GROUPS } from '../runtime/schema.js';
+import RECORDS from '../characters/v2-records.js';
+
+shell('builder.html');
+const $ = (id) => document.getElementById(id);
+const OUTFITS = ['', 'scrubs', 'pawTunic', 'coat', 'plainCoat', 'tee', 'shirt', 'dress', 'hoodie', 'suit'];
+const HAIRS = ['', 'crop', 'sidePart', 'bob', 'long', 'ponytail', 'bun', 'pigtails', 'curly', 'spiky', 'tufts', 'bald'];
+const BODIES = ['', 'child', 'teen', 'adult', 'tall', 'stocky'];
+const EXTRAS = [['roundGlasses', 'Kính'], ['wrinkles', 'Nếp nhăn'], ['apronBib', 'Tạp dề']];
+const SLIDERS = [
+  ['proportions', 'headSize', 0.9, 1.9, 0.01], ['proportions', 'neckDrop', -5, 26, 1],
+  ['proportions', 'torsoScale', 0.7, 1.2, 0.01], ['proportions', 'legScale', 0.5, 1.1, 0.01],
+  ['arms', 'upperArmLength', 0.6, 1.3, 0.01], ['arms', 'forearmLength', 0.55, 1.2, 0.01],
+  ['arms', 'armThickness', 0.5, 1.5, 0.01], ['legs', 'legThickness', 0.6, 1.6, 0.01],
+  ['posture', 'stoop', 0, 1, 0.05], ['restPose', 'smile', -1, 1, 0.05], ['restPose', 'mouthOpen', 0, 1, 0.05],
+  ['faceShape', 'halfWidth', 40, 58, 1],
+  ['faceShape', 'jawSquareness', -0.6, 1, 0.05], ['brows', 'arch', 0, 6, 0.1],
+  ['features', 'eyeSize', 0.7, 1.3, 0.02], ['features', 'mouthWidth', 1, 2, 0.02],
+];
+const COLOR_KEYS = [['skin', 'Da'], ['skinShadow', 'Da tối'], ['hair', 'Tóc'], ['hairHighlight', 'Tóc sáng'],
+  ['top', 'Áo'], ['topShadow', 'Áo tối'], ['trousers', 'Quần'], ['shoes', 'Giày'], ['accent', 'Nhấn'], ['lips', 'Môi'], ['iris', 'Mắt'], ['brows', 'Mày']];
+const ACTIONS = ['idle', 'wave', 'nod', 'speak', 'point', 'cheer'];
+let profiles = [], profileById = new Map(), catalog = null, record = null, rig = null, dirty = true, view = 'body', previewNo = 0;
+
+function blank() {
+  return { name: '', group: 'Người dùng', base: 'default',
+    definition: { outfit: 'tee', hair: 'crop', colors: { skin: '#f2cdb0', hair: '#33261e', top: '#f6f7f9', topShadow: '#c9d0d9', trousers: '#2b3f63', shoes: '#22262e', accent: '#2b3f63', lips: '#a8695d', iris: '#2e1f14', brows: '#33261e' }, restPose: { smile: 0.6, mouthOpen: 0.1 } },
+    config: {} };
+}
+
+function setDirty(value) {
+  dirty = value;
+  $('dirtyState').innerHTML = value ? '<span class="dirty-dot"></span>Chưa lưu' : '<span class="clean-dot"></span>Đã lưu';
+  $('saveBtn').textContent = value ? 'Lưu vào thư viện' : 'Đã lưu · Lưu lại';
+}
+
+function options(el, values, selected) {
+  el.innerHTML = values.map((v) => `<option value="${esc(v[0])}" ${v[0] === selected ? 'selected' : ''}>${esc(v[1] || v[0] || '— không đổi —')}</option>`).join('');
+}
+
+async function init() {
+  const [catalogRes, profilesRes, usersRes] = await Promise.all([
+    fetch('/v2/data/catalog.json').then((r) => r.json()),
+    fetch('/v2/data/body-profiles.json').then((r) => r.json()),
+    api('/characters'),
+  ]);
+  catalog = catalogRes;
+  profiles = profilesRes.profiles;
+  profileById = new Map(profiles.map((p) => [p.id, p]));
+  options($('base'), [['default', 'default'], ...catalog.people.filter((p) => p.id !== 'default').map((p) => [p.id, p.name])], 'default');
+  options($('outfit'), OUTFITS.map((x) => [x, x]), 'tee');
+  options($('hair'), HAIRS.map((x) => [x, x]), 'crop');
+  options($('bodyFit'), BODIES.map((x) => [x, x]), '');
+  options($('profile'), profiles.map((p) => [p.id, `${p.name} — ${p.description}`]), 'balanced');
+
+  $('sliders').innerHTML = SLIDERS.map(([group, key, min, max, step]) => `
+    <div class="field"><label>${group}.${key}</label>
+      <input type="range" min="${min}" max="${max}" step="${step}" data-group="${group}" data-key="${key}">
+      <span class="control-value"><span class="mono">${min}</span><b class="mono" data-value="${group}.${key}">—</b><span class="mono">${max}</span></span>
+    </div>`).join('');
+  $('colors').innerHTML = COLOR_KEYS.map(([key, label]) => `<div class="field"><label>${label} · ${key}</label><input type="color" data-color="${key}" value="#888888"></div>`).join('');
+  $('extras').innerHTML = EXTRAS.map(([key, label]) => `<label class="check"><input type="checkbox" data-extra="${key}"> ${label}</label>`).join('');
+  $('actions').innerHTML = ACTIONS.map((a) => `<button class="btn small" data-action="${a}">${a}</button>`).join('');
+
+  const id = new URLSearchParams(location.search).get('id');
+  if (id) {
+    const found = (usersRes.characters || []).find((r) => r.id === id) || catalog.v2Presets.find((r) => r.id === id);
+    if (!found) { note('Không tìm thấy nhân vật ' + esc(id), 'warn'); }
+    else await loadRecord(found);
+  } else {
+    record = blank();
+    applyProfile('balanced', false);
+    syncDefinitionInputs();
+  }
+  status('Sẵn sàng · ' + Object.keys(CONFIG_GROUPS).length + ' nhóm config runtime');
+}
+
+async function loadRecord(source) {
+  let cfg = source.config;
+  if (!cfg || !Object.keys(cfg).length) {
+    try { cfg = await fetch(`/configs/${encodeURIComponent(source.id)}.json`).then((r) => r.json()); } catch { cfg = {}; }
+  }
+  const generated = RECORDS.find((r) => r.id === source.id);
+  record = { ...source, config: cfg || {}, definition: { ...(generated?.definition || {}), ...(source.definition || {}) } };
+  $('name').value = record.name || '';
+  $('group').value = record.group || 'Người dùng';
+  $('base').value = record.base || 'default';
+  $('outfit').value = record.definition.outfit || '';
+  $('hair').value = record.definition.hair || '';
+  $('bodyFit').value = record.definition.body || '';
+  syncDefinitionInputs();
+  syncSliders();
+  $('recordId').textContent = record.id;
+  setDirty(false);
+  await renderPreview();
+}
+
+function syncDefinitionInputs() {
+  for (const [key] of COLOR_KEYS) {
+    const input = document.querySelector(`[data-color="${key}"]`);
+    if (input && record?.definition?.colors?.[key]) input.value = record.definition.colors[key];
+  }
+  for (const [key] of EXTRAS) {
+    const input = document.querySelector(`[data-extra="${key}"]`);
+    if (input) input.checked = (record?.definition?.faceExtras || []).includes(key);
+  }
+}
+
+function syncSliders() {
+  for (const [group, key, min, max] of SLIDERS) {
+    const input = document.querySelector(`[data-group="${group}"][data-key="${key}"]`);
+    const value = record?.config?.[group]?.[key] ?? (min + max) / 2;
+    input.value = value;
+    document.querySelector(`[data-value="${group}.${key}"]`).textContent = Number(value).toFixed(2);
+  }
+}
+
+function currentRecord() {
+  const d = record?.definition ? { ...record.definition } : {};
+  d.colors = { ...(d.colors || {}) };
+  for (const [key] of COLOR_KEYS) { const input = document.querySelector(`[data-color="${key}"]`); if (input) d.colors[key] = input.value; }
+  d.faceExtras = EXTRAS.filter(([key]) => document.querySelector(`[data-extra="${key}"]`)?.checked).map(([key]) => key);
+  const cfg = JSON.parse(JSON.stringify(record?.config || {}));
+  return {
+    id: record?.id || 'u_character_preview',
+    name: $('name').value.trim() || 'Nhân vật chưa đặt tên',
+    group: $('group').value.trim() || 'Người dùng',
+    base: $('base').value,
+    definition: { ...d, outfit: $('outfit').value || undefined, hair: $('hair').value || undefined, body: $('bodyFit').value || undefined },
+    config: cfg,
+  };
+}
+
+async function renderPreview() {
+  const candidate = currentRecord();
+  const id = 'preview_' + (++previewNo).toString(36);
+  try {
+    registerV2(candidate, registerCharacter, id);
+    const host = $('preview');
+    // Đã đăng ký id tạm ở trên; mount() chỉ dựng và applyConfig(), không đăng ký lại.
+    rig = await mount(host, { id }, { config: candidate.config, skipRegister: true });
+    setView(rig, view);
+    note('');
+    document.title = 'DONE';
+  } catch (error) {
+    note(esc(error.message), 'err');
+    status('Lỗi dựng bản xem trước', true);
+    document.title = 'ERROR';
+  }
+}
+
+function applyProfile(id, markDirty = true) {
+  const profile = profileById.get(id);
+  if (!profile) return;
+  record = record || blank();
+  record.config = JSON.parse(JSON.stringify(profile.config));
+  $('profileNote').textContent = profile.description;
+  syncSliders();
+  if (markDirty) setDirty(true);
+  renderPreview();
+}
+
+$('profile').onchange = (event) => applyProfile(event.target.value);
+$('sliders').oninput = (event) => {
+  const group = event.target.dataset.group, key = event.target.dataset.key;
+  if (!group || !key) return;
+  record = record || blank();
+  record.config[group] = record.config[group] || {};
+  record.config[group][key] = Number(event.target.value);
+  document.querySelector(`[data-value="${group}.${key}"]`).textContent = Number(event.target.value).toFixed(2);
+  setDirty(true); renderPreview();
+};
+for (const selectId of ['base', 'outfit', 'hair', 'bodyFit']) $(selectId).onchange = () => { setDirty(true); renderPreview(); };
+$('name').oninput = () => setDirty(true);
+$('group').oninput = () => setDirty(true);
+$('colors').oninput = () => { setDirty(true); renderPreview(); };
+$('extras').onchange = () => { setDirty(true); renderPreview(); };
+$('viewTabs').onclick = (event) => { const v = event.target.dataset.view; if (!v) return; view = v; [...$('viewTabs').children].forEach((b) => b.classList.toggle('active', b.dataset.view === v)); setView(rig, v); };
+$('actions').onclick = (event) => { const a = event.target.dataset.action; if (a && rig) { try { play(rig, a); status('Đang diễn: ' + a); } catch (e) { note(esc(e.message), 'warn'); } } };
+$('newBtn').onclick = () => { record = blank(); $('name').value = ''; $('group').value = 'Người dùng'; $('recordId').textContent = 'chưa lưu'; syncDefinitionInputs(); syncSliders(); setDirty(true); renderPreview(); };
+
+$('saveBtn').onclick = async () => {
+  const candidate = currentRecord();
+  if (!candidate.config || !Object.keys(candidate.config).length) applyProfile($('profile').value, false);
+  candidate.config = record.config;
+  try {
+    let result;
+    if (record?.id && !record.id.startsWith('u_character_preview') && (await api('/characters/' + record.id).catch(() => null))) {
+      result = await put('/characters/' + record.id, { name: candidate.name, group: candidate.group, definition: candidate.definition, config: candidate.config, base: candidate.base });
+    } else {
+      delete candidate.id;
+      result = await post('/characters', candidate);
+    }
+    const png = await pngOf(rig, 320, 376);
+    await post('/characters/' + result.id + '/thumbnail', { data: png });
+    record = { ...candidate, id: result.id, version: result.version || 1 };
+    $('recordId').textContent = result.id;
+    setDirty(false);
+    note(`Đã lưu <b>${esc(candidate.name)}</b> · <span class="mono">${esc(result.id)}</span> · <a href="library.html">Về thư viện →</a>`);
+    status('Đã lưu và dựng lại bundle');
+  } catch (error) { note(esc(error.message), 'err'); status('Lưu thất bại', true); }
+};
+
+window.addEventListener('beforeunload', (event) => { if (dirty) { event.preventDefault(); event.returnValue = ''; } });
+init().catch((error) => { note(esc(error.message), 'err'); status('Lỗi tải Builder', true); document.title = 'ERROR'; });
+</script>
+</body>
+</html>

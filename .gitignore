@@ -3,6 +3,7 @@ __pycache__/
 *.png
 !docs/*.png
 !evidence/*.png
+!v2/data/characters/thumbs/*.png
 node_modules/
 .hyperframes/
 examples/scene*/*/

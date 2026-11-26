@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V2 · Asset catalog</title>
+<link rel="stylesheet" href="shell.css">
+<script src="../vendor/gsap-3.15.1.min.js"></script>
+</head>
+<body>
+<main class="shell-main">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Milestone 2 · Asset catalog foundation</span>
+      <h1>Asset Catalog</h1>
+      <p>Số liệu lấy trực tiếp từ <code>VGCharacter.list()</code> của bundle đang dùng, không copy từ báo cáo. Phân biệt rõ action, combo, alias và variant.</p>
+    </div>
+    <div class="btn-row"><a class="btn" href="library.html">← Thư viện</a><a class="btn" href="builder.html">Mở Builder</a></div>
+  </div>
+
+  <div class="notice" id="notice" hidden></div>
+  <div class="stat-row" id="stats"></div>
+  <div class="notice warn" id="galleryNote"></div>
+
+  <div class="tabs" id="tabs" style="margin-top:18px">
+    <button class="active" data-tab="people">Nhân vật</button>
+    <button data-tab="pets">Thú</button>
+    <button data-tab="actions">Action / Combo</button>
+    <button data-tab="family">Gia đình V2</button>
+    <button data-tab="bodies">8 body preset</button>
+    <button data-tab="sheet">Contact sheet</button>
+  </div>
+
+  <section class="panel" data-panel="people">
+    <div class="panel-head"><h2>Người · <span id="peopleCount"></span></h2><input type="search" id="peopleSearch" class="input" style="max-width:260px" placeholder="Lọc ID…"></div>
+    <div class="panel-body"><div class="asset-grid" id="peopleGrid"></div></div>
+  </section>
+
+  <section class="panel" data-panel="pets" hidden>
+    <div class="panel-head"><h2>Thú · <span id="petCount"></span></h2><span class="tag">12 theo runtime</span></div>
+    <div class="panel-body"><div class="asset-grid" id="petGrid"></div></div>
+  </section>
+
+  <section class="panel" data-panel="actions" hidden>
+    <div class="panel-head"><h2>Action / Combo · <span id="actionCount"></span></h2><div class="btn-row"><input type="search" id="actionSearch" class="input" style="max-width:220px" placeholder="Tên action…"><select id="kindFilter" class="input" style="max-width:150px"><option value="">Mọi loại</option><option>action</option><option>combo</option><option>alias</option><option>variant</option></select></div></div>
+    <div class="panel-body"><div class="asset-grid" id="actionGrid"></div></div>
+  </section>
+
+  <section class="panel" data-panel="family" hidden>
+    <div class="panel-head"><h2>Gia đình V2 · dựng từ 6 preset + boy/girl gốc</h2><span class="muted">Trẻ em dùng host thấp hơn (0,75×), không scale cả nhân vật</span></div>
+    <div class="panel-body"><div class="family-row" id="family"></div></div>
+  </section>
+
+  <section class="panel" data-panel="bodies" hidden>
+    <div class="panel-head"><h2>8 body preset · tác động config thật</h2><span class="muted">Cùng một định nghĩa, chỉ khác bộ số</span></div>
+    <div class="panel-body"><div class="family-row" id="bodies"></div><p class="muted" id="bodyNote" style="font-size:12px;margin-bottom:0"></p></div>
+  </section>
+
+  <section class="panel" data-panel="sheet" hidden>
+    <div class="panel-head"><h2>Action contact sheet · father / boy / elder_man</h2><button class="btn small" id="rebuildSheet">Dựng lại</button></div>
+    <div class="panel-body"><div class="sheet" id="sheet"></div></div>
+  </section>
+</main>
+
+<script type="module">
+import { shell, esc, status, note, mount, setView, pngOf } from './shared.js';
+import { registerCharacter, sequence, seed } from '../runtime/index.js';
+import { registerV2 } from '../characters/v2-adapter.js';
+
+shell('catalog.html');
+const $ = (id) => document.getElementById(id);
+seed(7);
+let catalog = null, profiles = null, ready = false;
+
+function done() { ready = true; document.title = 'DONE'; status('Sẵn sàng'); }
+
+async function init() {
+  const [c, p] = await Promise.all([
+    fetch('/v2/data/catalog.json').then((r) => r.json()),
+    fetch('/v2/data/body-profiles.json').then((r) => r.json()),
+  ]);
+  catalog = c; profiles = p;
+  $('stats').innerHTML = [
+    ['Người', catalog.counts.people], ['Thú', catalog.counts.pets], ['Action người', catalog.counts.personActions],
+    ['Combo', catalog.counts.combos], ['Preset V2', catalog.counts.v2Presets], ['Expression', catalog.counts.expressions],
+  ].map(([label, value]) => `<div class="stat"><b>${value}</b><span>${label}</span></div>`).join('');
+  $('galleryNote').textContent = catalog.explanation.galleryImage + ' · ' + catalog.explanation.kinds;
+  $('peopleCount').textContent = catalog.counts.people;
+  $('petCount').textContent = catalog.counts.pets;
+  $('actionCount').textContent = catalog.demoRows.length + ' dòng demo';
+  renderPeople(); renderPets(); renderActions();
+  await renderFamily(); await renderBodies(); await renderSheet();
+  done();
+}
+
+function renderPeople(filter = '') {
+  $('peopleGrid').innerHTML = catalog.people.filter((p) => !filter || p.id.includes(filter.toLowerCase()) || p.name.toLowerCase().includes(filter.toLowerCase()))
+    .map((p) => `<div class="asset-cell"><span class="kind">${p.v2 ? 'V2' : 'upstream'}</span><strong class="mono">${esc(p.id)}</strong><small>${esc(p.name)}</small></div>`).join('');
+}
+function renderPets() {
+  $('petGrid').innerHTML = catalog.pets.map((p) => `<div class="asset-cell"><strong class="mono">${esc(p.id)}</strong><small>${esc(p.name)}</small></div>`).join('');
+}
+function renderActions() {
+  const q = $('actionSearch').value.trim().toLowerCase(), kind = $('kindFilter').value;
+  $('actionGrid').innerHTML = catalog.demoRows.filter((r) => (!kind || r.kind === kind) && (!q || r.label.toLowerCase().includes(q)))
+    .map((r) => `<div class="asset-cell"><span class="kind">${r.kind}</span><strong>${esc(r.label)}</strong><small>${r.steps.length} bước</small></div>`).join('');
+}
+$('peopleSearch').oninput = (e) => renderPeople(e.target.value);
+$('actionSearch').oninput = renderActions;
+$('kindFilter').onchange = renderActions;
+$('tabs').onclick = (e) => {
+  const tab = e.target.dataset.tab; if (!tab) return;
+  [...$('tabs').children].forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('[data-panel]').forEach((panel) => { panel.hidden = panel.dataset.panel !== tab; });
+};
+
+async function renderFamily() {
+  const ids = ['father', 'mother', 'young_man', 'young_woman', 'elder_man', 'elder_woman', 'boy', 'girl'];
+  const box = $('family'); box.innerHTML = '';
+  for (const id of ids) {
+    const slot = document.createElement('div'); slot.className = 'slot';
+    slot.innerHTML = `<div class="frame"><div style="position:relative;width:100%;height:100%"></div></div><small>${esc(id)}</small>`;
+    box.appendChild(slot);
+    const host = slot.querySelector('.frame > div');
+    const record = catalog.v2Presets.find((r) => r.id === id) || { id };
+    try { await mount(host, record); } catch (error) { slot.querySelector('small').textContent = id + ' · ' + error.message; }
+  }
+}
+
+async function renderBodies() {
+  const box = $('bodies'); box.innerHTML = '';
+  for (const profile of profiles.profiles) {
+    const slot = document.createElement('div'); slot.className = 'slot';
+    slot.innerHTML = `<div class="frame" style="position:relative"></div><small>${esc(profile.name)}</small>`;
+    box.appendChild(slot);
+    const id = 'body_' + profile.id;
+    registerV2({ id, base: 'default', name: profile.name, definition: { outfit: 'tee', hair: 'crop' } }, registerCharacter, id);
+    try { await mount(slot.querySelector('.frame'), { id }, { config: profile.config, skipRegister: true }); }
+    catch (error) { slot.querySelector('small').textContent = profile.id + ' · ' + error.message; }
+  }
+  $('bodyNote').textContent = profiles.note;
+}
+
+const SHEET = [
+  ['father', ['wave', 'speak', 'nod']], ['boy', ['wave', 'cheer', 'point']], ['elder_man', ['wave', 'nod', 'speak']],
+];
+async function renderSheet() {
+  const sheet = $('sheet'); sheet.innerHTML = '';
+  $('rebuildSheet').disabled = true;
+  try {
+    for (const [id, actions] of SHEET) {
+      for (const action of actions) {
+        const host = document.createElement('div'); host.style.cssText = 'position:absolute;left:-9999px;top:0;width:400px;height:470px';
+        document.body.appendChild(host);
+        let rig;
+        try {
+          rig = await mount(host, { id });
+          const tl = sequence(rig, [[action, 1.6]], { gap: 0, breathe: false });
+          tl.pause();
+          for (const t of [0.25, 0.8, 1.45]) {
+            tl.seek(t, false);
+            const cell = document.createElement('div'); cell.className = 'sheet-cell';
+            cell.innerHTML = `<div class="frame" style="position:relative"></div><div class="cap">${esc(id)} · ${esc(action)} · ${t.toFixed(2)}s</div>`;
+            sheet.appendChild(cell);
+            const frame = cell.querySelector('.frame');
+            frame.innerHTML = '<img alt="" style="width:100%;height:100%;object-fit:contain">';
+            frame.querySelector('img').src = await pngOf(rig, 200, 235);
+          }
+          tl.kill();
+        } catch (error) { status('Lỗi ' + id + '/' + action + ': ' + error.message, true); }
+        finally { host.remove(); }
+      }
+    }
+  } finally { $('rebuildSheet').disabled = false; }
+}
+$('rebuildSheet').onclick = renderSheet;
+init().catch((error) => { note(esc(error.message), 'err'); status('Lỗi tải catalog', true); document.title = 'ERROR'; });
+</script>
+</body>
+</html>

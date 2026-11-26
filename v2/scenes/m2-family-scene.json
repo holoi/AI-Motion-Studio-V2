@@ -1,0 +1,62 @@
+{
+  "id": "m2-family-scene",
+  "seed": 17,
+  "background": {
+    "wall": "#194256",
+    "wallDark": "#0a1a24",
+    "floor": "#102b3a"
+  },
+  "characters": [
+    {
+      "name": "nguoiDung",
+      "id": "u_character_15f55ff6",
+      "x": 600,
+      "height": 760,
+      "faces": "tre"
+    },
+    {
+      "name": "tre",
+      "id": "boy",
+      "x": 1260,
+      "height": 570,
+      "faces": "nguoiDung"
+    },
+    {
+      "name": "ong",
+      "id": "elder_man",
+      "x": 1710,
+      "height": 720,
+      "faces": "nguoiDung"
+    }
+  ],
+  "script": [
+    {
+      "who": "nguoiDung",
+      "say": "Chào gia đình, đây là nhân vật do Builder tạo ra.",
+      "dur": 3.6
+    },
+    {
+      "who": "tre",
+      "say": "Nhân vật này được lưu trong thư viện và dùng trực tiếp trong Scene JSON.",
+      "dur": 4
+    },
+    {
+      "together": [
+        { "who": "nguoiDung", "do": ["wave"] },
+        { "who": "tre", "do": ["cheer"] },
+        { "who": "ong", "do": ["nod"] }
+      ]
+    },
+    {
+      "who": "ong",
+      "say": "Tôi cũng dùng chung một runtime với cháu.",
+      "dur": 3
+    },
+    {
+      "who": "nguoiDung",
+      "do": ["point"]
+    }
+  ],
+  "camera": true,
+  "captions": true
+}

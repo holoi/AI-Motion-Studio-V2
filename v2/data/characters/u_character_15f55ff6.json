@@ -1,0 +1,59 @@
+{
+  "name": "Gia đình V2 · Nam trưởng thành",
+  "group": "Gia đình",
+  "base": "default",
+  "definition": {
+    "outfit": "shirt",
+    "hair": "sidePart",
+    "colors": {
+      "skin": "#f2cdb0",
+      "hair": "#33261e",
+      "top": "#f6f7f9",
+      "topShadow": "#c9d0d9",
+      "trousers": "#2b3f63",
+      "shoes": "#22262e",
+      "accent": "#2b3f63",
+      "lips": "#a8695d",
+      "iris": "#2e1f14",
+      "brows": "#33261e",
+      "skinShadow": "#888888",
+      "hairHighlight": "#888888"
+    },
+    "restPose": {
+      "smile": 0.6,
+      "mouthOpen": 0.1
+    },
+    "faceExtras": []
+  },
+  "config": {
+    "proportions": {
+      "headSize": 1.37,
+      "neckDrop": 9,
+      "torsoScale": 0.94,
+      "legScale": 0.68
+    },
+    "arms": {
+      "upperArmLength": 1.09,
+      "forearmLength": 0.7,
+      "armThickness": 0.68,
+      "handSize": 0.95,
+      "restUpperArm": 19,
+      "restForearm": -97
+    },
+    "legs": {
+      "thighLength": 1.4,
+      "shinLength": 1.25,
+      "legThickness": 1,
+      "legGap": 14,
+      "footSize": 1
+    }
+  },
+  "id": "u_character_15f55ff6",
+  "reviewStatus": "draft",
+  "source": "V2 Character Builder",
+  "license": "MIT (upstream-derived)",
+  "thumbnail": "/v2/data/characters/thumbs/u_character_15f55ff6.png",
+  "createdAt": "2026-11-26T12:47:46+00:00",
+  "updatedAt": "2026-11-26T12:47:46+00:00",
+  "version": 1
+}

@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Studio nhân vật</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- V2 Windows/offline patch: use the vendored GSAP build instead of a CDN. -->
+<!-- V2/offline: font hệ thống thay cho Google Fonts; dùng chung bản GSAP local. -->
 <script src="../vendor/gsap-3.15.1.min.js"></script>
 <style>
   :root {
@@ -21,7 +19,7 @@
   * { box-sizing:border-box; margin:0; padding:0; }
   [hidden] { display:none !important; }
   html, body { height:100%; }
-  body { font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:13px;
+  body { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; font-size:13px;
          background:var(--nen); color:var(--chu); line-height:1.45; overflow:hidden; }
   button, input, select { font:inherit; color:inherit; }
   button { cursor:pointer; border:0; background:none; }

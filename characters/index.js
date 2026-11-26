@@ -18,5 +18,8 @@ import clerk from './clerk.js';
 import girl from './girl.js';
 import boy from './boy.js';
 import manager from './manager.js';
+// V2: one generic data-driven adapter for official presets and user characters.
+// Generated records live in ./v2-records.js (tools/v2_generate_characters.py).
+import v2Characters from './v2-adapter.js';
 
-export default [receptionist, barista, granny, grandpa, clerk, girl, boy, manager];
+export default [receptionist, barista, granny, grandpa, clerk, girl, boy, manager, ...v2Characters];
