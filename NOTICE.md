@@ -82,7 +82,7 @@ No runtime, character definition, SVG geometry, skeleton, GSAP animation, action
 
 ## Git
 
-Baseline commit: `ee0c09a006e13ddb3116e7f265891639d87121a5`. Milestone 2 handoff commit: `PENDING_M2_COMMIT`. No push was performed. Git ownership on this host requires a per-command override:
+Baseline commit: `ee0c09a006e13ddb3116e7f265891639d87121a5`. Milestone 1 handoff: `ef4246f`. Milestone 2 implementation commit: `a1789a7dafc7a30ffbf07128ab0830c1eb2192c9` (followed by a docs-only commit recording this hash). No push was performed. Git ownership on this host requires a per-command override:
 
 ```powershell
 git -c safe.directory='D:/AI-Motion-Studio-V2' -C 'D:\AI-Motion-Studio-V2' <command>

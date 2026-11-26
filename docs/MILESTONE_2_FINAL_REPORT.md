@@ -1,7 +1,7 @@
 # Milestone 2 — Character & Asset Studio
 
 **Ngày:** 2026-11-26  
-**Trạng thái:** PASS · local commit, chưa push  
+**Trạng thái:** PASS · local commit `a1789a7` (kèm commit docs ghi hash này), chưa push  
 **Nền tảng:** `character-skill-build@f7f3512ea5a5b0d2e69469c90ca387e684803a1d` · runtime `0.81.0` · HyperFrames `0.9.52` (cache offline) · GSAP local `3.15.1`
 
 Milestone 2 hoàn thành lớp studio thực dụng trên nền Milestone 1: nhân vật do người dùng tạo bằng Builder được lưu vào thư viện, sống qua lần restart server, được dùng bằng chính ID trong Scene JSON và render thành MP4 thật. Không xây Rig Engine mới, không vẽ lại nhân vật từ hình học cơ bản, không đụng vào V1/archive/CapCapTTS. Dừng trước Milestone 3.
