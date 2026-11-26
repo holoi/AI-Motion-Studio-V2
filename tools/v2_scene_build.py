@@ -5,7 +5,7 @@ Không tạo schema riêng: chỉ kiểm tra trước các field mà compiler s�
 config của nhân vật vào composition đã sinh (VGCharacter.__setBakedConfigs), rồi ghi log.
 Không đọc/eval JS từ JSON; asset id không hợp lệ là LỖI, không thay bằng mặc định.
 """
-import argparse, hashlib, json, os, re, subprocess, sys
+import argparse, copy, hashlib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools')
@@ -41,6 +41,26 @@ CONTROL_STEPS = {
 }
 IDENT = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*$')
 IMAGE_EXT = ('.png', '.jpg', '.jpeg', '.svg')
+SEATED_ACTIONS = {'sit', 'sitDown', 'kneel'}
+RISE_ACTIONS = {'standUp', 'getOff'}
+PROP_ACTIONS = {'showItem', 'hideItem', 'handOver', 'take'}
+
+CAPTION_DEFAULTS = {
+    'landscape': {
+        'enabled': True, 'leftPercent': 50, 'widthPercent': 72, 'topPercent': None,
+        'bottomPercent': 4, 'fontSize': 44, 'color': '#f5f8fa', 'outline': True,
+        'background': True, 'align': 'center', 'maxChars': 42, 'maxLines': 2,
+        'padding': 10, 'cameraFill': 0.66, 'cameraCenterY': 0.45,
+        'safeMargins': {'top': 60, 'right': 80, 'bottom': 48, 'left': 80},
+    },
+    'vertical': {
+        'enabled': True, 'leftPercent': 50, 'widthPercent': 88, 'topPercent': 73,
+        'bottomPercent': None, 'fontSize': 54, 'color': '#f5f8fa', 'outline': True,
+        'background': True, 'align': 'center', 'maxChars': 24, 'maxLines': 2,
+        'padding': 12, 'cameraFill': 0.58, 'cameraCenterY': 0.38,
+        'safeMargins': {'top': 96, 'right': 48, 'bottom': 180, 'left': 48},
+    },
+}
 
 
 def read_json(path, default=None):
@@ -98,6 +118,129 @@ def validate_snapshot(config):
             elif isinstance(v, bool) or not isinstance(v, (int, float)):
                 problems.append(f'snapshot.{group}.{key}: must be a number')
     return problems
+
+
+def caption_layout(scene, ui=None):
+    """Trả layout phụ đề theo output canvas; project.ui.captionLayout được phép override."""
+    vertical = int(scene.get('height', 1080) or 1080) > int(scene.get('width', 1920) or 1920) * 1.2
+    kind = 'vertical' if vertical else 'landscape'
+    layout = copy.deepcopy(CAPTION_DEFAULTS[kind])
+    override = ((ui or {}).get('captionLayout') or {}) if isinstance(ui, dict) else {}
+    if override and not isinstance(override, dict):
+        override = {}
+    for key, value in override.items():
+        if key == 'safeMargins' and isinstance(value, dict):
+            layout['safeMargins'].update({k: v for k, v in value.items() if k in layout['safeMargins']})
+        elif key in layout:
+            layout[key] = value
+    layout['orientation'] = kind
+    if not isinstance(layout.get('safeMargins'), dict):
+        layout['safeMargins'] = dict(CAPTION_DEFAULTS[kind]['safeMargins'])
+    return layout
+
+
+def story_warnings(scene, rules=None):
+    """Tách cảnh báo kỹ thuật (runtime stance/prop) khỏi hợp lý câu chuyện. Không sửa scene."""
+    technical, story = [], []
+    rules = rules if isinstance(rules, dict) else {}
+    cast = [who for who in (scene.get('characters') or []) if isinstance(who, dict)]
+    names = {who.get('name') for who in cast}
+    by_name = {who.get('name'): who for who in cast}
+    seated = {name: bool(by_name.get(name, {}).get('seated')) for name in names}
+    shown = {name: bool(by_name.get(name, {}).get('holds')) and not by_name.get(name, {}).get('holdsHidden') for name in names}
+    exited = set()
+    expected_drinker = rules.get('drinker')
+
+    turns = []
+    for index, entry in enumerate(scene.get('script') or []):
+        group = entry.get('together') if isinstance(entry, dict) and isinstance(entry.get('together'), list) else [entry]
+        for turn in group:
+            if isinstance(turn, dict):
+                turns.append((index, turn))
+
+    for index, turn in turns:
+        where = f'script[{index}]'
+        who = turn.get('who')
+        steps = []
+        for step in turn.get('do') or []:
+            name = step[0] if isinstance(step, (list, tuple)) and step else (step if isinstance(step, str) else None)
+            if isinstance(name, str):
+                steps.append(name)
+        if who not in names:
+            continue
+        if who in exited:
+            technical.append(f'{where}.{who}: action after exit — runtime leaves the character hidden')
+        for action in steps:
+            if action in RISE_ACTIONS and not seated.get(who):
+                technical.append(f'{where}.{who}: {action} requires a seated character (no prior sitDown/sit)')
+            if action in SEATED_ACTIONS:
+                seated[who] = True
+            if action in RISE_ACTIONS:
+                seated[who] = False
+            if action == 'walk' and seated.get(who):
+                technical.append(f'{where}.{who}: walk while seated — standUp first')
+            if action in PROP_ACTIONS and not by_name[who].get('holds'):
+                technical.append(f'{where}.{who}: {action} needs "holds" configured on the character')
+            if action == 'showItem':
+                shown[who] = True
+            if action == 'hideItem':
+                shown[who] = False
+            if action == 'take':
+                shown[who] = True
+            if action == 'drink':
+                if not shown.get(who):
+                    technical.append(f'{where}.{who}: drink without a visible item — runtime performs a hand mime instead of holding a cup')
+                if expected_drinker and who != expected_drinker:
+                    story.append(f'{where}.{who}: drink conflicts with storyRules.drinker={expected_drinker!r}')
+        if turn.get('exit'):
+            exited.add(who)
+    return technical, story
+
+
+def apply_caption_layout(index_html, layout, width, height):
+    """Post-process composition đã compile: chỉ CSS/camera/caption options, không đụng GSAP animation."""
+    try:
+        fontsize = max(18, min(120, int(layout.get('fontSize', 44))))
+        padding = max(0, min(60, int(layout.get('padding', 10))))
+        max_chars = max(8, min(200, int(layout.get('maxChars', 42))))
+    except (TypeError, ValueError):
+        fontsize, padding, max_chars = 44, 10, 42
+    color = str(layout.get('color') or '#f5f8fa')
+    if not re.fullmatch(r'#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?', color):
+        color = '#f5f8fa'
+    align = str(layout.get('align') or 'center')
+    if align not in ('left', 'center', 'right'):
+        align = 'center'
+    vertical = layout.get('orientation') == 'vertical'
+    if vertical:
+        top = round(height * float(layout.get('topPercent', 73)) / 100)
+        position = f'left: 50%; top: {top}px; bottom: auto; transform: translateX(-50%);'
+    else:
+        bottom = round(height * float(layout.get('bottomPercent', 4)) / 100)
+        position = f'left: 50%; bottom: {bottom}px; top: auto; transform: translateX(-50%);'
+    width_pct = max(30, min(98, float(layout.get('widthPercent', 88 if vertical else 72))))
+    background = 'rgba(8, 12, 16, 0.78)' if layout.get('background') else 'transparent'
+    outline = ('text-shadow: 0 2px 3px rgba(0,0,0,.95), 0 0 12px rgba(0,0,0,.85);'
+               if layout.get('outline') else 'text-shadow: none;')
+    display = 'display: none;' if layout.get('enabled') is False else ''
+    declarations = (
+        f'{display}position: absolute; {position} width: {width_pct:.2f}%; max-width: calc(100% - 24px); '
+        f'padding: {padding}px {round(padding * 1.8)}px; border-radius: 14px; box-sizing: border-box; '
+        f'overflow-wrap: anywhere; white-space: normal; background: {background}; color: {color}; '
+        f'font: 600 {fontsize}px/1.25 system-ui, sans-serif; text-align: {align}; {outline} '
+        f'pointer-events: none; opacity: 0; z-index: 5;'
+    )
+    html, count = re.subn(r'#caption\s*\{[^}]*\}', f'#caption {{ {declarations} }}', index_html, count=1)
+    if not count:
+        # scene.captions = false → compiler không sinh #caption; vẫn giữ camera layout.
+        html = index_html
+    if 'maxChars:' in html:
+        html = re.sub(r'maxChars:\s*\d+', f'maxChars: {max_chars}', html, count=1)
+    if 'centerY:' in html and layout.get('cameraCenterY') is not None:
+        html = re.sub(r'centerY:\s*[0-9.]+', f'centerY: {float(layout["cameraCenterY"]):g}', html, count=1)
+    if 'fill:' in html and layout.get('cameraFill') is not None:
+        html = re.sub(r'fill:\s*[0-9.]+(?=, centerY|\s*\})', f'fill: {float(layout["cameraFill"]):g}', html, count=1)
+    return html
 
 
 def validate(scene, base_dir=None, snapshots=None):
@@ -265,7 +408,7 @@ def inject_snapshots(index_html, snapshots):
     return index_html.replace(script, injection, 1)
 
 
-def build(scene_file, out_dir, snapshots=None, force=True):
+def build(scene_file, out_dir, snapshots=None, ui=None, force=True):
     scene_file = os.path.abspath(scene_file)
     out_dir = os.path.abspath(out_dir)
     scene = read_json(scene_file)
@@ -288,12 +431,26 @@ def build(scene_file, out_dir, snapshots=None, force=True):
     with open(index_html, encoding='utf-8') as f:
         html = f.read()
     html = inject_snapshots(html, snapshots)
+    layout = caption_layout(scene, ui)
+    html = apply_caption_layout(html, layout, int(scene.get('width', 1920)), int(scene.get('height', 1080)))
     with open(index_html, 'w', encoding='utf-8', newline='\n') as f:
         f.write(html)
     timings = read_json(os.path.join(out_dir, 'timings.json'), {}) or {}
+    raw_duration = re.search(r'(?:window\.)?__sceneTimings\s*=\s*\{\s*duration:\s*([0-9.]+)', html)
+    technical, story = story_warnings(scene, (ui or {}).get('storyRules'))
+    try:
+        output_label = os.path.relpath(out_dir, ROOT).replace('\\', '/')
+    except ValueError:
+        output_label = out_dir.replace('\\', '/')
     result = {
-        'ok': True, 'scene': scene.get('id'), 'output': os.path.relpath(out_dir, ROOT).replace('\\', '/'),
-        'duration': timings.get('duration'), 'problems': [], 'warnings': [l for l in log.splitlines() if l.startswith('  !')],
+        'ok': True, 'scene': scene.get('id'), 'output': output_label,
+        'duration': timings.get('duration'),
+        'timelineDuration': timings.get('duration'), 'durationSource': 'timings.json / composition data-duration',
+        'rawTimelineDuration': float(raw_duration.group(1)) if raw_duration else None,
+        'captionLayout': layout,
+        'problems': [],
+        'warnings': [l for l in log.splitlines() if l.startswith('  !')] + technical,
+        'storyWarnings': story,
         'snapshots': sorted(snapshots or {}), 'info': info, 'log': log[-8000:],
         'indexSha256': hashlib.sha256(html.encode('utf-8')).hexdigest(),
     }
@@ -314,15 +471,19 @@ def main():
     if args.project:
         project = read_json(args.project, {}) or {}
         snapshots = project.get('snapshots') or {}
+        ui = project.get('ui') or {}
     else:
         snapshots = read_json(args.snapshots, {}) if args.snapshots else {}
+        ui = {}
     scene = read_json(args.scene, {})
     problems, info = validate(scene, os.path.dirname(os.path.abspath(args.scene)), snapshots)
     if args.validate_only:
+        technical, story = story_warnings(scene, (ui or {}).get('storyRules'))
+        info = dict(info, technicalWarnings=technical, storyWarnings=story)
         print(json.dumps({'ok': not problems, 'problems': problems, 'info': info}, ensure_ascii=False, indent=2))
         sys.exit(0 if not problems else 1)
     out = args.output or os.path.join(os.path.dirname(os.path.abspath(args.scene)), scene.get('id', 'scene'))
-    result = build(args.scene, out, snapshots)
+    result = build(args.scene, out, snapshots, ui)
     print(json.dumps({k: v for k, v in result.items() if k != 'log'}, ensure_ascii=False, indent=2))
     sys.exit(0 if result.get('ok') else 1)
 

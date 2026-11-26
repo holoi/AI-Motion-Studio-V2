@@ -137,20 +137,33 @@ button { cursor: pointer; }
 .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* Milestone 3 — Scene & Action Studio (desktop-first: trái / giữa / phải + timeline). */
-.scene-main { max-width: 1900px; }
-.scene-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; margin-bottom: 12px; }
-.scene-toolbar .sep { width: 1px; height: 26px; background: var(--line); margin: 0 3px; }
-.scene-toolbar .scene-title { min-width: 190px; flex: 1 1 240px; font-weight: 700; }
+/* Scene & Action Studio — desktop-first: toolbar / 3 cột / timeline cố định. */
+body:has(.scene-main) { height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+body:has(.scene-main) .shell-header { flex: 0 0 auto; }
+body:has(.scene-main) .scene-main { flex: 1 1 auto; height: auto; min-height: 0; }
+.scene-main { max-width: 1900px; display: flex; flex-direction: column; padding: 12px 16px 0; box-sizing: border-box; overflow: hidden; }
+.scene-main .page-head { flex: 0 0 auto; margin-bottom: 8px; }
+.scene-main .page-head p { margin: 4px 0 0; }
+.scene-main .notice { flex: 0 0 auto; margin: 0 0 8px; }
+.scene-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; margin-bottom: 8px; flex: 0 0 auto; }
+.scene-toolbar .sep { width: 1px; height: 24px; background: var(--line); margin: 0 2px; }
+.scene-toolbar .scene-title { min-width: 150px; flex: 1 1 190px; font-weight: 700; }
 .scene-toolbar .scene-title input { width: 100%; border: 0; background: transparent; color: var(--text); font-weight: 700; outline: none; }
-.scene-grid { display: grid; grid-template-columns: 330px minmax(0, 1fr) 320px; gap: 12px; align-items: stretch; }
-@media (max-width: 1280px) { .scene-grid { grid-template-columns: 280px minmax(0, 1fr); } .scene-right { grid-column: 1 / -1; } }
-.scene-left, .scene-center, .scene-right { min-height: 570px; }
-.scene-left .panel-body, .scene-right .panel-body { max-height: 620px; overflow: auto; }
-.preview-wrap { position: relative; display: flex; align-items: center; justify-content: center; flex: 1; min-height: 430px; padding: 14px; background: #08121a; }
-.preview-wrap iframe { width: 100%; height: 100%; min-height: 430px; border: 0; background: #08121a; }
-.preview-wrap.vertical iframe { max-width: 46%; margin: 0 auto; aspect-ratio: 9 / 16; }
+.scene-grid { display: grid; grid-template-columns: 310px minmax(0, 1fr) 310px; gap: 10px; align-items: stretch; flex: 1 1 auto; min-height: 0; }
+@media (max-width: 1280px) { .scene-grid { grid-template-columns: 260px minmax(0, 1fr); } .scene-right { grid-column: 1 / -1; } }
+.scene-left, .scene-center, .scene-right { min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.scene-left .panel-body, .scene-right .panel-body { flex: 1 1 auto; min-height: 0; max-height: none; overflow: auto; }
+.preview-wrap { position: relative; display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-height: 0; padding: 12px; overflow: hidden; background: #08121a; }
+.preview-holder { position: absolute; left: 50%; top: 50%; transform-origin: center center; flex: 0 0 auto; border: 1px solid #244452; box-shadow: 0 12px 32px rgba(0, 0, 0, .45); background: #000; }
+.preview-holder iframe { display: block; width: 100%; height: 100%; border: 0; background: #08121a; }
+.preview-wrap.zoom { align-items: flex-start; justify-content: flex-start; overflow: auto; }
+.preview-wrap.zoom .preview-holder { position: relative; left: auto; top: auto; transform: none !important; margin: 0 auto; }
 .preview-empty { color: var(--muted); text-align: center; padding: 40px 16px; }
+.advanced-panel { margin-top: 14px; border-top: 1px solid var(--line-soft); padding-top: 10px; }
+.advanced-panel summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+.debug-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; margin-top: 12px; padding: 10px; border-radius: 8px; background: #08121a; font-size: 11px; }
+.debug-grid span { color: var(--muted); }
+.debug-grid b { color: var(--text); font-weight: 600; text-align: right; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .transport { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--line-soft); }
 .transport input[type=range] { flex: 1 1 200px; accent-color: var(--accent); }
 .transport .time { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); min-width: 92px; text-align: right; }
@@ -174,8 +187,15 @@ button { cursor: pointer; }
 .inline-form .row > label { color: var(--muted); font-size: 12px; }
 .prop-section { border-top: 1px solid var(--line-soft); padding-top: 10px; margin-top: 10px; }
 .prop-section h3 { margin: 0 0 8px; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
-.timeline-panel { margin-top: 12px; }
-.timeline-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line-soft); }
+.timeline-panel { flex: 0 0 auto; height: clamp(180px, 28vh, 260px); margin-top: 8px; overflow: auto; box-shadow: 0 -6px 18px rgba(0, 0, 0, .25); }
+.timeline-head { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 14px; border-bottom: 1px solid var(--line-soft); background: var(--panel); }
+.timeline-panel #timeline { min-width: 720px; }
+.scene-main footer { display: none; }
+@media (max-height: 820px) {
+  .scene-main .page-head p { display: none; }
+  .scene-toolbar { padding: 6px 8px; margin-bottom: 6px; }
+  .timeline-panel { height: 150px; margin-top: 6px; }
+}
 .timeline-ruler { position: relative; height: 24px; margin-left: 132px; border-bottom: 1px solid var(--line-soft); color: var(--muted); font-size: 10px; }
 .timeline-ruler span { position: absolute; top: 5px; transform: translateX(-50%); }
 .tl-row { display: grid; grid-template-columns: 132px minmax(0, 1fr); min-height: 32px; border-bottom: 1px solid var(--line-soft); }

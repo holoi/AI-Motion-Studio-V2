@@ -37,6 +37,7 @@ V2_OUTPUT = os.path.join(GOC, 'v2', 'output')
 V2_JOBS = os.path.join(GOC, 'v2', 'render', 'jobs')
 ID_RE = re.compile(r'^[a-z][a-z0-9_]{0,63}$')
 SCENE_ID_RE = re.compile(r'^[a-z][a-z0-9_-]{0,63}$')
+OUTPUT_RE = re.compile(r'^v2/output/[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.mp4$')
 HEX_RE = re.compile(r'^#(?:[0-9a-f]{3}|[0-9a-f]{6})$', re.I)
 LOCK = threading.Lock()
 JOBS = {}
@@ -278,9 +279,13 @@ def job_path(job_id):
     return os.path.join(V2_JOBS, job_id + '.json')
 
 
-def write_job(job):
-    with LOCK:
-        atomic_write(job_path(job['id']), json.dumps(job, ensure_ascii=False, indent=2) + '\n')
+def write_job(job, locked=False):
+    """Ghi job; `locked=True` chỉ dùng khi caller đã giữ LOCK (tránh deadlock)."""
+    if not locked:
+        with LOCK:
+            write_job(job, True)
+        return
+    atomic_write(job_path(job['id']), json.dumps(job, ensure_ascii=False, indent=2) + '\n')
     JOBS[job['id']] = job
 
 
@@ -291,62 +296,127 @@ def job_of(job_id):
 
 
 def stop_process(job_id):
+    """Chỉ dừng đúng process tree của render job này; không kill theo tên phần mềm."""
     with LOCK:
-        proc = getattr(stop_process, 'procs', {}).pop(job_id, None)
-    if proc is None or proc.poll() is not None:
-        return
+        procs = getattr(stop_process, 'procs', {})
+        proc = procs.get(job_id)
+        if proc is not None and proc.poll() is not None:
+            procs.pop(job_id, None)
+            proc = None
+    # Nếu worker chưa kịp đăng handle (hoặc server đã restart), vẫn chỉ dùng PID
+    # đã ghi trong job này — không bao giờ kill theo tên tiến trình.
+    pid = proc.pid if proc is not None else (job_of(job_id) or {}).get('pid')
+    if not isinstance(pid, int) or pid <= 0 or pid == os.getpid():
+        return False
+    killed, detail = False, ''
     try:
         if os.name == 'nt':
-            subprocess.run(['taskkill', '/PID', str(proc.pid), '/T', '/F'], capture_output=True, timeout=20)
+            done = subprocess.run(['taskkill', '/PID', str(pid), '/T', '/F'],
+                                  capture_output=True, text=True, timeout=20)
+            detail = (done.stdout or done.stderr or '').strip()[-600:]
+            killed = done.returncode == 0 or 'not found' in detail.lower()
         else:
-            proc.terminate()
-    except (OSError, subprocess.TimeoutExpired):
-        pass
+            if proc is not None:
+                proc.terminate()
+            else:
+                os.kill(pid, 15)
+            killed = True
+        if proc is not None:
+            try:
+                proc.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                pass
+            killed = killed or proc.poll() is not None
+        elif os.name == 'nt':
+            check = subprocess.run(['tasklist', '/FI', f'PID eq {pid}'],
+                                   capture_output=True, text=True, timeout=10)
+            killed = killed and str(pid) not in check.stdout
+    except (OSError, subprocess.TimeoutExpired) as error:
+        detail = (detail + ' | ' + str(error))[-600:]
+    with LOCK:
+        getattr(stop_process, 'procs', {}).pop(job_id, None)
+        job = job_of(job_id)
+        if job is not None:
+            job['cancelKill'] = {'pid': pid, 'killed': killed, 'detail': detail}
+            write_job(job, True)
+    return killed
+
+
+def request_cancel(job_id):
+    """Đánh dấu cancel dưới LOCK để worker và HTTP handler cùng thấy một trạng thái."""
+    with LOCK:
+        job = JOBS.get(job_id) or read_json(job_path(job_id))
+        if job is None:
+            return None, False
+        if job.get('status') not in ('done', 'error', 'timeout', 'cancelled'):
+            job['cancelRequested'] = True
+            write_job(job, True)
+        terminal = job.get('status') in ('done', 'error', 'timeout', 'cancelled')
+    return job, not terminal and stop_process(job_id)
 
 
 def render_worker(job_id, ident, out_abs):
     job = job_of(job_id) or {'id': job_id}
     log_file = os.path.join(V2_JOBS, job_id + '.log')
     os.makedirs(V2_JOBS, exist_ok=True)
-    env_bat = os.path.join(GOC, 'env-v2.bat')
     comp = os.path.relpath(composition_path(ident), GOC).replace(os.sep, '/')
     out = os.path.relpath(out_abs, GOC).replace(os.sep, '/')
+    # Dữ liệu đã validate đi qua ENV; cmd.exe chỉ mở biến, không nối chuỗi từ payload.
+    env = os.environ.copy()
+    env.update({'HF_SCENE': comp, 'HF_OUTPUT': out, 'PYTHONUTF8': '1', 'PYTHONIOENCODING': 'utf-8'})
     if os.name == 'nt':
-        # shell=True cho cmd.exe tự xử lý dấu ngoặc kép; truyền ["cmd", "/c", script] qua
-        # CreateProcess làm cmd cắt nhầm ngoặc của env-v2.bat và job báo lỗi ngay ở 5%.
-        command = (f'call "{env_bat}" && cd /d "{GOC}" && '
-                   f'call npx.cmd --offline hyperframes@0.9.52 render "{comp}" -o "{out}" --fps 30 --strict')
+        env['HF_BAT'] = os.path.join(GOC, 'env-v2.bat')
+        env['HF_ROOT'] = GOC
+        command = ('call "%HF_BAT%" && cd /d "%HF_ROOT%" && '
+                   'call npx.cmd --offline hyperframes@0.9.52 render "%HF_SCENE%" -o "%HF_OUTPUT%" --fps 30 --strict')
     else:
-        command = f'npx --offline hyperframes@0.9.52 render "{comp}" -o "{out}" --fps 30 --strict'
+        command = ['npx', '--offline', 'hyperframes@0.9.52', 'render', comp,
+                   '-o', out, '--fps', '30', '--strict']
     os.makedirs(os.path.dirname(out_abs), exist_ok=True)
     started = time.time()
-    job.update({'status': 'running', 'progress': 5, 'startedAt': started, 'command': command})
+    job.update({'status': 'running', 'progress': 5, 'startedAt': started, 'command': command,
+                'pid': None, 'cancelRequested': False})
     write_job(job)
+    tail, last_pos = [], 0
     try:
-        proc = subprocess.Popen(command, cwd=GOC, shell=(os.name == 'nt'), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                text=True, encoding='utf-8', errors='replace', bufsize=1)
-        with LOCK:
-            getattr(stop_process, 'procs', {})[job_id] = proc
-        tail = []
-        with open(log_file, 'w', encoding='utf-8') as handle:
-            for line in proc.stdout:
-                handle.write(line)
-                tail.append(line.rstrip())
-                if len(tail) > 24: tail.pop(0)
-                progress = re.search(r'@hf-progress.*?"pct"\s*:\s*(\d+)', line)
-                capture = re.search(r'Capturing frame (\d+)/(\d+)', line)
-                if progress:
-                    job['progress'] = max(int(job.get('progress') or 0), min(100, int(progress.group(1))))
-                elif capture:
-                    job['progress'] = 25 + round(60 * int(capture.group(1)) / max(1, int(capture.group(2))))
+        with open(log_file, 'w', encoding='utf-8', errors='replace') as handle:
+            proc = subprocess.Popen(command, cwd=GOC, shell=(os.name == 'nt'), env=env,
+                                    stdout=handle, stderr=subprocess.STDOUT, text=True,
+                                    encoding='utf-8', errors='replace', bufsize=1)
+            with LOCK:
+                getattr(stop_process, 'procs', {})[job_id] = proc
+            job['pid'] = proc.pid
+            write_job(job)
+            while True:
+                return_code = proc.poll()
+                handle.flush()
+                with open(log_file, encoding='utf-8', errors='replace') as reader:
+                    reader.seek(last_pos)
+                    chunk = reader.read()
+                    last_pos = reader.tell()
+                for line in chunk.splitlines():
+                    tail.append(line.rstrip())
+                    if len(tail) > 24:
+                        tail.pop(0)
+                    progress = re.search(r'@hf-progress.*?"pct"\s*:\s*(\d+)', line)
+                    capture = re.search(r'Capturing frame (\d+)/(\d+)', line)
+                    if progress:
+                        job['progress'] = max(int(job.get('progress') or 0), min(100, int(progress.group(1))))
+                    elif capture:
+                        job['progress'] = 25 + round(60 * int(capture.group(1)) / max(1, int(capture.group(2))))
                 job['logTail'] = tail
-                if (time.time() - started) > RENDER_TIMEOUT or job.get('cancelRequested'):
-                    job['status'] = 'timeout' if (time.time() - started) > RENDER_TIMEOUT else 'cancelled'
+                live = job_of(job_id) or {}
+                timed_out = (time.time() - started) > RENDER_TIMEOUT
+                if return_code is None and (live.get('cancelRequested') or timed_out):
+                    job['status'] = 'timeout' if timed_out else 'cancelled'
+                    job['cancelRequested'] = True
                     stop_process(job_id)
                     break
-            else:
-                job['returnCode'] = proc.wait(timeout=60)
-        if not job.get('cancelRequested') and job.get('status') == 'running':
+                if return_code is not None:
+                    job['returnCode'] = return_code
+                    break
+                time.sleep(0.35)
+        if job.get('status') == 'running':
             job['status'] = 'done' if job.get('returnCode') == 0 and os.path.isfile(out_abs) else 'error'
             job['progress'] = 100 if job['status'] == 'done' else job.get('progress', 0)
     except (OSError, subprocess.TimeoutExpired, ValueError) as error:
@@ -355,7 +425,7 @@ def render_worker(job_id, ident, out_abs):
         stop_process(job_id)
         job['finishedAt'] = time.time()
         job['seconds'] = round(job['finishedAt'] - (job.get('startedAt') or job['finishedAt']), 2)
-        job['output'] = os.path.relpath(out_abs, GOC).replace(os.sep, '/')
+        job['output'] = out
         job['log'] = os.path.relpath(log_file, GOC).replace(os.sep, '/')
         write_job(job)
 
@@ -366,12 +436,19 @@ def start_render(ident, output_rel=None):
         return None, 'scene project not found'
     if not os.path.isfile(os.path.join(composition_path(ident), 'index.html')):
         return None, 'composition not compiled — call /build first'
+    if output_rel is not None and not isinstance(output_rel, str):
+        return None, 'output must be a string like v2/output/<name>.mp4'
     ident_job = __import__('secrets').token_hex(6)
     output_rel = output_rel or f'v2/output/{ident}.mp4'
+    if output_rel.startswith(('/', '\\')) or '\\' in output_rel:
+        return None, 'output must be relative and match v2/output/<name>.mp4'
     output_rel = output_rel.replace('\\', '/').strip('/')
-    if not output_rel.startswith('v2/output/') or not output_rel.endswith('.mp4') or '..' in output_rel:
-        return None, 'output must be v2/output/<name>.mp4'
-    out_abs = os.path.abspath(os.path.join(GOC, output_rel))
+    if not OUTPUT_RE.fullmatch(output_rel):
+        return None, 'output must match v2/output/<name>.mp4 (letters, digits, _ or -; no paths or shell characters)'
+    out_abs = os.path.realpath(os.path.join(GOC, output_rel))
+    out_root = os.path.realpath(V2_OUTPUT)
+    if os.path.commonpath([out_abs, out_root]) != out_root or os.path.dirname(out_abs) != out_root:
+        return None, 'output must stay directly inside v2/output'
     job = {'id': ident_job, 'scene': ident, 'status': 'queued', 'progress': 0,
            'output': output_rel, 'cancelRequested': False, 'logTail': []}
     write_job(job)
@@ -443,11 +520,16 @@ class H(http.server.SimpleHTTPRequestHandler):
         pass
 
     def translate_path(self, path):
-        clean = path.split('?', 1)[0].split('#', 1)[0]
+        clean = urllib.parse.unquote(path.split('?', 1)[0].split('#', 1)[0])
         if MOUNT and clean.startswith(MOUNT_PREFIX):
-            target = os.path.normpath(os.path.join(MOUNT, urllib.parse.unquote(clean[len(MOUNT_PREFIX):])))
-            return target if target == MOUNT or target.startswith(MOUNT + os.sep) else os.path.join(MOUNT, '__outside__')
-        return super().translate_path(path)
+            base, relative = MOUNT, clean[len(MOUNT_PREFIX):]
+        else:
+            base, relative = GOC, clean.lstrip('/')
+        target = os.path.realpath(os.path.normpath(os.path.join(base, relative)))
+        root = os.path.realpath(base)
+        if target != root and not target.startswith(root + os.sep):
+            return os.path.join(base, '__outside__')
+        return target
 
     def _tra(self, ma, noi_dung):
         than = json.dumps(noi_dung, ensure_ascii=False).encode('utf-8')
@@ -501,6 +583,18 @@ class H(http.server.SimpleHTTPRequestHandler):
                     'built': bool(build.get('ok')), 'duration': timings.get('duration'),
                     'rendered': os.path.isfile(os.path.join(GOC, output)) if ident else False})
             return self._tra(200, {'scenes': items})
+        m = re.fullmatch(r'/api/v2/scenes/([a-z][a-z0-9_-]{0,63})/validate', path)
+        if m:
+            ident = m.group(1)
+            project = read_project(ident)
+            if project is None:
+                return self._tra(404, {'error': 'not found'})
+            scene_data = read_json(scene_path(ident), project.get('scene'))
+            tool = scene_tool()
+            problems, info = tool.validate(scene_data, V2_COMPOSITIONS, project.get('snapshots') or {})
+            technical, story = tool.story_warnings(scene_data, (project.get('ui') or {}).get('storyRules'))
+            return self._tra(200, {'ok': not problems, 'problems': problems,
+                                   'technicalWarnings': technical, 'storyWarnings': story, 'info': info})
         m = re.fullmatch(r'/api/v2/scenes/([a-z][a-z0-9_-]{0,63})', path)
         if m:
             ident = m.group(1)
@@ -656,7 +750,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         if not os.path.isfile(scene_file):
             return self._tra(400, {'error': 'scene JSON file missing — save the project first'})
         try:
-            result = scene_tool().build(scene_file, composition_path(ident), project.get('snapshots') or {})
+            result = scene_tool().build(scene_file, composition_path(ident), project.get('snapshots') or {}, project.get('ui') or {})
         except (OSError, subprocess.TimeoutExpired, RuntimeError) as error:
             return self._tra(500, {'error': str(error)[:800]})
         self._tra(200 if result.get('ok') else 400, result)
@@ -697,15 +791,12 @@ class H(http.server.SimpleHTTPRequestHandler):
             return self._build_scene(m.group(1))
         m = re.fullmatch(r'/api/v2/render/([a-z0-9]{1,24})/cancel', path)
         if m:
-            job = job_of(m.group(1))
+            job, killed = request_cancel(m.group(1))
             if job is None:
                 return self._tra(404, {'error': 'not found'})
             if job.get('status') in ('done', 'error', 'timeout', 'cancelled'):
                 return self._tra(200, {'status': job['status']})
-            job['cancelRequested'] = True
-            stop_process(job['id'])
-            write_job(job)
-            return self._tra(200, {'status': 'cancelling'})
+            return self._tra(200, {'status': 'cancelling', 'processStopped': killed})
         if path == '/api/v2/characters':
             return self._create()
         m = re.fullmatch(r'/api/v2/characters/([a-z][a-z0-9_]{0,63})/thumbnail', path)

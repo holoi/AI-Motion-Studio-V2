@@ -1,0 +1,20 @@
+{
+  "id": "0308f217a9f8",
+  "scene": "m3-1-family-story",
+  "status": "cancelled",
+  "progress": 5,
+  "output": "v2/output/m3-1-cancel-check.mp4",
+  "cancelRequested": true,
+  "logTail": [],
+  "startedAt": 1795706954.994168,
+  "command": "call \"%HF_BAT%\" && cd /d \"%HF_ROOT%\" && call npx.cmd --offline hyperframes@0.9.52 render \"%HF_SCENE%\" -o \"%HF_OUTPUT%\" --fps 30 --strict",
+  "pid": 33196,
+  "cancelKill": {
+    "pid": 33196,
+    "killed": true,
+    "detail": "ERROR: The process \"33196\" not found."
+  },
+  "finishedAt": 1795706956.371298,
+  "seconds": 1.38,
+  "log": "v2/render/jobs/0308f217a9f8.log"
+}

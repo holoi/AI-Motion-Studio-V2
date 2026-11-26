@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "scene": "m3-1-family-story",
+  "output": "v2/scenes/m3-1-family-story",
+  "duration": 29.8,
+  "timelineDuration": 29.8,
+  "durationSource": "timings.json / composition data-duration",
+  "rawTimelineDuration": null,
+  "captionLayout": {
+    "enabled": true,
+    "leftPercent": 50,
+    "widthPercent": 70,
+    "topPercent": null,
+    "bottomPercent": 4,
+    "fontSize": 44,
+    "color": "#f5f8fa",
+    "outline": true,
+    "background": true,
+    "align": "center",
+    "maxChars": 42,
+    "maxLines": 2,
+    "padding": 10,
+    "cameraFill": 0.66,
+    "cameraCenterY": 0.45,
+    "safeMargins": {
+      "top": 60,
+      "right": 80,
+      "bottom": 48,
+      "left": 80
+    },
+    "orientation": "landscape"
+  },
+  "problems": [],
+  "warnings": [],
+  "storyWarnings": [],
+  "snapshots": [
+    "mother",
+    "u_character_15f55ff6"
+  ],
+  "info": {
+    "orientation": "landscape",
+    "aspectRatio": "16:9",
+    "backgroundImage": "../data/backgrounds/living-room.svg",
+    "characters": 2,
+    "turns": 6,
+    "problems": 0
+  },
+  "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m3-1-family-story\\index.html\n  2 characters · 6 script entries · 0 voice lines · 29.8 s\nnext: sh tools/peek.sh v2\\scenes\\m3-1-family-story\\index.html      # timings, warnings and a contact sheet\n",
+  "indexSha256": "51af206495225d4b0be21ccd548c1c9d006059a0ee003a8af648db2fa61e0947"
+}

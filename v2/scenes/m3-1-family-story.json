@@ -1,0 +1,98 @@
+{
+  "id": "m3-1-family-story",
+  "seed": 23,
+  "width": 1920,
+  "height": 1080,
+  "background": {
+    "image": "../data/backgrounds/living-room.svg",
+    "wallDark": "#ecd6b9"
+  },
+  "characters": [
+    {
+      "name": "me",
+      "id": "mother",
+      "x": 1240,
+      "height": 760,
+      "faces": "con"
+    },
+    {
+      "name": "con",
+      "id": "u_character_15f55ff6",
+      "x": 480,
+      "height": 760,
+      "faces": "me",
+      "holds": "cup",
+      "holdsHidden": true
+    }
+  ],
+  "props": [
+    {
+      "kind": "table",
+      "x": 1240,
+      "height": 620,
+      "width": 260
+    },
+    {
+      "kind": "chair",
+      "x": 640,
+      "height": 760
+    }
+  ],
+  "script": [
+    {
+      "who": "con",
+      "enter": "left",
+      "say": "Mẹ ơi, con về rồi!",
+      "dur": 2.8,
+      "mood": "happy",
+      "shot": "wide"
+    },
+    {
+      "who": "me",
+      "say": "Con đi làm mệt chưa? Mẹ chờ con một lát rồi.",
+      "dur": 3.4,
+      "mood": "happy",
+      "shot": "full"
+    },
+    {
+      "who": "con",
+      "say": "Dạ hôm nay dài quá...",
+      "dur": 2.6,
+      "mood": "tired",
+      "shot": "chest"
+    },
+    {
+      "who": "me",
+      "say": "Ngồi xuống đây, uống chút nước đã.",
+      "dur": 3.2,
+      "mood": "worried",
+      "do": ["point"],
+      "shot": "wide"
+    },
+    {
+      "together": [
+        {
+          "who": "con",
+          "do": [["walk", 2, 160], "sitDown", "showItem", "nod"],
+          "shot": "full"
+        },
+        {
+          "who": "me",
+          "do": ["wave"],
+          "shot": "wide"
+        }
+      ]
+    },
+    {
+      "who": "con",
+      "say": "Cảm ơn mẹ. Con uống một ngụm nha.",
+      "dur": 2.7,
+      "do": ["drink"],
+      "mood": "happy",
+      "shot": "chest"
+    }
+  ],
+  "camera": true,
+  "captions": true,
+  "gap": 0.15
+}

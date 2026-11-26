@@ -1,0 +1,192 @@
+{
+  "id": "m3-1-family-story",
+  "name": "Chuyện gia đình · con về nhà (M3.1)",
+  "version": 1,
+  "updatedAt": "2026-11-26T00:00:00Z",
+  "sceneFile": "v2/scenes/m3-1-family-story.json",
+  "scene": {
+    "id": "m3-1-family-story",
+    "seed": 23,
+    "width": 1920,
+    "height": 1080,
+    "background": {
+      "image": "../data/backgrounds/living-room.svg",
+      "wallDark": "#ecd6b9"
+    },
+    "characters": [
+      {
+        "name": "me",
+        "id": "mother",
+        "x": 1240,
+        "height": 760,
+        "faces": "con"
+      },
+      {
+        "name": "con",
+        "id": "u_character_15f55ff6",
+        "x": 480,
+        "height": 760,
+        "faces": "me",
+        "holds": "cup",
+        "holdsHidden": true
+      }
+    ],
+    "props": [
+      {
+        "kind": "table",
+        "x": 1240,
+        "height": 620,
+        "width": 260
+      },
+      {
+        "kind": "chair",
+        "x": 640,
+        "height": 760
+      }
+    ],
+    "script": [
+      {
+        "who": "con",
+        "enter": "left",
+        "say": "Mẹ ơi, con về rồi!",
+        "dur": 2.8,
+        "mood": "happy",
+        "shot": "wide"
+      },
+      {
+        "who": "me",
+        "say": "Con đi làm mệt chưa? Mẹ chờ con một lát rồi.",
+        "dur": 3.4,
+        "mood": "happy",
+        "shot": "full"
+      },
+      {
+        "who": "con",
+        "say": "Dạ hôm nay dài quá...",
+        "dur": 2.6,
+        "mood": "tired",
+        "shot": "chest"
+      },
+      {
+        "who": "me",
+        "say": "Ngồi xuống đây, uống chút nước đã.",
+        "dur": 3.2,
+        "mood": "worried",
+        "do": [
+          "point"
+        ],
+        "shot": "wide"
+      },
+      {
+        "together": [
+          {
+            "who": "con",
+            "do": [
+              [
+                "walk",
+                2,
+                160
+              ],
+              "sitDown",
+              "showItem",
+              "nod"
+            ],
+            "shot": "full"
+          },
+          {
+            "who": "me",
+            "do": [
+              "wave"
+            ],
+            "shot": "wide"
+          }
+        ]
+      },
+      {
+        "who": "con",
+        "say": "Cảm ơn mẹ. Con uống một ngụm nha.",
+        "dur": 2.7,
+        "do": [
+          "drink"
+        ],
+        "mood": "happy",
+        "shot": "chest"
+      }
+    ],
+    "camera": true,
+    "captions": true,
+    "gap": 0.15
+  },
+  "snapshots": {
+    "u_character_15f55ff6": {
+      "proportions": {
+        "headSize": 1.37,
+        "neckDrop": 9,
+        "torsoScale": 0.94,
+        "legScale": 0.68
+      },
+      "arms": {
+        "upperArmLength": 1.09,
+        "forearmLength": 0.7,
+        "armThickness": 0.68,
+        "handSize": 0.95,
+        "restUpperArm": 19,
+        "restForearm": -97
+      },
+      "legs": {
+        "thighLength": 1.4,
+        "shinLength": 1.25,
+        "legThickness": 1,
+        "legGap": 14,
+        "footSize": 1
+      }
+    },
+    "mother": {
+      "colors": {
+        "hair": "#4a3430",
+        "hairHighlight": "#8a6c60",
+        "top": "#3f6f82",
+        "topShadow": "#2f5362",
+        "innerShirt": "#f2eee6",
+        "trousers": "#4c4652",
+        "accent": "#7fb2c2",
+        "lips": "#b97674"
+      },
+      "proportions": {
+        "headSize": 1.16,
+        "neckDrop": 6,
+        "torsoScale": 0.97,
+        "legScale": 0.92
+      }
+    }
+  },
+  "ui": {
+    "selected": null,
+    "timelineZoom": 1,
+    "lastTab": "characters",
+    "storyRules": {
+      "drinker": "con"
+    },
+    "captionLayout": {
+      "enabled": true,
+      "bottomPercent": 4,
+      "widthPercent": 70,
+      "fontSize": 44,
+      "color": "#f5f8fa",
+      "outline": true,
+      "background": true,
+      "align": "center",
+      "maxChars": 42,
+      "maxLines": 2,
+      "padding": 10,
+      "cameraFill": 0.66,
+      "cameraCenterY": 0.45,
+      "safeMargins": {
+        "top": 60,
+        "right": 80,
+        "bottom": 48,
+        "left": 80
+      }
+    }
+  }
+}

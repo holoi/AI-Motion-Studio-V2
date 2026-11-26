@@ -14,12 +14,12 @@ export function shell(active) {
     ['library.html', 'Thư viện nhân vật'],
     ['builder.html', 'Character Builder'],
     ['catalog.html', 'Asset Catalog'],
-    ['scene.html', 'Scene Studio <span class="badge m3">M3</span>'],
+    ['scene.html', 'Scene Studio'],
     ['index.html', 'Tổng quan'],
   ];
   document.body.insertAdjacentHTML('afterbegin', `
     <header class="shell-header">
-      <div class="brand"><i></i><span>AI-Motion-Studio <small>V2 · Milestone 2</small></span></div>
+      <div class="brand"><i></i><span>AI-Motion-Studio <small>V2 · Studio</small></span></div>
       <nav class="shell-nav">${links.map(([href, label]) => `<a href="${href}" class="${active === href ? 'active' : ''}">${label}</a>`).join('')}</nav>
       <div class="shell-status" id="shellStatus">Đang tải runtime…</div>
     </header>`);

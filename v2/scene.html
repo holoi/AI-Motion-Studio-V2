@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI-Motion-Studio V2 · Scene Studio · Milestone 3</title>
+<title>AI-Motion-Studio V2 · Scene Studio</title>
 <link rel="stylesheet" href="shell.css">
 </head>
 <body>
 <main class="shell-main scene-main">
   <div class="page-head">
     <div>
-      <span class="eyebrow">Milestone 3 · Scene &amp; Action Studio</span>
+      <span class="eyebrow">Scene &amp; Action Studio</span>
       <h1>Scene &amp; Action Studio</h1>
-      <p>Dựng phân cảnh bằng <code>tools/scene.py</code> thật: nhân vật, bối cảnh, đạo cụ, hành động, biểu cảm, camera và timeline. Mọi thay đổi đều ghi vào Scene JSON/project riêng; không tạo engine mới và không đụng runtime Milestone 2.</p>
+      <p>Dựng phân cảnh bằng compiler thật: nhân vật, bối cảnh, đạo cụ, hành động, biểu cảm, camera và timeline. Mọi thay đổi đều ghi vào Scene JSON/project riêng.</p>
     </div>
   </div>
 
@@ -33,10 +33,10 @@
     <button class="btn small" id="redoBtn" type="button" title="Ctrl+Y">↷ Redo</button>
     <span id="dirtyLabel" class="tag"><span class="dirty-dot"></span>Chưa lưu</span>
     <span class="sep"></span>
-    <button class="btn small" id="validateBtn" type="button">Validate</button>
-    <button class="btn small" id="buildBtn" type="button">Compile</button>
-    <button class="btn small" id="previewBtn" type="button">Preview</button>
-    <button class="btn small primary" id="renderBtn" type="button">Render MP4</button>
+    <button class="btn small" id="validateBtn" type="button">Kiểm tra</button>
+    <button class="btn small" id="buildBtn" type="button">Dựng composition</button>
+    <button class="btn small" id="previewBtn" type="button">Xem lại</button>
+    <button class="btn small primary" id="renderBtn" type="button">Xuất MP4</button>
   </section>
 
   <div class="scene-grid">
@@ -53,15 +53,19 @@
     </section>
 
     <section class="panel scene-center">
-      <div class="panel-head"><h2>Preview · composition thật</h2><span id="buildInfo" class="tag">Chưa compile</span></div>
+      <div class="panel-head"><h2>Xem trước · composition thật</h2><span id="buildInfo" class="tag">Chưa dựng</span></div>
       <div class="preview-wrap" id="previewWrap">
-        <div id="previewEmpty" class="preview-empty">Bấm <b>Compile</b> để dựng composition từ Scene JSON.</div>
-        <iframe id="previewFrame" title="Scene preview" hidden></iframe>
+        <div id="previewEmpty" class="preview-empty">Bấm <b>Dựng composition</b> để tạo bản xem trước từ Scene JSON.</div>
+        <div id="previewHolder" class="preview-holder" hidden>
+          <iframe id="previewFrame" title="Scene preview"></iframe>
+        </div>
       </div>
       <div class="transport">
-        <button class="btn small" id="playBtn" type="button">▶ Play</button>
-        <button class="btn small" id="pauseBtn" type="button">❚❚ Pause</button>
-        <button class="btn small" id="stopBtn" type="button">■ Stop</button>
+        <button class="btn small" id="playBtn" type="button">▶ Phát</button>
+        <button class="btn small" id="pauseBtn" type="button">❚❚ Tạm dừng</button>
+        <button class="btn small" id="stopBtn" type="button">■ Dừng</button>
+        <button class="btn small" id="fitBtn" type="button" title="Fit preview theo panel">Fit</button>
+        <button class="btn small" id="zoomBtn" type="button" title="Xem composition ở kích thước thật">100%</button>
         <input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Tua timeline">
         <span id="timeLabel" class="time">0.00 / 0.00s</span>
       </div>
@@ -88,14 +92,14 @@
 
   <footer style="margin-top:30px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7">
     Nền tảng: <code>character-skill-build@0.81.0</code> · upstream <code>f7f3512</code> · HyperFrames <code>0.9.52</code> · GSAP local <code>3.15.1</code>.
-    Scene JSON đi qua <code>tools/scene.py</code>; snapshot config lưu riêng trong project, không sửa library. Tốc độ action là nhịp của step/thoại, không đổi GSAP runtime.
+    Scene JSON đi qua <code>tools/scene.py</code>; snapshot config lưu riêng trong project. Nhịp step/thoại chỉ đổi duration ước lượng khi thêm shot, không đổi tốc độ GSAP runtime.
   </footer>
 </main>
 
 <div class="modal" id="renderModal" hidden>
   <div class="modal-card">
     <h2>Render MP4 · <span id="renderSceneName"></span></h2>
-    <div id="renderSummary" class="notice">Luồng: Validate → Compile → Preview → Render. Timeout 900s, có thể huỵ.</div>
+    <div id="renderSummary" class="notice">Luồng: Kiểm tra → Dựng composition → Xem trước → Xuất MP4. Timeout 900s, có thể huỷ.</div>
     <div class="modal-card-inner" style="margin-top:14px">
       <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
         <strong id="renderStatus">Chưa bắt đầu</strong>
@@ -132,7 +136,8 @@ const state = {
   sceneList: [], tab: 'characters', selected: { kind: 'scene', index: -1 },
   actionQuery: '', actionGroup: '', actionKind: '', propQuery: '', charQuery: '',
   speed: 1, expression: 'happy', expressionRange: { start: 0, end: 0 },
-  dirty: false, undo: [], redo: [], build: null, timings: null, duration: 0,
+  dirty: false, undo: [], redo: [], build: null, timings: null, validation: null, duration: 0,
+  durationSource: 'estimate', rawTimelineDuration: 0, viewMode: 'fit', previewSize: null,
   playhead: 0, playing: false, ticker: null, sceneListLoaded: false,
   renderJob: null, renderTimer: null,
 };
@@ -239,6 +244,16 @@ function timelineDuration() {
   const times = turnTimes();
   const end = times.length ? times[times.length - 1].end : 0;
   return Math.max(1, round(end + gap() + 2.4, 1));
+}
+
+function setDuration(value, source) {
+  state.duration = round(number(value, 0), 2);
+  state.durationSource = source || 'estimate';
+}
+
+function durationLabel() {
+  const suffix = state.durationSource === 'estimate' ? ' (ước lượng)' : '';
+  return `${round(timelineDuration(), 2)}s${suffix}`;
 }
 
 function commit(mutate, message = 'Đã cập nhật scene.') {
@@ -387,7 +402,7 @@ function actionsPanel() {
   ).map((row) => `<div class="action-row">
       <span class="info"><strong>${esc(row.id)} <span class="badge m3">${esc(row.kind)}</span></strong>
         <small>${esc(row.group)} · action ${esc(row.action)} · stance ${esc(row.stance || '.runtime-default')}${row.prop ? ' · prop ' + esc(row.prop) : ''}</small></span>
-      <button class="btn small" type="button" data-act="preview-action" data-id="${esc(row.id)}">Preview</button>
+      <button class="btn small" type="button" data-act="preview-action" data-id="${esc(row.id)}">Xem trước</button>
       <button class="btn small primary" type="button" data-act="add-action" data-id="${esc(row.id)}">+ Shot</button>
     </div>`).join('');
   const limits = state.library.speedLimits || { min: 0.5, max: 2 };
@@ -397,7 +412,7 @@ function actionsPanel() {
       <select id="actionKind"><option value="">Mọi loại</option>${kinds.filter(Boolean).map((kind) => `<option value="${kind}" ${state.actionKind === kind ? 'selected' : ''}>${kind}</option>`).join('')}</select>
     </div>
     <div class="inline-form" style="margin-bottom:10px">
-      <div class="row"><label>Tốc độ</label><div><input id="speedRange" type="range" min="${limits.min}" max="${limits.max}" step="0.25" value="${state.speed}" style="width:100%"><small class="muted">${round(state.speed, 2)}× · ${esc(limits.note)}</small></div></div>
+      <div class="row"><label>Nhịp step/thoại</label><div><input id="speedRange" type="range" min="${limits.min}" max="${limits.max}" step="0.25" value="${state.speed}" style="width:100%"><small class="muted">${round(state.speed, 2)}× · ${esc(limits.note)}</small></div></div>
     </div>
     <div class="btn-row" style="margin-bottom:10px">
       <button class="btn small" type="button" data-act="quick-action" data-id="walk">Test walk</button>
@@ -411,11 +426,11 @@ function actionsPanel() {
 function expressionsPanel() {
   const cards = (state.library.expressions || []).map((item) => `<div class="action-row">
       <span class="info"><strong>${esc(item.name)}</strong><small>${esc(item.id)} · ${esc(item.reviewStatus)}</small></span>
-      <button class="btn small" type="button" data-act="preview-expr" data-id="${esc(item.id)}">Preview</button>
+      <button class="btn small" type="button" data-act="preview-expr" data-id="${esc(item.id)}">Xem trước</button>
       <button class="btn small primary" type="button" data-act="apply-expr" data-id="${esc(item.id)}">+ Shot</button>
     </div>`).join('');
   return `<div class="inline-form">
-      <div class="row"><label>Preview</label><div id="exprPreview" class="preview-stage" style="aspect-ratio:400/240"><div style="inset:2px"></div></div></div>
+      <div class="row"><label>Xem trước</label><div id="exprPreview" class="preview-stage" style="aspect-ratio:400/240"><div style="inset:2px"></div></div></div>
       <div class="row"><label>Từ shot</label><input id="exprStart" class="input" type="number" min="0" max="${Math.max(0, steps().length - 1)}" value="${state.expressionRange.start}"></div>
       <div class="row"><label>Đến shot</label><input id="exprEnd" class="input" type="number" min="0" max="${Math.max(0, steps().length - 1)}" value="${state.expressionRange.end}"></div>
     </div>
@@ -485,7 +500,7 @@ function renderRight() {
   } else {
     rightScene(body);
   }
-  body.querySelectorAll('[data-field]').forEach((element) => element.addEventListener('change', onFieldChange));
+  body.querySelectorAll('[data-field], [data-ui-field]').forEach((element) => element.addEventListener('change', onFieldChange));
 }
 
 function rightCharacter(index, who, body) {
@@ -578,27 +593,83 @@ function rightTurn(index, turn, body) {
 
 function rightScene(body) {
   const s = scene();
+  const ui = state.project.ui || {};
+  const cap = ui.captionLayout || {};
+  const rules = ui.storyRules || {};
+  const build = state.build || {};
   const snapshots = Object.keys(state.project.snapshots || {});
+  const capValue = (key, fallback) => cap[key] === undefined ? fallback : cap[key];
+  const margin = (key, fallback) => (cap.safeMargins || {})[key] === undefined ? fallback : cap.safeMargins[key];
+  const warnings = (build.warnings || []).length + (build.storyWarnings || []).length;
   body.innerHTML = `<h3 style="margin-top:0">Scene JSON</h3>
     <div class="mono muted" style="font-size:11px;margin-bottom:12px">v2/scenes/${esc(s.id)}.json</div>
     <div class="inline-form">
-      <div class="row"><label>Width</label><input class="input" data-field="scene.width" type="number" step="10" value="${esc(s.width)}"></div>
-      <div class="row"><label>Height</label><input class="input" data-field="scene.height" type="number" step="10" value="${esc(s.height)}"></div>
+      <div class="row"><label>Kích thước</label><span class="mono">${esc(s.width)} × ${esc(s.height)}</span></div>
       <div class="row"><label>Seed</label><input class="input" data-field="scene.seed" type="number" value="${esc(s.seed || 7)}"></div>
-      <div class="row"><label>Gap</label><input class="input" data-field="scene.gap" type="number" min="0" max="3" step="0.05" value="${esc(s.gap !== undefined ? s.gap : 0.2)}"></div>
-      <div class="row"><label>Captions</label><input data-field="scene.captions" type="checkbox" ${s.captions ? 'checked' : ''}></div>
+      <div class="row"><label>Khoảng nghỉ</label><input class="input" data-field="scene.gap" type="number" min="0" max="3" step="0.05" value="${esc(s.gap !== undefined ? s.gap : 0.2)}"></div>
+      <div class="row"><label>Phụ đề</label><input data-field="scene.captions" type="checkbox" ${s.captions ? 'checked' : ''}></div>
       <div class="row"><label>Camera</label><input data-field="scene.camera" type="checkbox" ${s.camera ? 'checked' : ''}></div>
     </div>
-    <div class="prop-section"><h3>Project snapshot</h3><div class="mono muted" style="font-size:11px;line-height:1.7">
-      ${snapshots.length ? snapshots.map((id) => esc(id)).join('<br>') : 'Chưa có snapshot nào.'}
-      <br><br>Chọn một instance hoặc shot để sửa chi tiết.
-    </div></div>`;
+    <div class="prop-section"><h3>Bố cục phụ đề</h3><div class="inline-form">
+      <div class="row"><label>Bật</label><input data-ui-field="captionLayout.enabled" type="checkbox" ${capValue('enabled', true) ? 'checked' : ''}></div>
+      <div class="row"><label>Vị trí trên (%)</label><input class="input" data-ui-field="captionLayout.topPercent" type="number" min="0" max="100" value="${esc(capValue('topPercent', ''))}"></div>
+      <div class="row"><label>Vị trí dưới (%)</label><input class="input" data-ui-field="captionLayout.bottomPercent" type="number" min="0" max="100" value="${esc(capValue('bottomPercent', ''))}"></div>
+      <div class="row"><label>Chiều rộng (%)</label><input class="input" data-ui-field="captionLayout.widthPercent" type="number" min="30" max="98" value="${esc(capValue('widthPercent', ''))}"></div>
+      <div class="row"><label>Cỡ chữ</label><input class="input" data-ui-field="captionLayout.fontSize" type="number" min="18" max="120" value="${esc(capValue('fontSize', ''))}"></div>
+      <div class="row"><label>Màu chữ</label><input class="input" data-ui-field="captionLayout.color" type="color" value="${esc(capValue('color', '#f5f8fa'))}"></div>
+      <div class="row"><label>Canh chữ</label><input data-ui-field="captionLayout.outline" type="checkbox" ${capValue('outline', true) ? 'checked' : ''}></div>
+      <div class="row"><label>Nền phụ đề</label><input data-ui-field="captionLayout.background" type="checkbox" ${capValue('background', true) ? 'checked' : ''}></div>
+      <div class="row"><label>Căn chỉnh</label><select data-ui-field="captionLayout.align">
+        ${['center', 'left', 'right'].map((item) => `<option value="${item}" ${capValue('align', 'center') === item ? 'selected' : ''}>${item === 'center' ? 'Giữa' : item === 'left' ? 'Trái' : 'Phải'}</option>`).join('')}
+      </select></div>
+      <div class="row"><label>Tối đa ký tự</label><input class="input" data-ui-field="captionLayout.maxChars" type="number" min="8" max="200" value="${esc(capValue('maxChars', ''))}"></div>
+      <div class="row"><label>Tối đa dòng</label><input class="input" data-ui-field="captionLayout.maxLines" type="number" min="1" max="4" value="${esc(capValue('maxLines', ''))}"></div>
+      <div class="row"><label>Lề an toàn</label><span class="muted">trên ${esc(margin('top', ''))} · phải ${esc(margin('right', ''))} · dưới ${esc(margin('bottom', ''))} · trái ${esc(margin('left', ''))}</span></div>
+    </div></div>
+    <details class="advanced-panel">
+      <summary>Nâng cao · cấu hình &amp; debug</summary>
+      <div class="inline-form" style="margin-top:10px">
+        <div class="row"><label>Lề trên</label><input class="input" data-ui-field="captionLayout.safeMargins.top" type="number" min="0" max="600" value="${esc(margin('top', ''))}"></div>
+        <div class="row"><label>Lề phải</label><input class="input" data-ui-field="captionLayout.safeMargins.right" type="number" min="0" max="600" value="${esc(margin('right', ''))}"></div>
+        <div class="row"><label>Lề dưới</label><input class="input" data-ui-field="captionLayout.safeMargins.bottom" type="number" min="0" max="600" value="${esc(margin('bottom', ''))}"></div>
+        <div class="row"><label>Lề trái</label><input class="input" data-ui-field="captionLayout.safeMargins.left" type="number" min="0" max="600" value="${esc(margin('left', ''))}"></div>
+        <div class="row"><label>Camera fill</label><input class="input" data-ui-field="captionLayout.cameraFill" type="number" min="0.2" max="1" step="0.01" value="${esc(capValue('cameraFill', ''))}"></div>
+        <div class="row"><label>Camera Y</label><input class="input" data-ui-field="captionLayout.cameraCenterY" type="number" min="0" max="1" step="0.01" value="${esc(capValue('cameraCenterY', ''))}"></div>
+        <div class="row"><label>Người uống</label><input class="input mono" data-ui-field="storyRules.drinker" type="text" placeholder="tên instance" value="${esc(rules.drinker || '')}"></div>
+      </div>
+      <div class="debug-grid mono">
+        <span>Thời lượng render</span><b>${round(timelineDuration(), 2)}s</b>
+        <span>Nguồn thời lượng</span><b>${esc(state.durationSource)}</b>
+        <span>Timeline GSAP thô</span><b>${round(state.rawTimelineDuration, 2)}s</b>
+        <span>Build duration</span><b>${esc(build.duration === undefined ? '—' : round(build.duration, 2) + 's')}</b>
+        <span>Kích thước preview</span><b>${state.previewSize ? `${esc(state.previewSize.width)}×${esc(state.previewSize.height)}` : '—'}</b>
+        <span>Cảnh báo</span><b>${warnings}</b>
+        <span>Index SHA256</span><b>${esc((build.indexSha256 || '').slice(0, 16) || '—')}</b>
+      </div>
+      <div class="mono muted" style="font-size:11px;line-height:1.7;margin-top:10px">
+        Snapshot: ${snapshots.length ? snapshots.map((id) => esc(id)).join('<br>') : 'Chưa có snapshot nào.'}
+      </div>
+    </details>`;
 }
 
 function onFieldChange(event) {
   const element = event.target;
   const field = element.dataset.field;
+  const uiField = element.dataset.uiField;
   const index = number(element.dataset.index, -1);
+  if (uiField) {
+    const parts = uiField.split('.');
+    const raw = element.type === 'checkbox' ? element.checked : (element.type === 'number' ? number(element.value, NaN) : element.value);
+    commit(() => {
+      const ui = state.project.ui || (state.project.ui = {});
+      let target = ui;
+      parts.slice(0, -1).forEach((part) => { target[part] = target[part] || {}; target = target[part]; });
+      const key = parts[parts.length - 1];
+      if (raw === '' || (typeof raw === 'number' && !Number.isFinite(raw))) delete target[key];
+      else target[key] = raw;
+    }, `Đã cập nhật ${uiField}. Bấm "Dựng composition" để áp dụng vào video.`);
+    return;
+  }
   if (!field) return;
   if (field === 'start' || field === 'end') {
     const target = number(element.value, 0);
@@ -751,7 +822,8 @@ function renderTimeline() {
     html.push(`<div class="tl-row"><div class="tl-label">${esc(row.label)}</div><div class="tl-lane">${blocks}<div class="tl-cursor"></div></div></div>`);
   });
   target.innerHTML = html.join('');
-  $('timelineInfo').textContent = `${steps().length} shot · ${round(duration, 1)}s · ${(scene().characters || []).length} nhân vật`;
+  $('timelineInfo').textContent = `${steps().length} shot · ${round(duration, 1)}s (${state.durationSource}) · ` +
+    `GSAP thô ${round(state.rawTimelineDuration, 2)}s · ${(scene().characters || []).length} nhân vật`;
   updateTimelineCursor();
 }
 
@@ -766,6 +838,7 @@ function updateTransport() {
   $('seek').max = String(round(duration, 2));
   $('seek').value = String(round(clamp(state.playhead, 0, duration), 2));
   $('timeLabel').textContent = `${round(state.playhead, 2)} / ${round(duration, 2)}s`;
+  $('timeLabel').title = `Nguồn thời lượng: ${state.durationSource} · timeline GSAP thô: ${round(state.rawTimelineDuration, 2)}s`;
   updateTimelineCursor();
 }
 
@@ -777,7 +850,7 @@ function renderAll() {
   renderTimeline();
   updateTransport();
   const build = state.build;
-  $('buildInfo').textContent = build && build.ok ? `Built · ${round(build.duration, 1)}s` : 'Chưa compile';
+  $('buildInfo').textContent = build && build.ok ? `Đã dựng · ${round(build.duration, 1)}s` : 'Chưa dựng';
   $('buildInfo').className = build && build.ok ? 'tag ready' : 'tag';
 }
 
@@ -789,6 +862,33 @@ function frameTl() {
   const doc = frameDocument();
   if (!doc || !doc.defaultView) return null;
   return (doc.defaultView.__timelines || {})[state.project.id] || null;
+}
+
+function compositionSize() {
+  const s = scene();
+  if (!s) return null;
+  const width = number(s.width, 1920);
+  const height = number(s.height, 1080);
+  return width > 0 && height > 0 ? { width: Math.round(width), height: Math.round(height) } : null;
+}
+
+function applyPreviewLayout() {
+  const wrap = $('previewWrap');
+  const holder = $('previewHolder');
+  const size = compositionSize();
+  if (!wrap || !holder || !size) return;
+  holder.hidden = false;
+  holder.style.width = `${size.width}px`;
+  holder.style.height = `${size.height}px`;
+  const availWidth = Math.max(160, wrap.clientWidth - 32);
+  const availHeight = Math.max(120, wrap.clientHeight - 32);
+  const scale = state.viewMode === 'zoom' ? 1 : Math.min(availWidth / size.width, availHeight / size.height);
+  holder.style.transform = `translate(-50%, -50%) scale(${Math.max(0.05, scale).toFixed(4)})`;
+  wrap.classList.toggle('zoom', state.viewMode === 'zoom');
+  $('fitBtn').classList.toggle('primary', state.viewMode === 'fit');
+  $('zoomBtn').classList.toggle('primary', state.viewMode === 'zoom');
+  state.previewSize = { width: size.width, height: size.height, scale: round(scale, 3), mode: state.viewMode };
+  if (state.selected.kind === 'scene') renderRight();
 }
 
 function seek(time) {
@@ -826,15 +926,22 @@ async function loadPreview(reload = false) {
   const base = `/v2/scenes/${encodeURIComponent(state.project.id)}/index.html`;
   const url = reload ? `${base}?t=${Date.now()}` : base;
   $('previewEmpty').hidden = true;
-  frame.hidden = false;
+  $('previewHolder').hidden = false;
+  applyPreviewLayout();
   if (frame.getAttribute('src') === url && !reload) return;
   frame.onload = () => {
     window.setTimeout(() => {
+      const doc = frameDocument();
       const tl = frameTl();
-      state.duration = tl ? round(number(tl.duration(), 0), 2) : number((state.timings || {}).duration, 0);
+      const stage = doc && doc.querySelector('[data-duration]');
+      const fallback = number((state.timings || {}).duration, number((state.build || {}).duration, 0));
+      const authoritative = number(stage && stage.dataset.duration, fallback);
+      if (authoritative > 0) setDuration(authoritative, stage ? 'composition data-duration' : 'timings.json');
+      state.rawTimelineDuration = tl ? round(number(tl.duration(), 0), 2) : 0;
+      applyPreviewLayout();
       updateTransport();
       if (state.playhead > state.duration) seek(state.duration);
-      note('Preview đã nạp composition. Dùng Play/Pause/Stop hoặc thanh tua.', 'warn');
+      note(`Preview đã nạp · ${durationLabel()} · timeline thô ${round(state.rawTimelineDuration, 2)}s (chỉ để debug).`, 'warn');
     }, 100);
   };
   frame.src = url;
@@ -850,7 +957,7 @@ async function loadScene(id) {
   state.redo = [];
   state.playhead = 0;
   state.playing = false;
-  state.duration = number(project.build && project.build.duration, 0);
+  setDuration(number(project.build && (project.build.timelineDuration || project.build.duration), 0), 'build.json');
   try { state.timings = await fetchJson(`/v2/scenes/${encodeURIComponent(id)}/timings.json`); }
   catch { state.timings = null; }
   renderAll();
@@ -886,8 +993,24 @@ async function save() {
 async function validate() {
   if (!state.project) return false;
   if (state.dirty) await save();
-  status('Scene hợp lệ theo tools/scene.py');
-  note('Validate PASS: mọi ID action/asset/mood/prop và field đều nằm trong schema compiler.', 'warn');
+  const result = await api(`/scenes/${encodeURIComponent(state.project.id)}/validate`);
+  state.validation = result;
+  if (state.selected.kind === 'scene') renderRight();
+  if (!result.ok) {
+    status('Kiểm tra kỹ thuật CHƯA đạt', true);
+    note('Lỗi kỹ thuật: ' + esc((result.problems || []).slice(0, 8).join(' · ')), 'err');
+    return false;
+  }
+  const technical = result.technicalWarnings || [];
+  const story = result.storyWarnings || [];
+  if (technical.length || story.length) {
+    status('Kiểm tra kỹ thuật PASS · có cảnh báo');
+    note(`Kỹ thuật: ${technical.length} cảnh báo · câu chuyện: ${story.length} cảnh báo. ` +
+      esc([...technical, ...story].slice(0, 4).join(' · ')), 'warn');
+  } else {
+    status('Kiểm tra kỹ thuật PASS');
+    note('Kiểm tra kỹ thuật PASS: field/schema đúng; không phát hiện cảnh báo stance/prop/câu chuyện.', 'warn');
+  }
   return true;
 }
 
@@ -898,17 +1021,19 @@ async function build() {
   const result = await post(`/scenes/${encodeURIComponent(state.project.id)}/build`, {});
   state.build = result;
   if (!result.ok) {
-    status('Compile lỗi', true);
-    note('Compile lỗi: ' + esc((result.errors || []).slice(0, 6).join(' · ')), 'err');
+    status('Dựng composition lỗi', true);
+    note('Dựng composition lỗi: ' + esc((result.errors || []).slice(0, 6).join(' · ')), 'err');
     return result;
   }
-  state.duration = round(number(result.duration, 0), 2);
+  setDuration(number(result.timelineDuration || result.duration, 0), 'timings.json');
   try { state.timings = await fetchJson(`/v2/scenes/${encodeURIComponent(state.project.id)}/timings.json`); }
   catch { state.timings = null; }
   renderAll();
   await loadPreview(true);
-  status(`Compile xong · ${round(result.duration, 1)}s`);
-  note(`Compile OK: ${round(result.duration, 1)}s · ${esc(result.output)} · snapshot ${esc((result.snapshots || []).join(', ') || '—')}`, 'warn');
+  status(`Dựng xong · ${round(result.duration, 1)}s`);
+  const warnings = (result.warnings || []).length + (result.storyWarnings || []).length;
+  note(`Dựng OK: ${round(result.duration, 1)}s · timeline thô ${round(result.rawTimelineDuration || 0, 2)}s · ` +
+    `${esc(result.output)} · snapshot ${esc((result.snapshots || []).join(', ') || '—')} · cảnh báo ${warnings}`, 'warn');
   return result;
 }
 
@@ -1054,7 +1179,7 @@ function addActionToTurn(id, targetIndex = null) {
       turn.dur = Math.max(0.5, round(estimate / state.speed, 2));
     }
     state.selected = { kind: 'turn', index };
-  }, `Đã thêm ${row.kind} ${id} vào shot #${(targetIndex === null ? steps().length : targetIndex + 1)}. Tốc độ ${round(state.speed, 2)}×.`);
+  }, `Đã thêm ${row.kind} ${id} vào shot #${(targetIndex === null ? steps().length : targetIndex + 1)}. Nhịp step/thoại ${round(state.speed, 2)}×.`);
 }
 
 function applyExpression(id) {
@@ -1137,14 +1262,15 @@ function newScene() {
   state.project = { id, name: id, scene: sceneData, snapshots, ui: { selected: null, lastTab: 'characters' } };
   state.build = null;
   state.timings = null;
-  state.duration = 0;
+  setDuration(0, 'estimate');
+  state.rawTimelineDuration = 0;
   state.playhead = 0;
   state.dirty = true;
   state.undo = [];
   state.redo = [];
   state.selected = { kind: 'scene', index: -1 };
   $('previewFrame').removeAttribute('src');
-  $('previewFrame').hidden = true;
+  $('previewHolder').hidden = true;
   $('previewEmpty').hidden = false;
   renderAll();
   note('Scene mới tạo. Bấm Lưu để ghi vào v2/data/scenes.', 'warn');
@@ -1162,7 +1288,8 @@ async function importData(data, { persist = true } = {}) {
   };
   state.build = null;
   state.timings = null;
-  state.duration = 0;
+  setDuration(0, 'estimate');
+  state.rawTimelineDuration = 0;
   state.playhead = 0;
   state.undo = [];
   state.redo = [];
@@ -1205,7 +1332,7 @@ async function openRenderModal() {
   $('startRenderBtn').disabled = false;
   if (state.dirty) await save();
   if (!state.build || !state.build.ok) await build();
-  $('renderSummary').textContent = `Luồng: Validate → Compile → Preview → Render · ${round(state.build.duration, 1)}s · ${number(state.project.scene.width, 1920)}×${number(state.project.scene.height, 1080)} @ 30fps.`;
+  $('renderSummary').textContent = `Luồng: Kiểm tra → Dựng composition → Xem trước → Xuất MP4 · ${round(state.build.duration, 1)}s · ${number(state.project.scene.width, 1920)}×${number(state.project.scene.height, 1080)} @ 30fps.`;
 }
 
 function closeRenderModal() {
@@ -1271,7 +1398,7 @@ function wire() {
   $('undoBtn').addEventListener('click', undo);
   $('redoBtn').addEventListener('click', redo);
   $('validateBtn').addEventListener('click', () => validate().catch((error) => note('Validate lỗi: ' + esc(error.message), 'err')));
-  $('buildBtn').addEventListener('click', () => build().catch((error) => note('Compile lỗi: ' + esc(error.message), 'err')));
+  $('buildBtn').addEventListener('click', () => build().catch((error) => note('Dựng composition lỗi: ' + esc(error.message), 'err')));
   $('previewBtn').addEventListener('click', () => loadPreview(true));
   $('renderBtn').addEventListener('click', () => openRenderModal().catch((error) => note('Render lỗi: ' + esc(error.message), 'err')));
   $('sceneName').addEventListener('change', (event) => {
@@ -1287,13 +1414,14 @@ function wire() {
       state.project.id = value;
       state.project.scene.id = value;
       state.build = null;
-      state.duration = 0;
+      setDuration(0, 'estimate');
+      state.rawTimelineDuration = 0;
     }, 'Đã đổi ID. Bấm Lưu để tạo scene mới với ID này.');
   });
 
   $('playBtn').addEventListener('click', () => {
     const tl = frameTl();
-    if (!tl) { note('Preview chưa có timeline — bấm Compile trước.', 'warn'); return; }
+    if (!tl) { note('Preview chưa có timeline — bấm Dựng composition trước.', 'warn'); return; }
     tl.play();
     state.playing = true;
     startTicker();
@@ -1311,6 +1439,10 @@ function wire() {
     updateTransport();
   });
   $('seek').addEventListener('input', (event) => seek(number(event.target.value, 0)));
+  $('fitBtn').addEventListener('click', () => { state.viewMode = 'fit'; applyPreviewLayout(); });
+  $('zoomBtn').addEventListener('click', () => { state.viewMode = 'zoom'; applyPreviewLayout(); });
+  if (window.ResizeObserver) new ResizeObserver(() => applyPreviewLayout()).observe($('previewWrap'));
+  else window.addEventListener('resize', () => applyPreviewLayout());
 
   $('leftTabs').addEventListener('click', (event) => {
     const button = event.target.closest('[data-tab]');
@@ -1434,7 +1566,7 @@ async function main() {
     else newScene();
     renderAll();
     status('Scene Studio sẵn sàng');
-    note('Sẵn sàng. Chọn tab bên trái để sửa Scene JSON; bấm Compile rồi Render MP4.', 'warn');
+    note('Sẵn sàng. Chọn tab bên trái để sửa Scene JSON; bấm Dựng composition rồi Xuất MP4.', 'warn');
     document.title = 'DONE';
   } catch (error) {
     status('Lỗi khởi tạo', true);
@@ -1453,6 +1585,10 @@ window.__m3 = {
   save, build, validate, seek, newScene,
   importData, exportFiles, openRenderModal, closeRenderModal,
   addTurn, moveTurn, deleteTurn, applyExpression, addActionToTurn, previewAction,
+  durationInfo: () => ({ duration: timelineDuration(), source: state.durationSource,
+    rawTimelineDuration: state.rawTimelineDuration, previewSize: state.previewSize }),
+  validation: () => state.validation,
+  captionLayout: () => (state.build && state.build.captionLayout) || null,
   snapshot: () => ({
     id: state.project && state.project.id,
     tab: state.tab,

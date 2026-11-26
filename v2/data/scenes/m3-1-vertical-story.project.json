@@ -1,0 +1,134 @@
+{
+  "id": "m3-1-vertical-story",
+  "name": "Sân nhà · phiên bản dọc (M3.1)",
+  "version": 1,
+  "updatedAt": "2026-11-26T00:00:00Z",
+  "sceneFile": "v2/scenes/m3-1-vertical-story.json",
+  "scene": {
+    "id": "m3-1-vertical-story",
+    "seed": 31,
+    "width": 1080,
+    "height": 1920,
+    "background": {
+      "image": "../data/backgrounds/yard-vertical.svg",
+      "wallDark": "#e6f6fb"
+    },
+    "characters": [
+      {
+        "name": "me",
+        "id": "mother",
+        "x": 360,
+        "height": 760,
+        "faces": "con"
+      },
+      {
+        "name": "con",
+        "id": "u_character_15f55ff6",
+        "x": 720,
+        "height": 740,
+        "faces": "me"
+      }
+    ],
+    "script": [
+      {
+        "who": "con",
+        "say": "Mẹ ơi, sân nhà đẹp quá!",
+        "dur": 2.6,
+        "mood": "happy",
+        "shot": "wide"
+      },
+      {
+        "who": "me",
+        "say": "Ừ, hôm nay nắng đẹp lắm con.",
+        "dur": 2.8,
+        "mood": "happy",
+        "do": [
+          "nod"
+        ],
+        "shot": "full"
+      },
+      {
+        "who": "con",
+        "say": "Con ở chơi một lát nha mẹ.",
+        "dur": 2.6,
+        "mood": "happy",
+        "do": [
+          "wave"
+        ],
+        "shot": "chest"
+      }
+    ],
+    "camera": true,
+    "captions": true,
+    "gap": 0.15
+  },
+  "snapshots": {
+    "u_character_15f55ff6": {
+      "proportions": {
+        "headSize": 1.37,
+        "neckDrop": 9,
+        "torsoScale": 0.94,
+        "legScale": 0.68
+      },
+      "arms": {
+        "upperArmLength": 1.09,
+        "forearmLength": 0.7,
+        "armThickness": 0.68,
+        "handSize": 0.95,
+        "restUpperArm": 19,
+        "restForearm": -97
+      },
+      "legs": {
+        "thighLength": 1.4,
+        "shinLength": 1.25,
+        "legThickness": 1,
+        "legGap": 14,
+        "footSize": 1
+      }
+    },
+    "mother": {
+      "colors": {
+        "hair": "#4a3430",
+        "hairHighlight": "#8a6c60",
+        "top": "#3f6f82",
+        "topShadow": "#2f5362",
+        "innerShirt": "#f2eee6",
+        "trousers": "#4c4652",
+        "accent": "#7fb2c2",
+        "lips": "#b97674"
+      },
+      "proportions": {
+        "headSize": 1.16,
+        "neckDrop": 6,
+        "torsoScale": 0.97,
+        "legScale": 0.92
+      }
+    }
+  },
+  "ui": {
+    "selected": null,
+    "timelineZoom": 1,
+    "lastTab": "backgrounds",
+    "captionLayout": {
+      "enabled": true,
+      "topPercent": 72,
+      "widthPercent": 88,
+      "fontSize": 52,
+      "color": "#f5f8fa",
+      "outline": true,
+      "background": true,
+      "align": "center",
+      "maxChars": 24,
+      "maxLines": 2,
+      "padding": 12,
+      "cameraFill": 0.58,
+      "cameraCenterY": 0.38,
+      "safeMargins": {
+        "top": 96,
+        "right": 48,
+        "bottom": 180,
+        "left": 48
+      }
+    }
+  }
+}
