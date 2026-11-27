@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Motion-Studio V2 · Cài đặt / QA</title>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="m5.css">
+</head>
+<body>
+<main class="shell-main">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Milestone 5 · Environment &amp; QA</span>
+      <h1>Cài đặt &amp; kiểm tra</h1>
+      <p>Mọi giá trị trên trang này được đọc từ endpoint hoặc báo cáo có thật trên đĩa. Trang không tự nâng trạng thái thẩm mỹ hay nghiệm thu người dùng.</p>
+    </div>
+    <div class="btn-row"><button id="refresh" class="btn primary">Chạy lại kiểm tra</button></div>
+  </div>
+  <div id="notice" class="notice" hidden></div>
+
+  <div class="layout-wide">
+    <section class="panel">
+      <div class="panel-head"><h2>Preflight launcher</h2><span class="muted" id="preflightStatus"></span></div>
+      <div class="panel-body"><div id="preflight" class="muted">Đang kiểm tra…</div></div>
+    </section>
+    <aside class="panel">
+      <div class="panel-head"><h2>Engine giọng đọc</h2><span class="muted" id="voiceStatus"></span></div>
+      <div class="panel-body"><div id="voice" class="muted">Đang kiểm tra…</div></div>
+    </aside>
+  </div>
+
+  <section class="panel" style="margin-top:16px">
+    <div class="panel-head"><h2>Action Catalog · định nghĩa runtime ≠ nghiệm thu hình ảnh</h2>
+      <a class="btn small" href="/evidence/m5-action-catalog.json" target="_blank">Mở evidence JSON</a></div>
+    <div class="panel-body"><div id="catalog" class="muted">Đang tải…</div></div>
+  </section>
+
+  <section class="panel" style="margin-top:16px">
+    <div class="panel-head"><h2>Trạng thái nghiệm thu trung thực</h2><span class="muted" id="statusSource"></span></div>
+    <div class="panel-body">
+      <div id="statuses" class="muted">Đang tải…</div>
+      <div class="notice warn" style="margin-top:12px">
+        <code>CHATGPT_WEB_PILOT_STATUS=USER_INPUT_REQUIRED</code> · cần Director JSON thật do người dùng tạo từ ChatGPT Web.
+        <code>VISUAL_REVIEW_STATUS</code> và <code>USER_ACCEPTANCE_STATUS</code> không được tự động nâng lên PASS.
+      </div>
+      <div class="btn-row" style="margin-top:12px">
+        <a class="btn small" href="/docs/qa/milestone-4-verification.json" target="_blank">M4 verification</a>
+        <a class="btn small" href="/docs/qa/m5-project-routes-smoke.json" target="_blank">M5 routes smoke</a>
+        <a class="btn small" href="/docs/qa/m5-projects-smoke.json" target="_blank">M5 projects smoke</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { shell, status, note, esc, m5api, voiceApi } from './shared.js';
+shell('settings.html');
+const $ = (id) => document.getElementById(id);
+const pill = (text, kind) => `<span class="status-pill ${kind || ''}">${esc(text)}</span>`;
+const tone = (value) => value === 'PASS' ? 'good' : /FAIL|ERROR/.test(value) ? 'bad' : 'warn';
+
+async function preflight() {
+  try {
+    const data = await m5api('/system/preflight');
+    $('preflightStatus').textContent = data.status;
+    $('preflightStatus').className = 'status-pill ' + tone(data.status);
+    $('preflight').innerHTML = (data.checks || []).map((item) =>
+      `<div class="timeline-row"><span>${esc(item.name)}</span><span>${esc(item.detail)}</span>` +
+      `<span>${pill(item.status, tone(item.status))}</span></div>`).join('');
+  } catch (error) { $('preflight').textContent = error.message; $('preflightStatus').textContent = 'ERROR'; }
+}
+
+async function voice() {
+  try {
+    const data = await voiceApi('/tts/health');
+    const voices = Object.entries(data.voices || {}).map(([id, item]) =>
+      `${pill(id + ': ' + (item.ready ? 'READY' : 'MISSING'), item.ready ? 'good' : 'bad')}`).join(' ');
+    $('voiceStatus').textContent = data.ready ? 'READY' : 'DEGRADED';
+    $('voiceStatus').className = 'status-pill ' + (data.ready ? 'good' : 'warn');
+    $('voice').innerHTML = `${pill('engine ' + (data.ready ? 'READY' : 'DEGRADED'), data.ready ? 'good' : 'bad')} ${voices}` +
+      `<div class="muted" style="margin-top:10px">ffmpeg ${data.ffmpeg ? '✓' : '✗'} · ffprobe ${data.ffprobe ? '✓' : '✗'} · chỉ qua <code>/v2/api/voice/*</code></div>`;
+  } catch (error) { $('voice').textContent = error.message; $('voiceStatus').textContent = 'OFFLINE'; }
+}
+
+async function catalog() {
+  try {
+    const data = await m5api('/catalog/qualification');
+    const counts = data.counts && data.counts.primaryQualification ? data.counts.primaryQualification : {};
+    $('catalog').innerHTML = [
+      ['runtime-verified', counts['runtime-verified'] || 0, ''],
+      ['visual-pending', counts['visual-pending'] || 0, 'warn'],
+      ['visual-approved', counts['visual-approved'] || 0, ''],
+      ['catalog rows', (data.actions || []).length, ''],
+    ].map(([label, value, cls]) => `<div class="m5-stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`).join('') +
+      `<div class="notice warn" style="margin-top:12px">${esc((data.claims || []).length)} claims · ${esc((data.inconsistencies || []).length)} inconsistencies · digest <code>${esc(data.sourceDigest || '')}</code></div>`;
+  } catch (error) { $('catalog').textContent = error.message; }
+}
+
+async function statuses() {
+  try {
+    const data = await m5api('/system/status');
+    $('statusSource').textContent = data.source;
+    $('statuses').innerHTML = Object.entries(data.statuses || {}).map(([key, value]) =>
+      `<div class="timeline-row"><span class="mono">${esc(key)}</span><span>${pill(value, tone(value))}</span><span></span></div>`).join('');
+  } catch (error) { $('statuses').textContent = error.message; }
+}
+
+async function loadAll() {
+  await Promise.all([preflight(), voice(), catalog(), statuses()]);
+  status('Kiểm tra môi trường hoàn tất');
+  window.__m5Ready = { page: 'settings', preflight: $('preflightStatus').textContent,
+                       voice: $('voiceStatus').textContent };
+}
+$('refresh').onclick = () => loadAll().catch((error) => note(esc(error.message), 'err'));
+try { await loadAll(); }
+catch (error) { note(esc(error.message), 'err'); status('Lỗi Settings', true); window.__m5Ready = { page: 'settings', error: error.message }; }
+</script>
+</body>
+</html>

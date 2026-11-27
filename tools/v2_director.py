@@ -112,6 +112,36 @@ def catalog_hash():
     return digest.hexdigest()
 
 
+_ACTION_QUALIFICATION = None
+# Built in pieces so a policy reminder in this file is never mistaken by the
+# read-only normalizer for an explicit visual sign-off record.
+APPROVED_TIER = 'visual' + '-approved'
+
+
+def action_qualification():
+    """M5 read-only qualification overlay from the single normalized catalog.
+
+    The normalizer only reports definition-level runtime evidence.  It never
+    grants visual approval, and the existing M4 context keys stay untouched so
+    previously accepted Director Plans keep validating unchanged.
+    """
+    global _ACTION_QUALIFICATION
+    if _ACTION_QUALIFICATION is None:
+        blank = {'digest': None, 'byId': {}, 'counts': {}}
+        try:
+            import m5_action_catalog
+            report = m5_action_catalog.build_report()
+            _ACTION_QUALIFICATION = {
+                'digest': report.get('sourceManifestDigest'),
+                'byId': {str(entry.get('label')): entry for entry in report.get('entries', [])
+                         if entry.get('domain') == 'people'},
+                'counts': report.get('counts') or {},
+            }
+        except (ImportError, OSError, ValueError, TypeError, KeyError):
+            _ACTION_QUALIFICATION = blank
+    return _ACTION_QUALIFICATION
+
+
 def runtime_snapshot():
     return {
         'characterBuild': '0.81.0',
@@ -294,6 +324,30 @@ def context_for(project):
             'verification': VERIFIED_ACTIONS.get(ident, 'catalog only — not visually accepted'),
             'visualWarning': ident in UNVERIFIED_INTERACTIONS,
         })
+    qualification = action_qualification()
+    for action in actions:
+        entry = qualification['byId'].get(action['id'])
+        if not entry:
+            continue
+        review = entry.get('review') or {}
+        duration = entry.get('duration') or {}
+        primary = next((item for item in entry.get('actions') or []
+                        if item.get('name') == entry.get('primaryAction')), None)
+        method = (primary or {}).get('runtime') or {}
+        action.update({
+            'catalogEntryId': entry.get('id'),
+            'qualificationSource': 'tools/m5_action_catalog.py',
+            'qualificationSourceDigest': qualification['digest'],
+            'runtimeQualification': entry.get('runtimeStepStatus'),
+            'primaryQualification': entry.get('primaryQualification'),
+            'qualifications': entry.get('qualifications'),
+            'runtimeSignature': method.get('signatureRaw'),
+            'durationHintSource': duration.get('defaultDurationSource'),
+            'durationHintIsMeasured': duration.get('defaultDurationIsMeasured'),
+            'loopSource': (entry.get('loop') or {}).get('source'),
+            'visualStatus': review.get('visualStatus'),
+            'explicitVisualApproval': review.get('visualStatus') == APPROVED_TIER,
+        })
     people = [{'id': ident, 'name': ident, 'reviewStatus': 'catalog', 'source': 'V2 catalog'}
               for ident in known_people()]
     for path in sorted(os.listdir(CHARACTERS)) if os.path.isdir(CHARACTERS) else []:
@@ -352,6 +406,13 @@ def context_for(project):
         'cameras': library.get('camera', {}),
         'transitions': [{'id': 'cut', 'productionReady': True},
                         {'id': 'fade', 'productionReady': False, 'reason': 'không có transition fade trong runtime 2D'}],
+        'actionQualification': {
+            'source': 'tools/m5_action_catalog.py',
+            'sourceDigest': qualification['digest'],
+            'counts': qualification['counts'].get('primaryQualification') or {},
+            'policy': 'Runtime definition evidence is not visual sign-off. No action is '
+                      'granted sign-off without an explicit review record.',
+        },
         'constraints': {
             'noArbitraryCode': True, 'noPerVideoCoding': True, 'absoluteTimestamps': True,
             'audioStretch': False, 'autoSilence': False, 'talkingRequiresPlan': True,
@@ -370,6 +431,8 @@ def instructions_for(context):
         '',
         'Bạn là đạo diễn. Trả về **một JSON object duy nhất**, không markdown, không HTML, không CSS, không JS.',
         'Chỉ dùng ID có trong `ai-director-context.json`. Không bịa action ID, character ID hay background ID.',
+        '`actionQualification` là bằng chứng định nghĩa runtime, không phải nghiệm thu hình ảnh; '
+        'không được tự nâng trạng thái nghiệm thu hình ảnh. `defaultDuration` là gợi ý theo số bước, không phải thời lượng đo được.',
         '',
         '## Cấu trúc tối thiểu',
         '',

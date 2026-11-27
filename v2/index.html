@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-Motion-Studio V2 · Studio</title>
 <link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="m5.css">
 </head>
 <body>
 <main class="shell-main">
@@ -18,7 +19,40 @@
 
   <div class="notice">Chạy offline: không tải font hay script từ mạng. Khởi động <code>start-studio.bat</code>, mở <code>http://127.0.0.1:8300/v2/</code>.</div>
 
-  <div class="grid-cards" style="margin-top:22px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+  <div class="group-title" style="margin-top:22px">Milestone 5 · Một dự án → một video</div>
+  <div class="grid-cards" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="projects.html">
+      <strong style="font-size:17px">Quản lý dự án</strong>
+      <p class="muted">Một nơi lưu kịch bản phiên bản, giọng đọc, AI Context, Director Plan, render và video. Trạng thái suy ra từ tệp thật.</p>
+    </a>
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="script.html">
+      <strong style="font-size:17px">Script Studio</strong>
+      <p class="muted">Soạn kịch bản và lưu từng phiên bản bất biến; đổi kịch bản tự đánh dấu narration cũ.</p>
+    </a>
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="voice.html">
+      <strong style="font-size:17px">Voice Studio</strong>
+      <p class="muted">Hai giọng Piper CPU nội bộ qua proxy V2; SRT và timeline dùng thời lượng thật từ manifest.</p>
+    </a>
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="timeline.html">
+      <strong style="font-size:17px">Master Timeline</strong>
+      <p class="muted">Gộp narration thật, scene đã compile và audio sync trên cùng một trục thời gian.</p>
+    </a>
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="render.html">
+      <strong style="font-size:17px">Render Manager</strong>
+      <p class="muted">Xuất AI Context, render MP4 có audio, theo dõi job thật và huỷ khi cần.</p>
+    </a>
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="outputs.html">
+      <strong style="font-size:17px">Video đã xuất</strong>
+      <p class="muted">MP4, báo cáo và gói dự án lấy trực tiếp từ đường dẫn đã lưu; không hiển thị tệp giả.</p>
+    </a>
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="settings.html">
+      <strong style="font-size:17px">Cài đặt / QA</strong>
+      <p class="muted">Preflight, engine giọng, catalog qualification và các trạng thái nghiệm thu trung thực.</p>
+    </a>
+  </div>
+
+  <div class="group-title" style="margin-top:26px">Nền tảng · Milestone 2–4</div>
+  <div class="grid-cards" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="library.html">
       <strong style="font-size:17px">Thư viện nhân vật</strong>
       <p class="muted">Thumbnail, tìm kiếm, lọc nhóm, preview toàn thân/khuôn mặt, thử action, tạo/copy/đổi tên, save/reopen, trash/restore, import/export JSON.</p>
@@ -62,5 +96,11 @@
     Khởi động: <code>start-studio.bat</code> · Dừng: <code>stop-studio.bat</code>.
   </footer>
 </main>
+<script type="module">
+import { shell, status } from './shared.js';
+shell('index.html');
+status('V2 · Milestone 5 ready');
+window.__m5Ready = { page: 'index', unifiedStudio: true };
+</script>
 </body>
 </html>

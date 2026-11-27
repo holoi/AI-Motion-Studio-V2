@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Motion-Studio V2 · Kịch bản</title>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="m5.css">
+</head>
+<body>
+<main class="shell-main">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Milestone 5 · Script Studio</span>
+      <h1>Kịch bản dự án</h1>
+      <p>Mỗi lần lưu tạo một phiên bản bất biến. Giọng đọc đã tạo không bị ghi đè; nếu kịch bản đổi, dự án tự đánh dấu <code>stale</code>.</p>
+    </div>
+    <div class="field" style="min-width:280px"><label>Dự án</label><select id="project"></select></div>
+  </div>
+  <div id="notice" class="notice" hidden></div>
+  <div class="layout-wide">
+    <section class="panel">
+      <div class="panel-head"><h2>Kịch bản hiện tại</h2><div class="btn-row">
+        <button id="save" class="btn primary">Lưu phiên bản mới</button>
+        <a id="voiceLink" class="btn" href="voice.html">Sang Giọng đọc →</a>
+      </div></div>
+      <div class="panel-body">
+        <textarea id="text" class="script-editor" spellcheck="false" placeholder="Chọn hoặc tạo dự án, rồi viết kịch bản tại đây…"></textarea>
+        <div class="muted" id="meta" style="margin-top:8px"></div>
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="panel-head"><h2>Phiên bản</h2><span class="muted" id="versionCount"></span></div>
+      <div class="panel-body"><div id="versions" class="action-list"></div></div>
+    </aside>
+  </div>
+</main>
+<script type="module">
+import { shell, status, note, esc, m5api, m5post } from './shared.js';
+shell('script.html');
+const $ = (id) => document.getElementById(id);
+const queryPid = new URLSearchParams(location.search).get('pid');
+let current = '';
+let dirty = false;
+
+async function projects() {
+  const data = await m5api('/projects');
+  $('project').innerHTML = (data.projects || []).filter((p) => !p.trashed)
+    .map((p) => `<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.status)}</option>`).join('');
+  if (queryPid) $('project').value = queryPid;
+  if (!$('project').value && $('project').options.length) $('project').value = $('project').options[0].value;
+}
+
+async function load() {
+  const id = $('project').value;
+  if (!id) { $('text').value = ''; $('versions').innerHTML = ''; window.__m5Ready = { page: 'script', projects: 0 }; return; }
+  current = id;
+  const [script, project] = await Promise.all([
+    m5api(`/projects/${id}/script`), m5api(`/projects/${id}`),
+  ]);
+  $('text').value = script.text || '';
+  dirty = false;
+  $('voiceLink').href = 'voice.html?pid=' + encodeURIComponent(id);
+  $('meta').innerHTML = `v${esc(script.selected || '—')} · ${esc(script.text ? script.text.length : 0)} ký tự · SHA256 <code>${esc((project.script || {}).sha256 || '').slice(0, 16)}…</code>`
+    + (project.flags && project.flags.stale ? ' · <b style="color:var(--warn)">giọng đọc cũ hơn kịch bản</b>' : '');
+  $('versionCount').textContent = (script.versions || []).length + ' bản';
+  $('versions').innerHTML = (script.versions || []).slice().reverse().map((v) => `
+    <div class="action-row">
+      <div class="info"><strong>${esc(v.id)}${v.id === script.selected ? ' · đang dùng' : ''}</strong>
+      <small>${esc(v.savedAt)} · ${v.bytes} bytes · ${esc(v.note || '')}</small></div>
+      <button class="btn small" data-version="${esc(v.id)}">Chọn</button>
+    </div>`).join('') || '<div class="muted">Chưa có phiên bản nào.</div>';
+  status(`Kịch bản · ${project.name}`);
+  window.__m5Ready = { page: 'script', project: id, versions: (script.versions || []).length };
+}
+
+$('project').onchange = async () => { if (dirty && !confirm('Kịch bản chưa lưu. Đổi dự án?')) { await load(); return; } await load(); };
+$('text').oninput = () => { dirty = true; };
+$('save').onclick = async () => {
+  if (!current) return note('Chọn dự án trước.', 'warn');
+  if (!$('text').value.trim()) return note('Kịch bản không được trống.', 'warn');
+  try {
+    const result = await m5post(`/projects/${current}/script`, { text: $('text').value, note: 'Lưu từ Script Studio' });
+    note(`Đã lưu <b>${esc(result.version.id)}</b>${result.version.stale ? ' · giọng đọc hiện đã cũ' : ''}`);
+    await load();
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+$('versions').onclick = async (event) => {
+  const button = event.target.closest('button[data-version]');
+  if (!button) return;
+  try {
+    await m5post(`/projects/${current}/script/select`, { versionId: button.dataset.version });
+    note(`Đang dùng phiên bản <b>${esc(button.dataset.version)}</b>`);
+    await load();
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+try { await projects(); await load(); } catch (error) { note(esc(error.message), 'err'); status('Lỗi kịch bản', true); }
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Motion-Studio V2 · Render Manager</title>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="m5.css">
+</head>
+<body>
+<main class="shell-main">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Milestone 5 · Unified render</span>
+      <h1>Quản lý render</h1>
+      <p>Render đi qua Director project <code>m5_&lt;project&gt;</code> đã handoff. Chỉ render khi plan đã compile và audio sync PASS; job thật được theo dõi bằng API, không phải giả tiến trình.</p>
+    </div>
+    <div class="field" style="min-width:280px"><label>Dự án</label><select id="project"></select></div>
+  </div>
+  <div id="notice" class="notice" hidden></div>
+
+  <div class="m5-stats" id="stats"></div>
+
+  <section class="panel" style="margin-bottom:16px">
+    <div class="panel-head"><h2>Trạng thái pipeline</h2><div class="btn-row">
+      <button id="refresh" class="btn small">Tải lại</button>
+      <button id="context" class="btn small">Xuất AI Context</button>
+      <a id="directorLink" class="btn small" href="director.html">Director Studio</a>
+      <a id="outputsLink" class="btn small" href="outputs.html">Video đã xuất</a>
+    </div></div>
+    <div class="panel-body"><div id="pipeline" class="muted">Chưa chọn dự án.</div></div>
+  </section>
+
+  <div class="layout-wide">
+    <section class="panel">
+      <div class="panel-head"><h2>Render MP4</h2><span class="muted" id="renderStatus">idle</span></div>
+      <div class="panel-body">
+        <div class="btn-row">
+          <button id="render" class="btn primary">Render + mux audio thật</button>
+          <button id="cancel" class="btn danger" disabled>Huỷ job</button>
+          <button id="progress" class="btn small" disabled>0%</button>
+        </div>
+        <div id="renderHint" class="muted" style="margin-top:10px"></div>
+        <div id="jobInfo" class="muted" style="margin-top:8px"></div>
+        <div id="log" class="log-box" style="margin-top:10px"></div>
+        <div id="result" style="margin-top:12px"></div>
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="panel-head"><h2>Director artifacts</h2><span class="muted" id="directorId"></span></div>
+      <div class="panel-body"><div id="artifacts" class="action-list"></div></div>
+    </aside>
+  </div>
+</main>
+<script type="module">
+import { shell, status, note, esc, api, m5api } from './shared.js';
+shell('render.html');
+const $ = (id) => document.getElementById(id);
+const queryPid = new URLSearchParams(location.search).get('pid');
+let project = null, detail = null, jobId = null, timer = null;
+
+const pill = (text, kind) => `<span class="status-pill ${kind || ''}">${esc(text)}</span>`;
+const kind = (ok) => ok ? 'good' : 'bad';
+
+async function projects() {
+  const data = await m5api('/projects');
+  const items = (data.projects || []).filter((p) => !p.trashed);
+  $('project').innerHTML = items.map((p) => `<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.status)}</option>`).join('');
+  if (queryPid) $('project').value = queryPid;
+  if (!$('project').value && items.length) $('project').value = items[0].id;
+  return items.length;
+}
+
+async function loadDetail(pid) {
+  try { detail = await api('/director/project/m5_' + encodeURIComponent(pid)); }
+  catch (error) { detail = null; $('directorId').textContent = 'chưa handoff'; return; }
+  $('directorId').textContent = detail.id || ('m5_' + pid);
+}
+
+function renderPipeline() {
+  if (!project) return;
+  const flags = project.flags || {};
+  $('stats').innerHTML = [
+    ['Kịch bản', flags.hasScript ? 'READY' : '—'],
+    ['Giọng đọc', flags.narrationReady ? 'READY' : '—'],
+    ['AI Context', flags.hasContext ? 'READY' : '—'],
+    ['Compile', flags.compiled ? 'PASS' : '—'],
+    ['Render', flags.rendered ? 'DONE' : '—'],
+  ].map(([label, value]) => `<div class="m5-stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`).join('');
+  const compile = detail && detail.compile, sync = detail && detail.sync, render = detail && detail.render;
+  $('pipeline').innerHTML = [
+    ['Handoff', !!detail], ['AI Context', !!(detail && detail.context)],
+    ['Plan', !!(detail && detail.plan)], ['Validate', !!(detail && detail.validation && detail.validation.verdict && detail.validation.verdict.ok)],
+    ['Compile', !!(compile && compile.ok)], ['Audio sync', !!(sync && sync.status === 'PASS')], ['Render', !!(render && render.ok)],
+  ].map(([label, ok]) => pill(label + ': ' + (ok ? 'READY' : 'PENDING'), ok ? 'good' : '')).join(' ');
+  const stale = !!flags.stale;
+  const ready = !!detail && !!(compile && compile.ok) && !!(sync && sync.status === 'PASS') && !stale;
+  $('render').disabled = !ready;
+  $('context').disabled = !detail;
+  const reasons = [];
+  if (!detail) reasons.push('chưa handoff dự án sang Director');
+  if (stale) reasons.push('giọng đọc cũ hơn kịch bản — tạo lại narration');
+  if (detail && !(compile && compile.ok)) reasons.push('chưa compile scene');
+  if (detail && !(sync && sync.status === 'PASS')) reasons.push('audio sync chưa PASS');
+  $('renderHint').textContent = ready ? 'Sẵn sàng: fingerprint compile khớp narration thật.' : 'Chưa render: ' + reasons.join('; ') + '.';
+  const artifacts = detail && detail.files ? detail.files : [];
+  $('artifacts').innerHTML = artifacts.length ? artifacts.map((file) =>
+    `<div class="action-row"><div class="info"><small class="mono">${esc(file)}</small></div>` +
+    `<a class="btn small" href="/${esc(file)}" target="_blank">Mở</a></div>`).join('') : '<div class="muted">Chưa có artifact.</div>';
+  if (render && render.ok && render.output) {
+    $('result').innerHTML = pill('RENDER COMPLETE', 'good') +
+      ` <a class="btn small" href="/${esc(render.output)}" target="_blank">${esc(render.output)}</a>` +
+      (render.verify ? ` · ${esc(render.verify.duration || '')}s · ${esc(render.verify.fps || '')} FPS · ${esc(render.verify.audioCodec || '')}` : '');
+  } else if (render && (render.errors || []).length) {
+    $('result').innerHTML = pill('RENDER FAILED', 'bad') + ' ' + esc((render.errors || []).join('; '));
+  } else { $('result').innerHTML = ''; }
+}
+
+async function load() {
+  const pid = $('project').value;
+  if (!pid) { $('pipeline').textContent = 'Chưa có dự án.'; window.__m5Ready = { page: 'render', projects: 0 }; return; }
+  project = await m5api('/projects/' + pid);
+  await loadDetail(pid);
+  renderPipeline();
+  $('directorLink').href = 'director.html?pid=' + encodeURIComponent(pid);
+  $('outputsLink').href = 'outputs.html?pid=' + encodeURIComponent(pid);
+  status(`${project.name} · ${project.status}`);
+  window.__m5Ready = { page: 'render', project: pid, status: project.status,
+                       handoff: !!detail, canRender: !$('render').disabled };
+}
+
+async function pollJob(id) {
+  jobId = id;
+  clearInterval(timer);
+  timer = setInterval(async () => {
+    try {
+      const job = await api('/director/render/' + encodeURIComponent(id));
+      $('renderStatus').textContent = job.status;
+      $('renderStatus').className = 'status-pill ' + (job.status === 'done' ? 'good' : job.status === 'error' ? 'bad' : 'warn');
+      $('progress').textContent = (job.progress || 0) + '%';
+      $('progress').disabled = true;
+      $('log').textContent = (job.logTail || []).join('\n');
+      $('cancel').disabled = ['done', 'error', 'cancelled', 'timeout'].includes(job.status);
+      $('jobInfo').innerHTML = `job <code>${esc(job.id)}</code> · scene <code>${esc(job.scene || '')}</code>` +
+        (job.error ? ' · ' + esc(job.error) : '');
+      if (job.output) $('result').innerHTML = pill('OUTPUT', 'good') +
+        ` <a class="btn small" href="/${esc(job.output)}" target="_blank">${esc(job.output)}</a>`;
+      if (['done', 'error', 'cancelled', 'timeout'].includes(job.status)) {
+        clearInterval(timer); timer = null;
+        await load();
+      }
+    } catch (error) {
+      clearInterval(timer); timer = null;
+      note(esc(error.message), 'err');
+    }
+  }, 900);
+}
+
+$('project').onchange = load;
+$('refresh').onclick = load;
+$('context').onclick = async () => {
+  if (!detail) return;
+  try {
+    const result = await api('/director/project/' + encodeURIComponent(detail.id) + '/context', { method: 'POST', body: '{}' });
+    note(`Đã xuất <a href="/${esc(result.contextFile)}">AI Context</a> · <a href="/${esc(result.instructionsFile)}">hướng dẫn</a>`);
+    await load();
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+$('render').onclick = async () => {
+  if (!detail) return;
+  try {
+    const result = await api('/director/project/' + encodeURIComponent(detail.id) + '/render', { method: 'POST', body: '{}' });
+    $('log').textContent = ''; $('result').innerHTML = '';
+    note(`Render job <code>${esc(result.job)}</code> đã được xếp hàng.`);
+    await pollJob(result.job);
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+$('cancel').onclick = async () => {
+  if (!jobId) return;
+  try { await api('/director/render/' + encodeURIComponent(jobId) + '/cancel', { method: 'POST', body: '{}' }); note('Đã yêu cầu huỷ job.'); }
+  catch (error) { note(esc(error.message), 'err'); }
+};
+try { await projects(); await load(); }
+catch (error) { note(esc(error.message), 'err'); status('Lỗi Render Manager', true); window.__m5Ready = { page: 'render', error: error.message }; }
+</script>
+</body>
+</html>

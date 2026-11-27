@@ -126,6 +126,7 @@ const api = async (path, options = {}) => {
   return data;
 };
 const state = { project: null, context: null, plan: null, sources: [], job: null, timer: null };
+const handoffPid = new URLSearchParams(location.search).get('pid');
 
 function badge(text, kind = '') {
   return `<span class="m4-badge ${kind}">${esc(text)}</span>`;
@@ -369,8 +370,23 @@ $('cancelBtn').addEventListener('click', async () => {
   try { await api('/render/' + encodeURIComponent(state.job) + '/cancel', { method: 'POST', body: '{}' }); } catch (error) { alert(error.message); }
 });
 
-refreshProjects();
-refreshSources();
+async function boot() {
+  await Promise.all([refreshProjects(), refreshSources()]);
+  if (handoffPid) {
+    const id = 'm5_' + handoffPid;
+    const select = $('projectSelect');
+    const exists = Array.from(select.options).some((option) => option.value === id);
+    if (exists) {
+      select.value = id;
+      await loadProject(id);
+    } else {
+      $('m4Notice').innerHTML = `Chưa có handoff <code>${esc(id)}</code>. Tạo giọng đọc trong Voice Studio rồi bấm Handoff.`;
+    }
+  }
+  window.__m5Ready = { page: 'director', project: state.project && state.project.id,
+                       sources: state.sources.length };
+}
+boot();
 document.title = 'Director Studio';
 </script>
 </body>

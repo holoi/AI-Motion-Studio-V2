@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Motion-Studio V2 · Dự án</title>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="m5.css">
+</head>
+<body>
+<main class="shell-main">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Milestone 5 · Unified production</span>
+      <h1>Quản lý dự án</h1>
+      <p>Một dự án duy nhất cho kịch bản, giọng đọc, AI Context, Director Plan, render và video. Mọi trạng thái được suy ra từ tệp thật trên đĩa.</p>
+    </div>
+  </div>
+  <div id="notice" class="notice" hidden></div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <div class="panel-head"><h2>Dự án mới</h2><span class="muted">Lưu tại <code>v2/projects/&lt;id&gt;/</code></span></div>
+    <div class="panel-body m5-row">
+      <div class="field"><label>Tên dự án</label><input id="newName" type="text" placeholder="Video kể chuyện mới"></div>
+      <div class="field"><label>Kịch bản ban đầu (tuỳ chọn)</label><input id="newScript" type="text" placeholder="Dán kịch bản sau"></div>
+      <button id="createBtn" class="btn primary">Tạo dự án</button>
+      <label class="btn" for="packageFile">Nhập gói .zip</label>
+      <input id="packageFile" type="file" accept=".zip,application/zip" hidden>
+      <label class="check"><input id="showTrash" type="checkbox"> Hiện thùng rác</label>
+    </div>
+  </div>
+
+  <div class="m5-stats" id="stats"></div>
+  <div class="project-grid" id="projects"><div class="muted">Đang tải…</div></div>
+</main>
+<script type="module">
+import { shell, status, note, esc, m5api, m5post, m5del, M5 } from './shared.js';
+shell('projects.html');
+const $ = (id) => document.getElementById(id);
+const pidParam = new URLSearchParams(location.search).get('pid');
+let selected = pidParam || '';
+
+const pill = (text, kind) => `<span class="status-pill ${kind || ''}">${esc(text)}</span>`;
+const kindOf = (s) => /Ready|Completed|Imported|Compiled/.test(s) ? 'good' : /Failed|Stale/i.test(s) ? 'bad' : /Draft|Generating/.test(s) ? 'warn' : '';
+
+async function load() {
+  try {
+    status('Đang đọc dự án…');
+    const trashed = $('showTrash').checked;
+    const data = await m5api('/projects' + (trashed ? '?trashed=1' : ''));
+    const items = data.projects || [];
+    const ready = items.filter((p) => p.flags && p.flags.narrationReady).length;
+    $('stats').innerHTML = [
+      ['Tổng dự án', items.length], ['Kịch bản sẵn', items.filter((p) => p.flags && p.flags.hasScript).length],
+      ['Giọng đọc sẵn', ready], ['Có AI Context', items.filter((p) => p.flags && p.flags.hasContext).length],
+      ['Đã render', items.filter((p) => p.flags && p.flags.rendered).length],
+    ].map(([label, value]) => `<div class="m5-stat"><b>${value}</b><span>${label}</span></div>`).join('');
+    if (!items.length) { $('projects').innerHTML = '<div class="notice">Chưa có dự án. Tạo dự án đầu tiên ở trên.</div>'; status('Sẵn sàng'); window.__m5Ready = { page: 'projects', projects: 0 }; return; }
+    $('projects').innerHTML = items.map((p) => {
+      const f = p.flags || {};
+      return `<article class="project-card ${selected === p.id ? 'selected' : ''}" data-id="${esc(p.id)}">
+        <h3>${esc(p.name)}</h3>
+        <div class="meta">${pill(p.status, kindOf(p.status))}${f.stale ? pill('narration cũ', 'warn') : ''}${p.trashed ? pill('thùng rác', 'bad') : ''}<span class="mono">${esc(p.id)}</span></div>
+        <div class="preview">${esc(p.script && p.script.preview ? p.script.preview : '(chưa có kịch bản)')}</div>
+        <div class="meta"><span>Kịch bản v${esc(p.script && p.script.currentVersion || '—')} · ${p.script && p.script.versionCount || 0} phiên bản</span><span>Giọng đọc ${p.narration && p.narration.segments || 0} đoạn${p.narration && p.narration.duration ? ' · ' + Number(p.narration.duration).toFixed(1) + 's' : ''}</span><span>${Math.round(((p.bytes && p.bytes.total) || 0) / 1024)} KB</span></div>
+        <div class="btn-row">
+          <a class="btn small" href="script.html?pid=${encodeURIComponent(p.id)}">Kịch bản</a>
+          <a class="btn small" href="voice.html?pid=${encodeURIComponent(p.id)}">Giọng đọc</a>
+          <a class="btn small" href="timeline.html?pid=${encodeURIComponent(p.id)}">Timeline</a>
+          <button class="btn small" data-act="rename">Đổi tên</button>
+          <button class="btn small" data-act="duplicate">Nhân bản</button>
+          <button class="btn small" data-act="handoff">Handoff</button>
+          <button class="btn small" data-act="export">Xuất gói</button>
+          ${p.trashed
+            ? `<button class="btn small" data-act="restore">Khôi phục</button><button class="btn small danger" data-act="delete">Xoá vĩnh viễn</button>`
+            : `<button class="btn small danger" data-act="trash">Bỏ vào thùng rác</button>`}
+        </div>
+      </article>`;
+    }).join('');
+    status(`${items.length} dự án`);
+    window.__m5Ready = { page: 'projects', projects: items.length };
+  } catch (error) { note(esc(error.message), 'err'); status('Lỗi dự án', true); window.__m5Ready = { page: 'projects', error: error.message }; }
+}
+
+$('createBtn').onclick = async () => {
+  try {
+    const created = await m5post('/projects', { name: $('newName').value, script: $('newScript').value });
+    $('newName').value = ''; $('newScript').value = '';
+    selected = created.project.id;
+    note(`Đã tạo <b>${esc(created.project.name)}</b> · <code>${esc(selected)}</code>`);
+    await load();
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+
+$('packageFile').onchange = async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const response = await fetch(M5 + '/projects/package/import', { method: 'POST', headers: { 'Content-Type': 'application/zip' }, body: await file.arrayBuffer() });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error || 'HTTP ' + response.status);
+    selected = body.project.id;
+    note(`Đã nhập dự án <b>${esc(body.project.name)}</b> với id mới <code>${esc(selected)}</code>`);
+    await load();
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+
+$('showTrash').onchange = load;
+$('projects').onclick = async (event) => {
+  const button = event.target.closest('button[data-act]');
+  if (!button) return;
+  const card = button.closest('.project-card');
+  const id = card.dataset.id;
+  const act = button.dataset.act;
+  try {
+    if (act === 'rename') {
+      const name = prompt('Tên dự án mới:');
+      if (!name) return;
+      await m5post(`/projects/${id}/rename`, { name });
+    } else if (act === 'duplicate') {
+      const result = await m5post(`/projects/${id}/duplicate`, {});
+      selected = result.project.id;
+      note(`Đã nhân bản thành <b>${esc(result.project.name)}</b>`);
+    } else if (act === 'handoff') {
+      const result = await m5post(`/projects/${id}/handoff`, {});
+      note(`Đã handoff sang Director: <a href="director.html?pid=${encodeURIComponent(id)}">${esc(result.result.id)}</a>`);
+    } else if (act === 'export') {
+      const response = await fetch(`${M5}/projects/${id}/package`);
+      if (!response.ok) throw new Error('Không xuất được gói');
+      const url = URL.createObjectURL(await response.blob());
+      const a = document.createElement('a'); a.href = url; a.download = id + '.zip'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return;
+    } else if (act === 'trash' || act === 'restore' || act === 'delete') {
+      if (act === 'delete' && !confirm('Xoá vĩnh viễn dự án này? Không thể hoàn tác.')) return;
+      await (act === 'delete' ? m5del(`/projects/${id}?confirm=1`) : m5post(`/projects/${id}/${act}`, {}));
+    }
+    await load();
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+load();
+</script>
+</body>
+</html>

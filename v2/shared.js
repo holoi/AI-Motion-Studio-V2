@@ -11,11 +11,18 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 
 export function shell(active) {
   const links = [
+    ['projects.html', 'Dự án'],
+    ['script.html', 'Kịch bản'],
+    ['voice.html', 'Giọng đọc'],
+    ['timeline.html', 'Master Timeline'],
+    ['director.html', 'Director Studio'],
+    ['render.html', 'Render Manager'],
+    ['outputs.html', 'Video đã xuất'],
+    ['settings.html', 'Cài đặt / QA'],
     ['library.html', 'Thư viện nhân vật'],
     ['builder.html', 'Character Builder'],
     ['catalog.html', 'Asset Catalog'],
     ['scene.html', 'Scene Studio'],
-    ['director.html', 'Director Studio'],
     ['index.html', 'Tổng quan'],
   ];
   document.body.insertAdjacentHTML('afterbegin', `
@@ -41,6 +48,42 @@ export async function api(path, options = {}) {
 export const post = (path, data) => api(path, { method: 'POST', body: JSON.stringify(data) });
 export const put = (path, data) => api(path, { method: 'PUT', body: JSON.stringify(data) });
 export const del = (path) => api(path, { method: 'DELETE' });
+
+// Milestone 5: unified production API and the internal voice proxy both live
+// under the same V2 origin.  No page ever talks to the voice worker directly.
+export const M5 = '/v2/api';
+export const VOICE = M5 + '/voice';
+
+export async function m5api(path, options = {}) {
+  const response = await fetch(M5 + path, {
+    ...options,
+    headers: options.body ? { 'Content-Type': 'application/json; charset=utf-8', ...(options.headers || {}) } : options.headers,
+  });
+  const text = await response.text();
+  let body;
+  try { body = JSON.parse(text); } catch { body = { error: text.slice(0, 300) }; }
+  if (!response.ok) throw new Error(body.error || `HTTP ${response.status}`);
+  return body;
+}
+export const m5post = (path, data) => m5api(path, { method: 'POST', body: JSON.stringify(data) });
+export const m5del = (path) => m5api(path, { method: 'DELETE' });
+
+export async function voiceApi(path, data) {
+  if (data === undefined) return m5api('/voice' + path);
+  return m5post('/voice' + path, data);
+}
+
+export async function dataUrlFrom(path) {
+  const response = await fetch(path.startsWith('/') ? path : '/' + path);
+  if (!response.ok) throw new Error(`Không tải được ${path}: HTTP ${response.status}`);
+  const blob = await response.blob();
+  return await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('Không đọc được tệp âm thanh'));
+    reader.readAsDataURL(blob);
+  });
+}
 
 export function status(text, bad = false) {
   const el = document.getElementById('shellStatus');

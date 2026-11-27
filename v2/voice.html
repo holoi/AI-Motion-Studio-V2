@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Motion-Studio V2 · Giọng đọc</title>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="m5.css">
+</head>
+<body>
+<main class="shell-main">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Milestone 5 · Voice Studio</span>
+      <h1>Giọng đọc nội bộ</h1>
+      <p>Piper CPU chạy sau V2 qua <code>/v2/api/voice/*</code>. Hai giọng Minh Quang và Ngọc Huyền, không clone giọng, không gọi API ngoài. Thời lượng thật lấy từ <code>actual_start</code>/<code>actual_end</code>.</p>
+    </div>
+    <div class="field" style="min-width:280px"><label>Dự án</label><select id="project"></select></div>
+  </div>
+  <div id="notice" class="notice" hidden></div>
+
+  <div class="panel" style="margin-bottom:16px">
+    <div class="panel-head"><h2>Trạng thái engine</h2><button id="refreshHealth" class="btn small">Kiểm tra lại</button></div>
+    <div class="panel-body"><div id="health" class="muted">Đang kiểm tra…</div></div>
+  </div>
+
+  <div class="layout-wide">
+    <section class="panel">
+      <div class="panel-head"><h2>Kịch bản &amp; tạo giọng</h2><div class="btn-row">
+        <button id="analyze" class="btn small">Phân tích nhịp đọc</button>
+        <button id="preview" class="btn small">Nghe thử</button>
+        <button id="generate" class="btn primary">Tạo giọng đọc</button>
+      </div></div>
+      <div class="panel-body">
+        <div class="m5-row" style="margin-bottom:10px">
+          <div class="field"><label>Giọng</label><select id="voice"><option value="minhquang">Minh Quang</option><option value="ngochuyen">Ngọc Huyền</option></select></div>
+          <div class="field"><label>Phong cách</label><select id="style"></select></div>
+          <div class="field"><label>Tốc độ</label><input id="speed" type="range" min="0.8" max="1.2" step="0.05" value="1"></div>
+          <div class="field" style="flex:0 0 92px"><label>Giá trị</label><output id="speedValue">1.00</output></div>
+        </div>
+        <textarea id="text" class="script-editor" spellcheck="false" placeholder="Kịch bản sẽ được nạp từ dự án…"></textarea>
+        <div id="analysis" class="notice" hidden></div>
+        <audio id="player" controls></audio>
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="panel-head"><h2>Tiến trình &amp; đính kèm</h2><span class="muted" id="taskId"></span></div>
+      <div class="panel-body">
+        <div id="progress" class="muted">Chưa có tác vụ.</div>
+        <div id="segments" class="action-list" style="margin-top:10px"></div>
+        <div id="srtBox" hidden style="margin-top:12px">
+          <div class="field-label">SRT theo thời lượng thật</div>
+          <pre id="srt" class="log-box" style="max-height:140px"></pre>
+        </div>
+        <div class="btn-row" style="margin-top:12px">
+          <button id="attach" class="btn primary" disabled>Đính kèm vào dự án</button>
+          <button id="handoff" class="btn" disabled>Handoff sang Director</button>
+        </div>
+        <div id="attachInfo" class="muted" style="margin-top:10px"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+<script type="module">
+import { shell, status, note, esc, m5api, m5post, voiceApi, VOICE, dataUrlFrom } from './shared.js';
+shell('voice.html');
+const $ = (id) => document.getElementById(id);
+const queryPid = new URLSearchParams(location.search).get('pid');
+let pid = '', task = null, timer = null, finalStatus = null, srtText = '';
+
+async function loadProjects() {
+  const data = await m5api('/projects');
+  const items = (data.projects || []).filter((p) => !p.trashed);
+  $('project').innerHTML = items.map((p) => `<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.status)}</option>`).join('');
+  if (queryPid) $('project').value = queryPid;
+  if (!$('project').value && items.length) $('project').value = items[0].id;
+}
+
+async function loadScript() {
+  if (!pid) return;
+  try {
+    const script = await m5api(`/projects/${pid}/script`);
+    if (script.text && !$('text').value.trim()) $('text').value = script.text;
+  } catch (error) { note(esc(error.message), 'warn'); }
+}
+
+async function health() {
+  try {
+    const value = await voiceApi('/tts/health');
+    const voices = Object.entries(value.voices || {}).map(([id, v]) => `${esc(id)}: ${v.ready ? 'sẵn sàng' : 'thiếu'}`).join(' · ');
+    $('health').innerHTML = `<span class="status-pill ${value.ready ? 'good' : 'bad'}">${value.ready ? 'READY' : 'DEGRADED'}</span> ${voices} · ffmpeg ${value.ffmpeg ? '✓' : '✗'} · ffprobe ${value.ffprobe ? '✓' : '✗'}`;
+    status(value.ready ? 'Voice worker sẵn sàng' : 'Voice worker chưa sẵn sàng', !value.ready);
+  } catch (error) { $('health').textContent = 'Không kết nối được voice service: ' + error.message; status('Voice ngoại tuyến', true); }
+}
+
+async function profiles() {
+  try {
+    const value = await voiceApi('/narration/profiles');
+    $('style').innerHTML = Object.keys(value.styles || {}).map((key) => `<option value="${esc(key)}">${esc((value.styles[key] || {}).label || key)}</option>`).join('');
+    $('speedValue').textContent = Number($('speed').value).toFixed(2);
+  } catch (error) { note(esc(error.message), 'warn'); }
+}
+
+function proxyUrl(path) { return VOICE + (path.startsWith('/') ? path : '/' + path); }
+
+$('speed').oninput = () => { $('speedValue').textContent = Number($('speed').value).toFixed(2); };
+$('project').onchange = async () => { pid = $('project').value; $('text').value = ''; await loadScript(); };
+
+$('preview').onclick = async () => {
+  try {
+    note('Đang tạo bản nghe thử…');
+    const result = await voiceApi('/tts/preview', {
+      text: $('text').value, voice_mode: 'low', voice_id: $('voice').value,
+      speed: Number($('speed').value), output_format: 'wav',
+    });
+    $('player').src = proxyUrl(result.audio_url);
+    note(`Nghe thử · ${result.duration}s`);
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+
+$('analyze').onclick = async () => {
+  try {
+    const result = await voiceApi('/narration/analyze', { text: $('text').value, style: $('style').value, voice_id: $('voice').value });
+    const segments = result.segments || [];
+    $('analysis').hidden = false;
+    $('analysis').innerHTML = `<b>${segments.length} đoạn</b> · nhịp dự kiến ${result.estimated_duration}s · ${esc(result.engine_limit || '')}`;
+    $('segments').innerHTML = segments.map((s) => `<div class="action-row"><div class="info"><strong>${esc(s.text.slice(0, 60))}</strong><small>${esc(s.emotion_label || s.emotion)} · tốc độ ${s.speed} · nghỉ ${s.pause_after}s · dự kiến ${s.estimated_start}s–${s.estimated_end}s</small></div></div>`).join('');
+    note('Đã phân tích. Các mốc dự kiến chỉ dùng để lập kế hoạch; số thật xuất hiện sau khi render.');
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+
+$('generate').onclick = async () => {
+  if (!pid) return note('Chọn dự án trước.', 'warn');
+  const text = $('text').value.trim();
+  if (!text) return note('Kịch bản trống.', 'warn');
+  try {
+    const analysis = await voiceApi('/narration/analyze', { text, style: $('style').value, voice_id: $('voice').value });
+    const result = await voiceApi('/tts/generate-plan', {
+      source_text: text, segments: analysis.segments || [], voice_mode: 'low',
+      voice_id: $('voice').value, output_format: 'mp3', speed: Number($('speed').value),
+    });
+    task = result.task_id;
+    $('taskId').textContent = task;
+    $('attach').disabled = true; $('handoff').disabled = true;
+    $('segments').innerHTML = ''; $('srtBox').hidden = true;
+    note(`Đã tạo tác vụ <code>${esc(task)}</code> · ${result.segments} đoạn`);
+    clearInterval(timer);
+    timer = setInterval(poll, 1500);
+    await poll();
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+
+async function poll() {
+  if (!task) return;
+  try {
+    finalStatus = await voiceApi('/tts/status/' + encodeURIComponent(task));
+    const s = finalStatus.summary || {};
+    $('progress').innerHTML = `<b>${esc(finalStatus.status)}</b> · ${finalStatus.progress || 0}% · ${s.done || 0}/${s.total || 0} đoạn · ${esc(finalStatus.error || '')}`;
+    if (finalStatus.audio_url) $('player').src = proxyUrl(finalStatus.audio_url);
+    if (finalStatus.status === 'error') { clearInterval(timer); note('Tạo giọng thất bại: ' + esc(finalStatus.error || ''), 'err'); return; }
+    if (!['done', 'partial', 'paused'].includes(finalStatus.status)) return;
+    clearInterval(timer);
+    await finish();
+  } catch (error) { clearInterval(timer); note(esc(error.message), 'err'); }
+}
+
+async function finish() {
+  const chunks = (finalStatus.chunks || []).filter((c) => c.actual_start != null && c.actual_end != null);
+  const segments = chunks.map((c, index) => ({
+    id: 'seg_' + index, index, text: c.text, start: Number(c.actual_start), end: Number(c.actual_end),
+    voiceId: c.voice_id, emotion: c.emotion,
+  }));
+  const subtitleCues = segments.map((s, index) => ({ index: index + 1, start: s.start, end: s.end, text: s.text }));
+  $('segments').innerHTML = segments.map((s) => `<div class="action-row"><div class="info"><strong>${esc(s.text.slice(0, 60))}</strong><small>${s.start.toFixed(3)}s → ${s.end.toFixed(3)}s · thời lượng thật</small></div></div>`).join('') || '<div class="muted">Không có mốc thời lượng thật.</div>';
+  try {
+    const srt = await voiceApi('/tts/srt/preview', { task_id: task, timing: 'actual' });
+    srtText = srt.content || '';
+    $('srt').textContent = srtText;
+    $('srtBox').hidden = false;
+  } catch (error) { srtText = ''; note('Không lấy được SRT thật: ' + esc(error.message), 'warn'); }
+  window.__m5Narration = {
+    source: 'V2 Voice Studio', taskId: task, voiceId: $('voice').value, style: $('style').value,
+    duration: finalStatus.duration || (segments.length ? segments[segments.length - 1].end : 0),
+    originalText: $('text').value, segments, subtitleCues,
+    timingPolicy: 'actual_start/actual_end from voice task manifest; estimated timestamps omitted',
+  };
+  $('attach').disabled = false;
+  note(`Giọng đọc sẵn sàng · ${segments.length} đoạn · ${Number(window.__m5Narration.duration).toFixed(2)}s`);
+}
+
+$('attach').onclick = async () => {
+  if (!window.__m5Narration || !finalStatus || !finalStatus.audio_url) return;
+  try {
+    note('Đang sao chép audio vào dự án…');
+    const audio = await dataUrlFrom(proxyUrl(finalStatus.audio_url));
+    const result = await m5post(`/projects/${pid}/narration`, {
+      narration: window.__m5Narration, audioMp3: audio, srtText, sourceTaskId: task,
+    });
+    $('attachInfo').innerHTML = `Đã đính kèm · ${result.result.files.map((f) => esc(f.name) + ' ' + Math.round(f.bytes / 1024) + 'KB').join(' · ')}`;
+    $('handoff').disabled = false;
+    note('Giọng đọc đã thuộc dự án; kịch bản thay đổi sau này sẽ tự đánh dấu stale.');
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+
+$('handoff').onclick = async () => {
+  try {
+    const result = await m5post(`/projects/${pid}/handoff`, {});
+    note(`Đã handoff <a href="director.html?pid=${encodeURIComponent(pid)}">${esc(result.result.id)}</a> · revision ${result.result.revision}`);
+  } catch (error) { note(esc(error.message), 'err'); }
+};
+
+$('refreshHealth').onclick = health;
+try {
+  await loadProjects();
+  pid = $('project').value;
+  await Promise.all([health(), profiles(), loadScript()]);
+  window.__m5Ready = { page: 'voice', project: pid || null, health: $('health').textContent.slice(0, 60) };
+} catch (error) { note(esc(error.message), 'err'); status('Lỗi Voice Studio', true); window.__m5Ready = { page: 'voice', error: error.message }; }
+</script>
+</body>
+</html>

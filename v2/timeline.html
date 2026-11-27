@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Motion-Studio V2 · Master Timeline</title>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="m5.css">
+</head>
+<body>
+<main class="shell-main">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Milestone 5 · Master Timeline</span>
+      <h1>Dòng thời gian tổng</h1>
+      <p>Gộp narration thật và các scene đã compile trên cùng một trục. Mọi mốc giọng đọc lấy từ <code>actual_start</code>/<code>actual_end</code> của manifest; mốc dự kiến không được dùng làm bằng chứng.</p>
+    </div>
+    <div class="field" style="min-width:280px"><label>Dự án</label><select id="project"></select></div>
+  </div>
+  <div id="notice" class="notice" hidden></div>
+
+  <div class="m5-stats" id="stats"></div>
+
+  <section class="panel" style="margin-bottom:16px">
+    <div class="panel-head"><h2>Narration · thời lượng thật</h2><div class="btn-row">
+      <button id="refresh" class="btn small">Tải lại</button>
+      <a id="scriptLink" class="btn small" href="script.html">Kịch bản</a>
+      <a id="voiceLink" class="btn small" href="voice.html">Giọng đọc</a>
+      <a id="directorLink" class="btn small" href="director.html">Director Studio</a>
+    </div></div>
+    <div class="panel-body">
+      <div id="narrationInfo" class="muted">Chưa chọn dự án.</div>
+      <div id="narrationTrack" class="segment-track" hidden></div>
+      <table class="m5-table" id="segmentTable" hidden>
+        <thead><tr><th>#</th><th>Text</th><th>Bắt đầu</th><th>Kết thúc</th><th>Nghỉ sau</th><th>Giọng</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Director scenes &amp; audio sync</h2><span class="muted" id="directorInfo"></span></div>
+    <div class="panel-body">
+      <div id="sceneTrack" class="segment-track" hidden></div>
+      <div id="directorBody" class="muted">Chưa handoff sang Director.</div>
+      <table class="m5-table" id="syncTable" hidden>
+        <thead><tr><th>Segment</th><th>Nguồn</th><th>Compile</th><th>Δ</th><th>Frame</th><th>Kết quả</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { shell, status, note, esc, api, m5api } from './shared.js';
+shell('timeline.html');
+const $ = (id) => document.getElementById(id);
+const queryPid = new URLSearchParams(location.search).get('pid');
+let current = null;
+
+const fmt = (value) => Number(value || 0).toFixed(3) + 's';
+const pct = (value, duration) => duration > 0 ? Math.max(0, Math.min(100, Number(value) / duration * 100)) : 0;
+
+async function projects() {
+  const data = await m5api('/projects');
+  const items = (data.projects || []).filter((p) => !p.trashed);
+  $('project').innerHTML = items.map((p) => `<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.status)}</option>`).join('');
+  if (queryPid) $('project').value = queryPid;
+  if (!$('project').value && items.length) $('project').value = items[0].id;
+  return items.length;
+}
+
+function renderNarration(record) {
+  const narration = record && record.narration;
+  const segments = (narration && narration.segments) || [];
+  const duration = Number((narration && narration.duration) || (segments.length ? segments[segments.length - 1].end : 0));
+  if (!segments.length) {
+    $('narrationInfo').textContent = 'Dự án này chưa có giọng đọc được đính kèm.';
+    $('narrationTrack').hidden = true; $('segmentTable').hidden = true;
+    return { duration, segments };
+  }
+  $('narrationInfo').innerHTML = `<b>${segments.length} đoạn</b> · ${fmt(duration)} · task <code>${esc(narration.taskId || record.sourceTaskId || '—')}</code>` +
+    ` · policy <span class="tag ready">${esc(narration.timingPolicy || 'actual timings')}</span>`;
+  let bars = '';
+  segments.forEach((seg, index) => {
+    const start = Number(seg.start || 0), end = Number(seg.end || 0);
+    bars += `<div class="segment-bar" style="left:${pct(start, duration)}%;width:${Math.max(.6, pct(end - start, duration))}%" title="${esc(seg.text || '')}">${index + 1}</div>`;
+    const next = segments[index + 1];
+    if (next && Number(next.start) > end) {
+      bars += `<div class="segment-bar gap" style="left:${pct(end, duration)}%;width:${pct(Number(next.start) - end, duration)}%" title="Nghỉ ${fmt(Number(next.start) - end)}"></div>`;
+    }
+  });
+  $('narrationTrack').innerHTML = bars; $('narrationTrack').hidden = false;
+  $('segmentTable').querySelector('tbody').innerHTML = segments.map((seg, index) => {
+    const next = segments[index + 1];
+    const gap = next && Number(next.start) > Number(seg.end) ? fmt(Number(next.start) - Number(seg.end)) : '—';
+    return `<tr><td>${index + 1}</td><td>${esc(seg.text || '')}</td><td>${fmt(seg.start)}</td><td>${fmt(seg.end)}</td>` +
+      `<td>${gap}</td><td>${esc(seg.voiceId || narration.voiceId || '—')}</td></tr>`;
+  }).join('');
+  $('segmentTable').hidden = false;
+  return { duration, segments };
+}
+
+async function renderDirector(pid, duration) {
+  $('directorInfo').textContent = '';
+  $('sceneTrack').hidden = true; $('syncTable').hidden = true;
+  let detail;
+  try { detail = await api('/director/project/m5_' + encodeURIComponent(pid)); }
+  catch (error) { $('directorBody').innerHTML = `Chưa handoff sang Director hoặc dự án chưa sẵn sàng: ${esc(error.message)}`; return null; }
+  const compile = detail.compile, sync = detail.sync, render = detail.render;
+  const scenes = (compile && compile.scenes) || [];
+  if (!scenes.length) {
+    $('directorBody').innerHTML = `Handoff <code>${esc(detail.id)}</code> tồn tại nhưng chưa compile scene. ` +
+      `<a href="director.html?pid=${encodeURIComponent(pid)}">Mở Director Studio →</a>`;
+    return detail;
+  }
+  $('directorBody').innerHTML = `<b>${scenes.length} scene</b> · compile <span class="status-pill ${compile.ok ? 'good' : 'bad'}">${compile.ok ? 'PASS' : 'FAIL'}</span>` +
+    ` · sync <span class="status-pill ${sync && sync.status === 'PASS' ? 'good' : 'warn'}">${esc(sync ? sync.status : '—')}</span>` +
+    ` · render <span class="status-pill ${render && render.ok ? 'good' : ''}">${render && render.ok ? 'COMPLETED' : 'PENDING'}</span>` +
+    ` · <a href="director.html?pid=${encodeURIComponent(pid)}">Mở Director Studio →</a>`;
+  const bars = scenes.map((scene, index) => {
+    const start = Number(scene.start || 0), end = Number(scene.end || 0);
+    return `<div class="segment-bar" style="left:${pct(start, duration)}%;width:${Math.max(.6, pct(end - start, duration))}%" title="${esc(scene.id)}">S${index + 1}</div>`;
+  }).join('');
+  $('sceneTrack').innerHTML = bars; $('sceneTrack').hidden = false;
+  const rows = (sync && sync.segments) || [];
+  if (rows.length) {
+    $('syncTable').querySelector('tbody').innerHTML = rows.map((row) =>
+      `<tr><td>${esc(row.segmentId)}</td><td>${esc(row.sourceStart)}</td><td>${esc(row.compiledStart)}</td>` +
+      `<td>${esc(row.deltaStart)}</td><td>${esc(row.framesStart)}</td><td>${row.pass ? 'PASS' : 'FAIL'}</td></tr>`).join('');
+    $('syncTable').hidden = false;
+  }
+  return detail;
+}
+
+async function load() {
+  const pid = $('project').value;
+  if (!pid) {
+    $('stats').innerHTML = ''; $('narrationInfo').textContent = 'Chưa có dự án.';
+    $('directorBody').textContent = 'Chưa có dự án.';
+    window.__m5Ready = { page: 'timeline', projects: 0 };
+    return;
+  }
+  current = await m5api('/projects/' + pid);
+  const narration = await m5api('/projects/' + pid + '/narration').catch(() => ({}));
+  const timeline = renderNarration(narration);
+  const director = await renderDirector(pid, timeline.duration || 1);
+  $('scriptLink').href = 'script.html?pid=' + encodeURIComponent(pid);
+  $('voiceLink').href = 'voice.html?pid=' + encodeURIComponent(pid);
+  $('directorLink').href = 'director.html?pid=' + encodeURIComponent(pid);
+  const flags = current.flags || {};
+  $('stats').innerHTML = [
+    ['Kịch bản', flags.hasScript ? 'READY' : '—'],
+    ['Giọng đọc', flags.narrationReady ? fmt(timeline.duration) : 'CHƯA'],
+    ['Scene compile', flags.compiled ? 'PASS' : '—'],
+    ['Render', flags.rendered ? 'DONE' : '—'],
+  ].map(([label, value]) => `<div class="m5-stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`).join('');
+  status(`${current.name} · ${current.status}`);
+  window.__m5Ready = { page: 'timeline', project: pid, status: current.status,
+                       segments: timeline.segments.length, directorScenes: director && director.compile ? (director.compile.scenes || []).length : 0 };
+}
+
+$('project').onchange = load;
+$('refresh').onclick = load;
+try { await projects(); await load(); }
+catch (error) { note(esc(error.message), 'err'); status('Lỗi Master Timeline', true); window.__m5Ready = { page: 'timeline', error: error.message }; }
+</script>
+</body>
+</html>

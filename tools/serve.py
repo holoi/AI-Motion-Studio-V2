@@ -16,6 +16,8 @@ Milestone 3 thêm API Scene/Background/Render job; route Milestone 2 giữ nguy�
 Chỉ nghe trên 127.0.0.1.
 """
 import base64, functools, glob, http.server, json, os, re, shutil, subprocess, sys, threading, time, urllib.parse
+import m5_voice_proxy
+import m5_projects
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -645,8 +647,138 @@ class H(http.server.SimpleHTTPRequestHandler):
             raise ValueError('payload size')
         return json.loads(self.rfile.read(length).decode('utf-8'))
 
+    def _body_bytes(self, limit=120_000_000):
+        length = int(self.headers.get('Content-Length') or 0)
+        if not 0 < length <= limit:
+            raise ValueError('payload size')
+        return self.rfile.read(length)
+
+    def _raw(self, ma, raw, media='application/octet-stream', filename=None):
+        data = bytes(raw)
+        self.send_response(ma)
+        self.send_header('Content-Type', media)
+        self.send_header('Content-Length', str(len(data)))
+        if filename:
+            safe = re.sub(r'[^A-Za-z0-9._-]', '_', filename)
+            self.send_header('Content-Disposition', 'attachment; filename="' + safe + '"')
+        self.end_headers()
+        self.wfile.write(data)
+
     def do_GET(self):
-        path = urllib.parse.urlsplit(self.path).path
+        split = urllib.parse.urlsplit(self.path)
+        path = split.path
+        if path.startswith('/v2/api/voice/'):
+            return m5_voice_proxy.handle(self, path, split.query, 'GET')
+        # ── Milestone 5 · Unified projects ──
+        if path == '/v2/api/catalog/qualification':
+            try:
+                import m5_action_catalog
+                report = m5_action_catalog.build_report()
+                return self._tra(200, {
+                    'status': 'ok', 'sourceDigest': report.get('sourceManifestDigest'),
+                    'counts': report.get('counts'), 'claims': report.get('claims'),
+                    'inconsistencies': report.get('inconsistencies'),
+                    'actions': [{'id': entry['id'], 'label': entry.get('label'),
+                                 'domain': entry.get('domain'),
+                                 'primaryQualification': entry.get('primaryQualification'),
+                                 'runtimeStepStatus': entry.get('runtimeStepStatus'),
+                                 'visualStatus': (entry.get('review') or {}).get('visualStatus')}
+                                for entry in report.get('entries', [])],
+                })
+            except (ImportError, OSError, ValueError, TypeError, KeyError) as error:
+                return self._tra(500, {'error': str(error)})
+        if path == '/v2/api/system/preflight':
+            try:
+                done = subprocess.run([sys.executable, os.path.join(GOC, 'tools', 'm5_preflight.py')],
+                                      cwd=GOC, capture_output=True, text=True,
+                                      encoding='utf-8', errors='replace', timeout=45)
+                return self._tra(200 if done.returncode == 0 else 503,
+                                 json.loads(done.stdout) if done.stdout.strip() else
+                                 {'status': 'ERROR', 'detail': done.stderr[:400]})
+            except (OSError, ValueError, subprocess.SubprocessError) as error:
+                return self._tra(500, {'error': str(error)})
+        if path == '/v2/api/system/status':
+            source = os.path.join(GOC, 'docs', 'qa', 'milestone-4-verification.json')
+            report = read_json(source, {}) or {}
+            return self._tra(200, {'status': 'ok', 'source': 'docs/qa/milestone-4-verification.json',
+                                   'statuses': report.get('statuses') or {},
+                                   'overallStatus': report.get('overallStatus')})
+        if path == '/v2/api/projects':
+            return self._tra(200, {'projects': m5_projects.list_all('trashed' in split.query),
+                                   'root': m5_projects.PROJECTS})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/script', path)
+        if m:
+            pid = m.group(1)
+            try:
+                directory = m5_projects.project_dir(pid)
+                source = os.path.join(directory, 'script', 'current.txt')
+                if not os.path.isfile(source):
+                    return self._tra(404, {'error': 'project not found'})
+                with open(source, encoding='utf-8') as handle:
+                    text = handle.read()
+                versions = m5_projects._read_json(m5_projects.versions_file(pid, directory), {}) or {}
+                return self._tra(200, {'projectId': pid, 'text': text,
+                                       'versions': versions.get('versions') or [],
+                                       'selected': versions.get('selected')})
+            except (ValueError, OSError) as error:
+                return self._tra(400, {'error': str(error)})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/narration', path)
+        if m:
+            try:
+                return self._tra(200, m5_projects.get_narration(m.group(1)))
+            except ValueError as error:
+                return self._tra(404, {'error': str(error)})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/outputs', path)
+        if m:
+            pid = m.group(1)
+            try:
+                base = m5_projects.project_dir(pid)
+                items, seen = [], set()
+
+                def add(target, source, url, label=None):
+                    target = os.path.realpath(target)
+                    if target in seen or os.path.islink(target) or not os.path.isfile(target):
+                        return
+                    size = os.path.getsize(target)
+                    if size == 0:
+                        return
+                    seen.add(target)
+                    items.append({'path': os.path.relpath(target, GOC).replace(os.sep, '/'),
+                                  'bytes': size, 'url': url, 'source': source,
+                                  'label': label or os.path.basename(target)})
+
+                for folder in ('render', 'output'):
+                    root = os.path.join(base, folder)
+                    for current, dirs, files in os.walk(root):
+                        dirs[:] = [name for name in dirs if not name.startswith('.')]
+                        for name in sorted(files):
+                            target = os.path.join(current, name)
+                            rel = os.path.relpath(target, base).replace(os.sep, '/')
+                            add(target, 'Project', '/v2/projects/' + pid + '/' + rel)
+                legacy = 'm5_' + pid
+                add(os.path.join(V2_OUTPUT, legacy + '-director.mp4'), 'Director Render',
+                    '/v2/output/' + legacy + '-director.mp4', 'Video đã render')
+                for name in ('render.json', 'render.log'):
+                    target = os.path.join(m5_projects.DIRECTOR_PROJECTS, legacy, name)
+                    add(target, 'Director Report',
+                        '/v2/data/director/projects/' + legacy + '/' + name)
+                items.sort(key=lambda item: (item['source'], item['path']))
+                return self._tra(200, {'projectId': pid, 'outputs': items})
+            except (ValueError, OSError) as error:
+                return self._tra(400, {'error': str(error)})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/package', path)
+        if m:
+            pid = m.group(1)
+            try:
+                return self._raw(200, m5_projects.export_package(pid), 'application/zip', pid + '.zip')
+            except ValueError as error:
+                return self._tra(400, {'error': str(error)})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})', path)
+        if m:
+            try:
+                return self._tra(200, m5_projects.get(m.group(1)))
+            except ValueError as error:
+                return self._tra(404, {'error': str(error)})
         if path == '/api/v2/health':
             return self._tra(200, {'status': 'ok', 'characters': len(glob.glob(os.path.join(V2_DATA, '*.json'))),
                                    'trash': len(glob.glob(os.path.join(V2_TRASH, '*.json'))), 'upstream': 'f7f3512'})
@@ -910,7 +1042,118 @@ class H(http.server.SimpleHTTPRequestHandler):
         return self._tra(201, {'status': 'ok', 'item': item})
 
     def do_POST(self):
-        path = urllib.parse.urlsplit(self.path).path
+        split = urllib.parse.urlsplit(self.path)
+        path = split.path
+        if path.startswith('/v2/api/voice/'):
+            return m5_voice_proxy.handle(self, path, split.query, 'POST')
+        # ── Milestone 5 · Unified projects ──
+        if path == '/v2/api/projects/package/import':
+            try:
+                raw = self._body_bytes()
+                project = m5_projects.import_package(raw)
+            except (ValueError, OSError) as error:
+                return self._tra(400, {'error': str(error)})
+            return self._tra(201, {'status': 'ok', 'project': project})
+        if path == '/v2/api/projects':
+            try:
+                payload = self._body()
+            except (ValueError, UnicodeDecodeError) as error:
+                return self._tra(400, {'error': str(error)})
+            if not isinstance(payload, dict):
+                return self._tra(400, {'error': 'JSON object required'})
+            try:
+                project = m5_projects.create(payload.get('name', ''), payload.get('script') or '')
+            except (ValueError, TypeError) as error:
+                return self._tra(400, {'error': str(error)})
+            return self._tra(201, {'status': 'ok', 'project': project})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/(rename|duplicate)', path)
+        if m:
+            pid, action = m.group(1), m.group(2)
+            try:
+                payload = self._body()
+            except (ValueError, UnicodeDecodeError) as error:
+                return self._tra(400, {'error': str(error)})
+            if not isinstance(payload, dict):
+                return self._tra(400, {'error': 'JSON object required'})
+            try:
+                project = (m5_projects.rename(pid, payload.get('name', '')) if action == 'rename'
+                           else m5_projects.duplicate(pid, payload.get('name') or None))
+            except (ValueError, TypeError) as error:
+                return self._tra(400, {'error': str(error)})
+            return self._tra(201 if action == 'duplicate' else 200,
+                             {'status': 'ok', 'project': project})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/(trash|restore|handoff)', path)
+        if m:
+            pid, action = m.group(1), m.group(2)
+            try:
+                result = (m5_projects.trash(pid) if action == 'trash' else
+                          m5_projects.restore(pid) if action == 'restore' else
+                          m5_projects.handoff_to_director(pid))
+            except ValueError as error:
+                return self._tra(400, {'error': str(error)})
+            return self._tra(200, {'status': 'ok', 'result': result})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/script/select', path)
+        if m:
+            try:
+                payload = self._body()
+            except (ValueError, UnicodeDecodeError) as error:
+                return self._tra(400, {'error': str(error)})
+            if not isinstance(payload, dict):
+                return self._tra(400, {'error': 'JSON object required'})
+            try:
+                version = m5_projects.select_version(m.group(1), payload.get('versionId', ''))
+            except (ValueError, TypeError) as error:
+                return self._tra(400, {'error': str(error)})
+            return self._tra(200, {'status': 'ok', 'version': version})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/script', path)
+        if m:
+            try:
+                payload = self._body(6_000_000)
+            except (ValueError, UnicodeDecodeError) as error:
+                return self._tra(400, {'error': str(error)})
+            if not isinstance(payload, dict):
+                return self._tra(400, {'error': 'JSON object required'})
+            try:
+                version = m5_projects.save_script(m.group(1), payload.get('text', ''), payload.get('note') or '')
+            except (ValueError, TypeError) as error:
+                return self._tra(400, {'error': str(error)})
+            return self._tra(200, {'status': 'ok', 'version': version})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/narration', path)
+        if m:
+            try:
+                payload = self._body(120_000_000)
+            except (ValueError, UnicodeDecodeError) as error:
+                return self._tra(400, {'error': str(error)})
+            if not isinstance(payload, dict) or not isinstance(payload.get('narration'), dict):
+                return self._tra(400, {'error': 'narration must be a JSON object'})
+            try:
+                result = m5_projects.attach_narration(
+                    m.group(1), payload['narration'],
+                    audio_wav=payload.get('audioWav'), audio_mp3=payload.get('audioMp3'),
+                    srt_text=payload.get('srtText'), source_task_id=payload.get('sourceTaskId'))
+            except (ValueError, TypeError) as error:
+                return self._tra(400, {'error': str(error)})
+            return self._tra(200, {'status': 'ok', 'result': result})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/import', path)
+        if m:
+            try:
+                payload = self._body(120_000_000)
+            except (ValueError, UnicodeDecodeError) as error:
+                return self._tra(400, {'error': str(error)})
+            if not isinstance(payload, dict):
+                return self._tra(400, {'error': 'JSON object required'})
+            value = payload.get('data')
+            try:
+                if not isinstance(value, str):
+                    raise ValueError('data: base64 data URL required')
+                header, separator, encoded = value.strip().partition(',')
+                if not separator or ';base64' not in header:
+                    raise ValueError('data: base64 data URL required')
+                raw = base64.b64decode(''.join(encoded.split()), validate=True)
+                item = m5_projects.import_audio(m.group(1), payload.get('filename', ''), raw)
+            except (ValueError, TypeError, base64.binascii.Error) as error:
+                return self._tra(400, {'error': str(error)})
+            return self._tra(201, {'status': 'ok', 'item': item})
         # ── Milestone 4 · Director Studio ──
         if path == '/api/v2/director/projects':
             try:
@@ -1017,6 +1260,12 @@ class H(http.server.SimpleHTTPRequestHandler):
                 return self._tra(500, {'error': 'saved but rebuild failed: ' + error})
         self._tra(200, {'status': 'ok', 'file': f'configs/{ident}.json'})
 
+    def do_PATCH(self):
+        split = urllib.parse.urlsplit(self.path)
+        if split.path.startswith('/v2/api/voice/'):
+            return m5_voice_proxy.handle(self, split.path, split.query, 'PATCH')
+        return self._tra(404, {'error': 'not found'})
+
     def do_PUT(self):
         m = re.fullmatch(r'/api/v2/characters/([a-z][a-z0-9_]{0,63})', urllib.parse.urlsplit(self.path).path)
         if not m:
@@ -1024,7 +1273,19 @@ class H(http.server.SimpleHTTPRequestHandler):
         return self._update(m.group(1))
 
     def do_DELETE(self):
-        m = re.fullmatch(r'/api/v2/characters/([a-z][a-z0-9_]{0,63})', urllib.parse.urlsplit(self.path).path)
+        split = urllib.parse.urlsplit(self.path)
+        if split.path.startswith('/v2/api/voice/'):
+            return m5_voice_proxy.handle(self, split.path, split.query, 'DELETE')
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})', split.path)
+        if m:
+            if 'confirm=1' not in split.query:
+                return self._tra(400, {'error': 'confirm=1 is required for permanent deletion'})
+            try:
+                result = m5_projects.delete_permanent(m.group(1), confirm=True)
+            except ValueError as error:
+                return self._tra(400, {'error': str(error)})
+            return self._tra(200, {'status': 'ok', 'result': result})
+        m = re.fullmatch(r'/api/v2/characters/([a-z][a-z0-9_]{0,63})', split.path)
         if not m:
             return self._tra(404, {'error': 'not found'})
         ident = m.group(1)
