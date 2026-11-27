@@ -1,0 +1,342 @@
+{
+  "generatedAt": "2026-11-27T14:52:22+00:00",
+  "pilot": {
+    "id": "p877be90ae19",
+    "directorId": "m5_p877be90ae19",
+    "name": "Cuộc gọi về cho mẹ",
+    "taskId": "206883da9a6a",
+    "voice": "minhquang",
+    "style": "cham_rai",
+    "duration": 45.98,
+    "segments": 10,
+    "scenes": 8
+  },
+  "versions": {
+    "compile": "m4-compile/3",
+    "render": "m4-render/2",
+    "context": "m4-context/1",
+    "schema": "m4-director/1",
+    "adapter": "m4-adapter/2",
+    "runtime": "0.81.0",
+    "hyperframes": "0.9.52",
+    "ffmpeg": "9.0.2-full_build-www.gyan.dev"
+  },
+  "fingerprint": "d489fd0a617561f543605c51d48d548ff3ecb5f6e662b2580fa6ead71deb0d3b",
+  "statuses": {
+    "ROOT_CAUSE_STATUS": "CONFIRMED",
+    "VALIDATION_STATUS": "PASS",
+    "COMPILE_STATUS": "PASS",
+    "COMPILE_UI_FEEDBACK_STATUS": "PASS",
+    "MASTER_PREVIEW_STATUS": "PASS",
+    "RENDER_UI_FEEDBACK_STATUS": "PASS",
+    "AUDIO_SYNC_STATUS": "PASS",
+    "SUBTITLE_SYNC_STATUS": "PASS",
+    "RENDER_STATUS": "PASS",
+    "CHATGPT_WEB_PILOT_STATUS": "PASS",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER",
+    "REAL_SHORT_VIDEO_STATUS": "USER_INPUT_REQUIRED",
+    "REAL_LONG_VIDEO_STATUS": "BLOCKED_ON_SHORT_ACCEPTANCE"
+  },
+  "rootCause": {
+    "status": "CONFIRMED",
+    "repro": "docs/qa/m5-1-compile-repro.json",
+    "summary": "Compile POST was long-running and synchronous while compilePlan() set no loading state before awaiting it; the UI remained silent until the request returned.",
+    "secondary": "The imported narration points every audioRef at the full final.mp3, so the first compiler copied the whole 45.98s file for each segment."
+  },
+  "fix": {
+    "summary": "Added an async compile-job API with persisted progress/log/cancel/timeout; wired real UI progress, Retry and Vietnamese error details; trimmed per-segment compile audio without editing narration; derived declared gaps from source timestamps; and used the runtime's existing stepGap=0 option so the 0.58s same-rig narration gap is reachable.",
+    "changedFiles": [
+      "tools/v2_director.py",
+      "tools/serve.py",
+      "tools/scene.py",
+      "tools/v2_scene_build.py",
+      "v2/director.html",
+      "v2/timeline.html",
+      "v2/render.html",
+      "tools/m5_1_compile_repro.py",
+      "tools/m5_1_compile_hotfix_e2e.py",
+      "tools/m5_1_mp4_verify.py"
+    ],
+    "notChanged": [
+      "Director plan JSON",
+      "narration.json",
+      "AI Context",
+      "timestamps",
+      "runtime",
+      "rig",
+      "TTS",
+      "HyperFrames",
+      "TaoGiongDoc",
+      "validator tolerance"
+    ]
+  },
+  "artifacts": {
+    "uiEvidence": "docs/qa/m5-1-compile-hotfix/m5-1-compile-hotfix-ui.json",
+    "mp4Verification": "docs/qa/m5-1-compile-hotfix/m5-1-mp4-verification.json",
+    "contactSheet": "docs/qa/m5-1-compile-hotfix/contact-sheet.png",
+    "mp4": "v2/output/m5_p877be90ae19-director.mp4",
+    "mp4Bytes": 6456446,
+    "compile": {
+      "ok": true,
+      "scenes": 8,
+      "duration": 45.98
+    },
+    "sync": {
+      "status": "PASS",
+      "problems": []
+    },
+    "render": {
+      "ok": true,
+      "verify": {
+        "ok": true,
+        "duration": 45.998047,
+        "expected": 45.98,
+        "videoDuration": "45.998047",
+        "videoFrames": 1380,
+        "fps": "30/1",
+        "width": 1080,
+        "height": 1920,
+        "videoCodec": "h264",
+        "audioCodec": "aac",
+        "sampleRate": "44100",
+        "channels": 1,
+        "bytes": 6456446,
+        "path": "v2/output/m5_p877be90ae19-director.mp4",
+        "audioSha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5"
+      },
+      "timeline": {
+        "frameSeconds": 0.03333333333333333,
+        "status": "PASS",
+        "scenes": [
+          {
+            "id": "s1",
+            "compiledStart": 0.0,
+            "renderStart": 0.0,
+            "frame": 0,
+            "delta": 0.0,
+            "pass": true
+          },
+          {
+            "id": "s2",
+            "compiledStart": 7.634,
+            "renderStart": 7.633333,
+            "frame": 229,
+            "delta": -0.000667,
+            "pass": true
+          },
+          {
+            "id": "s3",
+            "compiledStart": 11.422,
+            "renderStart": 11.433333,
+            "frame": 343,
+            "delta": 0.011333,
+            "pass": true
+          },
+          {
+            "id": "s4",
+            "compiledStart": 17.047,
+            "renderStart": 17.066667,
+            "frame": 512,
+            "delta": 0.019667,
+            "pass": true
+          },
+          {
+            "id": "s5",
+            "compiledStart": 21.601,
+            "renderStart": 21.633333,
+            "frame": 649,
+            "delta": 0.032333,
+            "pass": true
+          },
+          {
+            "id": "s6",
+            "compiledStart": 29.483,
+            "renderStart": 29.5,
+            "frame": 885,
+            "delta": 0.017,
+            "pass": true
+          },
+          {
+            "id": "s7",
+            "compiledStart": 37.364,
+            "renderStart": 37.366667,
+            "frame": 1121,
+            "delta": 0.002667,
+            "pass": true
+          },
+          {
+            "id": "s8",
+            "compiledStart": 42.057,
+            "renderStart": 42.066667,
+            "frame": 1262,
+            "delta": 0.009667,
+            "pass": true
+          }
+        ],
+        "gaps": [],
+        "videoFrames": 1380,
+        "videoDuration": 46.0,
+        "narrationDuration": 45.98
+      }
+    },
+    "files": [
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/backend-studio.log",
+        "bytes": 154
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/compile-before-hotfix.json",
+        "bytes": 29777
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/compile-job-mc167261f8de10.log",
+        "bytes": 1534
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/compile-job-mc9083bd071dc2.log",
+        "bytes": 1457
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/compile-job-mcaf600f50ef5d.log",
+        "bytes": 1457
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/console.log",
+        "bytes": 3
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/contact-sheet.png",
+        "bytes": 216711
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/m5-1-compile-hotfix-ui.json",
+        "bytes": 367803
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/m5-1-mp4-verification.json",
+        "bytes": 19168
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/network.log",
+        "bytes": 163131
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/render-job.log",
+        "bytes": 158484
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/thumb_01.png",
+        "bytes": 28493
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/thumb_02.png",
+        "bytes": 32099
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/thumb_03.png",
+        "bytes": 24018
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/thumb_04.png",
+        "bytes": 27276
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/thumb_05.png",
+        "bytes": 22282
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/thumb_06.png",
+        "bytes": 27765
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/thumb_07.png",
+        "bytes": 27764
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/thumb_08.png",
+        "bytes": 30069
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/screenshots/01-director-validate-ok.png",
+        "bytes": 94665
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/screenshots/02-director-compile-running.png",
+        "bytes": 97641
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/screenshots/03-director-compile-done.png",
+        "bytes": 104304
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/screenshots/04-master-preview-s1.png",
+        "bytes": 104044
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/screenshots/05-master-preview-s3-subtitle.png",
+        "bytes": 104044
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/screenshots/06-render-running.png",
+        "bytes": 98578
+      },
+      {
+        "path": "docs/qa/m5-1-compile-hotfix/screenshots/07-render-mp4-result.png",
+        "bytes": 123276
+      }
+    ]
+  },
+  "hashes": {
+    "downloadedDirectorPlan": "C72C2B4246917F8B376A8584EA55497CFFA73DE0FD97263189CEFEB86DC56B5C",
+    "savedPlan": "e30e8e92f0118eac82b87e5f2d7bc66b229b7b5927fbde52175af65d624ce137",
+    "scriptBaseline": "20174eef865fa0f5938df32d8a7a93b4e64578ef95a605eb3f4634666823bde7",
+    "wavBaseline": "3e12bdc7c8d6747aae2a18ae0c88f6d51d5f6f87578f90b5801915fa8586407b",
+    "mp3Baseline": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5",
+    "srtBaseline": "cb2ef20401d417f460d5aa6dca3aecd9b2032831d9b49d91861a36b36ddce04f",
+    "contextHash": "4c5e8df2e6f8537b3ff6332ebd7630627788b3b67cdf195b5cce39672c5d9734",
+    "instructionsHash": "9873b8004866d34e93538ed42dd80e5f42c6563ea7eb6f2016c272d9cb64a52b",
+    "mp4": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74"
+  },
+  "git": {
+    "head": "872a59590982477b1ae2b95010d259500fcefecb",
+    "pushed": false,
+    "statusPorcelain": [
+      "?? docs/M5_1_COMPILE_HOTFIX_REPORT.md",
+      "?? docs/qa/m5-1-compile-hotfix.json",
+      "?? v2/render/director/m5_p877be90ae19/",
+      "?? v2/scenes/audio/m4_m5_p877be90ae19_seg_0.mp3",
+      "?? v2/scenes/audio/m4_m5_p877be90ae19_seg_1.mp3",
+      "?? v2/scenes/audio/m4_m5_p877be90ae19_seg_2.mp3",
+      "?? v2/scenes/audio/m4_m5_p877be90ae19_seg_3.mp3",
+      "?? v2/scenes/audio/m4_m5_p877be90ae19_seg_4.mp3",
+      "?? v2/scenes/audio/m4_m5_p877be90ae19_seg_5.mp3",
+      "?? v2/scenes/audio/m4_m5_p877be90ae19_seg_6.mp3",
+      "?? v2/scenes/audio/m4_m5_p877be90ae19_seg_7.mp3",
+      "?? v2/scenes/audio/m4_m5_p877be90ae19_seg_8.mp3",
+      "?? v2/scenes/audio/m4_m5_p877be90ae19_seg_9.mp3",
+      "?? v2/scenes/m4_m5_p877be90ae19_s1.json",
+      "?? v2/scenes/m4_m5_p877be90ae19_s1/",
+      "?? v2/scenes/m4_m5_p877be90ae19_s2.json",
+      "?? v2/scenes/m4_m5_p877be90ae19_s2/",
+      "?? v2/scenes/m4_m5_p877be90ae19_s3.json",
+      "?? v2/scenes/m4_m5_p877be90ae19_s3/",
+      "?? v2/scenes/m4_m5_p877be90ae19_s4.json",
+      "?? v2/scenes/m4_m5_p877be90ae19_s4/",
+      "?? v2/scenes/m4_m5_p877be90ae19_s5.json",
+      "?? v2/scenes/m4_m5_p877be90ae19_s5/",
+      "?? v2/scenes/m4_m5_p877be90ae19_s6.json",
+      "?? v2/scenes/m4_m5_p877be90ae19_s6/",
+      "?? v2/scenes/m4_m5_p877be90ae19_s7.json",
+      "?? v2/scenes/m4_m5_p877be90ae19_s7/",
+      "?? v2/scenes/m4_m5_p877be90ae19_s8.json",
+      "?? v2/scenes/m4_m5_p877be90ae19_s8/"
+    ]
+  },
+  "scope": {
+    "milestone6": false,
+    "v3": false,
+    "visualApprovedByAgent": false,
+    "userApprovedByAgent": false
+  }
+}
