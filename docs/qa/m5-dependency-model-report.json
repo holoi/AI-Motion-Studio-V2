@@ -1,0 +1,511 @@
+{
+  "report": "m5-dependency-model-report",
+  "status": "PASS",
+  "generated_at_utc": "2026-11-27T05:57:13+00:00",
+  "method": {
+    "offline_only": true,
+    "network_used": false,
+    "python_executed_from_voice_venv": false,
+    "evidence": [
+      "modules/voice/.venv/pyvenv.cfg",
+      "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA",
+      "modules/voice/requirements.txt",
+      "shutil.which for ffmpeg/ffprobe (PATH lookup only)"
+    ],
+    "files_modified": [
+      "docs/qa/m5-dependency-model-report.json"
+    ]
+  },
+  "voice_venv": {
+    "path": "modules/voice/.venv",
+    "created_locally_under_V2": true,
+    "python_version": "3.12.10",
+    "home": "C:\\Users\\hophu\\AppData\\Local\\Programs\\Python\\Python312",
+    "creation_command": "D:\\AI-Motion-Studio-V2\\.venv\\Scripts\\python.exe -m venv D:\\AI-Motion-Studio-V2\\modules\\voice\\.venv",
+    "contains_TaoGiongDoc_reference": false
+  },
+  "installed_distributions": {
+    "count": 44,
+    "items": [
+      {
+        "name": "aiofiles",
+        "version": "25.1.0",
+        "dist_info": "aiofiles-25.1.0.dist-info"
+      },
+      {
+        "name": "aiohappyeyeballs",
+        "version": "2.7.1",
+        "dist_info": "aiohappyeyeballs-2.7.1.dist-info"
+      },
+      {
+        "name": "aiohttp",
+        "version": "3.14.5",
+        "dist_info": "aiohttp-3.14.5.dist-info"
+      },
+      {
+        "name": "aiosignal",
+        "version": "1.4.0",
+        "dist_info": "aiosignal-1.4.0.dist-info"
+      },
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7",
+        "dist_info": "annotated_doc-0.0.7.dist-info"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "dist_info": "annotated_types-0.8.0.dist-info"
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0",
+        "dist_info": "anyio-4.16.0.dist-info"
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0",
+        "dist_info": "attrs-26.1.0.dist-info"
+      },
+      {
+        "name": "click",
+        "version": "8.5.1",
+        "dist_info": "click-8.5.1.dist-info"
+      },
+      {
+        "name": "colorama",
+        "version": "0.4.6",
+        "dist_info": "colorama-0.4.6.dist-info"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.163.1",
+        "dist_info": "fastapi-0.163.1.dist-info"
+      },
+      {
+        "name": "filelock",
+        "version": "4.3.1",
+        "dist_info": "filelock-4.3.1.dist-info"
+      },
+      {
+        "name": "flatbuffers",
+        "version": "25.12.19",
+        "dist_info": "flatbuffers-25.12.19.dist-info"
+      },
+      {
+        "name": "frozenlist",
+        "version": "1.8.0",
+        "dist_info": "frozenlist-1.8.0.dist-info"
+      },
+      {
+        "name": "fsspec",
+        "version": "2026.9.0",
+        "dist_info": "fsspec-2026.9.0.dist-info"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0",
+        "dist_info": "h11-0.16.0.dist-info"
+      },
+      {
+        "name": "hf-xet",
+        "version": "1.8.0",
+        "dist_info": "hf_xet-1.8.0.dist-info"
+      },
+      {
+        "name": "httpcore2",
+        "version": "2.16.2",
+        "dist_info": "httpcore2-2.16.2.dist-info"
+      },
+      {
+        "name": "httpx2",
+        "version": "2.16.2",
+        "dist_info": "httpx2-2.16.2.dist-info"
+      },
+      {
+        "name": "huggingface-hub",
+        "version": "2.5.0",
+        "dist_info": "huggingface_hub-2.5.0.dist-info"
+      },
+      {
+        "name": "idna",
+        "version": "3.20",
+        "dist_info": "idna-3.20.dist-info"
+      },
+      {
+        "name": "multidict",
+        "version": "7.2.1",
+        "dist_info": "multidict-7.2.1.dist-info"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5",
+        "dist_info": "numpy-2.5.5.dist-info"
+      },
+      {
+        "name": "onnxruntime",
+        "version": "1.32.0",
+        "dist_info": "onnxruntime-1.32.0.dist-info"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.45.2",
+        "dist_info": "opentelemetry_api-1.45.2.dist-info"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "dist_info": "packaging-26.4.dist-info"
+      },
+      {
+        "name": "pathvalidate",
+        "version": "3.3.1",
+        "dist_info": "pathvalidate-3.3.1.dist-info"
+      },
+      {
+        "name": "pip",
+        "version": "25.0.1",
+        "dist_info": "pip-25.0.1.dist-info"
+      },
+      {
+        "name": "piper-tts",
+        "version": "1.8.0",
+        "dist_info": "piper_tts-1.8.0.dist-info"
+      },
+      {
+        "name": "propcache",
+        "version": "0.5.4",
+        "dist_info": "propcache-0.5.4.dist-info"
+      },
+      {
+        "name": "protobuf",
+        "version": "7.36.2",
+        "dist_info": "protobuf-7.36.2.dist-info"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4",
+        "dist_info": "pydantic-2.14.4.dist-info"
+      },
+      {
+        "name": "pydantic-core",
+        "version": "2.50.5",
+        "dist_info": "pydantic_core-2.50.5.dist-info"
+      },
+      {
+        "name": "pydub",
+        "version": "0.25.1",
+        "dist_info": "pydub-0.25.1.dist-info"
+      },
+      {
+        "name": "python-multipart",
+        "version": "0.0.34",
+        "dist_info": "python_multipart-0.0.34.dist-info"
+      },
+      {
+        "name": "pyyaml",
+        "version": "6.0.4",
+        "dist_info": "pyyaml-6.0.4.dist-info"
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0",
+        "dist_info": "starlette-1.10.0.dist-info"
+      },
+      {
+        "name": "tqdm",
+        "version": "4.70.1",
+        "dist_info": "tqdm-4.70.1.dist-info"
+      },
+      {
+        "name": "truststore",
+        "version": "0.10.5",
+        "dist_info": "truststore-0.10.5.dist-info"
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "dist_info": "typing_extensions-4.16.0.dist-info"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5",
+        "dist_info": "typing_inspection-0.4.5.dist-info"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.54.0",
+        "dist_info": "uvicorn-0.54.0.dist-info"
+      },
+      {
+        "name": "vietnormalizer",
+        "version": "0.2.3",
+        "dist_info": "vietnormalizer-0.2.3.dist-info"
+      },
+      {
+        "name": "yarl",
+        "version": "1.25.1",
+        "dist_info": "yarl-1.25.1.dist-info"
+      }
+    ]
+  },
+  "dependency_count": {
+    "installed_distribution_count": 44,
+    "key_packages_checked": 14,
+    "key_packages_found": 12,
+    "core_packages_required": 12,
+    "core_packages_found": 12
+  },
+  "key_packages": [
+    {
+      "name": "fastapi",
+      "present": true,
+      "version": "0.163.1",
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "uvicorn",
+      "present": true,
+      "version": "0.54.0",
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "pydantic",
+      "present": true,
+      "version": "2.14.4",
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "pydub",
+      "present": true,
+      "version": "0.25.1",
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "python-multipart",
+      "present": true,
+      "version": "0.0.34",
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "onnxruntime",
+      "present": true,
+      "version": "1.32.0",
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "numpy",
+      "present": true,
+      "version": "2.5.5",
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "scipy",
+      "present": false,
+      "version": null,
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "piper-tts",
+      "present": true,
+      "version": "1.8.0",
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "aiohttp",
+      "present": true,
+      "version": "3.14.5",
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "aiofiles",
+      "present": true,
+      "version": "25.1.0",
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "huggingface-hub",
+      "present": true,
+      "version": "2.5.0",
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "vietnormalizer",
+      "present": true,
+      "version": "0.2.3",
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    },
+    {
+      "name": "ffmpeg-python",
+      "present": false,
+      "version": null,
+      "evidence": "modules/voice/.venv/Lib/site-packages/*.dist-info/METADATA"
+    }
+  ],
+  "requirements_in_voice": {
+    "count": 12,
+    "items": [
+      {
+        "specifier": "fastapi==0.163.1",
+        "name": "fastapi"
+      },
+      {
+        "specifier": "uvicorn==0.54.0",
+        "name": "uvicorn"
+      },
+      {
+        "specifier": "pydantic>=2.0",
+        "name": "pydantic"
+      },
+      {
+        "specifier": "pydub==0.25.1",
+        "name": "pydub"
+      },
+      {
+        "specifier": "python-multipart>=0.0.6",
+        "name": "python-multipart"
+      },
+      {
+        "specifier": "onnxruntime==1.32.0",
+        "name": "onnxruntime"
+      },
+      {
+        "specifier": "numpy==2.5.5",
+        "name": "numpy"
+      },
+      {
+        "specifier": "vietnormalizer==0.2.3",
+        "name": "vietnormalizer"
+      },
+      {
+        "specifier": "piper-tts==1.8.0",
+        "name": "piper-tts"
+      },
+      {
+        "specifier": "aiohttp>=3.9.0",
+        "name": "aiohttp"
+      },
+      {
+        "specifier": "aiofiles>=23.0.0",
+        "name": "aiofiles"
+      },
+      {
+        "specifier": "huggingface-hub>=0.20.0",
+        "name": "huggingface-hub"
+      }
+    ]
+  },
+  "source_requirements_documented": {
+    "count": 16,
+    "items": [
+      {
+        "specifier": "fastapi>=0.100.0",
+        "name": "fastapi"
+      },
+      {
+        "specifier": "uvicorn>=0.20.0",
+        "name": "uvicorn"
+      },
+      {
+        "specifier": "pydub>=0.25.0",
+        "name": "pydub"
+      },
+      {
+        "specifier": "python-multipart>=0.0.6",
+        "name": "python-multipart"
+      },
+      {
+        "specifier": "onnxruntime>=1.15.0",
+        "name": "onnxruntime"
+      },
+      {
+        "specifier": "numpy>=1.24.0",
+        "name": "numpy"
+      },
+      {
+        "specifier": "vietnormalizer>=0.1.0",
+        "name": "vietnormalizer"
+      },
+      {
+        "specifier": "piper-tts>=1.0.0",
+        "name": "piper-tts"
+      },
+      {
+        "specifier": "aiohttp>=3.9.0",
+        "name": "aiohttp"
+      },
+      {
+        "specifier": "aiofiles>=23.0.0",
+        "name": "aiofiles"
+      },
+      {
+        "specifier": "huggingface-hub>=0.20.0",
+        "name": "huggingface-hub"
+      },
+      {
+        "specifier": "vieneu>=3.4.0",
+        "name": "vieneu"
+      },
+      {
+        "specifier": "soundfile>=0.12.0",
+        "name": "soundfile"
+      },
+      {
+        "specifier": "tokenizers",
+        "name": "tokenizers"
+      },
+      {
+        "specifier": "safetensors",
+        "name": "safetensors"
+      },
+      {
+        "specifier": "playwright>=1.50.0",
+        "name": "playwright"
+      }
+    ]
+  },
+  "ffmpeg_and_ffprobe": {
+    "python_wrapper_checked": "ffmpeg-python",
+    "python_wrapper_installed": false,
+    "ffmpeg_on_PATH": "C:\\Users\\hophu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+    "ffprobe_on_PATH": "C:\\Users\\hophu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffprobe.EXE",
+    "V2_FFMPEG_DIR": null,
+    "copied_binary_path": null,
+    "note": "Resolved via PATH/V2_FFMPEG_DIR or V2-local tools; no TaoGiongDoc binary copied."
+  },
+  "runtime_dependency_on_TaoGiongDoc": {
+    "value": false,
+    "evidence": [
+      "Local .venv contains packages installed under modules/voice.",
+      "No package METADATA points at D:\\TaoGiongDoc.",
+      "requirements.txt mirrors versions but is resolved from public package names.",
+      "Models are local; ffmpeg is resolved from PATH/env, not from the source project."
+    ]
+  },
+  "notes": [
+    "scipy is not installed in the voice .venv and is not listed in voice requirements.",
+    "No Python ffmpeg wrapper is installed; ffmpeg/ffprobe binaries are resolved at runtime."
+  ],
+  "checks": {
+    "local_venv_present": {
+      "status": "PASS"
+    },
+    "python_version_obtained_offline": {
+      "status": "PASS",
+      "version": "3.12.10"
+    },
+    "core_packages_present": {
+      "status": "PASS",
+      "missing": []
+    },
+    "ffmpeg_resolution": {
+      "status": "PASS",
+      "on_PATH": true,
+      "V2_FFMPEG_DIR_set": false,
+      "copied_binary": false
+    },
+    "no_TaoGiongDoc_runtime_dependency": {
+      "status": "PASS"
+    }
+  }
+}

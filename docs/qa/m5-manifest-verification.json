@@ -1,0 +1,334 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-11-27T05:57:21+00:00",
+  "preservedEntries": 55,
+  "preserved": [
+    {
+      "name": "character-action-contact-sheet.png",
+      "pass": true
+    },
+    {
+      "name": "character-action-preview.mp4",
+      "pass": true
+    },
+    {
+      "name": "character-builder-ui.png",
+      "pass": true
+    },
+    {
+      "name": "character-customization.png",
+      "pass": true
+    },
+    {
+      "name": "character-gallery.png",
+      "pass": true
+    },
+    {
+      "name": "customize-errors.txt",
+      "pass": true
+    },
+    {
+      "name": "gallery-errors.txt",
+      "pass": true
+    },
+    {
+      "name": "m2-action-contact-sheet.png",
+      "pass": true
+    },
+    {
+      "name": "m2-body-proportions.png",
+      "pass": true
+    },
+    {
+      "name": "m2-character-action-test.mp4",
+      "pass": true
+    },
+    {
+      "name": "m2-character-builder.png",
+      "pass": true
+    },
+    {
+      "name": "m2-character-library.png",
+      "pass": true
+    },
+    {
+      "name": "m2-family-gallery.png",
+      "pass": true
+    },
+    {
+      "name": "m2-family-scene-test.mp4",
+      "pass": true
+    },
+    {
+      "name": "studio-errors.txt",
+      "pass": true
+    },
+    {
+      "name": "v2-baseline.mp4",
+      "pass": true
+    },
+    {
+      "name": "v2-character-gallery.png",
+      "pass": true
+    },
+    {
+      "name": "v2-character-studio.png",
+      "pass": true
+    },
+    {
+      "name": "v2-home.png",
+      "pass": true
+    },
+    {
+      "name": "v2-scene-json-test.mp4",
+      "pass": true
+    },
+    {
+      "name": "m3-action-studio.png",
+      "pass": true
+    },
+    {
+      "name": "m3-background-library.png",
+      "pass": true
+    },
+    {
+      "name": "m3-family-story.mp4",
+      "pass": true
+    },
+    {
+      "name": "m3-family-story.scene.json",
+      "pass": true
+    },
+    {
+      "name": "m3-prop-library.png",
+      "pass": true
+    },
+    {
+      "name": "m3-scene-studio.png",
+      "pass": true
+    },
+    {
+      "name": "m3-story-contact-sheet.png",
+      "pass": true
+    },
+    {
+      "name": "m3-timeline.png",
+      "pass": true
+    },
+    {
+      "name": "m3-vertical-story.mp4",
+      "pass": true
+    },
+    {
+      "name": "m3-vertical-story.scene.json",
+      "pass": true
+    },
+    {
+      "name": "m3-1-scene-studio.png",
+      "pass": true
+    },
+    {
+      "name": "m3-1-scene-studio-1366.png",
+      "pass": true
+    },
+    {
+      "name": "m3-1-vertical-preview.png",
+      "pass": true
+    },
+    {
+      "name": "m3-1-vertical-preview-1366.png",
+      "pass": true
+    },
+    {
+      "name": "m3-1-preview-render-comparison.png",
+      "pass": true
+    },
+    {
+      "name": "m3-1-prop-interaction-sheet.png",
+      "pass": true
+    },
+    {
+      "name": "m3-1-story-contact-sheet.png",
+      "pass": true
+    },
+    {
+      "name": "m3-1-family-story.mp4",
+      "pass": true
+    },
+    {
+      "name": "m3-1-vertical-story.mp4",
+      "pass": true
+    },
+    {
+      "name": "m3-1-family-story.scene.json",
+      "pass": true
+    },
+    {
+      "name": "m3-1-vertical-story.scene.json",
+      "pass": true
+    },
+    {
+      "name": "m4-ai-context-export.png",
+      "pass": true
+    },
+    {
+      "name": "m4-ai-director-context.json",
+      "pass": true
+    },
+    {
+      "name": "m4-ai-director-instructions.md",
+      "pass": true
+    },
+    {
+      "name": "m4-audio-sync-report.json",
+      "pass": true
+    },
+    {
+      "name": "m4-director-plan.json",
+      "pass": true
+    },
+    {
+      "name": "m4-director-plan-a.json",
+      "pass": true
+    },
+    {
+      "name": "m4-director-plan-b.json",
+      "pass": true
+    },
+    {
+      "name": "m4-director-story.mp4",
+      "pass": true
+    },
+    {
+      "name": "m4-director-studio.png",
+      "pass": true
+    },
+    {
+      "name": "m4-director-validation.json",
+      "pass": true
+    },
+    {
+      "name": "m4-director-validation.png",
+      "pass": true
+    },
+    {
+      "name": "m4-multiscene-preview.png",
+      "pass": true
+    },
+    {
+      "name": "m4-narration-timeline.png",
+      "pass": true
+    },
+    {
+      "name": "m4-story-contact-sheet.png",
+      "pass": true
+    }
+  ],
+  "copiedScreenshots": [
+    {
+      "source": "docs/qa/screenshots/index.png",
+      "target": "m5-studio-home.png"
+    },
+    {
+      "source": "docs/qa/screenshots/projects.png",
+      "target": "m5-projects.png"
+    },
+    {
+      "source": "docs/qa/screenshots/script.png",
+      "target": "m5-script.png"
+    },
+    {
+      "source": "docs/qa/screenshots/voice.png",
+      "target": "m5-voice-studio.png"
+    },
+    {
+      "source": "docs/qa/screenshots/timeline.png",
+      "target": "m5-master-timeline.png"
+    },
+    {
+      "source": "docs/qa/screenshots/director.png",
+      "target": "m5-director-studio.png"
+    },
+    {
+      "source": "docs/qa/screenshots/render.png",
+      "target": "m5-render-manager.png"
+    },
+    {
+      "source": "docs/qa/screenshots/outputs.png",
+      "target": "m5-outputs.png"
+    },
+    {
+      "source": "docs/qa/screenshots/settings.png",
+      "target": "m5-settings-qa.png"
+    }
+  ],
+  "m5Entries": [
+    {
+      "name": "m5-studio-home.png",
+      "bytes": 77269,
+      "sha256": "1557D5C6760DC5F2E4E6004D9132F06D42279A42EF1254E4E882C66CEBB3AEAA"
+    },
+    {
+      "name": "m5-projects.png",
+      "bytes": 47030,
+      "sha256": "8EAF0E570FBC5DAFBD1AB708B08DF225EF406BC7FCF6B335E69CAB18D00A524B"
+    },
+    {
+      "name": "m5-script.png",
+      "bytes": 36619,
+      "sha256": "5B70521926318F2450E334FC0B7D64E2922756D1513827C592259F7342951541"
+    },
+    {
+      "name": "m5-voice-studio.png",
+      "bytes": 56558,
+      "sha256": "EE6CDA119DC4D27120A62B0E815ED9844A8B213663F41C9AC7AB860449B0E2EB"
+    },
+    {
+      "name": "m5-master-timeline.png",
+      "bytes": 41991,
+      "sha256": "46EF72E28FC0F228FE7B541F33A3304BD396FC47A8A829E020AB1335DC22789E"
+    },
+    {
+      "name": "m5-director-studio.png",
+      "bytes": 62608,
+      "sha256": "C8361707B76E7B9A942137EAF38A632C63DCA5BE6B48AA330C857B363C51F864"
+    },
+    {
+      "name": "m5-render-manager.png",
+      "bytes": 44701,
+      "sha256": "80879ABA6262EA5324F3A10758238E68BE13210A1BAFCF1728BC8D1DA6E3B51D"
+    },
+    {
+      "name": "m5-outputs.png",
+      "bytes": 35450,
+      "sha256": "3944D68A1E36F29ED4CB36990B9EB3AB44AACA6E3DACF15EE44A83059FE69989"
+    },
+    {
+      "name": "m5-settings-qa.png",
+      "bytes": 92012,
+      "sha256": "DAF063BF2C1153315366FD63B5416D5C28DA44E2D2849FCC41B1475FAB6557D5"
+    },
+    {
+      "name": "m5-action-catalog.json",
+      "bytes": 1774349,
+      "sha256": "8EBDE61C29E41E9A159C0B051284229AE4803191DBBEDE9AD7D7EA204BC6CC76"
+    },
+    {
+      "name": "m5-voice-preview.wav",
+      "bytes": 292510,
+      "sha256": "609C83EA5F74A324CA4F5532DB86D7EF2FE2F32013E4BF9A2F3A520CF8FAECBC"
+    },
+    {
+      "name": "m5-voice-preview.srt",
+      "bytes": 184,
+      "sha256": "A1D8B2DD5A352FD96B3345E9190F437A66AEA15C37B723878515601B66C824B3"
+    },
+    {
+      "name": "m5-voice-manifest.json",
+      "bytes": 6945,
+      "sha256": "BC96720E21E59ED61A7F3D431BE8730D43EB36A3AA94B18E383AD514D41BC3B0"
+    }
+  ],
+  "totalEntries": 68,
+  "note": "M0-M4 rows were verified unchanged before appending/replacing M5 rows."
+}

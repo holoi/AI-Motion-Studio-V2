@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-11-27T05:57:57+00:00",
+  "baseUrl": "http://127.0.0.1:8301",
+  "scope": "M5 system/catalog/status endpoints, voice proxy, project outputs, unified UI pages",
+  "assertion": "Endpoints must return live data and must not promote visual or user acceptance.",
+  "checks": [
+    {
+      "name": "system preflight endpoint",
+      "pass": true,
+      "detail": "PASS"
+    },
+    {
+      "name": "catalog qualification endpoint",
+      "pass": true,
+      "detail": "{'actions': 243, 'counts': {'unsupported': 0, 'catalog-only': 0, 'runtime-verified': 86, 'visual-pending': 157, 'visual-approved': 0}}"
+    },
+    {
+      "name": "honest status endpoint",
+      "pass": true,
+      "detail": "{'overall': 'PARTIAL', 'visual': 'PARTIAL', 'user': 'PARTIAL'}"
+    },
+    {
+      "name": "static /v2/",
+      "pass": true,
+      "detail": "{'status': 200, 'bytes': 7089}"
+    },
+    {
+      "name": "static /v2/projects.html",
+      "pass": true,
+      "detail": "{'status': 200, 'bytes': 8090}"
+    },
+    {
+      "name": "static /v2/script.html",
+      "pass": true,
+      "detail": "{'status': 200, 'bytes': 5047}"
+    },
+    {
+      "name": "static /v2/voice.html",
+      "pass": true,
+      "detail": "{'status': 200, 'bytes': 12013}"
+    },
+    {
+      "name": "static /v2/timeline.html",
+      "pass": true,
+      "detail": "{'status': 200, 'bytes': 9063}"
+    },
+    {
+      "name": "static /v2/director.html",
+      "pass": true,
+      "detail": "{'status': 200, 'bytes': 19970}"
+    },
+    {
+      "name": "static /v2/render.html",
+      "pass": true,
+      "detail": "{'status': 200, 'bytes': 9558}"
+    },
+    {
+      "name": "static /v2/outputs.html",
+      "pass": true,
+      "detail": "{'status': 200, 'bytes': 5175}"
+    },
+    {
+      "name": "static /v2/settings.html",
+      "pass": true,
+      "detail": "{'status': 200, 'bytes': 6417}"
+    },
+    {
+      "name": "voice health via V2 proxy",
+      "pass": true,
+      "detail": "{'status': 200, 'ready': True, 'voices': ['minhquang', 'ngochuyen']}"
+    },
+    {
+      "name": "voice narration profiles via V2 proxy",
+      "pass": true,
+      "detail": "['tu_nhien', 'tram_am', 'suy_ngam', 'truyen_cam', 'buon_nhe']"
+    },
+    {
+      "name": "voice analyze via V2 proxy",
+      "pass": true,
+      "detail": "5.809"
+    },
+    {
+      "name": "voice estimated SRT preview via V2 proxy",
+      "pass": true,
+      "detail": "{'status': 200, 'cues': 1}"
+    },
+    {
+      "name": "M2 health unchanged",
+      "pass": true,
+      "detail": "{'status': 'ok', 'characters': 1, 'trash': 0, 'upstream': 'f7f3512'}"
+    },
+    {
+      "name": "temporary project create",
+      "pass": true,
+      "detail": "pb97fe62f49d"
+    },
+    {
+      "name": "project outputs endpoint",
+      "pass": true,
+      "detail": "{'status': 200, 'outputs': []}"
+    },
+    {
+      "name": "temporary project cleanup",
+      "pass": true,
+      "detail": "{'status': 200}"
+    }
+  ],
+  "assertions": 20,
+  "failed": []
+}

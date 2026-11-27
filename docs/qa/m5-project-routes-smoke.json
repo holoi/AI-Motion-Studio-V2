@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "assertions": 30,
+  "failed": [],
+  "results": [
+    {
+      "name": "voice health via V2 proxy",
+      "pass": true,
+      "detail": "{'status': 'ok', 'ready': True, 'voices': {'minhquang': {'id': 'minhquang', 'ready': True, 'loaded': True, 'model_path': 'D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx', 'config_path': 'D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx.json', 'error': No"
+    },
+    {
+      "name": "M2 health unchanged",
+      "pass": true,
+      "detail": "{'status': 'ok', 'characters': 1, 'trash': 0, 'upstream': 'f7f3512'}"
+    },
+    {
+      "name": "list projects",
+      "pass": true,
+      "detail": "{'projects': [], 'root': 'D:\\\\AI-Motion-Studio-V2\\\\v2\\\\projects'}"
+    },
+    {
+      "name": "create project",
+      "pass": true,
+      "detail": "{'status': 'ok', 'project': {'schemaVersion': 'm5-project/1', 'id': 'p98d64584b14', 'name': 'M5 route test', 'orientation': 'landscape', 'resolution': {'width': 1920, 'height': 1080}, 'fps': 30, 'snapshots': {}, 'createdAt': '2026-11-27T05:32:40+00:00', 'updatedAt': '2026-11-27T05:32:40+00:00', 'ver"
+    },
+    {
+      "name": "project id valid",
+      "pass": true,
+      "detail": "p98d64584b14"
+    },
+    {
+      "name": "get project",
+      "pass": true,
+      "detail": "Script Ready"
+    },
+    {
+      "name": "derived status script ready",
+      "pass": true,
+      "detail": "Script Ready"
+    },
+    {
+      "name": "read script",
+      "pass": true,
+      "detail": "v0001"
+    },
+    {
+      "name": "save script version",
+      "pass": true,
+      "detail": "{'status': 'ok', 'version': {'id': 'v0002', 'savedAt': '2026-11-27T05:32:40+00:00', 'bytes': 33, 'sha256': '185846c62135285b7cecd99ea98717da31c42fb0bd272d8acec5c8f19f88897b', 'note': 'route test', 'unchanged': False, 'stale': False}}"
+    },
+    {
+      "name": "select script version",
+      "pass": true,
+      "detail": "{'status': 'ok', 'version': {'id': 'v0001', 'savedAt': '2026-11-27T05:32:40+00:00', 'bytes': 23, 'sha256': 'e6e2a9b0ac5ef9e998401e5d86cfa303965da06221c2dbb6fb5549b8bce11134', 'note': 'initial script', 'selectedAt': '2026-11-27T05:32:40+00:00', 'stale': False}}"
+    },
+    {
+      "name": "attach narration",
+      "pass": true,
+      "detail": "[{'name': 'final.wav', 'bytes': 52, 'sha256': '125f39eda3fea4265c129447c18ea5a89ed7302255c7a33ef104393c1f716873'}, {'name': 'final.mp3', 'bytes': 427, 'sha256': '5271ba4a6270cd691a879a1b6313b88572a7f505f614ca59538bcf440a2d740b'}, {'name': 'final.srt', 'bytes': 45, 'sha256': '8db7dc849b4bdfd7cda901a5"
+    },
+    {
+      "name": "derived status narration ready (stale expected after select)",
+      "pass": true,
+      "detail": "Narration Ready"
+    },
+    {
+      "name": "read narration",
+      "pass": true,
+      "detail": "2026-11-27T05:32:40+00:00"
+    },
+    {
+      "name": "director handoff",
+      "pass": true,
+      "detail": "{'ok': True, 'id': 'm5_p98d64584b14', 'projectId': 'm5_p98d64584b14', 'refreshed': True, 'revision': 1, 'fingerprint': '3bd1deb73693cf15495ec2e2ad2dadaeb94e2350e17129ef8d991f90ebb99bcf', 'projectFile': 'v2/data/director/projects/m5_p98d64584b14.json', 'directory': 'v2/data/director/projects/m5_p98d6"
+    },
+    {
+      "name": "export package",
+      "pass": true,
+      "detail": "3429"
+    },
+    {
+      "name": "package relative members",
+      "pass": true,
+      "detail": "['project.json', 'script/current.txt', 'script/versions.json', 'script/versions/v0001.txt', 'script/versions/v0002.txt', 'voice/final.mp3']"
+    },
+    {
+      "name": "import package",
+      "pass": true,
+      "detail": "None"
+    },
+    {
+      "name": "rename project",
+      "pass": true,
+      "detail": "None"
+    },
+    {
+      "name": "duplicate project",
+      "pass": true,
+      "detail": "None"
+    },
+    {
+      "name": "trash project",
+      "pass": true,
+      "detail": "None"
+    },
+    {
+      "name": "list includes trashed",
+      "pass": true,
+      "detail": "3"
+    },
+    {
+      "name": "restore project",
+      "pass": true,
+      "detail": "None"
+    },
+    {
+      "name": "reject traversal id",
+      "pass": true,
+      "detail": "404"
+    },
+    {
+      "name": "reject empty name",
+      "pass": true,
+      "detail": "{'error': 'name must not be empty'}"
+    },
+    {
+      "name": "reject empty script",
+      "pass": true,
+      "detail": "{'error': 'script must not be empty'}"
+    },
+    {
+      "name": "require delete confirm",
+      "pass": true,
+      "detail": "{'error': 'confirm=1 is required for permanent deletion'}"
+    },
+    {
+      "name": "reject bad audio payload",
+      "pass": true,
+      "detail": "{'error': 'audio_wav: expected a base64 data URL'}"
+    },
+    {
+      "name": "cleanup p98d64584b14",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "name": "cleanup p663f21abbd3",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "name": "cleanup p4b4e679200c",
+      "pass": true,
+      "detail": "200"
+    }
+  ],
+  "createdIds": [
+    "p98d64584b14",
+    "p663f21abbd3",
+    "p4b4e679200c"
+  ]
+}

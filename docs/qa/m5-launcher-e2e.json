@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-11-27T05:56:10+00:00",
+  "port": 8300,
+  "commands": [
+    {
+      "name": "start-studio.bat",
+      "command": "cmd /c call D:\\AI-Motion-Studio-V2\\start-studio.bat 8300",
+      "returncode": 0,
+      "stdout": "[1/5] Kiem tra moi truong V2 va voice...\n[2/5] Khoi dong voice service noi bo...\n{\"status\": \"already-running\", \"pid\": 8732, \"port\": 8130, \"health\": {\"status\": \"ok\", \"ready\": true, \"voices\": {\"minhquang\": {\"id\": \"minhquang\", \"ready\": true, \"loaded\": false, \"model_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx\", \"config_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx.json\", \"error\": null}, \"ngochuyen\": {\"id\": \"ngochuyen\", \"ready\": true, \"loaded\": false, \"model_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx\", \"config_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx.json\", \"error\": null}}, \"ffmpeg\": true, \"ffprobe\": true}}\n[3/5] Khoi dong V2 Studio...\n[4/5] Kiem tra health cua giao dien V2...\n[5/5] San sang.\nStudio PID 33032\nHome:    http://127.0.0.1:8300/v2/\nStudio:  http://127.0.0.1:8300/studio/\nGallery: http://127.0.0.1:8300/tools/gallery.html",
+      "stderr": "",
+      "startedAt": "2026-11-27T05:55:55+00:00",
+      "finishedAt": "2026-11-27T05:55:59+00:00"
+    },
+    {
+      "name": "check-environment.bat",
+      "command": "cmd /c call D:\\AI-Motion-Studio-V2\\check-environment.bat",
+      "returncode": 0,
+      "stdout": "=== AI-MOTION-STUDIO V2 environment ===\nroot: D:\\AI-Motion-Studio-V2\ntemp: D:\\AI-Motion-Studio-V2\\tmp\nPython 3.12.10\nGNU bash, version 5.3.15(2)-release (x86_64-pc-cygwin)\ngit version 2.55.0.windows.5\nv26.13.0\n11.20.0\nffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\ncurl 8.13.0 (Windows) libcurl/8.13.0 Schannel zlib/1.3.1 WinIDN\nchrome: C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\nvenv python: D:\\AI-Motion-Studio-V2\\.venv\\Scripts\\python.exe\nPillow: 13.0.0\n=== Voice module, models and offline render preflight ===\n{\n  \"status\": \"PASS\",\n  \"failed\": [],\n  \"checks\": [\n    {\n      \"name\": \"project_root\",\n      \"status\": \"PASS\",\n      \"detail\": \"D:\\\\AI-Motion-Studio-V2\"\n    },\n    {\n      \"name\": \"python\",\n      \"status\": \"PASS\",\n      \"detail\": \"3.12.10 D:\\\\AI-Motion-Studio-V2\\\\.venv\\\\Scripts\\\\python.exe\"\n    },\n    {\n      \"name\": \"voice_venv\",\n      \"status\": \"PASS\",\n      \"detail\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\.venv\\\\Scripts\\\\python.exe\"\n    },\n    {\n      \"name\": \"voice_dependencies\",\n      \"status\": \"PASS\",\n      \"detail\": \"ok\"\n    },\n    {\n      \"name\": \"model_minhquang\",\n      \"status\": \"PASS\",\n      \"detail\": {\n        \"path\": \"modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx\",\n        \"bytes\": 63516050\n      }\n    },\n    {\n      \"name\": \"model_config_minhquang\",\n      \"status\": \"PASS\",\n      \"detail\": \"modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx.json\"\n    },\n    {\n      \"name\": \"model_ngochuyen\",\n      \"status\": \"PASS\",\n      \"detail\": {\n        \"path\": \"modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx\",\n        \"bytes\": 63516050\n      }\n    },\n    {\n      \"name\": \"model_config_ngochuyen\",\n      \"status\": \"PASS\",\n      \"detail\": \"modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx.json\"\n    },\n    {\n      \"name\": \"ffmpeg\",\n      \"status\": \"PASS\",\n      \"detail\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Microsoft\\\\WinGet\\\\Packages\\\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\\\ffmpeg-9.0.2-full_build\\\\bin\\\\ffmpeg.EXE\"\n    },\n    {\n      \"name\": \"ffprobe\",\n      \"status\": \"PASS\",\n      \"detail\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Microsoft\\\\WinGet\\\\Packages\\\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\\\ffmpeg-9.0.2-full_build\\\\bin\\\\ffprobe.EXE\"\n    },\n    {\n      \"name\": \"hyperframes_offline\",\n      \"status\": \"PASS\",\n      \"detail\": {\n        \"command\": [\n          \"C:\\\\Program Files\\\\nodejs\\\\npx.cmd\",\n          \"--offline\",\n          \"hyperframes@0.9.52\",\n          \"--version\"\n        ],\n        \"output\": \"0.9.52\"\n      }\n    }\n  ]\n}",
+      "stderr": "",
+      "startedAt": "2026-11-27T05:55:59+00:00",
+      "finishedAt": "2026-11-27T05:56:02+00:00"
+    },
+    {
+      "name": "stop-studio.bat",
+      "command": "cmd /c call D:\\AI-Motion-Studio-V2\\stop-studio.bat",
+      "returncode": 0,
+      "stdout": "Dung voice service do V2 tao...\n{\"status\": \"stopped\", \"pid\": 8732, \"taskkill\": 0}\nStopped Studio PID 33032.",
+      "stderr": "",
+      "startedAt": "2026-11-27T05:56:02+00:00",
+      "finishedAt": "2026-11-27T05:56:03+00:00"
+    }
+  ],
+  "voiceAfterStop": {
+    "status": "nothing-to-stop"
+  },
+  "assertion": "The single launcher must start one V2 address, pass full environment preflight, stop cleanly, release the port, and allow the internal voice worker to be restored.",
+  "checks": [
+    {
+      "name": "port free before start",
+      "pass": true,
+      "detail": "8300"
+    },
+    {
+      "name": "start-studio.bat exit 0",
+      "pass": true,
+      "detail": "{'exit': 0, 'tail': 'otion-Studio-V2\\\\\\\\modules\\\\\\\\voice\\\\\\\\models\\\\\\\\piper\\\\\\\\minhquang.onnx\", \"config_path\": \"D:\\\\\\\\AI-Motion-Studio-V2\\\\\\\\modules\\\\\\\\voice\\\\\\\\models\\\\\\\\piper\\\\\\\\minhquang.onnx.json\", \"error\": null}, \"ngochuyen\": {\"id\": \"ngochuyen\", \"ready\": true, \"loaded\": false, \"model_path\": \"D:\\\\\\\\AI-Motion-Studio-V2\\\\\\\\modules\\\\\\\\voice\\\\\\\\models\\\\\\\\piper\\\\\\\\ngochuyen.onnx\", \"config_path\": \"D:\\\\\\\\AI-Motion-Studio-V2\\\\\\\\modules\\\\\\\\voice\\\\\\\\models\\\\\\\\piper\\\\\\\\ngochuyen.onnx.json\", \"error\": nu"
+    },
+    {
+      "name": "start-studio.bat reports ready",
+      "pass": true,
+      "detail": "ngochuyen.onnx.json\", \"error\": null}}, \"ffmpeg\": true, \"ffprobe\": true}}\n[3/5] Khoi dong V2 Studio...\n[4/5] Kiem tra health cua giao dien V2...\n[5/5] San sang.\nStudio PID 33032\nHome:    http://127.0.0.1:8300/v2/\nStudio:  http://127.0.0.1:8300/studio/\nGallery: http://127.0.0.1:8300/tools/gallery.html"
+    },
+    {
+      "name": "V2 HTTP health after start",
+      "pass": true,
+      "detail": "8300"
+    },
+    {
+      "name": "check-environment.bat exit 0",
+      "pass": true,
+      "detail": "{'exit': 0, 'tail': '{\\n      \"name\": \"model_config_ngochuyen\",\\n      \"status\": \"PASS\",\\n      \"detail\": \"modules\\\\\\\\voice\\\\\\\\models\\\\\\\\piper\\\\\\\\ngochuyen.onnx.json\"\\n    },\\n    {\\n      \"name\": \"ffmpeg\",\\n      \"status\": \"PASS\",\\n      \"detail\": \"C:\\\\\\\\Users\\\\\\\\hophu\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Microsoft\\\\\\\\WinGet\\\\\\\\Packages\\\\\\\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\\\\\\\ffmpeg-9.0.2-full_build\\\\\\\\bin\\\\\\\\ffmpeg.EXE\"\\n    },\\n    {\\n      \"name\": \"ffprobe\",\\n      \"status\": \"PASS\",\\n     "
+    },
+    {
+      "name": "check-environment.bat preflight PASS",
+      "pass": true,
+      "detail": "EXE\"\n    },\n    {\n      \"name\": \"hyperframes_offline\",\n      \"status\": \"PASS\",\n      \"detail\": {\n        \"command\": [\n          \"C:\\\\Program Files\\\\nodejs\\\\npx.cmd\",\n          \"--offline\",\n          \"hyperframes@0.9.52\",\n          \"--version\"\n        ],\n        \"output\": \"0.9.52\"\n      }\n    }\n  ]\n}"
+    },
+    {
+      "name": "stop-studio.bat exit 0",
+      "pass": true,
+      "detail": "{'exit': 0, 'tail': 'Dung voice service do V2 tao...\\n{\"status\": \"stopped\", \"pid\": 8732, \"taskkill\": 0}\\nStopped Studio PID 33032.'}"
+    },
+    {
+      "name": "port released after stop",
+      "pass": true,
+      "detail": "8300"
+    },
+    {
+      "name": "V2 HTTP no longer serving",
+      "pass": true,
+      "detail": "8300"
+    },
+    {
+      "name": "voice worker stopped by stop-studio.bat",
+      "pass": true,
+      "detail": "{'exit': 0, 'status': 'nothing-to-stop'}"
+    },
+    {
+      "name": "voice worker restored",
+      "pass": true,
+      "detail": "{'exit': 0, 'status': 'started', 'pid': 32348}"
+    },
+    {
+      "name": "voice health after restore",
+      "pass": true,
+      "detail": "{'exit': 0, 'http': 200, 'ready': True}"
+    }
+  ],
+  "assertions": 12,
+  "failed": [],
+  "rawLog": "docs/qa/m5-launcher-e2e.txt"
+}

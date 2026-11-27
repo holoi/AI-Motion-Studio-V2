@@ -1,0 +1,283 @@
+{
+  "schema": "m5-voice-manifest-evidence/1",
+  "generatedAt": "2026-11-27T05:52:20+00:00",
+  "baseUrl": "http://127.0.0.1:8301/v2/api/voice",
+  "directVoiceWorkerCalls": false,
+  "externalNetworkCalls": false,
+  "taskId": "60b02b960c45",
+  "voiceId": "minhquang",
+  "requestedVoiceId": "minhquang",
+  "voiceMode": "low",
+  "status": "done",
+  "duration": 6.63,
+  "sourceText": "Xin chào. Đây là bản kiểm tra giọng đọc nội bộ. Thời lượng thật được lấy từ tác vụ.",
+  "segmentCount": 2,
+  "timingPolicy": {
+    "authoritativeFields": [
+      "chunks[*].actual_start",
+      "chunks[*].actual_end"
+    ],
+    "estimatedFieldsUsed": false,
+    "note": "estimated_* values are planning-only and are not authoritative narration timing."
+  },
+  "manifest": {
+    "source": "tts_task_manifest.json",
+    "retrievedVia": "/v2/api/voice/tts/download_file",
+    "byte_size": 4534,
+    "sha256": "e522677503dc9f82350368714729788b639ad8dba18e4b5a23aeb803d8bbd6ee",
+    "task_id": "60b02b960c45",
+    "voice_id": "minhquang",
+    "status": "done",
+    "duration": 6.63,
+    "chunk_count": 2
+  },
+  "chunksWithAuthoritativeTiming": [
+    {
+      "index": 0,
+      "text": "Xin chào. Đây là bản kiểm tra giọng đọc nội bộ.",
+      "voice_id": "minhquang",
+      "actual_start": 0.0,
+      "actual_end": 3.389
+    },
+    {
+      "index": 1,
+      "text": " Thời lượng thật được lấy từ tác vụ.",
+      "voice_id": "minhquang",
+      "actual_start": 3.969,
+      "actual_end": 6.052
+    }
+  ],
+  "srt": {
+    "path": "evidence/m5-voice-preview.srt",
+    "byte_size": 184,
+    "sha256": "a1d8b2dd5a352fd96b3345e9190f437a66aea15c37b723878515601b66c824b3",
+    "cue_count": 2,
+    "first_timestamp": {
+      "start": "00:00:00,000",
+      "end": "00:00:03,389"
+    },
+    "last_timestamp": {
+      "start": "00:00:03,969",
+      "end": "00:00:06,052"
+    },
+    "timing": "actual-segment"
+  },
+  "wav": {
+    "path": "evidence/m5-voice-preview.wav",
+    "byte_size": 292510,
+    "sha256": "609c83ea5f74a324ca4f5532db86d7ef2fe2f32013e4bf9a2f3a520cf8faecbc",
+    "ffprobe": {
+      "codec": "pcm_s16le",
+      "sample_rate": 22050,
+      "channels": 1,
+      "duration": 6.631882
+    }
+  },
+  "timingProof": {
+    "authoritativeFields": [
+      "chunks[*].actual_start",
+      "chunks[*].actual_end"
+    ],
+    "srtRequest": {
+      "task_id": "60b02b960c45",
+      "timing": "actual",
+      "split_long": false
+    },
+    "srtPreviewTiming": "actual-segment",
+    "srtContentMatchesPreview": true,
+    "verifiedCueCount": 2,
+    "allSrtTimestampsEqualManifestActualFields": true,
+    "statusApiActualFieldsEqualManifest": true,
+    "estimatedFieldsUsedForTiming": false,
+    "comparisons": [
+      {
+        "index": 0,
+        "manifest_actual_start": 0.0,
+        "manifest_actual_end": 3.389,
+        "expected_srt_start": "00:00:00,000",
+        "srt_start": "00:00:00,000",
+        "expected_srt_end": "00:00:03,389",
+        "srt_end": "00:00:03,389",
+        "match": true
+      },
+      {
+        "index": 1,
+        "manifest_actual_start": 3.969,
+        "manifest_actual_end": 6.052,
+        "expected_srt_start": "00:00:03,969",
+        "srt_start": "00:00:03,969",
+        "expected_srt_end": "00:00:06,052",
+        "srt_end": "00:00:06,052",
+        "match": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "v2VoiceProxyReachable",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "requestedVoiceReady",
+      "pass": true,
+      "detail": {
+        "voice": "minhquang",
+        "ready": true,
+        "ffprobe": true
+      }
+    },
+    {
+      "name": "analysisPreservesSource",
+      "pass": true,
+      "detail": {
+        "segments": 2,
+        "preserved": true
+      }
+    },
+    {
+      "name": "planTaskCreated",
+      "pass": true,
+      "detail": {
+        "task_id": "60b02b960c45",
+        "pipeline": "timeline_plan",
+        "segments": 2
+      }
+    },
+    {
+      "name": "realChunksGenerated",
+      "pass": true,
+      "detail": {
+        "status": "chunks_done",
+        "summary": {
+          "total": 2,
+          "done": 2,
+          "generating": 0,
+          "pending": 0,
+          "failed": 0,
+          "cache_skipped": 0,
+          "remaining": 0
+        },
+        "error": null
+      }
+    },
+    {
+      "name": "chunksMergedToWav",
+      "pass": true,
+      "detail": {
+        "wav_url": "/tts/download_file?path=60b02b960c45/final.wav",
+        "merge_mode": "in_memory"
+      }
+    },
+    {
+      "name": "taskDone",
+      "pass": true,
+      "detail": {
+        "status": "done",
+        "error": null,
+        "duration": 6.63
+      }
+    },
+    {
+      "name": "manifestDownloadedViaProxy",
+      "pass": true,
+      "detail": {
+        "task_id": "60b02b960c45",
+        "byte_size": 4534,
+        "sha256": "e522677503dc9f82350368714729788b639ad8dba18e4b5a23aeb803d8bbd6ee"
+      }
+    },
+    {
+      "name": "manifestVoiceMatches",
+      "pass": true,
+      "detail": {
+        "manifest_voice_id": "minhquang",
+        "requested": "minhquang"
+      }
+    },
+    {
+      "name": "manifestHasActualTimings",
+      "pass": true,
+      "detail": {
+        "chunks": 2,
+        "timed_chunks": 2,
+        "fields": [
+          "chunks[*].actual_start",
+          "chunks[*].actual_end"
+        ]
+      }
+    },
+    {
+      "name": "statusApiMatchesManifestActual",
+      "pass": true,
+      "detail": {
+        "status_chunks": 2,
+        "manifest_chunks": 2
+      }
+    },
+    {
+      "name": "srtPreviewUsesActualTiming",
+      "pass": true,
+      "detail": {
+        "timing": "actual-segment",
+        "cue_count": 2,
+        "expected_cues": 2
+      }
+    },
+    {
+      "name": "srtExportMatchesPreview",
+      "pass": true,
+      "detail": {
+        "export_bytes": 184,
+        "preview_bytes": 184
+      }
+    },
+    {
+      "name": "srtCueCountMatchesManifest",
+      "pass": true,
+      "detail": {
+        "cues": 2,
+        "timed_chunks": 2
+      }
+    },
+    {
+      "name": "srtTimestampsEqualManifestActual",
+      "pass": true,
+      "detail": {
+        "verified_cues": 2,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "wavIsRealPcmBytes",
+      "pass": true,
+      "detail": {
+        "bytes": 292510,
+        "header": "524946469676040057415645"
+      }
+    },
+    {
+      "name": "ffprobeAvailable",
+      "pass": true,
+      "detail": "C:\\Users\\hophu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffprobe.EXE"
+    },
+    {
+      "name": "wavProbedAsAudio",
+      "pass": true,
+      "detail": {
+        "codec": "pcm_s16le",
+        "sample_rate": 22050,
+        "channels": 1,
+        "duration": 6.631882
+      }
+    },
+    {
+      "name": "wavDurationMatchesTask",
+      "pass": true,
+      "detail": {
+        "ffprobe_duration": 6.631882,
+        "task_duration": 6.63
+      }
+    }
+  ]
+}

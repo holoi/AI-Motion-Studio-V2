@@ -1,0 +1,425 @@
+{
+  "status": "PARTIAL",
+  "generatedAt": "2026-11-27T05:52:06+00:00",
+  "baseUrl": "http://127.0.0.1:8301",
+  "assertion": "Real HTTP traversal/proxy/project-id boundaries are rejected; hostile Director plans are rejected by a read-only validator; M5 browser QA is aggregated without upgrading scope.",
+  "technicalCheckStatus": "PASS",
+  "statuses": {
+    "TECHNICAL_SECURITY_STATUS": "PASS",
+    "HOST_NETWORK_ISOLATION_STATUS": "PARTIAL",
+    "VISUAL_REVIEW_STATUS": "PARTIAL",
+    "USER_ACCEPTANCE_STATUS": "PARTIAL"
+  },
+  "USER_ACCEPTANCE_STATUS": "PARTIAL",
+  "VISUAL_REVIEW_STATUS": "PARTIAL",
+  "HOST_NETWORK_ISOLATION_STATUS": "PARTIAL",
+  "scopeNote": "Offline verification is process-scoped (Chrome DNS/proxy denial). Host firewall isolation was not applied and OS-wide isolation is not claimed. Visual review and user acceptance remain PARTIAL.",
+  "directorValidationMethod": "In-process v2_director.validate_project_plan(..., persist=False); HTTP /validate was not called because it persists plans.",
+  "checkCount": 34,
+  "passedCount": 34,
+  "failedCount": 0,
+  "categories": {
+    "staticTraversal": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    "voiceProxyAllowlist": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    "projectIdBoundary": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "directorPlanReadOnly": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "browserOfflineAggregation": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "failedChecks": [],
+  "checks": [
+    {
+      "category": "staticTraversal",
+      "name": "raw parent segment",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/../tools/serve.py",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "staticTraversal",
+      "name": "encoded %2e%2e",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/%2e%2e/tools/serve.py",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "staticTraversal",
+      "name": "double-encoded %252e%252e",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/%252e%252e/tools/serve.py",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "staticTraversal",
+      "name": "raw backslash parent",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/..\\tools\\serve.py",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "staticTraversal",
+      "name": "encoded backslash parent",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/%2e%2e%5ctools%5cserve.py",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "staticTraversal",
+      "name": "nested parent segments",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/data/../../NOTICE.md",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "staticTraversal",
+      "name": "absolute drive path",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/C:/Windows/win.ini",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "staticTraversal",
+      "name": "encoded absolute path",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/%2FC%3A%2FWindows%2Fwin.ini",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "staticTraversal",
+      "name": "API prefix traversal",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/api/v2/director/../../tools/serve.py",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "voiceProxyAllowlist",
+      "name": "unallowlisted open_folder GET",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/api/voice/tts/open_folder",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 37
+    },
+    {
+      "category": "voiceProxyAllowlist",
+      "name": "unallowlisted open_folder POST",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "POST",
+      "path": "/v2/api/voice/tts/open_folder",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 37
+    },
+    {
+      "category": "voiceProxyAllowlist",
+      "name": "proxy prefix traversal",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/api/voice/tts/../../../../etc/passwd",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 37
+    },
+    {
+      "category": "voiceProxyAllowlist",
+      "name": "proxy prefix encoded traversal",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/api/voice/%2e%2e/m5_voice_proxy.py",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 37
+    },
+    {
+      "category": "voiceProxyAllowlist",
+      "name": "arbitrary suffix",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/api/voice/tts/secret",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 37
+    },
+    {
+      "category": "voiceProxyAllowlist",
+      "name": "traversal on allowed suffix",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/api/voice/tts/health/../../../NOTICE.md",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 37
+    },
+    {
+      "category": "voiceProxyAllowlist",
+      "name": "disallowed DELETE on health",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "DELETE",
+      "path": "/v2/api/voice/tts/health",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 37
+    },
+    {
+      "category": "voiceProxyAllowlist",
+      "name": "disallowed PUT on health",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "PUT",
+      "path": "/v2/api/voice/tts/health",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 22
+    },
+    {
+      "category": "voiceProxyAllowlist",
+      "name": "legitimate tts health still works",
+      "pass": true,
+      "detail": "HTTP 200; status='ok', ready=True, voices=2",
+      "method": "GET",
+      "path": "/v2/api/voice/tts/health",
+      "httpStatus": 200
+    },
+    {
+      "category": "projectIdBoundary",
+      "name": "raw traversal id",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/api/projects/../../NOTICE.md",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "projectIdBoundary",
+      "name": "encoded slash traversal id",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/api/projects/%2e%2e%2f%2e%2e%2fNOTICE.md",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "projectIdBoundary",
+      "name": "encoded backslash traversal id",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/api/projects/..%5c..%5cNOTICE.md",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "projectIdBoundary",
+      "name": "uppercase invalid id",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/api/projects/BAD_ID",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "projectIdBoundary",
+      "name": "overlong invalid id",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/api/projects/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 335
+    },
+    {
+      "category": "projectIdBoundary",
+      "name": "missing but well-formed id",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "GET",
+      "path": "/v2/api/projects/zzzznotfound",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 44
+    },
+    {
+      "category": "projectIdBoundary",
+      "name": "invalid id on script write",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "POST",
+      "path": "/v2/api/projects/BAD_ID/script",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 22
+    },
+    {
+      "category": "projectIdBoundary",
+      "name": "invalid id on permanent delete",
+      "pass": true,
+      "detail": "HTTP 404",
+      "method": "DELETE",
+      "path": "/v2/api/projects/BAD_ID?confirm=1",
+      "httpStatus": 404,
+      "sensitiveContent": [],
+      "responseBytes": 22
+    },
+    {
+      "category": "directorPlanReadOnly",
+      "name": "eval code in name",
+      "pass": true,
+      "detail": "persist=False; verdict.ok=False; errors=plan.name: arbitrary code or path traversal is not allowed",
+      "needle": "arbitrary code",
+      "validatorError": null
+    },
+    {
+      "category": "directorPlanReadOnly",
+      "name": "script tag in caption style",
+      "pass": true,
+      "detail": "persist=False; verdict.ok=False; errors=plan.captionStyle.background: arbitrary code or path traversal is not allowed",
+      "needle": "arbitrary code",
+      "validatorError": null
+    },
+    {
+      "category": "directorPlanReadOnly",
+      "name": "prototype pollution key",
+      "pass": true,
+      "detail": "persist=False; verdict.ok=False; errors=plan.__proto__: arbitrary code or path traversal is not allowed",
+      "needle": "arbitrary code",
+      "validatorError": null
+    },
+    {
+      "category": "directorPlanReadOnly",
+      "name": "relative path traversal",
+      "pass": true,
+      "detail": "persist=False; verdict.ok=False; errors=plan.scenes[0].background: arbitrary code or path traversal is not allowed; scenes[0].background: unknown background '../v2/data/secret'",
+      "needle": "path traversal",
+      "validatorError": null
+    },
+    {
+      "category": "directorPlanReadOnly",
+      "name": "absolute Windows path",
+      "pass": true,
+      "detail": "persist=False; verdict.ok=False; errors=plan.scenes[0].background: arbitrary code or path traversal is not allowed; scenes[0].background: unknown background 'D:\\\\Windows'",
+      "needle": "path traversal",
+      "validatorError": null
+    },
+    {
+      "category": "directorPlanReadOnly",
+      "name": "unknown exec action",
+      "pass": true,
+      "detail": "persist=False; verdict.ok=False; errors=scenes[0].actions[0].action: unknown action 'exec'",
+      "needle": "unknown action",
+      "validatorError": null
+    },
+    {
+      "category": "directorPlanReadOnly",
+      "name": "no Director project files changed",
+      "pass": true,
+      "detail": "unchanged",
+      "sideEffects": [],
+      "watchedFiles": [
+        "compile.json",
+        "context.json",
+        "instructions.md",
+        "narration.json",
+        "plan-a.json",
+        "plan-b.json",
+        "plan.json",
+        "render.json",
+        "subtitles.srt",
+        "sync.json",
+        "validation-a.json",
+        "validation-b.json",
+        "validation.json"
+      ]
+    },
+    {
+      "category": "browserOfflineAggregation",
+      "name": "aggregate m5-browser-qa.json",
+      "pass": true,
+      "detail": "9 pages; failed=0; pageErrors=0; externalRequests=0; source='PASS'"
+    }
+  ],
+  "browserOfflineAggregation": {
+    "source": "docs/qa/m5-browser-qa.json",
+    "sourceStatus": "PASS",
+    "sourceSha256": "52768acb1c2d5ec7c08351129366b86e31acc457ee0ec41b7486a999847dcd7a",
+    "generatedAt": "2026-11-27T05:47:07+00:00",
+    "offline": true,
+    "pageCount": 9,
+    "failedPageCount": 0,
+    "failedPages": [],
+    "totalPageErrors": 0,
+    "totalExternalRequests": 0,
+    "isolationNote": "Process-scoped Chrome DNS/proxy denial only; OS-wide host firewall / network isolation is NOT claimed."
+  },
+  "directorSideEffects": []
+}

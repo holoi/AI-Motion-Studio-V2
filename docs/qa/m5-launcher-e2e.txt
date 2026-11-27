@@ -1,0 +1,126 @@
+$ cmd /c cmd /c call D:\AI-Motion-Studio-V2\start-studio.bat 8300
+[start] 2026-11-27T05:55:55+00:00
+[stdout]
+[1/5] Kiem tra moi truong V2 va voice...
+[2/5] Khoi dong voice service noi bo...
+{"status": "already-running", "pid": 8732, "port": 8130, "health": {"status": "ok", "ready": true, "voices": {"minhquang": {"id": "minhquang", "ready": true, "loaded": false, "model_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx", "config_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx.json", "error": null}, "ngochuyen": {"id": "ngochuyen", "ready": true, "loaded": false, "model_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx", "config_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx.json", "error": null}}, "ffmpeg": true, "ffprobe": true}}
+[3/5] Khoi dong V2 Studio...
+[4/5] Kiem tra health cua giao dien V2...
+[5/5] San sang.
+Studio PID 33032
+Home:    http://127.0.0.1:8300/v2/
+Studio:  http://127.0.0.1:8300/studio/
+Gallery: http://127.0.0.1:8300/tools/gallery.html
+
+[stderr]
+
+[end] 2026-11-27T05:55:59+00:00
+[exit] 0
+$ cmd /c cmd /c call D:\AI-Motion-Studio-V2\check-environment.bat
+[start] 2026-11-27T05:55:59+00:00
+[stdout]
+=== AI-MOTION-STUDIO V2 environment ===
+root: D:\AI-Motion-Studio-V2
+temp: D:\AI-Motion-Studio-V2\tmp
+Python 3.12.10
+GNU bash, version 5.3.15(2)-release (x86_64-pc-cygwin)
+git version 2.55.0.windows.5
+v26.13.0
+11.20.0
+ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+curl 8.13.0 (Windows) libcurl/8.13.0 Schannel zlib/1.3.1 WinIDN
+chrome: C:\Program Files\Google\Chrome\Application\chrome.exe
+venv python: D:\AI-Motion-Studio-V2\.venv\Scripts\python.exe
+Pillow: 13.0.0
+=== Voice module, models and offline render preflight ===
+{
+  "status": "PASS",
+  "failed": [],
+  "checks": [
+    {
+      "name": "project_root",
+      "status": "PASS",
+      "detail": "D:\\AI-Motion-Studio-V2"
+    },
+    {
+      "name": "python",
+      "status": "PASS",
+      "detail": "3.12.10 D:\\AI-Motion-Studio-V2\\.venv\\Scripts\\python.exe"
+    },
+    {
+      "name": "voice_venv",
+      "status": "PASS",
+      "detail": "D:\\AI-Motion-Studio-V2\\modules\\voice\\.venv\\Scripts\\python.exe"
+    },
+    {
+      "name": "voice_dependencies",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "name": "model_minhquang",
+      "status": "PASS",
+      "detail": {
+        "path": "modules\\voice\\models\\piper\\minhquang.onnx",
+        "bytes": 63516050
+      }
+    },
+    {
+      "name": "model_config_minhquang",
+      "status": "PASS",
+      "detail": "modules\\voice\\models\\piper\\minhquang.onnx.json"
+    },
+    {
+      "name": "model_ngochuyen",
+      "status": "PASS",
+      "detail": {
+        "path": "modules\\voice\\models\\piper\\ngochuyen.onnx",
+        "bytes": 63516050
+      }
+    },
+    {
+      "name": "model_config_ngochuyen",
+      "status": "PASS",
+      "detail": "modules\\voice\\models\\piper\\ngochuyen.onnx.json"
+    },
+    {
+      "name": "ffmpeg",
+      "status": "PASS",
+      "detail": "C:\\Users\\hophu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE"
+    },
+    {
+      "name": "ffprobe",
+      "status": "PASS",
+      "detail": "C:\\Users\\hophu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffprobe.EXE"
+    },
+    {
+      "name": "hyperframes_offline",
+      "status": "PASS",
+      "detail": {
+        "command": [
+          "C:\\Program Files\\nodejs\\npx.cmd",
+          "--offline",
+          "hyperframes@0.9.52",
+          "--version"
+        ],
+        "output": "0.9.52"
+      }
+    }
+  ]
+}
+
+[stderr]
+
+[end] 2026-11-27T05:56:02+00:00
+[exit] 0
+$ cmd /c cmd /c call D:\AI-Motion-Studio-V2\stop-studio.bat
+[start] 2026-11-27T05:56:02+00:00
+[stdout]
+Dung voice service do V2 tao...
+{"status": "stopped", "pid": 8732, "taskkill": 0}
+Stopped Studio PID 33032.
+
+[stderr]
+
+[end] 2026-11-27T05:56:03+00:00
+[exit] 0

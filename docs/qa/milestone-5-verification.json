@@ -1,0 +1,185 @@
+{
+  "milestone": "5",
+  "generatedAt": "2026-11-27T05:59:20Z",
+  "repository": "D:/AI-Motion-Studio-V2",
+  "overallStatus": "PARTIAL",
+  "technicalStatus": "PASS",
+  "overallNote": "Kỹ thuật M5 PASS: launcher/path independence, voice nội bộ, kho dự án, catalog, Director handoff, UI/offline/security/evidence đều có bằng chứng thật. VISUAL_REVIEW_STATUS, USER_ACCEPTANCE_STATUS, host firewall isolation và check_scene.py vẫn PARTIAL; Director JSON thật từ ChatGPT Web, video ngắn thật và video dài 2-3 phút vẫn chờ người dùng. Không tự nâng trạng thái nghiệm thu.",
+  "platform": {
+    "upstream": "character-skill-build@f7f3512ea5a5b0d2e69469c90ca387e684803a1d",
+    "runtime": "0.81.0",
+    "hyperframes": "0.9.52 (npx.cmd --offline; preflight PASS)",
+    "gsap": "3.15.1 (local)",
+    "ffmpeg": "9.0.2-full_build",
+    "python": "3.12.10",
+    "voiceEngine": "Piper 1.8.0 / onnxruntime 1.32.0, CPU only",
+    "m4Implementation": "bcbe01bbd7a7d8c0625d38310b544e881a2f0739",
+    "m4Docs": "b45c18e40bc1772d4e9878759de553af060fa130",
+    "m5Commits": [
+      "e583073c9362afbd9338dc83040acfd1a1739cc3",
+      "738e644a0dc2210e23427ba8abb07321dccdc8b7",
+      "446dae63a7394204629883e4d8bbd202023a02e3",
+      "a446c3a9595cd26cbcbb349c42748ceef1e871b8"
+    ],
+    "pushed": false
+  },
+  "statuses": {
+    "MILESTONE_5_IMPLEMENTATION_STATUS": "PASS",
+    "LAUNCHER_PATH_INDEPENDENCE_STATUS": "PASS",
+    "VOICE_STUDIO_STATUS": "PASS",
+    "VOICE_ARTIFACT_STATUS": "PASS",
+    "UNIFIED_PROJECT_STORE_STATUS": "PASS",
+    "DIRECTOR_HANDOFF_STATUS": "PASS",
+    "ACTION_CATALOG_STATUS": "PASS",
+    "DIRECTOR_QUALIFICATION_STATUS": "PASS",
+    "AI_CONTEXT_EXPORT_STATUS": "PASS",
+    "ABSOLUTE_TIMELINE_STATUS": "PASS",
+    "RENDER_WORKFLOW_STATUS": "PASS",
+    "NARRATION_TIMING_STATUS": "PASS",
+    "UNIFIED_UI_STATUS": "PASS",
+    "ENDPOINT_STATUS": "PASS",
+    "OFFLINE_STATUS": "PASS",
+    "TECHNICAL_SECURITY_STATUS": "PASS",
+    "COPY_PATH_DEPENDENCY_STATUS": "PASS",
+    "M5_MANIFEST_STATUS": "PASS",
+    "HOST_NETWORK_ISOLATION_STATUS": "PARTIAL",
+    "REGRESSION_STATUS": "PARTIAL",
+    "CHECK_SCENE_STATUS": "PARTIAL",
+    "ACTION_VISUAL_QUALIFICATION_STATUS": "PARTIAL",
+    "VISUAL_REVIEW_STATUS": "PARTIAL",
+    "USER_ACCEPTANCE_STATUS": "PARTIAL",
+    "CHATGPT_WEB_PILOT_STATUS": "USER_INPUT_REQUIRED",
+    "REAL_SHORT_VIDEO_STATUS": "USER_INPUT_REQUIRED",
+    "REAL_LONG_VIDEO_STATUS": "BLOCKED_ON_SHORT_ACCEPTANCE",
+    "MILESTONE_6_STATUS": "OUT_OF_SCOPE"
+  },
+  "evidence": [
+    {
+      "path": "docs/qa/m5-projects-smoke.json",
+      "status": "PASS",
+      "summary": "35 assertions; unified project store, immutable script versions, narration attach, stale detection, handoff, package/import, trash/delete."
+    },
+    {
+      "path": "docs/qa/m5-project-routes-smoke.json",
+      "status": "PASS",
+      "summary": "30 assertions over live V2 project/voice/builder/health routes."
+    },
+    {
+      "path": "docs/qa/m5-endpoints-smoke.json",
+      "status": "PASS",
+      "summary": "20 assertions; system/catalog/status endpoints, voice proxy, outputs endpoint and nine unified pages."
+    },
+    {
+      "path": "docs/qa/m5-browser-qa.json",
+      "status": "PASS",
+      "summary": "9/9 pages ready, 0 page errors, 0 external requests, screenshots captured under process-scoped offline Chrome."
+    },
+    {
+      "path": "docs/qa/m5-security-offline.json",
+      "status": "PARTIAL",
+      "summary": "34/34 technical checks PASS; host firewall isolation not claimed; visual/user acceptance remain PARTIAL."
+    },
+    {
+      "path": "docs/qa/m5-director-qualification.json",
+      "status": "PASS",
+      "summary": "14 assertions; M4 context preserved, 243 catalog rows overlaid, persist=false validator, no M4 writes."
+    },
+    {
+      "path": "docs/qa/m5-voice-integration.json",
+      "status": "PASS",
+      "summary": "20 assertions; real local TTS task 60b02b960c45, WAV/SRT/manifest via V2 proxy only, actual timings verified."
+    },
+    {
+      "path": "docs/qa/m5-copy-path-report.json",
+      "status": "PASS",
+      "summary": "25 files / 127214651 bytes excluding local .venv and __pycache__; 0 reparse points; 0 runtime absolute TaoGiongDoc refs."
+    },
+    {
+      "path": "docs/qa/m5-dependency-model-report.json",
+      "status": "PASS",
+      "summary": "44 installed distributions, 12/12 core packages present, Python 3.12.10, models local, no TaoGiongDoc runtime dependency."
+    },
+    {
+      "path": "docs/qa/m5-launcher-e2e.json",
+      "status": "PASS",
+      "summary": "12/12; default port 8300 start, full preflight including hyperframes_offline PASS, stop, port release and voice restore."
+    },
+    {
+      "path": "docs/qa/m5-manifest-verification.json",
+      "status": "PASS",
+      "summary": "55 preserved M0-M4 rows unchanged; 13 M5 rows appended; 68 total."
+    }
+  ],
+  "catalog": {
+    "sourceDigest": "1ddd1bb2f5512a4868518d3c6a4859e84474c0be12d5e4b42e016bdd93f322d4",
+    "rows": 243,
+    "humanActions": 157,
+    "petActions": 86,
+    "qualification": {
+      "unsupported": 0,
+      "catalog-only": 0,
+      "runtime-verified": 86,
+      "visual-pending": 157,
+      "visual-approved": 0
+    },
+    "durationHint": "defaultDuration=1.38 is a step-count hint, not a measured duration",
+    "contextVersion": "m4-context/1",
+    "schemaVersion": "m4-director/1",
+    "adapterVersion": "m4-adapter/2",
+    "renderVersion": "m4-render/2"
+  },
+  "voice": {
+    "runtimeRoot": "modules/voice",
+    "workerBind": "127.0.0.1:8130",
+    "browserApi": "/v2/api/voice/*",
+    "voices": [
+      "minhquang",
+      "ngochuyen"
+    ],
+    "taskId": "60b02b960c45",
+    "wav": {
+      "path": "evidence/m5-voice-preview.wav",
+      "sha256": "609c83ea5f74a324ca4f5532db86d7ef2fe2f32013e4bf9a2f3a520cf8faecbc",
+      "duration": 6.631882,
+      "codec": "pcm_s16le",
+      "sampleRate": 22050,
+      "channels": 1
+    },
+    "srtCueCount": 2,
+    "authoritativeTiming": "tts_task_manifest.json chunks[*].actual_start / actual_end",
+    "planningOnlyTiming": [
+      "estimated_start",
+      "estimated_end"
+    ],
+    "modelSha256": {
+      "minhquang.onnx": "0a559df4c4eaab442e0d2007f32888f87567900dfe1a4e9f1632f64070090e17",
+      "ngochuyen.onnx": "2140977786d76d834736c059dacfa553d4931dac2b2c7aaaea438bb2aa9da697",
+      "minhquang.onnx.json": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+      "ngochuyen.onnx.json": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8"
+    }
+  },
+  "acceptance": {
+    "visualReview": "PARTIAL",
+    "userAcceptance": "PARTIAL",
+    "reason": "Screenshots exist but this assistant cannot visually inspect them; only the user can approve aesthetics and final output.",
+    "chatgptWeb": "USER_INPUT_REQUIRED: the user must paste the studio-exported AI Context into ChatGPT Web and provide the returned Director JSON; no API/key was used and no Director JSON was fabricated by this assistant.",
+    "shortVideo": "USER_INPUT_REQUIRED: real script plus user-owned ChatGPT Web Director JSON are required before rendering.",
+    "longVideo": "BLOCKED_ON_SHORT_ACCEPTANCE: 2-3 minute video starts only after explicit user acceptance of the short video.",
+    "m4VideoPreserved": {
+      "path": "evidence/m4-director-story.mp4",
+      "sha256": "7D196A31190E683FB1EAB565315938DAD294BAEB2186751F28F0933D21B3013C",
+      "frames": 1239,
+      "fps": "30/1"
+    }
+  },
+  "limits": {
+    "regression": "tools/check_scene.py still fails on Windows after sh tools/chrome.sh; recorded in docs/qa/m4-check-scene.txt and remains PARTIAL.",
+    "hostNetwork": "Chrome DNS/proxy denial is process-scoped; no host firewall/OS-wide isolation was applied.",
+    "forbiddenChanges": [
+      "No ChatGPT API/key, paid AI, voice cloning, Whisper or per-video coding.",
+      "No rewrite of Character Runtime, Rig Engine, SVG/GSAP, TTS engine, Blender/MoCap or upstream/V1/TaoGiongDoc source.",
+      "No edits to M0-M4 evidence; all 55 older MANIFEST rows were hash-verified.",
+      "No arbitrary JSON code execution; Director JSON remains data-only."
+    ]
+  }
+}

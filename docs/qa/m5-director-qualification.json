@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-11-27T05:48:21+00:00",
+  "scope": "read-only M4 artifacts; no persist, no render, no source edits",
+  "sourceDigest": "1ddd1bb2f5512a4868518d3c6a4859e84474c0be12d5e4b42e016bdd93f322d4",
+  "counts": {
+    "unsupported": 0,
+    "catalog-only": 0,
+    "runtime-verified": 86,
+    "visual-pending": 157,
+    "visual-approved": 0
+  },
+  "planActions": [
+    "drink",
+    "walk"
+  ],
+  "compiledActions": [
+    "drink",
+    "walk"
+  ],
+  "assertions": 14,
+  "failed": [],
+  "checks": [
+    {
+      "name": "evidenceDigestMatchesFreshReport",
+      "pass": true,
+      "detail": "{'evidence': '1ddd1bb2f5512a4868518d3c6a4859e84474c0be12d5e4b42e016bdd93f322d4', 'fresh': '1ddd1bb2f5512a4868518d3c6a4859e84474c0be12d5e4b42e016bdd93f322d4'}"
+    },
+    {
+      "name": "m4ContextVersionUnchanged",
+      "pass": true,
+      "detail": "m4-context/1"
+    },
+    {
+      "name": "contextCountsMatchCatalogEvidence",
+      "pass": true,
+      "detail": "{'context': {'unsupported': 0, 'catalog-only': 0, 'runtime-verified': 86, 'visual-pending': 157, 'visual-approved': 0}, 'evidence': {'unsupported': 0, 'catalog-only': 0, 'runtime-verified': 86, 'visual-pending': 157, 'visual-approved': 0}}"
+    },
+    {
+      "name": "contextDigestMatchesCatalogEvidence",
+      "pass": true,
+      "detail": "1ddd1bb2f5512a4868518d3c6a4859e84474c0be12d5e4b42e016bdd93f322d4"
+    },
+    {
+      "name": "peopleActionsEnriched",
+      "pass": true,
+      "detail": "{'items': 157, 'expected': 157}"
+    },
+    {
+      "name": "everyActionHasQualificationFields",
+      "pass": true,
+      "detail": "157"
+    },
+    {
+      "name": "noAutomaticVisualSignOff",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "planActionsAreKnown",
+      "pass": true,
+      "detail": "['drink', 'walk']"
+    },
+    {
+      "name": "planActionsNotVisuallySignedOff",
+      "pass": true,
+      "detail": "['drink', 'walk']"
+    },
+    {
+      "name": "compiledActionsUseSameCatalog",
+      "pass": true,
+      "detail": "['drink', 'walk']"
+    },
+    {
+      "name": "compiledActionsNotVisuallySignedOff",
+      "pass": true,
+      "detail": "['drink', 'walk']"
+    },
+    {
+      "name": "validatorStillAcceptsM4Plan",
+      "pass": true,
+      "detail": "{'ok': True, 'errors': [], 'error': None}"
+    },
+    {
+      "name": "validatorProbeDidNotWriteM4",
+      "pass": true,
+      "detail": "{'before': {'D:\\\\AI-Motion-Studio-V2\\\\v2\\\\data\\\\director\\\\projects\\\\m4-story\\\\plan.json': '95c24a7e5174a2a6e59ef5e8156ad9d4ca0fb5dc46349ff392c7c2975bfa8261', 'D:\\\\AI-Motion-Studio-V2\\\\v2\\\\data\\\\director\\\\projects\\\\m4-story\\\\validation.json': '8c98ed75946b8b03129aee0b925579374ef716c887188fad955e4f5fead415bd'}, 'after': {'D:\\\\AI-Motion-Studio-V2\\\\v2\\\\data\\\\director\\\\projects\\\\m4-story\\\\plan.json': '"
+    },
+    {
+      "name": "directorSourceHasNoExplicitApprovalText",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-11-27T05:47:07+00:00",
+  "baseUrl": "http://127.0.0.1:8301",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "offline": true,
+  "assertion": "Every page must report window.__m5Ready, have no page error, no external request, and produce a screenshot.",
+  "pages": [
+    {
+      "page": "index",
+      "url": "/v2/index.html",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "index",
+        "unifiedStudio": true
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/index.png",
+      "screenshotBytes": 77269,
+      "screenshotSha256": "1557d5c6760dc5f2e4e6004d9132f06d42279a42ef1254e4e882c66cebb3aeaa",
+      "stderr": ""
+    },
+    {
+      "page": "projects",
+      "url": "/v2/projects.html",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "projects",
+        "projects": 0
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/projects.png",
+      "screenshotBytes": 47030,
+      "screenshotSha256": "8eaf0e570fbc5dafbd1ab708b08df225ef406bc7fcf6b335e69cab18d00a524b",
+      "stderr": ""
+    },
+    {
+      "page": "script",
+      "url": "/v2/script.html",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "script",
+        "projects": 0
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/script.png",
+      "screenshotBytes": 36619,
+      "screenshotSha256": "5b70521926318f2450e334fc0b7d64e2922756d1513827c592259f7342951541",
+      "stderr": ""
+    },
+    {
+      "page": "voice",
+      "url": "/v2/voice.html",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "voice",
+        "project": null,
+        "health": "READY minhquang: sẵn sàng · ngochuyen: sẵn sàng · ffmpeg ✓ ·"
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/voice.png",
+      "screenshotBytes": 56558,
+      "screenshotSha256": "ee6cda119dc4d27120a62b0e815ed9844a8b213663f41c9ac7ab860449b0e2eb",
+      "stderr": ""
+    },
+    {
+      "page": "timeline",
+      "url": "/v2/timeline.html",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "timeline",
+        "projects": 0
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/timeline.png",
+      "screenshotBytes": 41991,
+      "screenshotSha256": "46ef72e28fc0f228fe7b541f33a3304bd396fc47a8a829e020ab1335dc22789e",
+      "stderr": ""
+    },
+    {
+      "page": "director",
+      "url": "/v2/director.html",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "director",
+        "project": null,
+        "sources": 29
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/director.png",
+      "screenshotBytes": 62608,
+      "screenshotSha256": "c8361707b76e7b9a942137eaf38a632c63dca5be6b48aa330c857b363c51f864",
+      "stderr": ""
+    },
+    {
+      "page": "render",
+      "url": "/v2/render.html",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "render",
+        "projects": 0
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/render.png",
+      "screenshotBytes": 44701,
+      "screenshotSha256": "80879aba6262ea5324f3a10758238e68be13210a1bafcf1728bc8d1da6e3b51d",
+      "stderr": ""
+    },
+    {
+      "page": "outputs",
+      "url": "/v2/outputs.html",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "outputs",
+        "projects": 0
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/outputs.png",
+      "screenshotBytes": 35450,
+      "screenshotSha256": "3944d68a1e36f29ed4cb36990b9eb3ab44aaca6e3dacf15ee44a83059fe69989",
+      "stderr": ""
+    },
+    {
+      "page": "settings",
+      "url": "/v2/settings.html",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "settings",
+        "preflight": "PASS",
+        "voice": "READY"
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/settings.png",
+      "screenshotBytes": 92012,
+      "screenshotSha256": "daf063bf2c1153315366fd63b5416d5c28da44e2d2849fcc41b1475fab6557d5",
+      "stderr": ""
+    }
+  ],
+  "failed": []
+}

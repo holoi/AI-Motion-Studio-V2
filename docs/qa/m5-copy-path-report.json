@@ -1,0 +1,641 @@
+{
+  "report": "m5-copy-path-report",
+  "status": "PASS",
+  "generated_at_utc": "2026-11-27T05:57:13+00:00",
+  "method": {
+    "root": ".",
+    "voice_root": "modules/voice",
+    "root_discovery": "Path(__file__).resolve().parents[1]",
+    "source_root_read_by_script": false,
+    "network_used": false,
+    "servers_controlled": false,
+    "snapshot": "Point-in-time read; no files under modules/voice were modified.",
+    "files_modified": [
+      "docs/qa/m5-copy-path-report.json"
+    ]
+  },
+  "source_root_identified_manually": {
+    "value": "D:\\TaoGiongDoc\\CapCapTTS",
+    "read_by_this_script": false,
+    "note": "Manual byte/hash comparison only; not required at runtime."
+  },
+  "inventory": {
+    "scope": "modules/voice excluding locally-created .venv and __pycache__",
+    "file_count": 25,
+    "total_bytes": 127214651,
+    "directory_count_excluded_from_files": 730,
+    "by_top_level": {
+      "(root)": {
+        "file_count": 2,
+        "total_bytes": 1324
+      },
+      "backend": {
+        "file_count": 4,
+        "total_bytes": 120305
+      },
+      "data": {
+        "file_count": 2,
+        "total_bytes": 96
+      },
+      "docs": {
+        "file_count": 5,
+        "total_bytes": 26098
+      },
+      "logs": {
+        "file_count": 1,
+        "total_bytes": 0
+      },
+      "models": {
+        "file_count": 4,
+        "total_bytes": 127041810
+      },
+      "taogiongdoc": {
+        "file_count": 4,
+        "total_bytes": 17678
+      },
+      "tests": {
+        "file_count": 3,
+        "total_bytes": 7340
+      }
+    },
+    "files": [
+      {
+        "path": "modules/voice/backend/config.py",
+        "bytes": 4233,
+        "sha256": "e27f57c71c160e6d90a1a2ce031338a7f3274400822798fea53f6d475ed40199",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-27T05:17:40+00:00",
+        "mtime_older_than_creation": false,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/backend/main.py",
+        "bytes": 80885,
+        "sha256": "6cd23e5f3a4817396e0bdb55c7fd7b0cb083ba72a4adc396d165c4f4588a6494",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-27T05:18:40+00:00",
+        "mtime_older_than_creation": false,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/backend/tts_engine.py",
+        "bytes": 28808,
+        "sha256": "b2e12116edb24a3c55a893950a7f269502741afb573ade32c6d2c17545990baf",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-27T05:17:45+00:00",
+        "mtime_older_than_creation": false,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/backend/tts_quality_checker.py",
+        "bytes": 6379,
+        "sha256": "875cdbe9e854dd2b8dce78fd51b0940b77a44efc191a729cac1511dcaaa00a93",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-17T11:58:14+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/bootstrap.bat",
+        "bytes": 991,
+        "sha256": "0b7744d62b459b3ebaf6acfefadd4b50108f26c3799cc7cacfef2f54f907f7bd",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:19:42+00:00",
+        "modified_utc": "2026-11-27T05:19:42+00:00",
+        "mtime_older_than_creation": false,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/data/custom_dict/acronyms.csv",
+        "bytes": 71,
+        "sha256": "a29fcc166e586c05ebb7e64d42c65ea5d5b7582226424f2fd9a8b26a46e37c8c",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-09-02T19:12:20+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/data/custom_dict/non-vietnamese-words.csv",
+        "bytes": 25,
+        "sha256": "41a63cbfd542039059995a175aec6057f8f5c6f62d7f747947bb913f9cc3b724",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-09-02T19:12:20+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/docs/source-requirements.txt",
+        "bytes": 353,
+        "sha256": "f7ed47b8a29ec1bd60ae3d242fecdd911364ac556f163df89e391ee5b76644ad",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-17T13:31:00+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_ENGINE_REPORT.md",
+        "bytes": 1715,
+        "sha256": "b9c9cc53b039cd39ae437361626d6a7d6ddaea0fd26b1ed6e6f5a4999facbb65",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-17T11:50:29+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_HOTFIX_REPORT.md",
+        "bytes": 5241,
+        "sha256": "f76e0ef2ffe0f2202964fe28f6206774e38a11fda7dcc051157347d14bb39e7f",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-17T13:44:40+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_LICENSE.txt",
+        "bytes": 10775,
+        "sha256": "0b81e2ea9cf9c447b3317b84e5bbaca9f3cf98a5d08ef8d754a3286f21c3392a",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-09-02T19:12:20+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_README.md",
+        "bytes": 8014,
+        "sha256": "4ba2f3ff5db703a7850330e010a95a29835183ff3bd68842581111c9ac4069bc",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-17T13:26:54+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/logs/backend.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:20:45+00:00",
+        "modified_utc": "2026-11-27T05:20:45+00:00",
+        "mtime_older_than_creation": false,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/models/piper/minhquang.onnx",
+        "bytes": 63516050,
+        "sha256": "0a559df4c4eaab442e0d2007f32888f87567900dfe1a4e9f1632f64070090e17",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-08-17T16:05:32+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/models/piper/minhquang.onnx.json",
+        "bytes": 4855,
+        "sha256": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-08-17T16:05:32+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/models/piper/ngochuyen.onnx",
+        "bytes": 63516050,
+        "sha256": "2140977786d76d834736c059dacfa553d4931dac2b2c7aaaea438bb2aa9da697",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-08-17T16:05:35+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/models/piper/ngochuyen.onnx.json",
+        "bytes": 4855,
+        "sha256": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-08-17T16:05:35+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/requirements.txt",
+        "bytes": 333,
+        "sha256": "5ad1291de2e91f7cb99c7a04a58d5e2b51fd202008bbb40475032f039ae8cd18",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:19:01+00:00",
+        "modified_utc": "2026-11-27T05:19:01+00:00",
+        "mtime_older_than_creation": false,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/taogiongdoc/__init__.py",
+        "bytes": 190,
+        "sha256": "0088d252a19bae36814079fe603c815c1536e0cc3bf2fd83266840f6e18c4e45",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-17T11:41:39+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/taogiongdoc/narration.py",
+        "bytes": 9509,
+        "sha256": "5d2df6f4458412f9634dd2d0f330425f7e1fa54d34231fb69750f6f85062cd02",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-17T15:15:29+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/taogiongdoc/storage.py",
+        "bytes": 3578,
+        "sha256": "4d933b1acadd5b8cf3eddaa0a80c9b76de162a1dd955660fe98f890da649f58e",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-18T05:19:04+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/taogiongdoc/subtitles.py",
+        "bytes": 4401,
+        "sha256": "757d042af16d6f5e5a428bac6840ed6f77d0ac9d604e400cb2d1ab75074b5c55",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-18T04:54:49+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/tests/test_independent_runtime.py",
+        "bytes": 1443,
+        "sha256": "207f37dea07f3fa74f3293fb7a051379099d0b875d768a237ab473c7d77d4a55",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-17T13:43:11+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/tests/test_narration.py",
+        "bytes": 3241,
+        "sha256": "866aa9a234ab82a1769d7c84773fb9a764958227ef7b219fbb69bd7ca004075e",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-17T15:13:12+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/tests/test_phase_rhythm_storage.py",
+        "bytes": 2656,
+        "sha256": "9badbab857dea7010328e8c09e1848a27b3101057b8134efe0548ce42d9bf1ee",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-11-18T05:03:26+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      }
+    ],
+    "scan_errors": []
+  },
+  "models_and_configs": {
+    "files": {
+      "minhquang.onnx": {
+        "path": "modules/voice/models/piper/minhquang.onnx",
+        "bytes": 63516050,
+        "sha256": "0a559df4c4eaab442e0d2007f32888f87567900dfe1a4e9f1632f64070090e17",
+        "hash_error": null,
+        "present": true
+      },
+      "minhquang.onnx.json": {
+        "path": "modules/voice/models/piper/minhquang.onnx.json",
+        "bytes": 4855,
+        "sha256": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+        "hash_error": null,
+        "present": true
+      },
+      "ngochuyen.onnx": {
+        "path": "modules/voice/models/piper/ngochuyen.onnx",
+        "bytes": 63516050,
+        "sha256": "2140977786d76d834736c059dacfa553d4931dac2b2c7aaaea438bb2aa9da697",
+        "hash_error": null,
+        "present": true
+      },
+      "ngochuyen.onnx.json": {
+        "path": "modules/voice/models/piper/ngochuyen.onnx.json",
+        "bytes": 4855,
+        "sha256": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+        "hash_error": null,
+        "present": true
+      }
+    },
+    "both_configs_identical": true
+  },
+  "included_docs_licenses_dictionaries": {
+    "docs": [
+      "modules/voice/docs/SOURCE_ENGINE_REPORT.md",
+      "modules/voice/docs/SOURCE_HOTFIX_REPORT.md",
+      "modules/voice/docs/SOURCE_LICENSE.txt",
+      "modules/voice/docs/SOURCE_README.md",
+      "modules/voice/docs/source-requirements.txt"
+    ],
+    "licenses": [
+      "modules/voice/docs/SOURCE_LICENSE.txt"
+    ],
+    "dictionaries": [
+      {
+        "path": "modules/voice/data/custom_dict/acronyms.csv",
+        "bytes": 71,
+        "sha256": "a29fcc166e586c05ebb7e64d42c65ea5d5b7582226424f2fd9a8b26a46e37c8c",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-09-02T19:12:20+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      },
+      {
+        "path": "modules/voice/data/custom_dict/non-vietnamese-words.csv",
+        "bytes": 25,
+        "sha256": "41a63cbfd542039059995a175aec6057f8f5c6f62d7f747947bb913f9cc3b724",
+        "hash_error": null,
+        "created_utc": "2026-11-27T05:17:19+00:00",
+        "modified_utc": "2026-09-02T19:12:20+00:00",
+        "mtime_older_than_creation": true,
+        "local_artifact": false
+      }
+    ],
+    "dictionary_history_files": []
+  },
+  "reparse_points": {
+    "count": 0,
+    "scan_scope": "all entries under modules/voice, including .venv",
+    "items": []
+  },
+  "forbidden_copied_patterns": {
+    "patterns": [
+      "cache",
+      "prior_generated_audio",
+      ".git",
+      "old_task_outputs"
+    ],
+    "summary": {
+      "local_venv_or_pycache_cache_files_excluded_from_copy_scope": 2212,
+      "non_local_findings": 0
+    },
+    "findings": [],
+    "copied_from_source": []
+  },
+  "absolute_taogiongdoc_references": {
+    "count_all": 1,
+    "count_runtime_code_or_config": 0,
+    "all": [
+      {
+        "path": "modules/voice/docs/SOURCE_HOTFIX_REPORT.md",
+        "line": 16,
+        "match": "D:\\TaoGiongDoc",
+        "text": "- Python: `D:\\TaoGiongDoc\\CapCapTTS\\.venv\\Scripts\\python.exe` — Python 3.12.10.",
+        "scope": "documentation"
+      }
+    ],
+    "mentions_without_absolute_path": [
+      {
+        "path": "modules/voice/backend/config.py",
+        "line": 3,
+        "absolute": false,
+        "text": "Copied from TaoGiongDoc backend_cpu/config.py.  The only intentional changes are",
+        "scope": "runtime_code_or_config"
+      },
+      {
+        "path": "modules/voice/backend/config.py",
+        "line": 86,
+        "absolute": false,
+        "text": "# Safety limits copied unchanged from TaoGiongDoc.  Long scripts must use the",
+        "scope": "runtime_code_or_config"
+      },
+      {
+        "path": "modules/voice/backend/main.py",
+        "line": 28,
+        "absolute": false,
+        "text": "from taogiongdoc import STYLE_PRESETS, analyze_script, validate_timeline",
+        "scope": "runtime_code_or_config"
+      },
+      {
+        "path": "modules/voice/backend/main.py",
+        "line": 29,
+        "absolute": false,
+        "text": "from taogiongdoc.storage import (",
+        "scope": "runtime_code_or_config"
+      },
+      {
+        "path": "modules/voice/backend/main.py",
+        "line": 33,
+        "absolute": false,
+        "text": "from taogiongdoc.subtitles import build_srt",
+        "scope": "runtime_code_or_config"
+      },
+      {
+        "path": "modules/voice/backend/main.py",
+        "line": 56,
+        "absolute": false,
+        "text": "logger = logging.getLogger(\"taogiongdoc\")",
+        "scope": "runtime_code_or_config"
+      },
+      {
+        "path": "modules/voice/backend/main.py",
+        "line": 1908,
+        "absolute": false,
+        "text": "# the V2 shell; no TaoGiongDoc frontend is copied, mounted or exposed here.",
+        "scope": "runtime_code_or_config"
+      },
+      {
+        "path": "modules/voice/backend/tts_engine.py",
+        "line": 274,
+        "absolute": false,
+        "text": "error = \"Giọng đọc không được TaoGiongDoc hỗ trợ\"",
+        "scope": "runtime_code_or_config"
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_ENGINE_REPORT.md",
+        "line": 1,
+        "absolute": false,
+        "text": "# Báo cáo engine và phạm vi TaoGiongDoc",
+        "scope": "documentation"
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_ENGINE_REPORT.md",
+        "line": 27,
+        "absolute": false,
+        "text": "2. Chạy `run_taogiongdoc_cpu.bat`.",
+        "scope": "documentation"
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_HOTFIX_REPORT.md",
+        "line": 1,
+        "absolute": false,
+        "text": "# TaoGiongDoc — Báo cáo hotfix Generation failed",
+        "scope": "documentation"
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_HOTFIX_REPORT.md",
+        "line": 25,
+        "absolute": false,
+        "text": "Không còn tham chiếu runtime tới `VideoScriptAI`, `CapRocket`, virtual environment khác hoặc FFmpeg trong PATH. Các model/binary chỉ được sao chép một lần; toàn bộ lần Generate nghiệm thu dùng bản nội bộ TaoGiongDoc.",
+        "scope": "documentation"
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_HOTFIX_REPORT.md",
+        "line": 72,
+        "absolute": false,
+        "text": "- Dừng riêng server TaoGiongDoc khi đã xong 4/43 WAV.",
+        "scope": "documentation"
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_HOTFIX_REPORT.md",
+        "line": 95,
+        "absolute": false,
+        "text": "- `run_taogiongdoc_cpu.bat`",
+        "scope": "documentation"
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_HOTFIX_REPORT.md",
+        "line": 96,
+        "absolute": false,
+        "text": "- `setup_taogiongdoc_cpu.bat`",
+        "scope": "documentation"
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_HOTFIX_REPORT.md",
+        "line": 107,
+        "absolute": false,
+        "text": "1. Lần đầu hoặc sau khi chuyển sang máy khác: chạy `setup_taogiongdoc_cpu.bat`.",
+        "scope": "documentation"
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_HOTFIX_REPORT.md",
+        "line": 108,
+        "absolute": false,
+        "text": "2. Chạy `run_taogiongdoc_cpu.bat`.",
+        "scope": "documentation"
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_README.md",
+        "line": 3,
+        "absolute": false,
+        "text": "## Chạy TaoGiongDoc CPU độc lập trên Windows",
+        "scope": "documentation"
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_README.md",
+        "line": 5,
+        "absolute": false,
+        "text": "Runtime của TaoGiongDoc nằm hoàn toàn trong thư mục dự án:",
+        "scope": "documentation"
+      },
+      {
+        "path": "modules/voice/docs/SOURCE_README.md",
+        "line": 13,
+        "absolute": false,
+        "text": "Lần đầu hoặc sau khi chuyển dự án, chạy `setup_taogiongdoc_cpu.bat`. Sau đó chạy `run_taogiongdoc_cpu.bat` và mở `http://127.0.0.1:8001`.",
+        "scope": "documentation"
+      },
+      {
+        "path": "modules/voice/requirements.txt",
+        "line": 2,
+        "absolute": false,
+        "text": "# Versions mirror the read-only TaoGiongDoc CPU runtime audit where available.",
+        "scope": "requirements"
+      },
+      {
+        "path": "modules/voice/taogiongdoc/__init__.py",
+        "line": 1,
+        "absolute": false,
+        "text": "\"\"\"Shared narration services for TaoGiongDoc.\"\"\"",
+        "scope": "runtime_code_or_config"
+      },
+      {
+        "path": "modules/voice/taogiongdoc/storage.py",
+        "line": 1,
+        "absolute": false,
+        "text": "\"\"\"Safe, ID-based storage helpers for TaoGiongDoc task data.\"\"\"",
+        "scope": "runtime_code_or_config"
+      },
+      {
+        "path": "modules/voice/tests/test_narration.py",
+        "line": 4,
+        "absolute": false,
+        "text": "from taogiongdoc.narration import STYLE_PRESETS, analyze_script, validate_timeline",
+        "scope": "test"
+      },
+      {
+        "path": "modules/voice/tests/test_phase_rhythm_storage.py",
+        "line": 6,
+        "absolute": false,
+        "text": "from taogiongdoc.storage import directory_size, list_tasks, move_task, safe_task_path",
+        "scope": "test"
+      },
+      {
+        "path": "modules/voice/tests/test_phase_rhythm_storage.py",
+        "line": 7,
+        "absolute": false,
+        "text": "from taogiongdoc.subtitles import build_srt",
+        "scope": "test"
+      }
+    ]
+  },
+  "runtime_dependency_on_TaoGiongDoc": {
+    "value": false,
+    "evidence": [
+      "Voice config roots resolve from Path(__file__).resolve().parent.parent and %~dp0, not from any external project root.",
+      "Both ONNX models and JSON configs are inside modules/voice/models/piper with full SHA256 recorded above.",
+      "No symlink, junction or reparse point exists under modules/voice.",
+      "No absolute D:\\TaoGiongDoc path appears in runtime code, config, launchers or requirements (only in a copied documentation report).",
+      "Voice .venv was created locally under modules/voice; no source .venv was copied."
+    ]
+  },
+  "checks": {
+    "inventory_excluding_venv_and_pycache": {
+      "status": "PASS",
+      "file_count": 25,
+      "total_bytes": 127214651
+    },
+    "model_and_config_hashes": {
+      "status": "PASS",
+      "configs_identical": true
+    },
+    "reparse_points": {
+      "status": "PASS",
+      "count": 0
+    },
+    "absolute_TaoGiongDoc_refs_in_runtime_code_or_config": {
+      "status": "PASS",
+      "count": 0
+    },
+    "forbidden_copied_patterns": {
+      "status": "PASS",
+      "total_findings": 0,
+      "copied_from_source_count": 0,
+      "locally_generated_or_other_count": 0,
+      "note": "Any cache / prior generated audio / old task output inside the copied module is a hygiene finding even when the runtime created it after the copy; provenance is reported separately."
+    },
+    "source_read_by_script": {
+      "status": "PASS",
+      "value": false,
+      "note": "Source root was identified manually; this script never opens it."
+    }
+  },
+  "issues": []
+}

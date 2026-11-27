@@ -1,0 +1,200 @@
+{
+  "status": "PASS",
+  "command": "python tools/m5_projects.py smoke",
+  "generatedAt": "2026-11-27T05:45:17+00:00",
+  "rootResolution": "module file (path-independent)",
+  "assertions": [
+    {
+      "name": "create.id",
+      "pass": true,
+      "detail": "m5smoke71b3087a"
+    },
+    {
+      "name": "create.layout",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "create.scriptVersion",
+      "pass": true,
+      "detail": "v0001"
+    },
+    {
+      "name": "create.scriptHash",
+      "pass": true,
+      "detail": "92b1aa506635ee32bde630d74cb07ad9aadbaacef32bcd78fdf70d2e73389f41"
+    },
+    {
+      "name": "status.draftAfterCreate",
+      "pass": true,
+      "detail": "Script Ready"
+    },
+    {
+      "name": "narration.attached",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "narration.notStale",
+      "pass": true,
+      "detail": "False"
+    },
+    {
+      "name": "narration.audioHashes",
+      "pass": true,
+      "detail": "[{'name': 'final.wav', 'bytes': 1644, 'sha256': 'c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908'}, {'name': 'final.mp3', 'bytes': 1261, 'sha256': 'f1927c9ad88428637620171a1f03fe31494742bcf208a4c74bc5f44f0b80e310'}, {'name': 'final.srt', 'bytes': 104, 'sha256': '300a921507068a4f4546ba442acbd3e85c10bf468336ba7e1121656d17e69579'}]"
+    },
+    {
+      "name": "narration.noExternalPath",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "status.narrationReady",
+      "pass": true,
+      "detail": "Narration Ready"
+    },
+    {
+      "name": "listAll.includesProject",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "importAudio.bytes",
+      "pass": true,
+      "detail": "{'name': 'extra.wav', 'kind': 'wav', 'bytes': 1644, 'sha256': 'c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908', 'importedAt': '2026-11-27T05:45:17+00:00', 'path': 'v2/projects/m5smoke71b3087a/voice/imports/extra.wav'}"
+    },
+    {
+      "name": "handoff.id",
+      "pass": true,
+      "detail": "m5_m5smoke71b3087a"
+    },
+    {
+      "name": "handoff.idempotent",
+      "pass": true,
+      "detail": "{'first': 1, 'second': 1}"
+    },
+    {
+      "name": "handoff.relativePaths",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "handoff.files",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "handoff.notM4",
+      "pass": true,
+      "detail": "m5_m5smoke71b3087a"
+    },
+    {
+      "name": "package.relativeNames",
+      "pass": true,
+      "detail": "['project.json', 'script/current.txt', 'script/versions.json', 'script/versions/v0001.txt', 'voice/final.mp3', 'voice/final.srt', 'voice/final.wav', 'voice/manifest.json', 'voice/narration.json', 'voice/imports/extra.wav', 'voice/imports/index.json', 'voice/tasks/smoke_task/status.json']"
+    },
+    {
+      "name": "package.includesProject",
+      "pass": true,
+      "detail": "13"
+    },
+    {
+      "name": "importPackage.newId",
+      "pass": true,
+      "detail": "p4f7ee42ae26"
+    },
+    {
+      "name": "importPackage.script",
+      "pass": true,
+      "detail": "92b1aa506635ee32bde630d74cb07ad9aadbaacef32bcd78fdf70d2e73389f41"
+    },
+    {
+      "name": "importPackage.narration",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "saveScript.newVersion",
+      "pass": true,
+      "detail": "{'id': 'v0002', 'savedAt': '2026-11-27T05:45:17+00:00', 'bytes': 42, 'sha256': 'd156436f44c44aee629c192c775f0dedd45c03af8e0009233f495336ce2c7965', 'note': 'stale marker', 'unchanged': False, 'stale': True}"
+    },
+    {
+      "name": "saveScript.staleMarker",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "saveScript.statusFallsBack",
+      "pass": true,
+      "detail": "Script Ready"
+    },
+    {
+      "name": "saveScript.narrationKept",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "selectVersion.unstales",
+      "pass": true,
+      "detail": "False"
+    },
+    {
+      "name": "selectVersion.statusRecovered",
+      "pass": true,
+      "detail": "Narration Ready"
+    },
+    {
+      "name": "trash.moved",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "restore.movedBack",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "delete.requiresConfirm",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "delete.permanent",
+      "pass": true,
+      "detail": "{'ok': True, 'pid': 'm5smoke71b3087a', 'action': 'delete_permanent', 'deleted': True, 'from': 'active'}"
+    },
+    {
+      "name": "cleanup.noSmokeProject",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "cleanup.noLegacyHandoff",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "cleanup.noLock",
+      "pass": true,
+      "detail": "True"
+    }
+  ],
+  "hashes": {
+    "scriptSha256": "92b1aa506635ee32bde630d74cb07ad9aadbaacef32bcd78fdf70d2e73389f41",
+    "wavSha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908",
+    "mp3Sha256": "f1927c9ad88428637620171a1f03fe31494742bcf208a4c74bc5f44f0b80e310",
+    "srtSha256": "300a921507068a4f4546ba442acbd3e85c10bf468336ba7e1121656d17e69579",
+    "handoffFingerprint": "de6c30a14bf2ea9999d81a1559c67217eb502d85cb2b03998f067ed41271ad1b",
+    "packageSha256": "cb31850e91348ffb1cb0201b8566d64a6a2350de9c7170f2a12cc1202598c04f"
+  },
+  "ids": {
+    "temporaryProject": "m5smoke71b3087a",
+    "legacyDirectorProject": "m5_m5smoke71b3087a",
+    "importedProject": "p4f7ee42ae26"
+  },
+  "details": {
+    "handoffRevision": 1,
+    "deletedFrom": "active"
+  }
+}
