@@ -75,7 +75,23 @@ Milestone 3.1 (added, not replacing Milestone 3):
 - `evidence/m3-1-family-story.scene.json`
 - `evidence/m3-1-vertical-story.scene.json`
 
-Older `evidence/character-*` files were already present and approved in Milestone 0; they were preserved and their SHA256 hashes were verified against `evidence/MANIFEST.txt`. The Milestone 0/1/2/3 hashes are unchanged after Milestone 3.1. See `evidence/MANIFEST.txt` (41 entries: 30 older + 11 M3.1) and `docs/qa/milestone-2-verification.json`, `docs/qa/milestone-3-verification.json`, `docs/qa/milestone-3-1-verification.json` for current hashes and technical checks.
+Milestone 4 (added, not replacing Milestone 0–3.1):
+
+- `evidence/m4-director-studio.png`
+- `evidence/m4-narration-timeline.png`
+- `evidence/m4-ai-context-export.png`
+- `evidence/m4-director-validation.png`
+- `evidence/m4-multiscene-preview.png`
+- `evidence/m4-director-story.mp4`
+- `evidence/m4-story-contact-sheet.png`
+- `evidence/m4-audio-sync-report.json`
+- `evidence/m4-ai-director-context.json`
+- `evidence/m4-ai-director-instructions.md`
+- `evidence/m4-director-plan.json`
+- `evidence/m4-director-plan-a.json`
+- `evidence/m4-director-plan-b.json`
+
+The M4 audio is a real MP3 imported read-only from `D:\TaoGiongDoc\CapCapTTS\data\audio\81ff6c13a307` (first 8 chunks, `41.312653s`, SHA256 `15ec5108f388a80a673f2a1a0b29438fdb1feda99ab26686f01ff8edd2dda213`). No TTS/Whisper model, voice conversion or ChatGPT API/key was used. Older `evidence/character-*` files were already present and approved in Milestone 0; they were preserved and their SHA256 hashes were verified against `evidence/MANIFEST.txt`. The Milestone 0/1/2/3/3.1 hashes are unchanged after Milestone 4. See `evidence/MANIFEST.txt` (55 entries: 30 older + 11 M3.1 + 14 M4) and `docs/qa/milestone-2-verification.json`, `docs/qa/milestone-3-verification.json`, `docs/qa/milestone-3-1-verification.json`, `docs/qa/milestone-4-verification.json` for current hashes and technical checks.
 
 ## Changes made on top of upstream `f7f3512`
 
@@ -121,15 +137,24 @@ Older `evidence/character-*` files were already present and approved in Mileston
 5. `v2/scenes/m3-1-family-story.json`, `v2/scenes/m3-1-vertical-story.json`, their project/snapshot files, generated compositions and two MP4s — final story has the child showing and drinking from the cup; the mother does not drink; there is no final `standUp`. The five-interaction proof used a temporary instrumented composition only.
 6. Documentation: `docs/MILESTONE_3_1_FINAL_REPORT.md`, `docs/qa/milestone-3-1-verification.json`, `docs/qa/m3-1-*.json`/`.txt` detail files and 11 new `evidence/MANIFEST.txt` entries.
 
-No runtime, character definition, SVG geometry, skeleton, GSAP animation, action preset, facial expression or animal animation was rewritten in Milestone 3 or 3.1. No new Rig Engine was introduced; no character is drawn from basic primitives, and no new per-character render function exists. Milestone 3.1 used only existing runtime V2 configuration and existing backgrounds.
+### Milestone 4 (after `b4bfbb3`)
+
+1. `tools/v2_director.py` — read-only narration import from TaoGiongDoc manifests/WAV/MP3/SRT with ffprobe + full-decode verification; authoritative `actual_start`/`actual_end`; AI Context export, Director Plan validator, data-only Scene JSON adapter (`leadIn:0`, `gap:0`, idle waits), re-timing loop, absolute sync report, multi-scene compile/render with frame-exact gap/tail pads.
+2. `tools/serve.py` — Director project/narration/context/validate/compile/render/cancel APIs with job worker; static handler rejects raw, encoded and double-encoded `..` segments and backslashes before `normpath`.
+3. `tools/scene.py`, `tools/v2_scene_build.py` — accept only non-negative numeric `leadIn`/`gap` so the adapter can remove implicit lead-in without touching runtime; no action/rig changes.
+4. `v2/director.html`, `v2/shared.js`, `v2/index.html` — six-step Director Studio and navigation/card. Director JSON is data only; validator refuses code, path traversal and prototype-pollution keys before compile.
+5. `tools/m4_offline_check.py`, `tools/m4_security_check.py`, `v2/data/director/projects/m4-story/`, three generated compositions and `evidence/m4-director-story.mp4`.
+6. Documentation: `docs/MILESTONE_4_FINAL_REPORT.md`, `docs/qa/milestone-4-verification.json`, M4 offline/security/sync detail files and 14 new `evidence/MANIFEST.txt` entries.
+
+No runtime, character definition, SVG geometry, skeleton, GSAP animation, action preset, facial expression or animal animation was rewritten in Milestone 3, 3.1 or 4. No new Rig Engine was introduced; no character is drawn from basic primitives, and no new per-character render function exists. Milestone 4 used only existing runtime V2 configuration, existing backgrounds and the imported real narration audio. Production-ready actions were limited to the M3.1 runtime-verified set; `drink` remains visually PARTIAL.
 
 ## Offline status
 
-**Full.** All V2 pages and the original Studio load JavaScript, fonts and assets locally; `tools/v2_offline_check.py` opened 7/7 M2 pages, `tools/m3_offline_check.py` opened 4/4 M3 pages and `tools/m3_1_offline_check.py` opened 9/9 M3.1 pages with external DNS refused, recording 0 external requests and 0 page errors. HyperFrames is pinned to the cached `0.9.52` and invoked with `npx --offline`. The M3.1 compile/render proof ran under a process-scoped invalid proxy plus Chrome DNS blocking; host firewall changes require admin and were not applied, so OS-wide network isolation is not claimed. See `docs/qa/m2-offline-results.json`, `docs/qa/m3-offline-results.json`, `docs/qa/m3-1-offline-results.json` and `docs/qa/m3-1-offline-render.json`; this is a technical check, not an aesthetic review.
+**Full within the process scope.** All V2 pages and the original Studio load JavaScript, fonts and assets locally; `tools/v2_offline_check.py` opened 7/7 M2 pages, `tools/m3_offline_check.py` opened 4/4 M3 pages and `tools/m3_1_offline_check.py` opened 9/9 M3.1 pages with external DNS refused, recording 0 external requests and 0 page errors. `tools/m4_offline_check.py` applies the same process-scoped DNS/proxy denial to Director Studio and the three M4 compositions and writes `docs/qa/m4-offline-results.json`. HyperFrames is pinned to the cached `0.9.52` and invoked with `npx --offline`. Host firewall changes require admin and were not applied, so OS-wide network isolation is not claimed. See `docs/qa/m2-offline-results.json`, `docs/qa/m3-offline-results.json`, `docs/qa/m3-1-offline-results.json`, `docs/qa/m3-1-offline-render.json` and `docs/qa/m4-offline-results.json`; this is a technical check, not an aesthetic review.
 
 ## Git
 
-Baseline commit: `ee0c09a006e13ddb3116e7f265891639d87121a5`. Milestone 1 handoff: `ef4246f`. Milestone 2 implementation commit: `a1789a7dafc7a30ffbf07128ab0830c1eb2192c9` (followed by a docs-only commit recording this hash). Milestone 3 implementation commit: `602c39d6e136385769234a23412d7293ddcd191f` (followed by a docs-only commit recording this hash). Milestone 3.1 implementation commit: `5fd934584f25f319f1a78efb3d3128f4dffdd9b4` (followed by a docs-only commit recording this hash). No push was performed. Git ownership on this host requires a per-command override:
+Baseline commit: `ee0c09a006e13ddb3116e7f265891639d87121a5`. Milestone 1 handoff: `ef4246f`. Milestone 2 implementation commit: `a1789a7dafc7a30ffbf07128ab0830c1eb2192c9` (followed by a docs-only commit recording this hash). Milestone 3 implementation commit: `602c39d6e136385769234a23412d7293ddcd191f` (followed by a docs-only commit recording this hash). Milestone 3.1 implementation commit: `5fd934584f25f319f1a78efb3d3128f4dffdd9b4` (followed by docs commit `b4bfbb388be632182655421fbce3ea21b3c4c24b` recording this hash). Milestone 4 implementation and docs commits are recorded in `docs/qa/milestone-4-verification.json`. No push was performed. Git ownership on this host requires a per-command override:
 
 ```powershell
 git -c safe.directory='D:/AI-Motion-Studio-V2' -C 'D:\AI-Motion-Studio-V2' <command>

@@ -1,0 +1,177 @@
+{
+  "status": "PASS",
+  "base": "http://127.0.0.1:8301",
+  "note": "Director JSON is data only: no eval, no shell, no actions or rig edits; validator rejects code/path/catalog/continuity violations before compile.",
+  "planCases": [
+    {
+      "name": "wrong-schema",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "schemaVersion",
+      "errors": [
+        "schemaVersion: expected 'm4-director/1'"
+      ]
+    },
+    {
+      "name": "wrong-project",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "projectId",
+      "errors": [
+        "projectId: does not match the open project"
+      ]
+    },
+    {
+      "name": "wrong-catalog",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "catalogHash",
+      "errors": [
+        "catalogHash: does not match the exported catalog"
+      ]
+    },
+    {
+      "name": "wrong-audio-hash",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "narrationRef.audioSha256",
+      "errors": [
+        "narrationRef.audioSha256: does not match the imported audio"
+      ]
+    },
+    {
+      "name": "eval-code",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "arbitrary code",
+      "errors": [
+        "plan.name: arbitrary code or path traversal is not allowed"
+      ]
+    },
+    {
+      "name": "script-tag",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "arbitrary code",
+      "errors": [
+        "plan.captionStyle.background: arbitrary code or path traversal is not allowed"
+      ]
+    },
+    {
+      "name": "prototype-pollution",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "arbitrary code",
+      "errors": [
+        "plan.__proto__: arbitrary code or path traversal is not allowed"
+      ]
+    },
+    {
+      "name": "relative-traversal",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "path traversal",
+      "errors": [
+        "plan.scenes[0].background: arbitrary code or path traversal is not allowed",
+        "scenes[0].background: unknown background '../v2/data/secret'"
+      ]
+    },
+    {
+      "name": "absolute-path",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "path traversal",
+      "errors": [
+        "plan.scenes[0].background: arbitrary code or path traversal is not allowed",
+        "scenes[0].background: unknown background 'D:\\\\Windows'"
+      ]
+    },
+    {
+      "name": "unknown-action",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "unknown action",
+      "errors": [
+        "scenes[0].actions[0].action: unknown action 'exec'"
+      ]
+    },
+    {
+      "name": "unknown-character",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "unknown character",
+      "errors": [
+        "casting.a.characterId: unknown character 'not-a-character'"
+      ]
+    },
+    {
+      "name": "broken-continuity",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "continuity",
+      "errors": [
+        "scenes[1].characters[0]: character continuity broken for 'a'"
+      ]
+    },
+    {
+      "name": "speech-overlap",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "overlaps",
+      "errors": [
+        "scenes[0].actions[0]: action at 0.000s overlaps 'a' speaking — use another character or place it in a gap (actions appended after `say` shift later captions)"
+      ]
+    },
+    {
+      "name": "segment-outside-scene",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "outside scene",
+      "errors": [
+        "scenes[0].dialogueSegments[0]: segment time 0.000–5.435s outside scene",
+        "scenes[0].dialogueSegments[1]: segment time 5.555–10.116s outside scene",
+        "scenes[0].dialogueSegments[2]: segment time 10.236–17.471s outside scene",
+        "scenes[0].actions[0].at: outside scene bounds"
+      ]
+    },
+    {
+      "name": "duplicate-scene-id",
+      "httpStatus": 422,
+      "rejected": true,
+      "needle": "duplicate scene id",
+      "errors": [
+        "scenes[1].id: duplicate scene id 's1'"
+      ]
+    }
+  ],
+  "staticPathCases": [
+    {
+      "path": "/v2/../tools/serve.py",
+      "httpStatus": 404,
+      "blocked": true
+    },
+    {
+      "path": "/v2/%2e%2e/tools/serve.py",
+      "httpStatus": 404,
+      "blocked": true
+    },
+    {
+      "path": "/v2/data/../../NOTICE.md",
+      "httpStatus": 404,
+      "blocked": true
+    },
+    {
+      "path": "/api/v2/director/../../tools/serve.py",
+      "httpStatus": 404,
+      "blocked": true
+    }
+  ],
+  "sideEffects": [],
+  "watchedFiles": [
+    "compile.json",
+    "plan.json",
+    "render.json",
+    "sync.json",
+    "validation.json"
+  ]
+}

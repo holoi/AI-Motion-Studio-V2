@@ -1,0 +1,81 @@
+{
+  "tool": "tools/m4_offline_check.py",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "base": "http://127.0.0.1:8301",
+  "dns_policy": "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost",
+  "per_page_timeout_s": 120,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "v2-home",
+      "url": "http://127.0.0.1:8301/v2/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.61,
+      "wait": [
+        "--wait-js",
+        "document.title.includes('Studio')"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "director-studio",
+      "url": "http://127.0.0.1:8301/v2/director.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.66,
+      "wait": [
+        "--wait-js",
+        "document.title === 'Director Studio'"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "m4-scene-s1",
+      "url": "http://127.0.0.1:8301/v2/scenes/m4_m4-story_s1/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.61,
+      "wait": [
+        "--wait",
+        "m4-m4-story-s1"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "m4-scene-s2",
+      "url": "http://127.0.0.1:8301/v2/scenes/m4_m4-story_s2/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.62,
+      "wait": [
+        "--wait",
+        "m4-m4-story-s2"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    },
+    {
+      "name": "m4-scene-s3",
+      "url": "http://127.0.0.1:8301/v2/scenes/m4_m4-story_s3/index.html",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.57,
+      "wait": [
+        "--wait",
+        "m4-m4-story-s3"
+      ],
+      "page_errors": "",
+      "external_requests": [],
+      "detail": ""
+    }
+  ],
+  "note": "Process-scoped DNS/proxy denial for the browser only; not a host firewall isolation."
+}

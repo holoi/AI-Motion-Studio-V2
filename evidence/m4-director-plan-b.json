@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "m4-director/1",
+  "projectId": "m4-story",
+  "catalogHash": "c24c5180e9c47692df4e59fa8cce4e78f6870996544dfa205926063f314f426a",
+  "narrationRef": {
+    "audioSha256": "15ec5108f388a80a673f2a1a0b29438fdb1feda99ab26686f01ff8edd2dda213",
+    "duration": 41.312653
+  },
+  "totalDuration": 41.312653,
+  "orientation": "landscape",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "fps": 30,
+  "captions": true,
+  "captionStyle": {
+    "fontSize": 44,
+    "background": "rgba(8, 12, 16, 0.78)",
+    "maxWidth": "72%"
+  },
+  "name": "Plan B — Đi xa mới thấy nhà",
+  "casting": [
+    {
+      "instance": "a",
+      "characterId": "father",
+      "snapshotRef": "live"
+    },
+    {
+      "instance": "b",
+      "characterId": "boy",
+      "snapshotRef": "live"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0.0,
+      "end": 17.471,
+      "background": "street",
+      "seed": 51,
+      "characters": [
+        {
+          "instance": "a",
+          "assetId": "father",
+          "x": 1360,
+          "height": 780,
+          "faces": "b",
+          "holds": {
+            "R": "cup"
+          }
+        },
+        {
+          "instance": "b",
+          "assetId": "boy",
+          "x": 500,
+          "height": 720,
+          "faces": "a",
+          "holds": {
+            "R": "cup"
+          }
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_0",
+          "character": "b",
+          "talking": true
+        },
+        {
+          "segmentId": "seg_1",
+          "character": "a",
+          "talking": true
+        },
+        {
+          "segmentId": "seg_2",
+          "character": "b",
+          "talking": true
+        }
+      ],
+      "actions": [
+        {
+          "id": "a-walk-1",
+          "at": 0.0,
+          "character": "a",
+          "action": "walk",
+          "duration": 1.38
+        },
+        {
+          "id": "b-drink-1",
+          "at": 5.555,
+          "character": "b",
+          "action": "drink",
+          "duration": 1.38
+        },
+        {
+          "id": "a-walk-2",
+          "at": 10.236,
+          "character": "a",
+          "action": "walk",
+          "duration": 1.38
+        }
+      ],
+      "expressions": [
+        {
+          "at": 0.0,
+          "character": "b",
+          "expression": "surprised"
+        },
+        {
+          "at": 5.555,
+          "character": "a",
+          "expression": "happy"
+        },
+        {
+          "at": 10.236,
+          "character": "b",
+          "expression": "sad"
+        }
+      ],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 0.0,
+          "shot": "face"
+        },
+        {
+          "at": 5.555,
+          "shot": "wide"
+        },
+        {
+          "at": 10.236,
+          "shot": "chest"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s2",
+      "start": 17.591,
+      "end": 30.523,
+      "background": "village",
+      "seed": 52,
+      "characters": [
+        {
+          "instance": "a",
+          "assetId": "father",
+          "x": 1360,
+          "height": 780,
+          "faces": "b",
+          "holds": {
+            "R": "cup"
+          }
+        },
+        {
+          "instance": "b",
+          "assetId": "boy",
+          "x": 500,
+          "height": 720,
+          "faces": "a",
+          "holds": {
+            "R": "cup"
+          }
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_3",
+          "character": "a",
+          "talking": true
+        },
+        {
+          "segmentId": "seg_4",
+          "character": "b",
+          "talking": true
+        },
+        {
+          "segmentId": "seg_5",
+          "character": "a",
+          "talking": true
+        }
+      ],
+      "actions": [
+        {
+          "id": "b-walk-2",
+          "at": 17.591,
+          "character": "b",
+          "action": "walk",
+          "duration": 1.38
+        },
+        {
+          "id": "a-drink-2",
+          "at": 21.071,
+          "character": "a",
+          "action": "drink",
+          "duration": 1.38
+        },
+        {
+          "id": "b-walk-3",
+          "at": 25.845,
+          "character": "b",
+          "action": "walk",
+          "duration": 1.38
+        }
+      ],
+      "expressions": [
+        {
+          "at": 17.591,
+          "character": "a",
+          "expression": "thinking"
+        },
+        {
+          "at": 21.071,
+          "character": "b",
+          "expression": "happy"
+        },
+        {
+          "at": 25.845,
+          "character": "a",
+          "expression": "worried"
+        }
+      ],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 17.591,
+          "shot": "full"
+        },
+        {
+          "at": 21.071,
+          "shot": "face"
+        },
+        {
+          "at": 25.845,
+          "shot": "wide"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s3",
+      "start": 30.643,
+      "end": 41.172,
+      "background": "living-room",
+      "seed": 53,
+      "characters": [
+        {
+          "instance": "a",
+          "assetId": "father",
+          "x": 1360,
+          "height": 780,
+          "faces": "b",
+          "holds": {
+            "R": "cup"
+          }
+        },
+        {
+          "instance": "b",
+          "assetId": "boy",
+          "x": 500,
+          "height": 720,
+          "faces": "a",
+          "holds": {
+            "R": "cup"
+          }
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_6",
+          "character": "b",
+          "talking": true
+        },
+        {
+          "segmentId": "seg_7",
+          "character": "a",
+          "talking": true
+        }
+      ],
+      "actions": [
+        {
+          "id": "a-walk-3",
+          "at": 30.643,
+          "character": "a",
+          "action": "walk",
+          "duration": 1.38
+        },
+        {
+          "id": "b-drink-4",
+          "at": 36.892,
+          "character": "b",
+          "action": "drink",
+          "duration": 1.38
+        }
+      ],
+      "expressions": [
+        {
+          "at": 30.643,
+          "character": "b",
+          "expression": "thinking"
+        },
+        {
+          "at": 36.892,
+          "character": "a",
+          "expression": "happy"
+        }
+      ],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 30.643,
+          "shot": "chest"
+        },
+        {
+          "at": 36.892,
+          "shot": "wide"
+        }
+      ],
+      "transitions": []
+    }
+  ]
+}
