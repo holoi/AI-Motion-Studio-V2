@@ -304,6 +304,15 @@ def context_for(project):
     data = load_catalogs()
     library, catalog = data['library'], data['catalog']
     narration = project.get('narration') or {}
+    handoff = project.get('m5Handoff') if isinstance(project.get('m5Handoff'), dict) else {}
+    narration_import = project.get('narrationImport') if isinstance(project.get('narrationImport'), dict) else {}
+    handoff_revision = int(handoff.get('revision') or 0)
+    handoff_fingerprint = str(handoff.get('fingerprint') or '')
+    context_revision = (
+        f'{handoff_revision}:{handoff_fingerprint[:16]}' if handoff_revision and handoff_fingerprint
+        else (handoff_fingerprint[:16] if handoff_fingerprint else None)
+    )
+    source_project = str(handoff.get('sourceProjectId') or narration_import.get('sourceProjectId') or project.get('id') or '')
     actions = []
     for item in library.get('actions', []):
         ident = item.get('id')
@@ -371,6 +380,7 @@ def context_for(project):
                    for item in data['backgrounds'].get('items', [])]
     return {
         'contextVersion': CONTEXT_VERSION,
+        'contextRevision': context_revision,
         'generatedAt': utc_now(),
         'project': {
             'id': project.get('id'), 'name': project.get('name'),
@@ -379,6 +389,13 @@ def context_for(project):
             'narrationDuration': narration.get('duration'),
             'catalogHash': catalog_hash(), 'catalogVersion': catalog.get('runtimeVersion'),
             'directorSchemaVersion': SCHEMA_VERSION, 'runtime': runtime_snapshot(),
+            'sourceProjectId': source_project,
+            'handoff': {
+                'schema': handoff.get('schema'),
+                'revision': handoff_revision or None,
+                'handoffAt': handoff.get('handoffAt'),
+                'fingerprint': handoff_fingerprint or None,
+            },
         },
         'narration': {
             'text': narration.get('originalText') or ' '.join(s['text'] for s in narration.get('segments', [])),
@@ -388,6 +405,12 @@ def context_for(project):
             'segments': narration.get('segments', []),
             'gaps': narration.get('gapCount', 0),
             'subtitleCues': narration.get('subtitleCues', []),
+            'timingPolicy': {
+                'authoritativeFields': ['chunks[*].actual_start', 'chunks[*].actual_end'],
+                'estimatedFieldsUsed': False,
+            },
+            'sourceTaskId': narration.get('taskId') or narration.get('sourceTaskId'),
+            'handoffRevision': handoff_revision or None,
         },
         'characters': {
             'count': len(people), 'items': people,
@@ -422,12 +445,15 @@ def context_for(project):
 
 def instructions_for(context):
     project = context['project']
+    context_revision = context.get('contextRevision')
     lines = [
-        '# AI Director Instructions — Milestone 4',
+        '# AI Director Instructions',
         '',
         f"Schema: `{SCHEMA_VERSION}` · Project: `{project['id']}` · {project['orientation']} "
         f"{project['resolution']['width']}×{project['resolution']['height']} @ {project['fps']} FPS.",
         f"Catalog hash: `{project['catalogHash']}`. Narration duration: `{project['narrationDuration']}s`.",
+        f"Context revision: `{context_revision}` · Handoff revision: `{project.get('handoff', {}).get('revision')}`.",
+        'Thời lượng narration lấy từ `chunks[*].actual_start`/`actual_end`; `estimated_*` chỉ để lên kế hoạch.',
         '',
         'Bạn là đạo diễn. Trả về **một JSON object duy nhất**, không markdown, không HTML, không CSS, không JS.',
         'Chỉ dùng ID có trong `ai-director-context.json`. Không bịa action ID, character ID hay background ID.',
@@ -441,6 +467,7 @@ def instructions_for(context):
         f'  "schemaVersion": "{SCHEMA_VERSION}",',
         f'  "projectId": "{project["id"]}",',
         f'  "catalogHash": "{project["catalogHash"]}",',
+        f'  "contextRevision": "{context_revision or ""}",',
         '  "narrationRef": { "audioSha256": "...", "duration": 0 },',
         '  "totalDuration": 0,',
         f'  "orientation": "{project["orientation"]}",',
@@ -512,6 +539,15 @@ def validate_plan(project, plan):
         errors.append('projectId: does not match the open project')
     if plan.get('catalogHash') != catalog_hash():
         errors.append('catalogHash: does not match the exported catalog')
+    handoff = project.get('m5Handoff') if isinstance(project.get('m5Handoff'), dict) else {}
+    fingerprint = str(handoff.get('fingerprint') or '')
+    revision = int(handoff.get('revision') or 0)
+    expected_revision = (
+        f'{revision}:{fingerprint[:16]}' if revision and fingerprint
+        else (fingerprint[:16] if fingerprint else None)
+    )
+    if expected_revision and 'contextRevision' in plan and plan.get('contextRevision') != expected_revision:
+        errors.append('contextRevision: does not match the exported AI Context for this narration revision')
     narration = project.get('narration') or {}
     reference = plan.get('narrationRef') or {}
     if reference.get('audioSha256') != (narration.get('audio') or {}).get('sha256'):
@@ -1249,7 +1285,10 @@ def export_context(ident):
     write_json(os.path.join(dest, 'context.json'), context)
     with open(os.path.join(dest, 'instructions.md'), 'w', encoding='utf-8', newline='\n') as handle:
         handle.write(instructions)
+    handoff = project.get('m5Handoff') if isinstance(project.get('m5Handoff'), dict) else {}
     return {'context': context, 'instructions': instructions,
+            'contextRevision': context.get('contextRevision'),
+            'handoffRevision': int(handoff.get('revision') or 0) or None,
             'contextFile': os.path.relpath(os.path.join(dest, 'context.json'), GOC).replace('\\', '/'),
             'instructionsFile': os.path.relpath(os.path.join(dest, 'instructions.md'), GOC).replace('\\', '/')}, None
 

@@ -9,28 +9,266 @@ export const FULL_VIEW = '0 0 400 470';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+/* ── Một dự án dùng chung cho mọi trang sản xuất ─────────────────────────── */
+const ACTIVE_KEY = 'm5.activeProject';
+const PROJECT_ID = /^[a-z][a-z0-9_-]{0,47}$/;
+const projectCache = new Map();
+const projectFlights = new Map();
+
+export function isValidProjectId(pid) {
+  return typeof pid === 'string' && PROJECT_ID.test(pid);
+}
+
+export function currentProject() {
+  let pid = '';
+  try { pid = localStorage.getItem(ACTIVE_KEY) || ''; } catch { return ''; }
+  return isValidProjectId(pid) ? pid : '';
+}
+
+function projectName(pid) {
+  const record = projectCache.get(pid);
+  return record && record.name ? String(record.name) : 'Dự án đang chọn';
+}
+
+export function setActiveProject(pid) {
+  const value = pid === null || pid === undefined ? '' : String(pid);
+  if (value && !isValidProjectId(value)) {
+    throw new RangeError('project id: dùng chữ thường, số, _ hoặc - (tối đa 48 ký tự)');
+  }
+  try { localStorage.setItem(ACTIVE_KEY, value); } catch { /* private mode */ }
+
+  const header = document.getElementById('activeProject');
+  if (header && header.value !== value) {
+    if (value && !Array.from(header.options || []).some((option) => option.value === value)) {
+      header.insertAdjacentHTML('beforeend', `<option value="${esc(value)}">${esc(projectName(value))}</option>`);
+    }
+    header.value = value;
+  }
+
+  const detail = { pid: value };
+  document.dispatchEvent(new CustomEvent('m5:projectchange', { detail }));
+  // Alias cho các trang cũ lắng nghe sự kiện tên ngắn.
+  document.dispatchEvent(new CustomEvent('m:projectchange', { detail }));
+  return value;
+}
+
+export function onActiveProject(cb) {
+  if (typeof cb !== 'function') return () => {};
+  const handler = (event) => {
+    const pid = event && event.detail ? event.detail.pid : currentProject();
+    if (pid === '' || isValidProjectId(pid)) cb(pid);
+  };
+  document.addEventListener('m5:projectchange', handler);
+  const pid = currentProject();
+  if (pid) cb(pid);
+  return () => document.removeEventListener('m5:projectchange', handler);
+}
+
+/** Danh sách dự án được chia sẻ giữa header và các select của trang. */
+export async function listProjects(trashed = false, force = false) {
+  const key = trashed ? 'trashed' : 'active';
+  if (!force && projectFlights.has(key)) return projectFlights.get(key);
+  const flight = (async () => {
+    const data = await m5api('/projects' + (trashed ? '?trashed=1' : ''));
+    const projects = Array.isArray(data.projects) ? data.projects : [];
+    projects.forEach((record) => { if (record && record.id) projectCache.set(record.id, record); });
+    return projects;
+  })();
+  projectFlights.set(key, flight);
+  try { return await flight; } finally { projectFlights.delete(key); }
+}
+
+export function invalidateProjects() {
+  projectFlights.clear();
+  projectCache.clear();
+  document.dispatchEvent(new CustomEvent('m5:projectschange'));
+}
+
+export function activeProjectSummary() {
+  return projectCache.get(currentProject()) || null;
+}
+
+export function projectLink(page, pid) {
+  const target = page || 'index.html';
+  if (!pid || !isValidProjectId(pid)) return target;
+  return target + (target.includes('?') ? '&' : '?') + 'pid=' + encodeURIComponent(pid);
+}
+
+/**
+ * Gắn một select của trang vào dự án dùng chung.
+ * Ưu tiên ?pid= → localStorage → dự án đầu tiên; không có dự án thì vẫn hiển thị option rõ ràng.
+ */
+export async function bindActiveProject(select, onChange) {
+  if (!select) return currentProject();
+  const queryPid = new URLSearchParams(location.search).get('pid');
+  const seedPid = isValidProjectId(queryPid) ? queryPid : '';
+  let notified = null;
+  let alive = true;
+  let lastFetchFailed = false;
+
+  function optionsFrom(projects) {
+    const items = projects.filter((record) => record && record.id && !record.trashed);
+    select.innerHTML = items.length
+      ? items.map((record) => `<option value="${esc(record.id)}">${esc(record.name || 'Dự án chưa đặt tên')}</option>`).join('')
+      : '<option value="">Chưa có dự án</option>';
+    delete select.dataset.error;
+  }
+
+  async function populate() {
+    lastFetchFailed = false;
+    try {
+      const projects = await listProjects(false);
+      if (!alive) return '';
+      optionsFrom(projects);
+      const ids = new Set(projects.filter((record) => !record.trashed).map((record) => record.id));
+      let pid = seedPid && ids.has(seedPid) ? seedPid : '';
+      if (!pid) {
+        const saved = currentProject();
+        if (saved && ids.has(saved)) pid = saved;
+      }
+      if (!pid && ids.size) pid = projects.find((record) => !record.trashed).id;
+      if (!pid) pid = '';
+      if (select.value !== pid) select.value = pid;
+      return pid;
+    } catch (error) {
+      lastFetchFailed = true;
+      if (!alive) return '';
+      select.innerHTML = '<option value="">Chưa có dự án</option>';
+      select.dataset.error = error && error.message ? error.message : 'Không tải được dự án';
+      try { status('Không tải được danh sách dự án', true); } catch { /* status element absent */ }
+      document.dispatchEvent(new CustomEvent('m5:projectserror', { detail: { error } }));
+      return '';
+    }
+  }
+
+  function notify(pid) {
+    if (notified === pid || typeof onChange !== 'function') return;
+    notified = pid;
+    try {
+      const result = onChange(pid);
+      if (result && typeof result.catch === 'function') result.catch((error) => note(esc(error && error.message), 'err'));
+    } catch (error) { note(esc(error && error.message), 'err'); }
+  }
+
+  function onProjectChange(event) {
+    const pid = event && event.detail ? event.detail.pid : currentProject();
+    if (pid !== '' && !isValidProjectId(pid)) return;
+    if (select.value !== pid) {
+      if (pid && !Array.from(select.options || []).some((option) => option.value === pid)) {
+        select.insertAdjacentHTML('beforeend', `<option value="${esc(pid)}">${esc(projectName(pid))}</option>`);
+      }
+      select.value = pid;
+    }
+    notify(pid);
+  }
+
+  async function onProjectsChange() {
+    const pid = await populate();
+    if (lastFetchFailed) return;
+    if (pid !== currentProject()) { setActiveProject(pid); return; }
+    if (select.value !== pid) select.value = pid;
+  }
+
+  const onSelectChange = () => {
+    const pid = select.value || '';
+    if (pid && !isValidProjectId(pid)) { select.value = currentProject(); return; }
+    setActiveProject(pid);
+  };
+  select.addEventListener('change', onSelectChange);
+  document.addEventListener('m5:projectchange', onProjectChange);
+  document.addEventListener('m:projectchange', onProjectChange);
+  document.addEventListener('m5:projectschange', onProjectsChange);
+  select._m5Unbind = () => {
+    alive = false;
+    select.removeEventListener('change', onSelectChange);
+    document.removeEventListener('m5:projectchange', onProjectChange);
+    document.removeEventListener('m:projectchange', onProjectChange);
+    document.removeEventListener('m5:projectschange', onProjectsChange);
+  };
+
+  const initial = await populate();
+  if (!lastFetchFailed) setActiveProject(initial);
+  return currentProject();
+}
+
 export function shell(active) {
-  const links = [
-    ['projects.html', 'Dự án'],
-    ['script.html', 'Kịch bản'],
-    ['voice.html', 'Giọng đọc'],
-    ['timeline.html', 'Master Timeline'],
-    ['director.html', 'Director Studio'],
-    ['render.html', 'Render Manager'],
-    ['outputs.html', 'Video đã xuất'],
-    ['settings.html', 'Cài đặt / QA'],
-    ['library.html', 'Thư viện nhân vật'],
-    ['builder.html', 'Character Builder'],
-    ['catalog.html', 'Asset Catalog'],
-    ['scene.html', 'Scene Studio'],
-    ['index.html', 'Tổng quan'],
+  const groups = [
+    { label: 'Tổng quan', links: [['index.html', 'Tổng quan']] },
+    { label: 'Sản xuất', links: [
+      ['projects.html', 'Dự án'],
+      ['script.html', 'Kịch bản'],
+      ['voice.html', 'Giọng đọc'],
+      ['timeline.html', 'Timeline & Preview'],
+      ['director.html', 'Đạo diễn AI'],
+      ['render.html', 'Xuất video'],
+      ['outputs.html', 'Video đã xuất'],
+    ] },
+    { label: 'Thư viện', links: [
+      ['library.html', 'Thư viện nhân vật'],
+      ['builder.html', 'Character Builder'],
+      ['catalog.html', 'Asset Catalog'],
+      ['scene.html?tab=backgrounds', 'Bối cảnh và đạo cụ'],
+      ['scene.html?tab=actions', 'Hành động'],
+      ['scene.html', 'Scene Studio'],
+    ] },
+    { label: 'Hệ thống', links: [
+      ['settings.html', 'Cài đặt'],
+      ['settings.html?tab=qa', 'Kiểm tra hệ thống'],
+    ] },
   ];
+  const current = typeof active === 'string' && active
+    ? active
+    : (location.pathname.split('/').filter(Boolean).pop() || 'index.html');
+
+  const sidebar = groups.map((group) => {
+    const open = group.links.some(([href]) => href === current) || group.label === 'Tổng quan' || group.label === 'Sản xuất';
+    return `<details class="shell-group"${open ? ' open' : ''}>
+      <summary>${esc(group.label)}</summary>
+      <nav>${group.links.map(([href, label]) => {
+        const isActive = href === current;
+        return `<a href="${href}"${isActive ? ' class="active" aria-current="page"' : ''}>${esc(label)}</a>`;
+      }).join('')}</nav>
+    </details>`;
+  }).join('');
+
   document.body.insertAdjacentHTML('afterbegin', `
     <header class="shell-header">
+      <button type="button" class="btn ghost shell-menu-toggle" id="shellMenuToggle" aria-label="Mở menu điều hướng" aria-expanded="false">☰</button>
       <div class="brand"><i></i><span>AI-Motion-Studio <small>V2 · Studio</small></span></div>
-      <nav class="shell-nav">${links.map(([href, label]) => `<a href="${href}" class="${active === href ? 'active' : ''}">${label}</a>`).join('')}</nav>
+      <div class="field shell-project"><label for="activeProject">Dự án hiện tại</label>
+        <select id="activeProject"><option value="">Chưa có dự án</option></select>
+      </div>
       <div class="shell-status" id="shellStatus">Đang tải runtime…</div>
-    </header>`);
+    </header>
+    <aside class="shell-sidebar" id="shellSidebar">
+      <nav class="shell-groups" aria-label="Điều hướng studio">${sidebar}</nav>
+      <div class="shell-sidebar-foot">Một dự án · nhiều bước sản xuất<br>Không tải tài nguyên từ mạng.</div>
+    </aside>`);
+
+  const headerEl = document.querySelector('.shell-header');
+  const sidebarEl = document.getElementById('shellSidebar');
+  const toggle = document.getElementById('shellMenuToggle');
+  const syncHeaderHeight = () => {
+    if (!headerEl) return;
+    document.documentElement.style.setProperty('--shell-header-h', Math.round(headerEl.getBoundingClientRect().height) + 'px');
+  };
+  if (headerEl && typeof ResizeObserver !== 'undefined') new ResizeObserver(syncHeaderHeight).observe(headerEl);
+  else window.addEventListener('resize', syncHeaderHeight);
+  syncHeaderHeight();
+
+  if (toggle) toggle.addEventListener('click', () => {
+    const opened = document.body.classList.toggle('shell-sidebar-open');
+    toggle.setAttribute('aria-expanded', String(opened));
+  });
+  if (sidebarEl) sidebarEl.addEventListener('click', (event) => {
+    if (event.target.closest('a')) {
+      document.body.classList.remove('shell-sidebar-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  const headerSelect = document.getElementById('activeProject');
+  if (headerSelect) bindActiveProject(headerSelect, null).catch((error) => note(esc(error && error.message), 'err'));
 }
 
 export async function api(path, options = {}) {
@@ -49,8 +287,8 @@ export const post = (path, data) => api(path, { method: 'POST', body: JSON.strin
 export const put = (path, data) => api(path, { method: 'PUT', body: JSON.stringify(data) });
 export const del = (path) => api(path, { method: 'DELETE' });
 
-// Milestone 5: unified production API and the internal voice proxy both live
-// under the same V2 origin.  No page ever talks to the voice worker directly.
+// Unified production API and the internal voice proxy both live under the same
+// V2 origin. No page ever talks to the voice worker directly.
 export const M5 = '/v2/api';
 export const VOICE = M5 + '/voice';
 

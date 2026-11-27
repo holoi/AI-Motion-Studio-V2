@@ -1,7 +1,7 @@
-/* Milestone 5 — unified production shell add-ons. Offline, no external assets. */
+/* Unified production shell add-ons. Offline, no external assets. */
 .m5-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
 .m5-stat { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
-.m5-stat b { display: block; font-size: 22px; color: var(--accent); }
+.m5-stat b { display: block; font-size: 22px; color: var(--accent); overflow-wrap: anywhere; }
 .m5-stat span { color: var(--muted); font-size: 11px; }
 .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
 .project-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); display: flex; flex-direction: column; gap: 10px; }
@@ -23,8 +23,28 @@
 .segment-bar.gap { background: #3b2f1a; color: #f6d9a6; }
 .timeline-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 74px; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line-soft); }
 .timeline-row span:last-child { color: var(--muted); font-size: 11px; text-align: right; }
-.log-box { max-height: 260px; overflow: auto; padding: 10px; border-radius: 8px; background: #08121a; color: var(--muted); font: 11px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+/* .log-box lives in shell.css — one definition only. */
 .m5-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
 .m5-row .field { flex: 1 1 180px; }
-textarea.script-editor { min-height: 320px; resize: vertical; line-height: 1.7; }
+textarea.script-editor { width: 100%; max-width: 100%; min-height: 320px; resize: vertical; line-height: 1.7; }
 audio { width: 100%; margin-top: 8px; }
+
+/* Explicit states and reusable layout helpers for production pages. */
+.m5-empty, .m5-loading, .m5-error {
+  padding: 14px 16px; border: 1px dashed var(--line); border-radius: 10px;
+  background: var(--panel); color: var(--muted); overflow-wrap: anywhere;
+}
+.m5-loading::before {
+  content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px;
+  border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%;
+  animation: spin .8s linear infinite; vertical-align: -1px;
+}
+.m5-error { border-style: solid; border-color: #603536; color: #ffd8d6; }
+.m5-section { margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.m5-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line-soft); }
+.m5-tabs button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); }
+.m5-tabs button:hover { color: var(--text); border-color: var(--accent); }
+.m5-tabs button.active { background: var(--panel-2); border-color: var(--accent); color: var(--text); font-weight: 600; }
+.m5-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: end; }
+.m5-timeline { display: flex; flex-direction: column; gap: 6px; }
+.m5-timeline .m5-row { align-items: center; }

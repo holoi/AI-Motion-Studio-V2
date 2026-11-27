@@ -11,82 +11,108 @@
 <main class="shell-main">
   <div class="page-head">
     <div>
-      <span class="eyebrow">Character &amp; Scene Studio</span>
-      <h1>AI-Motion-Studio V2</h1>
-      <p>Lớp sản xuất video hoạt hình kể chuyện xây trên runtime <code>character-skill-build@0.81.0</code>: Character Library, Builder dùng bộ số thật, Asset Catalog và Scene Studio dựng phân cảnh bằng Scene JSON / MP4.</p>
+      <span class="eyebrow">Studio sản xuất</span>
+      <h1>Tổng quan sản xuất</h1>
+      <p>Một dự án đi từ kịch bản, giọng đọc, timeline, đạo diễn đến video hoàn chỉnh. Mọi trạng thái được đọc từ tệp và endpoint có thật, không hiển thị dữ liệu giả.</p>
     </div>
   </div>
 
   <div class="notice">Chạy offline: không tải font hay script từ mạng. Khởi động <code>start-studio.bat</code>, mở <code>http://127.0.0.1:8300/v2/</code>.</div>
 
-  <div class="group-title" style="margin-top:22px">Milestone 5 · Một dự án → một video</div>
+  <section class="panel" style="margin-top:18px">
+    <div class="panel-head">
+      <h2>Dự án đang làm việc</h2>
+      <a id="summaryLink" class="btn small" href="projects.html">Quản lý dự án →</a>
+    </div>
+    <div class="panel-body">
+      <div id="activeSummary" class="m5-loading">Đang đọc dự án…</div>
+    </div>
+  </section>
+
+  <div class="group-title" style="margin-top:22px">Sản xuất</div>
   <div class="grid-cards" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="projects.html">
       <strong style="font-size:17px">Quản lý dự án</strong>
-      <p class="muted">Một nơi lưu kịch bản phiên bản, giọng đọc, AI Context, Director Plan, render và video. Trạng thái suy ra từ tệp thật.</p>
+      <p class="muted">Tạo, đổi tên, nhân bản, lưu trữ và xuất gói. Một dự án duy nhất dùng chung cho mọi bước sản xuất.</p>
     </a>
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="script.html">
-      <strong style="font-size:17px">Script Studio</strong>
-      <p class="muted">Soạn kịch bản và lưu từng phiên bản bất biến; đổi kịch bản tự đánh dấu narration cũ.</p>
+      <strong style="font-size:17px">Kịch bản</strong>
+      <p class="muted">Soạn kịch bản và lưu từng phiên bản bất biến; đổi kịch bản tự đánh dấu giọng đọc cũ.</p>
     </a>
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="voice.html">
-      <strong style="font-size:17px">Voice Studio</strong>
+      <strong style="font-size:17px">Giọng đọc</strong>
       <p class="muted">Hai giọng Piper CPU nội bộ qua proxy V2; SRT và timeline dùng thời lượng thật từ manifest.</p>
     </a>
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="timeline.html">
-      <strong style="font-size:17px">Master Timeline</strong>
+      <strong style="font-size:17px">Timeline &amp; Preview</strong>
       <p class="muted">Gộp narration thật, scene đã compile và audio sync trên cùng một trục thời gian.</p>
     </a>
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="director.html">
+      <strong style="font-size:17px">Đạo diễn AI</strong>
+      <p class="muted">Narration thật → AI Context → Director JSON → validate → compile nhiều scene → MP4 có audio.</p>
+    </a>
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="render.html">
-      <strong style="font-size:17px">Render Manager</strong>
+      <strong style="font-size:17px">Xuất video</strong>
       <p class="muted">Xuất AI Context, render MP4 có audio, theo dõi job thật và huỷ khi cần.</p>
     </a>
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="outputs.html">
       <strong style="font-size:17px">Video đã xuất</strong>
       <p class="muted">MP4, báo cáo và gói dự án lấy trực tiếp từ đường dẫn đã lưu; không hiển thị tệp giả.</p>
     </a>
-    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="settings.html">
-      <strong style="font-size:17px">Cài đặt / QA</strong>
-      <p class="muted">Preflight, engine giọng, catalog qualification và các trạng thái nghiệm thu trung thực.</p>
-    </a>
   </div>
 
-  <div class="group-title" style="margin-top:26px">Nền tảng · Milestone 2–4</div>
+  <div class="group-title" style="margin-top:26px">Thư viện &amp; nền tảng</div>
   <div class="grid-cards" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="scene.html">
+      <strong style="font-size:17px">Scene Studio</strong>
+      <p class="muted">Dựng phân cảnh bằng Scene JSON thật: background, prop, action, expression, timeline 7 track, camera và xuất MP4.</p>
+    </a>
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="scene.html?tab=backgrounds">
+      <strong style="font-size:17px">Bối cảnh và đạo cụ</strong>
+      <p class="muted">Quản lý background và prop có sẵn, nhập ảnh từ máy, giữ metadata và trạng thái kiểm tra trực quan.</p>
+    </a>
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="scene.html?tab=actions">
+      <strong style="font-size:17px">Hành động</strong>
+      <p class="muted">Chọn action, combo và alias từ runtime thật để đưa vào từng cử chỉ của phân cảnh.</p>
+    </a>
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="library.html">
       <strong style="font-size:17px">Thư viện nhân vật</strong>
-      <p class="muted">Thumbnail, tìm kiếm, lọc nhóm, preview toàn thân/khuôn mặt, thử action, tạo/copy/đổi tên, save/reopen, trash/restore, import/export JSON.</p>
+      <p class="muted">Thumbnail, tìm kiếm, lọc nhóm, preview toàn thân/khuôn mặt, thử action, tạo/copy/đổi tên và import/export JSON.</p>
     </a>
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="builder.html">
       <strong style="font-size:17px">Character Builder</strong>
-      <p class="muted">8 body preset tác động config runtime thật; outfit/tóc/màu/tỉ lệch từ kit có sẵn; lưu trực tiếp vào thư viện.</p>
+      <p class="muted">8 body preset tác động config runtime thật; outfit, tóc, màu và tỉ lệ từ kit có sẵn; lưu vào thư viện.</p>
     </a>
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="catalog.html">
       <strong style="font-size:17px">Asset Catalog</strong>
-      <p class="muted">Số liệu lấy từ <code>VGCharacter.list()</code>; giải thích 12 thú runtime và phân biệt action/combo/alias/variant.</p>
+      <p class="muted">Số liệu lấy từ <code>VGCharacter.list()</code>; phân biệt action, combo, alias và variant.</p>
     </a>
-    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="scene.html">
-      <strong style="font-size:17px">Scene &amp; Action Studio</strong>
-      <p class="muted">Dựng phân cảnh bằng Scene JSON thật: background/prop/action/expression, timeline 7 track, camera, kiểm tra/dựng composition/xem trước/xuất MP4.</p>
+  </div>
+
+  <div class="group-title" style="margin-top:26px">Hệ thống</div>
+  <div class="grid-cards" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="settings.html">
+      <strong style="font-size:17px">Cài đặt</strong>
+      <p class="muted">Thông tin runtime, engine giọng và môi trường chạy offline của studio.</p>
     </a>
-    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="director.html">
-      <strong style="font-size:17px">Director Studio</strong>
-      <p class="muted">Milestone 4: narration thật → AI Context → Director JSON → validate → compile nhiều scene → preview → MP4 có audio, giữ timestamp tuyệt đối.</p>
+    <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="settings.html?tab=qa">
+      <strong style="font-size:17px">Kiểm tra hệ thống</strong>
+      <p class="muted">Preflight, catalog, trạng thái và bằng chứng đọc trực tiếp từ endpoint hoặc báo cáo trên đĩa.</p>
     </a>
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="/studio/">
       <strong style="font-size:17px">Character Studio gốc</strong>
-      <p class="muted">Giữ nguyên luồng chỉnh sửa Character Studio gốc; lưu <code>configs/&lt;id&gt;.json</code> rồi bake vào bundle.</p>
+      <p class="muted">Giữ nguyên luồng chỉnh sửa gốc; lưu <code>configs/&lt;id&gt;.json</code> rồi bake vào bundle.</p>
     </a>
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="/v2/scenes/test-scene/index.html">
       <strong style="font-size:17px">Scene JSON → MP4</strong>
       <p class="muted">Composition dựng từ <code>tools/scene.py</code>, render bằng HyperFrames 0.9.52 đã cache local.</p>
     </a>
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="/docs/MILESTONE_2_FINAL_REPORT.md">
-      <strong style="font-size:17px">Báo cáo nghiệm thu M2</strong>
+      <strong style="font-size:17px">Báo cáo nền tảng</strong>
       <p class="muted">Phạm vi, kết quả kiểm thử, ảnh/video evidence và trạng thái offline.</p>
     </a>
     <a class="panel" style="padding:20px;text-decoration:none;color:inherit" href="/docs/MILESTONE_3_FINAL_REPORT.md">
-      <strong style="font-size:17px">Báo cáo nghiệm thu M3</strong>
+      <strong style="font-size:17px">Báo cáo Scene &amp; Director</strong>
       <p class="muted">Scene Studio, hai video A/B, kiểm tra kỹ thuật và các trạng thái nghiệm thu trung thực.</p>
     </a>
   </div>
@@ -97,10 +123,59 @@
   </footer>
 </main>
 <script type="module">
-import { shell, status } from './shared.js';
+import { shell, status, note, esc, m5api, currentProject, setActiveProject, onActiveProject, projectLink, listProjects } from './shared.js';
 shell('index.html');
-status('V2 · Milestone 5 ready');
-window.__m5Ready = { page: 'index', unifiedStudio: true };
+
+const $ = (id) => document.getElementById(id);
+const summary = $('activeSummary');
+
+async function loadSummary(pid) {
+  summary.className = 'm5-loading';
+  summary.textContent = 'Đang đọc dự án…';
+  try {
+    const projects = (await listProjects(false)).filter((record) => record && !record.trashed);
+    const chosen = (pid && projects.find((record) => record.id === pid)) || projects[0] || null;
+    if (!chosen) {
+      summary.className = 'm5-empty';
+      summary.textContent = 'Chưa có dự án. Tạo dự án đầu tiên trong trang Quản lý dự án.';
+      $('summaryLink').href = 'projects.html';
+      status('Chưa có dự án');
+      window.__m5Ready = { page: 'index', unifiedStudio: true, projects: 0 };
+      return;
+    }
+    if (chosen.id !== currentProject()) { setActiveProject(chosen.id); return; }
+    const detail = await m5api('/projects/' + encodeURIComponent(chosen.id));
+    const script = detail.script || {};
+    const narration = detail.narration || {};
+    summary.className = '';
+    summary.innerHTML = `
+      <div class="m5-stats" style="margin-bottom:0">
+        <div class="m5-stat"><b>${esc(detail.name || chosen.name || 'Dự án chưa đặt tên')}</b><span>Tên dự án</span></div>
+        <div class="m5-stat"><b>${esc(detail.status || '—')}</b><span>Trạng thái</span></div>
+        <div class="m5-stat"><b>${esc(script.currentVersion || '—')}</b><span>Phiên bản kịch bản</span></div>
+        <div class="m5-stat"><b>${esc(narration.segments || 0)}</b><span>Đoạn giọng đọc</span></div>
+      </div>
+      <div class="btn-row full-width" style="margin-top:12px">
+        <a class="btn small" href="${projectLink('script.html', chosen.id)}">Kịch bản</a>
+        <a class="btn small" href="${projectLink('voice.html', chosen.id)}">Giọng đọc</a>
+        <a class="btn small" href="${projectLink('timeline.html', chosen.id)}">Timeline</a>
+        <a class="btn small" href="${projectLink('render.html', chosen.id)}">Xuất video</a>
+        <a class="btn small" href="${projectLink('outputs.html', chosen.id)}">Video đã xuất</a>
+      </div>`;
+    $('summaryLink').href = projectLink('projects.html', chosen.id);
+    status('Đang làm việc: ' + (detail.name || chosen.name || 'dự án'));
+    window.__m5Ready = { page: 'index', unifiedStudio: true, project: chosen.id };
+  } catch (error) {
+    summary.className = 'm5-error';
+    summary.textContent = 'Không đọc được dự án: ' + (error && error.message ? error.message : 'lỗi không xác định');
+    status('Lỗi dự án', true);
+    window.__m5Ready = { page: 'index', unifiedStudio: true, error: String(error && error.message || error) };
+  }
+}
+
+onActiveProject((pid) => { loadSummary(pid); });
+if (!currentProject()) loadSummary('');
+note('');
 </script>
 </body>
 </html>

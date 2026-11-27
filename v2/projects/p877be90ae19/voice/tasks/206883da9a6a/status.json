@@ -1,0 +1,23 @@
+{
+  "taskId": "206883da9a6a",
+  "status": "ready",
+  "updatedAt": "2026-11-27T06:54:19+00:00",
+  "scriptSha256": "20174eef865fa0f5938df32d8a7a93b4e64578ef95a605eb3f4634666823bde7",
+  "files": [
+    {
+      "name": "final.wav",
+      "bytes": 2027786,
+      "sha256": "3e12bdc7c8d6747aae2a18ae0c88f6d51d5f6f87578f90b5801915fa8586407b"
+    },
+    {
+      "name": "final.mp3",
+      "bytes": 1842198,
+      "sha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5"
+    },
+    {
+      "name": "final.srt",
+      "bytes": 1162,
+      "sha256": "cb2ef20401d417f460d5aa6dca3aecd9b2032831d9b49d91861a36b36ddce04f"
+    }
+  ]
+}

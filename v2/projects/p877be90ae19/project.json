@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "m5-project/1",
+  "id": "p877be90ae19",
+  "name": "Cuộc gọi về cho mẹ",
+  "orientation": "vertical",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 30,
+  "snapshots": {},
+  "createdAt": "2026-11-27T06:52:55+00:00",
+  "updatedAt": "2026-11-27T06:54:19+00:00",
+  "version": 4,
+  "scriptVersion": "v0001",
+  "scriptSha256": "20174eef865fa0f5938df32d8a7a93b4e64578ef95a605eb3f4634666823bde7"
+}

@@ -6,16 +6,20 @@
 <title>AI-Motion-Studio V2 · Video đã xuất</title>
 <link rel="stylesheet" href="shell.css">
 <link rel="stylesheet" href="m5.css">
+<style>
+  /* Layout only; colours come from the shared dark theme. */
+  .output-path { word-break: break-all; }
+</style>
 </head>
 <body>
 <main class="shell-main">
   <div class="page-head">
     <div>
-      <span class="eyebrow">Milestone 5 · Outputs</span>
+      <span class="eyebrow">V2 · Tệp đầu ra</span>
       <h1>Video đã xuất</h1>
-      <p>Danh sách tệp thật của dự án, gồm MP4 Director tại <code>v2/output/</code>, báo cáo render và mọi tệp trong thư mục <code>render/</code> của dự án. Không tạo tệp giả.</p>
+      <p>Danh sách tệp thật của dự án. Trang này là lối tắt tới bảng Outputs của Render Manager; mọi tệp đều có đường dẫn thật trong kho dự án.</p>
     </div>
-    <div class="field" style="min-width:280px"><label>Dự án</label><select id="project"></select></div>
+    <div class="field" style="min-width:280px"><label>Dự án đang làm</label><select id="project"></select></div>
   </div>
   <div id="notice" class="notice" hidden></div>
 
@@ -23,83 +27,183 @@
 
   <section class="panel">
     <div class="panel-head"><h2>Tệp đầu ra</h2><div class="btn-row">
-      <button id="refresh" class="btn small">Tải lại</button>
-      <a id="renderLink" class="btn small" href="render.html">Render Manager</a>
-      <button id="package" class="btn small">Tải gói dự án</button>
+      <button id="refresh" class="btn small" type="button">Tải lại</button>
+      <button id="package" class="btn small" type="button">Tải gói dự án</button>
+      <a id="renderLink" class="btn small" href="render.html?tab=outputs">Render Manager · Outputs →</a>
     </div></div>
     <div class="panel-body">
-      <div id="summary" class="muted">Chưa chọn dự án.</div>
-      <table class="m5-table" id="outputs" style="margin-top:12px" hidden>
-        <thead><tr><th>Tên</th><th>Nguồn</th><th>Đường dẫn thật</th><th>Kích thước</th><th>Mở</th></tr></thead>
+      <div id="summary" class="muted">Chưa có dự án.</div>
+      <table class="m5-table" id="outputsTable" hidden style="margin-top:12px">
+        <thead><tr><th>Tên</th><th>Nguồn</th><th>Đường dẫn thật</th><th>Kích thước</th><th>Xem / Tải</th><th>Quản lý</th></tr></thead>
         <tbody></tbody>
       </table>
-      <div id="empty" class="notice warn" hidden>Chưa có tệp đầu ra. Render từ Director Studio hoặc Render Manager trước.</div>
+      <div id="outputsEmpty" class="notice warn" hidden style="margin-top:12px">Chưa có tệp đầu ra. Hãy render từ Render Manager trước.</div>
     </div>
   </section>
 </main>
-<script type="module">
-import { shell, status, note, esc, m5api } from './shared.js';
-shell('outputs.html');
-const $ = (id) => document.getElementById(id);
-const queryPid = new URLSearchParams(location.search).get('pid');
-const human = (bytes) => bytes > 1024 * 1024 ? (bytes / 1024 / 1024).toFixed(2) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
 
-async function projects() {
+<div id="confirmModal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Xoá tệp đầu ra</h2>
+    <div id="confirmText" class="notice warn"></div>
+    <div class="btn-row" style="margin-top:16px; justify-content:flex-end">
+      <button id="cancelDelete" class="btn small" type="button">Giữ lại</button>
+      <button id="confirmDelete" class="btn danger small" type="button">Xoá vĩnh viễn</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import * as S from './shared.js';
+
+const { shell, status, note, esc, m5api, m5del } = S;
+const currentProject = S.currentProject || (() => document.getElementById('project').value);
+const projectLink = S.projectLink || ((page, pid) => page + '?pid=' + encodeURIComponent(pid));
+async function bindProject(select, onChange) {
+  if (S.bindActiveProject) return S.bindActiveProject(select, onChange);
   const data = await m5api('/projects');
   const items = (data.projects || []).filter((p) => !p.trashed);
-  $('project').innerHTML = items.map((p) => `<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.status)}</option>`).join('');
-  if (queryPid) $('project').value = queryPid;
-  if (!$('project').value && items.length) $('project').value = items[0].id;
-  return items.length;
+  select.innerHTML = items.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('') || '<option value="">— chưa có dự án —</option>';
+  const fromQuery = new URLSearchParams(location.search).get('pid');
+  let stored = ''; try { stored = localStorage.getItem('m5:activeProject') || ''; } catch { /* storage disabled */ }
+  const chosen = fromQuery || stored || (items[0] && items[0].id) || '';
+  if (chosen && Array.from(select.options).some((option) => option.value === chosen)) select.value = chosen;
+  select.addEventListener('change', () => onChange(select.value));
+  return select.value;
+}
+function watchProject(cb) {
+  if (S.onActiveProject) S.onActiveProject(cb);
+  else window.addEventListener('m5:projectchange', (event) => cb(event.detail || currentProject()));
 }
 
-async function load() {
-  const pid = $('project').value;
-  if (!pid) {
-    $('summary').textContent = 'Chưa có dự án.'; $('outputs').hidden = true;
-    window.__m5Ready = { page: 'outputs', projects: 0 }; return;
-  }
-  const [project, data] = await Promise.all([
-    m5api('/projects/' + pid), m5api('/projects/' + pid + '/outputs'),
-  ]);
-  const items = data.outputs || [];
-  const dr = (project.narration && project.narration.directorRender) || {};
-  $('stats').innerHTML = [
-    ['Trạng thái', project.status], ['Tệp đầu ra', items.length],
-    ['Video Director', dr.ok ? 'DONE' : '—'], ['Dung lượng', human((project.bytes && project.bytes.total) || 0)],
-  ].map(([label, value]) => `<div class="m5-stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`).join('');
-  $('summary').innerHTML = `Dự án <b>${esc(project.name)}</b> · <code>${esc(pid)}</code> · ` +
-    `render <span class="status-pill ${dr.ok ? 'good' : ''}">${dr.ok ? 'COMPLETED' : 'PENDING'}</span>` +
-    (dr.output ? ` · <a href="/${esc(dr.output)}" target="_blank">${esc(dr.output)}</a>` : '');
-  $('outputs').hidden = !items.length;
-  $('empty').hidden = !!items.length;
-  $('outputs').querySelector('tbody').innerHTML = items.map((item) => {
-    const video = /\.mp4$/i.test(item.path);
-    return `<tr><td>${video ? '🎬 ' : '📄 '}${esc(item.label)}</td><td>${esc(item.source)}</td>` +
-      `<td class="mono">${esc(item.path)}</td><td>${human(item.bytes)}</td>` +
-      `<td><a class="btn small" href="${esc(item.url)}" target="_blank">${video ? 'Xem' : 'Mở'}</a> ` +
-      `<a class="btn small" href="${esc(item.url)}" download>Tải</a></td></tr>`;
+shell('outputs.html');
+const $ = (id) => document.getElementById(id);
+const human = (bytes) => Number(bytes) > 1024 * 1024
+  ? (Number(bytes) / 1024 / 1024).toFixed(2) + ' MB'
+  : Math.max(1, Math.round(Number(bytes || 0) / 1024)) + ' KB';
+const state = { pid: '', name: '', project: null, outputs: [], pendingDelete: null, loading: false };
+window.__outputsState = state;
+
+function ready(extra = {}) {
+  window.__m5Ready = {
+    page: 'outputs', project: state.pid || null, projectName: state.name || null,
+    status: state.project && state.project.status || null, files: state.outputs.length, ...extra,
+  };
+  return window.__m5Ready;
+}
+
+function renderOutputs() {
+  const items = state.outputs;
+  $('summary').innerHTML = state.project
+    ? `Dự án <b>${esc(state.name)}</b> · ${esc(String(state.project.status || '—'))} · ${items.length} tệp đầu ra`
+    : 'Chưa có dự án.';
+  $('stats').innerHTML = state.project
+    ? [['Trạng thái', state.project.status || '—'], ['Tệp đầu ra', String(items.length)],
+       ['Dung lượng', human((state.project.bytes && state.project.bytes.total) || 0)]]
+        .map(([label, value]) => `<div class="m5-stat"><b>${esc(String(value))}</b><span>${esc(label)}</span></div>`).join('')
+    : '';
+  $('outputsTable').hidden = !items.length;
+  $('outputsEmpty').hidden = !!items.length || !state.project;
+  if (!items.length) { $('outputsTable').querySelector('tbody').innerHTML = ''; return; }
+  $('outputsTable').querySelector('tbody').innerHTML = items.map((item) => {
+    const video = /\.mp4$/i.test(item.path || '');
+    const url = item.url || ('/' + String(item.path || '').replace(/^\/+/, ''));
+    return `<tr><td>${video ? '🎬 ' : '📄 '}${esc(String(item.label || item.path || ''))}</td>` +
+      `<td>${esc(String(item.source || '—'))}</td><td class="mono output-path">${esc(String(item.path || ''))}</td>` +
+      `<td>${esc(human(item.bytes))}</td>` +
+      `<td><a class="btn small" href="${esc(url)}" target="_blank">${video ? 'Xem' : 'Mở'}</a> ` +
+      `<a class="btn small" href="${esc(url)}" download>Tải</a></td>` +
+      `<td><button class="btn danger small" type="button" data-delete="${esc(String(item.path || ''))}">Xoá</button></td></tr>`;
   }).join('');
-  $('renderLink').href = 'render.html?pid=' + encodeURIComponent(pid);
-  status(`${project.name} · ${items.length} tệp`);
-  window.__m5Ready = { page: 'outputs', project: pid, files: items.length, directorVideo: !!dr.ok };
 }
 
-$('project').onchange = load;
-$('refresh').onclick = load;
-$('package').onclick = async () => {
-  const pid = $('project').value;
-  if (!pid) return;
+async function load(pid, force = false) {
+  if (!pid) {
+    state.pid = ''; state.name = ''; state.project = null; state.outputs = [];
+    renderOutputs();
+    status('Chưa có dự án');
+    return ready({ projects: 0 });
+  }
+  if (state.pid === pid && state.loading) return ready();
+  state.loading = true;
+  state.pid = pid;
+  note('Đang tải danh sách tệp…');
   try {
-    const response = await fetch('/v2/api/projects/' + pid + '/package');
+    const [project, data] = await Promise.all([
+      m5api('/projects/' + encodeURIComponent(pid)),
+      m5api('/projects/' + encodeURIComponent(pid) + '/outputs'),
+    ]);
+    state.project = project;
+    state.name = project.name || pid;
+    state.outputs = Array.isArray(data.outputs) ? data.outputs : [];
+    renderOutputs();
+    const link = projectLink('render.html', pid);
+    $('renderLink').href = link + (link.includes('?') ? '&' : '?') + 'tab=outputs';
+    note('');
+    status(`${state.name} · ${state.outputs.length} tệp`);
+    ready({ status: project.status || '—' });
+  } catch (error) {
+    note('Không tải được danh sách tệp: ' + esc(error.message), 'err');
+    status('Lỗi Outputs', true);
+    ready({ error: error.message });
+  } finally { state.loading = false; }
+}
+
+function openConfirm(item) {
+  state.pendingDelete = item;
+  $('confirmText').innerHTML = 'Bạn có chắc muốn xoá vĩnh viễn <b>' + esc(String(item.label || item.path)) +
+    '</b>? Đường dẫn: <code>' + esc(String(item.path)) + '</code>. Hành động này không thể hoàn tác.';
+  $('confirmModal').hidden = false;
+  $('confirmDelete').focus();
+}
+function closeConfirm() { state.pendingDelete = null; $('confirmModal').hidden = true; }
+
+async function confirmDelete() {
+  const item = state.pendingDelete;
+  if (!item || !state.pid) return closeConfirm();
+  try {
+    await m5del('/projects/' + encodeURIComponent(state.pid) + '/outputs?path=' +
+      encodeURIComponent(item.path) + '&confirm=1');
+    closeConfirm();
+    note('Đã xoá ' + esc(String(item.label || item.path)) + '.');
+    await load(state.pid, true);
+    ready({ deleted: true });
+  } catch (error) { closeConfirm(); note('Xoá thất bại: ' + esc(error.message), 'err'); ready({ deleteError: error.message }); }
+}
+
+async function downloadPackage() {
+  if (!state.pid) return note('Chưa có dự án.', 'warn');
+  try {
+    const response = await fetch('/v2/api/projects/' + encodeURIComponent(state.pid) + '/package');
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const url = URL.createObjectURL(await response.blob());
-    const a = document.createElement('a'); a.href = url; a.download = pid + '.zip'; a.click();
+    const a = document.createElement('a'); a.href = url; a.download = state.pid + '.zip'; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-  } catch (error) { note(esc(error.message), 'err'); }
-};
-try { await projects(); await load(); }
-catch (error) { note(esc(error.message), 'err'); status('Lỗi Outputs', true); window.__m5Ready = { page: 'outputs', error: error.message }; }
+  } catch (error) { note('Không tải được gói dự án: ' + esc(error.message), 'err'); }
+}
+
+$('project').addEventListener('change', () => load($('project').value));
+$('refresh').addEventListener('click', () => load(state.pid, true));
+$('package').addEventListener('click', downloadPackage);
+$('outputsTable').querySelector('tbody').addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-delete]');
+  if (!button) return;
+  const item = state.outputs.find((row) => row.path === button.dataset.delete);
+  if (item) openConfirm(item);
+});
+$('cancelDelete').addEventListener('click', closeConfirm);
+$('confirmDelete').addEventListener('click', confirmDelete);
+$('confirmModal').addEventListener('click', (event) => { if (event.target === $('confirmModal')) closeConfirm(); });
+
+try {
+  await bindProject($('project'), (pid) => load(pid));
+  watchProject((pid) => { if (pid && pid !== state.pid) load(pid); });
+  await load(currentProject() || $('project').value, true);
+} catch (error) {
+  note('Không khởi tạo được trang: ' + esc(error.message), 'err');
+  status('Lỗi Outputs', true);
+  ready({ error: error.message });
+}
 </script>
 </body>
 </html>

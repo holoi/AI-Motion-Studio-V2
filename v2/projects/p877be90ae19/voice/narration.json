@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "m5-narration/1",
+  "narration": {
+    "source": "V2 Voice Studio · Milestone 5.1 real pilot",
+    "taskId": "206883da9a6a",
+    "voiceId": "minhquang",
+    "style": "cham_rai",
+    "duration": 45.98,
+    "originalText": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó. Mỗi sáng, mẹ gọi ta thức dậy. Mỗi chiều, mẹ đứng trước cửa chờ ta trở về. Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình. Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận. Nhưng mẹ chưa bao giờ trách. Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức. Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta. Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi. Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức.",
+    "segments": [
+      {
+        "id": "seg_0",
+        "index": 0,
+        "text": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó.",
+        "start": 0.0,
+        "end": 3.735,
+        "voiceId": "minhquang",
+        "emotion": "cham_rai"
+      },
+      {
+        "id": "seg_1",
+        "index": 1,
+        "text": " Mỗi sáng, mẹ gọi ta thức dậy.",
+        "start": 4.415,
+        "end": 6.954,
+        "voiceId": "minhquang",
+        "emotion": "cham_rai"
+      },
+      {
+        "id": "seg_2",
+        "index": 2,
+        "text": " Mỗi chiều, mẹ đứng trước cửa chờ ta trở về.",
+        "start": 7.634,
+        "end": 10.742,
+        "voiceId": "minhquang",
+        "emotion": "cham_rai"
+      },
+      {
+        "id": "seg_3",
+        "index": 3,
+        "text": " Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình.",
+        "start": 11.422,
+        "end": 16.367,
+        "voiceId": "minhquang",
+        "emotion": "cham_rai"
+      },
+      {
+        "id": "seg_4",
+        "index": 4,
+        "text": " Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận.",
+        "start": 17.047,
+        "end": 20.921,
+        "voiceId": "minhquang",
+        "emotion": "cham_rai"
+      },
+      {
+        "id": "seg_5",
+        "index": 5,
+        "text": " Nhưng mẹ chưa bao giờ trách.",
+        "start": 21.601,
+        "end": 23.441,
+        "voiceId": "minhquang",
+        "emotion": "suy_ngam"
+      },
+      {
+        "id": "seg_6",
+        "index": 6,
+        "text": " Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức.",
+        "start": 24.021,
+        "end": 28.803,
+        "voiceId": "minhquang",
+        "emotion": "cham_rai"
+      },
+      {
+        "id": "seg_7",
+        "index": 7,
+        "text": " Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta.",
+        "start": 29.483,
+        "end": 36.784,
+        "voiceId": "minhquang",
+        "emotion": "suy_ngam"
+      },
+      {
+        "id": "seg_8",
+        "index": 8,
+        "text": " Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi.",
+        "start": 37.364,
+        "end": 41.377,
+        "voiceId": "minhquang",
+        "emotion": "cham_rai"
+      },
+      {
+        "id": "seg_9",
+        "index": 9,
+        "text": " Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức.",
+        "start": 42.057,
+        "end": 45.301,
+        "voiceId": "minhquang",
+        "emotion": "cham_rai"
+      }
+    ],
+    "subtitleCues": [
+      {
+        "index": 1,
+        "start": 0.0,
+        "end": 3.735,
+        "text": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó."
+      },
+      {
+        "index": 2,
+        "start": 4.415,
+        "end": 6.954,
+        "text": " Mỗi sáng, mẹ gọi ta thức dậy."
+      },
+      {
+        "index": 3,
+        "start": 7.634,
+        "end": 10.742,
+        "text": " Mỗi chiều, mẹ đứng trước cửa chờ ta trở về."
+      },
+      {
+        "index": 4,
+        "start": 11.422,
+        "end": 16.367,
+        "text": " Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình."
+      },
+      {
+        "index": 5,
+        "start": 17.047,
+        "end": 20.921,
+        "text": " Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận."
+      },
+      {
+        "index": 6,
+        "start": 21.601,
+        "end": 23.441,
+        "text": " Nhưng mẹ chưa bao giờ trách."
+      },
+      {
+        "index": 7,
+        "start": 24.021,
+        "end": 28.803,
+        "text": " Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức."
+      },
+      {
+        "index": 8,
+        "start": 29.483,
+        "end": 36.784,
+        "text": " Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta."
+      },
+      {
+        "index": 9,
+        "start": 37.364,
+        "end": 41.377,
+        "text": " Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi."
+      },
+      {
+        "index": 10,
+        "start": 42.057,
+        "end": 45.301,
+        "text": " Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức."
+      }
+    ],
+    "timingPolicy": {
+      "authoritativeFields": [
+        "chunks[*].actual_start",
+        "chunks[*].actual_end"
+      ],
+      "estimatedFieldsUsed": false
+    },
+    "audio": {
+      "duration": 45.98,
+      "format": "mp3",
+      "codec": "mp3",
+      "size": 1842198,
+      "sha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5"
+    }
+  },
+  "attachedAt": "2026-11-27T06:54:19+00:00",
+  "scriptSha256": "20174eef865fa0f5938df32d8a7a93b4e64578ef95a605eb3f4634666823bde7",
+  "scriptVersion": "v0001",
+  "sourceTaskId": "206883da9a6a",
+  "status": "ready"
+}

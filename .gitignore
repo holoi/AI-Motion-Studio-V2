@@ -2,6 +2,7 @@
 __pycache__/
 *.png
 !docs/*.png
+!docs/qa/screenshots/m5-1/*.png
 !evidence/*.png
 !v2/data/characters/thumbs/*.png
 node_modules/
@@ -14,3 +15,5 @@ examples/scene*/*/
 tmp/
 run/
 *.log
+modules/voice/data/audio/
+modules/voice/data/custom_dict/_history.json

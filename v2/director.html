@@ -5,389 +5,458 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-Motion-Studio V2 · Director Studio</title>
 <link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="m5.css">
 <style>
-  .m4-step { margin-top: 22px; }
-  .m4-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-  .m4-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .m4-row label { min-width: 120px; font-weight: 600; }
-  .m4-row input, .m4-row select { flex: 1; min-width: 140px; padding: 8px 10px; border: 1px solid #ccd6df; border-radius: 8px; background: #fff; }
-  .m4-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-  .m4-table th, .m4-table td { border-bottom: 1px solid #dde5ec; padding: 7px 8px; text-align: left; vertical-align: top; }
-  .m4-table th { color: #526375; background: #f4f8fb; }
-  .m4-code { width: 100%; min-height: 280px; font: 12px/1.5 ui-monospace, Consolas, monospace; padding: 12px; border: 1px solid #ccd6df; border-radius: 10px; box-sizing: border-box; }
-  .m4-preview { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
-  .m4-preview iframe { width: 100%; aspect-ratio: 16/9; border: 1px solid #ccd6df; border-radius: 10px; background: #0b1218; }
-  .m4-log { max-height: 220px; overflow: auto; background: #0b1218; color: #d8e6f0; padding: 12px; border-radius: 10px; font: 12px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
-  .m4-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e8eef4; color: #3d4c5b; }
-  .m4-badge.pass { background: #dcf5e6; color: #176b3a; }
-  .m4-badge.fail { background: #ffe0e0; color: #9d2020; }
-  .m4-badge.warn { background: #fff2cf; color: #7a5600; }
-  .m4-video { width: 100%; max-width: 720px; border-radius: 12px; border: 1px solid #ccd6df; }
+  /* Page-local layout only; colours come from the shared dark theme. */
+  .plan-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 12px; }
+  .preview-card { padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--panel-2); font-size: 12px; }
+  details.tech { margin-top: 14px; }
+  details.tech summary { cursor: pointer; color: var(--muted); font-size: 12px; }
 </style>
 </head>
 <body>
-<script type="module">
-import { shell, API, esc } from './shared.js';
-shell('director.html');
-</script>
 <main class="shell-main">
   <div class="page-head">
     <div>
-      <span class="eyebrow">Milestone 4 · Absolute timeline</span>
+      <span class="eyebrow">V2 · Đạo diễn</span>
       <h1>Director Studio</h1>
-      <p>Nhập narration thật từ TaoGiongDoc → xuất AI Context → dán Director JSON từ ChatGPT Web → validate → compile nhiều scene → preview → render MP4 có audio thật. Không sửa runtime, không sinh TTS, không chạy mã từ Director JSON.</p>
+      <p>Narration thật từ Giọng đọc → xuất AI Context → nhập tệp Director JSON → validate → compile scene. Mọi mốc thời gian lấy từ giọng đọc thật; không chạy mã từ JSON và không tự nâng nghiệm thu hình ảnh.</p>
     </div>
+    <div class="field" style="min-width:280px"><label>Dự án đang làm</label><select id="project"></select></div>
   </div>
-  <div id="m4Notice" class="notice">Đang tải trạng thái…</div>
+  <div id="notice" class="notice" hidden></div>
 
-  <section class="panel m4-step">
-    <h2>1 · Dự án</h2>
-    <div class="m4-row">
-      <label for="projectSelect">Dự án có sẵn</label>
-      <select id="projectSelect"><option value="">— chọn —</option></select>
-      <button id="reloadBtn" type="button">Tải lại</button>
+  <section class="panel" style="margin-bottom:16px">
+    <div class="panel-head"><h2>1 · Narration thật</h2><span id="gatePill" class="status-pill">Đang kiểm tra…</span></div>
+    <div class="panel-body">
+      <div id="gateInfo" class="notice warn">Đang kiểm tra trạng thái giọng đọc…</div>
+      <div id="narrationInfo" class="muted" style="margin-top:10px">Chưa có dự án.</div>
+      <table class="m5-table" id="segmentTable" hidden>
+        <thead><tr><th>#</th><th>Bắt đầu</th><th>Kết thúc</th><th>Nghỉ sau</th><th>Văn bản thật</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="btn-row" style="margin-top:12px">
+        <a id="voiceLink" class="btn small" href="voice.html">Mở Giọng đọc</a>
+        <a id="timelineLink" class="btn small" href="timeline.html">Master Timeline</a>
+        <button id="reloadBtn" class="btn small" type="button">Tải lại</button>
+      </div>
     </div>
-    <div class="m4-row" style="margin-top:10px">
-      <label for="newId">ID mới</label><input id="newId" placeholder="m4-story">
-      <label for="newName">Tên</label><input id="newName" placeholder="M4 Director Story">
-      <select id="newOrientation"><option value="landscape">Ngang 1920×1080</option><option value="vertical">Dọc 1080×1920</option></select>
-      <button id="createBtn" type="button">Tạo dự án</button>
-    </div>
-    <div id="projectInfo" class="muted" style="margin-top:10px">Chưa chọn dự án.</div>
   </section>
 
-  <section class="panel m4-step">
-    <h2>2 · Nhập narration thật</h2>
-    <div class="m4-row">
-      <label for="sourceSelect">TaoGiongDoc task</label>
-      <select id="sourceSelect"><option value="">— chọn —</option></select>
-      <label for="maxSegments">Giới hạn segment</label>
-      <input id="maxSegments" type="number" min="1" step="1" placeholder="để trống = dùng toàn bộ">
-      <button id="importBtn" type="button">Import audio + SRT + manifest</button>
+  <section class="panel" style="margin-bottom:16px">
+    <div class="panel-head"><h2>2 · Xuất AI Context</h2><button id="contextBtn" class="btn small" type="button" disabled>Xuất context + hướng dẫn</button></div>
+    <div class="panel-body">
+      <div id="contextInfo" class="muted">Chưa xuất context cho dự án này.</div>
+      <div id="contextLinks" class="btn-row" hidden style="margin-top:10px">
+        <a id="contextLink" class="btn small" href="#" hidden>AI Context</a>
+        <a id="instructionsLink" class="btn small" href="#" hidden>Hướng dẫn</a>
+      </div>
+      <div id="revisionInfo" class="muted" style="margin-top:8px"></div>
     </div>
-    <div id="narrationInfo" class="muted" style="margin-top:10px">Chưa có narration.</div>
-    <table id="narrationTable" class="m4-table" hidden>
-      <thead><tr><th>Segment</th><th>Bắt đầu</th><th>Kết thúc</th><th>Nghỉ sau</th><th>Văn bản thật</th></tr></thead>
-      <tbody></tbody>
-    </table>
   </section>
 
-  <section class="panel m4-step">
-    <h2>3 · Xuất AI Context cho ChatGPT Web</h2>
-    <div class="m4-row">
-      <button id="contextBtn" type="button">Xuất context + instructions</button>
-      <a id="contextLink" href="#" hidden>ai-director-context.json</a>
-      <a id="instructionsLink" href="#" hidden>ai-director-instructions.md</a>
+  <section class="panel">
+    <div class="panel-head"><h2>3 · Director JSON · validate · compile</h2><div class="btn-row">
+      <button id="importBtn" class="btn small" type="button" disabled>Chọn tệp JSON</button>
+      <button id="validateBtn" class="btn small" type="button" disabled>Validate</button>
+      <button id="compileBtn" class="btn primary small" type="button" disabled>Compile scenes</button>
+    </div></div>
+    <div class="panel-body">
+      <div id="importInfo" class="notice warn">Chưa chọn tệp Director JSON.</div>
+      <div id="planSummary" class="plan-summary"></div>
+      <div id="verdict" style="margin-top:12px"></div>
+      <div id="compileInfo" class="muted" style="margin-top:10px">Chưa compile.</div>
+      <div id="sceneLinks" class="btn-row" hidden style="margin-top:12px">
+        <a id="timelineAfter" class="btn small" href="timeline.html">Master Timeline →</a>
+        <a id="renderAfter" class="btn small" href="render.html">Render Manager →</a>
+        <a id="sceneAfter" class="btn small" href="scene.html">Scene Studio →</a>
+      </div>
+      <details class="tech" id="techDetails"><summary>Chi tiết kỹ thuật / schema</summary>
+        <div id="techInfo" class="muted mono" style="margin-top:8px"></div>
+      </details>
     </div>
-    <div id="contextInfo" class="muted" style="margin-top:10px">Chưa xuất context.</div>
-  </section>
-
-  <section class="panel m4-step">
-    <h2>4 · Director Plan + validate + compile</h2>
-    <div class="m4-row">
-      <button id="templateBtn" type="button">Chèn template từ context</button>
-      <button id="validateBtn" type="button">Validate JSON</button>
-      <button id="compileBtn" type="button">Compile scenes</button>
-    </div>
-    <textarea id="planText" class="m4-code" spellcheck="false" placeholder='Dán Director JSON (schema m4-director/1) vào đây…'></textarea>
-    <div id="verdict" style="margin-top:10px"></div>
-  </section>
-
-  <section class="panel m4-step">
-    <h2>5 · Multi-scene preview</h2>
-    <div id="previewInfo" class="muted">Chưa compile.</div>
-    <div id="previewGrid" class="m4-preview"></div>
-  </section>
-
-  <section class="panel m4-step">
-    <h2>6 · Render MP4</h2>
-    <div class="m4-row">
-      <button id="renderBtn" type="button">Render + mux audio thật</button>
-      <button id="cancelBtn" type="button" disabled>Cancel job</button>
-      <span id="renderStatus" class="m4-badge">idle</span>
-      <span id="renderProgress" class="muted">0%</span>
-    </div>
-    <div id="renderLog" class="m4-log" style="margin-top:10px"></div>
-    <div id="renderResult" style="margin-top:12px"></div>
   </section>
 </main>
 
 <script type="module">
-import { API, esc } from './shared.js';
+import * as S from './shared.js';
+
+const { shell, status, note, esc, m5api, m5post, api, pickJson } = S;
+// The shared helpers supply these; the small local shims only keep the page
+// usable if the unified project bridge has not been loaded yet.
+const currentProject = S.currentProject || (() => document.getElementById('project').value);
+const projectLink = S.projectLink || ((page, pid) => page + '?pid=' + encodeURIComponent(pid));
+async function bindProject(select, onChange) {
+  if (S.bindActiveProject) return S.bindActiveProject(select, onChange);
+  const data = await m5api('/projects');
+  const items = (data.projects || []).filter((p) => !p.trashed);
+  select.innerHTML = items.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('') || '<option value="">— chưa có dự án —</option>';
+  const fromQuery = new URLSearchParams(location.search).get('pid');
+  let stored = ''; try { stored = localStorage.getItem('m5:activeProject') || ''; } catch { /* storage disabled */ }
+  const chosen = fromQuery || stored || (items[0] && items[0].id) || '';
+  if (chosen && Array.from(select.options).some((option) => option.value === chosen)) select.value = chosen;
+  select.addEventListener('change', () => onChange(select.value));
+  return select.value;
+}
+function watchProject(cb) {
+  if (S.onActiveProject) S.onActiveProject(cb);
+  else window.addEventListener('m5:projectchange', (event) => cb(event.detail || currentProject()));
+}
+
+shell('director.html');
 const $ = (id) => document.getElementById(id);
-const api = async (path, options = {}) => {
-  const response = await fetch(API + '/director' + path, {
-    ...options,
-    headers: options.body ? { 'Content-Type': 'application/json', ...(options.headers || {}) } : options.headers,
-  });
-  let data;
-  try { data = await response.json(); } catch { data = { error: response.statusText }; }
-  if (!response.ok) throw new Error(data.error || JSON.stringify(data));
-  return data;
+const TRACKS = ['Narration', 'Dialogue', 'Character', 'Action', 'Expression', 'Prop', 'Camera', 'Subtitle'];
+const state = {
+  pid: '', name: '', project: null, narrationDoc: null, narration: null,
+  flags: {}, duration: 0, segments: [], gate: null, context: null,
+  fileName: '', plan: null, validation: null, compile: null, detail: null, loading: false,
 };
-const state = { project: null, context: null, plan: null, sources: [], job: null, timer: null };
-const handoffPid = new URLSearchParams(location.search).get('pid');
+window.__directorState = state;
 
-function badge(text, kind = '') {
-  return `<span class="m4-badge ${kind}">${esc(text)}</span>`;
+function ready(extra = {}) {
+  window.__m5Ready = {
+    page: 'director', project: state.pid || null, projectName: state.name || null,
+    narrationReady: !!(state.gate && state.gate.ready), duration: state.duration,
+    tracks: TRACKS.length, hasPlan: !!state.plan, validationOk: !!(state.validation && state.validation.ok),
+    compiled: !!(state.compile && state.compile.ok), ...extra,
+  };
+  return window.__m5Ready;
+}
+const clock = (value) => Number(value || 0).toFixed(3) + 's';
+const pill = (text, kind = '') => `<span class="status-pill ${kind}">${esc(text)}</span>`;
+const flagPill = (name, value) => pill(`${name}: ${value ? 'CÓ' : 'THIẾU'}`, value ? 'good' : 'bad');
+
+function setActions(disabled) {
+  $('contextBtn').disabled = disabled;
+  $('importBtn').disabled = disabled;
+  $('validateBtn').disabled = disabled || !state.plan;
+  $('compileBtn').disabled = disabled || !state.plan || !(state.validation && state.validation.ok);
 }
 
-async function refreshProjects() {
-  const { projects } = await api('/projects');
-  const select = $('projectSelect');
-  select.innerHTML = '<option value="">— chọn —</option>' + projects.map((item) =>
-    `<option value="${esc(item.id)}">${esc(item.name || item.id)} · ${item.narrationDuration ? item.narrationDuration + 's' : 'no narration'}</option>`).join('');
-  if (state.project && projects.some((item) => item.id === state.project.id)) select.value = state.project.id;
+function renderGate() {
+  const f = state.flags;
+  const g = state.gate;
+  $('gatePill').className = 'status-pill ' + (g.ready ? 'good' : 'warn');
+  $('gatePill').textContent = g.ready ? 'Narration sẵn sàng' : 'Chưa sẵn sàng';
+  $('gateInfo').className = 'notice ' + (g.ready ? '' : 'warn');
+  $('gateInfo').innerHTML = flagPill('narrationReady', f.narrationReady) + ' ' +
+    flagPill('hasWav', f.hasWav) + ' ' + flagPill('hasMp3', f.hasMp3) + ' ' +
+    flagPill('hasSrt', f.hasSrt) + ' ' + flagPill('stale', f.stale) +
+    `<div style="margin-top:8px">${esc(g.explanation)}</div>`;
+  setActions(!g.ready);
+  $('voiceLink').href = projectLink('voice.html', state.pid);
+  $('timelineLink').href = projectLink('timeline.html', state.pid);
 }
 
-async function refreshSources() {
-  const { sources } = await api('/sources');
-  state.sources = sources;
-  $('sourceSelect').innerHTML = '<option value="">— chọn —</option>' + sources.map((item) =>
-    `<option value="${esc(item.id)}">${esc(item.id)} · ${item.duration}s · ${item.segments} segments</option>`).join('');
-}
-
-async function loadProject(id) {
-  if (!id) return;
-  state.project = await api('/project/' + encodeURIComponent(id));
-  state.context = state.project.context || null;
-  state.plan = state.project.plan || null;
-  $('projectInfo').innerHTML = `${badge(state.project.id)} ${esc(state.project.name)} · ${state.project.orientation} ${state.project.resolution.width}×${state.project.resolution.height} @ ${state.project.fps} FPS`;
-  renderNarration(state.project.narration);
-  renderContext(state.context);
-  $('planText').value = state.plan ? JSON.stringify(state.plan, null, 2) : '';
-  renderVerdict(state.project.validation && state.project.validation.verdict);
-  renderPreview(state.project.compile);
-  renderSync(state.project.sync);
-  renderRender(state.project.render);
-  $('m4Notice').innerHTML = `Dự án ${badge(state.project.id)} đã sẵn sàng. ` +
-    (state.project.narration ? `Narration ${state.project.narration.duration}s.` : 'Chưa có narration.');
-}
-
-function renderNarration(narration) {
-  if (!narration) {
-    $('narrationInfo').textContent = 'Chưa có narration.';
-    $('narrationTable').hidden = true;
+function renderNarration() {
+  const segments = state.segments;
+  if (!segments.length) {
+    $('narrationInfo').textContent = 'Chưa có đoạn giọng đọc thật. Thời lượng hiển thị ở bước kiểm tra là giá trị đã lưu, không phải mốc dự kiến.';
+    $('segmentTable').hidden = true;
     return;
   }
-  const audio = narration.audio || {};
-  $('narrationInfo').innerHTML = `${badge(narration.source || 'narration')} ${narration.duration}s · ` +
-    `${narration.segments.length} segments · ${narration.gapCount} gaps · ${audio.codec} ${audio.sampleRate}Hz · ` +
-    `SHA256 <code>${esc(audio.sha256 || '')}</code> · ${esc(audio.integrity || '')}`;
-  const rows = narration.segments.map((seg, index) => {
-    const next = narration.segments[index + 1];
-    const gap = next ? (next.start - seg.end).toFixed(3) : '—';
-    return `<tr><td>${esc(seg.id)}</td><td>${seg.start.toFixed(3)}</td><td>${seg.end.toFixed(3)}</td>` +
-      `<td>${gap}</td><td>${esc(seg.text)}</td></tr>`;
+  $('narrationInfo').innerHTML = `<b>${segments.length} đoạn</b> · thời lượng thật ${clock(state.duration)} · ` +
+    'mốc lấy từ actual_start / actual_end của giọng đọc';
+  $('segmentTable').querySelector('tbody').innerHTML = segments.map((seg, index) => {
+    const next = segments[index + 1];
+    const gap = next && Number(next.start) > Number(seg.end) ? clock(Number(next.start) - Number(seg.end)) : '—';
+    const text = String(seg.text || '').slice(0, 180);
+    return `<tr><td>${index + 1}</td><td>${clock(seg.start)}</td><td>${clock(seg.end)}</td><td>${gap}</td><td>${esc(text)}</td></tr>`;
   }).join('');
-  $('narrationTable').hidden = false;
-  $('narrationTable').querySelector('tbody').innerHTML = rows;
+  $('segmentTable').hidden = false;
 }
 
-function renderContext(context) {
-  if (!context) return;
-  $('contextInfo').innerHTML = `${badge(context.contextVersion)} ${context.project.catalogHash.slice(0, 16)}… · ` +
-    `${context.narration.segments.length} segments · ${context.characters.count} characters · ` +
-    `${context.actions.count} action entries · ${context.backgrounds.length} backgrounds`;
+function renderContext() {
+  const result = state.context;
+  if (!result) {
+    $('contextInfo').textContent = state.gate && state.gate.ready
+      ? 'Chưa xuất AI Context cho phiên bản narration này.'
+      : 'Xuất AI Context bị khoá cho đến khi narration sẵn sàng.';
+    $('contextLinks').hidden = true;
+    $('revisionInfo').textContent = '';
+    return;
+  }
+  const name = state.name || 'dự án';
+  const contextFile = result.contextFile || `/v2/data/director/projects/m5_${state.pid}/context.json`;
+  const instructionsFile = result.instructionsFile || `/v2/data/director/projects/m5_${state.pid}/instructions.md`;
+  $('contextInfo').innerHTML = `Đã xuất AI Context cho <b>${esc(name)}</b>. Tệp nằm trong kho dự án;` +
+    ' nhờ ChatGPT Web lập Director JSON rồi chọn tệp ở bước tiếp theo.';
   $('contextLink').hidden = false;
-  $('contextLink').href = '/v2/data/director/projects/' + encodeURIComponent(state.project.id) + '/context.json';
+  $('contextLink').href = '/' + String(contextFile).replace(/^\/+/, '');
+  $('contextLink').textContent = 'AI Context · ' + name;
   $('instructionsLink').hidden = false;
-  $('instructionsLink').href = '/v2/data/director/projects/' + encodeURIComponent(state.project.id) + '/instructions.md';
+  $('instructionsLink').href = '/' + String(instructionsFile).replace(/^\/+/, '');
+  $('instructionsLink').textContent = 'Hướng dẫn · ' + name;
+  $('contextLinks').hidden = false;
+  let revision = result.contextRevision;
+  if (revision == null && result.handoffRevision != null && result.handoffFingerprint) {
+    revision = `${result.handoffRevision}:${String(result.handoffFingerprint).slice(0, 16)}`;
+  }
+  const handoff = result.handoffRevision || result.revision || '—';
+  $('revisionInfo').innerHTML = `contextRevision <b>${esc(revision == null ? '—' : String(revision))}</b>` +
+    ` · handoffRevision <b>${esc(String(handoff))}</b>`;
 }
 
 function renderVerdict(verdict) {
   const box = $('verdict');
   if (!verdict) { box.textContent = ''; return; }
-  box.innerHTML = badge(verdict.ok ? 'VALIDATE PASS' : 'VALIDATE FAIL', verdict.ok ? 'pass' : 'fail') +
-    (verdict.errors || []).map((x) => `<div class="muted" style="color:#9d2020">• ${esc(x)}</div>`).join('') +
-    (verdict.warnings || []).map((x) => `<div class="muted" style="color:#7a5600">• ${esc(x)}</div>`).join('');
+  const ok = !!verdict.ok;
+  const errors = Array.isArray(verdict.errors) ? verdict.errors : [];
+  const warnings = Array.isArray(verdict.warnings) ? verdict.warnings : [];
+  let html = pill(ok ? 'VALIDATE OK' : 'VALIDATE CHƯA ĐẠT', ok ? 'good' : 'bad');
+  if (!errors.length && !warnings.length) html += '<div class="muted" style="margin-top:6px">Không có lỗi hoặc cảnh báo.</div>';
+  html += errors.map((x) => `<div class="muted" style="color:var(--danger)">• ${esc(String(x))}</div>`).join('');
+  html += warnings.map((x) => `<div class="muted" style="color:var(--warn)">• ${esc(String(x))}</div>`).join('');
+  box.innerHTML = html;
 }
 
-function renderPreview(compile) {
-  if (!compile || !compile.ok) { $('previewInfo').textContent = 'Chưa compile.'; $('previewGrid').innerHTML = ''; return; }
-  const sync = compile.sync || state.project.sync || {};
-  $('previewInfo').innerHTML = `${badge('COMPILE PASS', 'pass')} ${compile.scenes.length} scenes · ` +
-    `${badge(sync.status || '—', sync.status === 'PASS' ? 'pass' : 'warn')} ` +
-    `fingerprint <code>${esc((compile.fingerprint || '').slice(0, 16))}…</code>`;
-  $('previewGrid').innerHTML = compile.scenes.map((scene, index) =>
-    `<div><div class="muted">${index + 1}. ${esc(scene.id)} · ${scene.start}–${scene.end}s</div>` +
-    `<iframe src="/v2/scenes/${encodeURIComponent(scene.compositionId)}/index.html" title="${esc(scene.id)}"></iframe></div>`).join('');
-}
-
-function renderSync(sync) {
-  if (!sync) return;
-  const rows = (sync.segments || []).map((row) =>
-    `<tr><td>${esc(row.segmentId)}</td><td>${row.sourceStart}</td><td>${row.compiledStart}</td>` +
-    `<td>${row.deltaStart}</td><td>${row.framesStart}</td><td>${badge(row.pass ? 'PASS' : 'FAIL', row.pass ? 'pass' : 'fail')}</td></tr>`).join('');
-  const table = document.createElement('table');
-  table.className = 'm4-table';
-  table.innerHTML = `<thead><tr><th>Segment</th><th>Source</th><th>Compiled</th><th>Δ</th><th>Frames</th><th>Result</th></tr></thead><tbody>${rows}</tbody>`;
-  $('verdict').insertAdjacentHTML('beforeend', `<h3>Audio sync · ${badge(sync.status, sync.status === 'PASS' ? 'pass' : 'fail')}</h3>`);
-  $('verdict').appendChild(table);
-}
-
-function renderRender(render) {
-  if (!render) return;
-  $('renderResult').innerHTML = render.ok
-    ? `${badge('RENDER PASS', 'pass')} <a href="/${esc(render.output)}">${esc(render.output)}</a> · ` +
-      `${render.verify.duration}s · ${render.verify.fps} FPS · audio ${esc(render.verify.audioCodec)}`
-    : `${badge('RENDER FAIL', 'fail')} ${esc((render.errors || []).join('; '))}`;
-}
-
-function templatePlan() {
-  if (!state.context || !state.project || !state.project.narration) {
-    alert('Hãy import narration và xuất AI Context trước.'); return;
+function renderCompile() {
+  const result = state.compile;
+  if (!result || !result.ok) {
+    $('compileInfo').textContent = result ? 'Compile chưa đạt; xem lỗi validate ở trên.' : 'Chưa compile.';
+    $('sceneLinks').hidden = true;
+    return;
   }
-  const ctx = state.context;
-  const segs = ctx.narration.segments;
-  const people = ctx.characters.items.filter((item) => item.id !== 'default').slice(0, 2);
-  const bgs = ctx.backgrounds.slice(0, 2);
-  if (segs.length < 3 || people.length < 2 || bgs.length < 2) {
-    alert('Cần ≥3 segments, ≥2 nhân vật và ≥2 backgrounds.'); return;
+  const scenes = Array.isArray(result.scenes) ? result.scenes : [];
+  $('compileInfo').innerHTML = `Đã compile <b>${scenes.length} scene</b>` +
+    (result.fingerprint ? ` · fingerprint ${esc(String(result.fingerprint).slice(0, 16))}` : '');
+  $('sceneLinks').hidden = false;
+  $('timelineAfter').href = projectLink('timeline.html', state.pid);
+  $('renderAfter').href = projectLink('render.html', state.pid);
+  $('sceneAfter').href = projectLink('scene.html', state.pid);
+  const host = $('planSummary');
+  host.querySelectorAll('.preview-grid').forEach((old) => old.remove());
+  const list = document.createElement('div');
+  list.className = 'preview-grid';
+  list.innerHTML = scenes.map((scene, index) => {
+    const composition = scene && scene.compositionId ? String(scene.compositionId) : '';
+    const label = `${index + 1}. ${scene && scene.id ? scene.id : 'scene'}`;
+    const time = `${clock(scene && scene.start)} → ${clock(scene && scene.end)}`;
+    return composition
+      ? `<div class="preview-card">${esc(label)} · ${esc(time)}<br><a href="/v2/scenes/${encodeURIComponent(composition)}/index.html" target="_blank">Mở scene →</a></div>`
+      : `<div class="preview-card">${esc(label)} · ${esc(time)}</div>`;
+  }).join('');
+  host.appendChild(list);
+}
+
+function renderPlanSummary() {
+  const host = $('planSummary');
+  host.innerHTML = '';
+  if (!state.plan) return;
+  const plan = state.plan;
+  const scenes = Array.isArray(plan.scenes) ? plan.scenes : [];
+  const segmentCount = scenes.reduce((sum, scene) => sum + ((scene && scene.dialogueSegments || []).length), 0);
+  const parts = [
+    ['Tệp', state.fileName || 'tệp JSON đã chọn'],
+    ['schemaVersion', String(plan.schemaVersion || '—')],
+    ['Scenes', String(scenes.length)],
+    ['Dialogue', String(segmentCount)],
+    ['Tổng thời lượng plan', clock(plan.totalDuration)],
+    ['Audio tham chiếu', clock((plan.narrationRef || {}).duration)],
+  ];
+  host.innerHTML = parts.map(([label, value]) => `<span class="tag">${esc(label)} · ${esc(value)}</span>`).join('');
+}
+
+function renderTech() {
+  const bits = [
+    `schemaVersion: ${esc(String((state.plan && state.plan.schemaVersion) || '—'))}`,
+    `narration schema: ${esc(String((state.narrationDoc && state.narrationDoc.schemaVersion) || '—'))}`,
+    `duration actual: ${clock(state.duration)}`,
+    `validation: ${state.validation ? (state.validation.ok ? 'ok' : 'not ok') : '—'}`,
+    `compile: ${state.compile ? (state.compile.ok ? 'ok' : 'not ok') : '—'}`,
+    'Các mốc timeline chỉ lấy từ narration thật hoặc at/scene start-end trong plan; defaultDuration không được dùng làm thời lượng đo được.',
+  ];
+  $('techInfo').innerHTML = bits.map((x) => `<div>${x}</div>`).join('');
+}
+
+async function loadDirectorDetail() {
+  try { state.detail = await api('/director/project/m5_' + encodeURIComponent(state.pid)); }
+  catch { state.detail = null; return; }
+  const detail = state.detail;
+  if (detail.context && !state.context) state.context = { contextFile: detail.context && detail.contextFile };
+  if (detail.validation && detail.validation.verdict) state.validation = detail.validation.verdict;
+  if (detail.compile) state.compile = detail.compile;
+}
+
+async function load(pid, force = false) {
+  if (!pid) {
+    state.pid = ''; state.name = ''; state.project = null; state.gate = null;
+    setActions(true);
+    $('gateInfo').textContent = 'Chưa có dự án. Hãy tạo dự án ở trang Dự án.';
+    $('narrationInfo').textContent = 'Chưa có dự án.';
+    $('contextInfo').textContent = 'Chưa có dự án.';
+    $('importInfo').textContent = 'Chưa có dự án.';
+    renderVerdict(null);
+    status('Chưa có dự án');
+    return ready({ projects: 0 });
   }
-  const chunks = [];
-  for (let i = 0; i < segs.length; i++) chunks.push(i);
-  const groups = [];
-  for (let i = 0; i < chunks.length; i += Math.ceil(chunks.length / 3)) groups.push(chunks.slice(i, i + Math.ceil(chunks.length / 3)));
-  while (groups.length < 3) groups.push([]);
-  const scenes = groups.slice(0, 3).map((group, index) => {
-    const first = segs[group[0]] || segs[0];
-    const last = segs[group[group.length - 1]] || first;
-    return {
-      id: 's' + (index + 1), start: first.start, end: last.end, background: bgs[index % 2].id,
-      seed: 40 + index,
-      characters: [
-        { instance: 'a', assetId: people[0].id, x: 480, height: 740, faces: 'b' },
-        { instance: 'b', assetId: people[1].id, x: 1240, height: 760, faces: 'a' },
-      ],
-      dialogueSegments: group.map((n, j) => ({ segmentId: segs[n].id, character: j % 2 ? 'b' : 'a', talking: true })),
-      actions: [], expressions: [], props: [],
-      cameraTracks: [{ at: first.start, shot: ['wide', 'full', 'chest'][index] }], transitions: [],
+  if (state.pid === pid && !force && state.loading) return ready();
+  state.loading = true;
+  state.pid = pid;
+  state.plan = null; state.validation = null; state.compile = null; state.context = null; state.fileName = '';
+  note('Đang tải trạng thái dự án…');
+  try {
+    const [project, narrationDoc] = await Promise.all([
+      m5api('/projects/' + encodeURIComponent(pid)),
+      m5api('/projects/' + encodeURIComponent(pid) + '/narration').catch(() => ({})),
+    ]);
+    state.project = project;
+    state.name = project.name || pid;
+    state.flags = project.flags || {};
+    state.narrationDoc = narrationDoc;
+    state.narration = (narrationDoc && typeof narrationDoc.narration === 'object' && narrationDoc.narration) || narrationDoc || {};
+    state.segments = Array.isArray(state.narration.segments) ? state.narration.segments : [];
+    const last = state.segments.length ? Number(state.segments[state.segments.length - 1].end || 0) : 0;
+    state.duration = Number(state.narration.duration || project.narration && project.narration.duration || last || 0);
+    const f = state.flags;
+    const missing = [];
+    if (!f.narrationReady) missing.push('narration chưa sẵn sàng');
+    if (!f.hasWav && !f.hasMp3) missing.push('thiếu audio thật');
+    if (!f.hasSrt) missing.push('thiếu SRT thật');
+    if (f.stale) missing.push('narration cũ hơn kịch bản');
+    state.gate = {
+      ready: !!f.narrationReady && !!(f.hasWav || f.hasMp3) && !!f.hasSrt && !f.stale,
+      explanation: missing.length
+        ? 'Chưa thể dùng Director: ' + missing.join('; ') + '. Hãy tạo/đính kèm giọng đọc thật trong Giọng đọc.'
+        : 'Narration thật đã đính kèm; thời lượng hiển thị là actual duration, không phải mốc dự kiến.',
     };
-  });
-  const plan = {
-    schemaVersion: 'm4-director/1', projectId: state.project.id, catalogHash: ctx.project.catalogHash,
-    narrationRef: { audioSha256: ctx.narration.audioSha256, duration: ctx.narration.duration },
-    totalDuration: ctx.narration.duration, orientation: ctx.project.orientation,
-    resolution: ctx.project.resolution, fps: ctx.project.fps,
-    casting: [
-      { instance: 'a', characterId: people[0].id, snapshotRef: 'live' },
-      { instance: 'b', characterId: people[1].id, snapshotRef: 'live' },
-    ],
-    scenes, captions: true,
+    await loadDirectorDetail();
+    renderGate();
+    renderNarration();
+    renderContext();
+    renderPlanSummary();
+    renderVerdict(state.validation);
+    renderCompile();
+    renderTech();
+    $('importInfo').textContent = state.gate.ready ? 'Chưa chọn tệp Director JSON.' : 'Chỉ có thể nhập plan khi narration thật đã sẵn sàng.';
+    $('sceneLinks').hidden = !(state.compile && state.compile.ok);
+    note('');
+    status(`${state.name} · ${project.status || '—'}`);
+    ready({ status: project.status || '—' });
+  } catch (error) {
+    note('Không tải được dự án: ' + esc(error.message), 'err');
+    status('Lỗi Director Studio', true);
+    ready({ error: error.message });
+  } finally { state.loading = false; }
+}
+
+async function exportContext() {
+  if (!state.gate || !state.gate.ready) return note('Narration chưa sẵn sàng.', 'warn');
+  try {
+    const response = await m5post('/projects/' + encodeURIComponent(state.pid) + '/context', {});
+    state.context = response && response.result ? response.result : response || {};
+    renderContext();
+    note('Đã xuất AI Context cho <b>' + esc(state.name) + '</b>.');
+    ready({ contextExported: true });
+  } catch (error) { note('Xuất context thất bại: ' + esc(error.message), 'err'); }
+}
+
+async function pickPlanFile() {
+  // pickJson() owns the file dialog and JSON parsing; capture the picked name
+  // without changing the shared helper.
+  let fileName = '';
+  const nativeClick = HTMLInputElement.prototype.click;
+  HTMLInputElement.prototype.click = function (...args) {
+    if (this.type === 'file') {
+      this.addEventListener('change', () => {
+        fileName = (this.files && this.files[0] && this.files[0].name) || fileName;
+      }, { once: true });
+    }
+    return nativeClick.apply(this, args);
   };
-  $('planText').value = JSON.stringify(plan, null, 2);
+  try {
+    const value = await pickJson();
+    return { value, name: fileName || 'tệp JSON đã chọn' };
+  } finally { HTMLInputElement.prototype.click = nativeClick; }
 }
 
-async function pollJob(jobId) {
-  clearInterval(state.timer);
-  state.timer = setInterval(async () => {
-    try {
-      const job = await api('/render/' + encodeURIComponent(jobId));
-      state.job = job;
-      $('renderStatus').textContent = job.status;
-      $('renderStatus').className = 'm4-badge ' + (job.status === 'done' ? 'pass' : job.status === 'error' ? 'fail' : job.status === 'cancelled' ? 'warn' : '');
-      $('renderProgress').textContent = (job.progress || 0) + '%';
-      $('renderLog').textContent = (job.logTail || []).join('\n');
-      $('cancelBtn').disabled = ['done', 'error', 'cancelled', 'timeout'].includes(job.status);
-      if (['done', 'error', 'cancelled', 'timeout'].includes(job.status)) {
-        clearInterval(state.timer);
-        await loadProject(state.project.id);
-      }
-    } catch (error) {
-      clearInterval(state.timer);
-      $('renderLog').textContent += '\n' + error.message;
+async function importPlan() {
+  if (!state.gate || !state.gate.ready) return note('Narration chưa sẵn sàng.', 'warn');
+  try {
+    const picked = await pickPlanFile();
+    const value = picked.value;
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Tệp JSON phải là một đối tượng Director Plan.');
+    const internalId = 'm5_' + state.pid;
+    if (value.projectId !== internalId) {
+      throw new Error('projectId trong tệp không khớp dự án đang mở. Không tự sửa JSON; hãy xuất context lại rồi tạo plan đúng dự án.');
     }
-  }, 900);
-}
-
-$('reloadBtn').addEventListener('click', async () => {
-  await Promise.all([refreshProjects(), refreshSources()]);
-  if (state.project) await loadProject(state.project.id);
-});
-$('projectSelect').addEventListener('change', (event) => loadProject(event.target.value));
-$('createBtn').addEventListener('click', async () => {
-  try {
-    const result = await api('/projects', { method: 'POST', body: JSON.stringify({
-      id: $('newId').value.trim(), name: $('newName').value.trim() || $('newId').value.trim(),
-      orientation: $('newOrientation').value,
-    }) });
-    await refreshProjects();
-    $('projectSelect').value = result.project.id;
-    await loadProject(result.project.id);
-  } catch (error) { alert(error.message); }
-});
-$('importBtn').addEventListener('click', async () => {
-  if (!state.project) return alert('Chọn dự án trước.');
-  try {
-    const payload = { sourceId: $('sourceSelect').value };
-    if ($('maxSegments').value.trim()) payload.maxSegments = Number($('maxSegments').value);
-    await api('/project/' + encodeURIComponent(state.project.id) + '/narration', { method: 'POST', body: JSON.stringify(payload) });
-    await loadProject(state.project.id);
-    await refreshProjects();
-  } catch (error) { alert(error.message); }
-});
-$('contextBtn').addEventListener('click', async () => {
-  if (!state.project) return alert('Chọn dự án trước.');
-  try {
-    await api('/project/' + encodeURIComponent(state.project.id) + '/context', { method: 'POST', body: '{}' });
-    await loadProject(state.project.id);
-  } catch (error) { alert(error.message); }
-});
-$('templateBtn').addEventListener('click', templatePlan);
-$('validateBtn').addEventListener('click', async () => {
-  if (!state.project) return alert('Chọn dự án trước.');
-  try {
-    const plan = JSON.parse($('planText').value);
-    const result = await api('/project/' + encodeURIComponent(state.project.id) + '/validate', { method: 'POST', body: JSON.stringify(plan) });
-    state.plan = plan;
-    renderVerdict(result);
-  } catch (error) { renderVerdict({ ok: false, errors: [error.message], warnings: [] }); }
-});
-$('compileBtn').addEventListener('click', async () => {
-  if (!state.project) return alert('Chọn dự án trước.');
-  try {
-    const plan = JSON.parse($('planText').value);
-    const result = await api('/project/' + encodeURIComponent(state.project.id) + '/compile', { method: 'POST', body: JSON.stringify(plan) });
-    renderVerdict(result.sync ? { ok: true, errors: [], warnings: [] } : { ok: result.ok, errors: result.errors || [], warnings: result.warnings || [] });
-    renderPreview(result);
-    renderSync(result.sync);
-  } catch (error) { alert(error.message); }
-});
-$('renderBtn').addEventListener('click', async () => {
-  if (!state.project) return alert('Chọn dự án trước.');
-  try {
-    const result = await api('/project/' + encodeURIComponent(state.project.id) + '/render', { method: 'POST', body: '{}' });
-    state.job = result.job;
-    $('renderStatus').textContent = 'queued';
-    $('renderLog').textContent = '';
-    $('cancelBtn').disabled = false;
-    await pollJob(result.job);
-  } catch (error) { alert(error.message); }
-});
-$('cancelBtn').addEventListener('click', async () => {
-  if (!state.job) return;
-  try { await api('/render/' + encodeURIComponent(state.job) + '/cancel', { method: 'POST', body: '{}' }); } catch (error) { alert(error.message); }
-});
-
-async function boot() {
-  await Promise.all([refreshProjects(), refreshSources()]);
-  if (handoffPid) {
-    const id = 'm5_' + handoffPid;
-    const select = $('projectSelect');
-    const exists = Array.from(select.options).some((option) => option.value === id);
-    if (exists) {
-      select.value = id;
-      await loadProject(id);
-    } else {
-      $('m4Notice').innerHTML = `Chưa có handoff <code>${esc(id)}</code>. Tạo giọng đọc trong Voice Studio rồi bấm Handoff.`;
-    }
+    state.fileName = picked.name;
+    state.plan = { ...value, projectId: internalId };
+    state.validation = null; state.compile = null;
+    renderPlanSummary();
+    renderVerdict(null);
+    renderCompile();
+    renderTech();
+    $('importInfo').innerHTML = 'Đã chọn <b>' + esc(state.fileName) + '</b>. Nhấn Validate để kiểm tra schema và khớp narration.';
+    $('validateBtn').disabled = false;
+    $('compileBtn').disabled = true;
+    note('');
+    ready({ planImported: true });
+  } catch (error) {
+    state.plan = null; state.validation = null; state.compile = null;
+    renderPlanSummary(); renderVerdict(null); renderCompile(); renderTech();
+    $('validateBtn').disabled = true; $('compileBtn').disabled = true;
+    $('importInfo').textContent = 'Không nhập được plan: ' + error.message;
+    note('Không nhập được plan: ' + esc(error.message), 'err');
   }
-  window.__m5Ready = { page: 'director', project: state.project && state.project.id,
-                       sources: state.sources.length };
 }
-boot();
-document.title = 'Director Studio';
+
+async function directorAction(action, payload) {
+  const response = await fetch('/api/v2/director/project/m5_' + encodeURIComponent(state.pid) + '/' + action, {
+    method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify(payload),
+  });
+  const text = await response.text();
+  let body;
+  try { body = JSON.parse(text); } catch { body = { error: text.slice(0, 300) }; }
+  if (!response.ok && body && body.error) throw new Error(body.error);
+  return body;
+}
+
+async function validatePlan() {
+  if (!state.plan) return note('Chưa chọn tệp Director JSON.', 'warn');
+  try {
+    const verdict = await directorAction('validate', state.plan);
+    state.validation = verdict;
+    renderVerdict(verdict);
+    renderTech();
+    $('compileBtn').disabled = !verdict || !verdict.ok;
+    note(verdict && verdict.ok ? 'Validate đạt. Có thể compile scenes.' : 'Validate chưa đạt; xem chi tiết lỗi.', verdict && verdict.ok ? '' : 'warn');
+    ready({ validationOk: !!(verdict && verdict.ok) });
+  } catch (error) { renderVerdict({ ok: false, errors: [error.message], warnings: [] }); note('Validate lỗi: ' + esc(error.message), 'err'); }
+}
+
+async function compilePlan() {
+  if (!state.plan || !state.validation || !state.validation.ok) return note('Chỉ compile sau khi validate đạt.', 'warn');
+  try {
+    const result = await directorAction('compile', state.plan);
+    state.compile = result;
+    renderVerdict(result && result.ok ? state.validation : (result || { ok: false, errors: [], warnings: [] }));
+    renderCompile();
+    renderTech();
+    ready({ compiled: !!(result && result.ok), sceneCount: result && Array.isArray(result.scenes) ? result.scenes.length : 0 });
+    if (!(result && result.ok)) note('Compile chưa đạt: ' + esc(String((result && result.errors || []).join('; ') || 'xem chi tiết')), 'err');
+    else note('Đã compile ' + (result.scenes || []).length + ' scene.');
+  } catch (error) { note('Compile lỗi: ' + esc(error.message), 'err'); ready({ error: error.message }); }
+}
+
+$('project').addEventListener('change', () => load($('project').value));
+$('reloadBtn').addEventListener('click', () => load(state.pid, true));
+$('contextBtn').addEventListener('click', exportContext);
+$('importBtn').addEventListener('click', importPlan);
+$('validateBtn').addEventListener('click', validatePlan);
+$('compileBtn').addEventListener('click', compilePlan);
+
+try {
+  await bindProject($('project'), (pid) => load(pid));
+  watchProject((pid) => { if (pid && pid !== state.pid) load(pid); });
+  await load(currentProject() || $('project').value, true);
+} catch (error) {
+  setActions(true);
+  note('Không khởi tạo được trang: ' + esc(error.message), 'err');
+  status('Lỗi Director Studio', true);
+  ready({ error: error.message });
+}
 </script>
 </body>
 </html>

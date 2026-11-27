@@ -1,0 +1,381 @@
+{
+  "tool": "tools/reel.py",
+  "command": [
+    "python",
+    "tools/reel.py",
+    "young_man",
+    "--only",
+    "face right → front,lookAt,sitDown → standUp,phoneUp → explain → phoneDown,hug (person),patShoulder (person),highFive (person),handOver,take,speak,express happy,wave,walk",
+    "-o",
+    "evidence/m5-1-actions/reel-work",
+    "--render",
+    "--clips"
+  ],
+  "labels": [
+    "face right → front",
+    "lookAt",
+    "sitDown → standUp",
+    "phoneUp → explain → phoneDown",
+    "hug (person)",
+    "patShoulder (person)",
+    "highFive (person)",
+    "handOver",
+    "take",
+    "speak",
+    "express happy",
+    "wave",
+    "walk"
+  ],
+  "offlineEnvironment": true,
+  "hyperframesVersion": "0.9.52",
+  "windowsShims": {
+    "npx.exe": "compiled with local csc.exe",
+    "sh.exe": "compiled with local csc.exe"
+  },
+  "exitCode": 0,
+  "ok": true,
+  "error": null,
+  "movie": {
+    "path": "evidence/m5-1-actions/videos/verification-reel-young_man.mp4",
+    "bytes": 3578679,
+    "sha256": "75facb5e87afaa8b67d04990de75f64e680fe2d14fa8b2995dfb36d8d35c7102",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "30/1",
+          "nb_frames": "1457"
+        }
+      ],
+      "format": {
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": "48.566667",
+        "size": "3578679"
+      }
+    }
+  },
+  "clips": [
+    {
+      "path": "evidence/m5-1-actions/videos/clips/01-wave.mp4",
+      "bytes": 103283,
+      "sha256": "83ce847f63ef55ffb6ce5d15c4f85265274e4f5396b53955342c1dfa74f547e7",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "104"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "3.466667",
+          "size": "103283"
+        }
+      }
+    },
+    {
+      "path": "evidence/m5-1-actions/videos/clips/02-express-happy.mp4",
+      "bytes": 75877,
+      "sha256": "734dbbd614d7f094f6e1ded94948b7f16deb0b03139b36bc1ac06aafe460455e",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "94"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "3.133333",
+          "size": "75877"
+        }
+      }
+    },
+    {
+      "path": "evidence/m5-1-actions/videos/clips/03-speak.mp4",
+      "bytes": 104811,
+      "sha256": "b5725b1247dfa13b490b0b1e3a3b1dc969502c63ef1b8d79fb3c98d9464a3722",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "119"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "3.966667",
+          "size": "104811"
+        }
+      }
+    },
+    {
+      "path": "evidence/m5-1-actions/videos/clips/04-face-right-front.mp4",
+      "bytes": 99529,
+      "sha256": "4fc24f4d2ac92c85ec4fc905d5d2ffe8dd3317c9d79102026f0bd5a52b79dbbe",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "111"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "3.700000",
+          "size": "99529"
+        }
+      }
+    },
+    {
+      "path": "evidence/m5-1-actions/videos/clips/05-lookat.mp4",
+      "bytes": 68505,
+      "sha256": "6303f2c78cd93a64fc9f764eea4fa8015603557291a04de590c81a9c1d492c9b",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "93"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "3.100000",
+          "size": "68505"
+        }
+      }
+    },
+    {
+      "path": "evidence/m5-1-actions/videos/clips/06-sitdown-standup.mp4",
+      "bytes": 103852,
+      "sha256": "b3c016c84d9eb19e696a0a062953e920a3c11f3aadbf71e4a78969b77805c8f2",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "117"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "3.900000",
+          "size": "103852"
+        }
+      }
+    },
+    {
+      "path": "evidence/m5-1-actions/videos/clips/07-walk.mp4",
+      "bytes": 135210,
+      "sha256": "48f21c53ffceac530f37edba90646a9b6e7d46cd6fe81a5e83d8be404493208a",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "109"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "3.633333",
+          "size": "135210"
+        }
+      }
+    },
+    {
+      "path": "evidence/m5-1-actions/videos/clips/08-handover.mp4",
+      "bytes": 65806,
+      "sha256": "4361661a455daff387cb6d0c545e65798a80a58ed07508f999b6889d394bb1e4",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "76"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "2.533333",
+          "size": "65806"
+        }
+      }
+    },
+    {
+      "path": "evidence/m5-1-actions/videos/clips/09-take.mp4",
+      "bytes": 64486,
+      "sha256": "97e6224d6f454cc6dff202016f33c4fdee0b609b6ab9a9da1b42bb25c96e98a7",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "76"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "2.533333",
+          "size": "64486"
+        }
+      }
+    },
+    {
+      "path": "evidence/m5-1-actions/videos/clips/10-phoneup-explain-phonedown.mp4",
+      "bytes": 162650,
+      "sha256": "52a2acb4e27b54f9322bc708f7b9f5a40a566a9422382f2274bc93016eba3802",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "164"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "5.466667",
+          "size": "162650"
+        }
+      }
+    },
+    {
+      "path": "evidence/m5-1-actions/videos/clips/11-highfive-person.mp4",
+      "bytes": 212430,
+      "sha256": "777c70a76ffbea350b5ac991f5bee1b9148643af3917d9e7fd8464163c9d2b83",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "99"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "3.300000",
+          "size": "212430"
+        }
+      }
+    },
+    {
+      "path": "evidence/m5-1-actions/videos/clips/12-hug-person.mp4",
+      "bytes": 320902,
+      "sha256": "386857c95294cc4e7fa1eeb2dddf153c08ba73fd4dbb15e92f5b833fab9a4bd9",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "144"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "4.800000",
+          "size": "320902"
+        }
+      }
+    },
+    {
+      "path": "evidence/m5-1-actions/videos/clips/13-patshoulder-person.mp4",
+      "bytes": 213941,
+      "sha256": "ed1a717ed77def92f90e306c34c9d8a1b7a2be262efd003906da956a9d09899e",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "30/1",
+            "nb_frames": "141"
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "4.700000",
+          "size": "213941"
+        }
+      }
+    }
+  ],
+  "clipCount": 13,
+  "log": "evidence/m5-1-actions/reel-log.txt",
+  "seconds": 96.68,
+  "stdoutTail": "coding frame 1457/1457\n@hf-progress {\"code\":\"encode\",\"done\":1457,\"total\":1457,\"pct\":90}\n  ██████████████████████░░░  90%  Assembling final video\n@hf-progress {\"code\":\"assemble\",\"done\":0,\"total\":48.56,\"pct\":90}\n  ████████████████████████░  99%  Assembling final video\n@hf-progress {\"code\":\"assemble\",\"done\":48.56,\"total\":48.56,\"pct\":99}\n  █████████████████████████  100%  Render complete\n\n◇  D:\\AI-Motion-Studio-V2\\evidence\\m5-1-actions\\reel-work\\reel-young_man\\reel-young_man.mp4\n   3.4 MB · 48.6s video · rendered in 1m 20.2s\n   screenshot capture · hardware gpu · compile 0.1s · extract 0.0s · audio 0.0s · probe 0.0s · setup 14.6s · capture 1m 5.0s · encode 0.1s · assemble 0.1s\n   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?os=windows&src=cli\n@hf-result {\"version\":1,\"operation\":\"render\",\"reference_background\":{\"kind\":\"unsupported_non_solid\"}}\nD:\\AI-Motion-Studio-V2\\evidence\\m5-1-actions\\reel-work\\reel-young_man\\index.html\n  13 actions, 48.56 s\nD:\\AI-Motion-Studio-V2\\evidence\\m5-1-actions\\reel-work\\reel-young_man\\reel-young_man.mp4\n  13 clips in D:\\AI-Motion-Studio-V2\\evidence\\m5-1-actions\\reel-work\\reel-young_man\\clips",
+  "stderrTail": "O] [Render:trace] {\"renderJobId\":\"e4e9d823-1ebb-4e55-bfaf-1a96c81c7585\",\"phase\":\"encode\",\"status\":\"end\",\"elapsedMs\":79791,\"durationMs\":104,\"stagePhase\":\"capturing\",\"hasAudio\":false,\"isPngSequence\":false,\"isGif\":false,\"chunkedEncode\":false,\"workerCount\":5,\"forceScreenshot\":false,\"totalFrames\":1457,\"framesCompleted\":1457,\"captureMode\":\"screenshot\",\"captureOperation\":\"encode\"}\n[INFO] [Render:trace] {\"renderJobId\":\"e4e9d823-1ebb-4e55-bfaf-1a96c81c7585\",\"phase\":\"assemble\",\"status\":\"start\",\"elapsedMs\":79792,\"stagePhase\":\"capturing\",\"hasAudio\":false,\"workerCount\":5,\"forceScreenshot\":false,\"totalFrames\":1457,\"framesCompleted\":1457,\"captureMode\":\"screenshot\",\"captureOperation\":\"encode\"}\n[INFO] [Render:trace] {\"renderJobId\":\"e4e9d823-1ebb-4e55-bfaf-1a96c81c7585\",\"phase\":\"assemble\",\"status\":\"end\",\"elapsedMs\":79863,\"durationMs\":71,\"stagePhase\":\"capturing\",\"hasAudio\":false,\"workerCount\":5,\"forceScreenshot\":false,\"totalFrames\":1457,\"framesCompleted\":1457,\"captureMode\":\"screenshot\",\"captureOperation\":\"encode\"}\n[INFO] [Render:trace] {\"renderJobId\":\"e4e9d823-1ebb-4e55-bfaf-1a96c81c7585\",\"phase\":\"pipeline\",\"status\":\"checkpoint\",\"elapsedMs\":79964,\"message\":\"artifact validated\",\"totalElapsedMs\":79920}"
+}

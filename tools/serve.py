@@ -1066,6 +1066,19 @@ class H(http.server.SimpleHTTPRequestHandler):
             except (ValueError, TypeError) as error:
                 return self._tra(400, {'error': str(error)})
             return self._tra(201, {'status': 'ok', 'project': project})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/settings', path)
+        if m:
+            try:
+                payload = self._body()
+            except (ValueError, UnicodeDecodeError) as error:
+                return self._tra(400, {'error': str(error)})
+            if not isinstance(payload, dict):
+                return self._tra(400, {'error': 'JSON object required'})
+            try:
+                project = m5_projects.update_settings(m.group(1), payload)
+            except (ValueError, TypeError) as error:
+                return self._tra(400, {'error': str(error)})
+            return self._tra(200, {'status': 'ok', 'project': project})
         m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/(rename|duplicate)', path)
         if m:
             pid, action = m.group(1), m.group(2)
@@ -1091,6 +1104,27 @@ class H(http.server.SimpleHTTPRequestHandler):
                           m5_projects.handoff_to_director(pid))
             except ValueError as error:
                 return self._tra(400, {'error': str(error)})
+            return self._tra(200, {'status': 'ok', 'result': result})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/context', path)
+        if m:
+            pid = m.group(1)
+            try:
+                handoff = m5_projects.handoff_to_director(pid)
+            except ValueError as error:
+                return self._tra(400, {'error': str(error)})
+            legacy = handoff.get('id') or ('m5_' + pid)
+            result, error = director_tool().export_context(legacy)
+            if error:
+                return self._tra(400, {'error': error})
+            result.update({
+                'id': legacy, 'projectId': pid, 'handoffRevision': handoff.get('revision'),
+                'handoffFingerprint': handoff.get('fingerprint'),
+            })
+            context_dir = os.path.join(m5_projects.project_dir(pid), 'context')
+            atomic_write_bytes(os.path.join(context_dir, 'context.json'),
+                               json.dumps(result['context'], ensure_ascii=False, indent=2).encode('utf-8'))
+            atomic_write_bytes(os.path.join(context_dir, 'instructions.md'),
+                               result['instructions'].encode('utf-8'))
             return self._tra(200, {'status': 'ok', 'result': result})
         m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/script/select', path)
         if m:
@@ -1276,6 +1310,21 @@ class H(http.server.SimpleHTTPRequestHandler):
         split = urllib.parse.urlsplit(self.path)
         if split.path.startswith('/v2/api/voice/'):
             return m5_voice_proxy.handle(self, split.path, split.query, 'DELETE')
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/outputs', split.path)
+        if m:
+            query = urllib.parse.parse_qs(split.query, keep_blank_values=True)
+            values = query.get('path') or []
+            if len(values) != 1 or not values[0]:
+                return self._tra(400, {'error': 'exactly one path query is required'})
+            if set(query) - {'path', 'confirm'} or query.get('confirm') != ['1']:
+                return self._tra(400, {'error': 'confirm=1 is required to delete an output'})
+            try:
+                result = m5_projects.delete_output(m.group(1), values[0], confirm=True)
+            except ValueError as error:
+                return self._tra(400, {'error': str(error)})
+            except OSError as error:
+                return self._tra(500, {'error': str(error)})
+            return self._tra(200, {'status': 'ok', 'result': result})
         m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})', split.path)
         if m:
             if 'confirm=1' not in split.query:

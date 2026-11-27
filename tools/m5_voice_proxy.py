@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""V2 -> internal voice worker proxy.
+"""V2 -> internal voice worker proxy: browser-only safe surface.
 
 The browser only ever talks to the V2 origin (default 8300).  This module
-forwards a strict allowlist of voice API paths to the locally bound internal
-worker recorded by tools/m5_voice_service.py.  It never accepts a host/port
-from the request and never exposes arbitrary file paths.
+forwards the small, read-and-generate endpoint set that Voice Studio needs to
+the locally bound internal worker recorded by tools/m5_voice_service.py.  It
+never accepts a host/port from the request, never exposes arbitrary file
+paths, and does not forward settings, dictionary, history, cleanup, open-folder
+or library-mutation routes.  No destructive method is exposed.
 """
 
 import json
@@ -22,29 +24,35 @@ MAX_BODY = 12_000_000
 
 ALLOW = {
     "GET": [
-        r"/tts/health$", r"/tts/voices$", r"/tts/model_status$", r"/tts/settings$",
-        r"/tts/resource_catalog$", r"/tts/download_progress$", r"/tts/pause_config$",
-        r"/tts/history$", r"/tts/library$", r"/tts/dict/acronyms$", r"/tts/dict/words$",
+        r"/tts/health$",
+        r"/tts/voices$",
+        r"/tts/model_status$",
+        r"/tts/download_progress$",
+        r"/tts/pause_config$",
         r"/narration/profiles$",
-        rf"/tts/status/{TASK}$", rf"/tts/download_file$",
+        rf"/tts/status/{TASK}$",
+        r"/tts/download_file$",
     ],
     "POST": [
-        r"/tts/preview$", r"/tts/generate$", r"/tts/generate-plan$", r"/narration/analyze$",
-        r"/tts/regenerate_chunk$", r"/tts/merge$", r"/tts/srt/preview$", r"/tts/srt/export$",
-        r"/tts/settings$", r"/tts/pause_config$", r"/tts/library/cleanup$",
-        r"/tts/dict/acronyms$", r"/tts/dict/words$",
-        rf"/tts/resume/{TASK}$", rf"/tts/reset/{TASK}$",
-        rf"/tts/library/{TASK}/trash$", rf"/tts/library/{TASK}/restore$",
-        rf"/tts/library/{TASK}/open-folder$",
+        r"/tts/preview$",
+        r"/tts/generate$",
+        r"/tts/generate-plan$",
+        r"/narration/analyze$",
+        r"/tts/regenerate_chunk$",
+        r"/tts/merge$",
+        r"/tts/srt/preview$",
+        r"/tts/srt/export$",
+        rf"/tts/resume/{TASK}$",
     ],
     "PATCH": [
-        rf"/tts/tasks/{TASK}/segments/settings$", rf"/tts/library/{TASK}/name$",
-    ],
-    "DELETE": [
-        r"/tts/history$", r"/tts/dict/acronyms$", r"/tts/dict/words$", rf"/tts/history/{TASK}$",
-        rf"/tts/library/{TASK}/permanent$",
+        rf"/tts/tasks/{TASK}/segments/settings$",
     ],
 }
+
+DOWNLOAD_PATH = re.compile(
+    rf"(?:{TASK}/(?:tts_task_manifest\.json|segments\.json|final\.wav|final\.mp3|final\.srt|chunk_\d+\.wav)|_preview/preview_\d+\.wav)$"
+)
+DOWNLOAD_FORMATS = {"", "srt", "wav", "mp3"}
 
 
 def _port():
@@ -76,10 +84,41 @@ def _allowed(method, suffix):
     return any(re.match(pattern, suffix) for pattern in ALLOW.get(method, []))
 
 
+def _download_query_error(query):
+    """Return a short reason when a file request is not exactly path[/format]."""
+    if not query:
+        return "download_file requires path"
+    if re.search(r"%(?:2f|5c|25)", query, re.IGNORECASE):
+        return "encoded separators are not allowed"
+    try:
+        pairs = urllib.parse.parse_qsl(query, keep_blank_values=True, strict_parsing=True)
+    except ValueError:
+        return "invalid query string"
+    keys = [key for key, _ in pairs]
+    if len(keys) != len(set(keys)):
+        return "duplicate query parameter"
+    if any(key not in ("path", "format") for key in keys):
+        return "unexpected query parameter"
+    values = dict(pairs)
+    if "path" not in values:
+        return "download_file requires path"
+    value = values["path"]
+    target_format = values.get("format", "")
+    if not DOWNLOAD_PATH.fullmatch(value):
+        return "unknown or unsafe download path"
+    if target_format not in DOWNLOAD_FORMATS:
+        return "unsupported download format"
+    return None
+
+
 def handle(handler, path, query, method):
     suffix = _safe_suffix("/" + path[len(PREFIX):])
     if suffix is None or not _allowed(method, suffix):
         return handler._tra(404, {"error": "voice API path not found"})
+    if suffix == "/tts/download_file":
+        problem = _download_query_error(query)
+        if problem:
+            return handler._tra(400, {"error": problem})
     body = b""
     content_type = "application/json; charset=utf-8"
     if method in ("POST", "PATCH"):

@@ -1,0 +1,199 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>LOADING</title>
+<!-- M5.1 Action Review browser probe (new file; no existing tool is changed).
+
+     This page is driven only by a JSON plan written by tools/m5_action_review.py.
+     It imports the real runtime module, builds the real characters/partners/props
+     from tools/action-catalog.json, calls runtime sequence(rig, steps) exactly as
+     tools/actions.html and tools/reel.py do, and reads timeline.duration() from
+     the GSAP timeline returned by sequence().  defaultDuration / durationHint is
+     never used to answer a duration question.
+
+     document.title becomes DONE or ERROR; the full machine-readable result is
+     exposed at window.__m5ActionReview. -->
+<script src="../vendor/gsap-3.15.1.min.js"></script>
+<body style="margin:0;background:#101820;color:#cfe;font:12px system-ui">
+<pre id="log" style="margin:0;padding:10px;white-space:pre-wrap"></pre>
+<script type="module">
+import * as VG from '../runtime/index.js';
+
+const { RigThu, createCharacter, createPet, createProp, sequence, seed } = VG;
+
+const result = {
+  schemaVersion: 'm5-action-review-browser/1',
+  title: 'LOADING',
+  runtime: {
+    moduleVersion: VG.VERSION,
+    globalName: VG.GLOBAL_NAME,
+    gsapVersion: (window.gsap && window.gsap.version) || null,
+    durationSource: 'GSAP timeline returned by runtime/index.js sequence(): timeline.duration()',
+    sequenceSource: 'runtime/index.js',
+    defaultDurationUsed: false,
+  },
+  plan: null,
+  measurements: [],
+  failures: [],
+  status: 'ERROR',
+};
+window.__m5ActionReview = result;
+
+const round6 = (value) => Math.round(Number(value) * 1e6) / 1e6;
+const clone = (value) => (value === undefined || value === null ? value : JSON.parse(JSON.stringify(value)));
+const stepWord = (step) => (Array.isArray(step) ? step[0] : step);
+
+/** Resolve the same symbolic arguments used by tools/actions.html and tools/reel.py. */
+function mapStep(step, ctx) {
+  if (typeof step === 'number' || typeof step === 'string' || !Array.isArray(step)) return step;
+  return step.map((arg) => {
+    if (arg === '@person') return ctx.partner || null;
+    if (arg === '@pet') return ctx.pet || null;
+    if (arg === '@self') return ctx.self || null;
+    if (arg === '@scale') return ctx.scale || null;
+    if (arg === '@qr' && ctx.stand) return { x: ctx.stand.qr.x + (ctx.setup.stand ? ctx.setup.stand.dx : 0), y: ctx.stand.qr.y };
+    if (arg === '@reader' && ctx.stand) return { x: ctx.stand.reader.x + (ctx.setup.stand ? ctx.setup.stand.dx : 0), y: ctx.stand.reader.y };
+    if (arg && typeof arg === 'object' && !arg.svg && (arg.with === '@person' || arg.with === '@pet')) {
+      return { ...arg, with: arg.with === '@pet' ? ctx.pet : ctx.partner };
+    }
+    return arg;
+  });
+}
+
+function host(width, height, left, top) {
+  const element = document.createElement('div');
+  element.style.cssText = `position:absolute;left:${left}px;top:${top}px;width:${width}px;height:${height}px`;
+  return element;
+}
+
+const configCache = new Map();
+async function configFor(path) {
+  if (!path) return null;
+  if (!configCache.has(path)) {
+    configCache.set(path, await (await fetch(path, { cache: 'no-store' })).json());
+  }
+  return configCache.get(path);
+}
+
+async function measureTask(task) {
+  seed(7);
+  const setup = task.setup || {};
+  const stage = host(300, 260, -1000, 0);
+  document.body.appendChild(stage);
+
+  // Same ordering/geometry as tools/actions.html: partner behind, main rig in front.
+  let partner = null;
+  let partnerRig = null;
+  if (setup.person) {
+    const tall = 235 * (setup.personScale || 1);
+    const gap = setup.personGap || 84;
+    const personHost = host(tall * 400 / 470, tall, 70 + gap - tall * 200 / 470, 245 - tall);
+    stage.appendChild(personHost);
+    partnerRig = createCharacter(personHost, {
+      id: setup.person,
+      items: setup.personItems || null,
+      itemsHidden: !!setup.personItemsHidden,
+    }).rig;
+    partner = partnerRig;
+  }
+
+  const mainHost = host(200, 235, setup.person ? -30 : 5, 10);
+  stage.appendChild(mainHost);
+  const config = await configFor(task.configPath || null);
+  const rig = createCharacter(mainHost, {
+    id: task.characterId,
+    config: config || null,
+    items: setup.items || null,
+    itemsHidden: !!setup.itemsHidden,
+    wear: setup.wearPerson || [],
+  }).rig;
+
+  // Real prop from v2/data/scene-library.json when the demo needs a seat.
+  if (setup.seatProp) {
+    const stoolHost = host(200, 235, setup.person ? -30 : 5, 10);
+    stage.insertBefore(stoolHost, mainHost);
+    createProp(stoolHost, setup.seatProp.kind, { for: rig });
+  }
+
+  const ctx = { self: rig, partner, pet: null, scale: null, stand: null, setup };
+  const steps = task.steps.map((step) => mapStep(step, ctx));
+  const line = sequence(rig, steps);
+  const duration = line.duration();
+  if (!Number.isFinite(duration) || duration <= 0) throw new Error(`sequence().duration()=${duration}`);
+
+  const methodFound = typeof rig[task.method] === 'function';
+  const partnerSteps = setup.personSteps || null;
+  let partnerLine = null;
+  let partnerMethodFound = null;
+  if (partnerRig && partnerSteps && partnerSteps.length) {
+    const partnerCtx = { ...ctx, self: rig, partner: partnerRig };
+    partnerMethodFound = partnerSteps.every((step) => typeof partnerRig[stepWord(step)] === 'function');
+    partnerLine = sequence(partnerRig, partnerSteps.map((step) => mapStep(step, partnerCtx)));
+  }
+
+  const entry = {
+    id: task.id,
+    action: task.action,
+    label: task.label,
+    variant: task.variant,
+    characterId: task.characterId,
+    characterRole: task.characterRole,
+    method: task.method,
+    methodFound,
+    durationSeconds: round6(duration),
+    timelineType: line && line.constructor ? line.constructor.name : null,
+    timelineSteps: Array.isArray(line && line.data && line.data.steps)
+      ? line.data.steps.map((item) => ({ name: item.name, start: round6(item.start), duration: round6(item.duration) }))
+      : [],
+    steps: clone(task.steps),
+    setup: clone(setup),
+    requirements: clone(task.requirements),
+    libraryHintSeconds: task.libraryHintSeconds,
+    libraryHintUsed: false,
+    partnerId: setup.person || null,
+    partnerMethodFound,
+    partnerDurationSeconds: partnerLine ? round6(partnerLine.duration()) : null,
+  };
+
+  if (line.kill) line.kill();
+  if (partnerLine && partnerLine.kill) partnerLine.kill();
+  stage.remove();
+  return entry;
+}
+
+async function main() {
+  const params = new URLSearchParams(location.search);
+  const planUrl = params.get('plan') || '/evidence/m5-1-actions/review-plan.json';
+  try {
+    const plan = await (await fetch(planUrl, { cache: 'no-store' })).json();
+    result.plan = { meta: plan.meta || {}, taskCount: Array.isArray(plan.tasks) ? plan.tasks.length : 0 };
+    if (!Array.isArray(plan.tasks) || !plan.tasks.length) throw new Error('the plan contains no tasks');
+
+    for (const task of plan.tasks) {
+      try {
+        result.measurements.push(await measureTask(task));
+      } catch (error) {
+        result.failures.push({
+          id: task.id,
+          action: task.action,
+          label: task.label,
+          characterId: task.characterId,
+          variant: task.variant,
+          error: String((error && error.message) || error),
+        });
+      }
+    }
+    result.status = (!result.failures.length && result.measurements.length === plan.tasks.length) ? 'DONE' : 'ERROR';
+  } catch (error) {
+    result.failures.push({ id: 'fatal', error: String((error && error.message) || error) });
+    result.status = 'ERROR';
+  }
+  result.title = result.status;
+  document.title = result.status;
+  document.getElementById('log').textContent =
+    `${result.status} · ${result.measurements.length} measured · ${result.failures.length} failed\n` +
+    result.failures.slice(0, 10).map((item) => `${item.id}: ${item.error}`).join('\n');
+}
+
+await main();
+</script>
+</body>

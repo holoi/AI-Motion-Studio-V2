@@ -1,0 +1,239 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-11-27T06:54:18+00:00",
+  "baseUrl": "http://127.0.0.1:8300",
+  "projectId": "p877be90ae19",
+  "scope": "browser-facing voice allowlist and output deletion guard only; no visual/user acceptance claim",
+  "assertions": 24,
+  "failed": [],
+  "checks": [
+    {
+      "name": "safeHealthReachable",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": "{\"status\":\"ok\",\"ready\":true,\"voices\":{\"minhquang\":{\"id\":\"minhquang\",\"ready\":true,\"loaded\":true,\"model_path\":\"D:\\\\AI-Moti"
+      }
+    },
+    {
+      "name": "blocked_get_settings",
+      "pass": true,
+      "detail": {
+        "method": "GET",
+        "path": "/v2/api/voice/tts/settings",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_get_resource_catalog",
+      "pass": true,
+      "detail": {
+        "method": "GET",
+        "path": "/v2/api/voice/tts/resource_catalog",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_get_history",
+      "pass": true,
+      "detail": {
+        "method": "GET",
+        "path": "/v2/api/voice/tts/history",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_get_library",
+      "pass": true,
+      "detail": {
+        "method": "GET",
+        "path": "/v2/api/voice/tts/library",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_get_acronyms",
+      "pass": true,
+      "detail": {
+        "method": "GET",
+        "path": "/v2/api/voice/tts/dict/acronyms",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_get_minhquang",
+      "pass": true,
+      "detail": {
+        "method": "GET",
+        "path": "/v2/api/voice/tts/voice_audio/piper/minhquang",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_post_settings",
+      "pass": true,
+      "detail": {
+        "method": "POST",
+        "path": "/v2/api/voice/tts/settings",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_post_abc123",
+      "pass": true,
+      "detail": {
+        "method": "POST",
+        "path": "/v2/api/voice/tts/reset/abc123",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_post_cleanup",
+      "pass": true,
+      "detail": {
+        "method": "POST",
+        "path": "/v2/api/voice/tts/library/cleanup",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_post_open-folder",
+      "pass": true,
+      "detail": {
+        "method": "POST",
+        "path": "/v2/api/voice/tts/library/abc123/open-folder",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_post_open_folder",
+      "pass": true,
+      "detail": {
+        "method": "POST",
+        "path": "/v2/api/voice/tts/open_folder",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_post_words",
+      "pass": true,
+      "detail": {
+        "method": "POST",
+        "path": "/v2/api/voice/tts/dict/words",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_patch_name",
+      "pass": true,
+      "detail": {
+        "method": "PATCH",
+        "path": "/v2/api/voice/tts/library/abc123/name",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_delete_history",
+      "pass": true,
+      "detail": {
+        "method": "DELETE",
+        "path": "/v2/api/voice/tts/history",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blocked_delete_permanent",
+      "pass": true,
+      "detail": {
+        "method": "DELETE",
+        "path": "/v2/api/voice/tts/library/abc123/permanent",
+        "status": 404,
+        "body": "{\"error\": \"voice API path not found\"}"
+      }
+    },
+    {
+      "name": "blockedDownloadPath1",
+      "pass": true,
+      "detail": {
+        "path": "/v2/api/voice/tts/download_file?path=../modules/voice/backend/main.py",
+        "status": 400,
+        "body": "{\"error\": \"unknown or unsafe download path\"}"
+      }
+    },
+    {
+      "name": "blockedDownloadPath2",
+      "pass": true,
+      "detail": {
+        "path": "/v2/api/voice/tts/download_file?path=abc123/../../secret.txt",
+        "status": 400,
+        "body": "{\"error\": \"unknown or unsafe download path\"}"
+      }
+    },
+    {
+      "name": "blockedDownloadPath3",
+      "pass": true,
+      "detail": {
+        "path": "/v2/api/voice/tts/download_file?path=abc123/unknown.bin",
+        "status": 400,
+        "body": "{\"error\": \"unknown or unsafe download path\"}"
+      }
+    },
+    {
+      "name": "blockedDownloadPath4",
+      "pass": true,
+      "detail": {
+        "path": "/v2/api/voice/tts/download_file?path=/etc/passwd",
+        "status": 400,
+        "body": "{\"error\": \"unknown or unsafe download path\"}"
+      }
+    },
+    {
+      "name": "blockedDownloadPath5",
+      "pass": true,
+      "detail": {
+        "path": "/v2/api/voice/tts/download_file?path=abc123/final.mp3&extra=1",
+        "status": 400,
+        "body": "{\"error\": \"unexpected query parameter\"}"
+      }
+    },
+    {
+      "name": "blockedDownloadPath6",
+      "pass": true,
+      "detail": {
+        "path": "/v2/api/voice/tts/download_file?path=abc123%2Ffinal.mp3",
+        "status": 400,
+        "body": "{\"error\": \"encoded separators are not allowed\"}"
+      }
+    },
+    {
+      "name": "outputDeleteRequiresConfirm",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "body": "{\"error\": \"confirm=1 is required to delete an output\"}"
+      }
+    },
+    {
+      "name": "outputDeleteRejectsTraversal",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "body": "{\"error\": \"output path is outside the allowed output roots\"}"
+      }
+    }
+  ]
+}

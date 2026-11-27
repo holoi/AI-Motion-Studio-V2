@@ -1,0 +1,7726 @@
+{
+  "meta": {
+    "toolVersion": "m5-action-review/1.0.0",
+    "schemaVersion": "m5-1-action-review/1",
+    "runtimeVersionExpected": "0.81.0",
+    "durationRule": "runtime sequence() -> GSAP timeline.duration(); defaultDuration not used"
+  },
+  "tasks": [
+    {
+      "id": "idle|young_man|primary-action",
+      "action": "idle",
+      "label": "idle",
+      "variant": "primary-action",
+      "method": "idle",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "idle",
+          1.6
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "idle",
+            1.6
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "idle|young_man|catalog-demo-row",
+      "action": "idle",
+      "label": "idle",
+      "variant": "catalog-demo-row",
+      "method": "idle",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "idle",
+          1.6
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "idle",
+            1.6
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "idle|young_woman|primary-action",
+      "action": "idle",
+      "label": "idle",
+      "variant": "primary-action",
+      "method": "idle",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "idle",
+          1.6
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "idle",
+            1.6
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "idle|young_woman|catalog-demo-row",
+      "action": "idle",
+      "label": "idle",
+      "variant": "catalog-demo-row",
+      "method": "idle",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "idle",
+          1.6
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "idle",
+            1.6
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "idle|u_character_15f55ff6|primary-action",
+      "action": "idle",
+      "label": "idle",
+      "variant": "primary-action",
+      "method": "idle",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "idle",
+          1.6
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "idle",
+            1.6
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "idle|u_character_15f55ff6|catalog-demo-row",
+      "action": "idle",
+      "label": "idle",
+      "variant": "catalog-demo-row",
+      "method": "idle",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "idle",
+          1.6
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "idle",
+            1.6
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "idle|boy|primary-action",
+      "action": "idle",
+      "label": "idle",
+      "variant": "primary-action",
+      "method": "idle",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "idle",
+          1.6
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "idle",
+            1.6
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "idle|boy|catalog-demo-row",
+      "action": "idle",
+      "label": "idle",
+      "variant": "catalog-demo-row",
+      "method": "idle",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "idle",
+          1.6
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "idle",
+            1.6
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "walk|young_man|primary-action",
+      "action": "walk",
+      "label": "walk",
+      "variant": "primary-action",
+      "method": "walk",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "walk",
+          4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "walk",
+            4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "walk|young_man|catalog-demo-row",
+      "action": "walk",
+      "label": "walk",
+      "variant": "catalog-demo-row",
+      "method": "walk",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "walk",
+          4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "walk",
+            4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "walk|young_woman|primary-action",
+      "action": "walk",
+      "label": "walk",
+      "variant": "primary-action",
+      "method": "walk",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "walk",
+          4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "walk",
+            4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "walk|young_woman|catalog-demo-row",
+      "action": "walk",
+      "label": "walk",
+      "variant": "catalog-demo-row",
+      "method": "walk",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "walk",
+          4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "walk",
+            4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "walk|u_character_15f55ff6|primary-action",
+      "action": "walk",
+      "label": "walk",
+      "variant": "primary-action",
+      "method": "walk",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "walk",
+          4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "walk",
+            4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "walk|u_character_15f55ff6|catalog-demo-row",
+      "action": "walk",
+      "label": "walk",
+      "variant": "catalog-demo-row",
+      "method": "walk",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "walk",
+          4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "walk",
+            4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "walk|boy|primary-action",
+      "action": "walk",
+      "label": "walk",
+      "variant": "primary-action",
+      "method": "walk",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "walk",
+          4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "walk",
+            4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "walk|boy|catalog-demo-row",
+      "action": "walk",
+      "label": "walk",
+      "variant": "catalog-demo-row",
+      "method": "walk",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "walk",
+          4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "walk",
+            4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "face|young_man|primary-action",
+      "action": "face",
+      "label": "face right → front",
+      "variant": "primary-action",
+      "method": "face",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "face",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "face",
+            "right"
+          ],
+          "nod",
+          [
+            "face",
+            "front"
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "direction",
+          "value": "right",
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "face|young_man|catalog-demo-row",
+      "action": "face",
+      "label": "face right → front",
+      "variant": "catalog-demo-row",
+      "method": "face",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "face",
+          "right"
+        ],
+        "nod",
+        [
+          "face",
+          "front"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "face",
+            "right"
+          ],
+          "nod",
+          [
+            "face",
+            "front"
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "direction",
+          "value": "right",
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "face|young_woman|primary-action",
+      "action": "face",
+      "label": "face right → front",
+      "variant": "primary-action",
+      "method": "face",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "face",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "face",
+            "right"
+          ],
+          "nod",
+          [
+            "face",
+            "front"
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "direction",
+          "value": "right",
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "face|young_woman|catalog-demo-row",
+      "action": "face",
+      "label": "face right → front",
+      "variant": "catalog-demo-row",
+      "method": "face",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "face",
+          "right"
+        ],
+        "nod",
+        [
+          "face",
+          "front"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "face",
+            "right"
+          ],
+          "nod",
+          [
+            "face",
+            "front"
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "direction",
+          "value": "right",
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "face|u_character_15f55ff6|primary-action",
+      "action": "face",
+      "label": "face right → front",
+      "variant": "primary-action",
+      "method": "face",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "face",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "face",
+            "right"
+          ],
+          "nod",
+          [
+            "face",
+            "front"
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "direction",
+          "value": "right",
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "face|u_character_15f55ff6|catalog-demo-row",
+      "action": "face",
+      "label": "face right → front",
+      "variant": "catalog-demo-row",
+      "method": "face",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "face",
+          "right"
+        ],
+        "nod",
+        [
+          "face",
+          "front"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "face",
+            "right"
+          ],
+          "nod",
+          [
+            "face",
+            "front"
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "direction",
+          "value": "right",
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "face|boy|primary-action",
+      "action": "face",
+      "label": "face right → front",
+      "variant": "primary-action",
+      "method": "face",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "face",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "face",
+            "right"
+          ],
+          "nod",
+          [
+            "face",
+            "front"
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "direction",
+          "value": "right",
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "face|boy|catalog-demo-row",
+      "action": "face",
+      "label": "face right → front",
+      "variant": "catalog-demo-row",
+      "method": "face",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "face",
+          "right"
+        ],
+        "nod",
+        [
+          "face",
+          "front"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "face",
+            "right"
+          ],
+          "nod",
+          [
+            "face",
+            "front"
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "direction",
+          "value": "right",
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "lookAt|young_man|primary-action",
+      "action": "lookAt",
+      "label": "lookAt",
+      "variant": "primary-action",
+      "method": "lookAt",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 390,
+            "y": 150
+          },
+          {
+            "hold": 1.2
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "lookAt",
+            {
+              "x": 390,
+              "y": 150
+            },
+            {
+              "hold": 1.2
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "point",
+          "value": {
+            "x": 390,
+            "y": 150
+          },
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "lookAt|young_man|catalog-demo-row",
+      "action": "lookAt",
+      "label": "lookAt",
+      "variant": "catalog-demo-row",
+      "method": "lookAt",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 390,
+            "y": 150
+          },
+          {
+            "hold": 1.2
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "lookAt",
+            {
+              "x": 390,
+              "y": 150
+            },
+            {
+              "hold": 1.2
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "point",
+          "value": {
+            "x": 390,
+            "y": 150
+          },
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "lookAt|young_woman|primary-action",
+      "action": "lookAt",
+      "label": "lookAt",
+      "variant": "primary-action",
+      "method": "lookAt",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 390,
+            "y": 150
+          },
+          {
+            "hold": 1.2
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "lookAt",
+            {
+              "x": 390,
+              "y": 150
+            },
+            {
+              "hold": 1.2
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "point",
+          "value": {
+            "x": 390,
+            "y": 150
+          },
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "lookAt|young_woman|catalog-demo-row",
+      "action": "lookAt",
+      "label": "lookAt",
+      "variant": "catalog-demo-row",
+      "method": "lookAt",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 390,
+            "y": 150
+          },
+          {
+            "hold": 1.2
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "lookAt",
+            {
+              "x": 390,
+              "y": 150
+            },
+            {
+              "hold": 1.2
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "point",
+          "value": {
+            "x": 390,
+            "y": 150
+          },
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "lookAt|u_character_15f55ff6|primary-action",
+      "action": "lookAt",
+      "label": "lookAt",
+      "variant": "primary-action",
+      "method": "lookAt",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 390,
+            "y": 150
+          },
+          {
+            "hold": 1.2
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "lookAt",
+            {
+              "x": 390,
+              "y": 150
+            },
+            {
+              "hold": 1.2
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "point",
+          "value": {
+            "x": 390,
+            "y": 150
+          },
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "lookAt|u_character_15f55ff6|catalog-demo-row",
+      "action": "lookAt",
+      "label": "lookAt",
+      "variant": "catalog-demo-row",
+      "method": "lookAt",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 390,
+            "y": 150
+          },
+          {
+            "hold": 1.2
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "lookAt",
+            {
+              "x": 390,
+              "y": 150
+            },
+            {
+              "hold": 1.2
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "point",
+          "value": {
+            "x": 390,
+            "y": 150
+          },
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "lookAt|boy|primary-action",
+      "action": "lookAt",
+      "label": "lookAt",
+      "variant": "primary-action",
+      "method": "lookAt",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 390,
+            "y": 150
+          },
+          {
+            "hold": 1.2
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "lookAt",
+            {
+              "x": 390,
+              "y": 150
+            },
+            {
+              "hold": 1.2
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "point",
+          "value": {
+            "x": 390,
+            "y": 150
+          },
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "lookAt|boy|catalog-demo-row",
+      "action": "lookAt",
+      "label": "lookAt",
+      "variant": "catalog-demo-row",
+      "method": "lookAt",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "lookAt",
+          {
+            "x": 390,
+            "y": 150
+          },
+          {
+            "hold": 1.2
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "lookAt",
+            {
+              "x": 390,
+              "y": 150
+            },
+            {
+              "hold": 1.2
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": {
+          "kind": "point",
+          "value": {
+            "x": 390,
+            "y": 150
+          },
+          "source": "tools/action-catalog.json steps"
+        },
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": [
+          "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+        ]
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "nod|young_man|primary-action",
+      "action": "nod",
+      "label": "nod",
+      "variant": "primary-action",
+      "method": "nod",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "nod"
+      ],
+      "setup": {
+        "steps": [
+          "nod"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "nod|young_man|catalog-demo-row",
+      "action": "nod",
+      "label": "nod",
+      "variant": "catalog-demo-row",
+      "method": "nod",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "nod"
+      ],
+      "setup": {
+        "steps": [
+          "nod"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "nod|young_woman|primary-action",
+      "action": "nod",
+      "label": "nod",
+      "variant": "primary-action",
+      "method": "nod",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "nod"
+      ],
+      "setup": {
+        "steps": [
+          "nod"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "nod|young_woman|catalog-demo-row",
+      "action": "nod",
+      "label": "nod",
+      "variant": "catalog-demo-row",
+      "method": "nod",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "nod"
+      ],
+      "setup": {
+        "steps": [
+          "nod"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "nod|u_character_15f55ff6|primary-action",
+      "action": "nod",
+      "label": "nod",
+      "variant": "primary-action",
+      "method": "nod",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "nod"
+      ],
+      "setup": {
+        "steps": [
+          "nod"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "nod|u_character_15f55ff6|catalog-demo-row",
+      "action": "nod",
+      "label": "nod",
+      "variant": "catalog-demo-row",
+      "method": "nod",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "nod"
+      ],
+      "setup": {
+        "steps": [
+          "nod"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "nod|boy|primary-action",
+      "action": "nod",
+      "label": "nod",
+      "variant": "primary-action",
+      "method": "nod",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "nod"
+      ],
+      "setup": {
+        "steps": [
+          "nod"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "nod|boy|catalog-demo-row",
+      "action": "nod",
+      "label": "nod",
+      "variant": "catalog-demo-row",
+      "method": "nod",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "nod"
+      ],
+      "setup": {
+        "steps": [
+          "nod"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "shake|young_man|primary-action",
+      "action": "shake",
+      "label": "shake",
+      "variant": "primary-action",
+      "method": "shake",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "shake"
+      ],
+      "setup": {
+        "steps": [
+          "shake"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "shake|young_man|catalog-demo-row",
+      "action": "shake",
+      "label": "shake",
+      "variant": "catalog-demo-row",
+      "method": "shake",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "shake"
+      ],
+      "setup": {
+        "steps": [
+          "shake"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "shake|young_woman|primary-action",
+      "action": "shake",
+      "label": "shake",
+      "variant": "primary-action",
+      "method": "shake",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "shake"
+      ],
+      "setup": {
+        "steps": [
+          "shake"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "shake|young_woman|catalog-demo-row",
+      "action": "shake",
+      "label": "shake",
+      "variant": "catalog-demo-row",
+      "method": "shake",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "shake"
+      ],
+      "setup": {
+        "steps": [
+          "shake"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "shake|u_character_15f55ff6|primary-action",
+      "action": "shake",
+      "label": "shake",
+      "variant": "primary-action",
+      "method": "shake",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "shake"
+      ],
+      "setup": {
+        "steps": [
+          "shake"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "shake|u_character_15f55ff6|catalog-demo-row",
+      "action": "shake",
+      "label": "shake",
+      "variant": "catalog-demo-row",
+      "method": "shake",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "shake"
+      ],
+      "setup": {
+        "steps": [
+          "shake"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "shake|boy|primary-action",
+      "action": "shake",
+      "label": "shake",
+      "variant": "primary-action",
+      "method": "shake",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "shake"
+      ],
+      "setup": {
+        "steps": [
+          "shake"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "shake|boy|catalog-demo-row",
+      "action": "shake",
+      "label": "shake",
+      "variant": "catalog-demo-row",
+      "method": "shake",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "shake"
+      ],
+      "setup": {
+        "steps": [
+          "shake"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wave|young_man|primary-action",
+      "action": "wave",
+      "label": "wave",
+      "variant": "primary-action",
+      "method": "wave",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "wave"
+      ],
+      "setup": {
+        "steps": [
+          "wave"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wave|young_man|catalog-demo-row",
+      "action": "wave",
+      "label": "wave",
+      "variant": "catalog-demo-row",
+      "method": "wave",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "wave"
+      ],
+      "setup": {
+        "steps": [
+          "wave"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wave|young_woman|primary-action",
+      "action": "wave",
+      "label": "wave",
+      "variant": "primary-action",
+      "method": "wave",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "wave"
+      ],
+      "setup": {
+        "steps": [
+          "wave"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wave|young_woman|catalog-demo-row",
+      "action": "wave",
+      "label": "wave",
+      "variant": "catalog-demo-row",
+      "method": "wave",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "wave"
+      ],
+      "setup": {
+        "steps": [
+          "wave"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wave|u_character_15f55ff6|primary-action",
+      "action": "wave",
+      "label": "wave",
+      "variant": "primary-action",
+      "method": "wave",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "wave"
+      ],
+      "setup": {
+        "steps": [
+          "wave"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wave|u_character_15f55ff6|catalog-demo-row",
+      "action": "wave",
+      "label": "wave",
+      "variant": "catalog-demo-row",
+      "method": "wave",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "wave"
+      ],
+      "setup": {
+        "steps": [
+          "wave"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wave|boy|primary-action",
+      "action": "wave",
+      "label": "wave",
+      "variant": "primary-action",
+      "method": "wave",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "wave"
+      ],
+      "setup": {
+        "steps": [
+          "wave"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wave|boy|catalog-demo-row",
+      "action": "wave",
+      "label": "wave",
+      "variant": "catalog-demo-row",
+      "method": "wave",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "wave"
+      ],
+      "setup": {
+        "steps": [
+          "wave"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "point|young_man|primary-action",
+      "action": "point",
+      "label": "point",
+      "variant": "primary-action",
+      "method": "point",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "point",
+          {
+            "x": 380,
+            "y": 190
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "point",
+            {
+              "x": 380,
+              "y": 190
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "point|young_man|catalog-demo-row",
+      "action": "point",
+      "label": "point",
+      "variant": "catalog-demo-row",
+      "method": "point",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "point",
+          {
+            "x": 380,
+            "y": 190
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "point",
+            {
+              "x": 380,
+              "y": 190
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "point|young_woman|primary-action",
+      "action": "point",
+      "label": "point",
+      "variant": "primary-action",
+      "method": "point",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "point",
+          {
+            "x": 380,
+            "y": 190
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "point",
+            {
+              "x": 380,
+              "y": 190
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "point|young_woman|catalog-demo-row",
+      "action": "point",
+      "label": "point",
+      "variant": "catalog-demo-row",
+      "method": "point",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "point",
+          {
+            "x": 380,
+            "y": 190
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "point",
+            {
+              "x": 380,
+              "y": 190
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "point|u_character_15f55ff6|primary-action",
+      "action": "point",
+      "label": "point",
+      "variant": "primary-action",
+      "method": "point",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "point",
+          {
+            "x": 380,
+            "y": 190
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "point",
+            {
+              "x": 380,
+              "y": 190
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "point|u_character_15f55ff6|catalog-demo-row",
+      "action": "point",
+      "label": "point",
+      "variant": "catalog-demo-row",
+      "method": "point",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "point",
+          {
+            "x": 380,
+            "y": 190
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "point",
+            {
+              "x": 380,
+              "y": 190
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "point|boy|primary-action",
+      "action": "point",
+      "label": "point",
+      "variant": "primary-action",
+      "method": "point",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "point",
+          {
+            "x": 380,
+            "y": 190
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "point",
+            {
+              "x": 380,
+              "y": 190
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "point|boy|catalog-demo-row",
+      "action": "point",
+      "label": "point",
+      "variant": "catalog-demo-row",
+      "method": "point",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "point",
+          {
+            "x": 380,
+            "y": 190
+          }
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "point",
+            {
+              "x": 380,
+              "y": 190
+            }
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "sitDown|young_man|primary-action",
+      "action": "sitDown",
+      "label": "sitDown → standUp",
+      "variant": "primary-action",
+      "method": "sitDown",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "sitDown"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "sitDown|young_man|catalog-demo-row",
+      "action": "sitDown",
+      "label": "sitDown → standUp",
+      "variant": "catalog-demo-row",
+      "method": "sitDown",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "sitDown",
+        "nod",
+        "standUp"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "sitDown|young_woman|primary-action",
+      "action": "sitDown",
+      "label": "sitDown → standUp",
+      "variant": "primary-action",
+      "method": "sitDown",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "sitDown"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "sitDown|young_woman|catalog-demo-row",
+      "action": "sitDown",
+      "label": "sitDown → standUp",
+      "variant": "catalog-demo-row",
+      "method": "sitDown",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "sitDown",
+        "nod",
+        "standUp"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "sitDown|u_character_15f55ff6|primary-action",
+      "action": "sitDown",
+      "label": "sitDown → standUp",
+      "variant": "primary-action",
+      "method": "sitDown",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "sitDown"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "sitDown|u_character_15f55ff6|catalog-demo-row",
+      "action": "sitDown",
+      "label": "sitDown → standUp",
+      "variant": "catalog-demo-row",
+      "method": "sitDown",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "sitDown",
+        "nod",
+        "standUp"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "sitDown|boy|primary-action",
+      "action": "sitDown",
+      "label": "sitDown → standUp",
+      "variant": "primary-action",
+      "method": "sitDown",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "sitDown"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "sitDown|boy|catalog-demo-row",
+      "action": "sitDown",
+      "label": "sitDown → standUp",
+      "variant": "catalog-demo-row",
+      "method": "sitDown",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "sitDown",
+        "nod",
+        "standUp"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "standUp|young_man|primary-action",
+      "action": "standUp",
+      "label": "sitDown → standUp",
+      "variant": "primary-action",
+      "method": "standUp",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "standUp"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "standUp|young_man|catalog-demo-row",
+      "action": "standUp",
+      "label": "sitDown → standUp",
+      "variant": "catalog-demo-row",
+      "method": "standUp",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "sitDown",
+        "nod",
+        "standUp"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "standUp|young_woman|primary-action",
+      "action": "standUp",
+      "label": "sitDown → standUp",
+      "variant": "primary-action",
+      "method": "standUp",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "standUp"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "standUp|young_woman|catalog-demo-row",
+      "action": "standUp",
+      "label": "sitDown → standUp",
+      "variant": "catalog-demo-row",
+      "method": "standUp",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "sitDown",
+        "nod",
+        "standUp"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "standUp|u_character_15f55ff6|primary-action",
+      "action": "standUp",
+      "label": "sitDown → standUp",
+      "variant": "primary-action",
+      "method": "standUp",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "standUp"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "standUp|u_character_15f55ff6|catalog-demo-row",
+      "action": "standUp",
+      "label": "sitDown → standUp",
+      "variant": "catalog-demo-row",
+      "method": "standUp",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "sitDown",
+        "nod",
+        "standUp"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "standUp|boy|primary-action",
+      "action": "standUp",
+      "label": "sitDown → standUp",
+      "variant": "primary-action",
+      "method": "standUp",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "standUp"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "standUp|boy|catalog-demo-row",
+      "action": "standUp",
+      "label": "sitDown → standUp",
+      "variant": "catalog-demo-row",
+      "method": "standUp",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "sitDown",
+        "nod",
+        "standUp"
+      ],
+      "setup": {
+        "steps": [
+          "sitDown",
+          "nod",
+          "standUp"
+        ],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": {
+          "id": "stool",
+          "kind": "stool",
+          "anchor": {
+            "seat": [
+              0.5,
+              0.55
+            ]
+          },
+          "sceneField": "props[]",
+          "source": "v2/data/scene-library.json props[] compatibleActions"
+        },
+        "wearPerson": [],
+        "notes": [
+          "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+        ]
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "laugh|young_man|primary-action",
+      "action": "laugh",
+      "label": "laugh",
+      "variant": "primary-action",
+      "method": "laugh",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "laugh"
+      ],
+      "setup": {
+        "steps": [
+          "laugh"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "laugh|young_man|catalog-demo-row",
+      "action": "laugh",
+      "label": "laugh",
+      "variant": "catalog-demo-row",
+      "method": "laugh",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "laugh"
+      ],
+      "setup": {
+        "steps": [
+          "laugh"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "laugh|young_woman|primary-action",
+      "action": "laugh",
+      "label": "laugh",
+      "variant": "primary-action",
+      "method": "laugh",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "laugh"
+      ],
+      "setup": {
+        "steps": [
+          "laugh"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "laugh|young_woman|catalog-demo-row",
+      "action": "laugh",
+      "label": "laugh",
+      "variant": "catalog-demo-row",
+      "method": "laugh",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "laugh"
+      ],
+      "setup": {
+        "steps": [
+          "laugh"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "laugh|u_character_15f55ff6|primary-action",
+      "action": "laugh",
+      "label": "laugh",
+      "variant": "primary-action",
+      "method": "laugh",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "laugh"
+      ],
+      "setup": {
+        "steps": [
+          "laugh"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "laugh|u_character_15f55ff6|catalog-demo-row",
+      "action": "laugh",
+      "label": "laugh",
+      "variant": "catalog-demo-row",
+      "method": "laugh",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "laugh"
+      ],
+      "setup": {
+        "steps": [
+          "laugh"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "laugh|boy|primary-action",
+      "action": "laugh",
+      "label": "laugh",
+      "variant": "primary-action",
+      "method": "laugh",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "laugh"
+      ],
+      "setup": {
+        "steps": [
+          "laugh"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "laugh|boy|catalog-demo-row",
+      "action": "laugh",
+      "label": "laugh",
+      "variant": "catalog-demo-row",
+      "method": "laugh",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "laugh"
+      ],
+      "setup": {
+        "steps": [
+          "laugh"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "worry|young_man|primary-action",
+      "action": "worry",
+      "label": "worry",
+      "variant": "primary-action",
+      "method": "worry",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "worry"
+      ],
+      "setup": {
+        "steps": [
+          "worry"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "worry|young_man|catalog-demo-row",
+      "action": "worry",
+      "label": "worry",
+      "variant": "catalog-demo-row",
+      "method": "worry",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "worry"
+      ],
+      "setup": {
+        "steps": [
+          "worry"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "worry|young_woman|primary-action",
+      "action": "worry",
+      "label": "worry",
+      "variant": "primary-action",
+      "method": "worry",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "worry"
+      ],
+      "setup": {
+        "steps": [
+          "worry"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "worry|young_woman|catalog-demo-row",
+      "action": "worry",
+      "label": "worry",
+      "variant": "catalog-demo-row",
+      "method": "worry",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "worry"
+      ],
+      "setup": {
+        "steps": [
+          "worry"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "worry|u_character_15f55ff6|primary-action",
+      "action": "worry",
+      "label": "worry",
+      "variant": "primary-action",
+      "method": "worry",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "worry"
+      ],
+      "setup": {
+        "steps": [
+          "worry"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "worry|u_character_15f55ff6|catalog-demo-row",
+      "action": "worry",
+      "label": "worry",
+      "variant": "catalog-demo-row",
+      "method": "worry",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "worry"
+      ],
+      "setup": {
+        "steps": [
+          "worry"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "worry|boy|primary-action",
+      "action": "worry",
+      "label": "worry",
+      "variant": "primary-action",
+      "method": "worry",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "worry"
+      ],
+      "setup": {
+        "steps": [
+          "worry"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "worry|boy|catalog-demo-row",
+      "action": "worry",
+      "label": "worry",
+      "variant": "catalog-demo-row",
+      "method": "worry",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "worry"
+      ],
+      "setup": {
+        "steps": [
+          "worry"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "express|young_man|primary-action",
+      "action": "express",
+      "label": "express happy",
+      "variant": "primary-action",
+      "method": "express",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "express",
+          "happy",
+          1.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "express",
+            "happy",
+            1.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "express|young_man|catalog-demo-row",
+      "action": "express",
+      "label": "express happy",
+      "variant": "catalog-demo-row",
+      "method": "express",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "express",
+          "happy",
+          1.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "express",
+            "happy",
+            1.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "express|young_woman|primary-action",
+      "action": "express",
+      "label": "express happy",
+      "variant": "primary-action",
+      "method": "express",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "express",
+          "happy",
+          1.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "express",
+            "happy",
+            1.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "express|young_woman|catalog-demo-row",
+      "action": "express",
+      "label": "express happy",
+      "variant": "catalog-demo-row",
+      "method": "express",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "express",
+          "happy",
+          1.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "express",
+            "happy",
+            1.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "express|u_character_15f55ff6|primary-action",
+      "action": "express",
+      "label": "express happy",
+      "variant": "primary-action",
+      "method": "express",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "express",
+          "happy",
+          1.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "express",
+            "happy",
+            1.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "express|u_character_15f55ff6|catalog-demo-row",
+      "action": "express",
+      "label": "express happy",
+      "variant": "catalog-demo-row",
+      "method": "express",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "express",
+          "happy",
+          1.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "express",
+            "happy",
+            1.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "express|boy|primary-action",
+      "action": "express",
+      "label": "express happy",
+      "variant": "primary-action",
+      "method": "express",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "express",
+          "happy",
+          1.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "express",
+            "happy",
+            1.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "express|boy|catalog-demo-row",
+      "action": "express",
+      "label": "express happy",
+      "variant": "catalog-demo-row",
+      "method": "express",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "express",
+          "happy",
+          1.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "express",
+            "happy",
+            1.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wipeTears|young_man|primary-action",
+      "action": "wipeTears",
+      "label": "wipeTears",
+      "variant": "primary-action",
+      "method": "wipeTears",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "wipeTears"
+      ],
+      "setup": {
+        "steps": [
+          "wipeTears"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wipeTears|young_man|catalog-demo-row",
+      "action": "wipeTears",
+      "label": "wipeTears",
+      "variant": "catalog-demo-row",
+      "method": "wipeTears",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "wipeTears"
+      ],
+      "setup": {
+        "steps": [
+          "wipeTears"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wipeTears|young_woman|primary-action",
+      "action": "wipeTears",
+      "label": "wipeTears",
+      "variant": "primary-action",
+      "method": "wipeTears",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "wipeTears"
+      ],
+      "setup": {
+        "steps": [
+          "wipeTears"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wipeTears|young_woman|catalog-demo-row",
+      "action": "wipeTears",
+      "label": "wipeTears",
+      "variant": "catalog-demo-row",
+      "method": "wipeTears",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "wipeTears"
+      ],
+      "setup": {
+        "steps": [
+          "wipeTears"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wipeTears|u_character_15f55ff6|primary-action",
+      "action": "wipeTears",
+      "label": "wipeTears",
+      "variant": "primary-action",
+      "method": "wipeTears",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "wipeTears"
+      ],
+      "setup": {
+        "steps": [
+          "wipeTears"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wipeTears|u_character_15f55ff6|catalog-demo-row",
+      "action": "wipeTears",
+      "label": "wipeTears",
+      "variant": "catalog-demo-row",
+      "method": "wipeTears",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "wipeTears"
+      ],
+      "setup": {
+        "steps": [
+          "wipeTears"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wipeTears|boy|primary-action",
+      "action": "wipeTears",
+      "label": "wipeTears",
+      "variant": "primary-action",
+      "method": "wipeTears",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "wipeTears"
+      ],
+      "setup": {
+        "steps": [
+          "wipeTears"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "wipeTears|boy|catalog-demo-row",
+      "action": "wipeTears",
+      "label": "wipeTears",
+      "variant": "catalog-demo-row",
+      "method": "wipeTears",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "wipeTears"
+      ],
+      "setup": {
+        "steps": [
+          "wipeTears"
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "headInHands|young_man|primary-action",
+      "action": "headInHands",
+      "label": "headInHands",
+      "variant": "primary-action",
+      "method": "headInHands",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "headInHands",
+          1.4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "headInHands",
+            1.4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "headInHands|young_man|catalog-demo-row",
+      "action": "headInHands",
+      "label": "headInHands",
+      "variant": "catalog-demo-row",
+      "method": "headInHands",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "headInHands",
+          1.4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "headInHands",
+            1.4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "headInHands|young_woman|primary-action",
+      "action": "headInHands",
+      "label": "headInHands",
+      "variant": "primary-action",
+      "method": "headInHands",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "headInHands",
+          1.4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "headInHands",
+            1.4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "headInHands|young_woman|catalog-demo-row",
+      "action": "headInHands",
+      "label": "headInHands",
+      "variant": "catalog-demo-row",
+      "method": "headInHands",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "headInHands",
+          1.4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "headInHands",
+            1.4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "headInHands|u_character_15f55ff6|primary-action",
+      "action": "headInHands",
+      "label": "headInHands",
+      "variant": "primary-action",
+      "method": "headInHands",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "headInHands",
+          1.4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "headInHands",
+            1.4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "headInHands|u_character_15f55ff6|catalog-demo-row",
+      "action": "headInHands",
+      "label": "headInHands",
+      "variant": "catalog-demo-row",
+      "method": "headInHands",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "headInHands",
+          1.4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "headInHands",
+            1.4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "headInHands|boy|primary-action",
+      "action": "headInHands",
+      "label": "headInHands",
+      "variant": "primary-action",
+      "method": "headInHands",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "headInHands",
+          1.4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "headInHands",
+            1.4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "headInHands|boy|catalog-demo-row",
+      "action": "headInHands",
+      "label": "headInHands",
+      "variant": "catalog-demo-row",
+      "method": "headInHands",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "headInHands",
+          1.4
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "headInHands",
+            1.4
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "ponder|young_man|primary-action",
+      "action": "ponder",
+      "label": "ponder",
+      "variant": "primary-action",
+      "method": "ponder",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "ponder",
+          1.8
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "ponder",
+            1.8
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "ponder|young_man|catalog-demo-row",
+      "action": "ponder",
+      "label": "ponder",
+      "variant": "catalog-demo-row",
+      "method": "ponder",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "ponder",
+          1.8
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "ponder",
+            1.8
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "ponder|young_woman|primary-action",
+      "action": "ponder",
+      "label": "ponder",
+      "variant": "primary-action",
+      "method": "ponder",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "ponder",
+          1.8
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "ponder",
+            1.8
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "ponder|young_woman|catalog-demo-row",
+      "action": "ponder",
+      "label": "ponder",
+      "variant": "catalog-demo-row",
+      "method": "ponder",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "ponder",
+          1.8
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "ponder",
+            1.8
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "ponder|u_character_15f55ff6|primary-action",
+      "action": "ponder",
+      "label": "ponder",
+      "variant": "primary-action",
+      "method": "ponder",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "ponder",
+          1.8
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "ponder",
+            1.8
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "ponder|u_character_15f55ff6|catalog-demo-row",
+      "action": "ponder",
+      "label": "ponder",
+      "variant": "catalog-demo-row",
+      "method": "ponder",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "ponder",
+          1.8
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "ponder",
+            1.8
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "ponder|boy|primary-action",
+      "action": "ponder",
+      "label": "ponder",
+      "variant": "primary-action",
+      "method": "ponder",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "ponder",
+          1.8
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "ponder",
+            1.8
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "ponder|boy|catalog-demo-row",
+      "action": "ponder",
+      "label": "ponder",
+      "variant": "catalog-demo-row",
+      "method": "ponder",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "ponder",
+          1.8
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "ponder",
+            1.8
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "phoneUp|young_man|primary-action",
+      "action": "phoneUp",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "primary-action",
+      "method": "phoneUp",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "phoneUp"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneUp|young_man|catalog-demo-row",
+      "action": "phoneUp",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "catalog-demo-row",
+      "method": "phoneUp",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "phoneUp",
+        [
+          "explain",
+          "Dạ chiều nay ba giờ được không ạ?",
+          2.2
+        ],
+        "phoneDown"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneUp|young_woman|primary-action",
+      "action": "phoneUp",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "primary-action",
+      "method": "phoneUp",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "phoneUp"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneUp|young_woman|catalog-demo-row",
+      "action": "phoneUp",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "catalog-demo-row",
+      "method": "phoneUp",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "phoneUp",
+        [
+          "explain",
+          "Dạ chiều nay ba giờ được không ạ?",
+          2.2
+        ],
+        "phoneDown"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneUp|u_character_15f55ff6|primary-action",
+      "action": "phoneUp",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "primary-action",
+      "method": "phoneUp",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "phoneUp"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneUp|u_character_15f55ff6|catalog-demo-row",
+      "action": "phoneUp",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "catalog-demo-row",
+      "method": "phoneUp",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "phoneUp",
+        [
+          "explain",
+          "Dạ chiều nay ba giờ được không ạ?",
+          2.2
+        ],
+        "phoneDown"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneUp|boy|primary-action",
+      "action": "phoneUp",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "primary-action",
+      "method": "phoneUp",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "phoneUp"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneUp|boy|catalog-demo-row",
+      "action": "phoneUp",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "catalog-demo-row",
+      "method": "phoneUp",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "phoneUp",
+        [
+          "explain",
+          "Dạ chiều nay ba giờ được không ạ?",
+          2.2
+        ],
+        "phoneDown"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneDown|young_man|primary-action",
+      "action": "phoneDown",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "primary-action",
+      "method": "phoneDown",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "phoneDown"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneDown|young_man|catalog-demo-row",
+      "action": "phoneDown",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "catalog-demo-row",
+      "method": "phoneDown",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        "phoneUp",
+        [
+          "explain",
+          "Dạ chiều nay ba giờ được không ạ?",
+          2.2
+        ],
+        "phoneDown"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneDown|young_woman|primary-action",
+      "action": "phoneDown",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "primary-action",
+      "method": "phoneDown",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "phoneDown"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneDown|young_woman|catalog-demo-row",
+      "action": "phoneDown",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "catalog-demo-row",
+      "method": "phoneDown",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        "phoneUp",
+        [
+          "explain",
+          "Dạ chiều nay ba giờ được không ạ?",
+          2.2
+        ],
+        "phoneDown"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneDown|u_character_15f55ff6|primary-action",
+      "action": "phoneDown",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "primary-action",
+      "method": "phoneDown",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "phoneDown"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneDown|u_character_15f55ff6|catalog-demo-row",
+      "action": "phoneDown",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "catalog-demo-row",
+      "method": "phoneDown",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        "phoneUp",
+        [
+          "explain",
+          "Dạ chiều nay ba giờ được không ạ?",
+          2.2
+        ],
+        "phoneDown"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneDown|boy|primary-action",
+      "action": "phoneDown",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "primary-action",
+      "method": "phoneDown",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "phoneDown"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "phoneDown|boy|catalog-demo-row",
+      "action": "phoneDown",
+      "label": "phoneUp → explain → phoneDown",
+      "variant": "catalog-demo-row",
+      "method": "phoneDown",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        "phoneUp",
+        [
+          "explain",
+          "Dạ chiều nay ba giờ được không ạ?",
+          2.2
+        ],
+        "phoneDown"
+      ],
+      "setup": {
+        "steps": [
+          "phoneUp",
+          [
+            "explain",
+            "Dạ chiều nay ba giờ được không ạ?",
+            2.2
+          ],
+          "phoneDown"
+        ],
+        "items": {
+          "R": "phone"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "phone",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-phone",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.74
+    },
+    {
+      "id": "hug|young_man|primary-action",
+      "action": "hug",
+      "label": "hug (person)",
+      "variant": "primary-action",
+      "method": "hug",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "hug",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "hug",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "hug",
+            "@self"
+          ]
+        ],
+        "personGap": 80
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "hug",
+              "@self"
+            ]
+          ],
+          "gapPx": 80,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "hug|young_man|catalog-demo-row",
+      "action": "hug",
+      "label": "hug (person)",
+      "variant": "catalog-demo-row",
+      "method": "hug",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "hug",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "hug",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "hug",
+            "@self"
+          ]
+        ],
+        "personGap": 80
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "hug",
+              "@self"
+            ]
+          ],
+          "gapPx": 80,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "hug|young_woman|primary-action",
+      "action": "hug",
+      "label": "hug (person)",
+      "variant": "primary-action",
+      "method": "hug",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "hug",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "hug",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "hug",
+            "@self"
+          ]
+        ],
+        "personGap": 80
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "hug",
+              "@self"
+            ]
+          ],
+          "gapPx": 80,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "hug|young_woman|catalog-demo-row",
+      "action": "hug",
+      "label": "hug (person)",
+      "variant": "catalog-demo-row",
+      "method": "hug",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "hug",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "hug",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "hug",
+            "@self"
+          ]
+        ],
+        "personGap": 80
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "hug",
+              "@self"
+            ]
+          ],
+          "gapPx": 80,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "hug|u_character_15f55ff6|primary-action",
+      "action": "hug",
+      "label": "hug (person)",
+      "variant": "primary-action",
+      "method": "hug",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "hug",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "hug",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "hug",
+            "@self"
+          ]
+        ],
+        "personGap": 80
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "hug",
+              "@self"
+            ]
+          ],
+          "gapPx": 80,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "hug|u_character_15f55ff6|catalog-demo-row",
+      "action": "hug",
+      "label": "hug (person)",
+      "variant": "catalog-demo-row",
+      "method": "hug",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "hug",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "hug",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "hug",
+            "@self"
+          ]
+        ],
+        "personGap": 80
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "hug",
+              "@self"
+            ]
+          ],
+          "gapPx": 80,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "hug|boy|primary-action",
+      "action": "hug",
+      "label": "hug (person)",
+      "variant": "primary-action",
+      "method": "hug",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "hug",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "hug",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "hug",
+            "@self"
+          ]
+        ],
+        "personGap": 80
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "hug",
+              "@self"
+            ]
+          ],
+          "gapPx": 80,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "hug|boy|catalog-demo-row",
+      "action": "hug",
+      "label": "hug (person)",
+      "variant": "catalog-demo-row",
+      "method": "hug",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "hug",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "hug",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "hug",
+            "@self"
+          ]
+        ],
+        "personGap": 80
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "hug",
+              "@self"
+            ]
+          ],
+          "gapPx": 80,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "patShoulder|young_man|primary-action",
+      "action": "patShoulder",
+      "label": "patShoulder (person)",
+      "variant": "primary-action",
+      "method": "patShoulder",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "patShoulder",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "patShoulder",
+            "@person"
+          ]
+        ],
+        "person": "granny",
+        "personSteps": [
+          [
+            "lookAt",
+            "@self",
+            {
+              "hold": 2.4
+            }
+          ]
+        ],
+        "personGap": 75
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "granny",
+          "personSteps": [
+            [
+              "lookAt",
+              "@self",
+              {
+                "hold": 2.4
+              }
+            ]
+          ],
+          "gapPx": 75,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "patShoulder|young_man|catalog-demo-row",
+      "action": "patShoulder",
+      "label": "patShoulder (person)",
+      "variant": "catalog-demo-row",
+      "method": "patShoulder",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "patShoulder",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "patShoulder",
+            "@person"
+          ]
+        ],
+        "person": "granny",
+        "personSteps": [
+          [
+            "lookAt",
+            "@self",
+            {
+              "hold": 2.4
+            }
+          ]
+        ],
+        "personGap": 75
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "granny",
+          "personSteps": [
+            [
+              "lookAt",
+              "@self",
+              {
+                "hold": 2.4
+              }
+            ]
+          ],
+          "gapPx": 75,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "patShoulder|young_woman|primary-action",
+      "action": "patShoulder",
+      "label": "patShoulder (person)",
+      "variant": "primary-action",
+      "method": "patShoulder",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "patShoulder",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "patShoulder",
+            "@person"
+          ]
+        ],
+        "person": "granny",
+        "personSteps": [
+          [
+            "lookAt",
+            "@self",
+            {
+              "hold": 2.4
+            }
+          ]
+        ],
+        "personGap": 75
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "granny",
+          "personSteps": [
+            [
+              "lookAt",
+              "@self",
+              {
+                "hold": 2.4
+              }
+            ]
+          ],
+          "gapPx": 75,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "patShoulder|young_woman|catalog-demo-row",
+      "action": "patShoulder",
+      "label": "patShoulder (person)",
+      "variant": "catalog-demo-row",
+      "method": "patShoulder",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "patShoulder",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "patShoulder",
+            "@person"
+          ]
+        ],
+        "person": "granny",
+        "personSteps": [
+          [
+            "lookAt",
+            "@self",
+            {
+              "hold": 2.4
+            }
+          ]
+        ],
+        "personGap": 75
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "granny",
+          "personSteps": [
+            [
+              "lookAt",
+              "@self",
+              {
+                "hold": 2.4
+              }
+            ]
+          ],
+          "gapPx": 75,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "patShoulder|u_character_15f55ff6|primary-action",
+      "action": "patShoulder",
+      "label": "patShoulder (person)",
+      "variant": "primary-action",
+      "method": "patShoulder",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "patShoulder",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "patShoulder",
+            "@person"
+          ]
+        ],
+        "person": "granny",
+        "personSteps": [
+          [
+            "lookAt",
+            "@self",
+            {
+              "hold": 2.4
+            }
+          ]
+        ],
+        "personGap": 75
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "granny",
+          "personSteps": [
+            [
+              "lookAt",
+              "@self",
+              {
+                "hold": 2.4
+              }
+            ]
+          ],
+          "gapPx": 75,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "patShoulder|u_character_15f55ff6|catalog-demo-row",
+      "action": "patShoulder",
+      "label": "patShoulder (person)",
+      "variant": "catalog-demo-row",
+      "method": "patShoulder",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "patShoulder",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "patShoulder",
+            "@person"
+          ]
+        ],
+        "person": "granny",
+        "personSteps": [
+          [
+            "lookAt",
+            "@self",
+            {
+              "hold": 2.4
+            }
+          ]
+        ],
+        "personGap": 75
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "granny",
+          "personSteps": [
+            [
+              "lookAt",
+              "@self",
+              {
+                "hold": 2.4
+              }
+            ]
+          ],
+          "gapPx": 75,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "patShoulder|boy|primary-action",
+      "action": "patShoulder",
+      "label": "patShoulder (person)",
+      "variant": "primary-action",
+      "method": "patShoulder",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "patShoulder",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "patShoulder",
+            "@person"
+          ]
+        ],
+        "person": "granny",
+        "personSteps": [
+          [
+            "lookAt",
+            "@self",
+            {
+              "hold": 2.4
+            }
+          ]
+        ],
+        "personGap": 75
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "granny",
+          "personSteps": [
+            [
+              "lookAt",
+              "@self",
+              {
+                "hold": 2.4
+              }
+            ]
+          ],
+          "gapPx": 75,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "patShoulder|boy|catalog-demo-row",
+      "action": "patShoulder",
+      "label": "patShoulder (person)",
+      "variant": "catalog-demo-row",
+      "method": "patShoulder",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "patShoulder",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "patShoulder",
+            "@person"
+          ]
+        ],
+        "person": "granny",
+        "personSteps": [
+          [
+            "lookAt",
+            "@self",
+            {
+              "hold": 2.4
+            }
+          ]
+        ],
+        "personGap": 75
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "granny",
+          "personSteps": [
+            [
+              "lookAt",
+              "@self",
+              {
+                "hold": 2.4
+              }
+            ]
+          ],
+          "gapPx": 75,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "highFive|young_man|primary-action",
+      "action": "highFive",
+      "label": "highFive (person)",
+      "variant": "primary-action",
+      "method": "highFive",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "highFive",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "highFive",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "highFive",
+            "@self"
+          ]
+        ],
+        "personGap": 103
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "highFive",
+              "@self"
+            ]
+          ],
+          "gapPx": 103,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "highFive|young_man|catalog-demo-row",
+      "action": "highFive",
+      "label": "highFive (person)",
+      "variant": "catalog-demo-row",
+      "method": "highFive",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "highFive",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "highFive",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "highFive",
+            "@self"
+          ]
+        ],
+        "personGap": 103
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "highFive",
+              "@self"
+            ]
+          ],
+          "gapPx": 103,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "highFive|young_woman|primary-action",
+      "action": "highFive",
+      "label": "highFive (person)",
+      "variant": "primary-action",
+      "method": "highFive",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "highFive",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "highFive",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "highFive",
+            "@self"
+          ]
+        ],
+        "personGap": 103
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "highFive",
+              "@self"
+            ]
+          ],
+          "gapPx": 103,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "highFive|young_woman|catalog-demo-row",
+      "action": "highFive",
+      "label": "highFive (person)",
+      "variant": "catalog-demo-row",
+      "method": "highFive",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "highFive",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "highFive",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "highFive",
+            "@self"
+          ]
+        ],
+        "personGap": 103
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "highFive",
+              "@self"
+            ]
+          ],
+          "gapPx": 103,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "highFive|u_character_15f55ff6|primary-action",
+      "action": "highFive",
+      "label": "highFive (person)",
+      "variant": "primary-action",
+      "method": "highFive",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "highFive",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "highFive",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "highFive",
+            "@self"
+          ]
+        ],
+        "personGap": 103
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "highFive",
+              "@self"
+            ]
+          ],
+          "gapPx": 103,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "highFive|u_character_15f55ff6|catalog-demo-row",
+      "action": "highFive",
+      "label": "highFive (person)",
+      "variant": "catalog-demo-row",
+      "method": "highFive",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "highFive",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "highFive",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "highFive",
+            "@self"
+          ]
+        ],
+        "personGap": 103
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "highFive",
+              "@self"
+            ]
+          ],
+          "gapPx": 103,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "highFive|boy|primary-action",
+      "action": "highFive",
+      "label": "highFive (person)",
+      "variant": "primary-action",
+      "method": "highFive",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "highFive",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "highFive",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "highFive",
+            "@self"
+          ]
+        ],
+        "personGap": 103
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "highFive",
+              "@self"
+            ]
+          ],
+          "gapPx": 103,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "highFive|boy|catalog-demo-row",
+      "action": "highFive",
+      "label": "highFive (person)",
+      "variant": "catalog-demo-row",
+      "method": "highFive",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "highFive",
+          "@person"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "highFive",
+            "@person"
+          ]
+        ],
+        "person": "nurse",
+        "personSteps": [
+          [
+            "highFive",
+            "@self"
+          ]
+        ],
+        "personGap": 103
+      },
+      "requirements": {
+        "target": null,
+        "partner": {
+          "id": "nurse",
+          "personSteps": [
+            [
+              "highFive",
+              "@self"
+            ]
+          ],
+          "gapPx": 103,
+          "scale": null,
+          "items": null,
+          "itemsHidden": false,
+          "source": "tools/action-catalog.json"
+        },
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "handOver|young_man|primary-action",
+      "action": "handOver",
+      "label": "handOver",
+      "variant": "primary-action",
+      "method": "handOver",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "handOver",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "handOver",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "handOver|young_man|catalog-demo-row",
+      "action": "handOver",
+      "label": "handOver",
+      "variant": "catalog-demo-row",
+      "method": "handOver",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "handOver",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "handOver",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "handOver|young_woman|primary-action",
+      "action": "handOver",
+      "label": "handOver",
+      "variant": "primary-action",
+      "method": "handOver",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "handOver",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "handOver",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "handOver|young_woman|catalog-demo-row",
+      "action": "handOver",
+      "label": "handOver",
+      "variant": "catalog-demo-row",
+      "method": "handOver",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "handOver",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "handOver",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "handOver|u_character_15f55ff6|primary-action",
+      "action": "handOver",
+      "label": "handOver",
+      "variant": "primary-action",
+      "method": "handOver",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "handOver",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "handOver",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "handOver|u_character_15f55ff6|catalog-demo-row",
+      "action": "handOver",
+      "label": "handOver",
+      "variant": "catalog-demo-row",
+      "method": "handOver",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "handOver",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "handOver",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "handOver|boy|primary-action",
+      "action": "handOver",
+      "label": "handOver",
+      "variant": "primary-action",
+      "method": "handOver",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "handOver",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "handOver",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "handOver|boy|catalog-demo-row",
+      "action": "handOver",
+      "label": "handOver",
+      "variant": "catalog-demo-row",
+      "method": "handOver",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "handOver",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "handOver",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        }
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "take|young_man|primary-action",
+      "action": "take",
+      "label": "take",
+      "variant": "primary-action",
+      "method": "take",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "take",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "take",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        },
+        "itemsHidden": true
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "take|young_man|catalog-demo-row",
+      "action": "take",
+      "label": "take",
+      "variant": "catalog-demo-row",
+      "method": "take",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "take",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "take",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        },
+        "itemsHidden": true
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "take|young_woman|primary-action",
+      "action": "take",
+      "label": "take",
+      "variant": "primary-action",
+      "method": "take",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "take",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "take",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        },
+        "itemsHidden": true
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "take|young_woman|catalog-demo-row",
+      "action": "take",
+      "label": "take",
+      "variant": "catalog-demo-row",
+      "method": "take",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "take",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "take",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        },
+        "itemsHidden": true
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "take|u_character_15f55ff6|primary-action",
+      "action": "take",
+      "label": "take",
+      "variant": "primary-action",
+      "method": "take",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "take",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "take",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        },
+        "itemsHidden": true
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "take|u_character_15f55ff6|catalog-demo-row",
+      "action": "take",
+      "label": "take",
+      "variant": "catalog-demo-row",
+      "method": "take",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "take",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "take",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        },
+        "itemsHidden": true
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "take|boy|primary-action",
+      "action": "take",
+      "label": "take",
+      "variant": "primary-action",
+      "method": "take",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "take",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "take",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        },
+        "itemsHidden": true
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "take|boy|catalog-demo-row",
+      "action": "take",
+      "label": "take",
+      "variant": "catalog-demo-row",
+      "method": "take",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "take",
+          "right"
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "take",
+            "right"
+          ]
+        ],
+        "items": {
+          "R": "cup"
+        },
+        "itemsHidden": true
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [
+          {
+            "hand": "R",
+            "kind": "cup",
+            "sceneField": "characters[].holds",
+            "libraryId": "held-cup",
+            "interactionVerified": false
+          }
+        ],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "speak|young_man|primary-action",
+      "action": "speak",
+      "label": "speak",
+      "variant": "primary-action",
+      "method": "speak",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "speak",
+          "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+          2.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "speak",
+            "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+            2.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "speak|young_man|catalog-demo-row",
+      "action": "speak",
+      "label": "speak",
+      "variant": "catalog-demo-row",
+      "method": "speak",
+      "characterId": "young_man",
+      "characterRole": "male · V2 preset",
+      "configPath": "/configs/young_man.json",
+      "steps": [
+        [
+          "speak",
+          "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+          2.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "speak",
+            "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+            2.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "speak|young_woman|primary-action",
+      "action": "speak",
+      "label": "speak",
+      "variant": "primary-action",
+      "method": "speak",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "speak",
+          "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+          2.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "speak",
+            "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+            2.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "speak|young_woman|catalog-demo-row",
+      "action": "speak",
+      "label": "speak",
+      "variant": "catalog-demo-row",
+      "method": "speak",
+      "characterId": "young_woman",
+      "characterRole": "female · V2 preset",
+      "configPath": "/configs/young_woman.json",
+      "steps": [
+        [
+          "speak",
+          "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+          2.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "speak",
+            "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+            2.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "speak|u_character_15f55ff6|primary-action",
+      "action": "speak",
+      "label": "speak",
+      "variant": "primary-action",
+      "method": "speak",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "speak",
+          "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+          2.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "speak",
+            "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+            2.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "speak|u_character_15f55ff6|catalog-demo-row",
+      "action": "speak",
+      "label": "speak",
+      "variant": "catalog-demo-row",
+      "method": "speak",
+      "characterId": "u_character_15f55ff6",
+      "characterRole": "male · V2 user record from Character Builder",
+      "configPath": "/configs/u_character_15f55ff6.json",
+      "steps": [
+        [
+          "speak",
+          "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+          2.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "speak",
+            "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+            2.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "speak|boy|primary-action",
+      "action": "speak",
+      "label": "speak",
+      "variant": "primary-action",
+      "method": "speak",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "speak",
+          "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+          2.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "speak",
+            "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+            2.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    },
+    {
+      "id": "speak|boy|catalog-demo-row",
+      "action": "speak",
+      "label": "speak",
+      "variant": "catalog-demo-row",
+      "method": "speak",
+      "characterId": "boy",
+      "characterRole": "child · real V2 catalog id (no V2 child preset exists)",
+      "configPath": null,
+      "steps": [
+        [
+          "speak",
+          "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+          2.2
+        ]
+      ],
+      "setup": {
+        "steps": [
+          [
+            "speak",
+            "Xin chào các bạn, hôm nay chúng ta khám nhé.",
+            2.2
+          ]
+        ]
+      },
+      "requirements": {
+        "target": null,
+        "partner": null,
+        "heldProps": [],
+        "seatProp": null,
+        "wearPerson": [],
+        "notes": []
+      },
+      "libraryHintSeconds": 1.38
+    }
+  ]
+}

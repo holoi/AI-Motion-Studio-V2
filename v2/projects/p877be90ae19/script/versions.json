@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "m5-script/1",
+  "versions": [
+    {
+      "id": "v0001",
+      "savedAt": "2026-11-27T06:52:55+00:00",
+      "bytes": 831,
+      "sha256": "20174eef865fa0f5938df32d8a7a93b4e64578ef95a605eb3f4634666823bde7",
+      "note": "initial script"
+    }
+  ],
+  "selected": "v0001"
+}

@@ -1,0 +1,228 @@
+{
+  "milestone": "5.1",
+  "generatedAt": "2026-11-27T06:58:08Z",
+  "repository": "D:/AI-Motion-Studio-V2",
+  "baselineCommit": "5cc7178a332ef5b397fa4239deeedd098d6c6a39",
+  "overallStatus": "PARTIAL",
+  "technicalStatus": "PASS",
+  "overallNote": "M5.1 completion is technically evidenced: recovered UI, single active project, real Voice Studio merge/attach/handoff, bounded voice proxy, action runtime review, three-viewport browser QA, guarded output deletion, and a real vertical-video pilot handoff. Visual review, user acceptance, host firewall isolation, check_scene.py regression, ChatGPT Web Director JSON, and real short/long video remain user-owned or unresolved. The assistant does not promote any acceptance status.",
+  "preservedPlatform": {
+    "upstream": "character-skill-build@f7f3512ea5a5b0d2e69469c90ca387e684803a1d",
+    "runtime": "0.81.0",
+    "hyperframes": "0.9.52 (offline; verified by action-review video run)",
+    "gsap": "3.15.1 (local)",
+    "ffmpeg": "9.0.2-full_build",
+    "voiceEngine": "internal Piper / onnxruntime, CPU only",
+    "contextVersion": "m4-context/1",
+    "directorSchema": "m4-director/1",
+    "adapter": "m4-adapter/2",
+    "render": "m4-render/2",
+    "m4Video": {
+      "path": "evidence/m4-director-story.mp4",
+      "bytes": 6170642,
+      "sha256": "7d196a31190e683fb1eab565315938dad294baeb2186751f28f0933d21b3013c"
+    },
+    "pushed": false
+  },
+  "statuses": {
+    "MILESTONE_5_IMPLEMENTATION_STATUS": "PASS",
+    "LAUNCHER_PATH_INDEPENDENCE_STATUS": "PASS",
+    "VOICE_STUDIO_STATUS": "PASS",
+    "VOICE_ARTIFACT_STATUS": "PASS",
+    "UNIFIED_PROJECT_STORE_STATUS": "PASS",
+    "DIRECTOR_HANDOFF_STATUS": "PASS",
+    "ACTION_CATALOG_STATUS": "PASS",
+    "DIRECTOR_QUALIFICATION_STATUS": "PASS",
+    "AI_CONTEXT_EXPORT_STATUS": "PASS",
+    "ABSOLUTE_TIMELINE_STATUS": "PASS",
+    "RENDER_WORKFLOW_STATUS": "PASS",
+    "NARRATION_TIMING_STATUS": "PASS",
+    "UNIFIED_UI_STATUS": "PASS",
+    "ENDPOINT_STATUS": "PASS",
+    "OFFLINE_STATUS": "PASS",
+    "TECHNICAL_SECURITY_STATUS": "PASS",
+    "COPY_PATH_DEPENDENCY_STATUS": "PASS",
+    "M5_MANIFEST_STATUS": "PASS",
+    "HOST_NETWORK_ISOLATION_STATUS": "PARTIAL",
+    "REGRESSION_STATUS": "PARTIAL",
+    "CHECK_SCENE_STATUS": "PARTIAL",
+    "ACTION_VISUAL_QUALIFICATION_STATUS": "PARTIAL",
+    "VISUAL_REVIEW_STATUS": "PARTIAL",
+    "USER_ACCEPTANCE_STATUS": "PARTIAL",
+    "CHATGPT_WEB_PILOT_STATUS": "USER_INPUT_REQUIRED",
+    "REAL_SHORT_VIDEO_STATUS": "USER_INPUT_REQUIRED",
+    "REAL_LONG_VIDEO_STATUS": "BLOCKED_ON_SHORT_ACCEPTANCE",
+    "MILESTONE_6_STATUS": "OUT_OF_SCOPE",
+    "M5_1_IMPLEMENTATION_STATUS": "PASS",
+    "SINGLE_ACTIVE_PROJECT_STATUS": "PASS",
+    "VOICE_STUDIO_COMPLETION_STATUS": "PASS",
+    "VOICE_PROXY_ALLOWLIST_STATUS": "PASS",
+    "ACTION_REVIEW_RUNTIME_STATUS": "PASS",
+    "BROWSER_LAYOUT_QA_STATUS": "PASS",
+    "OUTPUT_DELETE_GUARD_STATUS": "PASS",
+    "NARRATION_TIMING_AUTHORITY_STATUS": "PASS",
+    "PILOT_PREPARATION_STATUS": "HANDOFF_READY",
+    "ASSISTANT_DIRECTION_JSON_STATUS": "NOT_GENERATED",
+    "V3_STATUS": "OUT_OF_SCOPE"
+  },
+  "evidence": [
+    {
+      "path": "docs/qa/milestone-5-verification.json",
+      "status": "PASS",
+      "bytes": 8128,
+      "sha256": "a7888fc32746cc691dbe5305805596d4573dc7bfba69b8ab6e7d6d7eff728e81",
+      "summary": "M5 baseline; 28 machine-readable statuses preserved without promotion."
+    },
+    {
+      "path": "docs/qa/m5-1-pilot.json",
+      "status": "HANDOFF_READY",
+      "bytes": 7020,
+      "sha256": "5258dbeeb88ead851cb6eb680e617105da1b80cede4a13545889c3da26736272",
+      "summary": "Real vertical pilot: exact 611-character script, voice task 206883da9a6a, real duration 45.98s, contextRevision 1:b562bc7ec87e16bf."
+    },
+    {
+      "path": "docs/qa/m5-1-security-smoke.json",
+      "status": "PASS",
+      "bytes": 6471,
+      "sha256": "397e9f7d59d4f06e28ec8cba7d80c0877c6c8675c61bc3213acc6b442197180b",
+      "summary": "24/24 technical assertions; safe voice routes reachable, destructive routes blocked, download path and output-delete guards enforced."
+    },
+    {
+      "path": "docs/qa/m5-1-browser-qa.json",
+      "status": "PASS",
+      "bytes": 749826,
+      "sha256": "92e5ec3928364fee66ca8210fa608949664baf184ca6966d1d6555aeba5255f4",
+      "summary": "27/27 page-viewport runs; 9 pages at 1366x768, 1440x900 and 1920x1080; zero page errors, external requests, overflow or [object Object]."
+    },
+    {
+      "path": "docs/qa/m5-1-action-review.json",
+      "status": "runtime-verified / visual-pending",
+      "bytes": 648031,
+      "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+      "summary": "192 real runtime sequence() -> timeline.duration() measurements, 0 failures, 0 unsupported, 0 visual-approved."
+    },
+    {
+      "path": "docs/qa/m4-check-scene.txt",
+      "status": "PARTIAL",
+      "bytes": 3326,
+      "sha256": "47698f0c2a3c51d072ffe93fb23526637d7be1327a6ab52a42fbcef4515bf58f",
+      "summary": "Unresolved Windows regression; not used as acceptance evidence."
+    }
+  ],
+  "pilot": {
+    "projectId": "p877be90ae19",
+    "projectName": "Cuộc gọi về cho mẹ",
+    "voiceTaskId": "206883da9a6a",
+    "voiceId": "minhquang",
+    "style": "cham_rai",
+    "orientation": "vertical",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "scriptCharacters": 611,
+    "scriptSha256": "20174eef865fa0f5938df32d8a7a93b4e64578ef95a605eb3f4634666823bde7",
+    "scriptChangedToForceDuration": false,
+    "realDurationSeconds": 45.98,
+    "segmentCount": 10,
+    "directorProjectId": "m5_p877be90ae19",
+    "contextRevision": "1:b562bc7ec87e16bf",
+    "handoffRevision": 1,
+    "timingAuthority": "tts_task_manifest.json chunks[*].actual_start / chunks[*].actual_end",
+    "estimatedTimingUsed": false,
+    "files": [
+      {
+        "path": "evidence/m5-1/m5-1-pilot-context.json",
+        "bytes": 244363,
+        "sha256": "4c5e8df2e6f8537b3ff6332ebd7630627788b3b67cdf195b5cce39672c5d9734"
+      },
+      {
+        "path": "evidence/m5-1/m5-1-pilot-instructions.md",
+        "bytes": 3269,
+        "sha256": "9873b8004866d34e93538ed42dd80e5f42c6563ea7eb6f2016c272d9cb64a52b"
+      },
+      {
+        "path": "evidence/m5-1/m5-1-pilot-narration-manifest.json",
+        "bytes": 696,
+        "sha256": "2da2b0f1df60e8b63715383e896767a45b971fa3cb96c45d6f62790f4557afee"
+      },
+      {
+        "path": "evidence/m5-1/m5-1-pilot-tts-task-manifest.json",
+        "bytes": 20101,
+        "sha256": "64a5747a5875eb26cfd6271cd78e99bc415e1b9d369318e5af3baea659d5c179"
+      },
+      {
+        "path": "evidence/m5-1/m5-1-pilot-voice.wav",
+        "bytes": 2027786,
+        "sha256": "3e12bdc7c8d6747aae2a18ae0c88f6d51d5f6f87578f90b5801915fa8586407b"
+      },
+      {
+        "path": "evidence/m5-1/m5-1-pilot-voice.mp3",
+        "bytes": 1842198,
+        "sha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5"
+      },
+      {
+        "path": "evidence/m5-1/m5-1-pilot-voice.srt",
+        "bytes": 1162,
+        "sha256": "cb2ef20401d417f460d5aa6dca3aecd9b2032831d9b49d91861a36b36ddce04f"
+      }
+    ]
+  },
+  "actionReview": {
+    "status": "runtime-verified / visual-pending",
+    "requestedActions": 24,
+    "characters": 4,
+    "variantsPerAction": 2,
+    "measurements": 192,
+    "failures": 0,
+    "unsupported": 0,
+    "visualApproved": 0,
+    "explicitVisualApprovalRecords": 0,
+    "durationSource": "GSAP timeline.duration() from runtime/index.js sequence(rig, steps)",
+    "defaultDurationUsed": false,
+    "verificationReel": {
+      "path": "evidence/m5-1-actions/videos/verification-reel-young_man.mp4",
+      "bytes": 3578679,
+      "sha256": "75facb5e87afaa8b67d04990de75f64e680fe2d14fa8b2995dfb36d8d35c7102"
+    },
+    "clips": 13,
+    "petActionPolicy": "Pet actions are runtime-review only; Director M4/M5 validates people actions."
+  },
+  "browserQA": {
+    "status": "PASS",
+    "pages": 9,
+    "viewports": ["1366x768", "1440x900", "1920x1080"],
+    "runs": 27,
+    "failed": [],
+    "screenshots": "docs/qa/screenshots/m5-1/",
+    "screenshotCount": 27,
+    "offlineScope": "process-scoped Chrome DNS/proxy denial; not host firewall isolation"
+  },
+  "security": {
+    "status": "PASS",
+    "assertions": 24,
+    "failed": [],
+    "allowedBrowserVoiceSurface": "bounded GET/POST/PATCH routes plus strict /tts/download_file?path=...[&format=...]",
+    "blocked": [
+      "open-folder",
+      "resource_catalog",
+      "POST /tts/settings",
+      "POST /tts/reset/{task}",
+      "history/library/dictionary/cleanup mutations",
+      "DELETE methods",
+      "path traversal, encoded separators, extra query parameters and unknown download files",
+      "output deletion without confirm=1 or outside allowed roots"
+    ]
+  },
+  "unresolvedFields": [
+    "VISUAL_REVIEW_STATUS=PARTIAL",
+    "USER_ACCEPTANCE_STATUS=PARTIAL",
+    "HOST_NETWORK_ISOLATION_STATUS=PARTIAL",
+    "REGRESSION_STATUS=PARTIAL",
+    "CHECK_SCENE_STATUS=PARTIAL",
+    "ACTION_VISUAL_QUALIFICATION_STATUS=PARTIAL",
+    "CHATGPT_WEB_PILOT_STATUS=USER_INPUT_REQUIRED",
+    "REAL_SHORT_VIDEO_STATUS=USER_INPUT_REQUIRED",
+    "REAL_LONG_VIDEO_STATUS=BLOCKED_ON_SHORT_ACCEPTANCE",
+    "MILESTONE_6_STATUS=OUT_OF_SCOPE"
+  ],
+  "nextUserAction": "Send evidence/m5-1/m5-1-pilot-context.json and evidence/m5-1/m5-1-pilot-instructions.md to ChatGPT Web yourself, then return the Director JSON for validation. The assistant does not create or claim that JSON, and stops at USER_INPUT_REQUIRED."
+}

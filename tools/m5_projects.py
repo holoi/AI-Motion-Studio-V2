@@ -638,6 +638,42 @@ def create(name, script='', project_id=None):
     return get(pid)
 
 
+def update_settings(pid, settings):
+    """Update only orientation/resolution/fps for an existing active project."""
+    if not isinstance(settings, dict):
+        raise ValueError('settings must be a JSON object')
+    allowed = set(settings) - {'orientation', 'resolution', 'fps'}
+    if allowed:
+        raise ValueError('unsupported setting: ' + ', '.join(sorted(allowed)[:8]))
+    orientation = settings.get('orientation')
+    if orientation is not None and orientation not in ('landscape', 'portrait', 'vertical', 'square'):
+        raise ValueError('orientation: invalid value')
+    fps = settings.get('fps')
+    if fps is not None and (isinstance(fps, bool) or not isinstance(fps, int) or fps not in (24, 25, 30, 60)):
+        raise ValueError('fps: expected 24, 25, 30 or 60')
+    resolution = settings.get('resolution')
+    if resolution is not None:
+        if not isinstance(resolution, dict) or set(resolution) - {'width', 'height'}:
+            raise ValueError('resolution: width and height are required')
+        width, height = resolution.get('width'), resolution.get('height')
+        if (isinstance(width, bool) or not isinstance(width, int) or not 320 <= width <= 4096
+                or isinstance(height, bool) or not isinstance(height, int) or not 320 <= height <= 4096):
+            raise ValueError('resolution: width/height must be between 320 and 4096')
+    with locked():
+        directory = _require_active(pid)
+        meta = _meta(directory, pid)
+        if orientation is not None:
+            meta['orientation'] = orientation
+        if fps is not None:
+            meta['fps'] = fps
+        if resolution is not None:
+            meta['resolution'] = {'width': int(resolution['width']), 'height': int(resolution['height'])}
+        meta['updatedAt'] = utc_now()
+        meta['version'] = int(meta.get('version') or 1) + 1
+        _atomic_json(os.path.join(directory, 'project.json'), meta)
+    return get(pid)
+
+
 def _save_script_unlocked(pid, text, note):
     directory = _require_active(pid)
     meta = _meta(directory, pid)
@@ -968,6 +1004,84 @@ def export_package(pid):
             meta = {'schemaVersion': PACKAGE_SCHEMA, 'projectId': pid, 'exportedAt': utc_now(), 'files': sorted(names)}
             archive.writestr('package.json', json.dumps(meta, ensure_ascii=False, indent=2) + '\n')
         return buffer.getvalue()
+
+
+def delete_output(pid, rel_path, confirm=False):
+    """Quarantine one real output file and append an auditable record.
+
+    `rel_path` is repository-relative (as returned by the outputs API). Only
+    files inside the project's render/output folders or the M5 Director output
+    directory for that same project can be removed. Nothing is ever deleted by
+    a URL alone: an explicit `confirm=True` is required at this layer.
+    """
+    if confirm is not True:
+        raise ValueError('explicit confirmation is required to delete an output')
+    if not isinstance(rel_path, str) or not rel_path or '\\' in rel_path:
+        raise ValueError('invalid output path')
+    candidate = rel_path.lstrip('/')
+    if candidate.startswith(('v2/projects/', 'v2/output/', 'v2/data/director/projects/')) is False:
+        raise ValueError('output path is outside the allowed output roots')
+    parts = re.split(r'[\\/]+', candidate)
+    if '..' in parts or any(part in ('', '.') for part in parts):
+        raise ValueError('unsafe output path')
+    if re.search(r'[\x00-\x1f\x7f]', candidate):
+        raise ValueError('unsafe output path')
+
+    with locked():
+        directory = _require_active(pid)
+        target = os.path.realpath(os.path.join(ROOT, *candidate.split('/')))
+        root_real = os.path.realpath(ROOT)
+        try:
+            target.relative_to(root_real)
+        except ValueError as error:
+            raise ValueError('output path is outside the project root') from error
+        legacy = 'm5_' + pid
+        allowed_roots = [
+            os.path.realpath(os.path.join(directory, 'render')),
+            os.path.realpath(os.path.join(directory, 'output')),
+            os.path.realpath(os.path.join(ROOT, 'v2', 'output')),
+            os.path.realpath(os.path.join(DIRECTOR_PROJECTS, legacy)),
+        ]
+        if not any(target == root or root in target.parents for root in allowed_roots):
+            raise ValueError('output path is not owned by this project')
+        if target in allowed_roots:
+            raise ValueError('output root directories cannot be deleted')
+        if os.path.islink(target) or not os.path.isfile(target):
+            raise ValueError('output file not found')
+
+        rel = _goc_rel(target)
+        if rel.startswith('v2/output/'):
+            if os.path.basename(target) != legacy + '-director.mp4':
+                raise ValueError('only this project\'s Director video can be deleted')
+        if rel.startswith('v2/data/director/projects/'):
+            parent = os.path.basename(os.path.dirname(target))
+            if parent != legacy or os.path.basename(target) not in ('render.json', 'render.log'):
+                raise ValueError('only this project\'s Director render report can be deleted')
+
+        digest = hashlib.sha256()
+        with open(target, 'rb') as handle:
+            for block in iter(lambda: handle.read(1024 * 1024), b''):
+                digest.update(block)
+        size = os.path.getsize(target)
+        quarantine = os.path.join(directory, '.trash-outputs')
+        os.makedirs(quarantine, exist_ok=True)
+        stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+        safe_name = re.sub(r'[^A-Za-z0-9._-]+', '_', os.path.basename(target))[:96]
+        moved = os.path.join(quarantine, stamp + '_' + safe_name)
+        if os.path.exists(moved):
+            raise ValueError('quarantine name collision; retry')
+        os.replace(target, moved)
+        audit_path = os.path.join(directory, 'render', 'output-audit.json')
+        audit = _read_json(audit_path, {'schemaVersion': 'm5-output-audit/1', 'items': []}) or {}
+        items = audit.get('items') if isinstance(audit.get('items'), list) else []
+        items.append({
+            'action': 'delete', 'path': rel, 'movedTo': _goc_rel(moved),
+            'bytes': size, 'sha256': digest.hexdigest(), 'at': utc_now(),
+        })
+        audit.update({'schemaVersion': 'm5-output-audit/1', 'items': items[-500:]})
+        _atomic_json(audit_path, audit)
+        return {'ok': True, 'path': rel, 'movedTo': _goc_rel(moved),
+                'bytes': size, 'sha256': digest.hexdigest(), 'audit': _goc_rel(audit_path)}
 
 
 def _validate_member(name):
