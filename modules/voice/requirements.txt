@@ -1,0 +1,14 @@
+# V2-internal voice worker dependencies.
+# Versions mirror the read-only TaoGiongDoc CPU runtime audit where available.
+fastapi==0.163.1
+uvicorn==0.54.0
+pydantic>=2.0
+pydub==0.25.1
+python-multipart>=0.0.6
+onnxruntime==1.32.0
+numpy==2.5.5
+vietnormalizer==0.2.3
+piper-tts==1.8.0
+aiohttp>=3.9.0
+aiofiles>=23.0.0
+huggingface-hub>=0.20.0
