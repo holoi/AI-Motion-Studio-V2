@@ -1,0 +1,1059 @@
+{
+  "ok": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "compositionId": "m4_m5_p877be90ae19_s1",
+      "start": 0,
+      "end": 7.634,
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_p877be90ae19_s1",
+        "output": "v2/scenes/m4_m5_p877be90ae19_s1",
+        "duration": 94.0,
+        "timelineDuration": 94.0,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 88,
+          "topPercent": 73,
+          "bottomPercent": null,
+          "fontSize": 54,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 24,
+          "maxLines": 2,
+          "padding": 12,
+          "cameraFill": 0.58,
+          "cameraCenterY": 0.38,
+          "safeMargins": {
+            "top": 96,
+            "right": 48,
+            "bottom": 180,
+            "left": 48
+          },
+          "orientation": "vertical"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "vertical",
+          "aspectRatio": "9:16",
+          "backgroundImage": "../data/backgrounds/living-room.svg",
+          "characters": 2,
+          "turns": 4,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_p877be90ae19_s1\\index.html\n  2 characters · 4 script entries · 2 voice lines · 94 s\n  m4_m5_p877be90ae19_seg_0.mp3: con_nho at 0.00 s (45.98 s)\n  m4_m5_p877be90ae19_seg_1.mp3: me at 46.76 s (45.98 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_p877be90ae19_s1\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "b672a1959a91cbf2aeed4dfe89ad5320bd24beffa80b011ef59c967a94c5a607"
+      },
+      "waits": {
+        "w0": 0.68,
+        "w1": 0.0
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 94.7,
+          "lines": [
+            {
+              "start": 0,
+              "end": 45.980000000000004,
+              "text": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó."
+            },
+            {
+              "start": 46.76,
+              "end": 92.74000000000001,
+              "text": "Mỗi sáng, mẹ gọi ta thức dậy."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "sceneFile": "v2/scenes/m4_m5_p877be90ae19_s1.json",
+      "composition": "v2/scenes/m4_m5_p877be90ae19_s1"
+    },
+    {
+      "id": "s2",
+      "compositionId": "m4_m5_p877be90ae19_s2",
+      "start": 7.634,
+      "end": 11.422,
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_p877be90ae19_s2",
+        "output": "v2/scenes/m4_m5_p877be90ae19_s2",
+        "duration": 47.2,
+        "timelineDuration": 47.2,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 88,
+          "topPercent": 73,
+          "bottomPercent": null,
+          "fontSize": 54,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 24,
+          "maxLines": 2,
+          "padding": 12,
+          "cameraFill": 0.58,
+          "cameraCenterY": 0.38,
+          "safeMargins": {
+            "top": 96,
+            "right": 48,
+            "bottom": 180,
+            "left": 48
+          },
+          "orientation": "vertical"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "vertical",
+          "aspectRatio": "9:16",
+          "backgroundImage": "../data/backgrounds/yard-vertical.svg",
+          "characters": 2,
+          "turns": 2,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_p877be90ae19_s2\\index.html\n  2 characters · 2 script entries · 1 voice lines · 47.2 s\n  m4_m5_p877be90ae19_seg_2.mp3: me at 0.00 s (45.98 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_p877be90ae19_s2\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "47c2c9401ee0a41c967ddddd48340434ebb9b50b1e686946995d5b2efcd96166"
+      },
+      "waits": {
+        "w0": 0.0
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 47.9,
+          "lines": [
+            {
+              "start": 0,
+              "end": 45.980000000000004,
+              "text": "Mỗi chiều, mẹ đứng trước cửa chờ ta trở về."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "sceneFile": "v2/scenes/m4_m5_p877be90ae19_s2.json",
+      "composition": "v2/scenes/m4_m5_p877be90ae19_s2"
+    },
+    {
+      "id": "s3",
+      "compositionId": "m4_m5_p877be90ae19_s3",
+      "start": 11.422,
+      "end": 17.047,
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_p877be90ae19_s3",
+        "output": "v2/scenes/m4_m5_p877be90ae19_s3",
+        "duration": 49.1,
+        "timelineDuration": 49.1,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 88,
+          "topPercent": 73,
+          "bottomPercent": null,
+          "fontSize": 54,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 24,
+          "maxLines": 2,
+          "padding": 12,
+          "cameraFill": 0.58,
+          "cameraCenterY": 0.38,
+          "safeMargins": {
+            "top": 96,
+            "right": 48,
+            "bottom": 180,
+            "left": 48
+          },
+          "orientation": "vertical"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "vertical",
+          "aspectRatio": "9:16",
+          "backgroundImage": "../data/backgrounds/street.svg",
+          "characters": 2,
+          "turns": 3,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_p877be90ae19_s3\\index.html\n  2 characters · 3 script entries · 1 voice lines · 49.1 s\n  m4_m5_p877be90ae19_seg_3.mp3: dong_nghiep at 0.00 s (45.98 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_p877be90ae19_s3\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "86b734bba2b0391900fbd7b3562694135683b70a4cf5e115cef2dd130505ba1d"
+      },
+      "waits": {
+        "w0": 0.0
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 49.1,
+          "lines": [
+            {
+              "start": 0,
+              "end": 45.980000000000004,
+              "text": "Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "sceneFile": "v2/scenes/m4_m5_p877be90ae19_s3.json",
+      "composition": "v2/scenes/m4_m5_p877be90ae19_s3"
+    },
+    {
+      "id": "s4",
+      "compositionId": "m4_m5_p877be90ae19_s4",
+      "start": 17.047,
+      "end": 21.601,
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_p877be90ae19_s4",
+        "output": "v2/scenes/m4_m5_p877be90ae19_s4",
+        "duration": 49.8,
+        "timelineDuration": 49.8,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 88,
+          "topPercent": 73,
+          "bottomPercent": null,
+          "fontSize": 54,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 24,
+          "maxLines": 2,
+          "padding": 12,
+          "cameraFill": 0.58,
+          "cameraCenterY": 0.38,
+          "safeMargins": {
+            "top": 96,
+            "right": 48,
+            "bottom": 180,
+            "left": 48
+          },
+          "orientation": "vertical"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "vertical",
+          "aspectRatio": "9:16",
+          "backgroundImage": "../data/backgrounds/street.svg",
+          "characters": 1,
+          "turns": 3,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_p877be90ae19_s4\\index.html\n  1 characters · 3 script entries · 1 voice lines · 49.8 s\n  m4_m5_p877be90ae19_seg_4.mp3: con_lon at 0.00 s (45.98 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_p877be90ae19_s4\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "fb70f71354661264a6c68854eb3d9fff380348f9c833b449cd84be8f0d522dc0"
+      },
+      "waits": {
+        "w0": 0.0
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 49.8,
+          "lines": [
+            {
+              "start": 0,
+              "end": 45.980000000000004,
+              "text": "Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "sceneFile": "v2/scenes/m4_m5_p877be90ae19_s4.json",
+      "composition": "v2/scenes/m4_m5_p877be90ae19_s4"
+    },
+    {
+      "id": "s5",
+      "compositionId": "m4_m5_p877be90ae19_s5",
+      "start": 21.601,
+      "end": 29.483,
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_p877be90ae19_s5",
+        "output": "v2/scenes/m4_m5_p877be90ae19_s5",
+        "duration": 97.1,
+        "timelineDuration": 97.1,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 88,
+          "topPercent": 73,
+          "bottomPercent": null,
+          "fontSize": 54,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 24,
+          "maxLines": 2,
+          "padding": 12,
+          "cameraFill": 0.58,
+          "cameraCenterY": 0.38,
+          "safeMargins": {
+            "top": 96,
+            "right": 48,
+            "bottom": 180,
+            "left": 48
+          },
+          "orientation": "vertical"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "vertical",
+          "aspectRatio": "9:16",
+          "backgroundImage": "../data/backgrounds/living-room.svg",
+          "characters": 1,
+          "turns": 5,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_p877be90ae19_s5\\index.html\n  1 characters · 5 script entries · 2 voice lines · 97.1 s\n  m4_m5_p877be90ae19_seg_5.mp3: me at 0.00 s (45.98 s)\n  m4_m5_p877be90ae19_seg_6.mp3: me at 47.31 s (45.98 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_p877be90ae19_s5\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "41766f5830e0ef098f4293ce32f17eab9e1ecbb67c43bfdb0eb97aa6c780659b"
+      },
+      "waits": {
+        "w0": 0.58,
+        "w1": 0.0
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 97.1,
+          "lines": [
+            {
+              "start": 0,
+              "end": 45.980000000000004,
+              "text": "Nhưng mẹ chưa bao giờ trách."
+            },
+            {
+              "start": 47.31,
+              "end": 93.29,
+              "text": "Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "sceneFile": "v2/scenes/m4_m5_p877be90ae19_s5.json",
+      "composition": "v2/scenes/m4_m5_p877be90ae19_s5"
+    },
+    {
+      "id": "s6",
+      "compositionId": "m4_m5_p877be90ae19_s6",
+      "start": 29.483,
+      "end": 37.364,
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_p877be90ae19_s6",
+        "output": "v2/scenes/m4_m5_p877be90ae19_s6",
+        "duration": 51.5,
+        "timelineDuration": 51.5,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 88,
+          "topPercent": 73,
+          "bottomPercent": null,
+          "fontSize": 54,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 24,
+          "maxLines": 2,
+          "padding": 12,
+          "cameraFill": 0.58,
+          "cameraCenterY": 0.38,
+          "safeMargins": {
+            "top": 96,
+            "right": 48,
+            "bottom": 180,
+            "left": 48
+          },
+          "orientation": "vertical"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "vertical",
+          "aspectRatio": "9:16",
+          "backgroundImage": "../data/backgrounds/living-room.svg",
+          "characters": 1,
+          "turns": 4,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_p877be90ae19_s6\\index.html\n  1 characters · 4 script entries · 1 voice lines · 51.5 s\n  m4_m5_p877be90ae19_seg_7.mp3: con_lon at 0.00 s (45.98 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_p877be90ae19_s6\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "1f0fb8eb448d4ffe12602dbc539fa379f894001a8933bd33745647c04bd04013"
+      },
+      "waits": {
+        "w0": 0.0
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 51.5,
+          "lines": [
+            {
+              "start": 0,
+              "end": 45.980000000000004,
+              "text": "Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "sceneFile": "v2/scenes/m4_m5_p877be90ae19_s6.json",
+      "composition": "v2/scenes/m4_m5_p877be90ae19_s6"
+    },
+    {
+      "id": "s7",
+      "compositionId": "m4_m5_p877be90ae19_s7",
+      "start": 37.364,
+      "end": 42.057,
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_p877be90ae19_s7",
+        "output": "v2/scenes/m4_m5_p877be90ae19_s7",
+        "duration": 49.8,
+        "timelineDuration": 49.8,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 88,
+          "topPercent": 73,
+          "bottomPercent": null,
+          "fontSize": 54,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 24,
+          "maxLines": 2,
+          "padding": 12,
+          "cameraFill": 0.58,
+          "cameraCenterY": 0.38,
+          "safeMargins": {
+            "top": 96,
+            "right": 48,
+            "bottom": 180,
+            "left": 48
+          },
+          "orientation": "vertical"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "vertical",
+          "aspectRatio": "9:16",
+          "backgroundImage": "../data/backgrounds/living-room.svg",
+          "characters": 1,
+          "turns": 3,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_p877be90ae19_s7\\index.html\n  1 characters · 3 script entries · 1 voice lines · 49.8 s\n  m4_m5_p877be90ae19_seg_8.mp3: con_lon at 0.00 s (45.98 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_p877be90ae19_s7\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "d037cf8169b2527ec10fda5f365b1dfde5983f7b77365a8f8b06ef231c7edead"
+      },
+      "waits": {
+        "w0": 0.0
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 49.8,
+          "lines": [
+            {
+              "start": 0,
+              "end": 45.980000000000004,
+              "text": "Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "sceneFile": "v2/scenes/m4_m5_p877be90ae19_s7.json",
+      "composition": "v2/scenes/m4_m5_p877be90ae19_s7"
+    },
+    {
+      "id": "s8",
+      "compositionId": "m4_m5_p877be90ae19_s8",
+      "start": 42.057,
+      "end": 45.98,
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_p877be90ae19_s8",
+        "output": "v2/scenes/m4_m5_p877be90ae19_s8",
+        "duration": 47.5,
+        "timelineDuration": 47.5,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 88,
+          "topPercent": 73,
+          "bottomPercent": null,
+          "fontSize": 54,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 24,
+          "maxLines": 2,
+          "padding": 12,
+          "cameraFill": 0.58,
+          "cameraCenterY": 0.38,
+          "safeMargins": {
+            "top": 96,
+            "right": 48,
+            "bottom": 180,
+            "left": 48
+          },
+          "orientation": "vertical"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "vertical",
+          "aspectRatio": "9:16",
+          "backgroundImage": "../data/backgrounds/yard-vertical.svg",
+          "characters": 1,
+          "turns": 2,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_p877be90ae19_s8\\index.html\n  1 characters · 2 script entries · 1 voice lines · 47.5 s\n  m4_m5_p877be90ae19_seg_9.mp3: me at 0.00 s (45.98 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_p877be90ae19_s8\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "482f02b07d3f946f995073135e037031dc98efabfce0c7d0f86f1efddf2ab00f"
+      },
+      "waits": {
+        "w0": 0.0
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 47.9,
+          "lines": [
+            {
+              "start": 0,
+              "end": 45.980000000000004,
+              "text": "Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "sceneFile": "v2/scenes/m4_m5_p877be90ae19_s8.json",
+      "composition": "v2/scenes/m4_m5_p877be90ae19_s8"
+    }
+  ],
+  "warnings": [],
+  "duration": 45.98,
+  "compiledAt": "2026-11-27T12:58:08+00:00",
+  "fingerprint": "d489fd0a617561f543605c51d48d548ff3ecb5f6e662b2580fa6ead71deb0d3b",
+  "plan": {
+    "schemaVersion": "m4-director/1",
+    "projectId": "m5_p877be90ae19",
+    "catalogHash": "c24c5180e9c47692df4e59fa8cce4e78f6870996544dfa205926063f314f426a",
+    "contextRevision": "1:b562bc7ec87e16bf",
+    "narrationRef": {
+      "audioSha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5",
+      "duration": 45.98
+    },
+    "totalDuration": 45.98,
+    "orientation": "vertical",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30,
+    "captions": true,
+    "name": "Cuộc gọi về cho mẹ",
+    "casting": [
+      {
+        "instance": "me",
+        "characterId": "mother",
+        "snapshotRef": "live"
+      },
+      {
+        "instance": "con_nho",
+        "characterId": "boy",
+        "snapshotRef": "live"
+      },
+      {
+        "instance": "con_lon",
+        "characterId": "young_man",
+        "snapshotRef": "live"
+      },
+      {
+        "instance": "dong_nghiep",
+        "characterId": "young_woman",
+        "snapshotRef": "live"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "s1",
+        "start": 0,
+        "end": 7.634,
+        "background": "living-room",
+        "seed": 71,
+        "characters": [
+          {
+            "instance": "me",
+            "assetId": "mother",
+            "x": 360,
+            "height": 760,
+            "faces": "con_nho"
+          },
+          {
+            "instance": "con_nho",
+            "assetId": "boy",
+            "x": 720,
+            "height": 590,
+            "faces": "me"
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_0",
+            "character": "con_nho",
+            "talking": false
+          },
+          {
+            "segmentId": "seg_1",
+            "character": "me",
+            "talking": false
+          }
+        ],
+        "actions": [],
+        "expressions": [
+          {
+            "at": 0,
+            "character": "me",
+            "expression": "happy"
+          },
+          {
+            "at": 0,
+            "character": "con_nho",
+            "expression": "happy"
+          },
+          {
+            "at": 4.415,
+            "character": "con_nho",
+            "expression": "sleepy"
+          }
+        ],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 0,
+            "shot": "full"
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s2",
+        "start": 7.634,
+        "end": 11.422,
+        "background": "yard",
+        "seed": 72,
+        "characters": [
+          {
+            "instance": "me",
+            "assetId": "mother",
+            "x": 360,
+            "height": 760,
+            "faces": "con_nho"
+          },
+          {
+            "instance": "con_nho",
+            "assetId": "boy",
+            "x": 720,
+            "height": 590,
+            "faces": "me"
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_2",
+            "character": "me",
+            "talking": false
+          }
+        ],
+        "actions": [
+          {
+            "id": "a2_walk",
+            "at": 7.634,
+            "character": "con_nho",
+            "action": "walk",
+            "duration": 2.43
+          }
+        ],
+        "expressions": [
+          {
+            "at": 7.634,
+            "character": "me",
+            "expression": "happy"
+          },
+          {
+            "at": 7.634,
+            "character": "con_nho",
+            "expression": "happy"
+          }
+        ],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 7.634,
+            "shot": "wide"
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s3",
+        "start": 11.422,
+        "end": 17.047,
+        "background": "street",
+        "seed": 73,
+        "characters": [
+          {
+            "instance": "con_lon",
+            "assetId": "young_man",
+            "x": 350,
+            "height": 760
+          },
+          {
+            "instance": "dong_nghiep",
+            "assetId": "young_woman",
+            "x": 770,
+            "height": 720
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_3",
+            "character": "dong_nghiep",
+            "talking": false
+          }
+        ],
+        "actions": [
+          {
+            "id": "a3_walk",
+            "at": 11.422,
+            "character": "con_lon",
+            "action": "walk",
+            "duration": 2.43
+          }
+        ],
+        "expressions": [
+          {
+            "at": 11.422,
+            "character": "con_lon",
+            "expression": "thinking"
+          },
+          {
+            "at": 14.4,
+            "character": "con_lon",
+            "expression": "tired"
+          }
+        ],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 11.422,
+            "shot": "wide"
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s4",
+        "start": 17.047,
+        "end": 21.601,
+        "background": "street",
+        "seed": 74,
+        "characters": [
+          {
+            "instance": "con_lon",
+            "assetId": "young_man",
+            "x": 540,
+            "height": 760,
+            "holds": {
+              "R": "phone"
+            }
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_4",
+            "character": "con_lon",
+            "talking": false
+          }
+        ],
+        "actions": [],
+        "expressions": [
+          {
+            "at": 17.047,
+            "character": "con_lon",
+            "expression": "tired"
+          },
+          {
+            "at": 19.5,
+            "character": "con_lon",
+            "expression": "worried"
+          }
+        ],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 17.047,
+            "shot": "chest"
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s5",
+        "start": 21.601,
+        "end": 29.483,
+        "background": "living-room",
+        "seed": 75,
+        "characters": [
+          {
+            "instance": "me",
+            "assetId": "mother",
+            "x": 540,
+            "height": 760,
+            "holds": {
+              "R": "phone"
+            }
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_5",
+            "character": "me",
+            "talking": false
+          },
+          {
+            "segmentId": "seg_6",
+            "character": "me",
+            "talking": false
+          }
+        ],
+        "actions": [],
+        "expressions": [
+          {
+            "at": 21.601,
+            "character": "me",
+            "expression": "sad"
+          },
+          {
+            "at": 24.021,
+            "character": "me",
+            "expression": "worried"
+          },
+          {
+            "at": 27.8,
+            "character": "me",
+            "expression": "happy"
+          }
+        ],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 21.601,
+            "shot": "chest"
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s6",
+        "start": 29.483,
+        "end": 37.364,
+        "background": "living-room",
+        "seed": 76,
+        "characters": [
+          {
+            "instance": "con_lon",
+            "assetId": "young_man",
+            "x": 540,
+            "height": 760
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_7",
+            "character": "con_lon",
+            "talking": false
+          }
+        ],
+        "actions": [],
+        "expressions": [
+          {
+            "at": 29.483,
+            "character": "con_lon",
+            "expression": "tired"
+          },
+          {
+            "at": 32.7,
+            "character": "con_lon",
+            "expression": "sad"
+          },
+          {
+            "at": 36,
+            "character": "con_lon",
+            "expression": "thinking"
+          }
+        ],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 29.483,
+            "shot": "chest"
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s7",
+        "start": 37.364,
+        "end": 42.057,
+        "background": "living-room",
+        "seed": 77,
+        "characters": [
+          {
+            "instance": "con_lon",
+            "assetId": "young_man",
+            "x": 540,
+            "height": 760,
+            "holds": {
+              "R": "phone"
+            }
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_8",
+            "character": "con_lon",
+            "talking": false
+          }
+        ],
+        "actions": [],
+        "expressions": [
+          {
+            "at": 37.364,
+            "character": "con_lon",
+            "expression": "thinking"
+          },
+          {
+            "at": 40.5,
+            "character": "con_lon",
+            "expression": "happy"
+          }
+        ],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 37.364,
+            "shot": "chest"
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s8",
+        "start": 42.057,
+        "end": 45.98,
+        "background": "yard",
+        "seed": 78,
+        "characters": [
+          {
+            "instance": "me",
+            "assetId": "mother",
+            "x": 540,
+            "height": 760
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_9",
+            "character": "me",
+            "talking": false
+          }
+        ],
+        "actions": [],
+        "expressions": [
+          {
+            "at": 42.057,
+            "character": "me",
+            "expression": "happy"
+          }
+        ],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 42.057,
+            "shot": "full"
+          }
+        ],
+        "transitions": []
+      }
+    ]
+  }
+}

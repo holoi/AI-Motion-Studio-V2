@@ -11,6 +11,13 @@
   .tl-stage { position: relative; min-width: 760px; }
   .tl-lane .empty-lane { position: absolute; left: 8px; top: 7px; font-size: 11px; }
   .timeline-scroll { overflow-x: auto; }
+  .master-preview { position: relative; width: min(100%, 320px); aspect-ratio: 9 / 16; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #0b1218; }
+  .master-preview-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: top left; }
+  .master-preview-stage iframe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; border: 0; visibility: hidden; pointer-events: none; }
+  .master-caption { position: absolute; left: 5%; right: 5%; bottom: 5%; padding: 9px 12px; border-radius: 12px; background: rgba(8, 12, 16, .82); color: #f5f8fa; font: 600 clamp(12px, 3.5vw, 20px)/1.35 system-ui, sans-serif; text-align: center; text-shadow: 0 2px 3px #000; pointer-events: none; }
+  .master-preview:fullscreen { inset: 0; width: min(100vw, calc(100vh * 9 / 16)); height: min(100vh, calc(100vw * 16 / 9)); max-width: none; aspect-ratio: 9 / 16; margin: auto; border: 0; border-radius: 0; }
+  .preview-layout { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .preview-info { flex: 1; min-width: 260px; }
 </style>
 </head>
 <body>
@@ -44,12 +51,32 @@
     </div>
   </section>
 
+  <section class="panel" style="margin-bottom:16px">
+    <div class="panel-head"><h2>Master Preview · scene biên dịch thật</h2><div class="btn-row">
+      <button id="previewFullscreen" class="btn small" type="button">Toàn màn hình</button>
+      <label class="muted" style="font-size:12px"><input id="subtitleToggle" type="checkbox" checked> Phụ đề</label>
+    </div></div>
+    <div class="panel-body preview-layout">
+      <div id="previewShell" class="master-preview">
+        <div id="previewStage" class="master-preview-stage"></div>
+        <div id="previewCaption" class="master-caption" hidden></div>
+      </div>
+      <div class="preview-info">
+        <div id="previewInfo" class="muted">Chưa có bản compile.</div>
+        <div id="previewScenes" class="muted" style="margin-top:8px"></div>
+        <div id="previewState" class="muted" style="margin-top:8px"></div>
+        <div class="muted" style="margin-top:10px">Khung hình lấy từ <code>index.html</code> đã compile; timeline của từng scene được tua theo đồng hồ audio tổng. Chỉ có một nguồn audio nghe được (audio tổng), phụ đề lấy từ narration thật.</div>
+      </div>
+    </div>
+  </section>
+
   <section class="panel">
     <div class="panel-head"><h2>8 tracks · một playhead</h2><span class="muted" id="directorInfo"></span></div>
     <div class="panel-body">
       <div class="transport">
         <button id="play" class="btn small" type="button">▶ Phát</button>
         <button id="pause" class="btn small" type="button" disabled>❚❚ Tạm dừng</button>
+        <button id="stop" class="btn small" type="button" disabled>⏹ Dừng</button>
         <input id="seek" type="range" min="0" max="0" step="1" value="0" aria-label="Vị trí phát">
         <output id="time" class="time">00:00.000</output>
         <audio id="audio" preload="metadata"></audio>
@@ -100,8 +127,16 @@ const state = {
   pid: '', name: '', project: null, narrationDoc: null, narration: null,
   segments: [], cues: [], duration: 0, plan: null, detail: null,
   time: 0, playing: false, audioReady: false, raf: 0, lastTick: 0, loading: false,
+  preview: { scenes: [], frames: new Map(), loaded: new Set(), activeIndex: -1, activeId: '', localTime: 0, captionText: '' },
 };
 window.__timelineState = state;
+
+function activePreviewTimelineReady() {
+  const frame = Array.from(document.querySelectorAll('#previewStage iframe'))
+    .find((item) => item.style.visibility === 'visible');
+  const timelines = frame && frame.contentWindow && frame.contentWindow.__timelines;
+  return !!(timelines && Object.keys(timelines).length);
+}
 
 function ready(extra = {}) {
   window.__m5Ready = {
@@ -110,6 +145,13 @@ function ready(extra = {}) {
     duration: state.duration, segments: state.segments.length, cues: state.cues.length,
     tracks: TRACKS.length, planLoaded: !!state.plan,
     blocks: state.blocks ? Object.values(state.blocks).reduce((sum, list) => sum + list.length, 0) : 0,
+    previewScene: state.preview.activeId || null,
+    previewSceneIndex: state.preview.activeIndex + 1,
+    previewLoaded: state.preview.loaded.size,
+    previewTotal: state.preview.scenes.length,
+    previewLocalTime: Number(state.preview.localTime || 0),
+    previewSubtitle: state.preview.captionText || '',
+    previewTimelineReady: activePreviewTimelineReady(),
     ...extra,
   };
   return window.__m5Ready;
@@ -133,6 +175,8 @@ function stopPlayback() {
   $('audio').pause();
   $('play').disabled = false;
   $('pause').disabled = true;
+  $('stop').disabled = true;
+  syncPreview(state.time);
 }
 
 function renderStats() {
@@ -280,6 +324,146 @@ function renderTimeline() {
   ready({ blockCount });
 }
 
+function compiledScenes() {
+  const compile = state.detail && state.detail.compile;
+  return Array.isArray(compile && compile.scenes)
+    ? compile.scenes.filter((scene) => scene && scene.compositionId) : [];
+}
+
+function previewScale() {
+  const shell = $('previewShell');
+  if (!shell) return;
+  const width = shell.clientWidth || 320;
+  const height = shell.clientHeight || Math.round(width * 16 / 9);
+  $('previewStage').style.transform = `scale(${Math.min(width / 1080, height / 1920)})`;
+}
+
+function previewTimeline(entry) {
+  const win = entry && entry.frame && entry.frame.contentWindow;
+  const timelines = win && win.__timelines;
+  if (!timelines) return null;
+  const ident = String((entry.scene && entry.scene.compositionId) || '').replace(/_/g, '-');
+  return timelines[ident] || timelines[Object.keys(timelines)[0]] || null;
+}
+
+function resetPreview() {
+  state.preview.frames.forEach((entry) => { try { entry.frame.remove(); } catch { /* already gone */ } });
+  state.preview.frames = new Map();
+  state.preview.loaded = new Set();
+  state.preview.activeIndex = -1;
+  state.preview.activeId = '';
+  state.preview.localTime = 0;
+  state.preview.captionText = '';
+  $('previewStage').innerHTML = '';
+  $('previewCaption').hidden = true;
+}
+
+function createPreviewEntry(scene) {
+  const entry = { scene, frame: null, timeline: null, ready: false };
+  const frame = document.createElement('iframe');
+  frame.title = 'Scene ' + scene.id;
+  frame.setAttribute('aria-label', 'Scene ' + scene.id);
+  frame.src = '/v2/scenes/' + encodeURIComponent(scene.compositionId) + '/index.html';
+  frame.style.visibility = 'hidden';
+  frame.addEventListener('load', () => {
+    try {
+      const doc = frame.contentDocument;
+      const win = frame.contentWindow;
+      // One audible clock only: the master <audio>. Built-in scene clips stay silent.
+      if (win && win.HTMLMediaElement) win.HTMLMediaElement.prototype.play = function () { return Promise.resolve(); };
+      if (doc) {
+        const own = doc.getElementById('caption');
+        if (own) own.style.display = 'none';
+        Array.from(doc.querySelectorAll('audio')).forEach((audio) => {
+          audio.muted = true;
+          try { audio.pause(); } catch { /* not started yet */ }
+        });
+      }
+    } catch { /* preview still shows the frame */ }
+    entry.timeline = previewTimeline(entry);
+    entry.ready = true;
+    state.preview.loaded.add(scene.id);
+    syncPreview(state.time);
+    ready({ previewLoaded: state.preview.loaded.size });
+  });
+  entry.frame = frame;
+  $('previewStage').appendChild(frame);
+  return entry;
+}
+
+function sceneIndexAt(time) {
+  const scenes = state.preview.scenes;
+  if (!scenes.length) return -1;
+  for (let index = 0; index < scenes.length; index++) {
+    const start = Number(scenes[index].start || 0);
+    const end = Number(scenes[index].end || 0);
+    if (time >= start && (time < end || (index === scenes.length - 1 && time <= end + 1e-6))) return index;
+  }
+  return time < Number(scenes[0].start || 0) ? 0 : scenes.length - 1;
+}
+
+function updatePreviewSceneInfo() {
+  const scenes = state.preview.scenes;
+  const active = scenes[state.preview.activeIndex];
+  $('previewInfo').innerHTML = scenes.length
+    ? 'Scene <b>' + esc(String(active ? active.id : '—')) + '</b>' +
+      (active ? ' · ' + clock(active.start) + ' → ' + clock(active.end) : '') +
+      ' · nguồn: composition đã compile'
+    : 'Chưa có bản compile. Hãy Validate → Compile trong Director Studio.';
+  $('previewScenes').textContent = scenes.map((scene, index) =>
+    (index + 1) + '.' + scene.id + ' ' + clock(scene.start) + '–' + clock(scene.end)).join(' · ');
+  const entry = active && state.preview.frames.get(active.id);
+  $('previewState').textContent = scenes.length
+    ? 'scene đã tải ' + state.preview.loaded.size + '/' + scenes.length +
+      ' · timeline ' + (entry && entry.timeline ? 'sẵn sàng' : 'đang tải') +
+      ' · đồng hồ scene ' + clock(state.preview.localTime)
+    : '—';
+}
+
+function syncPreview(time) {
+  const scenes = state.preview.scenes;
+  if (!scenes.length) {
+    $('previewInfo').textContent = 'Chưa có bản compile. Hãy Validate → Compile trong Director Studio.';
+    $('previewScenes').textContent = '';
+    $('previewState').textContent = '—';
+    $('previewCaption').hidden = true;
+    return;
+  }
+  const index = sceneIndexAt(time);
+  const scene = scenes[index];
+  if (index !== state.preview.activeIndex) {
+    state.preview.activeIndex = index;
+    state.preview.activeId = scene.id;
+    state.preview.frames.forEach((item) => {
+      item.frame.style.visibility = 'hidden';
+      if (item.timeline) item.timeline.pause();
+    });
+    let entry = state.preview.frames.get(scene.id);
+    if (!entry) { entry = createPreviewEntry(scene); state.preview.frames.set(scene.id, entry); }
+    const next = scenes[index + 1];
+    if (next && !state.preview.frames.has(next.id)) state.preview.frames.set(next.id, createPreviewEntry(next));
+  }
+  const entry = state.preview.frames.get(scene.id);
+  if (entry) entry.frame.style.visibility = 'visible';
+  const span = Number(scene.duration || (Number(scene.end) - Number(scene.start)) ||
+                      (scene.build && scene.build.duration) || 0);
+  const local = Math.max(0, Math.min(span > 0 ? span : state.duration, time - Number(scene.start || 0)));
+  state.preview.localTime = local;
+  if (entry && entry.timeline) {
+    entry.timeline.time(local);
+    if (state.playing) entry.timeline.play(); else entry.timeline.pause();
+  }
+  const cue = state.cues.find((item) => time >= Number(item.start) && time < Number(item.end));
+  state.preview.captionText = cue ? String(cue.text || '') : '';
+  const show = !!($('subtitleToggle') && $('subtitleToggle').checked) && !!state.preview.captionText;
+  $('previewCaption').hidden = !show;
+  $('previewCaption').textContent = state.preview.captionText;
+  updatePreviewSceneInfo();
+  ready({ previewScene: scene.id, previewSceneIndex: index + 1, previewLocalTime: local,
+          previewLoaded: state.preview.loaded.size, previewTimelineReady: !!(entry && entry.timeline),
+          previewSubtitle: state.preview.captionText });
+}
+
 function applyTime(seconds, syncAudio = true) {
   state.time = Math.max(0, Math.min(state.duration || 0, Number(seconds || 0)));
   const ratio = state.duration > 0 ? state.time / state.duration : 0;
@@ -289,6 +473,7 @@ function applyTime(seconds, syncAudio = true) {
   if (syncAudio && state.audioReady && $('audio').readyState > 0) {
     try { $('audio').currentTime = state.time; } catch { /* metadata not loaded yet */ }
   }
+  syncPreview(state.time);
 }
 
 function tick(now) {
@@ -311,7 +496,8 @@ async function playPlayback() {
   if (state.time >= state.duration) applyTime(0);
   state.playing = true;
   state.lastTick = performance.now();
-  $('play').disabled = true; $('pause').disabled = false;
+  $('play').disabled = true; $('pause').disabled = false; $('stop').disabled = false;
+  syncPreview(state.time);
   if (state.audioReady) { try { await $('audio').play(); } catch { /* clock fallback */ } }
   if (state.playing) state.raf = requestAnimationFrame(tick);
 }
@@ -346,6 +532,8 @@ async function load(pid, force = false) {
   if (!pid) {
     state.pid = ''; state.name = ''; state.project = null; state.plan = null;
     stopPlayback();
+    resetPreview();
+    state.preview.scenes = [];
     $('narrationInfo').textContent = 'Chưa có dự án.';
     $('directorInfo').textContent = 'Chưa có dự án.';
     $('stats').innerHTML = '';
@@ -376,6 +564,9 @@ async function load(pid, force = false) {
     state.duration = Number(state.narration.duration || (project.narration && project.narration.duration) || last || 0);
     state.detail = await api('/director/project/m5_' + encodeURIComponent(pid)).catch(() => null);
     state.plan = (state.detail && state.detail.plan) || (state.detail && state.detail.compile && state.detail.compile.plan) || null;
+    resetPreview();
+    state.preview.scenes = compiledScenes();
+    previewScale();
     const flags = project.flags || {};
     state.audioReady = !!(flags.hasMp3 || flags.hasWav);
     const audio = $('audio');
@@ -403,8 +594,20 @@ $('project').addEventListener('change', () => load($('project').value));
 $('refresh').addEventListener('click', () => load(state.pid, true));
 $('play').addEventListener('click', playPlayback);
 $('pause').addEventListener('click', pausePlayback);
+$('stop').addEventListener('click', () => { stopPlayback(); applyTime(0); ready({ stopped: true }); });
 $('seek').addEventListener('input', (event) => applyTime(Number(event.target.value) / 1000));
 $('audio').addEventListener('ended', () => pausePlayback());
+$('subtitleToggle').addEventListener('change', () => syncPreview(state.time));
+$('previewFullscreen').addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await $('previewShell').requestFullscreen();
+    previewScale();
+  } catch (error) { note('Không vào được toàn màn hình: ' + esc(error.message), 'warn'); }
+});
+document.addEventListener('fullscreenchange', previewScale);
+window.addEventListener('resize', previewScale);
+previewScale();
 
 try {
   await bindProject($('project'), (pid) => load(pid));

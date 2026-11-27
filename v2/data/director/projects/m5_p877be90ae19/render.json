@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "output": "v2/output/m5_p877be90ae19-director.mp4",
+  "outputAbs": "D:\\AI-Motion-Studio-V2\\v2/output/m5_p877be90ae19-director.mp4",
+  "verify": {
+    "ok": true,
+    "duration": 45.998047,
+    "expected": 45.98,
+    "videoDuration": "45.998047",
+    "videoFrames": 1380,
+    "fps": "30/1",
+    "width": 1080,
+    "height": 1920,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sampleRate": "44100",
+    "channels": 1,
+    "bytes": 6456446,
+    "path": "v2/output/m5_p877be90ae19-director.mp4",
+    "audioSha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5"
+  },
+  "timeline": {
+    "frameSeconds": 0.03333333333333333,
+    "status": "PASS",
+    "scenes": [
+      {
+        "id": "s1",
+        "compiledStart": 0.0,
+        "renderStart": 0.0,
+        "frame": 0,
+        "delta": 0.0,
+        "pass": true
+      },
+      {
+        "id": "s2",
+        "compiledStart": 7.634,
+        "renderStart": 7.633333,
+        "frame": 229,
+        "delta": -0.000667,
+        "pass": true
+      },
+      {
+        "id": "s3",
+        "compiledStart": 11.422,
+        "renderStart": 11.433333,
+        "frame": 343,
+        "delta": 0.011333,
+        "pass": true
+      },
+      {
+        "id": "s4",
+        "compiledStart": 17.047,
+        "renderStart": 17.066667,
+        "frame": 512,
+        "delta": 0.019667,
+        "pass": true
+      },
+      {
+        "id": "s5",
+        "compiledStart": 21.601,
+        "renderStart": 21.633333,
+        "frame": 649,
+        "delta": 0.032333,
+        "pass": true
+      },
+      {
+        "id": "s6",
+        "compiledStart": 29.483,
+        "renderStart": 29.5,
+        "frame": 885,
+        "delta": 0.017,
+        "pass": true
+      },
+      {
+        "id": "s7",
+        "compiledStart": 37.364,
+        "renderStart": 37.366667,
+        "frame": 1121,
+        "delta": 0.002667,
+        "pass": true
+      },
+      {
+        "id": "s8",
+        "compiledStart": 42.057,
+        "renderStart": 42.066667,
+        "frame": 1262,
+        "delta": 0.009667,
+        "pass": true
+      }
+    ],
+    "gaps": [],
+    "videoFrames": 1380,
+    "videoDuration": 46.0,
+    "narrationDuration": 45.98
+  },
+  "fingerprint": "d489fd0a617561f543605c51d48d548ff3ecb5f6e662b2580fa6ead71deb0d3b",
+  "renderVersion": "m4-render/2",
+  "scenes": [
+    {
+      "id": "s1",
+      "part": "v2/render/director/m5_p877be90ae19/parts/01_m4_m5_p877be90ae19_s1.mp4"
+    },
+    {
+      "id": "s2",
+      "part": "v2/render/director/m5_p877be90ae19/parts/02_m4_m5_p877be90ae19_s2.mp4"
+    },
+    {
+      "id": "s3",
+      "part": "v2/render/director/m5_p877be90ae19/parts/03_m4_m5_p877be90ae19_s3.mp4"
+    },
+    {
+      "id": "s4",
+      "part": "v2/render/director/m5_p877be90ae19/parts/04_m4_m5_p877be90ae19_s4.mp4"
+    },
+    {
+      "id": "s5",
+      "part": "v2/render/director/m5_p877be90ae19/parts/05_m4_m5_p877be90ae19_s5.mp4"
+    },
+    {
+      "id": "s6",
+      "part": "v2/render/director/m5_p877be90ae19/parts/06_m4_m5_p877be90ae19_s6.mp4"
+    },
+    {
+      "id": "s7",
+      "part": "v2/render/director/m5_p877be90ae19/parts/07_m4_m5_p877be90ae19_s7.mp4"
+    },
+    {
+      "id": "s8",
+      "part": "v2/render/director/m5_p877be90ae19/parts/08_m4_m5_p877be90ae19_s8.mp4"
+    }
+  ],
+  "log": "v2/render/director/m5_p877be90ae19/render.log",
+  "renderedAt": "2026-11-27T14:50:25+00:00"
+}

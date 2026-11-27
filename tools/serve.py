@@ -44,6 +44,7 @@ HEX_RE = re.compile(r'^#(?:[0-9a-f]{3}|[0-9a-f]{6})$', re.I)
 LOCK = threading.Lock()
 JOBS = {}
 RENDER_TIMEOUT = 900
+COMPILE_TIMEOUT = 900
 
 COLOR_KEYS = {'skin', 'skinShadow', 'hair', 'hairHighlight', 'top', 'topShadow', 'trousers', 'shoes', 'iris', 'lips',
               'cheeks', 'accent', 'outline', 'lineStroke', 'brows', 'mouthInside', 'tongue', 'teeth', 'hat', 'hatHighlight',
@@ -242,13 +243,18 @@ def director_render_worker(job_id, ident):
     job = job_of(job_id) or {'id': job_id}
     log_file = os.path.join(V2_JOBS, job_id + '.log')
     os.makedirs(V2_JOBS, exist_ok=True)
-    job.update({'status': 'running', 'progress': 0, 'scene': ident,
+    job.update({'status': 'running', 'progress': 0, 'scene': ident, 'phase': 'starting',
+                'currentScene': None, 'scenesDone': 0, 'startedAt': time.time(),
                 'logTail': [], 'cancelRequested': False, 'log': os.path.relpath(log_file, GOC).replace(os.sep, '/')})
     write_job(job)
 
-    def progress(value):
+    def progress(value, info=None):
         live = job_of(job_id) or job
         live['progress'] = int(value)
+        if isinstance(info, dict):
+            for key in ('phase', 'currentScene', 'scenesDone', 'totalScenes'):
+                if key in info:
+                    live[key] = info[key]
         write_job(live)
 
     def log(message):
@@ -287,14 +293,106 @@ def director_render_worker(job_id, ident):
             live['error'] = '; '.join((result or {}).get('errors', ['render failed']))[:800]
         if cancelled():
             live['status'] = 'cancelled'
-    except (OSError, subprocess.TimeoutExpired, ValueError, RuntimeError) as error:
+    except Exception as error:
         live = job_of(job_id) or job
         live['status'], live['error'] = 'error', str(error)[:800]
+        live['phase'] = 'error'
+        log(f'render worker error: {type(error).__name__}: {error}')
     finally:
         stop_process(job_id)
         live = job_of(job_id) or job
         live['finishedAt'] = time.time()
         write_job(live)
+
+
+def director_compile_worker(job_id, ident, plan):
+    """Async Compile job: persisted phase, scene count, log tail and safe cancel."""
+    job = job_of(job_id) or {'id': job_id}
+    log_file = os.path.join(V2_JOBS, job_id + '.log')
+    os.makedirs(V2_JOBS, exist_ok=True)
+    total = len((plan or {}).get('scenes') or [])
+    job.update({'kind': 'compile', 'status': 'running', 'progress': 0, 'scene': ident,
+                'phase': 'starting', 'currentScene': None, 'scenesDone': 0, 'totalScenes': total,
+                'startedAt': time.time(), 'cancelRequested': False, 'logTail': [],
+                'log': os.path.relpath(log_file, GOC).replace(os.sep, '/')})
+    write_job(job)
+
+    def progress(value, info=None):
+        live = job_of(job_id) or job
+        live['progress'] = int(max(0, min(100, value)))
+        if isinstance(info, dict):
+            for key in ('phase', 'currentScene', 'currentSegment', 'scenesDone', 'totalScenes'):
+                if key in info:
+                    live[key] = info[key]
+        write_job(live)
+
+    def log(message):
+        live = job_of(job_id) or job
+        tail = list(live.get('logTail') or [])
+        tail.append(str(message))
+        live['logTail'] = tail[-30:]
+        write_job(live)
+        with open(log_file, 'a', encoding='utf-8', errors='replace') as handle:
+            handle.write(str(message) + '\n')
+
+    def cancelled():
+        return bool((job_of(job_id) or {}).get('cancelRequested'))
+
+    try:
+        result, error = director_tool().compile_project(
+            ident, plan, progress=progress, log=log, cancelled=cancelled, timeout=COMPILE_TIMEOUT)
+        live = job_of(job_id) or job
+        result = result or {}
+        if cancelled() or result.get('cancelled'):
+            live['status'] = 'cancelled'
+        elif result.get('timeout'):
+            live['status'] = 'timeout'
+        elif error:
+            live['status'], live['error'] = 'error', str(error)[:800]
+        elif result.get('ok'):
+            live['status'], live['progress'] = 'done', 100
+            live['phase'] = 'done'
+            live['result'] = {'ok': True, 'cached': bool(result.get('cached')),
+                              'sceneCount': len(result.get('scenes') or []),
+                              'duration': result.get('duration'),
+                              'fingerprint': result.get('fingerprint'),
+                              'sync': (result.get('sync') or {}).get('status')}
+        else:
+            live['status'] = 'error'
+            live['error'] = '; '.join(result.get('errors') or ['compile failed'])[:800]
+        if cancelled():
+            live['status'] = 'cancelled'
+    except Exception as error:
+        # Any worker crash must become a visible terminal job; never leave a
+        # silent "running" job after the thread has already exited.
+        live = job_of(job_id) or job
+        live['status'], live['error'] = 'error', str(error)[:800]
+        live['phase'] = 'error'
+        log(f'compile worker error: {type(error).__name__}: {error}')
+    finally:
+        live = job_of(job_id) or job
+        live['finishedAt'] = time.time()
+        write_job(live)
+
+
+def compile_jobs_for(ident, active_only=False):
+    ids = set(JOBS)
+    if os.path.isdir(V2_JOBS):
+        ids.update(os.path.splitext(name)[0] for name in os.listdir(V2_JOBS) if name.endswith('.json'))
+    found = []
+    for job_id in ids:
+        if not re.fullmatch(r'[a-z0-9]{1,24}', job_id):
+            continue
+        job = job_of(job_id)
+        if not job or job.get('kind') != 'compile' or job.get('scene') != ident:
+            continue
+        if active_only and job.get('status') not in ('queued', 'running'):
+            continue
+        started = float(job.get('startedAt') or 0)
+        if active_only and started and time.time() - started > COMPILE_TIMEOUT + 120:
+            continue
+        found.append(job)
+    return sorted(found, key=lambda item: float(item.get('startedAt') or 0), reverse=True)
 
 
 def director_project_detail(ident):
@@ -381,7 +479,15 @@ def write_job(job, locked=False):
 def job_of(job_id):
     if not isinstance(job_id, str) or not re.fullmatch(r'[a-z0-9]{1,24}', job_id):
         return None
-    return JOBS.get(job_id) or read_json(job_path(job_id))
+    path = job_path(job_id)
+    # The in-memory map is a cache, not the source of truth: a removed job file
+    # must not resurrect a stale terminal job (e.g. a resumed "done" compile).
+    cached = JOBS.get(job_id)
+    if cached is not None and os.path.isfile(path):
+        return cached
+    if cached is not None:
+        JOBS.pop(job_id, None)
+    return read_json(path)
 
 
 def stop_process(job_id):
@@ -849,6 +955,17 @@ class H(http.server.SimpleHTTPRequestHandler):
             if job is None:
                 return self._tra(404, {'error': 'not found'})
             return self._tra(200, job)
+        m = re.fullmatch(r'/api/v2/director/compile/([a-z0-9]{1,24})', path)
+        if m:
+            job = job_of(m.group(1))
+            if job is None or job.get('kind') != 'compile':
+                return self._tra(404, {'error': 'not found'})
+            return self._tra(200, job)
+        m = re.fullmatch(r'/api/v2/director/project/([a-z][a-z0-9_-]{0,47})/compile-job', path)
+        if m:
+            jobs = compile_jobs_for(m.group(1))
+            job = jobs[0] if jobs else None
+            return self._tra(200, {'status': job.get('status') if job else 'none', 'job': job})
         m = re.fullmatch(r'/api/v2/director/project/([a-z][a-z0-9_-]{0,47})/context', path)
         if m:
             result, error = director_tool().export_context(m.group(1))
@@ -1210,6 +1327,36 @@ class H(http.server.SimpleHTTPRequestHandler):
             if error:
                 return self._tra(400, {'error': error})
             return self._tra(200, {'status': 'ok', 'narration': result['import']['narration']})
+        m = re.fullmatch(r'/api/v2/director/project/([a-z][a-z0-9_-]{0,47})/compile-job', path)
+        if m:
+            ident = m.group(1)
+            try:
+                payload = self._body()
+            except (ValueError, UnicodeDecodeError):
+                return self._tra(400, {'error': 'JSON body required'})
+            if not isinstance(payload, dict):
+                return self._tra(400, {'error': 'Director Plan phải là đối tượng JSON'})
+            with LOCK:
+                active = compile_jobs_for(ident, active_only=True)
+                if active:
+                    return self._tra(409, {'error': 'Compile đang chạy cho dự án này',
+                                           'job': active[0].get('id')})
+                job_id = 'mc' + __import__('secrets').token_hex(6)
+                job = {'id': job_id, 'kind': 'compile', 'status': 'queued', 'scene': ident,
+                       'progress': 0, 'phase': 'queued', 'scenesDone': 0,
+                       'totalScenes': len(payload.get('scenes') or []), 'logTail': [],
+                       'cancelRequested': False, 'startedAt': time.time()}
+                write_job(job, True)
+            threading.Thread(target=director_compile_worker, args=(job_id, ident, payload), daemon=True).start()
+            return self._tra(202, {'status': 'accepted', 'job': job_id})
+        m = re.fullmatch(r'/api/v2/director/compile/([a-z0-9]{1,24})/cancel', path)
+        if m:
+            job, killed = request_cancel(m.group(1))
+            if job is None or job.get('kind') != 'compile':
+                return self._tra(404, {'error': 'not found'})
+            return self._tra(200, {'status': job.get('status'),
+                                   'cancelRequested': bool(job.get('cancelRequested')),
+                                   'processStopped': killed})
         m = re.fullmatch(r'/api/v2/director/project/([a-z][a-z0-9_-]{0,47})/(context|validate|compile|render)', path)
         if m:
             ident, action = m.group(1), m.group(2)

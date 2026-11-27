@@ -9,6 +9,7 @@
 <style>
   /* Layout only; colours come from the shared dark theme. */
   .render-artifact { word-break: break-all; }
+  .render-video { width: min(100%, 280px); max-height: 420px; display: block; margin-top: 10px; border-radius: 10px; background: #08121a; }
 </style>
 </head>
 <body>
@@ -61,6 +62,8 @@
           </div>
           <div class="progress-track"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
           <div id="progressText" class="muted">0% · chưa có job</div>
+          <div id="renderDetail" class="muted" style="margin-top:6px"></div>
+          <div id="renderElapsed" class="muted" style="margin-top:4px"></div>
           <div id="jobInfo" class="muted" style="margin-top:8px">Chưa có job render.</div>
           <div id="log" class="log-box" style="margin-top:10px" hidden></div>
           <div id="result" style="margin-top:12px"></div>
@@ -139,7 +142,7 @@ const pill = (text, kind = '') => `<span class="status-pill ${kind}">${esc(Strin
 
 const state = {
   pid: '', name: '', project: null, detail: null, outputs: [], tab: 'render',
-  jobId: '', job: null, timer: 0, pendingDelete: null, loading: false,
+  jobId: '', job: null, timer: 0, clock: 0, pendingDelete: null, loading: false,
   context: null, retryable: false, jobActive: false, lastOutput: '',
 };
 window.__renderState = state;
@@ -149,7 +152,10 @@ function ready(extra = {}) {
     page: 'render', project: state.pid || null, projectName: state.name || null,
     status: state.project && state.project.status || null, tab: state.tab,
     outputs: state.outputs.length, job: state.jobId || null,
-    canRender: state.project ? !$('startRender').disabled : false, ...extra,
+    canRender: state.project ? !$('startRender').disabled : false,
+    jobStatus: (state.job && state.job.status) || null,
+    jobProgress: (state.job && state.job.progress) || 0,
+    ...extra,
   };
   return window.__m5Ready;
 }
@@ -179,6 +185,17 @@ function showTab(tab, updateUrl = true) {
 function stopPolling() {
   if (state.timer) clearInterval(state.timer);
   state.timer = 0;
+  if (state.clock) clearInterval(state.clock);
+  state.clock = 0;
+}
+const clockText = (seconds) => {
+  const total = Math.max(0, Math.round(Number(seconds || 0)));
+  return String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+};
+function updateRenderElapsed(job) {
+  if (!job || !job.startedAt) { $('renderElapsed').textContent = ''; return; }
+  const end = Number(job.finishedAt || 0) || Date.now() / 1000;
+  $('renderElapsed').textContent = 'đã chạy ' + clockText(end - Number(job.startedAt));
 }
 
 function renderStats() {
@@ -276,9 +293,9 @@ function renderPipeline() {
     : '<div class="muted">Chưa có artifact.</div>';
 
   if (render && render.ok && render.output) {
-    $('result').innerHTML = pill('RENDER COMPLETE', 'good') +
-      ` <a class="btn small" href="/${esc(String(render.output).replace(/^\/+/, ''))}" target="_blank">Tải video</a>` +
-      (render.verify ? ` · ${esc(String(render.verify.duration || ''))}s · ${esc(String(render.verify.fps || ''))} FPS` : '');
+    if (render.verify) renderMp4Result(render.output, render.verify);
+    else $('result').innerHTML = pill('RENDER COMPLETE', 'good') +
+      ` <a class="btn small" href="/${esc(String(render.output).replace(/^\/+/, ''))}" target="_blank">Tải video</a>`;
   } else if (render && (render.ok === false || (render.errors || []).length)) {
     $('result').innerHTML = pill('RENDER CHƯA ĐẠT', 'bad') + ' ' + esc(String((render.errors || []).join('; ') || 'xem log job'));
   } else if (state.lastOutput) {
@@ -357,6 +374,27 @@ async function load(pid, force = false, preserveJobOutput = false) {
   } finally { state.loading = false; }
 }
 
+function renderMp4Result(output, verify) {
+  const url = '/' + String(output || '').replace(/^\/+/, '');
+  const parts = [];
+  if (verify && verify.duration) parts.push('Thời lượng ' + Number(verify.duration).toFixed(3) + 's');
+  if (verify && verify.videoCodec) parts.push('Video ' + esc(String(verify.videoCodec).toUpperCase()));
+  if (verify && verify.width && verify.height) parts.push(verify.width + '×' + verify.height);
+  if (verify && verify.fps) parts.push(esc(String(verify.fps)) + ' FPS');
+  if (verify && verify.audioCodec) parts.push('Audio ' + esc(String(verify.audioCodec).toUpperCase()));
+  if (verify && verify.bytes) parts.push('Kích thước ' + esc(human(verify.bytes)));
+  parts.push('Đường dẫn <code>' + esc(output || '') + '</code>');
+  $('result').innerHTML = pill('RENDER COMPLETE', 'good') +
+    `<video id="mp4Player" class="render-video" controls preload="metadata" src="${esc(url)}"></video>` +
+    '<div class="btn-row" style="margin-top:8px">' +
+      `<a class="btn small" href="${esc(url)}" download>Tải MP4</a>` +
+      `<a class="btn small" href="${esc(url)}" target="_blank">Mở tệp</a>` +
+    '</div>' +
+    '<div class="muted" style="margin-top:8px">' + parts.join(' · ') + '</div>' +
+    (verify && verify.ok === false
+      ? '<div class="muted" style="color:var(--warn);margin-top:6px">ffprobe chưa xác nhận đầy đủ; xem log kỹ thuật.</div>' : '');
+}
+
 function renderJob(job) {
   state.job = job || null;
   const status = String((job && job.status) || 'idle');
@@ -365,6 +403,19 @@ function renderJob(job) {
   $('renderStatus').textContent = status;
   $('progressFill').style.width = progress + '%';
   $('progressText').textContent = progress + '% · ' + status;
+  const phase = String((job && job.phase) || '');
+  const phaseText = status === 'done' ? 'Hoàn tất · MP4 sẵn sàng'
+    : status === 'error' ? 'Lỗi render' : status === 'cancelled' ? 'Đã huỷ an toàn'
+      : status === 'timeout' ? 'Render quá thời gian'
+        : phase === 'scenes' ? 'Đang render phân cảnh' : phase === 'mux' ? 'Đang ghép audio và kiểm tra MP4' : 'Đang chuẩn bị';
+  const scene = job && job.currentScene ? ' · scene ' + esc(String(job.currentScene)) : '';
+  const done = job && job.scenesDone ? ' · ' + Number(job.scenesDone) +
+    (job.totalScenes ? '/' + Number(job.totalScenes) : '') + ' scene' : '';
+  $('renderDetail').innerHTML = phaseText + scene + done;
+  updateRenderElapsed(job);
+  if (['queued', 'running'].includes(status)) {
+    if (!state.clock) state.clock = setInterval(() => updateRenderElapsed(state.job), 1000);
+  } else if (state.clock) { clearInterval(state.clock); state.clock = 0; }
   const tail = (job && Array.isArray(job.logTail)) ? job.logTail.join('\n') : '';
   $('log').textContent = tail;
   $('log').hidden = !tail;
@@ -373,8 +424,11 @@ function renderJob(job) {
     : 'Chưa có job render.';
   if (job && job.output) {
     state.lastOutput = String(job.output);
-    $('result').innerHTML = pill('OUTPUT', 'good') +
-      ` <a class="btn small" href="/${esc(String(job.output).replace(/^\/+/, ''))}" target="_blank">Tải video</a>`;
+    if (job.verify) renderMp4Result(job.output, job.verify);
+    else {
+      $('result').innerHTML = pill('OUTPUT', 'good') +
+        ` <a class="btn small" href="/${esc(String(job.output).replace(/^\/+/, ''))}" target="_blank">Tải video</a>`;
+    }
   }
   const terminal = ['done', 'error', 'cancelled', 'timeout'].includes(status);
   state.jobActive = !terminal;
@@ -382,7 +436,8 @@ function renderJob(job) {
   $('cancelJob').disabled = terminal;
   $('retryRender').disabled = !state.retryable;
   $('startRender').disabled = state.jobActive;
-  ready({ jobStatus: status, progress });
+  ready({ jobStatus: status, progress, renderPhase: phase, renderScene: (job && job.currentScene) || null,
+          renderElapsed: (job && job.startedAt) ? (Number(job.finishedAt || 0) || Date.now() / 1000) - Number(job.startedAt) : 0 });
 }
 
 function pollJob(id) {

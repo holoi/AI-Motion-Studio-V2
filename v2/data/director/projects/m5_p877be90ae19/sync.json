@@ -1,0 +1,223 @@
+{
+  "status": "PASS",
+  "frameSeconds": 0.03333333333333333,
+  "rounding": " timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ",
+  "segments": [
+    {
+      "segmentId": "seg_0",
+      "text": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó.",
+      "scene": "s1",
+      "sourceStart": 0.0,
+      "sourceEnd": 3.735,
+      "compiledStart": 0.0,
+      "compiledEnd": 3.73,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.005,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 0,
+      "compiledFrameStart": 0,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_1",
+      "text": " Mỗi sáng, mẹ gọi ta thức dậy.",
+      "scene": "s1",
+      "sourceStart": 4.415,
+      "sourceEnd": 6.954,
+      "compiledStart": 4.415,
+      "compiledEnd": 6.955,
+      "deltaStart": 0.0,
+      "deltaEnd": 0.001,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 132,
+      "compiledFrameStart": 132,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_2",
+      "text": " Mỗi chiều, mẹ đứng trước cửa chờ ta trở về.",
+      "scene": "s2",
+      "sourceStart": 7.634,
+      "sourceEnd": 10.742,
+      "compiledStart": 7.634,
+      "compiledEnd": 10.744,
+      "deltaStart": 0.0,
+      "deltaEnd": 0.002,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 229,
+      "compiledFrameStart": 229,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_3",
+      "text": " Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình.",
+      "scene": "s3",
+      "sourceStart": 11.422,
+      "sourceEnd": 16.367,
+      "compiledStart": 11.422,
+      "compiledEnd": 16.372,
+      "deltaStart": 0.0,
+      "deltaEnd": 0.005,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 343,
+      "compiledFrameStart": 343,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_4",
+      "text": " Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận.",
+      "scene": "s4",
+      "sourceStart": 17.047,
+      "sourceEnd": 20.921,
+      "compiledStart": 17.047,
+      "compiledEnd": 20.917,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.004,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 511,
+      "compiledFrameStart": 511,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_5",
+      "text": " Nhưng mẹ chưa bao giờ trách.",
+      "scene": "s5",
+      "sourceStart": 21.601,
+      "sourceEnd": 23.441,
+      "compiledStart": 21.601,
+      "compiledEnd": 23.441,
+      "deltaStart": 0.0,
+      "deltaEnd": 0.0,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 648,
+      "compiledFrameStart": 648,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_6",
+      "text": " Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức.",
+      "scene": "s5",
+      "sourceStart": 24.021,
+      "sourceEnd": 28.803,
+      "compiledStart": 24.021,
+      "compiledEnd": 28.801,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.002,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 721,
+      "compiledFrameStart": 721,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_7",
+      "text": " Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta.",
+      "scene": "s6",
+      "sourceStart": 29.483,
+      "sourceEnd": 36.784,
+      "compiledStart": 29.483,
+      "compiledEnd": 36.783,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.001,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 884,
+      "compiledFrameStart": 884,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_8",
+      "text": " Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi.",
+      "scene": "s7",
+      "sourceStart": 37.364,
+      "sourceEnd": 41.377,
+      "compiledStart": 37.364,
+      "compiledEnd": 41.374,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.003,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 1121,
+      "compiledFrameStart": 1121,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_9",
+      "text": " Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức.",
+      "scene": "s8",
+      "sourceStart": 42.057,
+      "sourceEnd": 45.301,
+      "compiledStart": 42.057,
+      "compiledEnd": 45.297,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.004,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 1262,
+      "compiledFrameStart": 1262,
+      "pass": true
+    }
+  ],
+  "problems": [],
+  "audio": {
+    "duration": 45.98,
+    "format": "mp3",
+    "codec": "mp3",
+    "size": 1842198,
+    "sha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5",
+    "integrity": "copied from unified project"
+  },
+  "gaps": [
+    {
+      "after": "seg_0",
+      "declared": 0.68,
+      "compiled": 0.685
+    },
+    {
+      "after": "seg_1",
+      "declared": 0.68,
+      "compiled": 0.679
+    },
+    {
+      "after": "seg_2",
+      "declared": 0.68,
+      "compiled": 0.678
+    },
+    {
+      "after": "seg_3",
+      "declared": 0.68,
+      "compiled": 0.675
+    },
+    {
+      "after": "seg_4",
+      "declared": 0.68,
+      "compiled": 0.684
+    },
+    {
+      "after": "seg_5",
+      "declared": 0.58,
+      "compiled": 0.58
+    },
+    {
+      "after": "seg_6",
+      "declared": 0.68,
+      "compiled": 0.682
+    },
+    {
+      "after": "seg_7",
+      "declared": 0.58,
+      "compiled": 0.581
+    },
+    {
+      "after": "seg_8",
+      "declared": 0.68,
+      "compiled": 0.683
+    }
+  ]
+}

@@ -3,6 +3,8 @@ __pycache__/
 *.png
 !docs/*.png
 !docs/qa/screenshots/m5-1/*.png
+!docs/qa/m5-1-compile-hotfix/*.png
+!docs/qa/m5-1-compile-hotfix/screenshots/*.png
 !evidence/*.png
 !v2/data/characters/thumbs/*.png
 node_modules/
@@ -17,3 +19,4 @@ run/
 *.log
 modules/voice/data/audio/
 modules/voice/data/custom_dict/_history.json
+!docs/qa/m5-1-compile-hotfix/*.log

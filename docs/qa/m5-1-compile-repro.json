@@ -1,0 +1,69 @@
+{
+  "status": "REPRODUCED",
+  "generatedAt": "2026-11-27T13:07:41+00:00",
+  "baseUrl": "http://127.0.0.1:8300",
+  "projectId": "p877be90ae19",
+  "observedSeconds": 12.0,
+  "compileRequests": [
+    "http://127.0.0.1:8300/api/v2/director/project/m5_p877be90ae19/compile"
+  ],
+  "responses": 39,
+  "pageErrors": [],
+  "samples": [
+    {
+      "notice": "Validate đạt. Có thể compile scenes.",
+      "noticeHidden": false,
+      "compileInfo": "Chưa compile.",
+      "compileDisabled": false,
+      "validation": true,
+      "elapsedSeconds": 0.0
+    },
+    {
+      "notice": "Validate đạt. Có thể compile scenes.",
+      "noticeHidden": false,
+      "compileInfo": "Chưa compile.",
+      "compileDisabled": false,
+      "validation": true,
+      "elapsedSeconds": 2.0
+    },
+    {
+      "notice": "Validate đạt. Có thể compile scenes.",
+      "noticeHidden": false,
+      "compileInfo": "Chưa compile.",
+      "compileDisabled": false,
+      "validation": true,
+      "elapsedSeconds": 4.0
+    },
+    {
+      "notice": "Validate đạt. Có thể compile scenes.",
+      "noticeHidden": false,
+      "compileInfo": "Chưa compile.",
+      "compileDisabled": false,
+      "validation": true,
+      "elapsedSeconds": 6.01
+    },
+    {
+      "notice": "Validate đạt. Có thể compile scenes.",
+      "noticeHidden": false,
+      "compileInfo": "Chưa compile.",
+      "compileDisabled": false,
+      "validation": true,
+      "elapsedSeconds": 8.01
+    },
+    {
+      "notice": "Validate đạt. Có thể compile scenes.",
+      "noticeHidden": false,
+      "compileInfo": "Chưa compile.",
+      "compileDisabled": false,
+      "validation": true,
+      "elapsedSeconds": 10.01
+    }
+  ],
+  "firstNotice": "Validate đạt. Có thể compile scenes.",
+  "lastNotice": "Validate đạt. Có thể compile scenes.",
+  "screenshot": "docs/qa/screenshots/m5-1/compile-silent-repro.png",
+  "note": "Real browser click. The cached compile report was moved aside before the click. The browser was closed before the backend finished; this is only the silent-window reproduction.",
+  "compileFeedbackDuringRequest": false,
+  "compileInfoStayed": "Chưa compile.",
+  "staleNoticeWasValidationOnly": true
+}

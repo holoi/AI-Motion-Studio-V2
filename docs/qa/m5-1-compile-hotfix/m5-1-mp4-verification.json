@@ -1,0 +1,780 @@
+{
+  "generatedAt": "2026-11-27T14:50:38+00:00",
+  "tool": "tools/m5_1_mp4_verify.py",
+  "mp4": "v2/output/m5_p877be90ae19-director.mp4",
+  "mp4Sha256": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74",
+  "mp4Bytes": 6456446,
+  "contactSheet": "docs/qa/m5-1-compile-hotfix/contact-sheet.png",
+  "contactSheetSha256": "74a49813523be4dc0dfe17896a77bf64e2ef3a76126676610c8ea830076f5700",
+  "probe": {
+    "format": {
+      "filename": "D:\\AI-Motion-Studio-V2\\v2/output/m5_p877be90ae19-director.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "45.998047",
+      "size": "6456446",
+      "bit_rate": "1122907",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    "video": {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "profile": "High",
+      "codec_type": "video",
+      "codec_tag_string": "avc1",
+      "codec_tag": "0x31637661",
+      "mime_codec_string": "avc1.640028",
+      "width": 1080,
+      "height": 1920,
+      "coded_width": 1080,
+      "coded_height": 1920,
+      "has_b_frames": 2,
+      "sample_aspect_ratio": "1:1",
+      "display_aspect_ratio": "9:16",
+      "pix_fmt": "yuv420p",
+      "level": 40,
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "chroma_location": "left",
+      "field_order": "progressive",
+      "is_avc": "true",
+      "nal_length_size": "4",
+      "id": "0x1",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "706560/23551",
+      "time_base": "1/15360",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 706530,
+      "duration": "45.998047",
+      "bit_rate": "1012780",
+      "bits_per_raw_sample": "8",
+      "nb_frames": "1380",
+      "extradata_size": 50,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "encoder": "Lavc63.1.102 libx264"
+      }
+    },
+    "audio": {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_long_name": "AAC (Advanced Audio Coding)",
+      "profile": "LC",
+      "codec_type": "audio",
+      "codec_tag_string": "mp4a",
+      "codec_tag": "0x6134706d",
+      "mime_codec_string": "mp4a.40.2",
+      "sample_fmt": "fltp",
+      "sample_rate": "44100",
+      "channels": 1,
+      "channel_layout": "mono",
+      "bits_per_sample": 0,
+      "initial_padding": 1024,
+      "id": "0x2",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/44100",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 2027718,
+      "duration": "45.980000",
+      "bit_rate": "101308",
+      "nb_frames": "1982",
+      "extradata_size": 5,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "SoundHandler"
+      }
+    }
+  },
+  "measured": {
+    "duration": 45.998047,
+    "fps": 30.00127383125982,
+    "blackIntervals": [],
+    "silenceGaps": [],
+    "srtCues": 10
+  },
+  "compile": {
+    "version": "m4-compile/3",
+    "sceneCount": 8,
+    "scenes": [
+      {
+        "id": "s1",
+        "start": 0,
+        "end": 7.634
+      },
+      {
+        "id": "s2",
+        "start": 7.634,
+        "end": 11.422
+      },
+      {
+        "id": "s3",
+        "start": 11.422,
+        "end": 17.047
+      },
+      {
+        "id": "s4",
+        "start": 17.047,
+        "end": 21.601
+      },
+      {
+        "id": "s5",
+        "start": 21.601,
+        "end": 29.483
+      },
+      {
+        "id": "s6",
+        "start": 29.483,
+        "end": 37.364
+      },
+      {
+        "id": "s7",
+        "start": 37.364,
+        "end": 42.057
+      },
+      {
+        "id": "s8",
+        "start": 42.057,
+        "end": 45.98
+      }
+    ]
+  },
+  "sync": {
+    "status": "PASS",
+    "problems": [],
+    "segments": [
+      {
+        "segmentId": "seg_0",
+        "text": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó.",
+        "scene": "s1",
+        "sourceStart": 0.0,
+        "sourceEnd": 3.735,
+        "compiledStart": 0.0,
+        "compiledEnd": 3.73,
+        "deltaStart": 0.0,
+        "deltaEnd": -0.005,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 0,
+        "compiledFrameStart": 0,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_1",
+        "text": " Mỗi sáng, mẹ gọi ta thức dậy.",
+        "scene": "s1",
+        "sourceStart": 4.415,
+        "sourceEnd": 6.954,
+        "compiledStart": 4.415,
+        "compiledEnd": 6.955,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.001,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 132,
+        "compiledFrameStart": 132,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_2",
+        "text": " Mỗi chiều, mẹ đứng trước cửa chờ ta trở về.",
+        "scene": "s2",
+        "sourceStart": 7.634,
+        "sourceEnd": 10.742,
+        "compiledStart": 7.634,
+        "compiledEnd": 10.744,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.002,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 229,
+        "compiledFrameStart": 229,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_3",
+        "text": " Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình.",
+        "scene": "s3",
+        "sourceStart": 11.422,
+        "sourceEnd": 16.367,
+        "compiledStart": 11.422,
+        "compiledEnd": 16.372,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.005,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 343,
+        "compiledFrameStart": 343,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_4",
+        "text": " Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận.",
+        "scene": "s4",
+        "sourceStart": 17.047,
+        "sourceEnd": 20.921,
+        "compiledStart": 17.047,
+        "compiledEnd": 20.917,
+        "deltaStart": 0.0,
+        "deltaEnd": -0.004,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 511,
+        "compiledFrameStart": 511,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_5",
+        "text": " Nhưng mẹ chưa bao giờ trách.",
+        "scene": "s5",
+        "sourceStart": 21.601,
+        "sourceEnd": 23.441,
+        "compiledStart": 21.601,
+        "compiledEnd": 23.441,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 648,
+        "compiledFrameStart": 648,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_6",
+        "text": " Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức.",
+        "scene": "s5",
+        "sourceStart": 24.021,
+        "sourceEnd": 28.803,
+        "compiledStart": 24.021,
+        "compiledEnd": 28.801,
+        "deltaStart": 0.0,
+        "deltaEnd": -0.002,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 721,
+        "compiledFrameStart": 721,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_7",
+        "text": " Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta.",
+        "scene": "s6",
+        "sourceStart": 29.483,
+        "sourceEnd": 36.784,
+        "compiledStart": 29.483,
+        "compiledEnd": 36.783,
+        "deltaStart": 0.0,
+        "deltaEnd": -0.001,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 884,
+        "compiledFrameStart": 884,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_8",
+        "text": " Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi.",
+        "scene": "s7",
+        "sourceStart": 37.364,
+        "sourceEnd": 41.377,
+        "compiledStart": 37.364,
+        "compiledEnd": 41.374,
+        "deltaStart": 0.0,
+        "deltaEnd": -0.003,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 1121,
+        "compiledFrameStart": 1121,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_9",
+        "text": " Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức.",
+        "scene": "s8",
+        "sourceStart": 42.057,
+        "sourceEnd": 45.301,
+        "compiledStart": 42.057,
+        "compiledEnd": 45.297,
+        "deltaStart": 0.0,
+        "deltaEnd": -0.004,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 1262,
+        "compiledFrameStart": 1262,
+        "pass": true
+      }
+    ],
+    "gaps": [
+      {
+        "after": "seg_0",
+        "declared": 0.68,
+        "compiled": 0.685
+      },
+      {
+        "after": "seg_1",
+        "declared": 0.68,
+        "compiled": 0.679
+      },
+      {
+        "after": "seg_2",
+        "declared": 0.68,
+        "compiled": 0.678
+      },
+      {
+        "after": "seg_3",
+        "declared": 0.68,
+        "compiled": 0.675
+      },
+      {
+        "after": "seg_4",
+        "declared": 0.68,
+        "compiled": 0.684
+      },
+      {
+        "after": "seg_5",
+        "declared": 0.58,
+        "compiled": 0.58
+      },
+      {
+        "after": "seg_6",
+        "declared": 0.68,
+        "compiled": 0.682
+      },
+      {
+        "after": "seg_7",
+        "declared": 0.58,
+        "compiled": 0.581
+      },
+      {
+        "after": "seg_8",
+        "declared": 0.68,
+        "compiled": 0.683
+      }
+    ]
+  },
+  "render": {
+    "version": "m4-render/2",
+    "verify": {
+      "ok": true,
+      "duration": 45.998047,
+      "expected": 45.98,
+      "videoDuration": "45.998047",
+      "videoFrames": 1380,
+      "fps": "30/1",
+      "width": 1080,
+      "height": 1920,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "sampleRate": "44100",
+      "channels": 1,
+      "bytes": 6456446,
+      "path": "v2/output/m5_p877be90ae19-director.mp4",
+      "audioSha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5"
+    },
+    "timeline": {
+      "frameSeconds": 0.03333333333333333,
+      "status": "PASS",
+      "scenes": [
+        {
+          "id": "s1",
+          "compiledStart": 0.0,
+          "renderStart": 0.0,
+          "frame": 0,
+          "delta": 0.0,
+          "pass": true
+        },
+        {
+          "id": "s2",
+          "compiledStart": 7.634,
+          "renderStart": 7.633333,
+          "frame": 229,
+          "delta": -0.000667,
+          "pass": true
+        },
+        {
+          "id": "s3",
+          "compiledStart": 11.422,
+          "renderStart": 11.433333,
+          "frame": 343,
+          "delta": 0.011333,
+          "pass": true
+        },
+        {
+          "id": "s4",
+          "compiledStart": 17.047,
+          "renderStart": 17.066667,
+          "frame": 512,
+          "delta": 0.019667,
+          "pass": true
+        },
+        {
+          "id": "s5",
+          "compiledStart": 21.601,
+          "renderStart": 21.633333,
+          "frame": 649,
+          "delta": 0.032333,
+          "pass": true
+        },
+        {
+          "id": "s6",
+          "compiledStart": 29.483,
+          "renderStart": 29.5,
+          "frame": 885,
+          "delta": 0.017,
+          "pass": true
+        },
+        {
+          "id": "s7",
+          "compiledStart": 37.364,
+          "renderStart": 37.366667,
+          "frame": 1121,
+          "delta": 0.002667,
+          "pass": true
+        },
+        {
+          "id": "s8",
+          "compiledStart": 42.057,
+          "renderStart": 42.066667,
+          "frame": 1262,
+          "delta": 0.009667,
+          "pass": true
+        }
+      ],
+      "gaps": [],
+      "videoFrames": 1380,
+      "videoDuration": 46.0,
+      "narrationDuration": 45.98
+    }
+  },
+  "captions": [
+    {
+      "scene": "s1",
+      "indexExists": true,
+      "captionElement": true
+    },
+    {
+      "scene": "s2",
+      "indexExists": true,
+      "captionElement": true
+    },
+    {
+      "scene": "s3",
+      "indexExists": true,
+      "captionElement": true
+    },
+    {
+      "scene": "s4",
+      "indexExists": true,
+      "captionElement": true
+    },
+    {
+      "scene": "s5",
+      "indexExists": true,
+      "captionElement": true
+    },
+    {
+      "scene": "s6",
+      "indexExists": true,
+      "captionElement": true
+    },
+    {
+      "scene": "s7",
+      "indexExists": true,
+      "captionElement": true
+    },
+    {
+      "scene": "s8",
+      "indexExists": true,
+      "captionElement": true
+    }
+  ],
+  "frames": [
+    {
+      "index": 1,
+      "scene": "s1",
+      "time": 3.817,
+      "image": "docs/qa/m5-1-compile-hotfix/thumb_01.png",
+      "sha256": "d5332aa0c122508cf525249b8eb85b15d3beab450720a1f2bd5bab6bec079dab"
+    },
+    {
+      "index": 2,
+      "scene": "s2",
+      "time": 9.528,
+      "image": "docs/qa/m5-1-compile-hotfix/thumb_02.png",
+      "sha256": "06c6c75fd8619b197cf5f1640f0d8020807273a1cfdf50722fe5ae5257f5267f"
+    },
+    {
+      "index": 3,
+      "scene": "s3",
+      "time": 14.235,
+      "image": "docs/qa/m5-1-compile-hotfix/thumb_03.png",
+      "sha256": "d416465f0c4f4d871a4bd716c9fbf6b98a96043e0296080915c1a3246a092211"
+    },
+    {
+      "index": 4,
+      "scene": "s4",
+      "time": 19.324,
+      "image": "docs/qa/m5-1-compile-hotfix/thumb_04.png",
+      "sha256": "9f1fcc3e63a52945d24ea2a9a6917675a741c0f967453f23efbc79059bdf9ce9"
+    },
+    {
+      "index": 5,
+      "scene": "s5",
+      "time": 25.542,
+      "image": "docs/qa/m5-1-compile-hotfix/thumb_05.png",
+      "sha256": "7c88a885dfff6940db803f1293d48bfa955cd347d71219ad85c14faf69fd5ca5"
+    },
+    {
+      "index": 6,
+      "scene": "s6",
+      "time": 33.423,
+      "image": "docs/qa/m5-1-compile-hotfix/thumb_06.png",
+      "sha256": "c603bca54ad51a2d0b06481d29f8289833c265dcdcf937d266582fe22abf873c"
+    },
+    {
+      "index": 7,
+      "scene": "s7",
+      "time": 39.71,
+      "image": "docs/qa/m5-1-compile-hotfix/thumb_07.png",
+      "sha256": "040eaf4f197a32c9106a1b4b539f63a77dc8e8d414c7fe840bff17b4a551a8eb"
+    },
+    {
+      "index": 8,
+      "scene": "s8",
+      "time": 44.019,
+      "image": "docs/qa/m5-1-compile-hotfix/thumb_08.png",
+      "sha256": "2a75b085448a8fc710437d588494c16d5ec3dfcb4eaf9024e607a14a32db5f8d"
+    }
+  ],
+  "checks": [
+    {
+      "name": "videoCodecH264",
+      "status": "PASS",
+      "detail": "h264"
+    },
+    {
+      "name": "audioCodecAac",
+      "status": "PASS",
+      "detail": "aac"
+    },
+    {
+      "name": "resolution1080x1920",
+      "status": "PASS",
+      "detail": "1080x1920"
+    },
+    {
+      "name": "fps30",
+      "status": "PASS",
+      "detail": "706560/23551"
+    },
+    {
+      "name": "durationMatchesNarration",
+      "status": "PASS",
+      "detail": {
+        "actual": 45.998047,
+        "expected": 45.98,
+        "tolerance": 0.2
+      }
+    },
+    {
+      "name": "audioStreamPresent",
+      "status": "PASS",
+      "detail": {
+        "channels": 1,
+        "sampleRate": "44100",
+        "duration": "45.980000"
+      }
+    },
+    {
+      "name": "eightCompiledScenes",
+      "status": "PASS",
+      "detail": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "name": "eightRenderedScenesOnTimeline",
+      "status": "PASS",
+      "detail": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "name": "renderTimelineFrameAccurate",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "videoFrames": 1380,
+        "videoDuration": 46.0,
+        "maxDelta": 0.032333
+      }
+    },
+    {
+      "name": "renderVersionCurrent",
+      "status": "PASS",
+      "detail": "m4-render/2"
+    },
+    {
+      "name": "audioSyncPass",
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "problems": [],
+        "badSegments": []
+      }
+    },
+    {
+      "name": "noUnintendedBlackFrames",
+      "status": "PASS",
+      "detail": {
+        "intervals": [],
+        "longIntervals": []
+      }
+    },
+    {
+      "name": "noLostAudioLongerThan2s",
+      "status": "PASS",
+      "detail": {
+        "gaps": []
+      }
+    },
+    {
+      "name": "compiledCaptionsPresent",
+      "status": "PASS",
+      "detail": [
+        {
+          "scene": "s1",
+          "indexExists": true,
+          "captionElement": true
+        },
+        {
+          "scene": "s2",
+          "indexExists": true,
+          "captionElement": true
+        },
+        {
+          "scene": "s3",
+          "indexExists": true,
+          "captionElement": true
+        },
+        {
+          "scene": "s4",
+          "indexExists": true,
+          "captionElement": true
+        },
+        {
+          "scene": "s5",
+          "indexExists": true,
+          "captionElement": true
+        },
+        {
+          "scene": "s6",
+          "indexExists": true,
+          "captionElement": true
+        },
+        {
+          "scene": "s7",
+          "indexExists": true,
+          "captionElement": true
+        },
+        {
+          "scene": "s8",
+          "indexExists": true,
+          "captionElement": true
+        }
+      ]
+    },
+    {
+      "name": "subtitleCuesPresent",
+      "status": "PASS",
+      "detail": {
+        "file": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects\\m5_p877be90ae19\\audio\\final.srt",
+        "cueCount": 10
+      }
+    },
+    {
+      "name": "contactSheetCreated",
+      "status": "PASS",
+      "detail": "docs/qa/m5-1-compile-hotfix/contact-sheet.png"
+    }
+  ],
+  "statuses": {
+    "RENDER_STATUS": "PASS",
+    "AUDIO_SYNC_STATUS": "PASS",
+    "SUBTITLE_SYNC_STATUS": "PASS",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+  }
+}

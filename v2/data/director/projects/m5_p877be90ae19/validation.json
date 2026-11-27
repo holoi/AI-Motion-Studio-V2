@@ -1,0 +1,15 @@
+{
+  "verdict": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "scenes": 8,
+      "segments": 10,
+      "catalogHash": "c24c5180e9c47692df4e59fa8cce4e78f6870996544dfa205926063f314f426a"
+    }
+  },
+  "schema": "m4-director/1",
+  "validatedAt": "2026-11-27T14:43:45+00:00",
+  "fingerprint": "d489fd0a617561f543605c51d48d548ff3ecb5f6e662b2580fa6ead71deb0d3b"
+}

@@ -392,7 +392,7 @@ def validate(scene, base_dir=None, snapshots=None):
             problems.append('camera: must be true, false or { "kind": … }')
     if scene.get('captions') is not None and not isinstance(scene['captions'], bool):
         problems.append('captions: must be true or false')
-    for timing_key in ('gap', 'leadIn'):
+    for timing_key in ('gap', 'leadIn', 'stepGap'):
         if scene.get(timing_key) is not None and (isinstance(scene[timing_key], bool) or not isinstance(scene[timing_key], (int, float)) or scene[timing_key] < 0):
             problems.append(f'{timing_key}: must be a non-negative number')
     info['problems'] = len(problems)

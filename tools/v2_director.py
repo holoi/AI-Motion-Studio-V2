@@ -22,6 +22,7 @@ if TOOLS not in sys.path:
 SCHEMA_VERSION = 'm4-director/1'
 CONTEXT_VERSION = 'm4-context/1'
 ADAPTER_VERSION = 'm4-adapter/2'
+COMPILE_VERSION = 'm4-compile/3'
 RENDER_VERSION = 'm4-render/2'
 PROJECT_ID_RE = re.compile(r'^[a-z][a-z0-9_-]{0,47}$')
 SCENE_ID_RE = re.compile(r'^[a-z][a-z0-9_-]{0,47}$')
@@ -828,7 +829,7 @@ def make_scene_json(project, plan, scene, waits=None):
         if speech:
             seg = speech['segment']
             audio_source = seg.get('audioRef') or seg.get('audioName')
-            turn = {'who': speech['character'], 'say': seg['text'],
+            turn = {'who': speech['character'], 'say': str(seg.get('text') or '').strip(),
                     'audio': os.path.relpath(audio_source, COMPOSITIONS).replace('\\', '/'),
                     'mood': expressions[0]['expression'] if expressions else None,
                     'shot': shot or 'wide'}
@@ -884,7 +885,12 @@ def make_scene_json(project, plan, scene, waits=None):
         'characters': [_scene_character(item, plan) for item in scene['characters']],
         'props': [dict(item) for item in (scene.get('props') or [])],
         'script': script, 'camera': True, 'captions': bool(plan.get('captions', True)),
-        'gap': 0, 'leadIn': 0,
+        # Director narration uses gaps as small as 0.58s between two lines spoken by the
+        # same rig.  The runtime's default 0.1s stepGap plus its 0.55s speech settle
+        # makes that physically impossible (minimum 0.75s), so compiled scenes use the
+        # runtime's existing stepGap option.  This does not change the runtime, rig or
+        # narration; retime_scene still measures and places every speech at its real time.
+        'gap': 0, 'leadIn': 0, 'stepGap': 0,
     }
     return data, wait_map, slots
 
@@ -923,7 +929,13 @@ def apply_caption_style(html, style):
     return html.replace('</style>', css + '\n</style>', 1)
 
 
-def retime_scene(project, plan, scene, out_dir, scene_json, wait_map, slots, rounds=4):
+def _text_key(value):
+    """Compare caption text without source whitespace / line-wrap differences."""
+    return ' '.join(str(value or '').split())
+
+
+def retime_scene(project, plan, scene, out_dir, scene_json, wait_map, slots, rounds=4,
+                 progress=None, log=None, cancelled=None, deadline=None):
     import v2_scene_build
     env = ensure_build_env()
     os.environ.update({key: env[key] for key in ('PYTHONUTF8', 'PYTHONIOENCODING', 'CHROME', 'PATH') if key in env})
@@ -932,6 +944,12 @@ def retime_scene(project, plan, scene, out_dir, scene_json, wait_map, slots, rou
     targets = [item for item in plan_events(project, plan, scene, float(scene['start'])) if item['kind'] == 'speech']
     history, result = [], None
     for attempt in range(rounds):
+        if cancelled and cancelled():
+            return {'ok': False, 'cancelled': True, 'errors': ['cancelled'], 'history': history, 'build': result}
+        if deadline and time.time() > deadline:
+            return {'ok': False, 'timeout': True, 'errors': ['compile timeout'], 'history': history, 'build': result}
+        if log:
+            log(f'{scene["id"]}: dựng composition, lượt {attempt + 1}/{rounds}')
         result = v2_scene_build.build(scene_file, out_dir, project.get('snapshots') or {},
                                       {'captionStyle': plan.get('captionStyle') or {},
                                        'storyRules': {'allowUnverifiedInteractions': True}})
@@ -953,9 +971,10 @@ def retime_scene(project, plan, scene, out_dir, scene_json, wait_map, slots, rou
             if not after or not after[1].startswith('speech:'):
                 continue
             seg_id = after[1].split(':', 1)[1]
-            target = next((item['at'] for item in targets if item['segment']['id'] == seg_id), None)
-            actual = next((line['start'] for line in lines if line['text'] == next(
-                (item['segment']['text'] for item in targets if item['segment']['id'] == seg_id), None)), None)
+            target_item = next((item for item in targets if item['segment']['id'] == seg_id), None)
+            target = target_item['at'] if target_item else None
+            wanted = _text_key(target_item['segment'].get('text')) if target_item else None
+            actual = next((line['start'] for line in lines if _text_key(line.get('text')) == wanted), None) if wanted else None
             if target is None or actual is None:
                 continue
             delta = target - actual
@@ -992,40 +1011,105 @@ def retime_scene(project, plan, scene, out_dir, scene_json, wait_map, slots, rou
             'composition': os.path.relpath(out_dir, GOC).replace('\\', '/')}
 
 
-def compile_plan(project, plan, validate=True):
+def compile_plan(project, plan, validate=True, progress=None, log=None, cancelled=None, deadline=None):
+    """Compile with real per-segment audio, without rewriting the narration record.
+
+    The imported manifest can point every segment at the full narration file.
+    Copying that file made every caption last the whole 45.98s and inflated the
+    composition; each copy is therefore trimmed to the authoritative
+    actual_start/actual_end span before scene.py sees it.
+    """
     if validate:
         verdict = validate_plan(project, plan)
         if not verdict['ok']:
             return {'ok': False, 'errors': verdict['errors'], 'warnings': verdict['warnings']}
+    total = len(plan.get('scenes') or [])
+    segments = list((project.get('narration') or {}).get('segments') or [])
+    # Work on copies: audioRef below is a compile input, not a narration edit.
+    work = dict(project)
+    narration = dict(project['narration'])
+    work_segments = [dict(item) for item in segments]
+    narration['segments'] = work_segments
+    work['narration'] = narration
+
     os.makedirs(SCENE_AUDIO, exist_ok=True)
-    for segment in project['narration']['segments']:
+    for index, segment in enumerate(work_segments):
+        if cancelled and cancelled():
+            return {'ok': False, 'cancelled': True, 'errors': ['cancelled'], 'warnings': []}
+        if deadline and time.time() > deadline:
+            return {'ok': False, 'timeout': True, 'errors': ['compile timeout'], 'warnings': []}
         source = segment.get('audioRef')
-        if not source or not os.path.isfile(source):
+        source_abs = source if (source and os.path.isabs(source)) else os.path.join(GOC, str(source or ''))
+        if not source or not os.path.isfile(source_abs):
             return {'ok': False, 'errors': [f'{segment["id"]}: segment audio file is missing'], 'warnings': []}
-        safe_name = f'm4_{project["id"]}_{segment["id"]}{os.path.splitext(source)[1].lower()}'
-        target = os.path.join(SCENE_AUDIO, safe_name)
-        if os.path.realpath(source) != os.path.realpath(target):
-            import shutil
-            shutil.copyfile(source, target)
+        span = round(float(segment.get('end') or 0) - float(segment.get('start') or 0), 6)
+        if span <= 0.05:
+            return {'ok': False, 'errors': [f'{segment["id"]}: invalid actual segment span'], 'warnings': []}
+        safe_segment = re.sub(r'[^A-Za-z0-9_.-]', '_', str(segment['id']))
+        ext = os.path.splitext(source_abs)[1].lower() or '.mp3'
+        target = os.path.join(SCENE_AUDIO, f'm4_{project["id"]}_{safe_segment}{ext}')
+        try:
+            source_duration = float(probe_audio(source_abs).get('duration') or 0)
+        except (OSError, ValueError, TypeError):
+            source_duration = 0.0
+        if source_duration > span + 0.25:
+            if log:
+                log(f'{segment["id"]}: cắt audio thật {span:.3f}s từ actual_start/actual_end')
+            command = ['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{float(segment["start"]):.6f}',
+                       '-i', source_abs, '-t', f'{span:.6f}', '-vn', '-ac', '1', '-ar', '24000',
+                       '-c:a', 'libmp3lame', '-b:a', '64k', target]
+            done = run(command, timeout=300)
+            if done.returncode != 0 or not os.path.isfile(target):
+                return {'ok': False,
+                        'errors': [f'{segment["id"]}: cannot trim segment audio: {done.stderr.strip()[:200]}'],
+                        'warnings': []}
+        elif os.path.realpath(source_abs) != os.path.realpath(target):
+            shutil.copyfile(source_abs, target)
         segment['audioRef'] = target
+        if progress:
+            progress(min(10, round(10 * (index + 1) / max(1, len(work_segments)))),
+                     {'phase': 'audio', 'currentSegment': str(segment['id'])})
+
     compiled, errors = [], []
-    for scene in plan['scenes']:
+    for index, scene in enumerate(plan['scenes']):
+        if cancelled and cancelled():
+            return {'ok': False, 'cancelled': True, 'errors': ['cancelled'], 'warnings': [], 'scenes': compiled}
+        if deadline and time.time() > deadline:
+            return {'ok': False, 'timeout': True, 'errors': ['compile timeout'], 'warnings': [], 'scenes': compiled}
+        if log:
+            log(f'scene {scene["id"]}: bắt đầu ({index + 1}/{total})')
         ident = scene_identity(project['id'], scene['id'])
         out_dir = os.path.join(COMPOSITIONS, ident)
-        scene_json, waits, slots = make_scene_json(project, plan, scene)
-        result = retime_scene(project, plan, scene, out_dir, scene_json, waits, slots)
+        scene_json, waits, slots = make_scene_json(work, plan, scene)
+        result = retime_scene(work, plan, scene, out_dir, scene_json, waits, slots,
+                              progress=progress, log=log, cancelled=cancelled, deadline=deadline)
+        if result.get('cancelled') or result.get('timeout'):
+            return {'ok': False, 'cancelled': result.get('cancelled', False),
+                    'timeout': result.get('timeout', False), 'errors': result.get('errors', []),
+                    'warnings': [], 'scenes': compiled}
         if not result['ok']:
             errors.append(f'{scene["id"]}: ' + '; '.join(result.get('errors', [])[:3]))
             continue
+        span = round(float(scene['end']) - float(scene['start']), 6)
         compiled.append({'id': scene['id'], 'compositionId': ident, 'start': scene['start'], 'end': scene['end'],
+                         'duration': span, 'measuredDuration': (result.get('build') or {}).get('duration'),
                          **result})
         write_json(os.path.join(out_dir, 'm4-compile.json'),
                    {'projectId': project['id'], 'scene': scene, 'waits': result['waits'],
                     'history': result['history'], 'compiledAt': utc_now()})
+        if log:
+            log(f'scene {scene["id"]}: xong ({len(compiled)}/{total})')
+        if progress:
+            progress(min(85, round(10 + 75 * (index + 1) / max(1, total))),
+                     {'phase': 'scenes', 'scenesDone': len(compiled), 'currentScene': str(scene['id']),
+                      'totalScenes': total})
     if errors:
         return {'ok': False, 'errors': errors, 'warnings': [], 'scenes': compiled}
+    if progress:
+        progress(90, {'phase': 'sync'})
     return {'ok': True, 'scenes': compiled, 'warnings': [],
-            'duration': project['narration']['duration'], 'compiledAt': utc_now()}
+            'duration': work['narration']['duration'], 'compiledAt': utc_now(),
+            'compileVersion': COMPILE_VERSION}
 
 
 def audio_sync_report(project, plan, compiled):
@@ -1039,7 +1123,8 @@ def audio_sync_report(project, plan, compiled):
                     if line.get('segmentId') != segment['id'] or item['id'] != scene['id']:
                         continue
                     timings = read_json(os.path.join(COMPOSITIONS, scene['compositionId'], 'timings.json'), {}) or {}
-                    match = next((entry for entry in timings.get('lines', []) if entry['text'] == segment['text']), None)
+                    match = next((entry for entry in timings.get('lines', [])
+                                  if _text_key(entry.get('text')) == _text_key(segment.get('text'))), None)
                     if match:
                         placement = {'scene': scene['id'], 'start': float(scene['start']) + float(match['start']),
                                      'end': float(scene['start']) + float(match['end'])}
@@ -1057,12 +1142,16 @@ def audio_sync_report(project, plan, compiled):
                      'pass': abs(delta_start) <= frame + 0.005 and abs(delta_end) <= frame + 0.005})
         if not rows[-1]['pass']:
             problems.append(f'{segment["id"]}: start Δ{delta_start:.3f}s, end Δ{delta_end:.3f}s exceeds one frame')
+    source_segments = project['narration']['segments']
+    gaps = [{'after': earlier['id'],
+             'declared': round(float(later['start']) - float(earlier['end']), 6),
+             'compiled': round(row_later['compiledStart'] - row_earlier['compiledEnd'], 6)}
+            for earlier, later, row_earlier, row_later in
+            zip(source_segments, source_segments[1:], rows, rows[1:])]
     return {'status': 'PASS' if rows and not problems else 'PARTIAL', 'frameSeconds': frame,
             'rounding': ' timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ',
             'segments': rows, 'problems': problems, 'audio': project['narration']['audio'],
-            'gaps': [{'after': a['id'], 'declared': a['pauseAfter'],
-                      'compiled': round(b['start'] - a['end'], 6)}
-                     for a, b in zip(project['narration']['segments'], project['narration']['segments'][1:])]}
+            'gaps': gaps}
 
 
 def fingerprint(project, plan):
@@ -1307,7 +1396,7 @@ def validate_project_plan(ident, plan, persist=True):
     return verdict, None
 
 
-def compile_project(ident, plan=None):
+def compile_project(ident, plan=None, progress=None, log=None, cancelled=None, timeout=900):
     project = load_project(ident)
     if project is None or not project.get('narration'):
         return None, 'project not found or narration not imported'
@@ -1315,18 +1404,28 @@ def compile_project(ident, plan=None):
     plan = plan if isinstance(plan, dict) else read_json(os.path.join(dest, 'plan.json'))
     if not isinstance(plan, dict):
         return None, 'no Director Plan saved — validate a plan first'
+    if cancelled and cancelled():
+        return {'ok': False, 'cancelled': True, 'errors': ['cancelled'], 'warnings': []}, None
     verdict = validate_plan(project, plan)
     if not verdict['ok']:
         return {'ok': False, 'errors': verdict['errors'], 'warnings': verdict['warnings']}, None
     mark = fingerprint(project, plan)
+    deadline = time.time() + max(30, int(timeout))
     cached = read_json(os.path.join(dest, 'compile.json'), {}) or {}
-    if cached.get('ok') and cached.get('fingerprint') == mark and all(
-            os.path.isfile(os.path.join(COMPOSITIONS, item['compositionId'], 'timings.json'))
-            for item in cached.get('scenes') or []):
+    if (cached.get('ok') and cached.get('compileVersion') == COMPILE_VERSION
+            and cached.get('fingerprint') == mark
+            and all(os.path.isfile(os.path.join(COMPOSITIONS, item['compositionId'], 'timings.json'))
+                    for item in cached.get('scenes') or [])):
         sync = read_json(os.path.join(dest, 'sync.json'), {}) or {}
+        if log:
+            log('fingerprint unchanged — reusing the previous compile')
+        if progress:
+            progress(100, {'phase': 'done'})
         return {'ok': True, 'cached': True, 'scenes': cached.get('scenes') or [],
-                'sync': sync, 'fingerprint': mark}, None
-    result = compile_plan(project, plan)
+                'sync': sync, 'fingerprint': mark, 'compileVersion': COMPILE_VERSION}, None
+    result = compile_plan(project, plan, progress=progress, log=log, cancelled=cancelled, deadline=deadline)
+    if result.get('cancelled') or result.get('timeout'):
+        return result, None
     result['fingerprint'] = mark
     result['plan'] = plan
     result['compiledAt'] = utc_now()
@@ -1335,11 +1434,12 @@ def compile_project(ident, plan=None):
         sync = audio_sync_report(project, plan, result['scenes'])
         write_json(os.path.join(dest, 'sync.json'), sync)
         result['sync'] = sync
-        narration_file = os.path.join(dest, 'narration.json')
-        record = read_json(narration_file, {}) or {}
-        if isinstance(record.get('narration'), dict):
-            record['narration'] = project['narration']
-            write_json(narration_file, record)
+        # Write again so the persisted report also carries the measured sync.
+        write_json(os.path.join(dest, 'compile.json'), result)
+        if log:
+            log(f'compile xong {len(result["scenes"])} scene · audio sync {sync.get("status")}')
+    if progress:
+        progress(100, {'phase': 'done'})
     return result, None
 
 
@@ -1448,7 +1548,7 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
         if log:
             log('fingerprint unchanged — reusing the previous render')
         if progress:
-            progress(100)
+            progress(100, {'phase': 'done'})
         return {'ok': True, 'cached': True, 'output': cached['output'],
                 'verify': cached.get('verify'), 'fingerprint': mark,
                 'renderVersion': RENDER_VERSION}, None
@@ -1495,7 +1595,9 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
         if log:
             log(f'scene {scene["id"]} → ready ({os.path.getsize(part)} bytes)')
         if progress:
-            progress(min(85, round(10 + 75 * (index + 1) / len(scenes))))
+            progress(min(85, round(10 + 75 * (index + 1) / len(scenes))),
+                     {'phase': 'scenes', 'currentScene': str(scene['id']),
+                      'scenesDone': index + 1, 'totalScenes': len(scenes)})
     if errors:
         result = {'ok': False, 'errors': errors, 'log': os.path.relpath(log_file, GOC).replace('\\', '/'),
                   'fingerprint': mark, 'parts': [os.path.relpath(p, GOC).replace('\\', '/') for p in parts]}
@@ -1567,6 +1669,10 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
                   'fingerprint': mark, 'renderVersion': RENDER_VERSION}
         write_json(report_path, result)
         return result, None
+    if progress:
+        progress(88, {'phase': 'mux'})
+    if log:
+        log('ghép audio thật và kiểm tra MP4…')
     output_rel = f'evidence/m4-director-story.mp4' if ident == 'm4-story' else f'v2/output/{ident}-director.mp4'
     output = os.path.join(GOC, output_rel)
     os.makedirs(os.path.dirname(output), exist_ok=True)
@@ -1593,8 +1699,9 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
               'duration': round(measured, 6), 'expected': video_dur,
               'videoDuration': video.get('duration'), 'videoFrames': probed_frames,
               'fps': video.get('r_frame_rate'), 'width': video.get('width'), 'height': video.get('height'),
-              'audioCodec': audio.get('codec_name'), 'sampleRate': audio.get('sample_rate'),
-              'channels': audio.get('channels'), 'audioSha256': sha256_file(final_audio)}
+              'videoCodec': video.get('codec_name'), 'audioCodec': audio.get('codec_name'),
+              'sampleRate': audio.get('sample_rate'), 'channels': audio.get('channels'),
+              'bytes': os.path.getsize(output), 'path': output_rel, 'audioSha256': sha256_file(final_audio)}
     result = {'ok': verify['ok'], 'output': output_rel, 'outputAbs': output, 'verify': verify,
               'timeline': timeline, 'fingerprint': mark, 'renderVersion': RENDER_VERSION,
               'scenes': [{'id': s['id'], 'part': os.path.relpath(p, GOC).replace('\\', '/')}
@@ -1602,7 +1709,7 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
               'log': os.path.relpath(log_file, GOC).replace('\\', '/'), 'renderedAt': utc_now()}
     write_json(report_path, result)
     if progress:
-        progress(100)
+        progress(100, {'phase': 'done'})
     if log:
         log('render complete: ' + output_rel)
     return result, None

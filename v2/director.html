@@ -67,6 +67,17 @@
       <div id="planSummary" class="plan-summary"></div>
       <div id="verdict" style="margin-top:12px"></div>
       <div id="compileInfo" class="muted" style="margin-top:10px">Chưa compile.</div>
+      <div id="compileProgress" class="notice" hidden style="margin-top:10px">
+        <div><b id="compilePhase">Đang chuẩn bị biên dịch…</b> <span id="compileElapsed" class="muted"></span></div>
+        <div class="progress-track" style="margin-top:8px"><div id="compileFill" class="progress-fill" style="width:0%"></div></div>
+        <div id="compileDetail" class="muted" style="margin-top:6px"></div>
+        <pre id="compileLog" class="log-box" style="margin-top:8px;max-height:160px;overflow:auto" hidden></pre>
+      </div>
+      <div class="btn-row" style="margin-top:10px">
+        <button id="cancelCompile" class="btn danger small" type="button" hidden>Huỷ biên dịch</button>
+        <button id="retryCompile" class="btn small" type="button" hidden>Thử lại biên dịch</button>
+        <button id="copyCompileError" class="btn small" type="button" hidden>Sao chép lỗi</button>
+      </div>
       <div id="sceneLinks" class="btn-row" hidden style="margin-top:12px">
         <a id="timelineAfter" class="btn small" href="timeline.html">Master Timeline →</a>
         <a id="renderAfter" class="btn small" href="render.html">Render Manager →</a>
@@ -111,6 +122,7 @@ const state = {
   pid: '', name: '', project: null, narrationDoc: null, narration: null,
   flags: {}, duration: 0, segments: [], gate: null, context: null,
   fileName: '', plan: null, validation: null, compile: null, detail: null, loading: false,
+  compileBusy: false, compileJobId: '', compileJob: null, compilePoll: 0, compileClock: 0,
 };
 window.__directorState = state;
 
@@ -119,7 +131,11 @@ function ready(extra = {}) {
     page: 'director', project: state.pid || null, projectName: state.name || null,
     narrationReady: !!(state.gate && state.gate.ready), duration: state.duration,
     tracks: TRACKS.length, hasPlan: !!state.plan, validationOk: !!(state.validation && state.validation.ok),
-    compiled: !!(state.compile && state.compile.ok), ...extra,
+    compiled: !!(state.compile && state.compile.ok),
+    compileJob: state.compileJob ? state.compileJob.status : null,
+    compileProgress: state.compileJob ? Number(state.compileJob.progress || 0) : null,
+    compileScene: state.compileJob ? (state.compileJob.currentScene || null) : null,
+    ...extra,
   };
   return window.__m5Ready;
 }
@@ -128,10 +144,18 @@ const pill = (text, kind = '') => `<span class="status-pill ${kind}">${esc(text)
 const flagPill = (name, value) => pill(`${name}: ${value ? 'CÓ' : 'THIẾU'}`, value ? 'good' : 'bad');
 
 function setActions(disabled) {
-  $('contextBtn').disabled = disabled;
-  $('importBtn').disabled = disabled;
-  $('validateBtn').disabled = disabled || !state.plan;
-  $('compileBtn').disabled = disabled || !state.plan || !(state.validation && state.validation.ok);
+  const locked = !!disabled || state.compileBusy;
+  $('contextBtn').disabled = locked;
+  $('importBtn').disabled = locked;
+  $('validateBtn').disabled = locked || !state.plan;
+  $('compileBtn').disabled = locked || !state.plan || !(state.validation && state.validation.ok);
+}
+
+function setCompileBusy(busy) {
+  state.compileBusy = !!busy;
+  setActions(!(state.gate && state.gate.ready));
+  $('cancelCompile').hidden = !state.compileBusy;
+  $('cancelCompile').disabled = !state.compileJobId || !!(state.compileJob && state.compileJob.cancelRequested);
 }
 
 function renderGate() {
@@ -219,7 +243,8 @@ function renderCompile() {
     return;
   }
   const scenes = Array.isArray(result.scenes) ? result.scenes : [];
-  $('compileInfo').innerHTML = `Đã compile <b>${scenes.length} scene</b>` +
+  $('compileInfo').innerHTML = pill('COMPILE OK', 'good') + ` · đã compile <b>${scenes.length} scene</b>` +
+    (result.duration ? ` · ${clock(result.duration)}` : '') +
     (result.fingerprint ? ` · fingerprint ${esc(String(result.fingerprint).slice(0, 16))}` : '');
   $('sceneLinks').hidden = false;
   $('timelineAfter').href = projectLink('timeline.html', state.pid);
@@ -270,11 +295,156 @@ function renderTech() {
   $('techInfo').innerHTML = bits.map((x) => `<div>${x}</div>`).join('');
 }
 
+function formatElapsed(seconds) {
+  const total = Math.max(0, Math.round(Number(seconds || 0)));
+  const minutes = Math.floor(total / 60);
+  return String(minutes).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+}
+function stopCompilePoll() {
+  if (state.compilePoll) clearInterval(state.compilePoll);
+  state.compilePoll = 0;
+}
+function stopCompileTimers() {
+  stopCompilePoll();
+  if (state.compileClock) clearInterval(state.compileClock);
+  state.compileClock = 0;
+}
+function updateCompileElapsed(job) {
+  if (!job || !job.startedAt) { $('compileElapsed').textContent = ''; return; }
+  const end = Number(job.finishedAt || 0) || Date.now() / 1000;
+  $('compileElapsed').textContent = '· đã chạy ' + formatElapsed(end - Number(job.startedAt));
+}
+
+function renderCompileJob(job) {
+  state.compileJob = job || null;
+  state.compileJobId = (job && job.id) || state.compileJobId;
+  const status = String((job && job.status) || 'idle');
+  const active = status === 'queued' || status === 'running';
+  const failed = ['error', 'cancelled', 'timeout'].includes(status);
+  setCompileBusy(active);
+  $('compileProgress').hidden = !job;
+  if (!job) { $('compileLog').hidden = true; return; }
+  updateCompileElapsed(job);
+  if (active && !state.compileClock) {
+    state.compileClock = setInterval(() => updateCompileElapsed(state.compileJob), 1000);
+  } else if (!active && state.compileClock) {
+    clearInterval(state.compileClock); state.compileClock = 0;
+  }
+  const progress = Math.max(0, Math.min(100, Number(job.progress || 0)));
+  $('compileFill').style.width = progress + '%';
+  const phase = String(job.phase || '');
+  let heading;
+  if (status === 'done') heading = 'COMPILE OK';
+  else if (status === 'error') heading = 'COMPILE LỖI';
+  else if (status === 'cancelled') heading = 'COMPILE ĐÃ HUỶ';
+  else if (status === 'timeout') heading = 'COMPILE QUÁ THỜI GIAN';
+  else if (phase === 'audio') heading = 'Đang chuẩn bị audio từng đoạn…';
+  else if (phase === 'sync') heading = 'Đang kiểm tra đồng bộ audio…';
+  else if (phase === 'scenes') heading = 'Đang biên dịch phân cảnh…';
+  else heading = 'Đang khởi tạo biên dịch…';
+  $('compilePhase').textContent = heading;
+  const scene = job.currentScene || job.currentSegment || '';
+  const done = Number(job.scenesDone || 0);
+  const total = Number(job.totalScenes || 0);
+  const bits = [];
+  if (scene) bits.push('Đang xử lý: ' + scene);
+  if (total) bits.push('scene hoàn thành ' + done + '/' + total);
+  if (job.cancelRequested && active) bits.push('đang huỷ an toàn…');
+  $('compileDetail').textContent = bits.join(' · ');
+  const tail = Array.isArray(job.logTail) ? job.logTail.join('\n') : '';
+  $('compileLog').textContent = tail;
+  $('compileLog').hidden = !tail;
+  $('cancelCompile').hidden = !active;
+  $('cancelCompile').disabled = !active || !job.id || !!job.cancelRequested;
+  $('retryCompile').hidden = !failed || !state.plan || !(state.validation && state.validation.ok);
+  $('copyCompileError').hidden = !(status === 'error' || status === 'timeout');
+  const result = job.result || {};
+  if (status === 'done') {
+    const count = Number(result.sceneCount || 0);
+    const duration = result.duration ? ' · ' + clock(result.duration) : '';
+    const fingerprint = result.fingerprint ? ' · fingerprint ' + esc(String(result.fingerprint).slice(0, 16)) : '';
+    $('compileInfo').innerHTML = pill('COMPILE OK', 'good') + ` · ${count} scene` + esc(duration) + fingerprint;
+  } else if (failed) {
+    const detail = job.error || 'xem log kỹ thuật';
+    $('compileInfo').innerHTML = pill(heading, 'bad') +
+      '<div style="margin-top:6px">' + esc(String(detail)) + '</div>' +
+      '<details class="tech" style="margin-top:6px"><summary>Chi tiết kỹ thuật</summary>' +
+      '<pre class="log-box" style="margin-top:6px">' + esc(tail || String(detail)) + '</pre></details>';
+  } else {
+    $('compileInfo').innerHTML = pill('ĐANG BIÊN DỊCH') + ' · ' + esc(heading);
+  }
+  // Keep the public readiness signal in sync with the UI immediately: a resumed
+  // terminal job must never look "done" after the user has queued a new compile.
+  ready({ compileJob: status, compileProgress: progress });
+}
+
+async function pollCompileJob(id) {
+  stopCompilePoll();
+  state.compileJobId = id;
+  const tick = async () => {
+    try {
+      const job = await api('/director/compile/' + encodeURIComponent(id));
+      renderCompileJob(job);
+      ready({ compileJob: job.status, compileProgress: Number(job.progress || 0),
+              compileScene: job.currentScene || null });
+      if (['queued', 'running'].includes(job.status)) return;
+      stopCompileTimers();
+      if (job.status === 'done') {
+        await loadDirectorDetail();
+        renderCompile();
+        renderTech();
+        note('Đã compile ' + Number((job.result || {}).sceneCount || 0) + ' scene. Có thể mở Master Preview hoặc Render.');
+      } else {
+        note(String(job.error || (job.status === 'cancelled' ? 'Đã huỷ biên dịch an toàn.' : 'Biên dịch thất bại.')), 'err');
+      }
+      ready({ compiled: job.status === 'done', compileStatus: job.status });
+    } catch (error) {
+      stopCompileTimers();
+      setCompileBusy(false);
+      note('Không đọc được trạng thái compile: ' + esc(error.message), 'err');
+      ready({ error: error.message });
+    }
+  };
+  state.compilePoll = setInterval(tick, 900);
+  await tick();
+}
+
+async function cancelCompile() {
+  if (!state.compileJobId) return;
+  try {
+    await api('/director/compile/' + encodeURIComponent(state.compileJobId) + '/cancel',
+              { method: 'POST', body: '{}' });
+    const job = state.compileJob || { id: state.compileJobId, status: 'running', logTail: [] };
+    job.cancelRequested = true;
+    renderCompileJob(job);
+    note('Đã gửi yêu cầu huỷ; pipeline sẽ dừng an toàn sau phân cảnh hiện tại.');
+    ready({ compileCancelRequested: true });
+  } catch (error) { note('Huỷ compile thất bại: ' + esc(error.message), 'err'); }
+}
+
+async function copyCompileError() {
+  const text = [($('compileInfo') || {}).innerText, ($('compileLog') || {}).textContent]
+    .filter(Boolean).join('\n') || 'Không có chi tiết lỗi.';
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+    else throw new Error('clipboard unavailable');
+    note('Đã sao chép lỗi compile.');
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text; document.body.appendChild(area); area.select();
+    try { document.execCommand('copy'); note('Đã sao chép lỗi compile.'); }
+    catch { note('Không sao chép được; hãy chọn chi tiết kỹ thuật và copy thủ công.', 'warn'); }
+    area.remove();
+  }
+}
+
 async function loadDirectorDetail() {
   try { state.detail = await api('/director/project/m5_' + encodeURIComponent(state.pid)); }
   catch { state.detail = null; return; }
   const detail = state.detail;
   if (detail.context && !state.context) state.context = { contextFile: detail.context && detail.contextFile };
+  // Restore the previously validated plan so Retry and active-job resume stay usable.
+  if (detail.plan && !state.plan) { state.plan = detail.plan; state.fileName = state.fileName || 'plan.json'; }
   if (detail.validation && detail.validation.verdict) state.validation = detail.validation.verdict;
   if (detail.compile) state.compile = detail.compile;
 }
@@ -334,6 +504,7 @@ async function load(pid, force = false) {
     note('');
     status(`${state.name} · ${project.status || '—'}`);
     ready({ status: project.status || '—' });
+    await resumeCompileJob();
   } catch (error) {
     note('Không tải được dự án: ' + esc(error.message), 'err');
     status('Lỗi Director Studio', true);
@@ -426,18 +597,56 @@ async function validatePlan() {
   } catch (error) { renderVerdict({ ok: false, errors: [error.message], warnings: [] }); note('Validate lỗi: ' + esc(error.message), 'err'); }
 }
 
+async function submitCompileJob() {
+  const response = await fetch('/api/v2/director/project/m5_' + encodeURIComponent(state.pid) + '/compile-job', {
+    method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify(state.plan),
+  });
+  const text = await response.text();
+  let body;
+  try { body = JSON.parse(text); } catch { body = { error: text.slice(0, 300) }; }
+  if (!response.ok && body && body.error) throw new Error(body.error);
+  if (!body || body.status !== 'accepted' || !body.job) {
+    throw new Error(body && body.error ? body.error : 'Máy chủ không nhận job biên dịch');
+  }
+  return body.job;
+}
+
 async function compilePlan() {
   if (!state.plan || !state.validation || !state.validation.ok) return note('Chỉ compile sau khi validate đạt.', 'warn');
+  if (state.compileBusy) return;
+  stopCompileTimers();
+  renderCompileJob({ status: 'queued', phase: 'starting', progress: 0, logTail: [],
+                     totalScenes: (state.plan.scenes || []).length, startedAt: Date.now() / 1000 });
+  note('Đang gửi yêu cầu biên dịch scenes…');
   try {
-    const result = await directorAction('compile', state.plan);
-    state.compile = result;
-    renderVerdict(result && result.ok ? state.validation : (result || { ok: false, errors: [], warnings: [] }));
-    renderCompile();
-    renderTech();
-    ready({ compiled: !!(result && result.ok), sceneCount: result && Array.isArray(result.scenes) ? result.scenes.length : 0 });
-    if (!(result && result.ok)) note('Compile chưa đạt: ' + esc(String((result && result.errors || []).join('; ') || 'xem chi tiết')), 'err');
-    else note('Đã compile ' + (result.scenes || []).length + ' scene.');
-  } catch (error) { note('Compile lỗi: ' + esc(error.message), 'err'); ready({ error: error.message }); }
+    const jobId = await submitCompileJob();
+    note('Đã xếp hàng biên dịch · job ' + jobId + '. Đang theo dõi tiến độ thật…');
+    ready({ compileJobId: jobId, compileSubmitted: true });
+    await pollCompileJob(jobId);
+  } catch (error) {
+    stopCompileTimers();
+    setCompileBusy(false);
+    renderCompileJob({ status: 'error', error: error.message, logTail: [],
+                       totalScenes: (state.plan.scenes || []).length });
+    note('Compile lỗi: ' + esc(error.message), 'err');
+    ready({ error: error.message, compileStatus: 'error' });
+  }
+}
+
+async function resumeCompileJob() {
+  if (state.compilePoll) return;
+  try {
+    const active = await api('/director/project/m5_' + encodeURIComponent(state.pid) + '/compile-job');
+    const job = active && active.job;
+    if (!job) return;
+    if (['queued', 'running'].includes(job.status)) {
+      note('Tiếp tục theo dõi biên dịch đang chạy · job ' + job.id + '…');
+      await pollCompileJob(job.id);
+    } else {
+      renderCompileJob(job);
+    }
+  } catch { /* Job API is additive; an older server simply has no jobs. */ }
 }
 
 $('project').addEventListener('change', () => load($('project').value));
@@ -446,6 +655,9 @@ $('contextBtn').addEventListener('click', exportContext);
 $('importBtn').addEventListener('click', importPlan);
 $('validateBtn').addEventListener('click', validatePlan);
 $('compileBtn').addEventListener('click', compilePlan);
+$('cancelCompile').addEventListener('click', cancelCompile);
+$('retryCompile').addEventListener('click', compilePlan);
+$('copyCompileError').addEventListener('click', copyCompileError);
 
 try {
   await bindProject($('project'), (pid) => load(pid));
