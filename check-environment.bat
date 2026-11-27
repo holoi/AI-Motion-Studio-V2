@@ -15,6 +15,6 @@ where curl >nul 2>&1 && (curl --version | findstr /b "curl") || echo curl: MISSI
 
 if defined CHROME if exist "%CHROME%" (echo chrome: %CHROME%) else echo chrome: MISSING
 python -c "import sys,PIL; print('venv python:', sys.executable); print('Pillow:', PIL.__version__)" 2>nul || echo Pillow: MISSING
-echo npx hyperframes: checking cached CLI...
-call npx.cmd --yes hyperframes@0.9.52 --version
+echo === Voice module, models and offline render preflight ===
+python "%V2_ROOT%\tools\m5_preflight.py" --full
 exit /b %ERRORLEVEL%
