@@ -1,0 +1,182 @@
+{
+  "projectId": "m4-story",
+  "scene": {
+    "id": "s1",
+    "start": 0.0,
+    "end": 17.471,
+    "background": "yard",
+    "seed": 41,
+    "characters": [
+      {
+        "instance": "a",
+        "assetId": "boy",
+        "x": 520,
+        "height": 740,
+        "faces": "b"
+      },
+      {
+        "instance": "b",
+        "assetId": "mother",
+        "x": 1320,
+        "height": 760,
+        "faces": "a",
+        "holds": {
+          "R": "cup"
+        }
+      }
+    ],
+    "dialogueSegments": [
+      {
+        "segmentId": "seg_0",
+        "character": "a",
+        "talking": true
+      },
+      {
+        "segmentId": "seg_1",
+        "character": "b",
+        "talking": true
+      },
+      {
+        "segmentId": "seg_2",
+        "character": "a",
+        "talking": true
+      }
+    ],
+    "actions": [
+      {
+        "id": "a-walk-1",
+        "at": 5.555,
+        "character": "a",
+        "action": "walk",
+        "duration": 1.38
+      },
+      {
+        "id": "b-drink-1",
+        "at": 10.236,
+        "character": "b",
+        "action": "drink",
+        "duration": 1.38
+      }
+    ],
+    "expressions": [
+      {
+        "at": 0.0,
+        "character": "a",
+        "expression": "happy"
+      },
+      {
+        "at": 5.555,
+        "character": "b",
+        "expression": "thinking"
+      },
+      {
+        "at": 10.236,
+        "character": "a",
+        "expression": "worried"
+      }
+    ],
+    "props": [],
+    "cameraTracks": [
+      {
+        "at": 0.0,
+        "shot": "wide"
+      },
+      {
+        "at": 5.555,
+        "shot": "chest"
+      },
+      {
+        "at": 10.236,
+        "shot": "full"
+      }
+    ],
+    "transitions": []
+  },
+  "waits": {
+    "w0": 0.025,
+    "w1": 0.021
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "duration": 20.5,
+      "lines": [
+        {
+          "start": 0,
+          "end": 5.430000000000001,
+          "text": "Ngày bé, chúng ta luôn mong lớn thật nhanh, được rời xa quê hương, tự do sống cuộc đời mình muốn."
+        },
+        {
+          "start": 5.65,
+          "end": 10.21,
+          "text": "Nhưng khi trưởng thành, giữa thành phố đông đúc, đôi khi lại thấy cô đơn đến lạ."
+        },
+        {
+          "start": 10.43,
+          "end": 17.67,
+          "text": "Có những tối tan làm mệt mỏi, chỉ muốn gọi về nhà, nhưng lại sợ nghe mẹ hỏi: \"Con ăn cơm chưa? Có mệt lắm không?\""
+        }
+      ],
+      "adjusted": [
+        {
+          "wait": "w0",
+          "delta": -0.095
+        },
+        {
+          "wait": "w1",
+          "delta": -0.194
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "duration": 20.3,
+      "lines": [
+        {
+          "start": 0,
+          "end": 5.430000000000001,
+          "text": "Ngày bé, chúng ta luôn mong lớn thật nhanh, được rời xa quê hương, tự do sống cuộc đời mình muốn."
+        },
+        {
+          "start": 5.555,
+          "end": 10.115,
+          "text": "Nhưng khi trưởng thành, giữa thành phố đông đúc, đôi khi lại thấy cô đơn đến lạ."
+        },
+        {
+          "start": 10.215,
+          "end": 17.455,
+          "text": "Có những tối tan làm mệt mỏi, chỉ muốn gọi về nhà, nhưng lại sợ nghe mẹ hỏi: \"Con ăn cơm chưa? Có mệt lắm không?\""
+        }
+      ],
+      "adjusted": [
+        {
+          "wait": "w1",
+          "delta": 0.021
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "duration": 20.4,
+      "lines": [
+        {
+          "start": 0,
+          "end": 5.430000000000001,
+          "text": "Ngày bé, chúng ta luôn mong lớn thật nhanh, được rời xa quê hương, tự do sống cuộc đời mình muốn."
+        },
+        {
+          "start": 5.555,
+          "end": 10.115,
+          "text": "Nhưng khi trưởng thành, giữa thành phố đông đúc, đôi khi lại thấy cô đơn đến lạ."
+        },
+        {
+          "start": 10.236,
+          "end": 17.476,
+          "text": "Có những tối tan làm mệt mỏi, chỉ muốn gọi về nhà, nhưng lại sợ nghe mẹ hỏi: \"Con ăn cơm chưa? Có mệt lắm không?\""
+        }
+      ],
+      "adjusted": []
+    }
+  ],
+  "compiledAt": "2026-11-27T04:36:28+00:00"
+}

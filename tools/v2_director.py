@@ -1,0 +1,1566 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Milestone 4 — Director Studio data layer (adapter on the M3.1 compiler).
+
+This module never edits the character runtime, HyperFrames, or TaoGiongDoc.
+It normalises an imported narration, exports AI context, validates a Director
+Plan, and compiles that plan into ordinary V2 Scene JSONs.  Absolute times are
+kept by inserting `idle` waits into the script and re-timing them against the
+composition's own `timings.json` after each compile.
+
+    python tools/v2_director.py prototype --task <TaoGiongDoc task dir>
+"""
+
+import argparse, base64, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
+from datetime import datetime, timezone
+
+GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOOLS = os.path.join(GOC, 'tools')
+if TOOLS not in sys.path:
+    sys.path.insert(0, TOOLS)
+
+SCHEMA_VERSION = 'm4-director/1'
+CONTEXT_VERSION = 'm4-context/1'
+ADAPTER_VERSION = 'm4-adapter/2'
+RENDER_VERSION = 'm4-render/2'
+PROJECT_ID_RE = re.compile(r'^[a-z][a-z0-9_-]{0,47}$')
+SCENE_ID_RE = re.compile(r'^[a-z][a-z0-9_-]{0,47}$')
+SEGMENT_ID_RE = re.compile(r'^[A-Za-z0-9_.:-]{1,64}$')
+FRAME = 1.0 / 30.0
+
+DIRECTOR_ROOT = os.path.join(GOC, 'v2', 'data', 'director')
+PROJECTS = os.path.join(DIRECTOR_ROOT, 'projects')
+COMPOSITIONS = os.path.join(GOC, 'v2', 'scenes')
+SCENE_AUDIO = os.path.join(COMPOSITIONS, 'audio')
+OUTPUT = os.path.join(GOC, 'v2', 'output')
+
+CATALOG_FILE = os.path.join(GOC, 'v2', 'data', 'catalog.json')
+LIBRARY_FILE = os.path.join(GOC, 'v2', 'data', 'scene-library.json')
+BACKGROUNDS_FILE = os.path.join(GOC, 'v2', 'data', 'backgrounds', 'index.json')
+CHARACTERS = os.path.join(GOC, 'v2', 'data', 'characters')
+
+# Runtime checks recorded in M3.1.  These are technical checks only; visual
+# review remains PARTIAL for the interaction-heavy actions.
+VERIFIED_ACTIONS = {
+    'walk': 'M3.1 runtime proof: walk seat=0',
+    'sitDown': 'M3.1 runtime proof: seat≈1',
+    'standUp': 'M3.1 runtime proof: seat≈0',
+    'showItem': 'M3.1 runtime proof: itemR=1, opacity=1',
+    'drink': 'M3.1 runtime proof: itemR=1, opacity=1',
+}
+UNVERIFIED_INTERACTIONS = {'sitDown', 'standUp', 'showItem', 'drink'}
+SUPPORTED_TRANSITIONS = {'cut'}
+
+FORBIDDEN_CODE = re.compile(
+    r'(<\s*script|javascript\s*:|on(?:error|load|click|mouseover)\s*=|'
+    r'\beval\s*\(|\bnew\s+Function\s*\(|__proto__|\bconstructor\s*\[)', re.I)
+FORBIDDEN_PATH = re.compile(r'(^|/)\.\.($|/)|^[A-Za-z]:[\\/]|^\\\\|^/')
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat(timespec='seconds')
+
+
+def read_json(path, default=None):
+    try:
+        with open(path, encoding='utf-8') as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(path, value):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8', newline='\n') as handle:
+        json.dump(value, handle, ensure_ascii=False, indent=2)
+        handle.write('\n')
+    os.replace(tmp, path)
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def sha256_text(text):
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+
+def run(cmd, timeout=120):
+    done = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8',
+                          errors='replace', timeout=timeout)
+    return done
+
+
+def load_catalogs():
+    return {
+        'catalog': read_json(CATALOG_FILE, {}) or {},
+        'library': read_json(LIBRARY_FILE, {}) or {},
+        'backgrounds': read_json(BACKGROUNDS_FILE, {}) or {},
+    }
+
+
+def catalog_hash():
+    digest = hashlib.sha256()
+    for path in (CATALOG_FILE, LIBRARY_FILE, BACKGROUNDS_FILE):
+        digest.update(os.path.basename(path).encode('ascii'))
+        digest.update(sha256_file(path).encode('ascii'))
+    return digest.hexdigest()
+
+
+def runtime_snapshot():
+    return {
+        'characterBuild': '0.81.0',
+        'upstream': 'f7f3512ea5a5b0d2e69469c90ca387e684803a1d',
+        'hyperframes': '0.9.52',
+        'gsap': '3.15.1',
+        'm31Implementation': '5fd934584f25f319f1a78efb3d3128f4dffdd9b4',
+        'm31Docs': 'b4bfbb388be632182655421fbce3ea21b3c4c24b',
+    }
+
+
+# ── Narration import ───────────────────────────────────────────────────────
+
+def parse_srt(text):
+    cues, blocks = [], re.split(r'\r?\n\r?\n+', (text or '').strip())
+    stamp = re.compile(r'(\d{2}):(\d{2}):(\d{2}),(\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2}),(\d{3})')
+    for block in blocks:
+        lines = [line for line in block.splitlines() if line.strip()]
+        if len(lines) < 2:
+            continue
+        found = stamp.search(lines[1])
+        if not found:
+            continue
+        h1, m1, s1, ms1, h2, m2, s2, ms2 = [int(v) for v in found.groups()]
+        cues.append({
+            'index': int(lines[0]) if lines[0].strip().isdigit() else len(cues) + 1,
+            'start': round(h1 * 3600 + m1 * 60 + s1 + ms1 / 1000, 6),
+            'end': round(h2 * 3600 + m2 * 60 + s2 + ms2 / 1000, 6),
+            'text': '\n'.join(lines[2:]).strip(),
+        })
+    return cues
+
+
+def probe_audio(path):
+    """ffprobe + full decode check.  Never modifies the source file."""
+    if not os.path.isfile(path):
+        raise ValueError(f'audio file not found: {path}')
+    done = run(['ffprobe', '-v', 'error', '-show_format', '-show_streams', '-of', 'json', path])
+    if done.returncode != 0:
+        raise ValueError('ffprobe failed: ' + (done.stderr or done.stdout).strip()[:400])
+    data = json.loads(done.stdout)
+    audio = next((s for s in data.get('streams', []) if s.get('codec_type') == 'audio'), None)
+    if not audio:
+        raise ValueError('no audio stream in ' + os.path.basename(path))
+    duration = float(data.get('format', {}).get('duration') or audio.get('duration') or 0)
+    if not 0.05 < duration < 900:
+        raise ValueError(f'audio duration out of range: {duration}')
+    decode = run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'null', '-'], timeout=300)
+    if decode.returncode != 0 or decode.stderr.strip():
+        raise ValueError('audio decode failed: ' + decode.stderr.strip()[:400])
+    return {
+        'duration': round(duration, 6),
+        'codec': audio.get('codec_name'),
+        'sampleRate': int(audio.get('sample_rate') or 0),
+        'channels': int(audio.get('channels') or 0),
+        'bitRate': int((audio.get('bit_rate') or data.get('format', {}).get('bit_rate') or 0)),
+        'format': data.get('format', {}).get('format_name'),
+        'size': os.path.getsize(path),
+        'sha256': sha256_file(path),
+        'integrity': 'PASS (ffprobe + full decode)',
+    }
+
+
+def normalise_manifest(manifest, audio_probe, srt_text='', segment_audio=None):
+    """Build the internal Narration Timeline from real TaoGiongDoc data."""
+    if not isinstance(manifest, dict):
+        raise ValueError('timeline must be a JSON object')
+    chunks = manifest.get('chunks')
+    if not isinstance(chunks, list) or not chunks:
+        raise ValueError('timeline.chunks must be a non-empty array')
+    cues = parse_srt(srt_text)
+    segments, problems = [], []
+    for position, chunk in enumerate(chunks):
+        if not isinstance(chunk, dict):
+            raise ValueError(f'chunks[{position}] must be an object')
+        start, end = chunk.get('actual_start'), chunk.get('actual_end')
+        if not isinstance(start, (int, float)) or not isinstance(end, (int, float)) or end <= start:
+            problems.append(f'chunks[{position}] has no exact actual_start/actual_end — import the real manifest')
+            continue
+        source = str(chunk.get('audio_path') or '').replace('\\', '/').split('/')[-1]
+        audio = (segment_audio or {}).get(str(chunk.get('index', position))) or (segment_audio or {}).get(source)
+        segments.append({
+            'id': 'seg_' + str(chunk.get('index', position)),
+            'index': int(chunk.get('index', position)),
+            'text': str(chunk.get('text') or '').strip(),
+            'start': round(float(start), 6),
+            'end': round(float(end), 6),
+            'duration': round(float(end) - float(start), 6),
+            'pauseAfter': round(float(chunk.get('pause_after') or 0), 6),
+            'audioName': source,
+            'audioRef': audio or '',
+            'estimatedStart': chunk.get('estimated_start'),
+            'estimatedEnd': chunk.get('estimated_end'),
+        })
+    if problems:
+        raise ValueError('; '.join(problems[:8]))
+    segments.sort(key=lambda item: item['start'])
+    if segments[0]['start'] < -0.001:
+        raise ValueError('first segment start must not be negative')
+    last = segments[-1]['end']
+    tail_padding = round(audio_probe['duration'] - last, 6)
+    if tail_padding < -0.12 or tail_padding > 1.5:
+        raise ValueError(f'last segment end {last:.3f}s does not match audio duration {audio_probe["duration"]:.3f}s')
+    for gap, (left, right) in enumerate(zip(segments, segments[1:])):
+        measured = round(right['start'] - left['end'], 6)
+        declared = round(left['pauseAfter'], 6)
+        if abs(measured - declared) > 0.06:
+            raise ValueError(f'gap after {left["id"]}: manifest says {declared}s but timestamps give {measured}s')
+    if cues:
+        if len(cues) != len(segments):
+            raise ValueError(f'SRT has {len(cues)} cues but the timeline has {len(segments)} segments')
+        for cue, segment in zip(cues, segments):
+            if abs(cue['start'] - segment['start']) > 0.06 or abs(cue['end'] - segment['end']) > 0.06:
+                raise ValueError(f'SRT cue {cue["index"]} does not match {segment["id"]} timestamp')
+    return {
+        'source': 'TaoGiongDoc tts_task_manifest.json (actual_start / actual_end)',
+        'audio': audio_probe,
+        'duration': round(audio_probe['duration'], 6),
+        'segments': segments,
+        'subtitleCues': cues,
+        'gapCount': sum(1 for item in segments if item['pauseAfter'] > 0.001),
+        'tailPadding': tail_padding,
+    }
+
+
+def narration_from_task_dir(task_dir):
+    """Read-only helper for the M4A prototype — never writes to TaoGiongDoc."""
+    task_dir = os.path.abspath(task_dir)
+    manifest = read_json(os.path.join(task_dir, 'tts_task_manifest.json'))
+    srt_path = os.path.join(task_dir, 'final.srt')
+    srt = open(srt_path, encoding='utf-8').read() if os.path.isfile(srt_path) else ''
+    audio = probe_audio(os.path.join(task_dir, 'final.mp3'))
+    segment_audio = {}
+    for chunk in manifest['chunks']:
+        name = str(chunk.get('audio_path') or '').split('/')[-1]
+        path = os.path.join(task_dir, name)
+        if os.path.isfile(path):
+            segment_audio[str(chunk['index'])] = path
+            segment_audio[name] = path
+    narration = normalise_manifest(manifest, audio, srt, segment_audio)
+    narration['taskId'] = os.path.basename(task_dir)
+    narration['originalText'] = manifest.get('text', '')
+    return narration
+
+
+# ── AI Context export ──────────────────────────────────────────────────────
+
+def known_people():
+    data = load_catalogs()
+    ids = {item['id'] for item in data['catalog'].get('people', [])}
+    for path in sorted(os.listdir(CHARACTERS)) if os.path.isdir(CHARACTERS) else []:
+        if path.endswith('.json') and not path.startswith('.'):
+            record = read_json(os.path.join(CHARACTERS, path), {}) or {}
+            if record.get('id'):
+                ids.add(record['id'])
+    return sorted(ids)
+
+
+def context_for(project):
+    data = load_catalogs()
+    library, catalog = data['library'], data['catalog']
+    narration = project.get('narration') or {}
+    actions = []
+    for item in library.get('actions', []):
+        ident = item.get('id')
+        verified = ident in VERIFIED_ACTIONS
+        actions.append({
+            'id': ident,
+            'runtimeAction': item.get('action'),
+            'kind': item.get('kind'),
+            'group': item.get('group'),
+            'nameVi': item.get('name') or item.get('group') or ident,
+            'description': ' / '.join(str(step) for step in item.get('steps') or []),
+            'defaultDuration': item.get('durationHint'),
+            'loop': False,
+            'stance': item.get('stance'),
+            'prop': item.get('prop'),
+            'reviewStatus': item.get('reviewStatus'),
+            'productionReady': verified,
+            'verification': VERIFIED_ACTIONS.get(ident, 'catalog only — not visually accepted'),
+            'visualWarning': ident in UNVERIFIED_INTERACTIONS,
+        })
+    people = [{'id': ident, 'name': ident, 'reviewStatus': 'catalog', 'source': 'V2 catalog'}
+              for ident in known_people()]
+    for path in sorted(os.listdir(CHARACTERS)) if os.path.isdir(CHARACTERS) else []:
+        if not path.endswith('.json'):
+            continue
+        record = read_json(os.path.join(CHARACTERS, path), {}) or {}
+        if not record.get('id'):
+            continue
+        entry = next((p for p in people if p['id'] == record['id']), None)
+        if entry:
+            entry.update({'name': record.get('name') or record['id'], 'group': record.get('group'),
+                          'reviewStatus': record.get('reviewStatus'),
+                          'source': 'user-created in Character Builder',
+                          'appearance': record.get('definition'), 'snapshot': record.get('config')})
+    backgrounds = [{'id': item['id'], 'name': item.get('name'), 'group': item.get('group'),
+                    'width': item.get('width'), 'height': item.get('height'),
+                    'aspectRatio': item.get('aspectRatio'),
+                    'verticalImage': item.get('verticalImage'),
+                    'safeArea': item.get('safeArea'), 'verticalSafeArea': item.get('verticalSafeArea'),
+                    'reviewStatus': item.get('reviewStatus')}
+                   for item in data['backgrounds'].get('items', [])]
+    return {
+        'contextVersion': CONTEXT_VERSION,
+        'generatedAt': utc_now(),
+        'project': {
+            'id': project.get('id'), 'name': project.get('name'),
+            'orientation': project.get('orientation'), 'resolution': project.get('resolution'),
+            'fps': project.get('fps'),
+            'narrationDuration': narration.get('duration'),
+            'catalogHash': catalog_hash(), 'catalogVersion': catalog.get('runtimeVersion'),
+            'directorSchemaVersion': SCHEMA_VERSION, 'runtime': runtime_snapshot(),
+        },
+        'narration': {
+            'text': narration.get('originalText') or ' '.join(s['text'] for s in narration.get('segments', [])),
+            'duration': narration.get('duration'),
+            'audio': {k: v for k, v in (narration.get('audio') or {}).items() if k != 'sha256'},
+            'audioSha256': (narration.get('audio') or {}).get('sha256'),
+            'segments': narration.get('segments', []),
+            'gaps': narration.get('gapCount', 0),
+            'subtitleCues': narration.get('subtitleCues', []),
+        },
+        'characters': {
+            'count': len(people), 'items': people,
+            'snapshots': project.get('snapshots') or {},
+            'note': 'Giữ nguyên characterId + snapshot của một nhân vật xuyên các scene.',
+        },
+        'actions': {
+            'count': len(actions), 'items': actions,
+            'note': f'{len(library.get("combos", []))} combo / alias / variant được liệt kê riêng; '
+                    f'không quảng bá {len(actions)} mục thành {len(actions)} chuyển động độc lập.',
+            'combos': library.get('combos', []),
+        },
+        'expressions': library.get('expressions', []),
+        'backgrounds': backgrounds,
+        'props': library.get('props', []) + library.get('heldProps', []),
+        'cameras': library.get('camera', {}),
+        'transitions': [{'id': 'cut', 'productionReady': True},
+                        {'id': 'fade', 'productionReady': False, 'reason': 'không có transition fade trong runtime 2D'}],
+        'constraints': {
+            'noArbitraryCode': True, 'noPerVideoCoding': True, 'absoluteTimestamps': True,
+            'audioStretch': False, 'autoSilence': False, 'talkingRequiresPlan': True,
+        },
+    }
+
+
+def instructions_for(context):
+    project = context['project']
+    lines = [
+        '# AI Director Instructions — Milestone 4',
+        '',
+        f"Schema: `{SCHEMA_VERSION}` · Project: `{project['id']}` · {project['orientation']} "
+        f"{project['resolution']['width']}×{project['resolution']['height']} @ {project['fps']} FPS.",
+        f"Catalog hash: `{project['catalogHash']}`. Narration duration: `{project['narrationDuration']}s`.",
+        '',
+        'Bạn là đạo diễn. Trả về **một JSON object duy nhất**, không markdown, không HTML, không CSS, không JS.',
+        'Chỉ dùng ID có trong `ai-director-context.json`. Không bịa action ID, character ID hay background ID.',
+        '',
+        '## Cấu trúc tối thiểu',
+        '',
+        '```json',
+        '{',
+        f'  "schemaVersion": "{SCHEMA_VERSION}",',
+        f'  "projectId": "{project["id"]}",',
+        f'  "catalogHash": "{project["catalogHash"]}",',
+        '  "narrationRef": { "audioSha256": "...", "duration": 0 },',
+        '  "totalDuration": 0,',
+        f'  "orientation": "{project["orientation"]}",',
+        '  "resolution": { "width": 0, "height": 0 },',
+        '  "fps": 30,',
+        '  "casting": [{ "instance": "con", "characterId": "u_...", "snapshotRef": "live" }],',
+        '  "scenes": [{',
+        '    "id": "s1", "start": 0, "end": 0, "background": "living-room",',
+        '    "characters": [{ "instance": "con", "assetId": "u_...", "x": 480, "height": 740 }],',
+        '    "dialogueSegments": [{ "segmentId": "seg_0", "character": "con", "talking": true }],',
+        '    "actions": [{ "id": "a1", "at": 1.2, "character": "con", "action": "wave" }],',
+        '    "expressions": [{ "at": 0, "character": "con", "expression": "happy" }],',
+        '    "props": [{ "kind": "chair", "x": 640, "height": 760 }],',
+        '    "cameraTracks": [{ "at": 0, "shot": "wide" }],',
+        '    "transitions": [{ "at": 12.0, "type": "cut" }]',
+        '  }]',
+        '}',
+        '```',
+        '',
+        '## Quy tắc bắt buộc',
+        '',
+        '- Mọi `start`, `end`, `at` là **giây tuyệt đối** tính từ đầu audio. Không cộng dồn duration để dời segment sau.',
+        '- Dùng đúng 100% narration segment, mỗi segment một lần. Không cắt, kéo, tăng tốc hay chèn silence.',
+        '- Giữ gap của TaoGiongDoc. Action phải nằm trong khoảng được phân bổ; nếu không vừa, báo lỗi thay vì tự thay thế.',
+        '- `talking: true` mới cho nhân vật mấp máy miệng. Không tự động cho mọi nhân vật nói theo voice-over.',
+        '- Cùng một `instance` ở nhiều scene phải giữ nguyên `characterId` và `snapshotRef`.',
+        '- Chỉ `cut` được hỗ trợ. Không dùng fade/dissolve; không đưa HTML/CSS/JS hay đường dẫn file vào plan.',
+        '- Phụ đề lấy subtitleCues đã import, không tự sinh từ duration của scene.',
+        '',
+        '## Catalog',
+        '',
+        f"- {len(context['actions']['items'])} action entries gồm action thật, alias, variant và combo — "
+        'xem kỹ `kind`. Các mục `productionReady: true` đã được kiểm thử runtime M3.1 nhưng Visual Review vẫn PARTIAL.',
+        '- `interactionVerified: false` trên chair/table/cup: action ghế/ly cần kiểm tra trực quan thêm.',
+        f"- Background: {', '.join(item['id'] for item in context['backgrounds'])}.",
+        f"- Camera: {', '.join(str(value) for value in context['cameras'].get('shotValues', []) if isinstance(value, str))}.",
+    ]
+    return '\n'.join(lines) + '\n'
+
+
+# ── Director Plan validation ───────────────────────────────────────────────
+
+def _walk_strings(value, path='plan'):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            key_text = str(key)
+            if re.fullmatch(r'(?:__proto__|prototype|constructor)', key_text, re.I):
+                yield path + '.' + key_text, '__proto__'
+            if re.search(r'(?:^|_)(?:html|css|js|javascript|code|eval|exec|shell)(?:$|_)', key_text, re.I):
+                yield path + '.' + key_text, str(item)
+            yield from _walk_strings(item, path + '.' + key_text)
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            yield from _walk_strings(item, f'{path}[{index}]')
+    elif isinstance(value, str):
+        yield path, value
+
+
+def validate_plan(project, plan):
+    errors, warnings = [], []
+    if not isinstance(plan, dict):
+        return {'ok': False, 'errors': ['plan must be a JSON object'], 'warnings': warnings}
+    for path, value in _walk_strings(plan):
+        if FORBIDDEN_CODE.search(value) or FORBIDDEN_PATH.search(value):
+            errors.append(f'{path}: arbitrary code or path traversal is not allowed')
+    if plan.get('schemaVersion') != SCHEMA_VERSION:
+        errors.append(f'schemaVersion: expected {SCHEMA_VERSION!r}')
+    if plan.get('projectId') != project.get('id'):
+        errors.append('projectId: does not match the open project')
+    if plan.get('catalogHash') != catalog_hash():
+        errors.append('catalogHash: does not match the exported catalog')
+    narration = project.get('narration') or {}
+    reference = plan.get('narrationRef') or {}
+    if reference.get('audioSha256') != (narration.get('audio') or {}).get('sha256'):
+        errors.append('narrationRef.audioSha256: does not match the imported audio')
+    if abs(float(reference.get('duration') or 0) - float(narration.get('duration') or 0)) > FRAME:
+        errors.append('narrationRef.duration: does not match the imported audio duration')
+    if abs(float(plan.get('totalDuration') or 0) - float(narration.get('duration') or 0)) > FRAME:
+        errors.append('totalDuration: must equal the narration duration exactly')
+    if plan.get('orientation') != project.get('orientation'):
+        errors.append('orientation: does not match the project')
+    if plan.get('resolution') != project.get('resolution'):
+        errors.append('resolution: does not match the project')
+    if plan.get('fps') != project.get('fps'):
+        errors.append('fps: does not match the project')
+
+    data = load_catalogs()
+    people = set(known_people())
+    action_ids = {item['id'] for item in data['library'].get('actions', [])}
+    expression_ids = {item['id'] for item in data['library'].get('expressions', [])}
+    background_ids = {item['id'] for item in data['backgrounds'].get('items', [])}
+    prop_ids = {item['id'] for item in data['library'].get('props', [])}
+    prop_ids |= {item['id'] for item in data['library'].get('heldProps', [])}
+    prop_kinds = {item['kind'] for item in data['library'].get('props', [])}
+    actions_meta = {item['id']: item for item in data['library'].get('actions', [])}
+    shot_values = set(data['library'].get('camera', {}).get('shotValues', []))
+    duration = float(narration.get('duration') or 0)
+    segments = {item['id']: item for item in narration.get('segments', [])}
+    casting = {item.get('instance'): item for item in (plan.get('casting') or [])
+               if isinstance(item, dict) and isinstance(item.get('instance'), str)}
+    for instance, item in casting.items():
+        if item.get('characterId') not in people:
+            errors.append(f'casting.{instance}.characterId: unknown character {item.get("characterId")!r}')
+    scenes = plan.get('scenes')
+    if not isinstance(scenes, list) or not scenes:
+        errors.append('scenes: a non-empty array is required')
+        return {'ok': False, 'errors': errors, 'warnings': warnings}
+    seen_scenes, used_segments, continuity = set(), set(), {}
+    last_end = 0.0
+    for index, scene in enumerate(scenes):
+        where = f'scenes[{index}]'
+        if not isinstance(scene, dict):
+            errors.append(f'{where}: must be an object'); continue
+        sid = scene.get('id')
+        if not isinstance(sid, str) or not SCENE_ID_RE.fullmatch(sid):
+            errors.append(f'{where}.id: invalid scene id'); continue
+        if sid in seen_scenes:
+            errors.append(f'{where}.id: duplicate scene id {sid!r}')
+        seen_scenes.add(sid)
+        start, end = scene.get('start'), scene.get('end')
+        if not isinstance(start, (int, float)) or not isinstance(end, (int, float)) or end <= start:
+            errors.append(f'{where}: start/end must be numbers with end > start'); continue
+        start, end = float(start), float(end)
+        if start < -FRAME or end > duration + FRAME:
+            errors.append(f'{where}: start/end outside narration duration {duration:.3f}s')
+        if start + FRAME < last_end:
+            errors.append(f'{where}: overlaps the previous scene (starts {start:.3f}s before {last_end:.3f}s)')
+        elif start - last_end > 0.25:
+            warnings.append(f'{where}: {start - last_end:.2f}s of the timeline has no scene')
+        last_end = max(last_end, end)
+        if scene.get('background') not in background_ids:
+            errors.append(f'{where}.background: unknown background {scene.get("background")!r}')
+        instances = set()
+        for n, who in enumerate(scene.get('characters') or []):
+            tag = f'{where}.characters[{n}]'
+            if not isinstance(who, dict) or not isinstance(who.get('instance'), str):
+                errors.append(f'{tag}: needs an instance name'); continue
+            instance = who['instance']
+            if instance in instances:
+                errors.append(f'{tag}: duplicate instance {instance!r}')
+            instances.add(instance)
+            if who.get('assetId') not in people:
+                errors.append(f'{tag}.assetId: unknown character {who.get("assetId")!r}')
+            if instance not in casting:
+                errors.append(f'{tag}: instance missing from casting')
+            prev = continuity.setdefault(instance, (who.get('assetId'), who.get('snapshotRef')))
+            if prev != (who.get('assetId'), who.get('snapshotRef')):
+                errors.append(f'{tag}: character continuity broken for {instance!r}')
+            if not isinstance(who.get('x'), (int, float)) or not isinstance(who.get('height'), (int, float)):
+                errors.append(f'{tag}: x and height are required numbers')
+        for n, who in enumerate(scene.get('characters') or []):
+            if isinstance(who, dict) and who.get('faces') and who['faces'] not in instances:
+                warnings.append(f'{where}.characters[{n}].faces: {who["faces"]!r} is not declared in this scene')
+        speaking = {}
+        occupancy = {}
+        for n, line in enumerate(scene.get('dialogueSegments') or []):
+            tag = f'{where}.dialogueSegments[{n}]'
+            if not isinstance(line, dict) or line.get('segmentId') not in segments:
+                errors.append(f'{tag}.segmentId: unknown narration segment'); continue
+            seg_id = line['segmentId']
+            if seg_id in used_segments:
+                errors.append(f'{tag}: segment {seg_id!r} referenced more than once')
+            used_segments.add(seg_id)
+            if line.get('character') not in instances:
+                errors.append(f'{tag}.character: character is not in this scene')
+            segment = segments[seg_id]
+            if segment['start'] + FRAME < start or segment['end'] - FRAME > end:
+                errors.append(f'{tag}: segment time {segment["start"]:.3f}–{segment["end"]:.3f}s outside scene')
+            if line.get('character') in instances:
+                speaking.setdefault(line['character'], []).append((segment['start'], segment['end']))
+        for n, item in enumerate(scene.get('actions') or []):
+            tag = f'{where}.actions[{n}]'
+            if not isinstance(item, dict):
+                errors.append(f'{tag}: must be an object'); continue
+            if item.get('action') not in action_ids:
+                errors.append(f'{tag}.action: unknown action {item.get("action")!r}')
+            if item.get('character') not in instances:
+                errors.append(f'{tag}.character: character is not in this scene')
+            at = item.get('at')
+            if not isinstance(at, (int, float)) or not start - FRAME <= at <= end + FRAME:
+                errors.append(f'{tag}.at: outside scene bounds')
+            if isinstance(at, (int, float)) and any(
+                    a - FRAME <= at <= b + FRAME for a, b in speaking.get(item.get('character'), [])):
+                errors.append(f'{tag}: action at {at:.3f}s overlaps {item.get("character")!r} speaking — '
+                              'use another character or place it in a gap (actions appended after `say` shift later captions)')
+            meta = actions_meta.get(item.get('action') or {}, {})
+            hint = float(meta.get('durationHint') or 1.4)
+            finish = at + float(item.get('duration') or hint)
+            if finish > end + 0.25:
+                errors.append(f'{tag}: action ends {finish:.2f}s, after scene end {end:.2f}s — choose a shorter action or a wider scene')
+            key = item.get('character')
+            for other in occupancy.get(key, []):
+                if at < other[1] and other[0] < finish:
+                    errors.append(f'{tag}: action overlaps {other[2]} for {key!r}')
+            occupancy.setdefault(key, []).append((at, finish, item.get('id') or tag))
+            if meta.get('prop') and not _has_prop(scene, meta['prop']):
+                errors.append(f'{tag}: action requires prop {meta["prop"]!r}, not present in the scene')
+            if item.get('action') not in VERIFIED_ACTIONS:
+                warnings.append(f'{tag}: {item.get("action")!r} is catalog-only, not production-ready')
+            if item.get('action') in UNVERIFIED_INTERACTIONS:
+                warnings.append(f'{tag}: visual quality of {item.get("action")!r} is PARTIAL')
+        for n, item in enumerate(scene.get('expressions') or []):
+            tag = f'{where}.expressions[{n}]'
+            if not isinstance(item, dict):
+                errors.append(f'{tag}: must be an object'); continue
+            if item.get('expression') not in expression_ids:
+                errors.append(f'{tag}.expression: unknown expression {item.get("expression")!r}')
+            if item.get('character') not in instances:
+                errors.append(f'{tag}.character: character is not in this scene')
+            if not isinstance(item.get('at'), (int, float)) or not start - FRAME <= item['at'] <= end + FRAME:
+                errors.append(f'{tag}.at: outside scene bounds')
+        for n, item in enumerate(scene.get('props') or []):
+            tag = f'{where}.props[{n}]'
+            if not isinstance(item, dict):
+                errors.append(f'{tag}: must be an object'); continue
+            if item.get('kind') not in prop_kinds and item.get('id') not in prop_ids:
+                errors.append(f'{tag}: unknown prop {item.get("kind") or item.get("id")!r}')
+            if not isinstance(item.get('x'), (int, float)):
+                errors.append(f'{tag}.x: required number')
+        for n, item in enumerate(scene.get('cameraTracks') or []):
+            tag = f'{where}.cameraTracks[{n}]'
+            if not isinstance(item, dict):
+                errors.append(f'{tag}: must be an object'); continue
+            if item.get('shot') not in shot_values:
+                errors.append(f'{tag}.shot: unsupported shot {item.get("shot")!r}')
+            if not isinstance(item.get('at'), (int, float)) or not start - FRAME <= item['at'] <= end + FRAME:
+                errors.append(f'{tag}.at: outside scene bounds')
+        for n, item in enumerate(scene.get('transitions') or []):
+            tag = f'{where}.transitions[{n}]'
+            if not isinstance(item, dict) or item.get('type') not in SUPPORTED_TRANSITIONS:
+                errors.append(f'{tag}.type: only {", ".join(sorted(SUPPORTED_TRANSITIONS))} is supported')
+    missing = sorted(set(segments) - used_segments)
+    if missing:
+        errors.append('narration segments not used by any scene: ' + ', '.join(missing[:12]))
+    if scenes and last_end < duration - 0.25:
+        warnings.append(f'{duration - last_end:.2f}s of narration after the final scene has no scene')
+    return {'ok': not errors, 'errors': errors, 'warnings': warnings,
+            'info': {'scenes': len(scenes), 'segments': len(used_segments), 'catalogHash': catalog_hash()}}
+
+
+def _has_prop(scene, prop):
+    needed = str(prop).lower()
+    for item in scene.get('props') or []:
+        if str(item.get('kind') or item.get('id') or '').lower() == needed:
+            return True
+    for item in scene.get('characters') or []:
+        holds = item.get('holds')
+        values = list(holds.values()) if isinstance(holds, dict) else ([holds] if holds else [])
+        if any(str(value).lower() == needed for value in values):
+            return True
+    return False
+
+
+# ── Absolute-timeline compiler adapter ────────────────────────────────────
+
+def ensure_build_env():
+    env = os.environ.copy()
+    env['PYTHONUTF8'] = '1'
+    env['PYTHONIOENCODING'] = 'utf-8'
+    if not env.get('CHROME'):
+        for path in (r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+                     r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe'):
+            if os.path.isfile(path):
+                env['CHROME'] = path
+                break
+    if os.name == 'nt':
+        for path in (r'C:\Program Files\Git\bin', r'C:\Program Files\Git\usr\bin'):
+            if os.path.isdir(path):
+                env['PATH'] = path + os.pathsep + env.get('PATH', '')
+                break
+    return env
+
+
+def scene_identity(project_id, scene_id):
+    return f'm4_{project_id}_{scene_id}'[:63]
+
+
+def background_image(scene, orientation):
+    data = load_catalogs()
+    entry = next((item for item in data['backgrounds'].get('items', [])
+                  if item['id'] == scene.get('background')), None)
+    if not entry:
+        return None
+    image = entry.get('verticalImage') if orientation == 'vertical' and entry.get('verticalImage') else entry.get('image')
+    return '../data/backgrounds/' + image
+
+
+def estimate_duration(item, library):
+    if item.get('kind') == 'speech':
+        return item['end'] - item['at']
+    if item.get('kind') == 'action':
+        meta = next((a for a in library.get('actions', []) if a['id'] == item.get('action')), {})
+        return max(0.2, float(item.get('duration') or meta.get('durationHint') or 1.4))
+    return 0.25
+
+
+def plan_events(project, plan, scene, scene_start):
+    """Turn the Director Plan into absolute-time events for one scene."""
+    events = []
+    for line in scene.get('dialogueSegments') or []:
+        segment = next(s for s in project['narration']['segments'] if s['id'] == line['segmentId'])
+        events.append({'kind': 'speech', 'at': round(segment['start'] - scene_start, 6),
+                       'end': round(segment['end'] - scene_start, 6), 'segment': segment,
+                       'character': line['character'], 'talking': bool(line.get('talking'))})
+    for item in scene.get('actions') or []:
+        events.append(dict(item, kind='action', at=round(item['at'] - scene_start, 6)))
+    for item in scene.get('expressions') or []:
+        events.append(dict(item, kind='expression', at=round(item['at'] - scene_start, 6)))
+    for item in scene.get('cameraTracks') or []:
+        events.append(dict(item, kind='camera', at=round(item['at'] - scene_start, 6)))
+    return sorted(events, key=lambda item: (item['at'], {'speech': 0, 'expression': 1, 'action': 2, 'camera': 3}[item['kind']]))
+
+
+def make_scene_json(project, plan, scene, waits=None):
+    """Build an ordinary Scene JSON; waits are indexed by event slot for re-timing."""
+    library = load_catalogs()['library']
+    ident = scene_identity(project['id'], scene['id'])
+    resolution = plan['resolution']
+    script = []
+    wait_map = {}
+    events = plan_events(project, plan, scene, float(scene['start']))
+    clock = 0.0
+    index = 0
+    slots = []
+    while index < len(events):
+        at = events[index]['at']
+        if at > clock + 0.005:
+            slot = f'w{len(wait_map)}'
+            wait = round(max(0.0, at - clock), 4)
+            if waits and slot in waits:
+                wait = waits[slot]
+            wait_map[slot] = wait
+            # Chờ bằng đúng nhân vật sẽ diễn tiếp. Nếu dùng nhân vật vừa nói, runtime bắt lượt
+            # đó đứng yên thêm 0,55s "về chỗ" + 0,1s stepGap trước khi nhận idle → không bao giờ
+            # kéo được timestamp sớm lại (flooring ở 0.05s trong lần đo trước).
+            upcoming = events[index]
+            who = upcoming.get('character') or scene['characters'][0]['instance']
+            script.append({'who': who, 'do': [['idle', wait]]})
+            slots.append(('wait', slot))
+            clock = at
+        group = []
+        while index < len(events) and abs(events[index]['at'] - at) < 0.005:
+            group.append(events[index]); index += 1
+        speech = next((item for item in group if item['kind'] == 'speech'), None)
+        actions = [item for item in group if item['kind'] == 'action']
+        expressions = [item for item in group if item['kind'] == 'expression']
+        cameras = [item for item in group if item['kind'] == 'camera']
+        shot = cameras[0]['shot'] if cameras else None
+        if speech:
+            seg = speech['segment']
+            audio_source = seg.get('audioRef') or seg.get('audioName')
+            turn = {'who': speech['character'], 'say': seg['text'],
+                    'audio': os.path.relpath(audio_source, COMPOSITIONS).replace('\\', '/'),
+                    'mood': expressions[0]['expression'] if expressions else None,
+                    'shot': shot or 'wide'}
+            turn = {key: value for key, value in turn.items() if value is not None}
+            # Một action trùng lời nói phải chạy SONG SONG (`together`) trên rig KHÁC. Nối sau `say`
+            # làm câu dài thêm và đẩy mọi timestamp kế tiếp; validator sẽ chặn action cùng rig.
+            together = [turn]
+            for item in actions:
+                if item['character'] == speech['character']:
+                    continue
+                steps = []
+                offset = item['at'] - speech['at']
+                if offset > 0.005:
+                    steps.append(['idle', round(offset, 4)])
+                steps.append(_action_steps(item))
+                together.append({'who': item['character'], 'do': steps, 'shot': False})
+            for item in expressions:
+                if item['character'] == speech['character']:
+                    continue
+                together.append({'who': item['character'], 'mood': item['expression'], 'shot': False})
+            script.append({'together': together} if len(together) > 1 else turn)
+            slots.append(('event', 'speech:' + seg['id']))
+            clock = max(clock, speech['end'])
+        else:
+            turns = []
+            for item in actions:
+                turns.append({'who': item['character'], 'do': [_action_steps(item)], 'shot': shot or 'wide'})
+                slots.append(('event', 'action:' + str(item.get('id'))))
+                clock = max(clock, item['at'] + estimate_duration(item, library))
+            for item in expressions:
+                turns.append({'who': item['character'], 'mood': item['expression'], 'shot': shot or 'full'})
+                slots.append(('event', 'expression:' + str(item.get('at'))))
+                clock = max(clock, item['at'] + 0.9)
+            if turns:
+                script.append({'together': turns} if len(turns) > 1 else turns[0])
+            elif cameras:
+                turn = {'who': scene['characters'][0]['instance'], 'do': [['idle', 0.25]], 'shot': cameras[0]['shot']}
+                script.append(turn)
+                slots.append(('event', 'camera:' + str(cameras[0]['at'])))
+                clock = max(clock, cameras[0]['at'] + 0.25)
+    tail = float(scene['end']) - float(scene['start']) - clock
+    if tail > 0.05:
+        slot = f'w{len(wait_map)}'
+        wait = waits[slot] if waits and slot in waits else round(tail, 4)
+        wait_map[slot] = wait
+        script.append({'who': scene['characters'][0]['instance'], 'do': [['idle', wait]]})
+        slots.append(('wait', slot))
+    image = background_image(scene, plan['orientation'])
+    data = {
+        'id': ident, 'seed': int(scene.get('seed') or 23),
+        'width': int(resolution['width']), 'height': int(resolution['height']),
+        'background': {'image': image, 'wallDark': scene.get('wallDark') or '#e9e4d8'},
+        'characters': [_scene_character(item, plan) for item in scene['characters']],
+        'props': [dict(item) for item in (scene.get('props') or [])],
+        'script': script, 'camera': True, 'captions': bool(plan.get('captions', True)),
+        'gap': 0, 'leadIn': 0,
+    }
+    return data, wait_map, slots
+
+
+def _action_steps(item):
+    action = item.get('action')
+    args = item.get('args')
+    if isinstance(args, list) and args:
+        return [action] + list(args)
+    return str(action)
+
+
+def _scene_character(item, plan):
+    result = {key: item[key] for key in ('name', 'id', 'species', 'x', 'height', 'faces', 'holds', 'holdsHidden', 'z', 'on')
+              if key in item}
+    result.setdefault('name', item.get('instance'))
+    if 'id' not in result and 'species' not in result:
+        casting = next((c for c in plan.get('casting', []) if c.get('instance') == item.get('instance')), {})
+        if casting.get('characterId'):
+            result['id'] = casting['characterId']
+    return result
+
+
+def apply_caption_style(html, style):
+    if not style or '#caption' not in html:
+        return html
+    safe = {}
+    for key in ('fontSize', 'color', 'background', 'maxWidth', 'position', 'bottom', 'top'):
+        value = style.get(key)
+        if isinstance(value, (str, int, float)) and not FORBIDDEN_CODE.search(str(value)) and len(str(value)) < 80:
+            safe[key] = value
+    if not safe:
+        return html
+    css = '#caption{' + ''.join(f'{re.sub("([A-Z])", r"-\\1", k).lower()}:{v}!important;'
+                                for k, v in safe.items()) + '}'
+    return html.replace('</style>', css + '\n</style>', 1)
+
+
+def retime_scene(project, plan, scene, out_dir, scene_json, wait_map, slots, rounds=4):
+    import v2_scene_build
+    env = ensure_build_env()
+    os.environ.update({key: env[key] for key in ('PYTHONUTF8', 'PYTHONIOENCODING', 'CHROME', 'PATH') if key in env})
+    scene_file = os.path.join(COMPOSITIONS, scene_json['id'] + '.json')
+    write_json(scene_file, scene_json)
+    targets = [item for item in plan_events(project, plan, scene, float(scene['start'])) if item['kind'] == 'speech']
+    history, result = [], None
+    for attempt in range(rounds):
+        result = v2_scene_build.build(scene_file, out_dir, project.get('snapshots') or {},
+                                      {'captionStyle': plan.get('captionStyle') or {},
+                                       'storyRules': {'allowUnverifiedInteractions': True}})
+        if not result.get('ok'):
+            return {'ok': False, 'errors': result.get('errors', [])[:20], 'history': history, 'build': result}
+        html_path = os.path.join(out_dir, 'index.html')
+        html = open(html_path, encoding='utf-8').read()
+        styled = apply_caption_style(html, plan.get('captionStyle') or {})
+        if styled != html:
+            with open(html_path, 'w', encoding='utf-8', newline='\n') as handle:
+                handle.write(styled)
+        timings = read_json(os.path.join(out_dir, 'timings.json'), {}) or {}
+        lines = timings.get('lines', [])
+        deltas = []
+        for slot_index, (kind, name) in enumerate(slots):
+            if kind != 'wait' or name not in wait_map:
+                continue
+            after = next((entry for entry in slots[slot_index + 1:] if entry[0] == 'event'), None)
+            if not after or not after[1].startswith('speech:'):
+                continue
+            seg_id = after[1].split(':', 1)[1]
+            target = next((item['at'] for item in targets if item['segment']['id'] == seg_id), None)
+            actual = next((line['start'] for line in lines if line['text'] == next(
+                (item['segment']['text'] for item in targets if item['segment']['id'] == seg_id), None)), None)
+            if target is None or actual is None:
+                continue
+            delta = target - actual
+            if abs(delta) > 0.002:
+                wait_map[name] = round(max(0.0, wait_map[name] + delta), 4)
+                deltas.append({'wait': name, 'delta': round(delta, 4)})
+        history.append({'attempt': attempt + 1, 'duration': timings.get('duration'),
+                        'lines': [{'start': line['start'], 'end': line['end'], 'text': line['text']} for line in lines],
+                        'adjusted': deltas})
+        if not deltas:
+            break
+        rebuilt, _, _ = make_scene_json(project, plan, scene, wait_map)
+        write_json(scene_file, rebuilt)
+    tail_target = float(scene['end']) - float(scene['start'])
+    tail_wait = next((name for name in reversed(list(wait_map)) if True), None)
+    last_wait = f'w{len(wait_map) - 1}'
+    if tail_wait == last_wait and slots and slots[-1] == ('wait', last_wait):
+        current = timings.get('duration') or 0
+        delta = tail_target - current
+        if abs(delta) > FRAME:
+            wait_map[last_wait] = round(max(0.0, wait_map[last_wait] + delta), 4)
+            rebuilt, _, _ = make_scene_json(project, plan, scene, wait_map)
+            write_json(scene_file, rebuilt)
+            result = v2_scene_build.build(scene_file, out_dir, project.get('snapshots') or {},
+                                          {'captionStyle': plan.get('captionStyle') or {},
+                                           'storyRules': {'allowUnverifiedInteractions': True}})
+            html = open(html_path, encoding='utf-8').read()
+            styled = apply_caption_style(html, plan.get('captionStyle') or {})
+            if styled != html:
+                with open(html_path, 'w', encoding='utf-8', newline='\n') as handle:
+                    handle.write(styled)
+    return {'ok': bool(result.get('ok')), 'build': result, 'waits': wait_map, 'history': history,
+            'sceneFile': os.path.relpath(scene_file, GOC).replace('\\', '/'),
+            'composition': os.path.relpath(out_dir, GOC).replace('\\', '/')}
+
+
+def compile_plan(project, plan, validate=True):
+    if validate:
+        verdict = validate_plan(project, plan)
+        if not verdict['ok']:
+            return {'ok': False, 'errors': verdict['errors'], 'warnings': verdict['warnings']}
+    os.makedirs(SCENE_AUDIO, exist_ok=True)
+    for segment in project['narration']['segments']:
+        source = segment.get('audioRef')
+        if not source or not os.path.isfile(source):
+            return {'ok': False, 'errors': [f'{segment["id"]}: segment audio file is missing'], 'warnings': []}
+        safe_name = f'm4_{project["id"]}_{segment["id"]}{os.path.splitext(source)[1].lower()}'
+        target = os.path.join(SCENE_AUDIO, safe_name)
+        if os.path.realpath(source) != os.path.realpath(target):
+            import shutil
+            shutil.copyfile(source, target)
+        segment['audioRef'] = target
+    compiled, errors = [], []
+    for scene in plan['scenes']:
+        ident = scene_identity(project['id'], scene['id'])
+        out_dir = os.path.join(COMPOSITIONS, ident)
+        scene_json, waits, slots = make_scene_json(project, plan, scene)
+        result = retime_scene(project, plan, scene, out_dir, scene_json, waits, slots)
+        if not result['ok']:
+            errors.append(f'{scene["id"]}: ' + '; '.join(result.get('errors', [])[:3]))
+            continue
+        compiled.append({'id': scene['id'], 'compositionId': ident, 'start': scene['start'], 'end': scene['end'],
+                         **result})
+        write_json(os.path.join(out_dir, 'm4-compile.json'),
+                   {'projectId': project['id'], 'scene': scene, 'waits': result['waits'],
+                    'history': result['history'], 'compiledAt': utc_now()})
+    if errors:
+        return {'ok': False, 'errors': errors, 'warnings': [], 'scenes': compiled}
+    return {'ok': True, 'scenes': compiled, 'warnings': [],
+            'duration': project['narration']['duration'], 'compiledAt': utc_now()}
+
+
+def audio_sync_report(project, plan, compiled):
+    frame = FRAME
+    rows, problems = [], []
+    for segment in project['narration']['segments']:
+        placement = None
+        for scene in compiled or []:
+            for item in (plan.get('scenes') or []):
+                for line in item.get('dialogueSegments') or []:
+                    if line.get('segmentId') != segment['id'] or item['id'] != scene['id']:
+                        continue
+                    timings = read_json(os.path.join(COMPOSITIONS, scene['compositionId'], 'timings.json'), {}) or {}
+                    match = next((entry for entry in timings.get('lines', []) if entry['text'] == segment['text']), None)
+                    if match:
+                        placement = {'scene': scene['id'], 'start': float(scene['start']) + float(match['start']),
+                                     'end': float(scene['start']) + float(match['end'])}
+        if not placement:
+            problems.append(f'{segment["id"]}: no compiled caption line')
+            continue
+        delta_start = placement['start'] - segment['start']
+        delta_end = placement['end'] - segment['end']
+        rows.append({'segmentId': segment['id'], 'text': segment['text'],
+                     'scene': placement['scene'], 'sourceStart': segment['start'], 'sourceEnd': segment['end'],
+                     'compiledStart': round(placement['start'], 6), 'compiledEnd': round(placement['end'], 6),
+                     'deltaStart': round(delta_start, 6), 'deltaEnd': round(delta_end, 6),
+                     'framesStart': round(delta_start / frame), 'framesEnd': round(delta_end / frame),
+                     'sourceFrameStart': round(segment['start'] / frame), 'compiledFrameStart': round(placement['start'] / frame),
+                     'pass': abs(delta_start) <= frame + 0.005 and abs(delta_end) <= frame + 0.005})
+        if not rows[-1]['pass']:
+            problems.append(f'{segment["id"]}: start Δ{delta_start:.3f}s, end Δ{delta_end:.3f}s exceeds one frame')
+    return {'status': 'PASS' if rows and not problems else 'PARTIAL', 'frameSeconds': frame,
+            'rounding': ' timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ',
+            'segments': rows, 'problems': problems, 'audio': project['narration']['audio'],
+            'gaps': [{'after': a['id'], 'declared': a['pauseAfter'],
+                      'compiled': round(b['start'] - a['end'], 6)}
+                     for a, b in zip(project['narration']['segments'], project['narration']['segments'][1:])]}
+
+
+def fingerprint(project, plan):
+    digest = hashlib.sha256()
+    payload = {'plan': plan, 'narration': project['narration'], 'snapshots': project.get('snapshots') or {},
+               'runtime': runtime_snapshot(), 'adapter': ADAPTER_VERSION, 'catalogHash': catalog_hash()}
+    digest.update(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode('utf-8'))
+    return digest.hexdigest()
+
+
+# ── Project storage and Director API helpers ──────────────────────────────
+TAO_ROOT = os.environ.get('TAO_AUDIO_ROOT', r'D:\TaoGiongDoc\CapCapTTS\data\audio')
+SOURCE_ID_RE = re.compile(r'^[A-Za-z0-9_-]{1,40}$')
+RENDER_DIR = os.path.join(GOC, 'v2', 'render', 'director')
+DIRECTOR_JOBS = os.path.join(RENDER_DIR, 'jobs')
+
+
+def project_file(ident):
+    return os.path.join(PROJECTS, ident + '.json')
+
+
+def project_dir(ident):
+    return os.path.join(PROJECTS, ident)
+
+
+def load_project(ident):
+    project = read_json(project_file(ident))
+    if not isinstance(project, dict):
+        return None
+    narration = read_json(os.path.join(project_dir(ident), 'narration.json'))
+    if isinstance(narration, dict):
+        project['narration'] = narration.get('narration') or narration
+        project['narrationImport'] = {k: v for k, v in narration.items() if k != 'narration'}
+    return project
+
+
+def save_project(project):
+    ident = project['id']
+    write_json(project_file(ident), project)
+    return project
+
+
+def list_projects():
+    items = []
+    for path in sorted(glob.glob(os.path.join(PROJECTS, '*.json'))):
+        project = read_json(path, {}) or {}
+        ident = project.get('id')
+        narration = read_json(os.path.join(project_dir(ident), 'narration.json'), {}) if ident else {}
+        context = read_json(os.path.join(project_dir(ident), 'context.json'), {}) if ident else {}
+        validation = read_json(os.path.join(project_dir(ident), 'validation.json'), {}) if ident else {}
+        compile_report = read_json(os.path.join(project_dir(ident), 'compile.json'), {}) if ident else {}
+        render = read_json(os.path.join(project_dir(ident), 'render.json'), {}) if ident else {}
+        items.append({
+            'id': ident, 'name': project.get('name'), 'orientation': project.get('orientation'),
+            'resolution': project.get('resolution'), 'fps': project.get('fps'),
+            'narrationDuration': (narration.get('narration') or {}).get('duration'),
+            'contextReady': bool(context), 'validation': (validation.get('verdict') or {}).get('ok'),
+            'compiled': bool(compile_report.get('ok')), 'rendered': bool(render.get('ok')),
+            'updatedAt': project.get('updatedAt'),
+        })
+    return items
+
+
+def create_project(payload):
+    if not isinstance(payload, dict):
+        return None, 'project must be an object'
+    ident = payload.get('id')
+    if not isinstance(ident, str) or not PROJECT_ID_RE.fullmatch(ident):
+        return None, 'id: use lowercase letters, digits, _ or - (max 48)'
+    if os.path.exists(project_file(ident)):
+        return None, 'project already exists'
+    orientation = payload.get('orientation') or 'landscape'
+    if orientation not in ('landscape', 'vertical'):
+        return None, 'orientation: landscape or vertical'
+    resolution = payload.get('resolution') or ({'width': 1920, 'height': 1080} if orientation == 'landscape'
+                                               else {'width': 1080, 'height': 1920})
+    if not isinstance(resolution, dict) or resolution.get('width') not in (1920, 1080) or resolution.get('height') not in (1080, 1920):
+        return None, 'resolution: 1920x1080 or 1080x1920'
+    if (orientation == 'landscape') != (resolution['width'] > resolution['height']):
+        return None, 'resolution does not match orientation'
+    fps = int(payload.get('fps') or 30)
+    if fps != 30:
+        return None, 'fps: only 30 is supported by this adapter'
+    project = {'id': ident, 'name': str(payload.get('name') or ident), 'orientation': orientation,
+               'resolution': {'width': resolution['width'], 'height': resolution['height']},
+               'fps': 30, 'snapshots': payload.get('snapshots') or {},
+               'createdAt': utc_now(), 'updatedAt': utc_now(), 'version': 1}
+    save_project(project)
+    os.makedirs(project_dir(ident), exist_ok=True)
+    return project, None
+
+
+def list_sources():
+    items = []
+    if not os.path.isdir(TAO_ROOT):
+        return items
+    for name in sorted(os.listdir(TAO_ROOT)):
+        folder = os.path.join(TAO_ROOT, name)
+        manifest = os.path.join(folder, 'tts_task_manifest.json')
+        audio = os.path.join(folder, 'final.mp3')
+        srt = os.path.join(folder, 'final.srt')
+        if not (os.path.isfile(manifest) and os.path.isfile(audio) and os.path.isfile(srt)):
+            continue
+        data = read_json(manifest, {}) or {}
+        chunks = data.get('chunks') or []
+        if not chunks:
+            continue
+        try:
+            duration = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                            '-of', 'csv=p=0', audio], capture_output=True, text=True).stdout.strip())
+        except (ValueError, OSError):
+            duration = 0.0
+        items.append({
+            'id': name, 'duration': round(duration, 6), 'segments': len(chunks),
+            'text': str(data.get('text') or '').strip()[:180],
+            'lastEnd': chunks[-1].get('actual_end'),
+            'sha256': sha256_file(audio),
+        })
+    return items
+
+
+def format_srt(cues):
+    lines = []
+    for index, cue in enumerate(cues, 1):
+        def stamp(value):
+            ms = int(round(float(value) * 1000))
+            h, ms = divmod(ms, 3600000)
+            m, ms = divmod(ms, 60000)
+            s, ms = divmod(ms, 1000)
+            return f'{h:02d}:{m:02d}:{s:02d},{ms:03d}'
+        lines.append(f"{index}\n{stamp(cue['start'])} --> {stamp(cue['end'])}\n{cue['text']}\n")
+    return '\n'.join(lines)
+
+
+def import_source(ident, source_id, max_segments=None):
+    project = load_project(ident)
+    if project is None:
+        return None, 'project not found'
+    if not isinstance(source_id, str) or not SOURCE_ID_RE.fullmatch(source_id):
+        return None, 'sourceId: invalid task id'
+    root = os.path.join(TAO_ROOT, source_id)
+    manifest = read_json(os.path.join(root, 'tts_task_manifest.json'))
+    if not isinstance(manifest, dict) or not manifest.get('chunks'):
+        return None, 'TaoGiongDoc manifest not found or empty'
+    srt_text = open(os.path.join(root, 'final.srt'), encoding='utf-8').read()
+    chunks = list(manifest['chunks'])
+    if max_segments is not None:
+        if not isinstance(max_segments, int) or not 1 <= max_segments <= len(chunks):
+            return None, f'maxSegments must be 1..{len(chunks)}'
+        chunks = chunks[:max_segments]
+    last = chunks[-1]
+    original_duration = 0.0
+    probe_original = probe_audio(os.path.join(root, 'final.mp3'))
+    original_duration = probe_original['duration']
+    full_last_end = float((manifest['chunks'][-1]).get('actual_end') or 0)
+    tail = round(float(last.get('pause_after') or 0.12), 6)
+    trim_end = round(float(last['actual_end']) + tail, 6)
+    truncated = len(chunks) != len(manifest['chunks'])
+    dest = project_dir(ident)
+    audio_dir = os.path.join(dest, 'audio')
+    os.makedirs(audio_dir, exist_ok=True)
+    final_mp3 = os.path.join(audio_dir, 'final.mp3')
+    if truncated:
+        done = run(['ffmpeg', '-y', '-loglevel', 'error', '-i', os.path.join(root, 'final.mp3'),
+                    '-t', f'{trim_end:.6f}', '-c', 'copy', final_mp3], timeout=300)
+        if done.returncode != 0:
+            return None, 'ffmpeg trim failed: ' + done.stderr.strip()[:400]
+    else:
+        import shutil
+        shutil.copyfile(os.path.join(root, 'final.mp3'), final_mp3)
+    audio_probe = probe_audio(final_mp3)
+    segment_audio = {}
+    for chunk in chunks:
+        name = os.path.basename(str(chunk.get('audio_path') or '').replace('\\', '/'))
+        source = os.path.join(root, name)
+        if not os.path.isfile(source):
+            return None, f'segment audio missing: {name}'
+        target = os.path.join(audio_dir, f"{ident}_{name}")
+        import shutil
+        shutil.copyfile(source, target)
+        segment_audio[str(chunk.get('index'))] = target
+        segment_audio[name] = target
+    sub_manifest = dict(manifest)
+    sub_manifest['chunks'] = chunks
+    cues = [cue for cue in parse_srt(srt_text) if cue['start'] < trim_end - 0.001]
+    if len(cues) != len(chunks):
+        return None, f'SRT has {len(cues)} cues in the selected span but the timeline has {len(chunks)} segments'
+    srt_out = os.path.join(dest, 'subtitles.srt')
+    with open(srt_out, 'w', encoding='utf-8', newline='\n') as handle:
+        handle.write(format_srt(cues))
+    narration = normalise_manifest(sub_manifest, audio_probe, format_srt(cues), segment_audio)
+    narration['source'] = 'TaoGiongDoc ' + source_id
+    narration['taskId'] = source_id
+    narration['originalText'] = str(manifest.get('text') or '').strip()
+    narration['audio']['originalDuration'] = original_duration
+    narration['audio']['trimmedFrom'] = source_id if truncated else None
+    record = {
+        'sourceId': source_id, 'importedAt': utc_now(), 'maxSegments': max_segments,
+        'truncated': truncated, 'trimEnd': trim_end, 'originalDuration': original_duration,
+        'finalAudio': os.path.relpath(final_mp3, GOC).replace('\\', '/'),
+        'subtitleFile': os.path.relpath(srt_out, GOC).replace('\\', '/'),
+        'narration': narration,
+    }
+    write_json(os.path.join(dest, 'narration.json'), record)
+    project['narration'] = narration
+    project['narrationImport'] = {k: v for k, v in record.items() if k != 'narration'}
+    project['updatedAt'] = utc_now()
+    project['version'] = int(project.get('version') or 1) + 1
+    save_project(project)
+    return {'project': project, 'import': record}, None
+
+
+def export_context(ident):
+    project = load_project(ident)
+    if project is None or not project.get('narration'):
+        return None, 'project not found or narration not imported'
+    context = context_for(project)
+    instructions = instructions_for(context)
+    dest = project_dir(ident)
+    write_json(os.path.join(dest, 'context.json'), context)
+    with open(os.path.join(dest, 'instructions.md'), 'w', encoding='utf-8', newline='\n') as handle:
+        handle.write(instructions)
+    return {'context': context, 'instructions': instructions,
+            'contextFile': os.path.relpath(os.path.join(dest, 'context.json'), GOC).replace('\\', '/'),
+            'instructionsFile': os.path.relpath(os.path.join(dest, 'instructions.md'), GOC).replace('\\', '/')}, None
+
+
+def validate_project_plan(ident, plan, persist=True):
+    project = load_project(ident)
+    if project is None or not project.get('narration'):
+        return None, 'project not found or narration not imported'
+    verdict = validate_plan(project, plan)
+    if persist:
+        dest = project_dir(ident)
+        write_json(os.path.join(dest, 'plan.json'), plan)
+        write_json(os.path.join(dest, 'validation.json'),
+                   {'verdict': verdict, 'schema': SCHEMA_VERSION, 'validatedAt': utc_now(),
+                    'fingerprint': fingerprint(project, plan)})
+    return verdict, None
+
+
+def compile_project(ident, plan=None):
+    project = load_project(ident)
+    if project is None or not project.get('narration'):
+        return None, 'project not found or narration not imported'
+    dest = project_dir(ident)
+    plan = plan if isinstance(plan, dict) else read_json(os.path.join(dest, 'plan.json'))
+    if not isinstance(plan, dict):
+        return None, 'no Director Plan saved — validate a plan first'
+    verdict = validate_plan(project, plan)
+    if not verdict['ok']:
+        return {'ok': False, 'errors': verdict['errors'], 'warnings': verdict['warnings']}, None
+    mark = fingerprint(project, plan)
+    cached = read_json(os.path.join(dest, 'compile.json'), {}) or {}
+    if cached.get('ok') and cached.get('fingerprint') == mark and all(
+            os.path.isfile(os.path.join(COMPOSITIONS, item['compositionId'], 'timings.json'))
+            for item in cached.get('scenes') or []):
+        sync = read_json(os.path.join(dest, 'sync.json'), {}) or {}
+        return {'ok': True, 'cached': True, 'scenes': cached.get('scenes') or [],
+                'sync': sync, 'fingerprint': mark}, None
+    result = compile_plan(project, plan)
+    result['fingerprint'] = mark
+    result['plan'] = plan
+    result['compiledAt'] = utc_now()
+    write_json(os.path.join(dest, 'compile.json'), result)
+    if result.get('ok'):
+        sync = audio_sync_report(project, plan, result['scenes'])
+        write_json(os.path.join(dest, 'sync.json'), sync)
+        result['sync'] = sync
+        narration_file = os.path.join(dest, 'narration.json')
+        record = read_json(narration_file, {}) or {}
+        if isinstance(record.get('narration'), dict):
+            record['narration'] = project['narration']
+            write_json(narration_file, record)
+    return result, None
+
+
+def sync_report_for(ident):
+    project = load_project(ident)
+    dest = project_dir(ident)
+    if project is None:
+        return None, 'project not found'
+    sync = read_json(os.path.join(dest, 'sync.json'))
+    if sync is None:
+        return None, 'compile the plan first'
+    return {'sync': sync, 'narration': {'duration': (project.get('narration') or {}).get('duration')}}, None
+
+
+def _stop_pid(pid):
+    if not isinstance(pid, int) or pid <= 0 or pid == os.getpid():
+        return
+    try:
+        if os.name == 'nt':
+            subprocess.run(['taskkill', '/PID', str(pid), '/T', '/F'], capture_output=True, timeout=20)
+        else:
+            os.kill(pid, 15)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
+def _hyperframes_command(scene_rel, output_rel):
+    if os.name == 'nt':
+        return ('call "%HF_BAT%" && cd /d "%HF_ROOT%" && '
+                'call npx.cmd --offline hyperframes@0.9.52 render "%HF_SCENE%" -o "%HF_OUTPUT%" --fps 30 --strict')
+    return ['npx', '--offline', 'hyperframes@0.9.52', 'render', scene_rel,
+            '-o', output_rel, '--fps', '30', '--strict']
+
+
+def _run_render_command(command, env, log_file, progress=None, register=None, cancelled=None):
+    with open(log_file, 'a', encoding='utf-8', errors='replace') as handle:
+        handle.write('\n$ ' + str(command) + '\n')
+        handle.flush()
+        proc = subprocess.Popen(command, cwd=GOC, shell=(os.name == 'nt'), env=env,
+                                stdout=handle, stderr=subprocess.STDOUT, text=True,
+                                encoding='utf-8', errors='replace', bufsize=1)
+        if register:
+            register(proc)
+        while True:
+            code = proc.poll()
+            if cancelled and cancelled():
+                _stop_pid(proc.pid)
+                proc.wait(timeout=15)
+                return False, 'cancelled'
+            if code is not None:
+                return code == 0, f'exit {code}'
+            time.sleep(0.25)
+
+
+def _freeze_clip(source, output, source_frame, frames, log_file):
+    """Clone one frame into a frame-exact pad so scene gaps survive the final concat."""
+    duration = frames / 30.0
+    command = ['ffmpeg', '-y', '-loglevel', 'error', '-i', source, '-vf',
+               f'trim=start_frame={source_frame}:end_frame={source_frame + 1},'
+               f'tpad=stop_mode=clone:stop_duration={duration:.6f},fps=30,format=yuv420p',
+               '-frames:v', str(frames), '-an', '-c:v', 'libx264', '-preset', 'veryfast',
+               '-crf', '18', '-pix_fmt', 'yuv420p', output]
+    result = run(command, timeout=600)
+    if result.returncode == 0 and os.path.isfile(output):
+        with open(log_file, 'a', encoding='utf-8', errors='replace') as handle:
+            handle.write(f'pad {os.path.basename(output)} ← {source_frame} × {frames} frames\n')
+        return True, ''
+    detail = result.stderr.strip()[:300]
+    with open(log_file, 'a', encoding='utf-8', errors='replace') as handle:
+        handle.write(f'pad failed for {output}: {detail}\n')
+    return False, detail
+
+
+def render_project(ident, plan=None, job_id=None, progress=None, log=None, register=None, cancelled=None):
+    """Render each compiled scene, trim it to its planned span, concat, then mux real narration."""
+    project = load_project(ident)
+    if project is None or not project.get('narration'):
+        return None, 'project not found or narration not imported'
+    dest = project_dir(ident)
+    compile_report = read_json(os.path.join(dest, 'compile.json'), {}) or {}
+    plan = plan if isinstance(plan, dict) else read_json(os.path.join(dest, 'plan.json'))
+    if not compile_report.get('ok') or not isinstance(plan, dict):
+        return None, 'compile the plan before rendering'
+    mark = fingerprint(project, plan)
+    if compile_report.get('fingerprint') != mark:
+        return None, 'the plan or narration changed — recompile before rendering'
+    sync = read_json(os.path.join(dest, 'sync.json'), {}) or {}
+    if sync.get('status') != 'PASS':
+        return None, 'audio sync is not PASS — rendering refused'
+    scenes = compile_report.get('scenes') or []
+    if not scenes:
+        return None, 'no compiled scenes'
+    narration = project['narration']
+    video_dur = float(narration['duration'])
+    out_dir = os.path.join(RENDER_DIR, ident)
+    parts_dir = os.path.join(out_dir, 'parts')
+    os.makedirs(parts_dir, exist_ok=True)
+    log_file = os.path.join(out_dir, 'render.log')
+    with open(log_file, 'w', encoding='utf-8', errors='replace') as handle:
+        handle.write(f'M4 Director render · {ident} · {utc_now()}\nfingerprint {mark}\n')
+    report_path = os.path.join(dest, 'render.json')
+    cached = read_json(report_path, {}) or {}
+    if (cached.get('ok') and cached.get('fingerprint') == mark
+            and cached.get('renderVersion') == RENDER_VERSION
+            and os.path.isfile(cached.get('outputAbs') or '')):
+        if log:
+            log('fingerprint unchanged — reusing the previous render')
+        if progress:
+            progress(100)
+        return {'ok': True, 'cached': True, 'output': cached['output'],
+                'verify': cached.get('verify'), 'fingerprint': mark,
+                'renderVersion': RENDER_VERSION}, None
+    env = os.environ.copy()
+    env.update({'HF_BAT': os.path.join(GOC, 'env-v2.bat'), 'HF_ROOT': GOC,
+                'PYTHONUTF8': '1', 'PYTHONIOENCODING': 'utf-8'})
+    parts, part_frames, errors = [], [], []
+    for index, scene in enumerate(scenes):
+        if cancelled and cancelled():
+            return None, 'cancelled'
+        composition = scene['compositionId']
+        span = round(float(scene['end']) - float(scene['start']), 6)
+        frames = int(round(span * 30))
+        part = os.path.join(parts_dir, f'{index + 1:02d}_{composition}.mp4')
+        raw = os.path.join(parts_dir, f'{index + 1:02d}_{composition}_raw.mp4')
+        if not os.path.isfile(part):
+            scene_rel = os.path.relpath(os.path.join(COMPOSITIONS, composition), GOC).replace('\\', '/')
+            raw_rel = os.path.relpath(raw, GOC).replace('\\', '/')
+            scene_env = dict(env)
+            scene_env.update({'HF_SCENE': scene_rel, 'HF_OUTPUT': raw_rel})
+            if log:
+                log(f'scene {scene["id"]} → rendering {span:.3f}s / {frames} frames')
+            ok, detail = _run_render_command(_hyperframes_command(scene_rel, raw_rel), scene_env, log_file,
+                                             register=register, cancelled=cancelled)
+            if not ok:
+                if detail == 'cancelled':
+                    return None, 'cancelled'
+                errors.append(f'{scene["id"]}: HyperFrames failed ({detail})')
+                break
+            if not os.path.isfile(raw):
+                errors.append(f'{scene["id"]}: HyperFrames wrote no output')
+                break
+            cut = run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-vf', 'fps=30',
+                       '-frames:v', str(frames), '-an', '-c:v', 'libx264', '-preset', 'veryfast',
+                       '-crf', '18', '-pix_fmt', 'yuv420p', part], timeout=600)
+            if cut.returncode != 0:
+                errors.append(f'{scene["id"]}: ffmpeg trim failed: {cut.stderr.strip()[:300]}')
+                break
+        if not os.path.isfile(part):
+            errors.append(f'{scene["id"]}: part missing')
+            break
+        parts.append(part)
+        part_frames.append(frames)
+        if log:
+            log(f'scene {scene["id"]} → ready ({os.path.getsize(part)} bytes)')
+        if progress:
+            progress(min(85, round(10 + 75 * (index + 1) / len(scenes))))
+    if errors:
+        result = {'ok': False, 'errors': errors, 'log': os.path.relpath(log_file, GOC).replace('\\', '/'),
+                  'fingerprint': mark, 'parts': [os.path.relpath(p, GOC).replace('\\', '/') for p in parts]}
+        write_json(report_path, result)
+        return result, None
+    # The compiled scenes live at absolute times.  Insert frame-exact frozen
+    # pads for the gaps between them, and a tail pad to the narration duration;
+    # otherwise concat would silently delete the silent gaps and drift audio.
+    concat_items, timeline_scenes, gap_reports = [], [], []
+    cursor_frame = 0
+    for index, (scene, part, frames) in enumerate(zip(scenes, parts, part_frames)):
+        if index:
+            gap_frames = max(0, round((float(scene['start']) - float(scenes[index - 1]['end'])) * 30))
+            if gap_frames:
+                pad = os.path.join(parts_dir, f'gap_{index:02d}.mp4')
+                ok, detail = _freeze_clip(parts[index - 1], pad, part_frames[index - 1] - 1,
+                                          gap_frames, log_file)
+                if not ok:
+                    errors.append(f'{scene["id"]}: gap pad failed: {detail[:200]}')
+                    break
+                concat_items.append(pad)
+                cursor_frame += gap_frames
+                declared = float(scene['start']) - float(scenes[index - 1]['end'])
+                rendered = gap_frames / 30.0
+                gap_reports.append({'after': scenes[index - 1]['id'], 'before': scene['id'],
+                                    'declared': round(declared, 6), 'rendered': round(rendered, 6),
+                                    'frames': gap_frames, 'delta': round(rendered - declared, 6),
+                                    'pass': abs(rendered - declared) <= FRAME + 1e-9})
+        concat_items.append(part)
+        rendered_start = cursor_frame / 30.0
+        delta = rendered_start - float(scene['start'])
+        timeline_scenes.append({'id': scene['id'], 'compiledStart': float(scene['start']),
+                                'renderStart': round(rendered_start, 6), 'frame': cursor_frame,
+                                'delta': round(delta, 6), 'pass': abs(delta) <= FRAME + 1e-9})
+        cursor_frame += frames
+    if errors:
+        result = {'ok': False, 'errors': errors, 'log': os.path.relpath(log_file, GOC).replace('\\', '/'),
+                  'fingerprint': mark, 'renderVersion': RENDER_VERSION}
+        write_json(report_path, result)
+        return result, None
+    tail_frames = max(0, round(video_dur * 30) - cursor_frame)
+    if tail_frames:
+        pad = os.path.join(parts_dir, 'tail.mp4')
+        ok, detail = _freeze_clip(parts[-1], pad, part_frames[-1] - 1, tail_frames, log_file)
+        if not ok:
+            errors.append(f'tail pad failed: {detail[:200]}')
+        else:
+            concat_items.append(pad)
+            cursor_frame += tail_frames
+    if errors:
+        result = {'ok': False, 'errors': errors, 'log': os.path.relpath(log_file, GOC).replace('\\', '/'),
+                  'fingerprint': mark, 'renderVersion': RENDER_VERSION}
+        write_json(report_path, result)
+        return result, None
+    timeline = {'frameSeconds': FRAME, 'status': 'PASS' if all(
+        item['pass'] for item in timeline_scenes + gap_reports) else 'PARTIAL',
+        'scenes': timeline_scenes, 'gaps': gap_reports,
+        'videoFrames': cursor_frame, 'videoDuration': round(cursor_frame / 30.0, 6),
+        'narrationDuration': video_dur}
+    joined = os.path.join(out_dir, 'joined.mp4')
+    list_file = os.path.join(out_dir, 'concat.txt')
+    with open(list_file, 'w', encoding='utf-8', newline='\n') as handle:
+        for item in concat_items:
+            handle.write("file '" + item.replace('\\', '/') + "'\n")
+    concat = run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0',
+                  '-i', list_file, '-c', 'copy', joined], timeout=600)
+    if concat.returncode != 0:
+        result = {'ok': False, 'errors': ['concat failed: ' + concat.stderr.strip()[:400]],
+                  'fingerprint': mark, 'renderVersion': RENDER_VERSION}
+        write_json(report_path, result)
+        return result, None
+    output_rel = f'evidence/m4-director-story.mp4' if ident == 'm4-story' else f'v2/output/{ident}-director.mp4'
+    output = os.path.join(GOC, output_rel)
+    os.makedirs(os.path.dirname(output), exist_ok=True)
+    final_audio = os.path.join(dest, 'audio', 'final.mp3')
+    mux = run(['ffmpeg', '-y', '-loglevel', 'error', '-i', joined, '-i', final_audio,
+               '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+               '-t', f'{video_dur:.6f}', output], timeout=600)
+    if mux.returncode != 0:
+        result = {'ok': False, 'errors': ['audio mux failed: ' + mux.stderr.strip()[:400]],
+                  'fingerprint': mark, 'renderVersion': RENDER_VERSION}
+        write_json(report_path, result)
+        return result, None
+    probe_done = run(['ffprobe', '-v', 'error', '-show_format', '-show_streams', '-of', 'json', output])
+    probe = json.loads(probe_done.stdout) if probe_done.returncode == 0 else {}
+    video = next((s for s in probe.get('streams', []) if s.get('codec_type') == 'video'), {})
+    audio = next((s for s in probe.get('streams', []) if s.get('codec_type') == 'audio'), {})
+    measured = float((probe.get('format') or {}).get('duration') or 0)
+    try:
+        probed_frames = int(video.get('nb_frames') or 0)
+    except (TypeError, ValueError):
+        probed_frames = 0
+    verify = {'ok': bool(video and audio and abs(measured - video_dur) <= FRAME + 0.01
+                         and timeline['status'] == 'PASS' and probed_frames == timeline['videoFrames']),
+              'duration': round(measured, 6), 'expected': video_dur,
+              'videoDuration': video.get('duration'), 'videoFrames': probed_frames,
+              'fps': video.get('r_frame_rate'), 'width': video.get('width'), 'height': video.get('height'),
+              'audioCodec': audio.get('codec_name'), 'sampleRate': audio.get('sample_rate'),
+              'channels': audio.get('channels'), 'audioSha256': sha256_file(final_audio)}
+    result = {'ok': verify['ok'], 'output': output_rel, 'outputAbs': output, 'verify': verify,
+              'timeline': timeline, 'fingerprint': mark, 'renderVersion': RENDER_VERSION,
+              'scenes': [{'id': s['id'], 'part': os.path.relpath(p, GOC).replace('\\', '/')}
+                         for s, p in zip(scenes, parts)],
+              'log': os.path.relpath(log_file, GOC).replace('\\', '/'), 'renderedAt': utc_now()}
+    write_json(report_path, result)
+    if progress:
+        progress(100)
+    if log:
+        log('render complete: ' + output_rel)
+    return result, None
+
+
+# ── Prototype CLI ──────────────────────────────────────────────────────────
+
+def prototype(task_dir):
+    narration = narration_from_task_dir(task_dir)
+    project = {'id': 'm4proto', 'name': 'M4A absolute timeline prototype',
+               'orientation': 'landscape', 'resolution': {'width': 1920, 'height': 1080},
+               'fps': 30, 'narration': narration, 'snapshots': {}}
+    end = narration['duration']
+    scene = {
+        'id': 's1', 'start': 0, 'end': round(end, 3), 'seed': 41, 'background': 'living-room',
+        'characters': [{'instance': 'con', 'assetId': 'u_character_15f55ff6', 'x': 480, 'height': 740, 'faces': 'me'},
+                       {'instance': 'me', 'assetId': 'mother', 'x': 1240, 'height': 760, 'faces': 'con'}],
+        'dialogueSegments': [{'segmentId': seg['id'], 'character': 'con' if index % 2 == 0 else 'me', 'talking': True}
+                             for index, seg in enumerate(narration['segments'])],
+        'actions': [{'id': 'a1', 'at': 3.83, 'character': 'con', 'action': 'nod'}],
+        'expressions': [{'at': 0, 'character': 'con', 'expression': 'happy'}],
+        'props': [], 'cameraTracks': [{'at': 0, 'shot': 'wide'}], 'transitions': [],
+    }
+    plan = {
+        'schemaVersion': SCHEMA_VERSION, 'projectId': project['id'], 'catalogHash': catalog_hash(),
+        'narrationRef': {'audioSha256': narration['audio']['sha256'], 'duration': narration['duration']},
+        'totalDuration': narration['duration'], 'orientation': 'landscape',
+        'resolution': project['resolution'], 'fps': 30,
+        'casting': [{'instance': 'con', 'characterId': 'u_character_15f55ff6', 'snapshotRef': 'live'},
+                    {'instance': 'me', 'characterId': 'mother', 'snapshotRef': 'live'}],
+        'scenes': [scene], 'captions': True,
+    }
+    verdict = validate_plan(project, plan)
+    print('VALIDATE', 'PASS' if verdict['ok'] else 'FAIL', verdict['errors'][:5], verdict['warnings'][:5])
+    if not verdict['ok']:
+        return 1
+    built = compile_plan(project, plan)
+    print('COMPILE', 'PASS' if built['ok'] else 'FAIL', built.get('errors', [])[:5])
+    if not built['ok']:
+        return 1
+    report = audio_sync_report(project, plan, built['scenes'])
+    print(json.dumps(report, ensure_ascii=False, indent=2)[:6000])
+    out_dir = os.path.join(GOC, 'tmp', 'm4-absolute-prototype.json')
+    write_json(out_dir, {'project': {'id': project['id'], 'narration': narration},
+                         'plan': plan, 'compile': built, 'sync': report})
+    print('saved', out_dir)
+    return 0 if report['status'] == 'PASS' else 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest='command')
+    item = sub.add_parser('prototype')
+    item.add_argument('--task', required=True)
+    args = parser.parse_args()
+    if args.command == 'prototype':
+        return prototype(args.task)
+    parser.print_help()
+    return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())

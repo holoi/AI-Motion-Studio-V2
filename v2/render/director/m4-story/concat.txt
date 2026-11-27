@@ -1,0 +1,6 @@
+file 'D:/AI-Motion-Studio-V2/v2/render/director/m4-story/parts/01_m4_m4-story_s1.mp4'
+file 'D:/AI-Motion-Studio-V2/v2/render/director/m4-story/parts/gap_01.mp4'
+file 'D:/AI-Motion-Studio-V2/v2/render/director/m4-story/parts/02_m4_m4-story_s2.mp4'
+file 'D:/AI-Motion-Studio-V2/v2/render/director/m4-story/parts/gap_02.mp4'
+file 'D:/AI-Motion-Studio-V2/v2/render/director/m4-story/parts/03_m4_m4-story_s3.mp4'
+file 'D:/AI-Motion-Studio-V2/v2/render/director/m4-story/parts/tail.mp4'

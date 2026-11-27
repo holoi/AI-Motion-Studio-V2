@@ -1,0 +1,186 @@
+{
+  "status": "PASS",
+  "frameSeconds": 0.03333333333333333,
+  "rounding": " timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ",
+  "segments": [
+    {
+      "segmentId": "seg_0",
+      "text": "Ngày bé, chúng ta luôn mong lớn thật nhanh, được rời xa quê hương, tự do sống cuộc đời mình muốn.",
+      "scene": "s1",
+      "sourceStart": 0.0,
+      "sourceEnd": 5.435,
+      "compiledStart": 0.0,
+      "compiledEnd": 5.43,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.005,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 0,
+      "compiledFrameStart": 0,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_1",
+      "text": "Nhưng khi trưởng thành, giữa thành phố đông đúc, đôi khi lại thấy cô đơn đến lạ.",
+      "scene": "s1",
+      "sourceStart": 5.555,
+      "sourceEnd": 10.116,
+      "compiledStart": 5.555,
+      "compiledEnd": 10.115,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.001,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 167,
+      "compiledFrameStart": 167,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_2",
+      "text": "Có những tối tan làm mệt mỏi, chỉ muốn gọi về nhà, nhưng lại sợ nghe mẹ hỏi: \"Con ăn cơm chưa? Có mệt lắm không?\"",
+      "scene": "s1",
+      "sourceStart": 10.236,
+      "sourceEnd": 17.471,
+      "compiledStart": 10.236,
+      "compiledEnd": 17.476,
+      "deltaStart": 0.0,
+      "deltaEnd": 0.005,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 307,
+      "compiledFrameStart": 307,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_3",
+      "text": "Bởi chỉ một câu hỏi giản đơn ấy cũng đủ khiến lòng mình nghẹn lại.",
+      "scene": "s2",
+      "sourceStart": 17.591,
+      "sourceEnd": 20.951,
+      "compiledStart": 17.591,
+      "compiledEnd": 20.951,
+      "deltaStart": 0.0,
+      "deltaEnd": 0.0,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 528,
+      "compiledFrameStart": 528,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_4",
+      "text": "Bỗng nhớ những bữa cơm gia đình, nhớ tiếng mẹ gọi, nhớ dáng bố ngồi trước hiên nhà.",
+      "scene": "s2",
+      "sourceStart": 21.071,
+      "sourceEnd": 25.725,
+      "compiledStart": 21.071,
+      "compiledEnd": 25.721,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.004,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 632,
+      "compiledFrameStart": 632,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_5",
+      "text": "Hóa ra, những điều ngày xưa từng thấy bình thường, giờ lại trở thành điều mong mỏi nhất.",
+      "scene": "s2",
+      "sourceStart": 25.845,
+      "sourceEnd": 30.523,
+      "compiledStart": 25.845,
+      "compiledEnd": 30.525,
+      "deltaStart": 0.0,
+      "deltaEnd": 0.002,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 775,
+      "compiledFrameStart": 775,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_6",
+      "text": "Càng lớn mới càng hiểu, không phải nơi nào nhiều ánh đèn cũng ấm áp, không phải cứ đi thật xa là tìm thấy hạnh phúc.",
+      "scene": "s3",
+      "sourceStart": 30.643,
+      "sourceEnd": 36.772,
+      "compiledStart": 30.643,
+      "compiledEnd": 36.773,
+      "deltaStart": 0.0,
+      "deltaEnd": 0.001,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 919,
+      "compiledFrameStart": 919,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_7",
+      "text": "Nếu hôm nay bạn đang sống xa quê, hãy dành chút thời gian gọi về cho bố mẹ.",
+      "scene": "s3",
+      "sourceStart": 36.892,
+      "sourceEnd": 41.172,
+      "compiledStart": 36.892,
+      "compiledEnd": 41.172,
+      "deltaStart": 0.0,
+      "deltaEnd": 0.0,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 1107,
+      "compiledFrameStart": 1107,
+      "pass": true
+    }
+  ],
+  "problems": [],
+  "audio": {
+    "duration": 41.312653,
+    "codec": "mp3",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitRate": 320000,
+    "format": "mp3",
+    "size": 1654116,
+    "sha256": "15ec5108f388a80a673f2a1a0b29438fdb1feda99ab26686f01ff8edd2dda213",
+    "integrity": "PASS (ffprobe + full decode)",
+    "originalDuration": 52.797528,
+    "trimmedFrom": "81ff6c13a307"
+  },
+  "gaps": [
+    {
+      "after": "seg_0",
+      "declared": 0.12,
+      "compiled": 0.12
+    },
+    {
+      "after": "seg_1",
+      "declared": 0.12,
+      "compiled": 0.12
+    },
+    {
+      "after": "seg_2",
+      "declared": 0.12,
+      "compiled": 0.12
+    },
+    {
+      "after": "seg_3",
+      "declared": 0.12,
+      "compiled": 0.12
+    },
+    {
+      "after": "seg_4",
+      "declared": 0.12,
+      "compiled": 0.12
+    },
+    {
+      "after": "seg_5",
+      "declared": 0.12,
+      "compiled": 0.12
+    },
+    {
+      "after": "seg_6",
+      "declared": 0.12,
+      "compiled": 0.12
+    }
+  ]
+}

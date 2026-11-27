@@ -234,7 +234,7 @@ def known(where, given, allowed):
         fail(f'{where}: unknown key "{key}"{hint}')
 
 
-TOP_KEYS = ('id', 'width', 'height', 'seed', 'gap', 'background', 'characters', 'props', 'script', 'camera', 'captions', 'layout', 'music', 'musicVolume', 'set', 'sides', 'intro', 'outro', 'marks', 'sounds', 'hook')
+TOP_KEYS = ('id', 'width', 'height', 'seed', 'gap', 'leadIn', 'background', 'characters', 'props', 'script', 'camera', 'captions', 'layout', 'music', 'musicVolume', 'set', 'sides', 'intro', 'outro', 'marks', 'sounds', 'hook')
 CARD_KEYS = ('title', 'text', 'cta', 'logo', 'dur', 'color')
 CHARACTER_KEYS = ('name', 'id', 'species', 'x', 'height', 'enter', 'seated', 'faces', 'voice', 'holds', 'holdsHidden', 'z', 'on', 'wears', 'side', 'rides')
 WEARABLES = ('cone', 'bandage')                          # phụ kiện thú đeo suốt cảnh (rig.wear)
@@ -1319,6 +1319,9 @@ def main():
     if args.no_outro: scene.pop('outro', None)
     if args.no_grain and isinstance(scene.get('set'), dict): scene['set']['grain'] = False
     known('scene', scene, TOP_KEYS)
+    for key in ('gap', 'leadIn'):
+        if key in scene and (isinstance(scene[key], bool) or not isinstance(scene[key], (int, float)) or scene[key] < 0):
+            fail(f'scene.{key} must be a non-negative number')
     scene['script'] = expand_combos(scene.get('script'))
     scene['script'] = pair_restrain(scene['script'])                    # đợt 38 B: giữ con vật vừa khít phần việc người kia
     if isinstance(scene.get('background'), dict): known('background', scene['background'], BACKGROUND_KEYS)
@@ -3384,7 +3387,7 @@ def main():
     // Turns play in order; the next starts when the previous is done. The camera cuts to whoever speaks.
     const talk = VGCharacter.conversation([
 {chr(10).join(lines)}
-    ], {{ {camera_code}gap: {float(scene.get('gap', 0.25))} }});
+    ], {{ {camera_code}leadIn: {float(scene.get('leadIn', 0.6))}, gap: {float(scene.get('gap', 0.25))} }});
 
     const tl = gsap.timeline({{ paused: true{timeline_hook} }});
 {t0_code}

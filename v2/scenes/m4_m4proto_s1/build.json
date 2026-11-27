@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "scene": "m4_m4proto_s1",
+  "output": "v2/scenes/m4_m4proto_s1",
+  "duration": 20.6,
+  "timelineDuration": 20.6,
+  "durationSource": "timings.json / composition data-duration",
+  "rawTimelineDuration": null,
+  "captionLayout": {
+    "enabled": true,
+    "leftPercent": 50,
+    "widthPercent": 72,
+    "topPercent": null,
+    "bottomPercent": 4,
+    "fontSize": 44,
+    "color": "#f5f8fa",
+    "outline": true,
+    "background": true,
+    "align": "center",
+    "maxChars": 42,
+    "maxLines": 2,
+    "padding": 10,
+    "cameraFill": 0.66,
+    "cameraCenterY": 0.45,
+    "safeMargins": {
+      "top": 60,
+      "right": 80,
+      "bottom": 48,
+      "left": 80
+    },
+    "orientation": "landscape"
+  },
+  "problems": [],
+  "warnings": [],
+  "storyWarnings": [],
+  "snapshots": [],
+  "info": {
+    "orientation": "landscape",
+    "aspectRatio": "16:9",
+    "backgroundImage": "../data/backgrounds/living-room.svg",
+    "characters": 2,
+    "turns": 8,
+    "problems": 0
+  },
+  "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m4proto_s1\\index.html\n  2 characters Â· 8 script entries Â· 4 voice lines Â· 20.6 s\n  m4_m4proto_seg_0.wav: con at 0.00 s (3.03 s)\n  m4_m4proto_seg_1.wav: me at 3.83 s (4.75 s)\n  m4_m4proto_seg_2.wav: con at 8.83 s (2.56 s)\n  m4_m4proto_seg_3.wav: me at 11.64 s (6.44 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m4proto_s1\\index.html      # timings, warnings and a contact sheet\n",
+  "indexSha256": "280d43259637fd98237893008b77d90e315bdad033f093051eb5a5e68bdab37a"
+}

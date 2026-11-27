@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "scenes[0].actions[1]: visual quality of 'drink' is PARTIAL",
+    "scenes[1].actions[1]: visual quality of 'drink' is PARTIAL",
+    "scenes[2].actions[0]: visual quality of 'drink' is PARTIAL"
+  ],
+  "info": {
+    "scenes": 3,
+    "segments": 8,
+    "catalogHash": "c24c5180e9c47692df4e59fa8cce4e78f6870996544dfa205926063f314f426a"
+  }
+}

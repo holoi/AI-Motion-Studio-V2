@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "scene": "m4_m4-story_s1",
+  "output": "v2/scenes/m4_m4-story_s1",
+  "duration": 20.4,
+  "timelineDuration": 20.4,
+  "durationSource": "timings.json / composition data-duration",
+  "rawTimelineDuration": null,
+  "captionLayout": {
+    "enabled": true,
+    "leftPercent": 50,
+    "widthPercent": 72,
+    "topPercent": null,
+    "bottomPercent": 4,
+    "fontSize": 44,
+    "color": "#f5f8fa",
+    "outline": true,
+    "background": true,
+    "align": "center",
+    "maxChars": 42,
+    "maxLines": 2,
+    "padding": 10,
+    "cameraFill": 0.66,
+    "cameraCenterY": 0.45,
+    "safeMargins": {
+      "top": 60,
+      "right": 80,
+      "bottom": 48,
+      "left": 80
+    },
+    "orientation": "landscape"
+  },
+  "problems": [],
+  "warnings": [],
+  "storyWarnings": [],
+  "snapshots": [],
+  "info": {
+    "orientation": "landscape",
+    "aspectRatio": "16:9",
+    "backgroundImage": "../data/backgrounds/yard.svg",
+    "characters": 2,
+    "turns": 5,
+    "problems": 0
+  },
+  "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m4-story_s1\\index.html\n  2 characters Â· 5 script entries Â· 3 voice lines Â· 20.4 s\n  m4_m4-story_seg_0.wav: a at 0.00 s (5.43 s)\n  m4_m4-story_seg_1.wav: b at 5.55 s (4.56 s)\n  m4_m4-story_seg_2.wav: a at 10.24 s (7.24 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m4-story_s1\\index.html      # timings, warnings and a contact sheet\n",
+  "indexSha256": "51f83038d5e1d4b11748b09b37b87ee6ab28fea5dd129d28567f0efaed7db9ea"
+}

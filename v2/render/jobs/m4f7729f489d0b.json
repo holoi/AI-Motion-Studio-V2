@@ -1,0 +1,19 @@
+{
+  "id": "m4f7729f489d0b",
+  "scene": "m4-story",
+  "status": "error",
+  "progress": 0,
+  "cancelRequested": false,
+  "logTail": [
+    "scene s1 → rendering 17.471s / 524 frames"
+  ],
+  "log": "v2/render/jobs/m4f7729f489d0b.log",
+  "pid": 8504,
+  "error": "s1: HyperFrames failed (exit 1)",
+  "cancelKill": {
+    "pid": 8504,
+    "killed": true,
+    "detail": "ERROR: The process \"8504\" not found."
+  },
+  "finishedAt": 1795754232.5692809
+}

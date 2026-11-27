@@ -15,6 +15,7 @@ export function shell(active) {
     ['builder.html', 'Character Builder'],
     ['catalog.html', 'Asset Catalog'],
     ['scene.html', 'Scene Studio'],
+    ['director.html', 'Director Studio'],
     ['index.html', 'Tổng quan'],
   ];
   document.body.insertAdjacentHTML('afterbegin', `

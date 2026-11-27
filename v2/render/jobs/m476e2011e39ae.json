@@ -1,0 +1,37 @@
+{
+  "id": "m476e2011e39ae",
+  "scene": "m4-story",
+  "status": "done",
+  "progress": 100,
+  "cancelRequested": false,
+  "logTail": [
+    "scene s1 → rendering 17.471s / 524 frames",
+    "scene s1 → ready (2122884 bytes)",
+    "scene s2 → rendering 12.932s / 388 frames",
+    "scene s2 → ready (1862007 bytes)",
+    "scene s3 → rendering 10.529s / 316 frames",
+    "scene s3 → ready (1397023 bytes)",
+    "render complete: evidence/m4-director-story.mp4"
+  ],
+  "log": "v2/render/jobs/m476e2011e39ae.log",
+  "pid": 31584,
+  "output": "evidence/m4-director-story.mp4",
+  "verify": {
+    "ok": true,
+    "duration": 41.300658,
+    "expected": 41.312653,
+    "fps": "30/1",
+    "width": 1920,
+    "height": 1080,
+    "audioCodec": "aac",
+    "sampleRate": "44100",
+    "channels": 1,
+    "audioSha256": "15ec5108f388a80a673f2a1a0b29438fdb1feda99ab26686f01ff8edd2dda213"
+  },
+  "cancelKill": {
+    "pid": 31584,
+    "killed": true,
+    "detail": "ERROR: The process \"31584\" not found."
+  },
+  "finishedAt": 1795754468.2534459
+}

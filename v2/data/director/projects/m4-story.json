@@ -1,0 +1,201 @@
+{
+  "id": "m4-story",
+  "name": "M4 Director Story",
+  "orientation": "landscape",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "fps": 30,
+  "snapshots": {},
+  "createdAt": "2026-11-27T04:30:32+00:00",
+  "updatedAt": "2026-11-27T04:30:32+00:00",
+  "version": 2,
+  "narration": {
+    "source": "TaoGiongDoc 81ff6c13a307",
+    "audio": {
+      "duration": 41.312653,
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 1,
+      "bitRate": 320000,
+      "format": "mp3",
+      "size": 1654116,
+      "sha256": "15ec5108f388a80a673f2a1a0b29438fdb1feda99ab26686f01ff8edd2dda213",
+      "integrity": "PASS (ffprobe + full decode)",
+      "originalDuration": 52.797528,
+      "trimmedFrom": "81ff6c13a307"
+    },
+    "duration": 41.312653,
+    "segments": [
+      {
+        "id": "seg_0",
+        "index": 0,
+        "text": "Ngày bé, chúng ta luôn mong lớn thật nhanh, được rời xa quê hương, tự do sống cuộc đời mình muốn.",
+        "start": 0.0,
+        "end": 5.435,
+        "duration": 5.435,
+        "pauseAfter": 0.12,
+        "audioName": "chunk_0.wav",
+        "audioRef": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects\\m4-story\\audio\\m4-story_chunk_0.wav",
+        "estimatedStart": 0,
+        "estimatedEnd": 9.73
+      },
+      {
+        "id": "seg_1",
+        "index": 1,
+        "text": "Nhưng khi trưởng thành, giữa thành phố đông đúc, đôi khi lại thấy cô đơn đến lạ.",
+        "start": 5.555,
+        "end": 10.116,
+        "duration": 4.561,
+        "pauseAfter": 0.12,
+        "audioName": "chunk_1.wav",
+        "audioRef": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects\\m4-story\\audio\\m4-story_chunk_1.wav",
+        "estimatedStart": 9.73,
+        "estimatedEnd": 17.841
+      },
+      {
+        "id": "seg_2",
+        "index": 2,
+        "text": "Có những tối tan làm mệt mỏi, chỉ muốn gọi về nhà, nhưng lại sợ nghe mẹ hỏi: \"Con ăn cơm chưa? Có mệt lắm không?\"",
+        "start": 10.236,
+        "end": 17.471,
+        "duration": 7.235,
+        "pauseAfter": 0.12,
+        "audioName": "chunk_2.wav",
+        "audioRef": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects\\m4-story\\audio\\m4-story_chunk_2.wav",
+        "estimatedStart": 17.841,
+        "estimatedEnd": 29.75
+      },
+      {
+        "id": "seg_3",
+        "index": 3,
+        "text": "Bởi chỉ một câu hỏi giản đơn ấy cũng đủ khiến lòng mình nghẹn lại.",
+        "start": 17.591,
+        "end": 20.951,
+        "duration": 3.36,
+        "pauseAfter": 0.12,
+        "audioName": "chunk_3.wav",
+        "audioRef": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects\\m4-story\\audio\\m4-story_chunk_3.wav",
+        "estimatedStart": 29.75,
+        "estimatedEnd": 36.866
+      },
+      {
+        "id": "seg_4",
+        "index": 4,
+        "text": "Bỗng nhớ những bữa cơm gia đình, nhớ tiếng mẹ gọi, nhớ dáng bố ngồi trước hiên nhà.",
+        "start": 21.071,
+        "end": 25.725,
+        "duration": 4.654,
+        "pauseAfter": 0.12,
+        "audioName": "chunk_4.wav",
+        "audioRef": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects\\m4-story\\audio\\m4-story_chunk_4.wav",
+        "estimatedStart": 36.866,
+        "estimatedEnd": 45.289
+      },
+      {
+        "id": "seg_5",
+        "index": 5,
+        "text": "Hóa ra, những điều ngày xưa từng thấy bình thường, giờ lại trở thành điều mong mỏi nhất.",
+        "start": 25.845,
+        "end": 30.523,
+        "duration": 4.678,
+        "pauseAfter": 0.12,
+        "audioName": "chunk_5.wav",
+        "audioRef": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects\\m4-story\\audio\\m4-story_chunk_5.wav",
+        "estimatedStart": 45.289,
+        "estimatedEnd": 53.712
+      },
+      {
+        "id": "seg_6",
+        "index": 6,
+        "text": "Càng lớn mới càng hiểu, không phải nơi nào nhiều ánh đèn cũng ấm áp, không phải cứ đi thật xa là tìm thấy hạnh phúc.",
+        "start": 30.643,
+        "end": 36.772,
+        "duration": 6.129,
+        "pauseAfter": 0.12,
+        "audioName": "chunk_6.wav",
+        "audioRef": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects\\m4-story\\audio\\m4-story_chunk_6.wav",
+        "estimatedStart": 53.712,
+        "estimatedEnd": 65.621
+      },
+      {
+        "id": "seg_7",
+        "index": 7,
+        "text": "Nếu hôm nay bạn đang sống xa quê, hãy dành chút thời gian gọi về cho bố mẹ.",
+        "start": 36.892,
+        "end": 41.172,
+        "duration": 4.28,
+        "pauseAfter": 0.12,
+        "audioName": "chunk_7.wav",
+        "audioRef": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects\\m4-story\\audio\\m4-story_chunk_7.wav",
+        "estimatedStart": 65.621,
+        "estimatedEnd": 74.044
+      }
+    ],
+    "subtitleCues": [
+      {
+        "index": 1,
+        "start": 0.0,
+        "end": 5.435,
+        "text": "Ngày bé, chúng ta luôn mong lớn thật nhanh, được rời xa quê hương, tự do sống cuộc đời mình muốn."
+      },
+      {
+        "index": 2,
+        "start": 5.555,
+        "end": 10.116,
+        "text": "Nhưng khi trưởng thành, giữa thành phố đông đúc, đôi khi lại thấy cô đơn đến lạ."
+      },
+      {
+        "index": 3,
+        "start": 10.236,
+        "end": 17.471,
+        "text": "Có những tối tan làm mệt mỏi, chỉ muốn gọi về nhà, nhưng lại sợ nghe mẹ hỏi: \"Con ăn cơm chưa? Có mệt lắm không?\""
+      },
+      {
+        "index": 4,
+        "start": 17.591,
+        "end": 20.951,
+        "text": "Bởi chỉ một câu hỏi giản đơn ấy cũng đủ khiến lòng mình nghẹn lại."
+      },
+      {
+        "index": 5,
+        "start": 21.071,
+        "end": 25.725,
+        "text": "Bỗng nhớ những bữa cơm gia đình, nhớ tiếng mẹ gọi, nhớ dáng bố ngồi trước hiên nhà."
+      },
+      {
+        "index": 6,
+        "start": 25.845,
+        "end": 30.523,
+        "text": "Hóa ra, những điều ngày xưa từng thấy bình thường, giờ lại trở thành điều mong mỏi nhất."
+      },
+      {
+        "index": 7,
+        "start": 30.643,
+        "end": 36.772,
+        "text": "Càng lớn mới càng hiểu, không phải nơi nào nhiều ánh đèn cũng ấm áp, không phải cứ đi thật xa là tìm thấy hạnh phúc."
+      },
+      {
+        "index": 8,
+        "start": 36.892,
+        "end": 41.172,
+        "text": "Nếu hôm nay bạn đang sống xa quê, hãy dành chút thời gian gọi về cho bố mẹ."
+      }
+    ],
+    "gapCount": 8,
+    "tailPadding": 0.140653,
+    "taskId": "81ff6c13a307",
+    "originalText": "Ngày bé, chúng ta luôn mong lớn thật nhanh, được rời xa quê hương, tự do sống cuộc đời mình muốn.\n\nNhưng khi trưởng thành, giữa thành phố đông đúc, đôi khi lại thấy cô đơn đến lạ.\n\nCó những tối tan làm mệt mỏi, chỉ muốn gọi về nhà, nhưng lại sợ nghe mẹ hỏi: \"Con ăn cơm chưa? Có mệt lắm không?\"\n\nBởi chỉ một câu hỏi giản đơn ấy cũng đủ khiến lòng mình nghẹn lại.\n\nBỗng nhớ những bữa cơm gia đình, nhớ tiếng mẹ gọi, nhớ dáng bố ngồi trước hiên nhà.\n\nHóa ra, những điều ngày xưa từng thấy bình thường, giờ lại trở thành điều mong mỏi nhất.\n\nCàng lớn mới càng hiểu, không phải nơi nào nhiều ánh đèn cũng ấm áp, không phải cứ đi thật xa là tìm thấy hạnh phúc.\n\nNếu hôm nay bạn đang sống xa quê, hãy dành chút thời gian gọi về cho bố mẹ.\n\nBởi điều bố mẹ mong nhất không phải là bạn kiếm được bao nhiêu tiền, mà là biết con mình vẫn bình an.\n\nNgày bé, chỉ mong được rời khỏi nhà. Trưởng thành rồi, mới hiểu nhà chính là nơi luôn chờ ta trở về."
+  },
+  "narrationImport": {
+    "sourceId": "81ff6c13a307",
+    "importedAt": "2026-11-27T04:30:32+00:00",
+    "maxSegments": 8,
+    "truncated": true,
+    "trimEnd": 41.292,
+    "originalDuration": 52.797528,
+    "finalAudio": "v2/data/director/projects/m4-story/audio/final.mp3",
+    "subtitleFile": "v2/data/director/projects/m4-story/subtitles.srt"
+  }
+}

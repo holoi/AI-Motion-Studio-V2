@@ -1,0 +1,81 @@
+{
+  "id": "m4_m4-story_s3",
+  "seed": 43,
+  "width": 1920,
+  "height": 1080,
+  "background": {
+    "image": "../data/backgrounds/kitchen.svg",
+    "wallDark": "#e9e4d8"
+  },
+  "characters": [
+    {
+      "x": 520,
+      "height": 740,
+      "faces": "b",
+      "name": "a",
+      "id": "boy"
+    },
+    {
+      "x": 1320,
+      "height": 760,
+      "faces": "a",
+      "holds": {
+        "R": "cup"
+      },
+      "name": "b",
+      "id": "mother"
+    }
+  ],
+  "props": [],
+  "script": [
+    {
+      "together": [
+        {
+          "who": "a",
+          "say": "Càng lớn mới càng hiểu, không phải nơi nào nhiều ánh đèn cũng ấm áp, không phải cứ đi thật xa là tìm thấy hạnh phúc.",
+          "audio": "audio/m4_m4-story_seg_6.wav",
+          "mood": "thinking",
+          "shot": "full"
+        },
+        {
+          "who": "b",
+          "do": [
+            "drink"
+          ],
+          "shot": false
+        }
+      ]
+    },
+    {
+      "who": "b",
+      "do": [
+        [
+          "idle",
+          0.019
+        ]
+      ]
+    },
+    {
+      "together": [
+        {
+          "who": "b",
+          "say": "Nếu hôm nay bạn đang sống xa quê, hãy dành chút thời gian gọi về cho bố mẹ.",
+          "audio": "audio/m4_m4-story_seg_7.wav",
+          "mood": "happy",
+          "shot": "chest"
+        },
+        {
+          "who": "a",
+          "do": [
+            "walk"
+          ],
+          "shot": false
+        }
+      ]
+    }
+  ],
+  "camera": true,
+  "captions": true,
+  "gap": 0,
+  "leadIn": 0
+}

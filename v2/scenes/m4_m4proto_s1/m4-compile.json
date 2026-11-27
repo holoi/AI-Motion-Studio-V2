@@ -1,0 +1,215 @@
+{
+  "projectId": "m4proto",
+  "scene": {
+    "id": "s1",
+    "start": 0,
+    "end": 18.329,
+    "seed": 41,
+    "background": "living-room",
+    "characters": [
+      {
+        "instance": "con",
+        "assetId": "u_character_15f55ff6",
+        "x": 480,
+        "height": 740,
+        "faces": "me"
+      },
+      {
+        "instance": "me",
+        "assetId": "mother",
+        "x": 1240,
+        "height": 760,
+        "faces": "con"
+      }
+    ],
+    "dialogueSegments": [
+      {
+        "segmentId": "seg_0",
+        "character": "con",
+        "talking": true
+      },
+      {
+        "segmentId": "seg_1",
+        "character": "me",
+        "talking": true
+      },
+      {
+        "segmentId": "seg_2",
+        "character": "con",
+        "talking": true
+      },
+      {
+        "segmentId": "seg_3",
+        "character": "me",
+        "talking": true
+      }
+    ],
+    "actions": [
+      {
+        "id": "a1",
+        "at": 3.83,
+        "character": "con",
+        "action": "nod"
+      }
+    ],
+    "expressions": [
+      {
+        "at": 0,
+        "character": "con",
+        "expression": "happy"
+      }
+    ],
+    "props": [],
+    "cameraTracks": [
+      {
+        "at": 0,
+        "shot": "wide"
+      }
+    ],
+    "transitions": []
+  },
+  "waits": {
+    "w0": 0.696,
+    "w1": 0.152,
+    "w2": 0.149,
+    "w3": 0.0
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "duration": 20.9,
+      "lines": [
+        {
+          "start": 0,
+          "end": 3.0300000000000002,
+          "text": "Đêm nay, thành phố bỗng yên tĩnh lạ thường."
+        },
+        {
+          "start": 3.93,
+          "end": 8.68,
+          "text": "Tôi dừng lại bên khung cửa và tự hỏi: điều gì khiến một người thật sự bình yên?"
+        },
+        {
+          "start": 9.03,
+          "end": 11.59,
+          "text": "Có lẽ bình yên không nằm ở nơi quá xa."
+        },
+        {
+          "start": 11.94,
+          "end": 18.38,
+          "text": "Bình yên bắt đầu từ một hơi thở chậm, một lời cảm ơn, và khoảnh khắc ta biết trân trọng những người vẫn ở bên mình."
+        }
+      ],
+      "adjusted": [
+        {
+          "wait": "w0",
+          "delta": -0.104
+        },
+        {
+          "wait": "w1",
+          "delta": -0.202
+        },
+        {
+          "wait": "w2",
+          "delta": -0.303
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "duration": 20.3,
+      "lines": [
+        {
+          "start": 0,
+          "end": 3.0300000000000002,
+          "text": "Đêm nay, thành phố bỗng yên tĩnh lạ thường."
+        },
+        {
+          "start": 3.826,
+          "end": 8.576,
+          "text": "Tôi dừng lại bên khung cửa và tự hỏi: điều gì khiến một người thật sự bình yên?"
+        },
+        {
+          "start": 8.724,
+          "end": 11.283999999999999,
+          "text": "Có lẽ bình yên không nằm ở nơi quá xa."
+        },
+        {
+          "start": 11.384,
+          "end": 17.824,
+          "text": "Bình yên bắt đầu từ một hơi thở chậm, một lời cảm ơn, và khoảnh khắc ta biết trân trọng những người vẫn ở bên mình."
+        }
+      ],
+      "adjusted": [
+        {
+          "wait": "w1",
+          "delta": 0.104
+        },
+        {
+          "wait": "w2",
+          "delta": 0.253
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "duration": 20.7,
+      "lines": [
+        {
+          "start": 0,
+          "end": 3.0300000000000002,
+          "text": "Đêm nay, thành phố bỗng yên tĩnh lạ thường."
+        },
+        {
+          "start": 3.826,
+          "end": 8.576,
+          "text": "Tôi dừng lại bên khung cửa và tự hỏi: điều gì khiến một người thật sự bình yên?"
+        },
+        {
+          "start": 8.828,
+          "end": 11.387999999999998,
+          "text": "Có lẽ bình yên không nằm ở nơi quá xa."
+        },
+        {
+          "start": 11.741,
+          "end": 18.181,
+          "text": "Bình yên bắt đầu từ một hơi thở chậm, một lời cảm ơn, và khoảnh khắc ta biết trân trọng những người vẫn ở bên mình."
+        }
+      ],
+      "adjusted": [
+        {
+          "wait": "w2",
+          "delta": -0.104
+        }
+      ]
+    },
+    {
+      "attempt": 4,
+      "duration": 20.6,
+      "lines": [
+        {
+          "start": 0,
+          "end": 3.0300000000000002,
+          "text": "Đêm nay, thành phố bỗng yên tĩnh lạ thường."
+        },
+        {
+          "start": 3.826,
+          "end": 8.576,
+          "text": "Tôi dừng lại bên khung cửa và tự hỏi: điều gì khiến một người thật sự bình yên?"
+        },
+        {
+          "start": 8.828,
+          "end": 11.387999999999998,
+          "text": "Có lẽ bình yên không nằm ở nơi quá xa."
+        },
+        {
+          "start": 11.637,
+          "end": 18.077,
+          "text": "Bình yên bắt đầu từ một hơi thở chậm, một lời cảm ơn, và khoảnh khắc ta biết trân trọng những người vẫn ở bên mình."
+        }
+      ],
+      "adjusted": []
+    }
+  ],
+  "compiledAt": "2026-11-27T04:43:44+00:00"
+}

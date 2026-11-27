@@ -1,0 +1,30 @@
+{
+  "id": "m4939729710036",
+  "scene": "m4-story",
+  "status": "done",
+  "progress": 100,
+  "cancelRequested": false,
+  "logTail": [
+    "scene s1 → ready (2122884 bytes)",
+    "scene s2 → ready (1862007 bytes)",
+    "scene s3 → ready (1397023 bytes)",
+    "render complete: evidence/m4-director-story.mp4"
+  ],
+  "log": "v2/render/jobs/m4939729710036.log",
+  "output": "evidence/m4-director-story.mp4",
+  "verify": {
+    "ok": true,
+    "duration": 41.300658,
+    "expected": 41.312653,
+    "videoDuration": "41.299674",
+    "videoFrames": 1239,
+    "fps": "30/1",
+    "width": 1920,
+    "height": 1080,
+    "audioCodec": "aac",
+    "sampleRate": "44100",
+    "channels": 1,
+    "audioSha256": "15ec5108f388a80a673f2a1a0b29438fdb1feda99ab26686f01ff8edd2dda213"
+  },
+  "finishedAt": 1795754582.5779421
+}

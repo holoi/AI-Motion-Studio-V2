@@ -228,6 +228,93 @@ def scene_tool():
     return v2_scene_build
 
 
+def director_tool():
+    module_dir = os.path.dirname(os.path.abspath(__file__))
+    if module_dir not in sys.path:
+        sys.path.insert(0, module_dir)
+    import v2_director
+    return v2_director
+
+
+def director_render_worker(job_id, ident):
+    job = job_of(job_id) or {'id': job_id}
+    log_file = os.path.join(V2_JOBS, job_id + '.log')
+    os.makedirs(V2_JOBS, exist_ok=True)
+    job.update({'status': 'running', 'progress': 0, 'scene': ident,
+                'logTail': [], 'cancelRequested': False, 'log': os.path.relpath(log_file, GOC).replace(os.sep, '/')})
+    write_job(job)
+
+    def progress(value):
+        live = job_of(job_id) or job
+        live['progress'] = int(value)
+        write_job(live)
+
+    def log(message):
+        live = job_of(job_id) or job
+        tail = list(live.get('logTail') or [])
+        tail.append(str(message))
+        live['logTail'] = tail[-30:]
+        write_job(live)
+        with open(log_file, 'a', encoding='utf-8', errors='replace') as handle:
+            handle.write(str(message) + '\n')
+
+    def register(proc):
+        with LOCK:
+            getattr(stop_process, 'procs', {})[job_id] = proc
+        live = job_of(job_id) or job
+        live['pid'] = proc.pid
+        write_job(live)
+
+    def cancelled():
+        return bool((job_of(job_id) or {}).get('cancelRequested'))
+
+    try:
+        result, error = director_tool().render_project(ident, progress=progress, log=log,
+                                                        register=register, cancelled=cancelled)
+        live = job_of(job_id) or job
+        if error == 'cancelled':
+            live['status'] = 'cancelled'
+        elif error:
+            live['status'], live['error'] = 'error', str(error)[:800]
+        elif result and result.get('ok'):
+            live['status'], live['progress'] = 'done', 100
+            live['output'] = result.get('output')
+            live['verify'] = result.get('verify')
+        else:
+            live['status'] = 'error'
+            live['error'] = '; '.join((result or {}).get('errors', ['render failed']))[:800]
+        if cancelled():
+            live['status'] = 'cancelled'
+    except (OSError, subprocess.TimeoutExpired, ValueError, RuntimeError) as error:
+        live = job_of(job_id) or job
+        live['status'], live['error'] = 'error', str(error)[:800]
+    finally:
+        stop_process(job_id)
+        live = job_of(job_id) or job
+        live['finishedAt'] = time.time()
+        write_job(live)
+
+
+def director_project_detail(ident):
+    tool = director_tool()
+    project = tool.load_project(ident)
+    if project is None:
+        return None
+    base = tool.project_dir(ident)
+    detail = dict(project)
+    for name, key in (('context.json', 'context'), ('plan.json', 'plan'),
+                      ('validation.json', 'validation'), ('compile.json', 'compile'),
+                      ('sync.json', 'sync'), ('render.json', 'render')):
+        detail[key] = read_json(os.path.join(base, name))
+    detail['instructions'] = None
+    path = os.path.join(base, 'instructions.md')
+    if os.path.isfile(path):
+        detail['instructions'] = open(path, encoding='utf-8').read()
+    detail['files'] = sorted(os.path.relpath(os.path.join(root, name), GOC).replace(os.sep, '/')
+                             for root, _, names in os.walk(base) for name in names)
+    return detail
+
+
 def project_path(ident):
     return os.path.join(V2_SCENES, ident + '.project.json')
 
@@ -520,7 +607,20 @@ class H(http.server.SimpleHTTPRequestHandler):
         pass
 
     def translate_path(self, path):
-        clean = urllib.parse.unquote(path.split('?', 1)[0].split('#', 1)[0])
+        raw = path.split('?', 1)[0].split('#', 1)[0]
+        # Milestone 4: refuse traversal segments before normpath can collapse
+        # them back inside GOC.  Decode repeatedly so %2e%2e / double encoding
+        # cannot smuggle a parent segment past the check.
+        decoded = raw
+        for _ in range(3):
+            nxt = urllib.parse.unquote(decoded)
+            if nxt == decoded:
+                break
+            decoded = nxt
+        for candidate in (raw, decoded):
+            if '..' in re.split(r'[\\/]+', candidate):
+                return os.path.join(GOC, '__outside__')
+        clean = decoded
         if MOUNT and clean.startswith(MOUNT_PREFIX):
             base, relative = MOUNT, clean[len(MOUNT_PREFIX):]
         else:
@@ -605,6 +705,37 @@ class H(http.server.SimpleHTTPRequestHandler):
             result['scene'] = read_json(scene_path(ident), project.get('scene'))
             result['build'] = read_json(os.path.join(composition_path(ident), 'build.json'))
             return self._tra(200, result)
+        # ── Milestone 4 · Director Studio ──
+        if path == '/api/v2/director/sources':
+            return self._tra(200, {'sources': director_tool().list_sources(),
+                                   'root': director_tool().TAO_ROOT})
+        if path == '/api/v2/director/projects':
+            return self._tra(200, {'projects': director_tool().list_projects()})
+        m = re.fullmatch(r'/api/v2/director/render/([a-z0-9]{1,24})', path)
+        if m:
+            job = job_of(m.group(1))
+            if job is None:
+                return self._tra(404, {'error': 'not found'})
+            return self._tra(200, job)
+        m = re.fullmatch(r'/api/v2/director/project/([a-z][a-z0-9_-]{0,47})/context', path)
+        if m:
+            result, error = director_tool().export_context(m.group(1))
+            if error:
+                return self._tra(400, {'error': error})
+            return self._tra(200, {'status': 'ok', 'contextFile': result['contextFile'],
+                                   'instructionsFile': result['instructionsFile']})
+        m = re.fullmatch(r'/api/v2/director/project/([a-z][a-z0-9_-]{0,47})/sync', path)
+        if m:
+            result, error = director_tool().sync_report_for(m.group(1))
+            if error:
+                return self._tra(400, {'error': error})
+            return self._tra(200, result)
+        m = re.fullmatch(r'/api/v2/director/project/([a-z][a-z0-9_-]{0,47})', path)
+        if m:
+            detail = director_project_detail(m.group(1))
+            if detail is None:
+                return self._tra(404, {'error': 'not found'})
+            return self._tra(200, detail)
         if path == '/api/v2/render':
             items = []
             for file in sorted(glob.glob(os.path.join(V2_JOBS, '*.json'))):
@@ -780,6 +911,64 @@ class H(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = urllib.parse.urlsplit(self.path).path
+        # ── Milestone 4 · Director Studio ──
+        if path == '/api/v2/director/projects':
+            try:
+                payload = self._body()
+            except (ValueError, UnicodeDecodeError) as error:
+                return self._tra(400, {'error': str(error)})
+            with LOCK:
+                project, error = director_tool().create_project(payload)
+            if error:
+                return self._tra(400, {'error': error})
+            return self._tra(201, {'status': 'ok', 'project': project})
+        m = re.fullmatch(r'/api/v2/director/project/([a-z][a-z0-9_-]{0,47})/narration', path)
+        if m:
+            try:
+                payload = self._body()
+            except (ValueError, UnicodeDecodeError) as error:
+                return self._tra(400, {'error': str(error)})
+            result, error = director_tool().import_source(m.group(1), payload.get('sourceId'),
+                                                           payload.get('maxSegments'))
+            if error:
+                return self._tra(400, {'error': error})
+            return self._tra(200, {'status': 'ok', 'narration': result['import']['narration']})
+        m = re.fullmatch(r'/api/v2/director/project/([a-z][a-z0-9_-]{0,47})/(context|validate|compile|render)', path)
+        if m:
+            ident, action = m.group(1), m.group(2)
+            payload = {}
+            try:
+                payload = self._body()
+            except (ValueError, UnicodeDecodeError):
+                if action in ('validate', 'compile'):
+                    return self._tra(400, {'error': 'JSON body required'})
+            if action == 'context':
+                result, error = director_tool().export_context(ident)
+                if error:
+                    return self._tra(400, {'error': error})
+                return self._tra(200, {'status': 'ok', 'contextFile': result['contextFile']})
+            if action == 'validate':
+                verdict, error = director_tool().validate_project_plan(ident, payload)
+                if error:
+                    return self._tra(400, {'error': error})
+                return self._tra(200 if verdict['ok'] else 422, verdict)
+            if action == 'compile':
+                result, error = director_tool().compile_project(ident, payload or None)
+                if error:
+                    return self._tra(400, {'error': error})
+                return self._tra(200 if result.get('ok') else 422, result)
+            job_id = 'm4' + __import__('secrets').token_hex(6)
+            job = {'id': job_id, 'scene': ident, 'status': 'queued', 'progress': 0,
+                   'cancelRequested': False, 'logTail': []}
+            write_job(job)
+            threading.Thread(target=director_render_worker, args=(job_id, ident), daemon=True).start()
+            return self._tra(202, {'status': 'accepted', 'job': job_id})
+        m = re.fullmatch(r'/api/v2/director/render/([a-z0-9]{1,24})/cancel', path)
+        if m:
+            job, killed = request_cancel(m.group(1))
+            if job is None:
+                return self._tra(404, {'error': 'not found'})
+            return self._tra(200, {'status': job.get('status'), 'processStopped': killed})
         if path == '/api/v2/scenes':
             return self._save_scene()
         if path == '/api/v2/backgrounds':

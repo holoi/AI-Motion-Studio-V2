@@ -1,0 +1,126 @@
+{
+  "projectId": "m4-story",
+  "scene": {
+    "id": "s3",
+    "start": 30.643,
+    "end": 41.172,
+    "background": "kitchen",
+    "seed": 43,
+    "characters": [
+      {
+        "instance": "a",
+        "assetId": "boy",
+        "x": 520,
+        "height": 740,
+        "faces": "b"
+      },
+      {
+        "instance": "b",
+        "assetId": "mother",
+        "x": 1320,
+        "height": 760,
+        "faces": "a",
+        "holds": {
+          "R": "cup"
+        }
+      }
+    ],
+    "dialogueSegments": [
+      {
+        "segmentId": "seg_6",
+        "character": "a",
+        "talking": true
+      },
+      {
+        "segmentId": "seg_7",
+        "character": "b",
+        "talking": true
+      }
+    ],
+    "actions": [
+      {
+        "id": "b-drink-3",
+        "at": 30.643,
+        "character": "b",
+        "action": "drink",
+        "duration": 1.38
+      },
+      {
+        "id": "a-walk-4",
+        "at": 36.892,
+        "character": "a",
+        "action": "walk",
+        "duration": 1.38
+      }
+    ],
+    "expressions": [
+      {
+        "at": 30.643,
+        "character": "a",
+        "expression": "thinking"
+      },
+      {
+        "at": 36.892,
+        "character": "b",
+        "expression": "happy"
+      }
+    ],
+    "props": [],
+    "cameraTracks": [
+      {
+        "at": 30.643,
+        "shot": "full"
+      },
+      {
+        "at": 36.892,
+        "shot": "chest"
+      }
+    ],
+    "transitions": []
+  },
+  "waits": {
+    "w0": 0.019
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "duration": 12.8,
+      "lines": [
+        {
+          "start": 0,
+          "end": 6.13,
+          "text": "Càng lớn mới càng hiểu, không phải nơi nào nhiều ánh đèn cũng ấm áp, không phải cứ đi thật xa là tìm thấy hạnh phúc."
+        },
+        {
+          "start": 6.35,
+          "end": 10.629999999999999,
+          "text": "Nếu hôm nay bạn đang sống xa quê, hãy dành chút thời gian gọi về cho bố mẹ."
+        }
+      ],
+      "adjusted": [
+        {
+          "wait": "w0",
+          "delta": -0.101
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "duration": 12.7,
+      "lines": [
+        {
+          "start": 0,
+          "end": 6.13,
+          "text": "Càng lớn mới càng hiểu, không phải nơi nào nhiều ánh đèn cũng ấm áp, không phải cứ đi thật xa là tìm thấy hạnh phúc."
+        },
+        {
+          "start": 6.249,
+          "end": 10.529,
+          "text": "Nếu hôm nay bạn đang sống xa quê, hãy dành chút thời gian gọi về cho bố mẹ."
+        }
+      ],
+      "adjusted": []
+    }
+  ],
+  "compiledAt": "2026-11-27T04:36:51+00:00"
+}

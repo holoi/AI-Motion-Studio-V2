@@ -1,0 +1,105 @@
+{
+  "id": "m4_m4proto_s1",
+  "seed": 41,
+  "width": 1920,
+  "height": 1080,
+  "background": {
+    "image": "../data/backgrounds/living-room.svg",
+    "wallDark": "#e9e4d8"
+  },
+  "characters": [
+    {
+      "x": 480,
+      "height": 740,
+      "faces": "me",
+      "name": "con",
+      "id": "u_character_15f55ff6"
+    },
+    {
+      "x": 1240,
+      "height": 760,
+      "faces": "con",
+      "name": "me",
+      "id": "mother"
+    }
+  ],
+  "props": [],
+  "script": [
+    {
+      "who": "con",
+      "say": "Đêm nay, thành phố bỗng yên tĩnh lạ thường.",
+      "audio": "audio/m4_m4proto_seg_0.wav",
+      "mood": "happy",
+      "shot": "wide"
+    },
+    {
+      "who": "me",
+      "do": [
+        [
+          "idle",
+          0.696
+        ]
+      ]
+    },
+    {
+      "together": [
+        {
+          "who": "me",
+          "say": "Tôi dừng lại bên khung cửa và tự hỏi: điều gì khiến một người thật sự bình yên?",
+          "audio": "audio/m4_m4proto_seg_1.wav",
+          "shot": "wide"
+        },
+        {
+          "who": "con",
+          "do": [
+            "nod"
+          ],
+          "shot": false
+        }
+      ]
+    },
+    {
+      "who": "con",
+      "do": [
+        [
+          "idle",
+          0.152
+        ]
+      ]
+    },
+    {
+      "who": "con",
+      "say": "Có lẽ bình yên không nằm ở nơi quá xa.",
+      "audio": "audio/m4_m4proto_seg_2.wav",
+      "shot": "wide"
+    },
+    {
+      "who": "me",
+      "do": [
+        [
+          "idle",
+          0.149
+        ]
+      ]
+    },
+    {
+      "who": "me",
+      "say": "Bình yên bắt đầu từ một hơi thở chậm, một lời cảm ơn, và khoảnh khắc ta biết trân trọng những người vẫn ở bên mình.",
+      "audio": "audio/m4_m4proto_seg_3.wav",
+      "shot": "wide"
+    },
+    {
+      "who": "con",
+      "do": [
+        [
+          "idle",
+          0.0
+        ]
+      ]
+    }
+  ],
+  "camera": true,
+  "captions": true,
+  "gap": 0,
+  "leadIn": 0
+}

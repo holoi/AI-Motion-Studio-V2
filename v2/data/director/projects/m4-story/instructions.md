@@ -1,0 +1,50 @@
+# AI Director Instructions — Milestone 4
+
+Schema: `m4-director/1` · Project: `m4-story` · landscape 1920×1080 @ 30 FPS.
+Catalog hash: `c24c5180e9c47692df4e59fa8cce4e78f6870996544dfa205926063f314f426a`. Narration duration: `41.312653s`.
+
+Bạn là đạo diễn. Trả về **một JSON object duy nhất**, không markdown, không HTML, không CSS, không JS.
+Chỉ dùng ID có trong `ai-director-context.json`. Không bịa action ID, character ID hay background ID.
+
+## Cấu trúc tối thiểu
+
+```json
+{
+  "schemaVersion": "m4-director/1",
+  "projectId": "m4-story",
+  "catalogHash": "c24c5180e9c47692df4e59fa8cce4e78f6870996544dfa205926063f314f426a",
+  "narrationRef": { "audioSha256": "...", "duration": 0 },
+  "totalDuration": 0,
+  "orientation": "landscape",
+  "resolution": { "width": 0, "height": 0 },
+  "fps": 30,
+  "casting": [{ "instance": "con", "characterId": "u_...", "snapshotRef": "live" }],
+  "scenes": [{
+    "id": "s1", "start": 0, "end": 0, "background": "living-room",
+    "characters": [{ "instance": "con", "assetId": "u_...", "x": 480, "height": 740 }],
+    "dialogueSegments": [{ "segmentId": "seg_0", "character": "con", "talking": true }],
+    "actions": [{ "id": "a1", "at": 1.2, "character": "con", "action": "wave" }],
+    "expressions": [{ "at": 0, "character": "con", "expression": "happy" }],
+    "props": [{ "kind": "chair", "x": 640, "height": 760 }],
+    "cameraTracks": [{ "at": 0, "shot": "wide" }],
+    "transitions": [{ "at": 12.0, "type": "cut" }]
+  }]
+}
+```
+
+## Quy tắc bắt buộc
+
+- Mọi `start`, `end`, `at` là **giây tuyệt đối** tính từ đầu audio. Không cộng dồn duration để dời segment sau.
+- Dùng đúng 100% narration segment, mỗi segment một lần. Không cắt, kéo, tăng tốc hay chèn silence.
+- Giữ gap của TaoGiongDoc. Action phải nằm trong khoảng được phân bổ; nếu không vừa, báo lỗi thay vì tự thay thế.
+- `talking: true` mới cho nhân vật mấp máy miệng. Không tự động cho mọi nhân vật nói theo voice-over.
+- Cùng một `instance` ở nhiều scene phải giữ nguyên `characterId` và `snapshotRef`.
+- Chỉ `cut` được hỗ trợ. Không dùng fade/dissolve; không đưa HTML/CSS/JS hay đường dẫn file vào plan.
+- Phụ đề lấy subtitleCues đã import, không tự sinh từ duration của scene.
+
+## Catalog
+
+- 157 action entries gồm action thật, alias, variant và combo — xem kỹ `kind`. Các mục `productionReady: true` đã được kiểm thử runtime M3.1 nhưng Visual Review vẫn PARTIAL.
+- `interactionVerified: false` trên chair/table/cup: action ghế/ly cần kiểm tra trực quan thêm.
+- Background: living-room, kitchen, yard, street, village.
+- Camera: face, chest, full, wide.

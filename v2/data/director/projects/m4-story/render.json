@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "output": "evidence/m4-director-story.mp4",
+  "outputAbs": "D:\\AI-Motion-Studio-V2\\evidence/m4-director-story.mp4",
+  "verify": {
+    "ok": true,
+    "duration": 41.300658,
+    "expected": 41.312653,
+    "videoDuration": "41.299674",
+    "videoFrames": 1239,
+    "fps": "30/1",
+    "width": 1920,
+    "height": 1080,
+    "audioCodec": "aac",
+    "sampleRate": "44100",
+    "channels": 1,
+    "audioSha256": "15ec5108f388a80a673f2a1a0b29438fdb1feda99ab26686f01ff8edd2dda213"
+  },
+  "timeline": {
+    "frameSeconds": 0.03333333333333333,
+    "status": "PASS",
+    "scenes": [
+      {
+        "id": "s1",
+        "compiledStart": 0.0,
+        "renderStart": 0.0,
+        "frame": 0,
+        "delta": 0.0,
+        "pass": true
+      },
+      {
+        "id": "s2",
+        "compiledStart": 17.591,
+        "renderStart": 17.6,
+        "frame": 528,
+        "delta": 0.009,
+        "pass": true
+      },
+      {
+        "id": "s3",
+        "compiledStart": 30.643,
+        "renderStart": 30.666667,
+        "frame": 920,
+        "delta": 0.023667,
+        "pass": true
+      }
+    ],
+    "gaps": [
+      {
+        "after": "s1",
+        "before": "s2",
+        "declared": 0.12,
+        "rendered": 0.133333,
+        "frames": 4,
+        "delta": 0.013333,
+        "pass": true
+      },
+      {
+        "after": "s2",
+        "before": "s3",
+        "declared": 0.12,
+        "rendered": 0.133333,
+        "frames": 4,
+        "delta": 0.013333,
+        "pass": true
+      }
+    ],
+    "videoFrames": 1239,
+    "videoDuration": 41.3,
+    "narrationDuration": 41.312653
+  },
+  "fingerprint": "3d0053a0c01de767ed549d18883c21060a6b782d283ad4dc647c95c824f7880d",
+  "renderVersion": "m4-render/2",
+  "scenes": [
+    {
+      "id": "s1",
+      "part": "v2/render/director/m4-story/parts/01_m4_m4-story_s1.mp4"
+    },
+    {
+      "id": "s2",
+      "part": "v2/render/director/m4-story/parts/02_m4_m4-story_s2.mp4"
+    },
+    {
+      "id": "s3",
+      "part": "v2/render/director/m4-story/parts/03_m4_m4-story_s3.mp4"
+    }
+  ],
+  "log": "v2/render/director/m4-story/render.log",
+  "renderedAt": "2026-11-27T04:43:02+00:00"
+}

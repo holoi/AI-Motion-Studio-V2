@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fd0f0"/><stop offset="1" stop-color="#e6f6fb"/></linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9fd084"/><stop offset="1" stop-color="#6fae67"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <circle cx="1540" cy="190" r="86" fill="#fff0b4"/>
+  <g fill="#ffffff" opacity=".85"><ellipse cx="380" cy="220" rx="130" ry="46"/><ellipse cx="500" cy="200" rx="90" ry="38"/><ellipse cx="1180" cy="160" rx="110" ry="40"/></g>
+  <rect y="700" width="1920" height="380" fill="url(#grass)"/>
+  <g>
+    <rect x="120" y="230" width="760" height="480" fill="#f2e2c4"/>
+    <path d="M80 250L500 60l920 190v60H80z" fill="#c46b5c"/>
+    <rect x="200" y="330" width="220" height="210" rx="10" fill="#8ec2d2"/>
+    <path d="M310 330v210M200 435h220" stroke="#f7edda" stroke-width="12"/>
+    <rect x="520" y="420" width="170" height="290" rx="8" fill="#a86b4f"/>
+    <path d="M520 420h170l-28-60H548z" fill="#8e5640"/>
+    <circle cx="650" cy="580" r="10" fill="#f0d089"/>
+    <rect x="740" y="350" width="110" height="120" rx="8" fill="#8ec2d2"/>
+    <path d="M750 350v-70h90v70" fill="#b57961"/>
+    <rect x="130" y="610" width="710" height="24" rx="8" fill="#d8c19d"/>
+  </g>
+  <g stroke="#f5eddd" stroke-width="16" stroke-linecap="round">
+    <path d="M1000 660v230M1080 660v230M1160 660v230M1240 660v230M1320 660v230M1400 660v230M1480 660v230M1560 660v230M1640 660v230M1720 660v230M1800 660v230M1880 660v230"/>
+    <path d="M980 700h920M980 830h920"/>
+  </g>
+  <g>
+    <path d="M1700 700h120l-18-330h-84z" fill="#8b6049"/>
+    <circle cx="1760" cy="330" r="180" fill="#4f9d6b"/><circle cx="1640" cy="420" r="130" fill="#5cae76"/><circle cx="1870" cy="430" r="125" fill="#5cae76"/>
+    <circle cx="1700" cy="300" r="110" fill="#69bd80"/>
+  </g>
+  <path d="M300 1080c120-160 320-200 560-200s430 60 540 200z" fill="#d8c39c"/>
+  <g fill="#5fa064"><path d="M120 1000l16-60 16 60zM240 1050l14-52 14 52zM1420 1030l16-60 16 60zM1600 1080l14-54 14 54z"/></g>
+</svg>

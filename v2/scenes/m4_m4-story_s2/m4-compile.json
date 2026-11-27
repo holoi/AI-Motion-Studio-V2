@@ -1,0 +1,189 @@
+{
+  "projectId": "m4-story",
+  "scene": {
+    "id": "s2",
+    "start": 17.591,
+    "end": 30.523,
+    "background": "living-room",
+    "seed": 42,
+    "characters": [
+      {
+        "instance": "a",
+        "assetId": "boy",
+        "x": 520,
+        "height": 740,
+        "faces": "b"
+      },
+      {
+        "instance": "b",
+        "assetId": "mother",
+        "x": 1320,
+        "height": 760,
+        "faces": "a",
+        "holds": {
+          "R": "cup"
+        }
+      }
+    ],
+    "dialogueSegments": [
+      {
+        "segmentId": "seg_3",
+        "character": "b",
+        "talking": true
+      },
+      {
+        "segmentId": "seg_4",
+        "character": "a",
+        "talking": true
+      },
+      {
+        "segmentId": "seg_5",
+        "character": "b",
+        "talking": true
+      }
+    ],
+    "actions": [
+      {
+        "id": "a-walk-2",
+        "at": 17.591,
+        "character": "a",
+        "action": "walk",
+        "duration": 1.38
+      },
+      {
+        "id": "b-drink-2",
+        "at": 21.071,
+        "character": "b",
+        "action": "drink",
+        "duration": 1.38
+      },
+      {
+        "id": "a-walk-3",
+        "at": 25.845,
+        "character": "a",
+        "action": "walk",
+        "duration": 1.38
+      }
+    ],
+    "expressions": [
+      {
+        "at": 17.591,
+        "character": "b",
+        "expression": "sad"
+      },
+      {
+        "at": 21.071,
+        "character": "a",
+        "expression": "thinking"
+      },
+      {
+        "at": 25.845,
+        "character": "b",
+        "expression": "worried"
+      }
+    ],
+    "props": [],
+    "cameraTracks": [
+      {
+        "at": 17.591,
+        "shot": "chest"
+      },
+      {
+        "at": 21.071,
+        "shot": "wide"
+      },
+      {
+        "at": 25.845,
+        "shot": "face"
+      }
+    ],
+    "transitions": []
+  },
+  "waits": {
+    "w0": 0.02,
+    "w1": 0.024
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "duration": 15.2,
+      "lines": [
+        {
+          "start": 0,
+          "end": 3.3600000000000003,
+          "text": "Bởi chỉ một câu hỏi giản đơn ấy cũng đủ khiến lòng mình nghẹn lại."
+        },
+        {
+          "start": 3.58,
+          "end": 8.23,
+          "text": "Bỗng nhớ những bữa cơm gia đình, nhớ tiếng mẹ gọi, nhớ dáng bố ngồi trước hiên nhà."
+        },
+        {
+          "start": 8.45,
+          "end": 13.129999999999999,
+          "text": "Hóa ra, những điều ngày xưa từng thấy bình thường, giờ lại trở thành điều mong mỏi nhất."
+        }
+      ],
+      "adjusted": [
+        {
+          "wait": "w0",
+          "delta": -0.1
+        },
+        {
+          "wait": "w1",
+          "delta": -0.196
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "duration": 15.0,
+      "lines": [
+        {
+          "start": 0,
+          "end": 3.3600000000000003,
+          "text": "Bởi chỉ một câu hỏi giản đơn ấy cũng đủ khiến lòng mình nghẹn lại."
+        },
+        {
+          "start": 3.48,
+          "end": 8.13,
+          "text": "Bỗng nhớ những bữa cơm gia đình, nhớ tiếng mẹ gọi, nhớ dáng bố ngồi trước hiên nhà."
+        },
+        {
+          "start": 8.23,
+          "end": 12.91,
+          "text": "Hóa ra, những điều ngày xưa từng thấy bình thường, giờ lại trở thành điều mong mỏi nhất."
+        }
+      ],
+      "adjusted": [
+        {
+          "wait": "w1",
+          "delta": 0.024
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "duration": 15.0,
+      "lines": [
+        {
+          "start": 0,
+          "end": 3.3600000000000003,
+          "text": "Bởi chỉ một câu hỏi giản đơn ấy cũng đủ khiến lòng mình nghẹn lại."
+        },
+        {
+          "start": 3.48,
+          "end": 8.13,
+          "text": "Bỗng nhớ những bữa cơm gia đình, nhớ tiếng mẹ gọi, nhớ dáng bố ngồi trước hiên nhà."
+        },
+        {
+          "start": 8.254,
+          "end": 12.934000000000001,
+          "text": "Hóa ra, những điều ngày xưa từng thấy bình thường, giờ lại trở thành điều mong mỏi nhất."
+        }
+      ],
+      "adjusted": []
+    }
+  ],
+  "compiledAt": "2026-11-27T04:36:42+00:00"
+}

@@ -1,0 +1,108 @@
+{
+  "id": "m4_m4-story_s2",
+  "seed": 42,
+  "width": 1920,
+  "height": 1080,
+  "background": {
+    "image": "../data/backgrounds/living-room.svg",
+    "wallDark": "#e9e4d8"
+  },
+  "characters": [
+    {
+      "x": 520,
+      "height": 740,
+      "faces": "b",
+      "name": "a",
+      "id": "boy"
+    },
+    {
+      "x": 1320,
+      "height": 760,
+      "faces": "a",
+      "holds": {
+        "R": "cup"
+      },
+      "name": "b",
+      "id": "mother"
+    }
+  ],
+  "props": [],
+  "script": [
+    {
+      "together": [
+        {
+          "who": "b",
+          "say": "Bởi chỉ một câu hỏi giản đơn ấy cũng đủ khiến lòng mình nghẹn lại.",
+          "audio": "audio/m4_m4-story_seg_3.wav",
+          "mood": "sad",
+          "shot": "chest"
+        },
+        {
+          "who": "a",
+          "do": [
+            "walk"
+          ],
+          "shot": false
+        }
+      ]
+    },
+    {
+      "who": "a",
+      "do": [
+        [
+          "idle",
+          0.02
+        ]
+      ]
+    },
+    {
+      "together": [
+        {
+          "who": "a",
+          "say": "Bỗng nhớ những bữa cơm gia đình, nhớ tiếng mẹ gọi, nhớ dáng bố ngồi trước hiên nhà.",
+          "audio": "audio/m4_m4-story_seg_4.wav",
+          "mood": "thinking",
+          "shot": "wide"
+        },
+        {
+          "who": "b",
+          "do": [
+            "drink"
+          ],
+          "shot": false
+        }
+      ]
+    },
+    {
+      "who": "b",
+      "do": [
+        [
+          "idle",
+          0.024
+        ]
+      ]
+    },
+    {
+      "together": [
+        {
+          "who": "b",
+          "say": "Hóa ra, những điều ngày xưa từng thấy bình thường, giờ lại trở thành điều mong mỏi nhất.",
+          "audio": "audio/m4_m4-story_seg_5.wav",
+          "mood": "worried",
+          "shot": "face"
+        },
+        {
+          "who": "a",
+          "do": [
+            "walk"
+          ],
+          "shot": false
+        }
+      ]
+    }
+  ],
+  "camera": true,
+  "captions": true,
+  "gap": 0,
+  "leadIn": 0
+}

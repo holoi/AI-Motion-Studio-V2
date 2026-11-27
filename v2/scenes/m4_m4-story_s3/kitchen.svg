@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eaf7f4"/><stop offset="1" stop-color="#d3eae5"/></linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d7c3ae"/><stop offset="1" stop-color="#bda78f"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#tile)"/>
+  <g stroke="#b9d8d2" stroke-width="4" opacity=".8"><path d="M0 180h1920M0 360h1920M0 540h1920M240 0v700M480 0v700M720 0v700M960 0v700M1200 0v700M1440 0v700M1680 0v700"/></g>
+  <rect y="760" width="1920" height="320" fill="url(#ground)"/>
+  <g stroke="#a8937c" stroke-width="3" opacity=".45"><path d="M0 850h1920M0 960h1920M380 760v320M900 760v320M1420 760v320"/></g>
+  <rect x="190" y="120" width="440" height="350" rx="10" fill="#8db8bf"/>
+  <rect x="210" y="140" width="400" height="310" rx="4" fill="#bfe6ee"/>
+  <circle cx="540" cy="205" r="38" fill="#fff0b8"/>
+  <path d="M210 400c90-60 160-20 230-70 70-48 130-4 170-30v150H210z" fill="#86c49a"/>
+  <path d="M430 140v310M210 300h400" stroke="#8db8bf" stroke-width="12"/>
+  <rect x="170" y="470" width="480" height="30" rx="8" fill="#7e9fa6"/>
+  <g>
+    <rect x="80" y="500" width="420" height="260" rx="10" fill="#7eae9f"/>
+    <rect x="520" y="500" width="420" height="260" rx="10" fill="#7eae9f"/>
+    <rect x="960" y="500" width="420" height="260" rx="10" fill="#7eae9f"/>
+    <rect x="1400" y="500" width="440" height="260" rx="10" fill="#7eae9f"/>
+    <path d="M110 530h360M110 600h360M110 670h360M550 530h360M550 600h360M550 670h360M990 530h360M990 600h360M990 670h360M1430 530h380M1430 600h380M1430 670h380" stroke="#5f8e80" stroke-width="8"/>
+    <circle cx="280" cy="630" r="9" fill="#e9f4ef"/><circle cx="720" cy="630" r="9" fill="#e9f4ef"/><circle cx="1160" cy="630" r="9" fill="#e9f4ef"/><circle cx="1600" cy="630" r="9" fill="#e9f4ef"/>
+  </g>
+  <rect x="60" y="480" width="1800" height="34" rx="10" fill="#f0e4d3"/>
+  <rect x="60" y="760" width="1800" height="26" rx="8" fill="#b6a18a"/>
+  <g>
+    <rect x="1180" y="505" width="260" height="130" rx="18" fill="#c8dce0"/>
+    <rect x="1210" y="535" width="200" height="95" rx="12" fill="#a9c8ce"/>
+    <path d="M1310 500v-70h34v70" fill="none" stroke="#8fa9af" stroke-width="12" stroke-linecap="round"/>
+    <path d="M1310 430h-40" stroke="#8fa9af" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g>
+    <ellipse cx="1640" cy="800" rx="150" ry="28" fill="#a8937c"/>
+    <rect x="1530" y="800" width="220" height="18" rx="9" fill="#9b7457"/>
+    <path d="M1560 818v120M1720 818v120" stroke="#9b7457" stroke-width="16" stroke-linecap="round"/>
+    <rect x="1530" y="935" width="220" height="18" rx="9" fill="#9b7457"/>
+  </g>
+  <g>
+    <path d="M840 500h60v90h-60z" fill="#c9775f"/><path d="M870 500c-30-50 10-90 0-130 40 45 34 90 0 130z" fill="#5aa070"/>
+    <path d="M940 520h50v70h-50z" fill="#e0b06c"/><path d="M965 520c-25-40 8-70 0-100 32 34 26 70 0 100z" fill="#6bab79"/>
+  </g>
+</svg>

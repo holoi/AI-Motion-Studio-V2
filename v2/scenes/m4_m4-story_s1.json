@@ -1,0 +1,97 @@
+{
+  "id": "m4_m4-story_s1",
+  "seed": 41,
+  "width": 1920,
+  "height": 1080,
+  "background": {
+    "image": "../data/backgrounds/yard.svg",
+    "wallDark": "#e9e4d8"
+  },
+  "characters": [
+    {
+      "x": 520,
+      "height": 740,
+      "faces": "b",
+      "name": "a",
+      "id": "boy"
+    },
+    {
+      "x": 1320,
+      "height": 760,
+      "faces": "a",
+      "holds": {
+        "R": "cup"
+      },
+      "name": "b",
+      "id": "mother"
+    }
+  ],
+  "props": [],
+  "script": [
+    {
+      "who": "a",
+      "say": "Ngày bé, chúng ta luôn mong lớn thật nhanh, được rời xa quê hương, tự do sống cuộc đời mình muốn.",
+      "audio": "audio/m4_m4-story_seg_0.wav",
+      "mood": "happy",
+      "shot": "wide"
+    },
+    {
+      "who": "b",
+      "do": [
+        [
+          "idle",
+          0.025
+        ]
+      ]
+    },
+    {
+      "together": [
+        {
+          "who": "b",
+          "say": "Nhưng khi trưởng thành, giữa thành phố đông đúc, đôi khi lại thấy cô đơn đến lạ.",
+          "audio": "audio/m4_m4-story_seg_1.wav",
+          "mood": "thinking",
+          "shot": "chest"
+        },
+        {
+          "who": "a",
+          "do": [
+            "walk"
+          ],
+          "shot": false
+        }
+      ]
+    },
+    {
+      "who": "a",
+      "do": [
+        [
+          "idle",
+          0.021
+        ]
+      ]
+    },
+    {
+      "together": [
+        {
+          "who": "a",
+          "say": "Có những tối tan làm mệt mỏi, chỉ muốn gọi về nhà, nhưng lại sợ nghe mẹ hỏi: \"Con ăn cơm chưa? Có mệt lắm không?\"",
+          "audio": "audio/m4_m4-story_seg_2.wav",
+          "mood": "worried",
+          "shot": "full"
+        },
+        {
+          "who": "b",
+          "do": [
+            "drink"
+          ],
+          "shot": false
+        }
+      ]
+    }
+  ],
+  "camera": true,
+  "captions": true,
+  "gap": 0,
+  "leadIn": 0
+}

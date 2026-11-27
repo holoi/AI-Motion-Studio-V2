@@ -1,0 +1,699 @@
+{
+  "ok": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "compositionId": "m4_m4-story_s1",
+      "start": 0.0,
+      "end": 17.471,
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m4-story_s1",
+        "output": "v2/scenes/m4_m4-story_s1",
+        "duration": 20.4,
+        "timelineDuration": 20.4,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 72,
+          "topPercent": null,
+          "bottomPercent": 4,
+          "fontSize": 44,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 42,
+          "maxLines": 2,
+          "padding": 10,
+          "cameraFill": 0.66,
+          "cameraCenterY": 0.45,
+          "safeMargins": {
+            "top": 60,
+            "right": 80,
+            "bottom": 48,
+            "left": 80
+          },
+          "orientation": "landscape"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "landscape",
+          "aspectRatio": "16:9",
+          "backgroundImage": "../data/backgrounds/yard.svg",
+          "characters": 2,
+          "turns": 5,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m4-story_s1\\index.html\n  2 characters Â· 5 script entries Â· 3 voice lines Â· 20.4 s\n  m4_m4-story_seg_0.wav: a at 0.00 s (5.43 s)\n  m4_m4-story_seg_1.wav: b at 5.55 s (4.56 s)\n  m4_m4-story_seg_2.wav: a at 10.24 s (7.24 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m4-story_s1\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "51f83038d5e1d4b11748b09b37b87ee6ab28fea5dd129d28567f0efaed7db9ea"
+      },
+      "waits": {
+        "w0": 0.025,
+        "w1": 0.021
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 20.5,
+          "lines": [
+            {
+              "start": 0,
+              "end": 5.430000000000001,
+              "text": "Ngày bé, chúng ta luôn mong lớn thật nhanh, được rời xa quê hương, tự do sống cuộc đời mình muốn."
+            },
+            {
+              "start": 5.65,
+              "end": 10.21,
+              "text": "Nhưng khi trưởng thành, giữa thành phố đông đúc, đôi khi lại thấy cô đơn đến lạ."
+            },
+            {
+              "start": 10.43,
+              "end": 17.67,
+              "text": "Có những tối tan làm mệt mỏi, chỉ muốn gọi về nhà, nhưng lại sợ nghe mẹ hỏi: \"Con ăn cơm chưa? Có mệt lắm không?\""
+            }
+          ],
+          "adjusted": [
+            {
+              "wait": "w0",
+              "delta": -0.095
+            },
+            {
+              "wait": "w1",
+              "delta": -0.194
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "duration": 20.3,
+          "lines": [
+            {
+              "start": 0,
+              "end": 5.430000000000001,
+              "text": "Ngày bé, chúng ta luôn mong lớn thật nhanh, được rời xa quê hương, tự do sống cuộc đời mình muốn."
+            },
+            {
+              "start": 5.555,
+              "end": 10.115,
+              "text": "Nhưng khi trưởng thành, giữa thành phố đông đúc, đôi khi lại thấy cô đơn đến lạ."
+            },
+            {
+              "start": 10.215,
+              "end": 17.455,
+              "text": "Có những tối tan làm mệt mỏi, chỉ muốn gọi về nhà, nhưng lại sợ nghe mẹ hỏi: \"Con ăn cơm chưa? Có mệt lắm không?\""
+            }
+          ],
+          "adjusted": [
+            {
+              "wait": "w1",
+              "delta": 0.021
+            }
+          ]
+        },
+        {
+          "attempt": 3,
+          "duration": 20.4,
+          "lines": [
+            {
+              "start": 0,
+              "end": 5.430000000000001,
+              "text": "Ngày bé, chúng ta luôn mong lớn thật nhanh, được rời xa quê hương, tự do sống cuộc đời mình muốn."
+            },
+            {
+              "start": 5.555,
+              "end": 10.115,
+              "text": "Nhưng khi trưởng thành, giữa thành phố đông đúc, đôi khi lại thấy cô đơn đến lạ."
+            },
+            {
+              "start": 10.236,
+              "end": 17.476,
+              "text": "Có những tối tan làm mệt mỏi, chỉ muốn gọi về nhà, nhưng lại sợ nghe mẹ hỏi: \"Con ăn cơm chưa? Có mệt lắm không?\""
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "sceneFile": "v2/scenes/m4_m4-story_s1.json",
+      "composition": "v2/scenes/m4_m4-story_s1"
+    },
+    {
+      "id": "s2",
+      "compositionId": "m4_m4-story_s2",
+      "start": 17.591,
+      "end": 30.523,
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m4-story_s2",
+        "output": "v2/scenes/m4_m4-story_s2",
+        "duration": 15.0,
+        "timelineDuration": 15.0,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 72,
+          "topPercent": null,
+          "bottomPercent": 4,
+          "fontSize": 44,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 42,
+          "maxLines": 2,
+          "padding": 10,
+          "cameraFill": 0.66,
+          "cameraCenterY": 0.45,
+          "safeMargins": {
+            "top": 60,
+            "right": 80,
+            "bottom": 48,
+            "left": 80
+          },
+          "orientation": "landscape"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "landscape",
+          "aspectRatio": "16:9",
+          "backgroundImage": "../data/backgrounds/living-room.svg",
+          "characters": 2,
+          "turns": 5,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m4-story_s2\\index.html\n  2 characters Â· 5 script entries Â· 3 voice lines Â· 15 s\n  m4_m4-story_seg_3.wav: b at 0.00 s (3.36 s)\n  m4_m4-story_seg_4.wav: a at 3.48 s (4.65 s)\n  m4_m4-story_seg_5.wav: b at 8.25 s (4.68 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m4-story_s2\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "9c2ea6fde3b0c8f0adb21b680de1540273bd60c3aa812e9b9682ecf5c54b6946"
+      },
+      "waits": {
+        "w0": 0.02,
+        "w1": 0.024
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 15.2,
+          "lines": [
+            {
+              "start": 0,
+              "end": 3.3600000000000003,
+              "text": "Bởi chỉ một câu hỏi giản đơn ấy cũng đủ khiến lòng mình nghẹn lại."
+            },
+            {
+              "start": 3.58,
+              "end": 8.23,
+              "text": "Bỗng nhớ những bữa cơm gia đình, nhớ tiếng mẹ gọi, nhớ dáng bố ngồi trước hiên nhà."
+            },
+            {
+              "start": 8.45,
+              "end": 13.129999999999999,
+              "text": "Hóa ra, những điều ngày xưa từng thấy bình thường, giờ lại trở thành điều mong mỏi nhất."
+            }
+          ],
+          "adjusted": [
+            {
+              "wait": "w0",
+              "delta": -0.1
+            },
+            {
+              "wait": "w1",
+              "delta": -0.196
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "duration": 15.0,
+          "lines": [
+            {
+              "start": 0,
+              "end": 3.3600000000000003,
+              "text": "Bởi chỉ một câu hỏi giản đơn ấy cũng đủ khiến lòng mình nghẹn lại."
+            },
+            {
+              "start": 3.48,
+              "end": 8.13,
+              "text": "Bỗng nhớ những bữa cơm gia đình, nhớ tiếng mẹ gọi, nhớ dáng bố ngồi trước hiên nhà."
+            },
+            {
+              "start": 8.23,
+              "end": 12.91,
+              "text": "Hóa ra, những điều ngày xưa từng thấy bình thường, giờ lại trở thành điều mong mỏi nhất."
+            }
+          ],
+          "adjusted": [
+            {
+              "wait": "w1",
+              "delta": 0.024
+            }
+          ]
+        },
+        {
+          "attempt": 3,
+          "duration": 15.0,
+          "lines": [
+            {
+              "start": 0,
+              "end": 3.3600000000000003,
+              "text": "Bởi chỉ một câu hỏi giản đơn ấy cũng đủ khiến lòng mình nghẹn lại."
+            },
+            {
+              "start": 3.48,
+              "end": 8.13,
+              "text": "Bỗng nhớ những bữa cơm gia đình, nhớ tiếng mẹ gọi, nhớ dáng bố ngồi trước hiên nhà."
+            },
+            {
+              "start": 8.254,
+              "end": 12.934000000000001,
+              "text": "Hóa ra, những điều ngày xưa từng thấy bình thường, giờ lại trở thành điều mong mỏi nhất."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "sceneFile": "v2/scenes/m4_m4-story_s2.json",
+      "composition": "v2/scenes/m4_m4-story_s2"
+    },
+    {
+      "id": "s3",
+      "compositionId": "m4_m4-story_s3",
+      "start": 30.643,
+      "end": 41.172,
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m4-story_s3",
+        "output": "v2/scenes/m4_m4-story_s3",
+        "duration": 12.7,
+        "timelineDuration": 12.7,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 72,
+          "topPercent": null,
+          "bottomPercent": 4,
+          "fontSize": 44,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 42,
+          "maxLines": 2,
+          "padding": 10,
+          "cameraFill": 0.66,
+          "cameraCenterY": 0.45,
+          "safeMargins": {
+            "top": 60,
+            "right": 80,
+            "bottom": 48,
+            "left": 80
+          },
+          "orientation": "landscape"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "landscape",
+          "aspectRatio": "16:9",
+          "backgroundImage": "../data/backgrounds/kitchen.svg",
+          "characters": 2,
+          "turns": 3,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m4-story_s3\\index.html\n  2 characters Â· 3 script entries Â· 2 voice lines Â· 12.7 s\n  m4_m4-story_seg_6.wav: a at 0.00 s (6.13 s)\n  m4_m4-story_seg_7.wav: b at 6.25 s (4.28 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m4-story_s3\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "0c5b9f14e3fc970b721c0ece0b9d023dd4c73c296f8baf1cff4014d94187a2db"
+      },
+      "waits": {
+        "w0": 0.019
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 12.8,
+          "lines": [
+            {
+              "start": 0,
+              "end": 6.13,
+              "text": "Càng lớn mới càng hiểu, không phải nơi nào nhiều ánh đèn cũng ấm áp, không phải cứ đi thật xa là tìm thấy hạnh phúc."
+            },
+            {
+              "start": 6.35,
+              "end": 10.629999999999999,
+              "text": "Nếu hôm nay bạn đang sống xa quê, hãy dành chút thời gian gọi về cho bố mẹ."
+            }
+          ],
+          "adjusted": [
+            {
+              "wait": "w0",
+              "delta": -0.101
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "duration": 12.7,
+          "lines": [
+            {
+              "start": 0,
+              "end": 6.13,
+              "text": "Càng lớn mới càng hiểu, không phải nơi nào nhiều ánh đèn cũng ấm áp, không phải cứ đi thật xa là tìm thấy hạnh phúc."
+            },
+            {
+              "start": 6.249,
+              "end": 10.529,
+              "text": "Nếu hôm nay bạn đang sống xa quê, hãy dành chút thời gian gọi về cho bố mẹ."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "sceneFile": "v2/scenes/m4_m4-story_s3.json",
+      "composition": "v2/scenes/m4_m4-story_s3"
+    }
+  ],
+  "warnings": [],
+  "duration": 41.312653,
+  "compiledAt": "2026-11-27T04:36:51+00:00",
+  "fingerprint": "3d0053a0c01de767ed549d18883c21060a6b782d283ad4dc647c95c824f7880d",
+  "plan": {
+    "schemaVersion": "m4-director/1",
+    "projectId": "m4-story",
+    "catalogHash": "c24c5180e9c47692df4e59fa8cce4e78f6870996544dfa205926063f314f426a",
+    "narrationRef": {
+      "audioSha256": "15ec5108f388a80a673f2a1a0b29438fdb1feda99ab26686f01ff8edd2dda213",
+      "duration": 41.312653
+    },
+    "totalDuration": 41.312653,
+    "orientation": "landscape",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "fps": 30,
+    "captions": true,
+    "captionStyle": {
+      "fontSize": 44,
+      "background": "rgba(8, 12, 16, 0.78)",
+      "maxWidth": "72%"
+    },
+    "name": "Plan A — Trở về ký ức",
+    "casting": [
+      {
+        "instance": "a",
+        "characterId": "boy",
+        "snapshotRef": "live"
+      },
+      {
+        "instance": "b",
+        "characterId": "mother",
+        "snapshotRef": "live"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "s1",
+        "start": 0.0,
+        "end": 17.471,
+        "background": "yard",
+        "seed": 41,
+        "characters": [
+          {
+            "instance": "a",
+            "assetId": "boy",
+            "x": 520,
+            "height": 740,
+            "faces": "b"
+          },
+          {
+            "instance": "b",
+            "assetId": "mother",
+            "x": 1320,
+            "height": 760,
+            "faces": "a",
+            "holds": {
+              "R": "cup"
+            }
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_0",
+            "character": "a",
+            "talking": true
+          },
+          {
+            "segmentId": "seg_1",
+            "character": "b",
+            "talking": true
+          },
+          {
+            "segmentId": "seg_2",
+            "character": "a",
+            "talking": true
+          }
+        ],
+        "actions": [
+          {
+            "id": "a-walk-1",
+            "at": 5.555,
+            "character": "a",
+            "action": "walk",
+            "duration": 1.38
+          },
+          {
+            "id": "b-drink-1",
+            "at": 10.236,
+            "character": "b",
+            "action": "drink",
+            "duration": 1.38
+          }
+        ],
+        "expressions": [
+          {
+            "at": 0.0,
+            "character": "a",
+            "expression": "happy"
+          },
+          {
+            "at": 5.555,
+            "character": "b",
+            "expression": "thinking"
+          },
+          {
+            "at": 10.236,
+            "character": "a",
+            "expression": "worried"
+          }
+        ],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 0.0,
+            "shot": "wide"
+          },
+          {
+            "at": 5.555,
+            "shot": "chest"
+          },
+          {
+            "at": 10.236,
+            "shot": "full"
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s2",
+        "start": 17.591,
+        "end": 30.523,
+        "background": "living-room",
+        "seed": 42,
+        "characters": [
+          {
+            "instance": "a",
+            "assetId": "boy",
+            "x": 520,
+            "height": 740,
+            "faces": "b"
+          },
+          {
+            "instance": "b",
+            "assetId": "mother",
+            "x": 1320,
+            "height": 760,
+            "faces": "a",
+            "holds": {
+              "R": "cup"
+            }
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_3",
+            "character": "b",
+            "talking": true
+          },
+          {
+            "segmentId": "seg_4",
+            "character": "a",
+            "talking": true
+          },
+          {
+            "segmentId": "seg_5",
+            "character": "b",
+            "talking": true
+          }
+        ],
+        "actions": [
+          {
+            "id": "a-walk-2",
+            "at": 17.591,
+            "character": "a",
+            "action": "walk",
+            "duration": 1.38
+          },
+          {
+            "id": "b-drink-2",
+            "at": 21.071,
+            "character": "b",
+            "action": "drink",
+            "duration": 1.38
+          },
+          {
+            "id": "a-walk-3",
+            "at": 25.845,
+            "character": "a",
+            "action": "walk",
+            "duration": 1.38
+          }
+        ],
+        "expressions": [
+          {
+            "at": 17.591,
+            "character": "b",
+            "expression": "sad"
+          },
+          {
+            "at": 21.071,
+            "character": "a",
+            "expression": "thinking"
+          },
+          {
+            "at": 25.845,
+            "character": "b",
+            "expression": "worried"
+          }
+        ],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 17.591,
+            "shot": "chest"
+          },
+          {
+            "at": 21.071,
+            "shot": "wide"
+          },
+          {
+            "at": 25.845,
+            "shot": "face"
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s3",
+        "start": 30.643,
+        "end": 41.172,
+        "background": "kitchen",
+        "seed": 43,
+        "characters": [
+          {
+            "instance": "a",
+            "assetId": "boy",
+            "x": 520,
+            "height": 740,
+            "faces": "b"
+          },
+          {
+            "instance": "b",
+            "assetId": "mother",
+            "x": 1320,
+            "height": 760,
+            "faces": "a",
+            "holds": {
+              "R": "cup"
+            }
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_6",
+            "character": "a",
+            "talking": true
+          },
+          {
+            "segmentId": "seg_7",
+            "character": "b",
+            "talking": true
+          }
+        ],
+        "actions": [
+          {
+            "id": "b-drink-3",
+            "at": 30.643,
+            "character": "b",
+            "action": "drink",
+            "duration": 1.38
+          },
+          {
+            "id": "a-walk-4",
+            "at": 36.892,
+            "character": "a",
+            "action": "walk",
+            "duration": 1.38
+          }
+        ],
+        "expressions": [
+          {
+            "at": 30.643,
+            "character": "a",
+            "expression": "thinking"
+          },
+          {
+            "at": 36.892,
+            "character": "b",
+            "expression": "happy"
+          }
+        ],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 30.643,
+            "shot": "full"
+          },
+          {
+            "at": 36.892,
+            "shot": "chest"
+          }
+        ],
+        "transitions": []
+      }
+    ]
+  }
+}
