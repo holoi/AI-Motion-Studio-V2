@@ -1,0 +1,544 @@
+{
+  "schemaVersion": "m4-director/1",
+  "projectId": "m5_p877be90ae19_vo",
+  "catalogHash": "c24c5180e9c47692df4e59fa8cce4e78f6870996544dfa205926063f314f426a",
+  "contextRevision": "1:b562bc7ec87e16bf",
+  "narrationRef": {
+    "audioSha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5",
+    "duration": 45.98
+  },
+  "totalDuration": 45.98,
+  "orientation": "vertical",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 30,
+  "captions": true,
+  "name": "M5.1 voice-over prototype (not Director Plan V2)",
+  "casting": [
+    {
+      "instance": "me",
+      "characterId": "mother",
+      "snapshotRef": "live"
+    },
+    {
+      "instance": "con_nho",
+      "characterId": "boy",
+      "snapshotRef": "live"
+    },
+    {
+      "instance": "con_lon",
+      "characterId": "young_man",
+      "snapshotRef": "live"
+    },
+    {
+      "instance": "dong_nghiep",
+      "characterId": "young_woman",
+      "snapshotRef": "live"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "end": 7.634,
+      "background": "living-room",
+      "seed": 71,
+      "characters": [
+        {
+          "instance": "me",
+          "assetId": "mother",
+          "x": 360,
+          "height": 760,
+          "faces": "con_nho"
+        },
+        {
+          "instance": "con_nho",
+          "assetId": "boy",
+          "x": 720,
+          "height": 590,
+          "faces": "me"
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_0",
+          "character": "con_nho",
+          "talking": false
+        },
+        {
+          "segmentId": "seg_1",
+          "character": "me",
+          "talking": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "vo_s1_wave_4_415",
+          "at": 4.415,
+          "character": "me",
+          "action": "wave",
+          "duration": 1.6
+        }
+      ],
+      "expressions": [
+        {
+          "at": 0,
+          "character": "me",
+          "expression": "happy"
+        },
+        {
+          "at": 0,
+          "character": "con_nho",
+          "expression": "happy"
+        },
+        {
+          "at": 4.415,
+          "character": "con_nho",
+          "expression": "sleepy"
+        }
+      ],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 0,
+          "shot": "full"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s2",
+      "start": 7.634,
+      "end": 11.422,
+      "background": "yard",
+      "seed": 72,
+      "characters": [
+        {
+          "instance": "me",
+          "assetId": "mother",
+          "x": 360,
+          "height": 760,
+          "faces": "con_nho"
+        },
+        {
+          "instance": "con_nho",
+          "assetId": "boy",
+          "x": 720,
+          "height": 590,
+          "faces": "me"
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_2",
+          "character": "me",
+          "talking": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "a2_walk",
+          "at": 7.634,
+          "character": "con_nho",
+          "action": "walk",
+          "duration": 2.43
+        },
+        {
+          "id": "vo_s2_ponder_7_634",
+          "at": 7.634,
+          "character": "me",
+          "action": "ponder",
+          "duration": 1.9
+        }
+      ],
+      "expressions": [
+        {
+          "at": 7.634,
+          "character": "me",
+          "expression": "happy"
+        },
+        {
+          "at": 7.634,
+          "character": "con_nho",
+          "expression": "happy"
+        }
+      ],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 7.634,
+          "shot": "wide"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s3",
+      "start": 11.422,
+      "end": 17.047,
+      "background": "street",
+      "seed": 73,
+      "characters": [
+        {
+          "instance": "con_lon",
+          "assetId": "young_man",
+          "x": 350,
+          "height": 760
+        },
+        {
+          "instance": "dong_nghiep",
+          "assetId": "young_woman",
+          "x": 770,
+          "height": 720
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_3",
+          "character": "dong_nghiep",
+          "talking": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "a3_walk",
+          "at": 11.422,
+          "character": "con_lon",
+          "action": "walk",
+          "duration": 2.43
+        },
+        {
+          "id": "vo_s3_shake_11_422",
+          "at": 11.422,
+          "character": "dong_nghiep",
+          "action": "shake",
+          "duration": 1.6
+        }
+      ],
+      "expressions": [
+        {
+          "at": 11.422,
+          "character": "con_lon",
+          "expression": "thinking"
+        },
+        {
+          "at": 14.4,
+          "character": "con_lon",
+          "expression": "tired"
+        }
+      ],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 11.422,
+          "shot": "wide"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s4",
+      "start": 17.047,
+      "end": 21.601,
+      "background": "street",
+      "seed": 74,
+      "characters": [
+        {
+          "instance": "con_lon",
+          "assetId": "young_man",
+          "x": 540,
+          "height": 760,
+          "holds": {
+            "R": "phone"
+          }
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_4",
+          "character": "con_lon",
+          "talking": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "vo_s4_nod_17_047",
+          "at": 17.047,
+          "character": "con_lon",
+          "action": "nod",
+          "duration": 1.6
+        },
+        {
+          "id": "vo_s4_shake_19_5",
+          "at": 19.5,
+          "character": "con_lon",
+          "action": "shake",
+          "duration": 1.6
+        }
+      ],
+      "expressions": [
+        {
+          "at": 17.047,
+          "character": "con_lon",
+          "expression": "tired"
+        },
+        {
+          "at": 19.5,
+          "character": "con_lon",
+          "expression": "worried"
+        }
+      ],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 17.047,
+          "shot": "chest"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s5",
+      "start": 21.601,
+      "end": 29.483,
+      "background": "living-room",
+      "seed": 75,
+      "characters": [
+        {
+          "instance": "me",
+          "assetId": "mother",
+          "x": 540,
+          "height": 760,
+          "holds": {
+            "R": "phone"
+          }
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_5",
+          "character": "me",
+          "talking": false
+        },
+        {
+          "segmentId": "seg_6",
+          "character": "me",
+          "talking": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "vo_s5_wipeTears_21_601",
+          "at": 21.601,
+          "character": "me",
+          "action": "wipeTears",
+          "duration": 2.0
+        },
+        {
+          "id": "vo_s5_lookAt_24_021",
+          "at": 24.021,
+          "character": "me",
+          "action": "lookAt",
+          "duration": 1.4
+        }
+      ],
+      "expressions": [
+        {
+          "at": 21.601,
+          "character": "me",
+          "expression": "sad"
+        },
+        {
+          "at": 24.021,
+          "character": "me",
+          "expression": "worried"
+        },
+        {
+          "at": 27.8,
+          "character": "me",
+          "expression": "happy"
+        }
+      ],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 21.601,
+          "shot": "chest"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s6",
+      "start": 29.483,
+      "end": 37.364,
+      "background": "living-room",
+      "seed": 76,
+      "characters": [
+        {
+          "instance": "con_lon",
+          "assetId": "young_man",
+          "x": 540,
+          "height": 760
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_7",
+          "character": "con_lon",
+          "talking": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "vo_s6_wave_29_483",
+          "at": 29.483,
+          "character": "con_lon",
+          "action": "wave",
+          "duration": 1.6
+        },
+        {
+          "id": "vo_s6_ponder_32_7",
+          "at": 32.7,
+          "character": "con_lon",
+          "action": "ponder",
+          "duration": 1.9
+        }
+      ],
+      "expressions": [
+        {
+          "at": 29.483,
+          "character": "con_lon",
+          "expression": "tired"
+        },
+        {
+          "at": 32.7,
+          "character": "con_lon",
+          "expression": "sad"
+        },
+        {
+          "at": 36,
+          "character": "con_lon",
+          "expression": "thinking"
+        }
+      ],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 29.483,
+          "shot": "chest"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s7",
+      "start": 37.364,
+      "end": 42.057,
+      "background": "living-room",
+      "seed": 77,
+      "characters": [
+        {
+          "instance": "con_lon",
+          "assetId": "young_man",
+          "x": 540,
+          "height": 760,
+          "holds": {
+            "R": "phone"
+          }
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_8",
+          "character": "con_lon",
+          "talking": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "vo_s7_lookAt_37_364",
+          "at": 37.364,
+          "character": "con_lon",
+          "action": "lookAt",
+          "duration": 1.4
+        },
+        {
+          "id": "vo_s7_wave_40_5",
+          "at": 40.5,
+          "character": "con_lon",
+          "action": "wave",
+          "duration": 1.6
+        }
+      ],
+      "expressions": [
+        {
+          "at": 37.364,
+          "character": "con_lon",
+          "expression": "thinking"
+        },
+        {
+          "at": 40.5,
+          "character": "con_lon",
+          "expression": "happy"
+        }
+      ],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 37.364,
+          "shot": "chest"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s8",
+      "start": 42.057,
+      "end": 45.98,
+      "background": "yard",
+      "seed": 78,
+      "characters": [
+        {
+          "instance": "me",
+          "assetId": "mother",
+          "x": 540,
+          "height": 760
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_9",
+          "character": "me",
+          "talking": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "vo_s8_wave_42_057",
+          "at": 42.057,
+          "character": "me",
+          "action": "wave",
+          "duration": 1.6
+        }
+      ],
+      "expressions": [
+        {
+          "at": 42.057,
+          "character": "me",
+          "expression": "happy"
+        }
+      ],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 42.057,
+          "shot": "full"
+        }
+      ],
+      "transitions": []
+    }
+  ]
+}

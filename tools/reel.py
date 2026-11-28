@@ -38,6 +38,8 @@ def main():
     parser.add_argument('--only', default='', help='comma-separated catalog labels to include')
     parser.add_argument('--render', action='store_true', help='render the reel to an mp4 with the HyperFrames CLI')
     parser.add_argument('--clips', action='store_true', help='render, then cut one mp4 per action into clips/')
+    parser.add_argument('--timestamp-overlay', action='store_true',
+                        help='show action name, character and measured start/end time during each slot (seek-safe)')
     parser.add_argument('--fps', type=int, default=30)
     args = parser.parse_args()
 
@@ -72,6 +74,7 @@ def main():
   .table {{ background: #5f7d8c; border-top: 10px solid #7d9aa8; box-sizing: border-box; }}
   .label {{ left: 40px; top: 30px; color: #e9f4f8; font-size: 34px; font-weight: 700; }}
   .label small {{ display: block; font-size: 18px; font-weight: 500; color: #9fc0cf; margin-top: 4px; }}
+  .label .stamp {{ font-variant-numeric: tabular-nums; color: #ffd88a; font-size: 16px; }}
 </style>
 </head>
 <body>
@@ -81,7 +84,8 @@ def main():
   <script src="character.slim.js"></script>
   <script>
     VGCharacter.seed(7);
-    const id = {js(args.id)}, turned = {js(bool(args.turned))}, catalog = {json.dumps(entries, ensure_ascii=False)};
+    const id = {js(args.id)}, characterLabel = {js(html_text(args.id))}, turned = {js(bool(args.turned))}, catalog = {json.dumps(entries, ensure_ascii=False)};
+    const timestampOverlay = {js(bool(args.timestamp_overlay))};
     const stage = document.getElementById('stage');
     // Thú hay người: loài thú (dog / cat) của `id`, null nếu là người. Mục chỉ dành cho một loài (`species`) thì lọc ở đây.
     const kind = VGCharacter.RigThu.LOAI[id] ? VGCharacter.RigThu.LOAI[id].loai : null, isPet = !!kind;
@@ -90,7 +94,7 @@ def main():
     // tools/actions.html). Thú: host 0,43 × chiều cao người, giữa khung.
     const personH = {HEIGHT} * 0.7, personW = personH * 400 / 470, personX = {WIDTH} * 0.42 - personW / 2, personY = {HEIGHT} * 0.86 - personH;
     const tl = gsap.timeline({{ paused: true }});
-    const slots = [];
+    const slots = [], reviewSlots = [];
     let at = 0.2, count = 0;
     const list = (isPet ? catalog.pets : catalog.people).filter((entry) => !entry.species || entry.species === kind);
     for (const entry of list) {{
@@ -126,7 +130,6 @@ def main():
       }}
       const label = add('label', '');
       count++;
-      label.innerHTML = `${{String(count).padStart(2, '0')}} · ${{entry.label.replace(/</g, '&lt;')}}<small>${{id}}${{turned ? ' · turned 3/4' : ''}}</small>`;
       parts.push(label);
       // ĐẾ THANH TOÁN (đợt 39 A: quét QR, quẹt thẻ): `entry.stand` — đạo cụ `paystand` đứng cạnh người, lệch `dx` đơn vị khung (400 × 470), mặt quầy cao `on`;
       // `@qr` / `@reader` trong các bước là chỗ mã QR / máy quẹt thẻ của nó.
@@ -142,16 +145,25 @@ def main():
       const line = VGCharacter.sequence(rig, steps);
       if (person && entry.personSteps) tl.add(VGCharacter.sequence(person, entry.personSteps.map((step) => (Array.isArray(step) ? step.map((arg) => (arg === '@self' || arg === '@pet' ? rig : arg)) : step))).paused(false), at + {LEAD});
       const start = at, end = at + {LEAD} + line.duration() + {TAIL};
+      // The overlay is built from the REAL GSAP step duration, not from a catalog hint.
+      // Static markup + one timeline `set()` per slot keeps it seek-safe in HyperFrames.
+      const actionStart = start + {LEAD}, actionEnd = actionStart + line.duration();
+      const measure = timestampOverlay
+        ? `<small class="stamp">measured ${{actionStart.toFixed(2)}}–${{actionEnd.toFixed(2)}}s · clip ${{start.toFixed(2)}}–${{end.toFixed(2)}}s</small>` : '';
+      label.innerHTML = `${{String(count).padStart(2, '0')}} · ${{entry.label.replace(/</g, '&lt;')}}<small>${{characterLabel}}${{turned ? ' · turned 3/4' : ''}}</small>${{measure}}`;
       // Chỉ hiện trong khung giờ của mình. `visibility` bằng set của timeline: tua tới / tua lui đều đúng.
       tl.set(parts, {{ visibility: 'visible' }}, start).set(parts, {{ visibility: 'hidden' }}, end);
-      tl.add(line.paused(false), start + {LEAD});
+      tl.add(line.paused(false), actionStart);
       slots.push([start, end, entry.label]);
+      reviewSlots.push({{ index: count, label: entry.label, character: id, slotStart: start, slotEnd: end,
+                         actionStart, actionEnd, measuredDuration: line.duration() }});
       at = end;
     }}
     window.__timelines = window.__timelines || {{}};
     window.__timelines[{js(name)}] = tl;
     // Read by tools/reel.py (the total length and where each action is, to cut clips).
-    window.__sceneTimings = {{ duration: Math.max(tl.duration(), at), turns: slots, speech: [] }};
+    window.__sceneTimings = {{ duration: Math.max(tl.duration(), at), turns: slots, reviewSlots,
+      timestampOverlay, lead: {LEAD}, tail: {TAIL}, speech: [] }};
   </script>
 </div>
 </body>
@@ -164,6 +176,9 @@ def main():
     open(target, 'w', encoding='utf-8').write(html.replace('__TOTAL__', f'{total:g}'))
     slots = timings['turns']
     if not slots: fail(f'no catalog entry fits "{args.id}"')
+    with open(os.path.join(out, 'timings.json'), 'w', encoding='utf-8', newline='\n') as handle:
+        json.dump(timings, handle, ensure_ascii=False, indent=2)
+        handle.write('\n')
     print(target)
     print(f'  {len(slots)} actions, {total:g} s')
 

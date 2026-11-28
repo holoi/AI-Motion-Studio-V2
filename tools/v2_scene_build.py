@@ -338,6 +338,30 @@ def validate(scene, base_dir=None, snapshots=None):
         if stage_set is not None:
             problems.append('props: 2D "props" cannot be combined with a 3D "set"')
 
+    voiceover = scene.get('voiceover')
+    if voiceover is not None:
+        if not isinstance(voiceover, list):
+            problems.append('voiceover: must be a list of narration cues')
+        else:
+            seen_vo = set()
+            for index, cue in enumerate(voiceover):
+                where = f'voiceover[{index}]'
+                if not isinstance(cue, dict):
+                    problems.append(f'{where}: must be an object'); continue
+                unknown = set(cue) - set(upstream.VOICEOVER_KEYS)
+                if unknown: problems.append(f'{where}: unknown key(s) ' + ', '.join(sorted(unknown)))
+                ident = str(cue.get('id') or index)
+                if ident in seen_vo: problems.append(f'{where}: duplicate voice-over id {ident!r}')
+                seen_vo.add(ident)
+                if isinstance(cue.get('at'), bool) or not isinstance(cue.get('at'), (int, float)) or cue['at'] < 0:
+                    problems.append(f'{where}.at: must be a non-negative number')
+                if not isinstance(cue.get('text'), str) or not cue['text'].strip():
+                    problems.append(f'{where}.text: narration text is required')
+                if not isinstance(cue.get('audio'), str) or not os.path.isfile(os.path.join(base_dir, cue['audio'])):
+                    problems.append(f'{where}.audio: file not found: {cue.get("audio")!r}')
+                if cue.get('character') is not None and cue['character'] not in names:
+                    problems.append(f'{where}.character: unknown instance {cue["character"]!r}')
+
     script = scene.get('script') or []
     if not isinstance(script, list) or not script:
         problems.append('script: a non-empty list is required')

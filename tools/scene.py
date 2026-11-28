@@ -234,7 +234,7 @@ def known(where, given, allowed):
         fail(f'{where}: unknown key "{key}"{hint}')
 
 
-TOP_KEYS = ('id', 'width', 'height', 'seed', 'gap', 'leadIn', 'stepGap', 'background', 'characters', 'props', 'script', 'camera', 'captions', 'layout', 'music', 'musicVolume', 'set', 'sides', 'intro', 'outro', 'marks', 'sounds', 'hook')
+TOP_KEYS = ('id', 'width', 'height', 'seed', 'gap', 'leadIn', 'stepGap', 'background', 'characters', 'props', 'script', 'camera', 'captions', 'layout', 'music', 'musicVolume', 'set', 'sides', 'intro', 'outro', 'marks', 'sounds', 'hook', 'voiceover')
 CARD_KEYS = ('title', 'text', 'cta', 'logo', 'dur', 'color')
 CHARACTER_KEYS = ('name', 'id', 'species', 'x', 'height', 'enter', 'seated', 'faces', 'voice', 'holds', 'holdsHidden', 'z', 'on', 'wears', 'side', 'rides')
 WEARABLES = ('cone', 'bandage')                          # phụ kiện thú đeo suốt cảnh (rig.wear)
@@ -327,6 +327,9 @@ PET_ACT_ASK.update({'shiverAtVet': 'Is the animal cowering low, ears flat back, 
 CAT_BREEDS = ('calico',)                                 # giống mèo mà tên không có chữ "cat" (runtime/rig-thu.js LOAI)
 GSAP_FILE = 'gsap-3.15.1.min.js'                          # vendor/ — GSAP ghim phiên bản (đợt 27)
 TURN_KEYS = ('who', 'say', 'audio', 'dur', 'do', 'shot', 'mood', 'show', 'voice', 'enter', 'exit', 'view', 'phone', 'toast', 'popup', 'mark', 'lamp', 'power', 'sky')
+# Independent narration: audio and subtitles live on the master timeline.  A
+# character named here is only the camera/story subject — it is NOT speaking.
+VOICEOVER_KEYS = ('id', 'at', 'dur', 'audio', 'text', 'character')
 MARKS = ('!', '?', 'heart', 'zzz', 'sweat', 'anger', 'music', 'dizzy')         # runtime/marks.js
 PET_MOOD_MARKS = {'scared': '!', 'curious': '?', 'sleepy': 'zzz', 'happy': 'heart', 'excited': 'heart', 'angry': 'anger', 'guilty': 'sweat', 'pain': 'sweat'}
 SHOW_KEYS = ('title', 'bullets', 'image')
@@ -1571,6 +1574,40 @@ def main():
                 if isinstance(step, list) and len(step) > 1 and step[0] == 'hide' and isinstance(step[1], str) and step[1].startswith('@'):
                     hiders[step[1][1:]] = turn.get('who')
     voices = []                                             # { key, file, text }
+
+    # GIỌNG DẪN ĐỘC LẬP: audio + phụ đề nằm trên master timeline, KHÔNG tạo bước nói cho rig.
+    # `character` chỉ là chủ thể của góc máy/câu chuyện; nó không mấp máy miệng vì narration.
+    raw_voiceover = scene.get('voiceover') or []
+    if not isinstance(raw_voiceover, list): fail('"voiceover" must be a list of { id, at, audio, text, dur?, character? }')
+    voiceover, voiceover_ids = [], set()
+    for n, item in enumerate(raw_voiceover):
+        where = f'voiceover[{n}]'
+        if not isinstance(item, dict): fail(f'{where}: must be an object'); continue
+        known(where, item, VOICEOVER_KEYS)
+        ident = str(item.get('id') or n)
+        if ident in voiceover_ids: fail(f'{where}: duplicate voice-over id {ident!r}')
+        voiceover_ids.add(ident)
+        at = item.get('at')
+        if isinstance(at, bool) or not isinstance(at, (int, float)) or at < 0:
+            fail(f'{where}.at: must be a non-negative number of seconds')
+        if not isinstance(item.get('text'), str) or not item['text'].strip():
+            fail(f'{where}.text: narration text is required and cannot be empty')
+        if not isinstance(item.get('audio'), str) or not item['audio'].strip():
+            fail(f'{where}.audio: an audio file name is required')
+        source = os.path.abspath(os.path.join(base, item['audio']))
+        if not os.path.isfile(source): fail(f'{where}.audio: file not found: {item["audio"]}')
+        measured = audio_length(source)
+        declared = item.get('dur')
+        if declared is not None and (isinstance(declared, bool) or not isinstance(declared, (int, float)) or declared <= 0):
+            fail(f'{where}.dur: must be a positive number of seconds')
+        length = float(declared or measured)
+        if declared is not None and abs(length - measured) > 0.12:
+            fail(f'{where}.dur: {length:.3f}s differs from the audio file {measured:.3f}s — do not stretch narration')
+        if item.get('character') is not None and item['character'] not in names:
+            fail(f'{where}.character: {item["character"]!r} is not a character in this scene')
+        voiceover.append({'id': ident, 'at': float(at), 'dur': length, 'length': measured,
+                          'audio': item['audio'], 'text': item['text'].strip(),
+                          'character': item.get('character')})
 
     # ĐỢT 35 — CÂN, ĐO NHIỆT ĐỘ, CHO UỐNG THUỐC: kiểm tra đối số, rồi viết bước. Cân: tên một cutout "scale" (có "name") — trong
     # bối cảnh 3D thành `set.targetPoint(người, [x, mặt bệ, z])`; số cân lấy từ "reading" của cutout ấy nếu bước không tự cho.
@@ -3019,7 +3056,8 @@ def main():
 
     # Phụ đề: khung ngang thì sát đáy; khung DỌC thì nhấc lên 20% — một phần năm dưới cùng của video dọc
     # bị giao diện của TikTok / Reels / Shorts che (HyperFrames `check` gọi đó là vùng an toàn).
-    captions = scene.get('captions', True) and '"say"' in json.dumps(script)        # không ai nói thì không cần phụ đề
+    has_say = '"say"' in json.dumps(script)
+    captions = scene.get('captions', True) and (has_say or bool(voiceover))        # voice-over cũng cần phụ đề độc lập
     if captions:
         look = f'padding: 10px 30px; border-radius: 14px; box-sizing: border-box; white-space: nowrap; background: rgba(8, 12, 16, 0.78); color: #f5f8fa; font: 600 {round(min(width, height) * 0.041)}px/1.25 system-ui, sans-serif; text-align: center; opacity: 0;'
         # `data-layout-ignore`: phụ đề đi theo LỜI NÓI, mà người nói nhanh hơn tốc độ đọc mà `hyperframes check` đòi cho
@@ -3039,6 +3077,14 @@ def main():
             clip('caption', f'position: absolute; left: {round(width * 0.115)}px; width: {round(width * 0.6)}px; top: {caption_top}px; overflow: hidden; ' + (look.replace('white-space: nowrap', 'white-space: normal') if two else look), extra=' data-layout-ignore=\"\"')
     for voice in voices:
         body.append(f'  <audio id="voice-{voice["key"].replace("_", "-")}" class="clip" src="{voice["file"]}" data-start="__START_{voice["key"]}__" data-duration="{voice["length"]:.2f}" data-track-index="{track[0]}" data-volume="1"></audio>')
+        track[0] += 1
+    for n, cue in enumerate(voiceover):
+        # Mỗi đoạn narration có một track riêng: hai đoạn sát nhau vẫn nghe đủ, và audio
+        # không bao giờ đi qua `sequence()` của một rig (nên không bao giờ mở miệng).
+        cue['file'] = copy_asset(base, out, cue['audio'], copied)
+        body.append(f'  <audio id="voiceover-{n + 1}" class="clip" src="{cue["file"]}" '
+                    f'data-start="__VO_START_{n}__" data-duration="{cue["length"]:.2f}" '
+                    f'data-track-index="{track[0]}" data-volume="1"></audio>')
         track[0] += 1
 
     music = scene.get('music')
@@ -3243,7 +3289,48 @@ def main():
     # ≈ 0,55 cỡ chữ; trừ lề trong 60px.
     caption_chars = int(((width * 0.7 if landscape else width * 0.6) - 60) / (min(width, height) * 0.041 * 0.55))
     if not landscape and stage_set is not None: caption_chars *= 2                 # khung dọc trong bối cảnh 3D: phụ đề hai dòng
-    caption_code = f"    tl.add(VGCharacter.captions(talk, $('caption'), {{ maxChars: {caption_chars}, avoid: false, cuts: (typeof CUTS === 'undefined' ? [] : CUTS.map((time) => time - T0)) }}).paused(false), T0);     // the words of each line, one line at a time, each chunk when the speech reaches it" if captions else ''
+    if captions and voiceover:
+        # Voice-over thuần: phụ đề hiện đúng khoảng audio (không kéo dài để "đọc kịp") —
+        # SRT và audio là nguồn sự thật. Khi trộn cả hai, giữ hành vi phụ đề thoại cũ.
+        pure_vo = not has_say
+        fade = 0.08 if pure_vo else 0.15
+        hold = 0.0 if pure_vo else 0.3
+        cues = []
+        for cue in voiceover:
+            # Keep the authoritative audio/SRT span exactly.  GSAP's `fade` option
+            # already fades the words in/out around that span; shrinking the cue
+            # here would move captions and break audio-sync verification.
+            start = cue['at']
+            end = max(start + 0.02, cue['at'] + cue['length'])
+            subject = cue.get('character') or ''
+            cues.append({'id': cue['id'], 'start': round(start, 4), 'end': round(end, 4),
+                         'text': cue['text'], 'character': subject, 'source': 'voiceover',
+                         # `captions()` records `character` from rig.publicId; a plain string
+                         # in the source array would be discarded.  This tiny stand-in is
+                         # only metadata — captions are fixed, so never call follow:true.
+                         'rig': {'publicId': subject} if subject else None})
+        caption_code = (
+            f"    const VOICEOVER_CUES = {js(cues)};\n"
+            "    const captionSource = [...talk.turns.flatMap((turn) => turn.steps.filter((step) => step.text)"
+            ".map((step) => ({ start: step.start, end: step.start + (step.speech ?? step.duration), text: step.text, rig: turn.rig }))), ...VOICEOVER_CUES]"
+            ".sort((a, b) => a.start - b.start);\n"
+            f"    const captionTimeline = VGCharacter.captions(captionSource, $('caption'), {{ maxChars: {caption_chars}, "
+            f"avoid: false, fade: {fade:g}, hold: {hold:g}, readable: {str(not pure_vo).lower()}, "
+            "cuts: (typeof CUTS === 'undefined' ? [] : CUTS.map((time) => time - T0)) });\n"
+            "    tl.add(captionTimeline.paused(false), T0);   // voices are on the master track; rigs only act\n"
+        )
+    elif captions:
+        caption_code = f"    tl.add(VGCharacter.captions(talk, $('caption'), {{ maxChars: {caption_chars}, avoid: false, cuts: (typeof CUTS === 'undefined' ? [] : CUTS.map((time) => time - T0)) }}).paused(false), T0);     // the words of each line, one line at a time, each chunk when the speech reaches it"
+    else:
+        caption_code = ''
+    # Keep the master timeline long enough for narration even when subtitles are
+    # disabled and no rig happens to be active.  This is an inert timeline holder,
+    # not a speech step, so no mouth moves and no `speakCues` are generated.
+    voiceover_code = ''
+    if voiceover:
+        vo_end = max(cue['at'] + cue['length'] for cue in voiceover)
+        voiceover_code = (f"    tl.to({{}}, {{ duration: {vo_end:g} }}, T0);   "
+                          "// master narration clock (no rig speech)\n")
     if popups:
         caption_code += "\n    // Notifications on the screens of props in the set (they follow the camera with the prop)."
         for pop in popups:
@@ -3275,6 +3362,7 @@ def main():
         ride_lines.append(f"    {{ const off = talk.turns.filter((turn) => turn.rig === {who['name']}).flatMap((turn) => turn.steps).find((step) => step.name === 'getOff');          // {who['name']} gets off: down beside the scooter\n"
                           f"      if (off) tl.to({who['name']}Spot, {{ x: {end + side * step:.0f}, y: 0, z: {float(ride['z']) + 70:g}, duration: 0.55, ease: 'power1.inOut' }}, T0 + off.start); }}")
     ride_code = ("\n    // Vehicles drive in after the opening card; riders sit on them and get off with \"getOff\".\n" + "\n".join(ride_lines)) if ride_lines else ''
+    scene_start = intro_dur + (drive_wait if drives else 0.0)
     t0_code = (f"    const TI = {intro_dur:g}, T0 = TI + {drive_wait:g};       // the opening card (0 = none), then vehicles drive in; the conversation starts at T0" if drives
                else f"    const T0 = {intro_dur:g};                 // the conversation starts after the opening card (0 = none)\n    const TI = T0;")
 
@@ -3391,14 +3479,18 @@ def main():
 
     const tl = gsap.timeline({{ paused: true{timeline_hook} }});
 {t0_code}
-    talk.addTo(tl, T0);{ride_code}
+    talk.addTo(tl, T0);{ride_code}{voiceover_code}
 {depth_code}{view_code}{settle_code}{caption_code}{card_code}{drive_code}
 {framing_code}    window.__timelines = window.__timelines || {{}};
     window.__timelines[{js(scene_id)}] = tl;
     // Read by tools/scene.py to fill in the audio clips' data-start; harmless in a render.
     window.__sceneTimings = {{ duration: tl.duration(), outro: T1, turns: talk.turns.map((turn) => [T0 + turn.start, T0 + turn.end]), speech: talk.turns.flatMap((turn) => turn.steps.filter((step) => step.name === 'speakCues').map((step) => ({{ start: T0 + step.start, sound: step.sound, length: step.speech }}))),
-      lines: talk.turns.flatMap((turn) => turn.steps.filter((step) => step.text).map((step) => ({{ start: T0 + step.start, end: T0 + step.start + (step.speech || step.duration), text: step.text }}))),
+      lines: [...talk.turns.flatMap((turn) => turn.steps.filter((step) => step.text).map((step) => ({{ start: T0 + step.start, end: T0 + step.start + (step.speech || step.duration), text: step.text }}))),
+        ...(typeof VOICEOVER_CUES === 'undefined' ? [] : VOICEOVER_CUES.map((cue) => ({{ id: cue.id, start: T0 + cue.start, end: T0 + cue.end, text: cue.text, character: cue.character }})))],
+      voiceover: (typeof VOICEOVER_CUES === 'undefined' ? [] : VOICEOVER_CUES.map((cue) => ({{ id: cue.id, start: T0 + cue.start, end: T0 + cue.end, text: cue.text, character: cue.character }}))),
+      captionLines: (typeof captionTimeline === 'undefined' ? [] : captionTimeline.data.lines.map((line) => ({{ start: T0 + line.start, end: T0 + line.end, text: line.text, character: line.character }}))),
       actions: talk.turns.flatMap((turn) => turn.steps.filter((step) => !step.off && {js(sound_actions)}.includes(step.name)).map((step) => ({{ who: (Object.entries({{ {cast_list} }}).find(([, rig]) => rig === turn.rig) || [''])[0], name: step.name, start: T0 + step.start }}))),
+      actionSteps: talk.turns.flatMap((turn) => turn.steps.filter((step) => !step.off && step.name).map((step) => ({{ who: (Object.entries({{ {cast_list} }}).find(([, rig]) => rig === turn.rig) || [''])[0], name: step.name, start: T0 + step.start, end: T0 + step.start + (step.duration || 0), duration: step.duration || 0, speech: step.speech || 0 }}))),
       // Giờ THẬT của các động tác chạm, theo từng lượt — moments.json đo / hỏi trong chính động tác, không theo cả lượt (lượt có
       // quãng chờ máy quay lia trước khi tay đưa ra; con vật chỉ nằm trong vòng tay ở cuối bước `carry` — đợt 29).
       reaches: talk.turns.map((turn) => turn.steps.filter((step) => {js(sorted(set(REACH_ACTIONS) | {'putDown', 'weigh'} | set(GESTURES) | set(CHART_ACTIONS) | set(PET_ACTS) | set(PREP_ACTIONS) | set(PAIR_38)))}.includes(step.name)).map((step) => ({{ name: step.name, start: T0 + step.start, duration: step.duration }}))) }};
@@ -3415,11 +3507,17 @@ def main():
     if len(timings['speech']) != len(voices): fail(f'expected {len(voices)} lip-synced lines but the composition has {len(timings["speech"])}')
     for voice, line in zip(voices, timings['speech']):
         final = final.replace(f'__START_{voice["key"]}__', f'{line["start"]:.2f}')
+    for n, cue in enumerate(voiceover):
+        # Fixed narration timestamps: retime never moves these clips or their captions.
+        final = final.replace(f'__VO_START_{n}__', f'{scene_start + cue["at"]:.2f}')
     final = place_shows(final, timings, total)
     final = place_toasts(final, timings, total)
     final, sound_count = place_sounds(final, timings, sounds, base, out, copied)
     # Thời gian của cảnh cho tools/film.py (phụ đề .srt của cả phim): tổng độ dài và từng câu thoại.
-    json.dump({'duration': total, 'lines': timings.get('lines', [])}, open(os.path.join(out, 'timings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'duration': total, 'lines': timings.get('lines', []),
+               'voiceover': timings.get('voiceover', []), 'captionLines': timings.get('captionLines', []),
+               'actionSteps': timings.get('actionSteps', [])},
+              open(os.path.join(out, 'timings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if stage_set is not None:
         json.dump(light_moments(timings, stage_set, power_ops, sky_ops, lamp_ops, gear_ops, names), open(os.path.join(out, 'moments.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if outro: final = final.replace('__OUTRO_START__', f'{timings["outro"]:.2f}').replace('__OUTRO_DUR__', f'{max(0.5, total - timings["outro"]):.2f}')
@@ -3427,9 +3525,11 @@ def main():
     final = final.replace('</html>\n', f'</html>\n<!-- scene.py:{fingerprint(final)} -->\n')
     open(target, 'w', encoding='utf-8').write(final)
     print(f'{target}')
-    print(f'  {len(names)} characters · {len(script)} script entries · {len(voices)} voice lines · {total:g} s')
+    print(f'  {len(names)} characters · {len(script)} script entries · {len(voices)} voice lines · {len(voiceover)} voice-over cues · {total:g} s')
     for voice, line in zip(voices, timings['speech']):
         print(f'  {voice["file"]}: {voice["who"]} at {line["start"]:.2f} s ({voice["length"]:.2f} s)')
+    for cue in timings.get('voiceover', []):
+        print(f'  voice-over {cue["id"]}: at {cue["start"]:.2f} s ({cue["end"] - cue["start"]:.2f} s)')
     notes += framing_notes(timings.get('framing', []))
     notes += shot_notes(timings.get('shots', []))
     notes += quiet_notes(timings, [note['turn'] for note in toasts] + [pop['turn'] for pop in popups])

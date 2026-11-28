@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "m5-1-animation-quality/1",
+  "generatedAt": "2026-11-28T04:45:35+00:00",
+  "purpose": "Aggregate technical evidence for M5.1 production animation quality; visual review and user acceptance remain user-owned.",
+  "pilot": {
+    "voiceStudioSourceId": "p877be90ae19",
+    "directorProjectId": "m5_p877be90ae19",
+    "taskId": "206883da9a6a",
+    "voiceId": "minhquang",
+    "style": "cham_rai",
+    "segments": 10,
+    "scenes": 8,
+    "narrationDurationSeconds": 45.98,
+    "schemaVersionForPlan": "m4-director/1",
+    "contextRevision": "1:b562bc7ec87e16bf"
+  },
+  "statuses": {
+    "VOICE_OVER_INDEPENDENCE_STATUS": "PASS",
+    "ACTION_SCHEDULING_STATUS": "PASS",
+    "ACTION_QUALIFICATION_STATUS": "RUNTIME_VERIFIED_VISUAL_PENDING",
+    "DIRECTOR_COMPATIBILITY_STATUS": "PASS",
+    "CAMERA_STATUS": "PASS",
+    "SUBTITLE_VISUAL_STATUS": "PASS_TECHNICAL",
+    "REGRESSION_STATUS": "PASS",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+  },
+  "results": {
+    "voiceOver": {
+      "status": "PASS",
+      "evidence": "docs/qa/m5-1-voiceover-prototype.json",
+      "prototypePlan": "evidence/m5-1-animation-quality/voiceover-prototype-plan.json",
+      "voiceoverCues": 10,
+      "sameCharacterRuntimeActions": 12,
+      "lipSyncedSpeechSteps": 0,
+      "runtimeProblems": 0,
+      "constraint": "An action can overlap its own talking:false narration only when it shares an existing Director event timestamp/together group. Off-event same-rig actions are appended after narration and miss the segment."
+    },
+    "actionReview": {
+      "renderStatus": "PASS",
+      "qualificationStatus": "RUNTIME_VERIFIED_VISUAL_PENDING",
+      "evidence": "docs/qa/m5-1-action-review-render.json",
+      "timingEvidence": "docs/qa/m5-1-action-timing-report.json",
+      "mp4": "evidence/m5-1-animation-quality/action-review/action-review-young_man.mp4",
+      "mp4Sha256": "36406f14f8d0d915b3eecd9ba64947e008cd7bd4bcc1a099d5a174ce69198f5e",
+      "mp4Bytes": 2089495,
+      "codec": "H.264",
+      "resolution": "1280x720",
+      "fps": 30,
+      "frames": 1155,
+      "durationSeconds": 38.5,
+      "slots": 10,
+      "overlayShowsActionCharacterAndTimes": true,
+      "measurementMatrix": "24 actions x 4 characters x 2 variants = 192 browser runs; 0 failures; 0 visual approvals"
+    },
+    "camera": {
+      "status": "PASS",
+      "evidence": "docs/qa/m5-1-camera-verification.json",
+      "method": "real compiled GSAP character-shot children probed in headless Chrome; computed wall scale sampled at each shot end",
+      "shots": {
+        "s1": ["full@0.000s", "wide@4.165s"],
+        "s5": ["chest@21.601s", "wide@23.771s", "full@29.101s", "wide@31.271s"],
+        "s6": ["chest@29.483s", "full@37.083s", "wide@40.873s"]
+      },
+      "captionsOutsideCameraScene": true,
+      "captionsUnaffectedByCameraTransforms": true
+    },
+    "subtitle": {
+      "status": "PASS_TECHNICAL",
+      "evidence": "docs/qa/m5-1-subtitle-verification.json",
+      "srtCues": 10,
+      "narrationSegments": 10,
+      "compiledCaptionGroups": 10,
+      "realMp4CueFramesChecked": 10,
+      "gapFrameChecked": true,
+      "captionPlate": "rgba(8,12,16,0.78) at top 1402px, width 950.391px, font-size 54px, z-index 5, data-layout-ignore=true",
+      "note": "Technical content/timing/placement evidence only; human readability and visual approval remain PENDING_USER."
+    },
+    "directorCompatibility": {
+      "status": "PASS",
+      "evidence": "docs/qa/m5-1-handoff-export.json",
+      "planSchemaUnchanged": "m4-director/1",
+      "contextRevisionUnchanged": "1:b562bc7ec87e16bf",
+      "originalFilesUnchanged": true,
+      "directorPlanV2CreatedByAssistant": false,
+      "directorPlanV2Owner": "user / ChatGPT Web"
+    },
+    "regression": {
+      "status": "PASS",
+      "evidence": "docs/qa/m5-1-regression.json",
+      "checks": 25,
+      "problems": 0,
+      "persistentValidateCalled": false,
+      "compileCalled": false,
+      "renderCalled": false,
+      "sourceFilesUnchanged": true,
+      "monitoredFilesUnchanged": true
+    }
+  },
+  "handoff": {
+    "evidence": "docs/qa/m5-1-handoff-export.json",
+    "context": {
+      "path": "v2/data/director/projects/m5_p877be90ae19/context.m5-1-production-animation-quality.json",
+      "sha256": "8647cecc860d3508b5b0ebea375d2646e14dfe5a467b540c81e9d761204301bc"
+    },
+    "instructions": {
+      "path": "v2/data/director/projects/m5_p877be90ae19/instructions.m5-1-production-animation-quality.md",
+      "sha256": "34f3890343c14c9f62f1bcd08a2812f2345012ac08a0b9bf87586b18045d9c66"
+    },
+    "nextOwnerAction": "User/ChatGPT Web must create Director Plan V2 from the new suffixed context and instructions."
+  },
+  "preservedBaseline": {
+    "project": "v2/data/director/projects/m5_p877be90ae19.json",
+    "projectSha256": "ce493fe12ff7cd9a6c97951af86300ad9d326c16cccf53fa0990472a9d299dd7",
+    "plan": "v2/data/director/projects/m5_p877be90ae19/plan.json",
+    "planSha256": "e30e8e92f0118eac82b87e5f2d7bc66b229b7b5927fbde52175af65d624ce137",
+    "narration": "v2/data/director/projects/m5_p877be90ae19/narration.json",
+    "narrationSha256": "82d77d573176b90445f904c22630267d808da47042fdeb9b014c0e9bfc936711",
+    "originalContext": "evidence/m5-1/m5-1-pilot-context.json",
+    "originalContextSha256": "4c5e8df2e6f8537b3ff6332ebd7630627788b3b67cdf195b5cce39672c5d9734",
+    "originalInstructions": "evidence/m5-1/m5-1-pilot-instructions.md",
+    "originalInstructionsSha256": "9873b8004866d34e93538ed42dd80e5f42c6563ea7eb6f2016c272d9cb64a52b",
+    "baselineMp4": "v2/output/m5_p877be90ae19-director.mp4",
+    "baselineMp4Sha256": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74",
+    "audioSha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5",
+    "srtSha256": "cb2ef20401d417f460d5aa6dca3aecd9b2032831d9b49d91861a36b36ddce04f"
+  },
+  "evidenceIndex": [
+    {
+      "key": "voice_over_proof",
+      "path": "docs/qa/m5-1-voiceover-prototype.json",
+      "sha256": "5b75be33aefab84935f5fd21c6ffd41d71e7dbaadcc7d1698461cc356b5cfa4e",
+      "status": "PASS"
+    },
+    {
+      "key": "action_review_render",
+      "path": "docs/qa/m5-1-action-review-render.json",
+      "sha256": "3580ec5d4ac4b7afd140cba3633c884e3d58c5252d81a12922d6801f385e75a7",
+      "status": "PASS"
+    },
+    {
+      "key": "action_timing_report",
+      "path": "docs/qa/m5-1-action-timing-report.json",
+      "sha256": "2f4858ca9bb3a2d00e6e2cd2331432236c5f64edea5876c1ece9a423dbe87b11",
+      "status": "MEASURED"
+    },
+    {
+      "key": "camera_verification",
+      "path": "docs/qa/m5-1-camera-verification.json",
+      "sha256": "7dc0302ef6b9c66650412aa900c0353a077c969f6781b7322ed0ad2f9a24d878",
+      "status": "PASS"
+    },
+    {
+      "key": "subtitle_verification",
+      "path": "docs/qa/m5-1-subtitle-verification.json",
+      "sha256": "470df5dfbac586b0df14e559fd016e936e088f6169bff0a58a8b68e69dfbd710",
+      "status": "PASS_TECHNICAL"
+    },
+    {
+      "key": "handoff_export",
+      "path": "docs/qa/m5-1-handoff-export.json",
+      "sha256": "df1312e58eed28627df9873980c39d5bce57020e348dd67e0da18bdea0a31db5",
+      "status": "PASS"
+    },
+    {
+      "key": "regression",
+      "path": "docs/qa/m5-1-regression.json",
+      "sha256": "8612bd1c9d7a573e927fb1560b943820ab0b40609f3a7b849b2c20ac9701541b",
+      "status": "PASS"
+    }
+  ],
+  "limitations": [
+    "No assistant visual approval or user acceptance is claimed; VISUAL_REVIEW_STATUS and USER_ACCEPTANCE_STATUS stay PENDING_USER.",
+    "Director Plan V2 was not generated or assigned by the assistant; ChatGPT Web/user owns that deliverable.",
+    "Same-character action during its own narration requires an existing shared Director event timestamp/together group.",
+    "Phone/composite actions were runtime-measured but are not Director-verified; no action was visually approved.",
+    "Subtitle verification is technical content/timing/placement evidence, not human readability sign-off.",
+    "No Character Runtime rewrite, Rig Engine change, SVG redesign, GSAP/HyperFrames replacement, TTS change, V3, Milestone 6 or validator loosening was performed."
+  ]
+}

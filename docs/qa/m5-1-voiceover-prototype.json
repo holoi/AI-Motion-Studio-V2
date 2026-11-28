@@ -1,0 +1,1263 @@
+{
+  "schemaVersion": "m5-1-voiceover-prototype/1",
+  "generatedAt": "2026-11-28T04:13:35.587999+00:00",
+  "purpose": "P0 proof that a same-character action can run during that character's talking:false narration",
+  "scope": "Throwaway copied Director id; not Director Plan V2 and not a visual approval",
+  "prototypeProjectId": "m5_p877be90ae19_vo",
+  "sourceProjectId": "m5_p877be90ae19",
+  "prototypePlan": "evidence/m5-1-animation-quality/voiceover-prototype-plan.json",
+  "sourceHashes": {
+    "v2/data/director/projects/m5_p877be90ae19.json": "ce493fe12ff7cd9a6c97951af86300ad9d326c16cccf53fa0990472a9d299dd7",
+    "v2/data/director/projects/m5_p877be90ae19/plan.json": "e30e8e92f0118eac82b87e5f2d7bc66b229b7b5927fbde52175af65d624ce137",
+    "v2/output/m5_p877be90ae19-director.mp4": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74"
+  },
+  "injectedActions": [
+    {
+      "scene": "s1",
+      "at": 4.415,
+      "character": "me",
+      "action": "wave",
+      "plannedHint": 1.6
+    },
+    {
+      "scene": "s2",
+      "at": 7.634,
+      "character": "me",
+      "action": "ponder",
+      "plannedHint": 1.9
+    },
+    {
+      "scene": "s3",
+      "at": 11.422,
+      "character": "dong_nghiep",
+      "action": "shake",
+      "plannedHint": 1.6
+    },
+    {
+      "scene": "s4",
+      "at": 17.047,
+      "character": "con_lon",
+      "action": "nod",
+      "plannedHint": 1.6
+    },
+    {
+      "scene": "s4",
+      "at": 19.5,
+      "character": "con_lon",
+      "action": "shake",
+      "plannedHint": 1.6
+    },
+    {
+      "scene": "s5",
+      "at": 21.601,
+      "character": "me",
+      "action": "wipeTears",
+      "plannedHint": 2.0
+    },
+    {
+      "scene": "s5",
+      "at": 24.021,
+      "character": "me",
+      "action": "lookAt",
+      "plannedHint": 1.4
+    },
+    {
+      "scene": "s6",
+      "at": 29.483,
+      "character": "con_lon",
+      "action": "wave",
+      "plannedHint": 1.6
+    },
+    {
+      "scene": "s6",
+      "at": 32.7,
+      "character": "con_lon",
+      "action": "ponder",
+      "plannedHint": 1.9
+    },
+    {
+      "scene": "s7",
+      "at": 37.364,
+      "character": "con_lon",
+      "action": "lookAt",
+      "plannedHint": 1.4
+    },
+    {
+      "scene": "s7",
+      "at": 40.5,
+      "character": "con_lon",
+      "action": "wave",
+      "plannedHint": 1.6
+    },
+    {
+      "scene": "s8",
+      "at": 42.057,
+      "character": "me",
+      "action": "wave",
+      "plannedHint": 1.6
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "scenes[0].actions[0]: 'wave' is catalog-only, not production-ready",
+      "scenes[0].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 1.60s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[1].actions[0]: M5.1 runtime measured 2.43–2.43s (8 browser runs, median 2.43s); planned 2.43s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[1].actions[1]: 'ponder' is catalog-only, not production-ready",
+      "scenes[1].actions[1]: M5.1 runtime measured 2.70–2.70s (8 browser runs, median 2.70s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[2].actions[0]: M5.1 runtime measured 2.43–2.43s (8 browser runs, median 2.43s); planned 2.43s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[2].actions[1]: 'shake' is catalog-only, not production-ready",
+      "scenes[2].actions[1]: M5.1 runtime measured 1.50–1.50s (8 browser runs, median 1.50s); planned 1.60s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[3].actions[0]: 'nod' is catalog-only, not production-ready",
+      "scenes[3].actions[0]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.60s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[3].actions[1]: 'shake' is catalog-only, not production-ready",
+      "scenes[3].actions[1]: M5.1 runtime measured 1.50–1.50s (8 browser runs, median 1.50s); planned 1.60s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[4].actions[0]: 'wipeTears' is catalog-only, not production-ready",
+      "scenes[4].actions[0]: M5.1 runtime measured 5.55–5.55s (8 browser runs, median 5.55s); planned 2.00s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[4].actions[1]: 'lookAt' is catalog-only, not production-ready",
+      "scenes[4].actions[1]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[5].actions[0]: 'wave' is catalog-only, not production-ready",
+      "scenes[5].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 1.60s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[5].actions[1]: 'ponder' is catalog-only, not production-ready",
+      "scenes[5].actions[1]: M5.1 runtime measured 2.70–2.70s (8 browser runs, median 2.70s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[6].actions[0]: 'lookAt' is catalog-only, not production-ready",
+      "scenes[6].actions[0]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[6].actions[1]: 'wave' is catalog-only, not production-ready",
+      "scenes[6].actions[1]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 1.60s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[7].actions[0]: 'wave' is catalog-only, not production-ready",
+      "scenes[7].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 1.60s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+    ]
+  },
+  "compile": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "scenes": [
+      {
+        "id": "s1",
+        "compositionId": "m4_m5_p877be90ae19_vo_s1",
+        "measuredDuration": 9.0
+      },
+      {
+        "id": "s2",
+        "compositionId": "m4_m5_p877be90ae19_vo_s2",
+        "measuredDuration": 4.9
+      },
+      {
+        "id": "s3",
+        "compositionId": "m4_m5_p877be90ae19_vo_s3",
+        "measuredDuration": 7.7
+      },
+      {
+        "id": "s4",
+        "compositionId": "m4_m5_p877be90ae19_vo_s4",
+        "measuredDuration": 8.5
+      },
+      {
+        "id": "s5",
+        "compositionId": "m4_m5_p877be90ae19_vo_s5",
+        "measuredDuration": 15.1
+      },
+      {
+        "id": "s6",
+        "compositionId": "m4_m5_p877be90ae19_vo_s6",
+        "measuredDuration": 14.3
+      },
+      {
+        "id": "s7",
+        "compositionId": "m4_m5_p877be90ae19_vo_s7",
+        "measuredDuration": 9.1
+      },
+      {
+        "id": "s8",
+        "compositionId": "m4_m5_p877be90ae19_vo_s8",
+        "measuredDuration": 5.4
+      }
+    ],
+    "compileVersion": "m4-compile/3"
+  },
+  "audioSync": {
+    "status": "PASS",
+    "frameSeconds": 0.03333333333333333,
+    "rounding": " timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ",
+    "segments": [
+      {
+        "segmentId": "seg_0",
+        "text": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó.",
+        "scene": "s1",
+        "sourceStart": 0.0,
+        "sourceEnd": 3.735,
+        "compiledStart": 0.0,
+        "compiledEnd": 3.735,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 0,
+        "compiledFrameStart": 0,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_1",
+        "text": " Mỗi sáng, mẹ gọi ta thức dậy.",
+        "scene": "s1",
+        "sourceStart": 4.415,
+        "sourceEnd": 6.954,
+        "compiledStart": 4.415,
+        "compiledEnd": 6.954,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 132,
+        "compiledFrameStart": 132,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_2",
+        "text": " Mỗi chiều, mẹ đứng trước cửa chờ ta trở về.",
+        "scene": "s2",
+        "sourceStart": 7.634,
+        "sourceEnd": 10.742,
+        "compiledStart": 7.634,
+        "compiledEnd": 10.742,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 229,
+        "compiledFrameStart": 229,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_3",
+        "text": " Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình.",
+        "scene": "s3",
+        "sourceStart": 11.422,
+        "sourceEnd": 16.367,
+        "compiledStart": 11.422,
+        "compiledEnd": 16.368,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.001,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 343,
+        "compiledFrameStart": 343,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_4",
+        "text": " Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận.",
+        "scene": "s4",
+        "sourceStart": 17.047,
+        "sourceEnd": 20.921,
+        "compiledStart": 17.047,
+        "compiledEnd": 20.921,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 511,
+        "compiledFrameStart": 511,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_5",
+        "text": " Nhưng mẹ chưa bao giờ trách.",
+        "scene": "s5",
+        "sourceStart": 21.601,
+        "sourceEnd": 23.441,
+        "compiledStart": 21.601,
+        "compiledEnd": 23.441,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 648,
+        "compiledFrameStart": 648,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_6",
+        "text": " Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức.",
+        "scene": "s5",
+        "sourceStart": 24.021,
+        "sourceEnd": 28.803,
+        "compiledStart": 24.021,
+        "compiledEnd": 28.803,
+        "deltaStart": 0.0,
+        "deltaEnd": -0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 721,
+        "compiledFrameStart": 721,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_7",
+        "text": " Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta.",
+        "scene": "s6",
+        "sourceStart": 29.483,
+        "sourceEnd": 36.784,
+        "compiledStart": 29.483,
+        "compiledEnd": 36.784,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 884,
+        "compiledFrameStart": 884,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_8",
+        "text": " Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi.",
+        "scene": "s7",
+        "sourceStart": 37.364,
+        "sourceEnd": 41.377,
+        "compiledStart": 37.364,
+        "compiledEnd": 41.377,
+        "deltaStart": 0.0,
+        "deltaEnd": -0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 1121,
+        "compiledFrameStart": 1121,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_9",
+        "text": " Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức.",
+        "scene": "s8",
+        "sourceStart": 42.057,
+        "sourceEnd": 45.301,
+        "compiledStart": 42.057,
+        "compiledEnd": 45.301,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 1262,
+        "compiledFrameStart": 1262,
+        "pass": true
+      }
+    ],
+    "problems": [],
+    "audio": {
+      "duration": 45.98,
+      "format": "mp3",
+      "codec": "mp3",
+      "size": 1842198,
+      "sha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5",
+      "integrity": "copied from unified project"
+    },
+    "gaps": [
+      {
+        "after": "seg_0",
+        "declared": 0.68,
+        "compiled": 0.68
+      },
+      {
+        "after": "seg_1",
+        "declared": 0.68,
+        "compiled": 0.68
+      },
+      {
+        "after": "seg_2",
+        "declared": 0.68,
+        "compiled": 0.68
+      },
+      {
+        "after": "seg_3",
+        "declared": 0.68,
+        "compiled": 0.679
+      },
+      {
+        "after": "seg_4",
+        "declared": 0.68,
+        "compiled": 0.68
+      },
+      {
+        "after": "seg_5",
+        "declared": 0.58,
+        "compiled": 0.58
+      },
+      {
+        "after": "seg_6",
+        "declared": 0.68,
+        "compiled": 0.68
+      },
+      {
+        "after": "seg_7",
+        "declared": 0.58,
+        "compiled": 0.58
+      },
+      {
+        "after": "seg_8",
+        "declared": 0.68,
+        "compiled": 0.68
+      }
+    ]
+  },
+  "qualification": {
+    "reviewSource": "docs/qa/m5-1-action-review.json",
+    "reviewSha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+    "catalogDigest": "6a4f082aea0bb96ffe18df3adc388199a9e274dba5184bc7fb5ba3093c1a124e",
+    "actions": {
+      "lookAt": {
+        "directorActionId": "lookAt",
+        "reviewKey": "lookAt",
+        "measured": {
+          "durationSeconds": {
+            "min": 1.9,
+            "max": 1.9,
+            "median": 1.9
+          },
+          "measurementCount": 8,
+          "status": "runtime-verified / visual-pending",
+          "qualification": "runtime-verified",
+          "visualApproved": false
+        },
+        "catalog": {
+          "qualifications": [
+            "runtime-verified",
+            "visual-approved"
+          ],
+          "primaryQualification": "visual-approved",
+          "stance": {
+            "held": true,
+            "startStance": null,
+            "endStance": null,
+            "endsHidden": false,
+            "endsSeated": false,
+            "endsLying": false,
+            "source": "references/actions.md + runtime STANCE lists",
+            "note": "Only documented transitions are filled in; unknown stances stay null."
+          },
+          "compatibility": {
+            "runtimeGroups": [
+              "runtime/rig-svg.js:STANCE"
+            ],
+            "pairedActions": [],
+            "sequencePairs": [],
+            "compatibleProps": [],
+            "requires": [],
+            "propInteractionVerified": false
+          },
+          "review": {
+            "libraryStatus": "in-ai-context",
+            "libraryReviewStatus": "pending-runtime-check",
+            "directorVerification": null,
+            "directorCaveat": "# Runtime checks recorded in M3.1.  These are technical checks only; visual\n# review remains PARTIAL for the interaction-heavy actions.",
+            "visualWarning": false,
+            "visualStatus": "visual-approved",
+            "explicitVisualApprovalRecords": [
+              {
+                "source": "tools/v2_director.py",
+                "line": 154,
+                "text": "sign-off.  Nothing here may promote an action to `visual-approved`."
+              }
+            ],
+            "productionReady": true
+          },
+          "visualApproved": true,
+          "productionReady": true
+        }
+      },
+      "nod": {
+        "directorActionId": "nod",
+        "reviewKey": "nod",
+        "measured": {
+          "durationSeconds": {
+            "min": 1.4,
+            "max": 1.4,
+            "median": 1.4
+          },
+          "measurementCount": 8,
+          "status": "runtime-verified / visual-pending",
+          "qualification": "runtime-verified",
+          "visualApproved": false
+        },
+        "catalog": {
+          "qualifications": [
+            "runtime-verified",
+            "visual-approved"
+          ],
+          "primaryQualification": "visual-approved",
+          "stance": {
+            "held": false,
+            "startStance": null,
+            "endStance": null,
+            "endsHidden": false,
+            "endsSeated": false,
+            "endsLying": false,
+            "source": "references/actions.md + runtime STANCE lists",
+            "note": "Only documented transitions are filled in; unknown stances stay null."
+          },
+          "compatibility": {
+            "runtimeGroups": [
+              "runtime/rig-svg.js:DONG_TAC"
+            ],
+            "pairedActions": [],
+            "sequencePairs": [],
+            "compatibleProps": [],
+            "requires": [],
+            "propInteractionVerified": false
+          },
+          "review": {
+            "libraryStatus": "in-ai-context",
+            "libraryReviewStatus": "pending-runtime-check",
+            "directorVerification": null,
+            "directorCaveat": "# Runtime checks recorded in M3.1.  These are technical checks only; visual\n# review remains PARTIAL for the interaction-heavy actions.",
+            "visualWarning": false,
+            "visualStatus": "visual-approved",
+            "explicitVisualApprovalRecords": [
+              {
+                "source": "tools/v2_director.py",
+                "line": 154,
+                "text": "sign-off.  Nothing here may promote an action to `visual-approved`."
+              }
+            ],
+            "productionReady": true
+          },
+          "visualApproved": true,
+          "productionReady": true
+        }
+      },
+      "ponder": {
+        "directorActionId": "ponder",
+        "reviewKey": "ponder",
+        "measured": {
+          "durationSeconds": {
+            "min": 2.7,
+            "max": 2.7,
+            "median": 2.7
+          },
+          "measurementCount": 8,
+          "status": "runtime-verified / visual-pending",
+          "qualification": "runtime-verified",
+          "visualApproved": false
+        },
+        "catalog": {
+          "qualifications": [
+            "runtime-verified",
+            "visual-approved"
+          ],
+          "primaryQualification": "visual-approved",
+          "stance": {
+            "held": false,
+            "startStance": null,
+            "endStance": null,
+            "endsHidden": false,
+            "endsSeated": false,
+            "endsLying": false,
+            "source": "references/actions.md + runtime STANCE lists",
+            "note": "Only documented transitions are filled in; unknown stances stay null."
+          },
+          "compatibility": {
+            "runtimeGroups": [
+              "runtime/rig-svg.js:DONG_TAC"
+            ],
+            "pairedActions": [],
+            "sequencePairs": [],
+            "compatibleProps": [],
+            "requires": [],
+            "propInteractionVerified": false
+          },
+          "review": {
+            "libraryStatus": "in-ai-context",
+            "libraryReviewStatus": "pending-runtime-check",
+            "directorVerification": null,
+            "directorCaveat": "# Runtime checks recorded in M3.1.  These are technical checks only; visual\n# review remains PARTIAL for the interaction-heavy actions.",
+            "visualWarning": false,
+            "visualStatus": "visual-approved",
+            "explicitVisualApprovalRecords": [
+              {
+                "source": "tools/v2_director.py",
+                "line": 154,
+                "text": "sign-off.  Nothing here may promote an action to `visual-approved`."
+              }
+            ],
+            "productionReady": true
+          },
+          "visualApproved": true,
+          "productionReady": true
+        }
+      },
+      "shake": {
+        "directorActionId": "shake",
+        "reviewKey": "shake",
+        "measured": {
+          "durationSeconds": {
+            "min": 1.5,
+            "max": 1.5,
+            "median": 1.5
+          },
+          "measurementCount": 8,
+          "status": "runtime-verified / visual-pending",
+          "qualification": "runtime-verified",
+          "visualApproved": false
+        },
+        "catalog": {
+          "qualifications": [
+            "runtime-verified",
+            "visual-approved"
+          ],
+          "primaryQualification": "visual-approved",
+          "stance": {
+            "held": false,
+            "startStance": null,
+            "endStance": null,
+            "endsHidden": false,
+            "endsSeated": false,
+            "endsLying": false,
+            "source": "references/actions.md + runtime STANCE lists",
+            "note": "Only documented transitions are filled in; unknown stances stay null."
+          },
+          "compatibility": {
+            "runtimeGroups": [
+              "runtime/rig-svg.js:DONG_TAC"
+            ],
+            "pairedActions": [],
+            "sequencePairs": [],
+            "compatibleProps": [],
+            "requires": [],
+            "propInteractionVerified": false
+          },
+          "review": {
+            "libraryStatus": "in-ai-context",
+            "libraryReviewStatus": "pending-runtime-check",
+            "directorVerification": null,
+            "directorCaveat": "# Runtime checks recorded in M3.1.  These are technical checks only; visual\n# review remains PARTIAL for the interaction-heavy actions.",
+            "visualWarning": false,
+            "visualStatus": "visual-approved",
+            "explicitVisualApprovalRecords": [
+              {
+                "source": "tools/v2_director.py",
+                "line": 154,
+                "text": "sign-off.  Nothing here may promote an action to `visual-approved`."
+              }
+            ],
+            "productionReady": true
+          },
+          "visualApproved": true,
+          "productionReady": true
+        }
+      },
+      "wave": {
+        "directorActionId": "wave",
+        "reviewKey": "wave",
+        "measured": {
+          "durationSeconds": {
+            "min": 2.25,
+            "max": 2.25,
+            "median": 2.25
+          },
+          "measurementCount": 8,
+          "status": "runtime-verified / visual-pending",
+          "qualification": "runtime-verified",
+          "visualApproved": false
+        },
+        "catalog": {
+          "qualifications": [
+            "runtime-verified",
+            "visual-approved"
+          ],
+          "primaryQualification": "visual-approved",
+          "stance": {
+            "held": false,
+            "startStance": null,
+            "endStance": null,
+            "endsHidden": false,
+            "endsSeated": false,
+            "endsLying": false,
+            "source": "references/actions.md + runtime STANCE lists",
+            "note": "Only documented transitions are filled in; unknown stances stay null."
+          },
+          "compatibility": {
+            "runtimeGroups": [
+              "runtime/rig-svg.js:DONG_TAC"
+            ],
+            "pairedActions": [],
+            "sequencePairs": [],
+            "compatibleProps": [],
+            "requires": [],
+            "propInteractionVerified": false
+          },
+          "review": {
+            "libraryStatus": "in-ai-context",
+            "libraryReviewStatus": "pending-runtime-check",
+            "directorVerification": null,
+            "directorCaveat": "# Runtime checks recorded in M3.1.  These are technical checks only; visual\n# review remains PARTIAL for the interaction-heavy actions.",
+            "visualWarning": false,
+            "visualStatus": "visual-approved",
+            "explicitVisualApprovalRecords": [
+              {
+                "source": "tools/v2_director.py",
+                "line": 154,
+                "text": "sign-off.  Nothing here may promote an action to `visual-approved`."
+              }
+            ],
+            "productionReady": true
+          },
+          "visualApproved": true,
+          "productionReady": true
+        }
+      },
+      "wipeTears": {
+        "directorActionId": "wipeTears",
+        "reviewKey": "wipeTears",
+        "measured": {
+          "durationSeconds": {
+            "min": 5.55,
+            "max": 5.55,
+            "median": 5.55
+          },
+          "measurementCount": 8,
+          "status": "runtime-verified / visual-pending",
+          "qualification": "runtime-verified",
+          "visualApproved": false
+        },
+        "catalog": {
+          "qualifications": [
+            "runtime-verified",
+            "visual-approved"
+          ],
+          "primaryQualification": "visual-approved",
+          "stance": {
+            "held": false,
+            "startStance": null,
+            "endStance": null,
+            "endsHidden": false,
+            "endsSeated": false,
+            "endsLying": false,
+            "source": "references/actions.md + runtime STANCE lists",
+            "note": "Only documented transitions are filled in; unknown stances stay null."
+          },
+          "compatibility": {
+            "runtimeGroups": [
+              "runtime/rig-svg.js:DONG_TAC"
+            ],
+            "pairedActions": [],
+            "sequencePairs": [],
+            "compatibleProps": [],
+            "requires": [],
+            "propInteractionVerified": false
+          },
+          "review": {
+            "libraryStatus": "in-ai-context",
+            "libraryReviewStatus": "pending-runtime-check",
+            "directorVerification": null,
+            "directorCaveat": "# Runtime checks recorded in M3.1.  These are technical checks only; visual\n# review remains PARTIAL for the interaction-heavy actions.",
+            "visualWarning": false,
+            "visualStatus": "visual-approved",
+            "explicitVisualApprovalRecords": [
+              {
+                "source": "tools/v2_director.py",
+                "line": 154,
+                "text": "sign-off.  Nothing here may promote an action to `visual-approved`."
+              }
+            ],
+            "productionReady": true
+          },
+          "visualApproved": true,
+          "productionReady": true
+        }
+      }
+    }
+  },
+  "voiceOver": [
+    {
+      "scene": "s1",
+      "compositionId": "m4_m5_p877be90ae19_vo_s1",
+      "segmentId": "seg_0",
+      "character": "con_nho",
+      "talking": false,
+      "expectedStartLocal": 0.0,
+      "expectedEndLocal": 3.735,
+      "captionStartLocal": 0.0,
+      "captionEndLocal": 3.735,
+      "expectedStart": 0.0,
+      "expectedEnd": 3.735,
+      "captionStart": 0.0,
+      "captionEnd": 3.735,
+      "audioStartLocal": 0.0,
+      "audioStart": 0.0,
+      "captionLines": 5,
+      "lipSyncSteps": 0
+    },
+    {
+      "scene": "s1",
+      "compositionId": "m4_m5_p877be90ae19_vo_s1",
+      "segmentId": "seg_1",
+      "character": "me",
+      "talking": false,
+      "expectedStartLocal": 4.415,
+      "expectedEndLocal": 6.954,
+      "captionStartLocal": 4.415,
+      "captionEndLocal": 6.954,
+      "expectedStart": 4.415,
+      "expectedEnd": 6.954,
+      "captionStart": 4.415,
+      "captionEnd": 6.954,
+      "audioStartLocal": 4.42,
+      "audioStart": 4.42,
+      "captionLines": 5,
+      "lipSyncSteps": 0
+    },
+    {
+      "scene": "s2",
+      "compositionId": "m4_m5_p877be90ae19_vo_s2",
+      "segmentId": "seg_2",
+      "character": "me",
+      "talking": false,
+      "expectedStartLocal": 0.0,
+      "expectedEndLocal": 3.108,
+      "captionStartLocal": 0.0,
+      "captionEndLocal": 3.108,
+      "expectedStart": 7.634,
+      "expectedEnd": 10.742,
+      "captionStart": 7.634,
+      "captionEnd": 10.742,
+      "audioStartLocal": 0.0,
+      "audioStart": 7.634,
+      "captionLines": 3,
+      "lipSyncSteps": 0
+    },
+    {
+      "scene": "s3",
+      "compositionId": "m4_m5_p877be90ae19_vo_s3",
+      "segmentId": "seg_3",
+      "character": "dong_nghiep",
+      "talking": false,
+      "expectedStartLocal": 0.0,
+      "expectedEndLocal": 4.945,
+      "captionStartLocal": 0.0,
+      "captionEndLocal": 4.946,
+      "expectedStart": 11.422,
+      "expectedEnd": 16.367,
+      "captionStart": 11.422,
+      "captionEnd": 16.368,
+      "audioStartLocal": 0.0,
+      "audioStart": 11.422,
+      "captionLines": 4,
+      "lipSyncSteps": 0
+    },
+    {
+      "scene": "s4",
+      "compositionId": "m4_m5_p877be90ae19_vo_s4",
+      "segmentId": "seg_4",
+      "character": "con_lon",
+      "talking": false,
+      "expectedStartLocal": 0.0,
+      "expectedEndLocal": 3.874,
+      "captionStartLocal": 0.0,
+      "captionEndLocal": 3.874,
+      "expectedStart": 17.047,
+      "expectedEnd": 20.921,
+      "captionStart": 17.047,
+      "captionEnd": 20.921,
+      "audioStartLocal": 0.0,
+      "audioStart": 17.047,
+      "captionLines": 4,
+      "lipSyncSteps": 0
+    },
+    {
+      "scene": "s5",
+      "compositionId": "m4_m5_p877be90ae19_vo_s5",
+      "segmentId": "seg_5",
+      "character": "me",
+      "talking": false,
+      "expectedStartLocal": 0.0,
+      "expectedEndLocal": 1.84,
+      "captionStartLocal": 0.0,
+      "captionEndLocal": 1.84,
+      "expectedStart": 21.601,
+      "expectedEnd": 23.441,
+      "captionStart": 21.601,
+      "captionEnd": 23.441,
+      "audioStartLocal": 0.0,
+      "audioStart": 21.601,
+      "captionLines": 6,
+      "lipSyncSteps": 0
+    },
+    {
+      "scene": "s5",
+      "compositionId": "m4_m5_p877be90ae19_vo_s5",
+      "segmentId": "seg_6",
+      "character": "me",
+      "talking": false,
+      "expectedStartLocal": 2.42,
+      "expectedEndLocal": 7.202,
+      "captionStartLocal": 2.42,
+      "captionEndLocal": 7.202,
+      "expectedStart": 24.021,
+      "expectedEnd": 28.803,
+      "captionStart": 24.021,
+      "captionEnd": 28.803,
+      "audioStartLocal": 2.42,
+      "audioStart": 24.021,
+      "captionLines": 6,
+      "lipSyncSteps": 0
+    },
+    {
+      "scene": "s6",
+      "compositionId": "m4_m5_p877be90ae19_vo_s6",
+      "segmentId": "seg_7",
+      "character": "con_lon",
+      "talking": false,
+      "expectedStartLocal": 0.0,
+      "expectedEndLocal": 7.301,
+      "captionStartLocal": 0.0,
+      "captionEndLocal": 7.301,
+      "expectedStart": 29.483,
+      "expectedEnd": 36.784,
+      "captionStart": 29.483,
+      "captionEnd": 36.784,
+      "audioStartLocal": 0.0,
+      "audioStart": 29.483,
+      "captionLines": 7,
+      "lipSyncSteps": 0
+    },
+    {
+      "scene": "s7",
+      "compositionId": "m4_m5_p877be90ae19_vo_s7",
+      "segmentId": "seg_8",
+      "character": "con_lon",
+      "talking": false,
+      "expectedStartLocal": 0.0,
+      "expectedEndLocal": 4.013,
+      "captionStartLocal": 0.0,
+      "captionEndLocal": 4.013,
+      "expectedStart": 37.364,
+      "expectedEnd": 41.377,
+      "captionStart": 37.364,
+      "captionEnd": 41.377,
+      "audioStartLocal": 0.0,
+      "audioStart": 37.364,
+      "captionLines": 3,
+      "lipSyncSteps": 0
+    },
+    {
+      "scene": "s8",
+      "compositionId": "m4_m5_p877be90ae19_vo_s8",
+      "segmentId": "seg_9",
+      "character": "me",
+      "talking": false,
+      "expectedStartLocal": 0.0,
+      "expectedEndLocal": 3.244,
+      "captionStartLocal": 0.0,
+      "captionEndLocal": 3.244,
+      "expectedStart": 42.057,
+      "expectedEnd": 45.301,
+      "captionStart": 42.057,
+      "captionEnd": 45.301,
+      "audioStartLocal": 0.0,
+      "audioStart": 42.057,
+      "captionLines": 3,
+      "lipSyncSteps": 0
+    }
+  ],
+  "actions": [
+    {
+      "scene": "s1",
+      "actionId": "vo_s1_wave_4_415",
+      "character": "me",
+      "directorAction": "wave",
+      "plannedAtLocal": 4.415,
+      "plannedAt": 4.415,
+      "runtimeStartedLocal": 5.135,
+      "runtimeEndedLocal": 7.385,
+      "runtimeStarted": 5.135,
+      "runtimeEnded": 7.385,
+      "runtimeDuration": 2.25,
+      "runtimeSettleOffset": 0.72,
+      "runtimeSteps": [
+        {
+          "name": "wave",
+          "start": 5.135,
+          "duration": 2.25
+        }
+      ],
+      "narrationSegmentId": "seg_1",
+      "sameCharacterVoiceOver": true,
+      "talkingFlag": false
+    },
+    {
+      "scene": "s2",
+      "actionId": "vo_s2_ponder_7_634",
+      "character": "me",
+      "directorAction": "ponder",
+      "plannedAtLocal": 0.0,
+      "plannedAt": 7.634,
+      "runtimeStartedLocal": 0.0,
+      "runtimeEndedLocal": 2.7,
+      "runtimeStarted": 7.634,
+      "runtimeEnded": 10.334,
+      "runtimeDuration": 2.7,
+      "runtimeSettleOffset": 0.0,
+      "runtimeSteps": [
+        {
+          "name": "ponder",
+          "start": 0.0,
+          "duration": 2.7
+        }
+      ],
+      "narrationSegmentId": "seg_2",
+      "sameCharacterVoiceOver": true,
+      "talkingFlag": false
+    },
+    {
+      "scene": "s3",
+      "actionId": "vo_s3_shake_11_422",
+      "character": "dong_nghiep",
+      "directorAction": "shake",
+      "plannedAtLocal": 0.0,
+      "plannedAt": 11.422,
+      "runtimeStartedLocal": 0.0,
+      "runtimeEndedLocal": 1.5,
+      "runtimeStarted": 11.422,
+      "runtimeEnded": 12.922,
+      "runtimeDuration": 1.5,
+      "runtimeSettleOffset": 0.0,
+      "runtimeSteps": [
+        {
+          "name": "shake",
+          "start": 0.0,
+          "duration": 1.5
+        }
+      ],
+      "narrationSegmentId": "seg_3",
+      "sameCharacterVoiceOver": true,
+      "talkingFlag": false
+    },
+    {
+      "scene": "s4",
+      "actionId": "vo_s4_nod_17_047",
+      "character": "con_lon",
+      "directorAction": "nod",
+      "plannedAtLocal": 0.0,
+      "plannedAt": 17.047,
+      "runtimeStartedLocal": 0.0,
+      "runtimeEndedLocal": 1.4,
+      "runtimeStarted": 17.047,
+      "runtimeEnded": 18.447,
+      "runtimeDuration": 1.4,
+      "runtimeSettleOffset": 0.0,
+      "runtimeSteps": [
+        {
+          "name": "nod",
+          "start": 0.0,
+          "duration": 1.4
+        }
+      ],
+      "narrationSegmentId": "seg_4",
+      "sameCharacterVoiceOver": true,
+      "talkingFlag": false
+    },
+    {
+      "scene": "s4",
+      "actionId": "vo_s4_shake_19_5",
+      "character": "con_lon",
+      "directorAction": "shake",
+      "plannedAtLocal": 2.453,
+      "plannedAt": 19.5,
+      "runtimeStartedLocal": 3.873,
+      "runtimeEndedLocal": 5.373,
+      "runtimeStarted": 20.92,
+      "runtimeEnded": 22.42,
+      "runtimeDuration": 1.5,
+      "runtimeSettleOffset": 1.42,
+      "runtimeSteps": [
+        {
+          "name": "shake",
+          "start": 3.873,
+          "duration": 1.5
+        }
+      ],
+      "narrationSegmentId": "seg_4",
+      "sameCharacterVoiceOver": true,
+      "talkingFlag": false
+    },
+    {
+      "scene": "s5",
+      "actionId": "vo_s5_wipeTears_21_601",
+      "character": "me",
+      "directorAction": "wipeTears",
+      "plannedAtLocal": 0.0,
+      "plannedAt": 21.601,
+      "runtimeStartedLocal": 0.0,
+      "runtimeEndedLocal": 5.55,
+      "runtimeStarted": 21.601,
+      "runtimeEnded": 27.151,
+      "runtimeDuration": 5.55,
+      "runtimeSettleOffset": 0.0,
+      "runtimeSteps": [
+        {
+          "name": "wipeTears",
+          "start": 0.0,
+          "duration": 5.55
+        }
+      ],
+      "narrationSegmentId": "seg_5",
+      "sameCharacterVoiceOver": true,
+      "talkingFlag": false
+    },
+    {
+      "scene": "s5",
+      "actionId": "vo_s5_lookAt_24_021",
+      "character": "me",
+      "directorAction": "lookAt",
+      "plannedAtLocal": 2.42,
+      "plannedAt": 24.021,
+      "runtimeStartedLocal": 5.55,
+      "runtimeEndedLocal": 7.17,
+      "runtimeStarted": 27.151,
+      "runtimeEnded": 28.771,
+      "runtimeDuration": 1.62,
+      "runtimeSettleOffset": 3.13,
+      "runtimeSteps": [
+        {
+          "name": "express",
+          "start": 5.55,
+          "duration": 1.62
+        }
+      ],
+      "narrationSegmentId": "seg_6",
+      "sameCharacterVoiceOver": true,
+      "talkingFlag": false
+    },
+    {
+      "scene": "s6",
+      "actionId": "vo_s6_wave_29_483",
+      "character": "con_lon",
+      "directorAction": "wave",
+      "plannedAtLocal": 0.0,
+      "plannedAt": 29.483,
+      "runtimeStartedLocal": 0.0,
+      "runtimeEndedLocal": 2.25,
+      "runtimeStarted": 29.483,
+      "runtimeEnded": 31.733,
+      "runtimeDuration": 2.25,
+      "runtimeSettleOffset": 0.0,
+      "runtimeSteps": [
+        {
+          "name": "wave",
+          "start": 0.0,
+          "duration": 2.25
+        }
+      ],
+      "narrationSegmentId": "seg_7",
+      "sameCharacterVoiceOver": true,
+      "talkingFlag": false
+    },
+    {
+      "scene": "s6",
+      "actionId": "vo_s6_ponder_32_7",
+      "character": "con_lon",
+      "directorAction": "ponder",
+      "plannedAtLocal": 3.217,
+      "plannedAt": 32.7,
+      "runtimeStartedLocal": 5.487,
+      "runtimeEndedLocal": 8.187,
+      "runtimeStarted": 34.97,
+      "runtimeEnded": 37.67,
+      "runtimeDuration": 2.7,
+      "runtimeSettleOffset": 2.27,
+      "runtimeSteps": [
+        {
+          "name": "ponder",
+          "start": 5.487,
+          "duration": 2.7
+        }
+      ],
+      "narrationSegmentId": "seg_7",
+      "sameCharacterVoiceOver": true,
+      "talkingFlag": false
+    },
+    {
+      "scene": "s7",
+      "actionId": "vo_s7_lookAt_37_364",
+      "character": "con_lon",
+      "directorAction": "lookAt",
+      "plannedAtLocal": 0.0,
+      "plannedAt": 37.364,
+      "runtimeStartedLocal": 0.0,
+      "runtimeEndedLocal": 0.35,
+      "runtimeStarted": 37.364,
+      "runtimeEnded": 37.714,
+      "runtimeDuration": 0.35,
+      "runtimeSettleOffset": 0.0,
+      "runtimeSteps": [
+        {
+          "name": "lookAt",
+          "start": 0.0,
+          "duration": 0.35
+        }
+      ],
+      "narrationSegmentId": "seg_8",
+      "sameCharacterVoiceOver": true,
+      "talkingFlag": false
+    },
+    {
+      "scene": "s7",
+      "actionId": "vo_s7_wave_40_5",
+      "character": "con_lon",
+      "directorAction": "wave",
+      "plannedAtLocal": 3.136,
+      "plannedAt": 40.5,
+      "runtimeStartedLocal": 3.706,
+      "runtimeEndedLocal": 5.956,
+      "runtimeStarted": 41.07,
+      "runtimeEnded": 43.32,
+      "runtimeDuration": 2.25,
+      "runtimeSettleOffset": 0.57,
+      "runtimeSteps": [
+        {
+          "name": "wave",
+          "start": 3.706,
+          "duration": 2.25
+        }
+      ],
+      "narrationSegmentId": "seg_8",
+      "sameCharacterVoiceOver": true,
+      "talkingFlag": false
+    },
+    {
+      "scene": "s8",
+      "actionId": "vo_s8_wave_42_057",
+      "character": "me",
+      "directorAction": "wave",
+      "plannedAtLocal": 0.0,
+      "plannedAt": 42.057,
+      "runtimeStartedLocal": 0.0,
+      "runtimeEndedLocal": 2.25,
+      "runtimeStarted": 42.057,
+      "runtimeEnded": 44.307,
+      "runtimeDuration": 2.25,
+      "runtimeSettleOffset": 0.0,
+      "runtimeSteps": [
+        {
+          "name": "wave",
+          "start": 0.0,
+          "duration": 2.25
+        }
+      ],
+      "narrationSegmentId": "seg_9",
+      "sameCharacterVoiceOver": true,
+      "talkingFlag": false
+    }
+  ],
+  "problems": [],
+  "visualReviewStatus": "PENDING_USER",
+  "userAcceptanceStatus": "PENDING_USER",
+  "sourceFilesUnchanged": true,
+  "elapsedSeconds": 47.51,
+  "status": "PASS",
+  "VOICE_OVER_INDEPENDENCE_STATUS": "PASS",
+  "ACTION_SCHEDULING_STATUS": "PASS",
+  "ACTION_QUALIFICATION_STATUS": "RUNTIME_VERIFIED_VISUAL_PENDING",
+  "VISUAL_REVIEW_STATUS": "PENDING_USER",
+  "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+}

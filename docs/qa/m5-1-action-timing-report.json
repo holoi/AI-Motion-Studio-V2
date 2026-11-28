@@ -1,0 +1,537 @@
+{
+  "schemaVersion": "m5-1-action-timing-report/1",
+  "generatedAt": "2026-11-28T04:19:31.817337+00:00",
+  "source": "docs/qa/m5-1-action-review-render.json",
+  "movie": {
+    "path": "evidence/m5-1-animation-quality/action-review/action-review-young_man.mp4",
+    "bytes": 2089495,
+    "sha256": "36406f14f8d0d915b3eecd9ba64947e008cd7bd4bcc1a099d5a174ce69198f5e",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "30/1",
+          "nb_frames": "1155"
+        }
+      ],
+      "format": {
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "duration": "38.500000",
+        "size": "2089495"
+      }
+    }
+  },
+  "character": "young_man",
+  "method": "Real VGCharacter.sequence() GSAP duration measured in headless Chrome, rendered through tools/reel.py",
+  "actions": [
+    {
+      "index": 1,
+      "actionLabel": "idle",
+      "reviewKey": "idle",
+      "character": "young_man",
+      "reelSlotStartSeconds": 0.2,
+      "reelSlotEndSeconds": 3.0,
+      "reelActionStartSeconds": 0.7,
+      "reelActionEndSeconds": 2.3,
+      "reelMeasuredDurationSeconds": 1.6,
+      "baselineMeasuredDurationSeconds": 1.6,
+      "runtimeMethod": "idle",
+      "runtimeMethodEvidence": {
+        "source": "runtime/rig-svg.js",
+        "line": 2799,
+        "signatureRaw": "dur = 4",
+        "qualification": "runtime-verified",
+        "listedIn": [
+          "runtime/rig-svg.js:DONG_TAC"
+        ],
+        "v2CatalogListed": true,
+        "runtimeGroups": [
+          "DONG_TAC"
+        ]
+      },
+      "stance": {
+        "held": false,
+        "startStance": null,
+        "endStance": null,
+        "endsHidden": false,
+        "endsSeated": false,
+        "endsLying": false,
+        "source": "references/actions.md + runtime STANCE lists",
+        "note": "Only documented transitions are filled in; unknown stances stay null."
+      },
+      "prop": [],
+      "seatProp": null,
+      "target": null,
+      "partner": null,
+      "compatibility": {
+        "runtimeGroups": [
+          "runtime/rig-svg.js:DONG_TAC"
+        ],
+        "pairedActions": [],
+        "sequencePairs": [],
+        "compatibleProps": [],
+        "requires": [],
+        "propInteractionVerified": false
+      },
+      "status": "runtime-verified / visual-pending",
+      "visualApproved": false
+    },
+    {
+      "index": 2,
+      "actionLabel": "wave",
+      "reviewKey": "wave",
+      "character": "young_man",
+      "reelSlotStartSeconds": 3.0,
+      "reelSlotEndSeconds": 6.45,
+      "reelActionStartSeconds": 3.5,
+      "reelActionEndSeconds": 5.75,
+      "reelMeasuredDurationSeconds": 2.25,
+      "baselineMeasuredDurationSeconds": 2.25,
+      "runtimeMethod": "wave",
+      "runtimeMethodEvidence": {
+        "source": "runtime/rig-svg.js",
+        "line": 2904,
+        "signatureRaw": "hand = 'auto'",
+        "qualification": "runtime-verified",
+        "listedIn": [
+          "runtime/rig-svg.js:DONG_TAC"
+        ],
+        "v2CatalogListed": true,
+        "runtimeGroups": [
+          "DONG_TAC"
+        ]
+      },
+      "stance": {
+        "held": false,
+        "startStance": null,
+        "endStance": null,
+        "endsHidden": false,
+        "endsSeated": false,
+        "endsLying": false,
+        "source": "references/actions.md + runtime STANCE lists",
+        "note": "Only documented transitions are filled in; unknown stances stay null."
+      },
+      "prop": [],
+      "seatProp": null,
+      "target": null,
+      "partner": null,
+      "compatibility": {
+        "runtimeGroups": [
+          "runtime/rig-svg.js:DONG_TAC"
+        ],
+        "pairedActions": [],
+        "sequencePairs": [],
+        "compatibleProps": [],
+        "requires": [],
+        "propInteractionVerified": false
+      },
+      "status": "runtime-verified / visual-pending",
+      "visualApproved": false
+    },
+    {
+      "index": 3,
+      "actionLabel": "nod",
+      "reviewKey": "nod",
+      "character": "young_man",
+      "reelSlotStartSeconds": 6.45,
+      "reelSlotEndSeconds": 9.05,
+      "reelActionStartSeconds": 6.95,
+      "reelActionEndSeconds": 8.35,
+      "reelMeasuredDurationSeconds": 1.4,
+      "baselineMeasuredDurationSeconds": 1.4,
+      "runtimeMethod": "nod",
+      "runtimeMethodEvidence": {
+        "source": "runtime/rig-svg.js",
+        "line": 3073,
+        "signatureRaw": "",
+        "qualification": "runtime-verified",
+        "listedIn": [
+          "runtime/rig-svg.js:DONG_TAC"
+        ],
+        "v2CatalogListed": true,
+        "runtimeGroups": [
+          "DONG_TAC"
+        ]
+      },
+      "stance": {
+        "held": false,
+        "startStance": null,
+        "endStance": null,
+        "endsHidden": false,
+        "endsSeated": false,
+        "endsLying": false,
+        "source": "references/actions.md + runtime STANCE lists",
+        "note": "Only documented transitions are filled in; unknown stances stay null."
+      },
+      "prop": [],
+      "seatProp": null,
+      "target": null,
+      "partner": null,
+      "compatibility": {
+        "runtimeGroups": [
+          "runtime/rig-svg.js:DONG_TAC"
+        ],
+        "pairedActions": [],
+        "sequencePairs": [],
+        "compatibleProps": [],
+        "requires": [],
+        "propInteractionVerified": false
+      },
+      "status": "runtime-verified / visual-pending",
+      "visualApproved": false
+    },
+    {
+      "index": 4,
+      "actionLabel": "shake",
+      "reviewKey": "shake",
+      "character": "young_man",
+      "reelSlotStartSeconds": 9.05,
+      "reelSlotEndSeconds": 11.75,
+      "reelActionStartSeconds": 9.55,
+      "reelActionEndSeconds": 11.05,
+      "reelMeasuredDurationSeconds": 1.5,
+      "baselineMeasuredDurationSeconds": 1.5,
+      "runtimeMethod": "shake",
+      "runtimeMethodEvidence": {
+        "source": "runtime/rig-svg.js",
+        "line": 3087,
+        "signatureRaw": "",
+        "qualification": "runtime-verified",
+        "listedIn": [
+          "runtime/rig-svg.js:DONG_TAC"
+        ],
+        "v2CatalogListed": true,
+        "runtimeGroups": [
+          "DONG_TAC"
+        ]
+      },
+      "stance": {
+        "held": false,
+        "startStance": null,
+        "endStance": null,
+        "endsHidden": false,
+        "endsSeated": false,
+        "endsLying": false,
+        "source": "references/actions.md + runtime STANCE lists",
+        "note": "Only documented transitions are filled in; unknown stances stay null."
+      },
+      "prop": [],
+      "seatProp": null,
+      "target": null,
+      "partner": null,
+      "compatibility": {
+        "runtimeGroups": [
+          "runtime/rig-svg.js:DONG_TAC"
+        ],
+        "pairedActions": [],
+        "sequencePairs": [],
+        "compatibleProps": [],
+        "requires": [],
+        "propInteractionVerified": false
+      },
+      "status": "runtime-verified / visual-pending",
+      "visualApproved": false
+    },
+    {
+      "index": 5,
+      "actionLabel": "face right → front",
+      "reviewKey": "face",
+      "character": "young_man",
+      "reelSlotStartSeconds": 11.75,
+      "reelSlotEndSeconds": 15.45,
+      "reelActionStartSeconds": 12.25,
+      "reelActionEndSeconds": 14.75,
+      "reelMeasuredDurationSeconds": 2.5,
+      "baselineMeasuredDurationSeconds": 0.45,
+      "runtimeMethod": "face",
+      "runtimeMethodEvidence": {
+        "source": "runtime/rig-svg.js",
+        "line": 3320,
+        "signatureRaw": "target = 'right', amount = 0.55",
+        "qualification": "runtime-verified",
+        "listedIn": [
+          "runtime/rig-svg.js:STANCE"
+        ],
+        "v2CatalogListed": true,
+        "runtimeGroups": [
+          "STANCE"
+        ]
+      },
+      "stance": {},
+      "prop": [],
+      "seatProp": null,
+      "target": {
+        "kind": "direction",
+        "value": "right",
+        "source": "tools/action-catalog.json steps"
+      },
+      "partner": null,
+      "compatibility": {},
+      "status": "runtime-verified / visual-pending",
+      "visualApproved": false
+    },
+    {
+      "index": 6,
+      "actionLabel": "lookAt",
+      "reviewKey": "lookAt",
+      "character": "young_man",
+      "reelSlotStartSeconds": 15.45,
+      "reelSlotEndSeconds": 18.55,
+      "reelActionStartSeconds": 15.95,
+      "reelActionEndSeconds": 17.85,
+      "reelMeasuredDurationSeconds": 1.9,
+      "baselineMeasuredDurationSeconds": 1.9,
+      "runtimeMethod": "lookAt",
+      "runtimeMethodEvidence": {
+        "source": "runtime/rig-svg.js",
+        "line": 6634,
+        "signatureRaw": "target = null, { head = 1, eyes = 1, dur = RigSVG.LOOK_DUR, hold = null, up = RigSVG.LOOK_UP } = {}",
+        "qualification": "runtime-verified",
+        "listedIn": [
+          "runtime/rig-svg.js:STANCE"
+        ],
+        "v2CatalogListed": true,
+        "runtimeGroups": [
+          "STANCE"
+        ]
+      },
+      "stance": {
+        "held": true,
+        "startStance": null,
+        "endStance": null,
+        "endsHidden": false,
+        "endsSeated": false,
+        "endsLying": false,
+        "source": "references/actions.md + runtime STANCE lists",
+        "note": "Only documented transitions are filled in; unknown stances stay null."
+      },
+      "prop": [],
+      "seatProp": null,
+      "target": {
+        "kind": "point",
+        "value": {
+          "x": 390,
+          "y": 150
+        },
+        "source": "tools/action-catalog.json steps"
+      },
+      "partner": null,
+      "compatibility": {
+        "runtimeGroups": [
+          "runtime/rig-svg.js:STANCE"
+        ],
+        "pairedActions": [],
+        "sequencePairs": [],
+        "compatibleProps": [],
+        "requires": [],
+        "propInteractionVerified": false
+      },
+      "status": "runtime-verified / visual-pending",
+      "visualApproved": false
+    },
+    {
+      "index": 7,
+      "actionLabel": "walk",
+      "reviewKey": "walk",
+      "character": "young_man",
+      "reelSlotStartSeconds": 18.55,
+      "reelSlotEndSeconds": 22.18,
+      "reelActionStartSeconds": 19.05,
+      "reelActionEndSeconds": 21.48,
+      "reelMeasuredDurationSeconds": 2.43,
+      "baselineMeasuredDurationSeconds": 2.43,
+      "runtimeMethod": "walk",
+      "runtimeMethodEvidence": {
+        "source": "runtime/rig-svg.js",
+        "line": 7603,
+        "signatureRaw": "buoc = 4, quang = 0",
+        "qualification": "runtime-verified",
+        "listedIn": [
+          "runtime/rig-svg.js:DI_NGANG"
+        ],
+        "v2CatalogListed": true,
+        "runtimeGroups": [
+          "DI_NGANG"
+        ]
+      },
+      "stance": {
+        "held": false,
+        "startStance": "current",
+        "endStance": "current",
+        "endsHidden": false,
+        "endsSeated": false,
+        "endsLying": false,
+        "source": "references/actions.md + runtime STANCE lists",
+        "note": "Only documented transitions are filled in; unknown stances stay null."
+      },
+      "prop": [],
+      "seatProp": null,
+      "target": null,
+      "partner": null,
+      "compatibility": {
+        "runtimeGroups": [
+          "runtime/rig-svg.js:DI_NGANG"
+        ],
+        "pairedActions": [],
+        "sequencePairs": [],
+        "compatibleProps": [],
+        "requires": [],
+        "propInteractionVerified": false
+      },
+      "status": "runtime-verified / visual-pending",
+      "visualApproved": false
+    },
+    {
+      "index": 8,
+      "actionLabel": "phoneUp → explain → phoneDown",
+      "reviewKey": "phoneDown",
+      "character": "young_man",
+      "reelSlotStartSeconds": 22.18,
+      "reelSlotEndSeconds": 27.63,
+      "reelActionStartSeconds": 22.68,
+      "reelActionEndSeconds": 26.93,
+      "reelMeasuredDurationSeconds": 4.25,
+      "baselineMeasuredDurationSeconds": 0.5,
+      "runtimeMethod": "phoneDown",
+      "runtimeMethodEvidence": {
+        "source": "runtime/rig-svg.js",
+        "line": 3947,
+        "signatureRaw": "",
+        "qualification": "runtime-verified",
+        "listedIn": [
+          "runtime/rig-svg.js:STANCE"
+        ],
+        "v2CatalogListed": true,
+        "runtimeGroups": [
+          "STANCE"
+        ]
+      },
+      "stance": {},
+      "prop": [
+        {
+          "hand": "R",
+          "kind": "phone",
+          "sceneField": "characters[].holds",
+          "libraryId": "held-phone",
+          "interactionVerified": false
+        }
+      ],
+      "seatProp": null,
+      "target": null,
+      "partner": null,
+      "compatibility": {},
+      "status": "runtime-verified / visual-pending",
+      "visualApproved": false
+    },
+    {
+      "index": 9,
+      "actionLabel": "ponder",
+      "reviewKey": "ponder",
+      "character": "young_man",
+      "reelSlotStartSeconds": 27.63,
+      "reelSlotEndSeconds": 31.53,
+      "reelActionStartSeconds": 28.13,
+      "reelActionEndSeconds": 30.83,
+      "reelMeasuredDurationSeconds": 2.7,
+      "baselineMeasuredDurationSeconds": 2.7,
+      "runtimeMethod": "ponder",
+      "runtimeMethodEvidence": {
+        "source": "runtime/rig-svg.js",
+        "line": 4635,
+        "signatureRaw": "hold = 1.8, { hand = 'auto' } = {}",
+        "qualification": "runtime-verified",
+        "listedIn": [
+          "runtime/rig-svg.js:DONG_TAC"
+        ],
+        "v2CatalogListed": true,
+        "runtimeGroups": [
+          "DONG_TAC"
+        ]
+      },
+      "stance": {
+        "held": false,
+        "startStance": null,
+        "endStance": null,
+        "endsHidden": false,
+        "endsSeated": false,
+        "endsLying": false,
+        "source": "references/actions.md + runtime STANCE lists",
+        "note": "Only documented transitions are filled in; unknown stances stay null."
+      },
+      "prop": [],
+      "seatProp": null,
+      "target": null,
+      "partner": null,
+      "compatibility": {
+        "runtimeGroups": [
+          "runtime/rig-svg.js:DONG_TAC"
+        ],
+        "pairedActions": [],
+        "sequencePairs": [],
+        "compatibleProps": [],
+        "requires": [],
+        "propInteractionVerified": false
+      },
+      "status": "runtime-verified / visual-pending",
+      "visualApproved": false
+    },
+    {
+      "index": 10,
+      "actionLabel": "wipeTears",
+      "reviewKey": "wipeTears",
+      "character": "young_man",
+      "reelSlotStartSeconds": 31.53,
+      "reelSlotEndSeconds": 38.28,
+      "reelActionStartSeconds": 32.03,
+      "reelActionEndSeconds": 37.58,
+      "reelMeasuredDurationSeconds": 5.55,
+      "baselineMeasuredDurationSeconds": 5.55,
+      "runtimeMethod": "wipeTears",
+      "runtimeMethodEvidence": {
+        "source": "runtime/rig-svg.js",
+        "line": 4954,
+        "signatureRaw": "hand = 'auto'",
+        "qualification": "runtime-verified",
+        "listedIn": [
+          "runtime/rig-svg.js:DONG_TAC"
+        ],
+        "v2CatalogListed": true,
+        "runtimeGroups": [
+          "DONG_TAC"
+        ]
+      },
+      "stance": {
+        "held": false,
+        "startStance": null,
+        "endStance": null,
+        "endsHidden": false,
+        "endsSeated": false,
+        "endsLying": false,
+        "source": "references/actions.md + runtime STANCE lists",
+        "note": "Only documented transitions are filled in; unknown stances stay null."
+      },
+      "prop": [],
+      "seatProp": null,
+      "target": null,
+      "partner": null,
+      "compatibility": {
+        "runtimeGroups": [
+          "runtime/rig-svg.js:DONG_TAC"
+        ],
+        "pairedActions": [],
+        "sequencePairs": [],
+        "compatibleProps": [],
+        "requires": [],
+        "propInteractionVerified": false
+      },
+      "status": "runtime-verified / visual-pending",
+      "visualApproved": false
+    }
+  ],
+  "visualReviewStatus": "PENDING_USER"
+}

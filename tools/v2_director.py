@@ -143,6 +143,73 @@ def action_qualification():
     return _ACTION_QUALIFICATION
 
 
+_M51_ACTION_REVIEW = None
+M51_ACTION_REVIEW_FILE = os.path.join(GOC, 'docs', 'qa', 'm5-1-action-review.json')
+
+
+def m51_action_review():
+    """Read-only M5.1 runtime measurement overlay.
+
+    This is GSAP timeline-duration evidence from the real runtime, not visual
+    sign-off.  Nothing here may promote an action to `visual-approved`.
+    """
+    global _M51_ACTION_REVIEW
+    if _M51_ACTION_REVIEW is None:
+        blank = {'source': None, 'sha256': None, 'summary': {}, 'byAction': {}}
+        try:
+            raw = open(M51_ACTION_REVIEW_FILE, 'rb').read()
+            report = json.loads(raw.decode('utf-8'))
+            matrix = {item.get('action'): item for item in report.get('reviewMatrix', [])
+                      if isinstance(item, dict) and item.get('action')}
+            grouped = {}
+            for row in report.get('measurements', []):
+                if not isinstance(row, dict) or not row.get('action'):
+                    continue
+                duration = row.get('durationSeconds')
+                if not isinstance(duration, (int, float)) or isinstance(duration, bool):
+                    continue
+                item = grouped.setdefault(row['action'], {
+                    'action': row['action'], 'durations': [], 'characters': set(),
+                    'variants': set(), 'methods': set(), 'visualStatus': None,
+                    'qualification': None, 'requirements': {},
+                })
+                item['durations'].append(float(duration))
+                if row.get('characterId'): item['characters'].add(row['characterId'])
+                if row.get('variant'): item['variants'].add(row['variant'])
+                if row.get('method'): item['methods'].add(row['method'])
+                if row.get('requirements'): item['requirements'] = row['requirements']
+                meta = matrix.get(row['action']) or {}
+                item['visualStatus'] = meta.get('status')
+                evidence = meta.get('runtimeMethodEvidence') or {}
+                item['qualification'] = evidence.get('qualification')
+            by_action = {}
+            for action, item in grouped.items():
+                durations = sorted(item['durations'])
+                by_action[action] = {
+                    'action': action, 'measurementCount': len(durations),
+                    'durationSeconds': {
+                        'min': durations[0], 'max': durations[-1],
+                        'median': durations[len(durations) // 2],
+                    },
+                    'characters': sorted(item['characters']),
+                    'variants': sorted(item['variants']),
+                    'methods': sorted(item['methods']),
+                    'status': item['visualStatus'] or 'visual-pending',
+                    'qualification': item['qualification'] or 'runtime-verified',
+                    'requirements': item['requirements'],
+                    'visualApproved': False,
+                }
+            _M51_ACTION_REVIEW = {
+                'source': os.path.relpath(M51_ACTION_REVIEW_FILE, GOC).replace('\\', '/'),
+                'sha256': hashlib.sha256(raw).hexdigest(),
+                'summary': report.get('summary') or {},
+                'byAction': by_action,
+            }
+        except (OSError, ValueError, TypeError, KeyError):
+            _M51_ACTION_REVIEW = blank
+    return _M51_ACTION_REVIEW
+
+
 def runtime_snapshot():
     return {
         'characterBuild': '0.81.0',
@@ -643,10 +710,16 @@ def validate_plan(project, plan):
             used_segments.add(seg_id)
             if line.get('character') not in instances:
                 errors.append(f'{tag}.character: character is not in this scene')
+            talking = line.get('talking', True)
+            if not isinstance(talking, bool):
+                errors.append(f'{tag}.talking: must be true (dialogue) or false (voice-over)')
+                talking = True
             segment = segments[seg_id]
             if segment['start'] + FRAME < start or segment['end'] - FRAME > end:
                 errors.append(f'{tag}: segment time {segment["start"]:.3f}–{segment["end"]:.3f}s outside scene')
-            if line.get('character') in instances:
+            # `talking:false` is narration only: no mouth cue, so it must not reserve the
+            # rig.  This is what lets the same character act during its own narration.
+            if talking and line.get('character') in instances:
                 speaking.setdefault(line['character'], []).append((segment['start'], segment['end']))
         for n, item in enumerate(scene.get('actions') or []):
             tag = f'{where}.actions[{n}]'
@@ -679,6 +752,14 @@ def validate_plan(project, plan):
                 warnings.append(f'{tag}: {item.get("action")!r} is catalog-only, not production-ready')
             if item.get('action') in UNVERIFIED_INTERACTIONS:
                 warnings.append(f'{tag}: visual quality of {item.get("action")!r} is PARTIAL')
+            measured = m51_action_review()['byAction'].get(item.get('action'))
+            if measured:
+                span = measured['durationSeconds']
+                warnings.append(
+                    f'{tag}: M5.1 runtime measured {span["min"]:.2f}–{span["max"]:.2f}s '
+                    f'({measured["measurementCount"]} browser runs, median {span["median"]:.2f}s); '
+                    f'planned {float(item.get("duration") or hint):.2f}s; '
+                    f'{measured["status"]} — definition/timing evidence only, no visual approval')
         for n, item in enumerate(scene.get('expressions') or []):
             tag = f'{where}.expressions[{n}]'
             if not isinstance(item, dict):
@@ -798,6 +879,7 @@ def make_scene_json(project, plan, scene, waits=None):
     resolution = plan['resolution']
     script = []
     wait_map = {}
+    voiceovers = []
     events = plan_events(project, plan, scene, float(scene['start']))
     clock = 0.0
     index = 0
@@ -821,7 +903,20 @@ def make_scene_json(project, plan, scene, waits=None):
         group = []
         while index < len(events) and abs(events[index]['at'] - at) < 0.005:
             group.append(events[index]); index += 1
-        speech = next((item for item in group if item['kind'] == 'speech'), None)
+        # Chỉ `talking: true` mới là thoại của rig.  `talking: false` là voice-over:
+        # audio + phụ đề đi trên master timeline, còn rig nhận động tác hoàn toàn độc lập.
+        speech = next((item for item in group if item['kind'] == 'speech' and item.get('talking')), None)
+        for item in group:
+            if item['kind'] == 'speech' and not item.get('talking'):
+                seg = item['segment']
+                audio_source = seg.get('audioRef') or seg.get('audioName')
+                voiceovers.append({
+                    'id': seg['id'], 'at': round(item['at'], 6),
+                    'dur': round(item['end'] - item['at'], 6),
+                    'audio': os.path.relpath(audio_source, COMPOSITIONS).replace('\\', '/'),
+                    'text': str(seg.get('text') or '').strip(),
+                    'character': item.get('character'),
+                })
         actions = [item for item in group if item['kind'] == 'action']
         expressions = [item for item in group if item['kind'] == 'expression']
         cameras = [item for item in group if item['kind'] == 'camera']
@@ -884,7 +979,8 @@ def make_scene_json(project, plan, scene, waits=None):
         'background': {'image': image, 'wallDark': scene.get('wallDark') or '#e9e4d8'},
         'characters': [_scene_character(item, plan) for item in scene['characters']],
         'props': [dict(item) for item in (scene.get('props') or [])],
-        'script': script, 'camera': True, 'captions': bool(plan.get('captions', True)),
+        'script': script, 'voiceover': voiceovers,
+        'camera': True, 'captions': bool(plan.get('captions', True)),
         # Director narration uses gaps as small as 0.58s between two lines spoken by the
         # same rig.  The runtime's default 0.1s stepGap plus its 0.55s speech settle
         # makes that physically impossible (minimum 0.75s), so compiled scenes use the

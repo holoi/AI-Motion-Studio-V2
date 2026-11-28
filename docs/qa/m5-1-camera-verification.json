@@ -1,0 +1,579 @@
+{
+  "schemaVersion": "m5-1-camera-verification/1",
+  "generatedAt": "2026-11-28T04:37:03.768610+00:00",
+  "purpose": "Verify real compiled camera timelines and caption placement for pilot scenes s1, s5, s6",
+  "sourceProjectId": "m5_p877be90ae19",
+  "directorId": "m5_p877be90ae19",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "offline": true,
+  "method": "serve.py /__project + chrome_run.py --offline; flatten GSAP children and seek to each shot end",
+  "planCameraTracks": {
+    "s1": [
+      {
+        "at": 0,
+        "shot": "full"
+      }
+    ],
+    "s5": [
+      {
+        "at": 21.601,
+        "shot": "chest"
+      }
+    ],
+    "s6": [
+      {
+        "at": 29.483,
+        "shot": "chest"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "sceneId": "s1",
+      "compositionId": "m4_m5_p877be90ae19_s1",
+      "timelineId": "m4-m5-p877be90ae19-s1",
+      "sceneStartSeconds": 0.0,
+      "expectedMandatoryKinds": [
+        "full",
+        "wide"
+      ],
+      "timelineDurationSeconds": 8.681,
+      "captionLineCount": 5,
+      "cameraSceneLine": "], { camera: { scene: [\"#wall\", \"#me\", \"#con-nho\"], kind: \"chest\", fill: 0.58, centerY: 0.38 }, leadIn: 0.0, gap: 0.0, stepGap: 0.0 });",
+      "shotFalseHoldCount": 2,
+      "shots": [
+        {
+          "kind": "full",
+          "localStartSeconds": 0,
+          "localEndSeconds": 0.6,
+          "absoluteStartSeconds": 0.0,
+          "absoluteEndSeconds": 0.6,
+          "durationSeconds": 0.6,
+          "scale": 1.4093558986770582,
+          "target": {
+            "x": -164.29499916423572,
+            "y": -785.9633254599516,
+            "scale": 1.4093558986770582
+          },
+          "subjects": [
+            "con-nho",
+            "me"
+          ]
+        },
+        {
+          "kind": "wide",
+          "localStartSeconds": 4.165,
+          "localEndSeconds": 4.765,
+          "absoluteStartSeconds": 4.165,
+          "absoluteEndSeconds": 4.765,
+          "durationSeconds": 0.6,
+          "scale": 1,
+          "target": {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          },
+          "subjects": []
+        }
+      ],
+      "transformScaleSamples": [
+        {
+          "atLocalSeconds": 0.6,
+          "atAbsoluteSeconds": 0.6,
+          "shotKind": "full",
+          "targetScale": 1.4093558986770582,
+          "computedWallScale": 1.4094,
+          "scaleDelta": 4.4e-05,
+          "styles": {
+            "#wall": {
+              "transform": "matrix(1.4094, 0, 0, 1.4094, -164.295, -785.963)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#me": {
+              "transform": "matrix(1.4094, 0, 0, 1.4094, -164.295, -785.963)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#con-nho": {
+              "transform": "matrix(1.4094, 0, 0, 1.4094, -164.295, -785.963)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#caption": {
+              "transform": "matrix(1, 0, 0, 1, -475.195, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            }
+          }
+        },
+        {
+          "atLocalSeconds": 4.765,
+          "atAbsoluteSeconds": 4.765,
+          "shotKind": "wide",
+          "targetScale": 1,
+          "computedWallScale": 1.0,
+          "scaleDelta": 0.0,
+          "styles": {
+            "#wall": {
+              "transform": "matrix(1, 0, 0, 1, 0, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#me": {
+              "transform": "matrix(1, 0, 0, 1, 0, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#con-nho": {
+              "transform": "matrix(1, 0, 0, 1, 0, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#caption": {
+              "transform": "matrix(1, 0, 0, 1, -475.195, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            }
+          }
+        }
+      ],
+      "captionTransformsAcrossShots": [
+        "matrix(1, 0, 0, 1, -475.195, 0)"
+      ],
+      "checks": {
+        "timelineLoaded": true,
+        "hasRealCharacterShotTimelines": true,
+        "mandatoryShotOrder": true,
+        "firstShotMatchesPlan": true,
+        "scalesMatchShotTargets": true,
+        "captionOutsideCameraScene": true,
+        "captionHasLayoutIgnoreFlag": true,
+        "captionUnaffectedByCamera": true,
+        "adapterCameraEnabled": true,
+        "shotFalseHoldsPresent": true,
+        "noPageErrors": true,
+        "noExternalRequests": true
+      },
+      "pass": true,
+      "probe": {
+        "exitCode": 0,
+        "stderrTail": "",
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    },
+    {
+      "sceneId": "s5",
+      "compositionId": "m4_m5_p877be90ae19_s5",
+      "timelineId": "m4-m5-p877be90ae19-s5",
+      "sceneStartSeconds": 21.601,
+      "expectedMandatoryKinds": [
+        "chest",
+        "wide",
+        "full"
+      ],
+      "timelineDurationSeconds": 10.27,
+      "captionLineCount": 6,
+      "cameraSceneLine": "], { camera: { scene: [\"#wall\", \"#me\"], kind: \"chest\", fill: 0.58, centerY: 0.38 }, leadIn: 0.0, gap: 0.0, stepGap: 0.0 });",
+      "shotFalseHoldCount": 0,
+      "shots": [
+        {
+          "kind": "chest",
+          "localStartSeconds": 0,
+          "localEndSeconds": 0.6,
+          "absoluteStartSeconds": 21.601,
+          "absoluteEndSeconds": 22.201,
+          "durationSeconds": 0.6,
+          "scale": 2.4876148537070755,
+          "target": {
+            "x": -804.5558284286742,
+            "y": -1978.0455265275014,
+            "scale": 2.4876148537070755
+          },
+          "subjects": [
+            "me"
+          ]
+        },
+        {
+          "kind": "wide",
+          "localStartSeconds": 2.17,
+          "localEndSeconds": 2.77,
+          "absoluteStartSeconds": 23.771,
+          "absoluteEndSeconds": 24.371,
+          "durationSeconds": 0.6,
+          "scale": 1,
+          "target": {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          },
+          "subjects": []
+        },
+        {
+          "kind": "full",
+          "localStartSeconds": 7.5,
+          "localEndSeconds": 8.1,
+          "absoluteStartSeconds": 29.101,
+          "absoluteEndSeconds": 29.701,
+          "durationSeconds": 0.6,
+          "scale": 1.489421021803678,
+          "target": {
+            "x": -265.03206228488796,
+            "y": -939.6883618630618,
+            "scale": 1.489421021803678
+          },
+          "subjects": [
+            "me"
+          ]
+        },
+        {
+          "kind": "wide",
+          "localStartSeconds": 9.67,
+          "localEndSeconds": 10.27,
+          "absoluteStartSeconds": 31.271,
+          "absoluteEndSeconds": 31.871,
+          "durationSeconds": 0.6,
+          "scale": 1,
+          "target": {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          },
+          "subjects": []
+        }
+      ],
+      "transformScaleSamples": [
+        {
+          "atLocalSeconds": 0.6,
+          "atAbsoluteSeconds": 22.201,
+          "shotKind": "chest",
+          "targetScale": 2.4876148537070755,
+          "computedWallScale": 2.4876,
+          "scaleDelta": 1.5e-05,
+          "styles": {
+            "#wall": {
+              "transform": "matrix(2.4876, 0, 0, 2.4876, -804.556, -1978.05)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#me": {
+              "transform": "matrix(2.4876, 0, 0, 2.4876, -804.556, -1978.05)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#caption": {
+              "transform": "matrix(1, 0, 0, 1, -475.195, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            }
+          }
+        },
+        {
+          "atLocalSeconds": 2.77,
+          "atAbsoluteSeconds": 24.371,
+          "shotKind": "wide",
+          "targetScale": 1,
+          "computedWallScale": 1.0,
+          "scaleDelta": 0.0,
+          "styles": {
+            "#wall": {
+              "transform": "matrix(1, 0, 0, 1, 0, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#me": {
+              "transform": "matrix(1, 0, 0, 1, 0, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#caption": {
+              "transform": "matrix(1, 0, 0, 1, -475.195, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            }
+          }
+        },
+        {
+          "atLocalSeconds": 8.1,
+          "atAbsoluteSeconds": 29.701,
+          "shotKind": "full",
+          "targetScale": 1.489421021803678,
+          "computedWallScale": 1.4894,
+          "scaleDelta": 2.1e-05,
+          "styles": {
+            "#wall": {
+              "transform": "matrix(1.4894, 0, 0, 1.4894, -265.032, -939.688)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#me": {
+              "transform": "matrix(1.4894, 0, 0, 1.4894, -265.032, -939.688)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#caption": {
+              "transform": "matrix(1, 0, 0, 1, -475.195, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            }
+          }
+        },
+        {
+          "atLocalSeconds": 10.27,
+          "atAbsoluteSeconds": 31.871,
+          "shotKind": "wide",
+          "targetScale": 1,
+          "computedWallScale": 1.0,
+          "scaleDelta": 0.0,
+          "styles": {
+            "#wall": {
+              "transform": "matrix(1, 0, 0, 1, 0, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#me": {
+              "transform": "matrix(1, 0, 0, 1, 0, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#caption": {
+              "transform": "matrix(1, 0, 0, 1, -475.195, 0)",
+              "opacity": 0,
+              "visibility": "visible"
+            }
+          }
+        }
+      ],
+      "captionTransformsAcrossShots": [
+        "matrix(1, 0, 0, 1, -475.195, 0)"
+      ],
+      "checks": {
+        "timelineLoaded": true,
+        "hasRealCharacterShotTimelines": true,
+        "mandatoryShotOrder": true,
+        "firstShotMatchesPlan": true,
+        "scalesMatchShotTargets": true,
+        "captionOutsideCameraScene": true,
+        "captionHasLayoutIgnoreFlag": true,
+        "captionUnaffectedByCamera": true,
+        "adapterCameraEnabled": true,
+        "shotFalseHoldsPresent": true,
+        "noPageErrors": true,
+        "noExternalRequests": true
+      },
+      "pass": true,
+      "probe": {
+        "exitCode": 0,
+        "stderrTail": "",
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    },
+    {
+      "sceneId": "s6",
+      "compositionId": "m4_m5_p877be90ae19_s6",
+      "timelineId": "m4-m5-p877be90ae19-s6",
+      "sceneStartSeconds": 29.483,
+      "expectedMandatoryKinds": [
+        "chest",
+        "full"
+      ],
+      "timelineDurationSeconds": 11.99,
+      "captionLineCount": 7,
+      "cameraSceneLine": "], { camera: { scene: [\"#wall\", \"#con-lon\"], kind: \"chest\", fill: 0.58, centerY: 0.38 }, leadIn: 0.0, gap: 0.0, stepGap: 0.0 });",
+      "shotFalseHoldCount": 0,
+      "shots": [
+        {
+          "kind": "chest",
+          "localStartSeconds": 0,
+          "localEndSeconds": 0.6,
+          "absoluteStartSeconds": 29.483,
+          "absoluteEndSeconds": 30.083,
+          "durationSeconds": 0.6,
+          "scale": 2.483446725239326,
+          "target": {
+            "x": -801.7124135530967,
+            "y": -1959.4923463196533,
+            "scale": 2.483446725239326
+          },
+          "subjects": [
+            "con-lon"
+          ]
+        },
+        {
+          "kind": "full",
+          "localStartSeconds": 7.6,
+          "localEndSeconds": 8.2,
+          "absoluteStartSeconds": 37.083,
+          "absoluteEndSeconds": 37.683,
+          "durationSeconds": 0.6,
+          "scale": 1.495582107512566,
+          "target": {
+            "x": -268.3621291105419,
+            "y": -951.5176464241267,
+            "scale": 1.495582107512566
+          },
+          "subjects": [
+            "con-lon"
+          ]
+        },
+        {
+          "kind": "wide",
+          "localStartSeconds": 11.39,
+          "localEndSeconds": 11.99,
+          "absoluteStartSeconds": 40.873,
+          "absoluteEndSeconds": 41.473,
+          "durationSeconds": 0.6,
+          "scale": 1,
+          "target": {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          },
+          "subjects": []
+        }
+      ],
+      "transformScaleSamples": [
+        {
+          "atLocalSeconds": 0.6,
+          "atAbsoluteSeconds": 30.083,
+          "shotKind": "chest",
+          "targetScale": 2.483446725239326,
+          "computedWallScale": 2.4834,
+          "scaleDelta": 4.7e-05,
+          "styles": {
+            "#wall": {
+              "transform": "matrix(2.4834, 0, 0, 2.4834, -801.712, -1959.49)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#con-lon": {
+              "transform": "matrix(2.4834, 0, 0, 2.4834, -801.712, -1959.49)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#caption": {
+              "transform": "matrix(1, 0, 0, 1, -475.195, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            }
+          }
+        },
+        {
+          "atLocalSeconds": 8.2,
+          "atAbsoluteSeconds": 37.683,
+          "shotKind": "full",
+          "targetScale": 1.495582107512566,
+          "computedWallScale": 1.4956,
+          "scaleDelta": 1.8e-05,
+          "styles": {
+            "#wall": {
+              "transform": "matrix(1.4956, 0, 0, 1.4956, -268.362, -951.518)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#con-lon": {
+              "transform": "matrix(1.4956, 0, 0, 1.4956, -268.362, -951.518)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#caption": {
+              "transform": "matrix(1, 0, 0, 1, -475.195, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            }
+          }
+        },
+        {
+          "atLocalSeconds": 11.99,
+          "atAbsoluteSeconds": 41.473,
+          "shotKind": "wide",
+          "targetScale": 1,
+          "computedWallScale": 1.0,
+          "scaleDelta": 0.0,
+          "styles": {
+            "#wall": {
+              "transform": "matrix(1, 0, 0, 1, 0, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#con-lon": {
+              "transform": "matrix(1, 0, 0, 1, 0, 0)",
+              "opacity": 1,
+              "visibility": "visible"
+            },
+            "#caption": {
+              "transform": "matrix(1, 0, 0, 1, -475.195, 0)",
+              "opacity": 0,
+              "visibility": "visible"
+            }
+          }
+        }
+      ],
+      "captionTransformsAcrossShots": [
+        "matrix(1, 0, 0, 1, -475.195, 0)"
+      ],
+      "checks": {
+        "timelineLoaded": true,
+        "hasRealCharacterShotTimelines": true,
+        "mandatoryShotOrder": true,
+        "firstShotMatchesPlan": true,
+        "scalesMatchShotTargets": true,
+        "captionOutsideCameraScene": true,
+        "captionHasLayoutIgnoreFlag": true,
+        "captionUnaffectedByCamera": true,
+        "adapterCameraEnabled": true,
+        "shotFalseHoldsPresent": true,
+        "noPageErrors": true,
+        "noExternalRequests": true
+      },
+      "pass": true,
+      "probe": {
+        "exitCode": 0,
+        "stderrTail": "",
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    }
+  ],
+  "findings": [
+    "No Director camera-lock field exists; the plan uses cameraTracks and per-turn shot overrides only.",
+    "The adapter always sets camera:true; camera:false and per-turn shot:false are the existing hold mechanisms.",
+    "s1/s5/s6 contain real character-shot GSAP timelines with measured scale changes; captions sit outside the camera scene with data-layout-ignore.",
+    "Camera moves start 0.25 s before their associated narration event; recorded times are the actual GSAP child start/end times.",
+    "This is technical timeline/placement evidence; visual review and user acceptance remain PENDING_USER."
+  ],
+  "problems": [],
+  "sourceHashesBefore": {
+    "v2/data/director/projects/m5_p877be90ae19/plan.json": "e30e8e92f0118eac82b87e5f2d7bc66b229b7b5927fbde52175af65d624ce137",
+    "v2/output/m5_p877be90ae19-director.mp4": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74",
+    "v2/scenes/m4_m5_p877be90ae19_s1.json": "49a32fd81b112590fe4d4fa0d2735a620834d4c9b02dfcfc59a42fe8051a7180",
+    "v2/scenes/m4_m5_p877be90ae19_s1/index.html": "3e6dd4b963a88262c18499bc6432e44faf49fb2d4a0722b2bf973a9a29bc2742",
+    "v2/scenes/m4_m5_p877be90ae19_s5.json": "a1a4b836cf870defdd5335af081782a6d9076e14ea1f22cb59d8dde09091d9d8",
+    "v2/scenes/m4_m5_p877be90ae19_s5/index.html": "0bf881bfbe9ee54a5d4adb81fbc17500bc93558cec87dd059fd72e902809c7d1",
+    "v2/scenes/m4_m5_p877be90ae19_s6.json": "37eeff661c52119557eb8c01b4d1262949deacad304786ee2fffd0b5ee19ca83",
+    "v2/scenes/m4_m5_p877be90ae19_s6/index.html": "ccafded2dda7bef59c7a277f7796b9ee1345219ed9dd5457baa6868f91d2196f"
+  },
+  "sourceHashesAfter": {
+    "v2/data/director/projects/m5_p877be90ae19/plan.json": "e30e8e92f0118eac82b87e5f2d7bc66b229b7b5927fbde52175af65d624ce137",
+    "v2/output/m5_p877be90ae19-director.mp4": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74",
+    "v2/scenes/m4_m5_p877be90ae19_s1.json": "49a32fd81b112590fe4d4fa0d2735a620834d4c9b02dfcfc59a42fe8051a7180",
+    "v2/scenes/m4_m5_p877be90ae19_s1/index.html": "3e6dd4b963a88262c18499bc6432e44faf49fb2d4a0722b2bf973a9a29bc2742",
+    "v2/scenes/m4_m5_p877be90ae19_s5.json": "a1a4b836cf870defdd5335af081782a6d9076e14ea1f22cb59d8dde09091d9d8",
+    "v2/scenes/m4_m5_p877be90ae19_s5/index.html": "0bf881bfbe9ee54a5d4adb81fbc17500bc93558cec87dd059fd72e902809c7d1",
+    "v2/scenes/m4_m5_p877be90ae19_s6.json": "37eeff661c52119557eb8c01b4d1262949deacad304786ee2fffd0b5ee19ca83",
+    "v2/scenes/m4_m5_p877be90ae19_s6/index.html": "ccafded2dda7bef59c7a277f7796b9ee1345219ed9dd5457baa6868f91d2196f"
+  },
+  "sourceFilesUnchanged": true,
+  "statuses": {
+    "CAMERA_STATUS": "PASS",
+    "SUBTITLE_VISUAL_STATUS": "PENDING",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+  },
+  "CAMERA_STATUS": "PASS",
+  "SUBTITLE_VISUAL_STATUS": "PENDING",
+  "VISUAL_REVIEW_STATUS": "PENDING_USER",
+  "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+}

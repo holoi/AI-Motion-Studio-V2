@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "m5-1-handoff-export/1",
+  "generatedAt": "2026-11-28T04:39:47.697791+00:00",
+  "sourceProjectId": "m5_p877be90ae19",
+  "sourceDirectorId": "m5_p877be90ae19",
+  "contextRevision": "1:b562bc7ec87e16bf",
+  "schemaVersionForPlan": "m4-director/1",
+  "contextVersion": "m4-context/1",
+  "newFiles": {
+    "context": {
+      "path": "v2/data/director/projects/m5_p877be90ae19/context.m5-1-production-animation-quality.json",
+      "sha256": "8647cecc860d3508b5b0ebea375d2646e14dfe5a467b540c81e9d761204301bc",
+      "bytes": 261161
+    },
+    "instructions": {
+      "path": "v2/data/director/projects/m5_p877be90ae19/instructions.m5-1-production-animation-quality.md",
+      "sha256": "34f3890343c14c9f62f1bcd08a2812f2345012ac08a0b9bf87586b18045d9c66",
+      "bytes": 6822
+    }
+  },
+  "sourceHashesBefore": {
+    "project": "ce493fe12ff7cd9a6c97951af86300ad9d326c16cccf53fa0990472a9d299dd7",
+    "context": "febc3425baeb321be6825a2263857b29f8b5a87bc86a4caec5cfd532ffdd2c96",
+    "instructions": "9873b8004866d34e93538ed42dd80e5f42c6563ea7eb6f2016c272d9cb64a52b",
+    "plan": "e30e8e92f0118eac82b87e5f2d7bc66b229b7b5927fbde52175af65d624ce137",
+    "narration": "82d77d573176b90445f904c22630267d808da47042fdeb9b014c0e9bfc936711",
+    "mp4": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74"
+  },
+  "sourceHashesAfter": {
+    "project": "ce493fe12ff7cd9a6c97951af86300ad9d326c16cccf53fa0990472a9d299dd7",
+    "context": "febc3425baeb321be6825a2263857b29f8b5a87bc86a4caec5cfd532ffdd2c96",
+    "instructions": "9873b8004866d34e93538ed42dd80e5f42c6563ea7eb6f2016c272d9cb64a52b",
+    "plan": "e30e8e92f0118eac82b87e5f2d7bc66b229b7b5927fbde52175af65d624ce137",
+    "narration": "82d77d573176b90445f904c22630267d808da47042fdeb9b014c0e9bfc936711",
+    "mp4": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74"
+  },
+  "sourceFilesUnchanged": true,
+  "directorPlanV2CreatedByAssistant": false,
+  "directorPlanV2Owner": "user / ChatGPT Web",
+  "statuses": {
+    "VOICE_OVER_INDEPENDENCE_STATUS": "PASS",
+    "ACTION_SCHEDULING_STATUS": "PASS",
+    "ACTION_QUALIFICATION_STATUS": "RUNTIME_VERIFIED_VISUAL_PENDING",
+    "DIRECTOR_COMPATIBILITY_STATUS": "PASS",
+    "CAMERA_STATUS": "PASS",
+    "SUBTITLE_VISUAL_STATUS": "PASS_TECHNICAL",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+  }
+}

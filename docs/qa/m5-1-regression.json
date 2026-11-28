@@ -1,0 +1,494 @@
+{
+  "schemaVersion": "m5-1-regression/1",
+  "generatedAt": "2026-11-28T04:45:21.928956+00:00",
+  "purpose": "Prove the M5.1 animation-quality work did not regress the committed pilot",
+  "method": "read-only file hashes, in-process non-persistent validation, and existing technical evidence",
+  "sourceProjectId": "p877be90ae19",
+  "directorId": "m5_p877be90ae19",
+  "scope": {
+    "readOnly": true,
+    "persistentValidateCalled": false,
+    "compileCalled": false,
+    "renderCalled": false,
+    "baselineEvidenceOverwritten": false,
+    "visualReviewByAgent": false,
+    "userAcceptanceByAgent": false
+  },
+  "expectedSourceHashes": {
+    "v2/data/director/projects/m5_p877be90ae19.json": "ce493fe12ff7cd9a6c97951af86300ad9d326c16cccf53fa0990472a9d299dd7",
+    "v2/data/director/projects/m5_p877be90ae19/context.json": "febc3425baeb321be6825a2263857b29f8b5a87bc86a4caec5cfd532ffdd2c96",
+    "v2/data/director/projects/m5_p877be90ae19/instructions.md": "9873b8004866d34e93538ed42dd80e5f42c6563ea7eb6f2016c272d9cb64a52b",
+    "v2/data/director/projects/m5_p877be90ae19/plan.json": "e30e8e92f0118eac82b87e5f2d7bc66b229b7b5927fbde52175af65d624ce137",
+    "v2/data/director/projects/m5_p877be90ae19/narration.json": "82d77d573176b90445f904c22630267d808da47042fdeb9b014c0e9bfc936711",
+    "v2/data/director/projects/m5_p877be90ae19/validation.json": "4bc3fb93b5a55176d0140cf3093557c4256f304df09034c4850358274b84dce6",
+    "v2/data/director/projects/m5_p877be90ae19/sync.json": "d1ea84cf293e49a231ea0d64d76d32aa80b513db06afa54054a0d5a660822ba1",
+    "v2/data/director/projects/m5_p877be90ae19/compile.json": "cded10cb644bec873b78520e78c16ed3a96c1228b692c550a6a397afafd9a096",
+    "v2/data/director/projects/m5_p877be90ae19/render.json": "0a8175078fd03ebe7010e6eec0a9e843749e7a08b6a13f4841249619c4dcaf52",
+    "v2/output/m5_p877be90ae19-director.mp4": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74",
+    "evidence/m5-1/m5-1-pilot-context.json": "4c5e8df2e6f8537b3ff6332ebd7630627788b3b67cdf195b5cce39672c5d9734",
+    "evidence/m5-1/m5-1-pilot-instructions.md": "9873b8004866d34e93538ed42dd80e5f42c6563ea7eb6f2016c272d9cb64a52b",
+    "evidence/m5-1/m5-1-pilot-voice.mp3": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5",
+    "evidence/m5-1/m5-1-pilot-voice.wav": "3e12bdc7c8d6747aae2a18ae0c88f6d51d5f6f87578f90b5801915fa8586407b",
+    "evidence/m5-1/m5-1-pilot-voice.srt": "cb2ef20401d417f460d5aa6dca3aecd9b2032831d9b49d91861a36b36ddce04f"
+  },
+  "sourceHashesBefore": {
+    "v2/data/director/projects/m5_p877be90ae19.json": "ce493fe12ff7cd9a6c97951af86300ad9d326c16cccf53fa0990472a9d299dd7",
+    "v2/data/director/projects/m5_p877be90ae19/context.json": "febc3425baeb321be6825a2263857b29f8b5a87bc86a4caec5cfd532ffdd2c96",
+    "v2/data/director/projects/m5_p877be90ae19/instructions.md": "9873b8004866d34e93538ed42dd80e5f42c6563ea7eb6f2016c272d9cb64a52b",
+    "v2/data/director/projects/m5_p877be90ae19/plan.json": "e30e8e92f0118eac82b87e5f2d7bc66b229b7b5927fbde52175af65d624ce137",
+    "v2/data/director/projects/m5_p877be90ae19/narration.json": "82d77d573176b90445f904c22630267d808da47042fdeb9b014c0e9bfc936711",
+    "v2/data/director/projects/m5_p877be90ae19/validation.json": "4bc3fb93b5a55176d0140cf3093557c4256f304df09034c4850358274b84dce6",
+    "v2/data/director/projects/m5_p877be90ae19/sync.json": "d1ea84cf293e49a231ea0d64d76d32aa80b513db06afa54054a0d5a660822ba1",
+    "v2/data/director/projects/m5_p877be90ae19/compile.json": "cded10cb644bec873b78520e78c16ed3a96c1228b692c550a6a397afafd9a096",
+    "v2/data/director/projects/m5_p877be90ae19/render.json": "0a8175078fd03ebe7010e6eec0a9e843749e7a08b6a13f4841249619c4dcaf52",
+    "v2/output/m5_p877be90ae19-director.mp4": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74",
+    "evidence/m5-1/m5-1-pilot-context.json": "4c5e8df2e6f8537b3ff6332ebd7630627788b3b67cdf195b5cce39672c5d9734",
+    "evidence/m5-1/m5-1-pilot-instructions.md": "9873b8004866d34e93538ed42dd80e5f42c6563ea7eb6f2016c272d9cb64a52b",
+    "evidence/m5-1/m5-1-pilot-voice.mp3": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5",
+    "evidence/m5-1/m5-1-pilot-voice.wav": "3e12bdc7c8d6747aae2a18ae0c88f6d51d5f6f87578f90b5801915fa8586407b",
+    "evidence/m5-1/m5-1-pilot-voice.srt": "cb2ef20401d417f460d5aa6dca3aecd9b2032831d9b49d91861a36b36ddce04f",
+    "v2/data/director/projects/m5_p877be90ae19/context.m5-1-production-animation-quality.json": "8647cecc860d3508b5b0ebea375d2646e14dfe5a467b540c81e9d761204301bc",
+    "v2/data/director/projects/m5_p877be90ae19/instructions.m5-1-production-animation-quality.md": "34f3890343c14c9f62f1bcd08a2812f2345012ac08a0b9bf87586b18045d9c66",
+    "evidence/m5-1-animation-quality/voiceover-prototype-plan.json": "a8b63985bd9a88e01928917b638e0b280ab0986163879636ad455b152af9e777",
+    "evidence/m5-1-animation-quality/action-review/action-review-young_man.mp4": "36406f14f8d0d915b3eecd9ba64947e008cd7bd4bcc1a099d5a174ce69198f5e",
+    "docs/qa/m5-1-compile-hotfix.json": "49ba19acc04bc765b55b6e1a41c34a956bfd1f360f8b35b05eecee01bccd8836",
+    "docs/qa/m5-1-pilot.json": "5258dbeeb88ead851cb6eb680e617105da1b80cede4a13545889c3da26736272",
+    "docs/qa/m5-1-security-smoke.json": "397e9f7d59d4f06e28ec8cba7d80c0877c6c8675c61bc3213acc6b442197180b",
+    "docs/qa/m5-security-offline.json": "0d1db023bbf2a0262fa493f64a53faee9971a490da41c85e2fe142e056b2b9ed",
+    "docs/qa/m5-1-action-review.json": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+    "docs/qa/m5-1-voiceover-prototype.json": "5b75be33aefab84935f5fd21c6ffd41d71e7dbaadcc7d1698461cc356b5cfa4e",
+    "docs/qa/m5-1-action-review-render.json": "3580ec5d4ac4b7afd140cba3633c884e3d58c5252d81a12922d6801f385e75a7",
+    "docs/qa/m5-1-action-timing-report.json": "2f4858ca9bb3a2d00e6e2cd2331432236c5f64edea5876c1ece9a423dbe87b11",
+    "docs/qa/m5-1-camera-verification.json": "7dc0302ef6b9c66650412aa900c0353a077c969f6781b7322ed0ad2f9a24d878",
+    "docs/qa/m5-1-subtitle-verification.json": "470df5dfbac586b0df14e559fd016e936e088f6169bff0a58a8b68e69dfbd710",
+    "docs/qa/m5-1-handoff-export.json": "df1312e58eed28627df9873980c39d5bce57020e348dd67e0da18bdea0a31db5",
+    "tools/reel.py": "76d05c60a440ab46ff723972a448da2917edf0b3f303e90eb3d21d94e9c795a5",
+    "tools/scene.py": "38a25f3ae08412315ecf162f2971f041bf772ac3a71f44d28aa57fa2317e571d",
+    "tools/v2_director.py": "0ff794c718e475d12bb674225b8214d381bafd9705d066ae861e3cd5a5a61b00",
+    "tools/v2_scene_build.py": "f30de8d93f819acbf62afbb22e3e3dc5fdb8d1ec359bd324ddb3f083afdc381e",
+    "tools/m5_1_voiceover_prototype.py": "d6faf2f90facc69a0e334ec088434fc08b3d9ac8872837ae721492c79469d4c3",
+    "tools/m5_1_action_review_render.py": "4712ad066c774911ed3294e9977ee6420402b646a7319d3c7e402ee12716ed7f",
+    "tools/m5_1_camera_verify.py": "b69f1334eccb93ad98cf3082cb254457d6d58f563e92920db5527d98e1004095",
+    "tools/m5_1_subtitle_verify.py": "e51ac119c3aeacc8513f9e4fae9033919fcd78e8bde35e59ec22754337f8006f",
+    "tools/m5_1_export_handoff.py": "4f7939a641304785633aaa28967d85cccc74da84221155aa328adeda712b3903",
+    "tools/m5_1_regression_check.py": "f271e5b1b2193e951e8bbbc282e7df13a965b0c74e63e38e11ebb4264657fb0e"
+  },
+  "sourceHashesAfter": {
+    "v2/data/director/projects/m5_p877be90ae19.json": "ce493fe12ff7cd9a6c97951af86300ad9d326c16cccf53fa0990472a9d299dd7",
+    "v2/data/director/projects/m5_p877be90ae19/context.json": "febc3425baeb321be6825a2263857b29f8b5a87bc86a4caec5cfd532ffdd2c96",
+    "v2/data/director/projects/m5_p877be90ae19/instructions.md": "9873b8004866d34e93538ed42dd80e5f42c6563ea7eb6f2016c272d9cb64a52b",
+    "v2/data/director/projects/m5_p877be90ae19/plan.json": "e30e8e92f0118eac82b87e5f2d7bc66b229b7b5927fbde52175af65d624ce137",
+    "v2/data/director/projects/m5_p877be90ae19/narration.json": "82d77d573176b90445f904c22630267d808da47042fdeb9b014c0e9bfc936711",
+    "v2/data/director/projects/m5_p877be90ae19/validation.json": "4bc3fb93b5a55176d0140cf3093557c4256f304df09034c4850358274b84dce6",
+    "v2/data/director/projects/m5_p877be90ae19/sync.json": "d1ea84cf293e49a231ea0d64d76d32aa80b513db06afa54054a0d5a660822ba1",
+    "v2/data/director/projects/m5_p877be90ae19/compile.json": "cded10cb644bec873b78520e78c16ed3a96c1228b692c550a6a397afafd9a096",
+    "v2/data/director/projects/m5_p877be90ae19/render.json": "0a8175078fd03ebe7010e6eec0a9e843749e7a08b6a13f4841249619c4dcaf52",
+    "v2/output/m5_p877be90ae19-director.mp4": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74",
+    "evidence/m5-1/m5-1-pilot-context.json": "4c5e8df2e6f8537b3ff6332ebd7630627788b3b67cdf195b5cce39672c5d9734",
+    "evidence/m5-1/m5-1-pilot-instructions.md": "9873b8004866d34e93538ed42dd80e5f42c6563ea7eb6f2016c272d9cb64a52b",
+    "evidence/m5-1/m5-1-pilot-voice.mp3": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5",
+    "evidence/m5-1/m5-1-pilot-voice.wav": "3e12bdc7c8d6747aae2a18ae0c88f6d51d5f6f87578f90b5801915fa8586407b",
+    "evidence/m5-1/m5-1-pilot-voice.srt": "cb2ef20401d417f460d5aa6dca3aecd9b2032831d9b49d91861a36b36ddce04f",
+    "v2/data/director/projects/m5_p877be90ae19/context.m5-1-production-animation-quality.json": "8647cecc860d3508b5b0ebea375d2646e14dfe5a467b540c81e9d761204301bc",
+    "v2/data/director/projects/m5_p877be90ae19/instructions.m5-1-production-animation-quality.md": "34f3890343c14c9f62f1bcd08a2812f2345012ac08a0b9bf87586b18045d9c66",
+    "evidence/m5-1-animation-quality/voiceover-prototype-plan.json": "a8b63985bd9a88e01928917b638e0b280ab0986163879636ad455b152af9e777",
+    "evidence/m5-1-animation-quality/action-review/action-review-young_man.mp4": "36406f14f8d0d915b3eecd9ba64947e008cd7bd4bcc1a099d5a174ce69198f5e",
+    "docs/qa/m5-1-compile-hotfix.json": "49ba19acc04bc765b55b6e1a41c34a956bfd1f360f8b35b05eecee01bccd8836",
+    "docs/qa/m5-1-pilot.json": "5258dbeeb88ead851cb6eb680e617105da1b80cede4a13545889c3da26736272",
+    "docs/qa/m5-1-security-smoke.json": "397e9f7d59d4f06e28ec8cba7d80c0877c6c8675c61bc3213acc6b442197180b",
+    "docs/qa/m5-security-offline.json": "0d1db023bbf2a0262fa493f64a53faee9971a490da41c85e2fe142e056b2b9ed",
+    "docs/qa/m5-1-action-review.json": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+    "docs/qa/m5-1-voiceover-prototype.json": "5b75be33aefab84935f5fd21c6ffd41d71e7dbaadcc7d1698461cc356b5cfa4e",
+    "docs/qa/m5-1-action-review-render.json": "3580ec5d4ac4b7afd140cba3633c884e3d58c5252d81a12922d6801f385e75a7",
+    "docs/qa/m5-1-action-timing-report.json": "2f4858ca9bb3a2d00e6e2cd2331432236c5f64edea5876c1ece9a423dbe87b11",
+    "docs/qa/m5-1-camera-verification.json": "7dc0302ef6b9c66650412aa900c0353a077c969f6781b7322ed0ad2f9a24d878",
+    "docs/qa/m5-1-subtitle-verification.json": "470df5dfbac586b0df14e559fd016e936e088f6169bff0a58a8b68e69dfbd710",
+    "docs/qa/m5-1-handoff-export.json": "df1312e58eed28627df9873980c39d5bce57020e348dd67e0da18bdea0a31db5",
+    "tools/reel.py": "76d05c60a440ab46ff723972a448da2917edf0b3f303e90eb3d21d94e9c795a5",
+    "tools/scene.py": "38a25f3ae08412315ecf162f2971f041bf772ac3a71f44d28aa57fa2317e571d",
+    "tools/v2_director.py": "0ff794c718e475d12bb674225b8214d381bafd9705d066ae861e3cd5a5a61b00",
+    "tools/v2_scene_build.py": "f30de8d93f819acbf62afbb22e3e3dc5fdb8d1ec359bd324ddb3f083afdc381e",
+    "tools/m5_1_voiceover_prototype.py": "d6faf2f90facc69a0e334ec088434fc08b3d9ac8872837ae721492c79469d4c3",
+    "tools/m5_1_action_review_render.py": "4712ad066c774911ed3294e9977ee6420402b646a7319d3c7e402ee12716ed7f",
+    "tools/m5_1_camera_verify.py": "b69f1334eccb93ad98cf3082cb254457d6d58f563e92920db5527d98e1004095",
+    "tools/m5_1_subtitle_verify.py": "e51ac119c3aeacc8513f9e4fae9033919fcd78e8bde35e59ec22754337f8006f",
+    "tools/m5_1_export_handoff.py": "4f7939a641304785633aaa28967d85cccc74da84221155aa328adeda712b3903",
+    "tools/m5_1_regression_check.py": "f271e5b1b2193e951e8bbbc282e7df13a965b0c74e63e38e11ebb4264657fb0e"
+  },
+  "sourceFilesUnchanged": true,
+  "monitoredFilesUnchanged": true,
+  "checks": [
+    {
+      "name": "monitoredFilesExist",
+      "pass": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "originalFilesMatchCommittedHashes",
+      "pass": true,
+      "detail": {
+        "v2/data/director/projects/m5_p877be90ae19.json": true,
+        "v2/data/director/projects/m5_p877be90ae19/context.json": true,
+        "v2/data/director/projects/m5_p877be90ae19/instructions.md": true,
+        "v2/data/director/projects/m5_p877be90ae19/plan.json": true,
+        "v2/data/director/projects/m5_p877be90ae19/narration.json": true,
+        "v2/data/director/projects/m5_p877be90ae19/validation.json": true,
+        "v2/data/director/projects/m5_p877be90ae19/sync.json": true,
+        "v2/data/director/projects/m5_p877be90ae19/compile.json": true,
+        "v2/data/director/projects/m5_p877be90ae19/render.json": true,
+        "v2/output/m5_p877be90ae19-director.mp4": true,
+        "evidence/m5-1/m5-1-pilot-context.json": true,
+        "evidence/m5-1/m5-1-pilot-instructions.md": true,
+        "evidence/m5-1/m5-1-pilot-voice.mp3": true,
+        "evidence/m5-1/m5-1-pilot-voice.wav": true,
+        "evidence/m5-1/m5-1-pilot-voice.srt": true
+      }
+    },
+    {
+      "name": "newHandoffAndReviewArtifactsMatchHashes",
+      "pass": true,
+      "detail": {
+        "v2/data/director/projects/m5_p877be90ae19/context.m5-1-production-animation-quality.json": true,
+        "v2/data/director/projects/m5_p877be90ae19/instructions.m5-1-production-animation-quality.md": true,
+        "evidence/m5-1-animation-quality/voiceover-prototype-plan.json": true,
+        "evidence/m5-1-animation-quality/action-review/action-review-young_man.mp4": true
+      }
+    },
+    {
+      "name": "originalPlanValidatesReadOnly",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "scenes[1].actions[0]: M5.1 runtime measured 2.43–2.43s (8 browser runs, median 2.43s); planned 2.43s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[2].actions[0]: M5.1 runtime measured 2.43–2.43s (8 browser runs, median 2.43s); planned 2.43s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+        ],
+        "info": {
+          "scenes": 8,
+          "segments": 10,
+          "catalogHash": "c24c5180e9c47692df4e59fa8cce4e78f6870996544dfa205926063f314f426a"
+        }
+      }
+    },
+    {
+      "name": "persistedValidationMatchesPlan",
+      "pass": true,
+      "detail": {
+        "recorded": "d489fd0a617561f543605c51d48d548ff3ecb5f6e662b2580fa6ead71deb0d3b",
+        "computed": "d489fd0a617561f543605c51d48d548ff3ecb5f6e662b2580fa6ead71deb0d3b"
+      }
+    },
+    {
+      "name": "validatorRejectsBadTalking",
+      "pass": true,
+      "detail": [
+        "scenes[0].dialogueSegments[0].talking: must be true (dialogue) or false (voice-over)"
+      ]
+    },
+    {
+      "name": "validatorRejectsUnknownActionId",
+      "pass": true,
+      "detail": [
+        "scenes[1].actions[0].action: unknown action 'not_a_real_action'"
+      ]
+    },
+    {
+      "name": "validatorRejectsNegativeActionAt",
+      "pass": true,
+      "detail": [
+        "scenes[1].actions[0].at: outside scene bounds"
+      ]
+    },
+    {
+      "name": "sceneBoundariesUnchanged",
+      "pass": true,
+      "detail": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 7.634,
+          "contiguous": true,
+          "compileStartMatches": true,
+          "renderStartMatches": true
+        },
+        {
+          "id": "s2",
+          "start": 7.634,
+          "end": 11.422,
+          "contiguous": true,
+          "compileStartMatches": true,
+          "renderStartMatches": true
+        },
+        {
+          "id": "s3",
+          "start": 11.422,
+          "end": 17.047,
+          "contiguous": true,
+          "compileStartMatches": true,
+          "renderStartMatches": true
+        },
+        {
+          "id": "s4",
+          "start": 17.047,
+          "end": 21.601,
+          "contiguous": true,
+          "compileStartMatches": true,
+          "renderStartMatches": true
+        },
+        {
+          "id": "s5",
+          "start": 21.601,
+          "end": 29.483,
+          "contiguous": true,
+          "compileStartMatches": true,
+          "renderStartMatches": true
+        },
+        {
+          "id": "s6",
+          "start": 29.483,
+          "end": 37.364,
+          "contiguous": true,
+          "compileStartMatches": true,
+          "renderStartMatches": true
+        },
+        {
+          "id": "s7",
+          "start": 37.364,
+          "end": 42.057,
+          "contiguous": true,
+          "compileStartMatches": true,
+          "renderStartMatches": true
+        },
+        {
+          "id": "s8",
+          "start": 42.057,
+          "end": 45.98,
+          "contiguous": true,
+          "compileStartMatches": true,
+          "renderStartMatches": true
+        }
+      ]
+    },
+    {
+      "name": "compileEvidenceIntact",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "sceneCount": 8
+      }
+    },
+    {
+      "name": "syncEvidenceIntact",
+      "pass": true,
+      "detail": {
+        "status": "PASS",
+        "segments": 10,
+        "problems": []
+      }
+    },
+    {
+      "name": "renderEvidenceIntact",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "verify": true,
+        "frames": 1380,
+        "timeline": "PASS"
+      }
+    },
+    {
+      "name": "voiceStudioArtifactsIntact",
+      "pass": true,
+      "detail": {
+        "taskId": "206883da9a6a",
+        "voice": "minhquang",
+        "style": "cham_rai",
+        "duration": 45.98,
+        "segments": 10
+      }
+    },
+    {
+      "name": "compileHotfixEvidenceIntact",
+      "pass": true,
+      "detail": {
+        "statuses": {
+          "VALIDATION_STATUS": "PASS",
+          "COMPILE_STATUS": "PASS",
+          "COMPILE_UI_FEEDBACK_STATUS": "PASS",
+          "MASTER_PREVIEW_STATUS": "PASS",
+          "RENDER_UI_FEEDBACK_STATUS": "PASS",
+          "AUDIO_SYNC_STATUS": "PASS",
+          "SUBTITLE_SYNC_STATUS": "PASS",
+          "RENDER_STATUS": "PASS",
+          "CHATGPT_WEB_PILOT_STATUS": "PASS"
+        },
+        "head": "872a59590982477b1ae2b95010d259500fcefecb"
+      }
+    },
+    {
+      "name": "actionQualificationUnchanged",
+      "pass": true,
+      "detail": {
+        "requestedActions": 24,
+        "matrixRows": 24,
+        "browserMeasurements": 192,
+        "browserFailures": 0,
+        "unsupportedRows": 0,
+        "visualApprovedRows": 0,
+        "explicitVisualApprovalRecords": 0,
+        "verificationVideos": 1,
+        "verificationClips": 13
+      }
+    },
+    {
+      "name": "voiceOverProofIntact",
+      "pass": true,
+      "detail": {
+        "status": "PASS",
+        "cues": 10,
+        "actions": 12,
+        "problems": 0
+      }
+    },
+    {
+      "name": "actionReviewTimingIntact",
+      "pass": true,
+      "detail": {
+        "render": "PASS",
+        "slots": 10,
+        "duration": 38.28
+      }
+    },
+    {
+      "name": "cameraEvidenceIntact",
+      "pass": true,
+      "detail": {
+        "status": "PASS",
+        "scenes": [
+          [
+            "s1",
+            [
+              "full",
+              "wide"
+            ]
+          ],
+          [
+            "s5",
+            [
+              "chest",
+              "wide",
+              "full",
+              "wide"
+            ]
+          ],
+          [
+            "s6",
+            [
+              "chest",
+              "full",
+              "wide"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "subtitleEvidenceIntact",
+      "pass": true,
+      "detail": {
+        "status": "PASS_TECHNICAL",
+        "cues": 10,
+        "gap": 43.33
+      }
+    },
+    {
+      "name": "handoffExportIntact",
+      "pass": true,
+      "detail": {
+        "statuses": {
+          "VOICE_OVER_INDEPENDENCE_STATUS": "PASS",
+          "ACTION_SCHEDULING_STATUS": "PASS",
+          "ACTION_QUALIFICATION_STATUS": "RUNTIME_VERIFIED_VISUAL_PENDING",
+          "DIRECTOR_COMPATIBILITY_STATUS": "PASS",
+          "CAMERA_STATUS": "PASS",
+          "SUBTITLE_VISUAL_STATUS": "PASS_TECHNICAL",
+          "VISUAL_REVIEW_STATUS": "PENDING_USER",
+          "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+        },
+        "directorPlanV2CreatedByAssistant": false
+      }
+    },
+    {
+      "name": "securityEvidenceIntact",
+      "pass": true,
+      "detail": {
+        "security": "PASS",
+        "offlineTechnical": "PASS",
+        "offlinePassed": 34
+      }
+    },
+    {
+      "name": "offlineEvidenceIntact",
+      "pass": true,
+      "detail": {
+        "cameraOffline": true,
+        "subtitleOffline": true,
+        "actionReviewOffline": true,
+        "externalRequests": 0
+      }
+    },
+    {
+      "name": "directorPlanV2NotCreatedByAssistant",
+      "pass": true,
+      "detail": {
+        "candidates": []
+      }
+    },
+    {
+      "name": "changedToolsCompile",
+      "pass": true,
+      "detail": {
+        "compiled": [
+          "tools/reel.py",
+          "tools/scene.py",
+          "tools/v2_director.py",
+          "tools/v2_scene_build.py",
+          "tools/m5_1_voiceover_prototype.py",
+          "tools/m5_1_action_review_render.py",
+          "tools/m5_1_camera_verify.py",
+          "tools/m5_1_subtitle_verify.py",
+          "tools/m5_1_export_handoff.py",
+          "tools/m5_1_regression_check.py"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "name": "noFilesChangedDuringRegression",
+      "pass": true,
+      "detail": {
+        "before": 40,
+        "after": 40
+      }
+    }
+  ],
+  "findings": [
+    "The original Director Plan, narration, AI Context, context/instructions, timestamps and baseline MP4 still match their committed SHA-256 hashes.",
+    "The validator accepts the original plan and still rejects non-boolean talking flags, unknown action IDs and negative action times without persisting anything.",
+    "Compile, sync, render, camera, subtitle, action-review, voice-over proof and handoff evidence all remain internally consistent.",
+    "Voice Studio artifacts, security smoke results, offline aggregation and Python syntax of changed/new tools remain intact.",
+    "This is a technical regression check only; visual review and user acceptance remain PENDING_USER."
+  ],
+  "problems": [],
+  "statuses": {
+    "REGRESSION_STATUS": "PASS",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+  },
+  "REGRESSION_STATUS": "PASS",
+  "VISUAL_REVIEW_STATUS": "PENDING_USER",
+  "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+}

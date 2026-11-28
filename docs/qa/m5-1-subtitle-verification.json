@@ -1,0 +1,930 @@
+{
+  "schemaVersion": "m5-1-subtitle-verification/1",
+  "generatedAt": "2026-11-28T04:39:11.953106+00:00",
+  "purpose": "Verify SRT, narration, compiled caption chunks and real MP4 caption frames",
+  "sourceProjectId": "m5_p877be90ae19",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "offline": true,
+  "method": {
+    "srt": "Parse authoritative v2/data/director/projects/.../subtitles.srt",
+    "compiled": "Read character-captions timeline data from each real compiled scene in headless Chrome",
+    "frames": "ffmpeg raw RGB frame; compare plate pixels with rgba(8,12,16,0.78) composite at y=1410 against underlying y=1400"
+  },
+  "sources": {
+    "v2/data/director/projects/m5_p877be90ae19/subtitles.srt": "cb2ef20401d417f460d5aa6dca3aecd9b2032831d9b49d91861a36b36ddce04f",
+    "v2/data/director/projects/m5_p877be90ae19/narration.json": "82d77d573176b90445f904c22630267d808da47042fdeb9b014c0e9bfc936711",
+    "v2/data/director/projects/m5_p877be90ae19/sync.json": "d1ea84cf293e49a231ea0d64d76d32aa80b513db06afa54054a0d5a660822ba1",
+    "v2/data/director/projects/m5_p877be90ae19/compile.json": "cded10cb644bec873b78520e78c16ed3a96c1228b692c550a6a397afafd9a096",
+    "v2/output/m5_p877be90ae19-director.mp4": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74",
+    "v2/scenes/m4_m5_p877be90ae19_s1/index.html": "3e6dd4b963a88262c18499bc6432e44faf49fb2d4a0722b2bf973a9a29bc2742",
+    "v2/scenes/m4_m5_p877be90ae19_s2/index.html": "91233b9199b1cc6df9b39f1d0e3d717fbe163d7731ddf8a91aea0ab45a7dd6a7",
+    "v2/scenes/m4_m5_p877be90ae19_s3/index.html": "aa4007e505225e7e809304540bb2347978442cf682e631221a59c86b0a43ea05",
+    "v2/scenes/m4_m5_p877be90ae19_s4/index.html": "8fb45e8ad40c54732a521583ecca9cdd4c943381e8713b9e654df4d226e169b2",
+    "v2/scenes/m4_m5_p877be90ae19_s5/index.html": "0bf881bfbe9ee54a5d4adb81fbc17500bc93558cec87dd059fd72e902809c7d1",
+    "v2/scenes/m4_m5_p877be90ae19_s6/index.html": "ccafded2dda7bef59c7a277f7796b9ee1345219ed9dd5457baa6868f91d2196f",
+    "v2/scenes/m4_m5_p877be90ae19_s7/index.html": "ad177d4059fa572fd04c43ffa5b92ef4c413ea22013a2818f195d117dcafb899",
+    "v2/scenes/m4_m5_p877be90ae19_s8/index.html": "840e842fa2a32c0ab284155af804291887c04a61262706849b259cc40f6484f2"
+  },
+  "sourceHashesAfter": {
+    "v2/data/director/projects/m5_p877be90ae19/subtitles.srt": "cb2ef20401d417f460d5aa6dca3aecd9b2032831d9b49d91861a36b36ddce04f",
+    "v2/data/director/projects/m5_p877be90ae19/narration.json": "82d77d573176b90445f904c22630267d808da47042fdeb9b014c0e9bfc936711",
+    "v2/data/director/projects/m5_p877be90ae19/sync.json": "d1ea84cf293e49a231ea0d64d76d32aa80b513db06afa54054a0d5a660822ba1",
+    "v2/data/director/projects/m5_p877be90ae19/compile.json": "cded10cb644bec873b78520e78c16ed3a96c1228b692c550a6a397afafd9a096",
+    "v2/output/m5_p877be90ae19-director.mp4": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74",
+    "v2/scenes/m4_m5_p877be90ae19_s1/index.html": "3e6dd4b963a88262c18499bc6432e44faf49fb2d4a0722b2bf973a9a29bc2742",
+    "v2/scenes/m4_m5_p877be90ae19_s2/index.html": "91233b9199b1cc6df9b39f1d0e3d717fbe163d7731ddf8a91aea0ab45a7dd6a7",
+    "v2/scenes/m4_m5_p877be90ae19_s3/index.html": "aa4007e505225e7e809304540bb2347978442cf682e631221a59c86b0a43ea05",
+    "v2/scenes/m4_m5_p877be90ae19_s4/index.html": "8fb45e8ad40c54732a521583ecca9cdd4c943381e8713b9e654df4d226e169b2",
+    "v2/scenes/m4_m5_p877be90ae19_s5/index.html": "0bf881bfbe9ee54a5d4adb81fbc17500bc93558cec87dd059fd72e902809c7d1",
+    "v2/scenes/m4_m5_p877be90ae19_s6/index.html": "ccafded2dda7bef59c7a277f7796b9ee1345219ed9dd5457baa6868f91d2196f",
+    "v2/scenes/m4_m5_p877be90ae19_s7/index.html": "ad177d4059fa572fd04c43ffa5b92ef4c413ea22013a2818f195d117dcafb899",
+    "v2/scenes/m4_m5_p877be90ae19_s8/index.html": "840e842fa2a32c0ab284155af804291887c04a61262706849b259cc40f6484f2"
+  },
+  "sourceFilesUnchanged": true,
+  "srtSha256MatchesBaseline": true,
+  "mp4": {
+    "path": "v2/output/m5_p877be90ae19-director.mp4",
+    "sha256": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74",
+    "sha256MatchesBaseline": true,
+    "probe": {
+      "duration": "45.998047",
+      "video": {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "r_frame_rate": "30/1",
+        "nb_frames": "1380"
+      },
+      "audio": {
+        "codec_name": "aac",
+        "channels": 1,
+        "sample_rate": "44100",
+        "duration": "45.980000"
+      }
+    }
+  },
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 3.735,
+      "text": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó."
+    },
+    {
+      "index": 2,
+      "start": 4.415,
+      "end": 6.954,
+      "text": "Mỗi sáng, mẹ gọi ta thức dậy."
+    },
+    {
+      "index": 3,
+      "start": 7.634,
+      "end": 10.742,
+      "text": "Mỗi chiều, mẹ đứng trước cửa chờ ta trở về."
+    },
+    {
+      "index": 4,
+      "start": 11.422,
+      "end": 16.367,
+      "text": "Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình."
+    },
+    {
+      "index": 5,
+      "start": 17.047,
+      "end": 20.921,
+      "text": "Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận."
+    },
+    {
+      "index": 6,
+      "start": 21.601,
+      "end": 23.441,
+      "text": "Nhưng mẹ chưa bao giờ trách."
+    },
+    {
+      "index": 7,
+      "start": 24.021,
+      "end": 28.803,
+      "text": "Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức."
+    },
+    {
+      "index": 8,
+      "start": 29.483,
+      "end": 36.784,
+      "text": "Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta."
+    },
+    {
+      "index": 9,
+      "start": 37.364,
+      "end": 41.377,
+      "text": "Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi."
+    },
+    {
+      "index": 10,
+      "start": 42.057,
+      "end": 45.301,
+      "text": "Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức."
+    }
+  ],
+  "srtNarrationComparison": [
+    {
+      "index": 0,
+      "segmentId": "seg_0",
+      "srtStart": 0.0,
+      "srtEnd": 3.735,
+      "narrationStart": 0.0,
+      "narrationEnd": 3.735,
+      "startDelta": 0.0,
+      "endDelta": 0.0,
+      "textMatch": true,
+      "pass": true
+    },
+    {
+      "index": 1,
+      "segmentId": "seg_1",
+      "srtStart": 4.415,
+      "srtEnd": 6.954,
+      "narrationStart": 4.415,
+      "narrationEnd": 6.954,
+      "startDelta": 0.0,
+      "endDelta": 0.0,
+      "textMatch": true,
+      "pass": true
+    },
+    {
+      "index": 2,
+      "segmentId": "seg_2",
+      "srtStart": 7.634,
+      "srtEnd": 10.742,
+      "narrationStart": 7.634,
+      "narrationEnd": 10.742,
+      "startDelta": 0.0,
+      "endDelta": 0.0,
+      "textMatch": true,
+      "pass": true
+    },
+    {
+      "index": 3,
+      "segmentId": "seg_3",
+      "srtStart": 11.422,
+      "srtEnd": 16.367,
+      "narrationStart": 11.422,
+      "narrationEnd": 16.367,
+      "startDelta": 0.0,
+      "endDelta": 0.0,
+      "textMatch": true,
+      "pass": true
+    },
+    {
+      "index": 4,
+      "segmentId": "seg_4",
+      "srtStart": 17.047,
+      "srtEnd": 20.921,
+      "narrationStart": 17.047,
+      "narrationEnd": 20.921,
+      "startDelta": 0.0,
+      "endDelta": 0.0,
+      "textMatch": true,
+      "pass": true
+    },
+    {
+      "index": 5,
+      "segmentId": "seg_5",
+      "srtStart": 21.601,
+      "srtEnd": 23.441,
+      "narrationStart": 21.601,
+      "narrationEnd": 23.441,
+      "startDelta": 0.0,
+      "endDelta": 0.0,
+      "textMatch": true,
+      "pass": true
+    },
+    {
+      "index": 6,
+      "segmentId": "seg_6",
+      "srtStart": 24.021,
+      "srtEnd": 28.803,
+      "narrationStart": 24.021,
+      "narrationEnd": 28.803,
+      "startDelta": 0.0,
+      "endDelta": 0.0,
+      "textMatch": true,
+      "pass": true
+    },
+    {
+      "index": 7,
+      "segmentId": "seg_7",
+      "srtStart": 29.483,
+      "srtEnd": 36.784,
+      "narrationStart": 29.483,
+      "narrationEnd": 36.784,
+      "startDelta": 0.0,
+      "endDelta": 0.0,
+      "textMatch": true,
+      "pass": true
+    },
+    {
+      "index": 8,
+      "segmentId": "seg_8",
+      "srtStart": 37.364,
+      "srtEnd": 41.377,
+      "narrationStart": 37.364,
+      "narrationEnd": 41.377,
+      "startDelta": 0.0,
+      "endDelta": 0.0,
+      "textMatch": true,
+      "pass": true
+    },
+    {
+      "index": 9,
+      "segmentId": "seg_9",
+      "srtStart": 42.057,
+      "srtEnd": 45.301,
+      "narrationStart": 42.057,
+      "narrationEnd": 45.301,
+      "startDelta": 0.0,
+      "endDelta": 0.0,
+      "textMatch": true,
+      "pass": true
+    }
+  ],
+  "compiledScenes": [
+    {
+      "sceneId": "s1",
+      "compositionId": "m4_m5_p877be90ae19_s1",
+      "sceneStart": 0,
+      "timelineDuration": 8.681,
+      "captionLineCount": 5,
+      "captionStyle": {
+        "top": "1402px",
+        "width": "950.391px",
+        "fontSize": "54px",
+        "zIndex": "5",
+        "color": "rgb(245, 248, 250)",
+        "opacity": 1
+      },
+      "layoutIgnore": true,
+      "chunkLines": [
+        {
+          "start": 0.0,
+          "end": 0.898,
+          "text": "Ngày còn nhỏ,",
+          "character": "boy"
+        },
+        {
+          "start": 0.898,
+          "end": 2.279,
+          "text": "chúng ta thường nghĩ",
+          "character": "boy"
+        },
+        {
+          "start": 2.279,
+          "end": 3.815,
+          "text": "rằng mẹ sẽ luôn ở đó.",
+          "character": "boy"
+        },
+        {
+          "start": 4.415,
+          "end": 5.231,
+          "text": "Mỗi sáng,",
+          "character": "mother"
+        },
+        {
+          "start": 5.231,
+          "end": 8.231,
+          "text": "mẹ gọi ta thức dậy.",
+          "character": "mother"
+        }
+      ],
+      "probe": {
+        "exitCode": 0,
+        "stderrTail": "",
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    },
+    {
+      "sceneId": "s2",
+      "compositionId": "m4_m5_p877be90ae19_s2",
+      "sceneStart": 7.634,
+      "timelineDuration": 5.498,
+      "captionLineCount": 3,
+      "captionStyle": {
+        "top": "1402px",
+        "width": "950.391px",
+        "fontSize": "54px",
+        "zIndex": "5",
+        "color": "rgb(245, 248, 250)",
+        "opacity": 1
+      },
+      "layoutIgnore": true,
+      "chunkLines": [
+        {
+          "start": 7.634,
+          "end": 8.393,
+          "text": "Mỗi chiều,",
+          "character": "mother"
+        },
+        {
+          "start": 8.393,
+          "end": 9.682,
+          "text": "mẹ đứng trước cửa",
+          "character": "mother"
+        },
+        {
+          "start": 9.682,
+          "end": 12.682,
+          "text": "chờ ta trở về.",
+          "character": "mother"
+        }
+      ],
+      "probe": {
+        "exitCode": 0,
+        "stderrTail": "",
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    },
+    {
+      "sceneId": "s3",
+      "compositionId": "m4_m5_p877be90ae19_s3",
+      "sceneStart": 11.422,
+      "timelineDuration": 7.47,
+      "captionLineCount": 4,
+      "captionStyle": {
+        "top": "1402px",
+        "width": "950.391px",
+        "fontSize": "54px",
+        "zIndex": "5",
+        "color": "rgb(245, 248, 250)",
+        "opacity": 1
+      },
+      "layoutIgnore": true,
+      "chunkLines": [
+        {
+          "start": 11.422,
+          "end": 12.328,
+          "text": "Rồi một ngày,",
+          "character": "young_woman"
+        },
+        {
+          "start": 12.328,
+          "end": 13.095,
+          "text": "ta lớn lên,",
+          "character": "young_woman"
+        },
+        {
+          "start": 13.095,
+          "end": 14.768,
+          "text": "rời xa quê nhà và mải mê",
+          "character": "young_woman"
+        },
+        {
+          "start": 14.768,
+          "end": 17.768,
+          "text": "với công việc của mình.",
+          "character": "young_woman"
+        }
+      ],
+      "probe": {
+        "exitCode": 0,
+        "stderrTail": "",
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    },
+    {
+      "sceneId": "s4",
+      "compositionId": "m4_m5_p877be90ae19_s4",
+      "sceneStart": 17.047,
+      "timelineDuration": 6.94,
+      "captionLineCount": 4,
+      "captionStyle": {
+        "top": "1402px",
+        "width": "950.391px",
+        "fontSize": "54px",
+        "zIndex": "5",
+        "color": "rgb(245, 248, 250)",
+        "opacity": 1
+      },
+      "layoutIgnore": true,
+      "chunkLines": [
+        {
+          "start": 17.047,
+          "end": 17.914,
+          "text": "Có những cuộc",
+          "character": "young_man"
+        },
+        {
+          "start": 17.914,
+          "end": 18.648,
+          "text": "gọi của mẹ,",
+          "character": "young_man"
+        },
+        {
+          "start": 18.648,
+          "end": 19.649,
+          "text": "ta vội vàng nói",
+          "character": "young_man"
+        },
+        {
+          "start": 19.649,
+          "end": 22.649,
+          "text": "rằng mình đang bận.",
+          "character": "young_man"
+        }
+      ],
+      "probe": {
+        "exitCode": 0,
+        "stderrTail": "",
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    },
+    {
+      "sceneId": "s5",
+      "compositionId": "m4_m5_p877be90ae19_s5",
+      "sceneStart": 21.601,
+      "timelineDuration": 10.27,
+      "captionLineCount": 6,
+      "captionStyle": {
+        "top": "1402px",
+        "width": "950.391px",
+        "fontSize": "54px",
+        "zIndex": "5",
+        "color": "rgb(245, 248, 250)",
+        "opacity": 1
+      },
+      "layoutIgnore": true,
+      "chunkLines": [
+        {
+          "start": 21.601,
+          "end": 22.487,
+          "text": "Nhưng mẹ chưa",
+          "character": "mother"
+        },
+        {
+          "start": 22.487,
+          "end": 23.441,
+          "text": "bao giờ trách.",
+          "character": "mother"
+        },
+        {
+          "start": 24.021,
+          "end": 25.162,
+          "text": "Mẹ chỉ nhẹ nhàng",
+          "character": "mother"
+        },
+        {
+          "start": 25.162,
+          "end": 25.876,
+          "text": "nhắc rằng,",
+          "character": "mother"
+        },
+        {
+          "start": 25.876,
+          "end": 27.231,
+          "text": "nhớ ăn uống đầy đủ,",
+          "character": "mother"
+        },
+        {
+          "start": 27.231,
+          "end": 30.231,
+          "text": "đừng làm việc quá sức.",
+          "character": "mother"
+        }
+      ],
+      "probe": {
+        "exitCode": 0,
+        "stderrTail": "",
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    },
+    {
+      "sceneId": "s6",
+      "compositionId": "m4_m5_p877be90ae19_s6",
+      "sceneStart": 29.483,
+      "timelineDuration": 11.99,
+      "captionLineCount": 7,
+      "captionStyle": {
+        "top": "1402px",
+        "width": "950.391px",
+        "fontSize": "54px",
+        "zIndex": "5",
+        "color": "rgb(245, 248, 250)",
+        "opacity": 1
+      },
+      "layoutIgnore": true,
+      "chunkLines": [
+        {
+          "start": 29.483,
+          "end": 30.789,
+          "text": "Đến khi trải qua những",
+          "character": "young_man"
+        },
+        {
+          "start": 30.789,
+          "end": 31.857,
+          "text": "ngày mệt mỏi nhất,",
+          "character": "young_man"
+        },
+        {
+          "start": 31.857,
+          "end": 32.866,
+          "text": "ta mới hiểu rằng,",
+          "character": "young_man"
+        },
+        {
+          "start": 32.866,
+          "end": 34.112,
+          "text": "người thực sự mong ta",
+          "character": "young_man"
+        },
+        {
+          "start": 34.112,
+          "end": 35.359,
+          "text": "bình an đôi khi chẳng",
+          "character": "young_man"
+        },
+        {
+          "start": 35.359,
+          "end": 35.952,
+          "text": "cần bất cứ",
+          "character": "young_man"
+        },
+        {
+          "start": 35.952,
+          "end": 38.952,
+          "text": "điều gì từ ta.",
+          "character": "young_man"
+        }
+      ],
+      "probe": {
+        "exitCode": 0,
+        "stderrTail": "",
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    },
+    {
+      "sceneId": "s7",
+      "compositionId": "m4_m5_p877be90ae19_s7",
+      "sceneStart": 37.364,
+      "timelineDuration": 7.08,
+      "captionLineCount": 3,
+      "captionStyle": {
+        "top": "1402px",
+        "width": "950.391px",
+        "fontSize": "54px",
+        "zIndex": "5",
+        "color": "rgb(245, 248, 250)",
+        "opacity": 1
+      },
+      "layoutIgnore": true,
+      "chunkLines": [
+        {
+          "start": 37.364,
+          "end": 39.041,
+          "text": "Nếu hôm nay bạn vẫn còn",
+          "character": "young_man"
+        },
+        {
+          "start": 39.041,
+          "end": 40.572,
+          "text": "có thể gọi về cho mẹ,",
+          "character": "young_man"
+        },
+        {
+          "start": 40.572,
+          "end": 43.572,
+          "text": "hãy gọi đi.",
+          "character": "young_man"
+        }
+      ],
+      "probe": {
+        "exitCode": 0,
+        "stderrTail": "",
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    },
+    {
+      "sceneId": "s8",
+      "compositionId": "m4_m5_p877be90ae19_s8",
+      "sceneStart": 42.057,
+      "timelineDuration": 5.712,
+      "captionLineCount": 3,
+      "captionStyle": {
+        "top": "1402px",
+        "width": "950.391px",
+        "fontSize": "54px",
+        "zIndex": "5",
+        "color": "rgb(245, 248, 250)",
+        "opacity": 1
+      },
+      "layoutIgnore": true,
+      "chunkLines": [
+        {
+          "start": 42.057,
+          "end": 43.219,
+          "text": "Đừng để sự quan tâm",
+          "character": "mother"
+        },
+        {
+          "start": 43.219,
+          "end": 44.319,
+          "text": "trở thành điều chỉ",
+          "character": "mother"
+        },
+        {
+          "start": 44.319,
+          "end": 47.319,
+          "text": "còn trong ký ức.",
+          "character": "mother"
+        }
+      ],
+      "probe": {
+        "exitCode": 0,
+        "stderrTail": "",
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    }
+  ],
+  "segmentCaptionGroups": [
+    {
+      "segmentId": "seg_0",
+      "sceneIndex": 0,
+      "start": 0.0,
+      "end": 3.735,
+      "chunkCount": 3,
+      "firstChunkStart": 0.0,
+      "lastChunkEnd": 3.815,
+      "readableExtensionSeconds": 0.08,
+      "compiledText": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó.",
+      "narrationText": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó.",
+      "textMatch": true,
+      "timingMatch": true,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_1",
+      "sceneIndex": 1,
+      "start": 4.415,
+      "end": 6.954,
+      "chunkCount": 2,
+      "firstChunkStart": 4.415,
+      "lastChunkEnd": 8.231,
+      "readableExtensionSeconds": 1.277,
+      "compiledText": "Mỗi sáng, mẹ gọi ta thức dậy.",
+      "narrationText": "Mỗi sáng, mẹ gọi ta thức dậy.",
+      "textMatch": true,
+      "timingMatch": true,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_2",
+      "sceneIndex": 2,
+      "start": 7.634,
+      "end": 10.742,
+      "chunkCount": 3,
+      "firstChunkStart": 7.634,
+      "lastChunkEnd": 12.682,
+      "readableExtensionSeconds": 1.94,
+      "compiledText": "Mỗi chiều, mẹ đứng trước cửa chờ ta trở về.",
+      "narrationText": "Mỗi chiều, mẹ đứng trước cửa chờ ta trở về.",
+      "textMatch": true,
+      "timingMatch": true,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_3",
+      "sceneIndex": 3,
+      "start": 11.422,
+      "end": 16.367,
+      "chunkCount": 4,
+      "firstChunkStart": 11.422,
+      "lastChunkEnd": 17.768,
+      "readableExtensionSeconds": 1.401,
+      "compiledText": "Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình.",
+      "narrationText": "Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình.",
+      "textMatch": true,
+      "timingMatch": true,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_4",
+      "sceneIndex": 4,
+      "start": 17.047,
+      "end": 20.921,
+      "chunkCount": 4,
+      "firstChunkStart": 17.047,
+      "lastChunkEnd": 22.649,
+      "readableExtensionSeconds": 1.728,
+      "compiledText": "Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận.",
+      "narrationText": "Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận.",
+      "textMatch": true,
+      "timingMatch": true,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_5",
+      "sceneIndex": 5,
+      "start": 21.601,
+      "end": 23.441,
+      "chunkCount": 2,
+      "firstChunkStart": 21.601,
+      "lastChunkEnd": 23.441,
+      "readableExtensionSeconds": 0,
+      "compiledText": "Nhưng mẹ chưa bao giờ trách.",
+      "narrationText": "Nhưng mẹ chưa bao giờ trách.",
+      "textMatch": true,
+      "timingMatch": true,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_6",
+      "sceneIndex": 6,
+      "start": 24.021,
+      "end": 28.803,
+      "chunkCount": 4,
+      "firstChunkStart": 24.021,
+      "lastChunkEnd": 30.231,
+      "readableExtensionSeconds": 1.428,
+      "compiledText": "Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức.",
+      "narrationText": "Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức.",
+      "textMatch": true,
+      "timingMatch": true,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_7",
+      "sceneIndex": 7,
+      "start": 29.483,
+      "end": 36.784,
+      "chunkCount": 7,
+      "firstChunkStart": 29.483,
+      "lastChunkEnd": 38.952,
+      "readableExtensionSeconds": 2.168,
+      "compiledText": "Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta.",
+      "narrationText": "Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta.",
+      "textMatch": true,
+      "timingMatch": true,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_8",
+      "sceneIndex": 8,
+      "start": 37.364,
+      "end": 41.377,
+      "chunkCount": 3,
+      "firstChunkStart": 37.364,
+      "lastChunkEnd": 43.572,
+      "readableExtensionSeconds": 2.195,
+      "compiledText": "Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi.",
+      "narrationText": "Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi.",
+      "textMatch": true,
+      "timingMatch": true,
+      "pass": true
+    },
+    {
+      "segmentId": "seg_9",
+      "sceneIndex": 9,
+      "start": 42.057,
+      "end": 45.301,
+      "chunkCount": 3,
+      "firstChunkStart": 42.057,
+      "lastChunkEnd": 47.319,
+      "readableExtensionSeconds": 2.018,
+      "compiledText": "Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức.",
+      "narrationText": "Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức.",
+      "textMatch": true,
+      "timingMatch": true,
+      "pass": true
+    }
+  ],
+  "mp4FrameChecks": {
+    "cueFrames": [
+      {
+        "cueIndex": 1,
+        "timeSeconds": 1.867,
+        "plateError": 1.5,
+        "threshold": 10.0,
+        "pass": true
+      },
+      {
+        "cueIndex": 2,
+        "timeSeconds": 5.684,
+        "plateError": 5.83,
+        "threshold": 10.0,
+        "pass": true
+      },
+      {
+        "cueIndex": 3,
+        "timeSeconds": 9.188,
+        "plateError": 2.75,
+        "threshold": 10.0,
+        "pass": true
+      },
+      {
+        "cueIndex": 4,
+        "timeSeconds": 13.895,
+        "plateError": 0.92,
+        "threshold": 10.0,
+        "pass": true
+      },
+      {
+        "cueIndex": 5,
+        "timeSeconds": 18.984,
+        "plateError": 0.67,
+        "threshold": 10.0,
+        "pass": true
+      },
+      {
+        "cueIndex": 6,
+        "timeSeconds": 22.521,
+        "plateError": 2.5,
+        "threshold": 10.0,
+        "pass": true
+      },
+      {
+        "cueIndex": 7,
+        "timeSeconds": 26.412,
+        "plateError": 5.75,
+        "threshold": 10.0,
+        "pass": true
+      },
+      {
+        "cueIndex": 8,
+        "timeSeconds": 33.133,
+        "plateError": 3.0,
+        "threshold": 10.0,
+        "pass": true
+      },
+      {
+        "cueIndex": 9,
+        "timeSeconds": 39.37,
+        "plateError": 3.08,
+        "threshold": 10.0,
+        "pass": true
+      },
+      {
+        "cueIndex": 10,
+        "timeSeconds": 43.679,
+        "plateError": 2.42,
+        "threshold": 10.0,
+        "pass": true
+      }
+    ],
+    "gapFrame": {
+      "afterSegmentIndex": 0,
+      "timeSeconds": 4.185,
+      "plateError": 43.33,
+      "threshold": 20.0,
+      "pass": true
+    }
+  },
+  "cssChecks": {
+    "allScenesHaveCaptionElement": true,
+    "allCaptionsLayoutIgnored": true,
+    "top1402": true,
+    "width88Percent": true,
+    "font54Px": true,
+    "zIndex5": true,
+    "samples": [
+      {
+        "top": "1402px",
+        "width": "950.391px",
+        "fontSize": "54px",
+        "zIndex": "5",
+        "color": "rgb(245, 248, 250)",
+        "opacity": 1
+      },
+      {
+        "top": "1402px",
+        "width": "950.391px",
+        "fontSize": "54px",
+        "zIndex": "5",
+        "color": "rgb(245, 248, 250)",
+        "opacity": 1
+      }
+    ]
+  },
+  "syncStatus": "PASS",
+  "findings": [
+    "The authoritative SRT matches all 10 narration segments exactly in text and start/end timestamps.",
+    "Runtime caption chunks from the real compiled scenes reconstruct every narration segment; readable mode may extend the final chunk past the audio end.",
+    "Real MP4 frames show the rgba(8,12,16,0.78) caption plate at every cue midpoint and no plate in the first narration gap.",
+    "The caption element is outside the camera scene, carries data-layout-ignore and keeps fixed top/width/font placement.",
+    "This is technical content/timing/placement evidence; human visual review and user acceptance remain PENDING_USER."
+  ],
+  "problems": [],
+  "statuses": {
+    "SUBTITLE_VISUAL_STATUS": "PASS_TECHNICAL",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+  },
+  "SUBTITLE_VISUAL_STATUS": "PASS_TECHNICAL",
+  "VISUAL_REVIEW_STATUS": "PENDING_USER",
+  "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+}
