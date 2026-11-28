@@ -1,0 +1,85 @@
+{
+  "projectId": "m5_p877be90ae19",
+  "scene": {
+    "id": "s6",
+    "start": 29.483,
+    "end": 37.364,
+    "background": "living-room",
+    "seed": 76,
+    "characters": [
+      {
+        "instance": "con_lon",
+        "assetId": "young_man",
+        "x": 540,
+        "height": 760
+      }
+    ],
+    "dialogueSegments": [
+      {
+        "segmentId": "seg_7",
+        "character": "con_lon",
+        "talking": false
+      }
+    ],
+    "actions": [
+      {
+        "id": "s6_v2_a1",
+        "at": 29.483,
+        "character": "con_lon",
+        "action": "headInHands",
+        "duration": 2.35
+      }
+    ],
+    "expressions": [
+      {
+        "at": 29.483,
+        "character": "con_lon",
+        "expression": "sad"
+      }
+    ],
+    "props": [],
+    "cameraTracks": [
+      {
+        "at": 29.483,
+        "shot": "chest"
+      }
+    ],
+    "transitions": []
+  },
+  "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+  "compileVersion": "m4-compile/4",
+  "waits": {
+    "w0": 3.312
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "duration": 10.1,
+      "lines": [
+        {
+          "start": 0,
+          "end": 7.301,
+          "text": "Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta."
+        }
+      ],
+      "adjusted": []
+    }
+  ],
+  "slots": [
+    [
+      "event",
+      "action:s6_v2_a1"
+    ],
+    [
+      "event",
+      "expression:0.0"
+    ],
+    [
+      "wait",
+      "w0"
+    ]
+  ],
+  "sceneJsonSha256": "2515c39efa91ad3e1bfe98e6332436e41c0de00dd22f3379f5a5a9bd97f93f3d",
+  "compositionSha256": "7c67e1e255a2960d5a873503a5440ff07da4f94173435f983ae33476be57c7ba",
+  "compiledAt": "2026-11-28T12:26:39+00:00"
+}

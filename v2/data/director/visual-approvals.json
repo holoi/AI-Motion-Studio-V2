@@ -1,0 +1,5 @@
+{
+  "schemaVersion": "m5-visual-approvals/1",
+  "policy": "Only an explicit user visual approval record can promote an action. Runtime evidence, catalog text, QA notes and policy comments are not approvals.",
+  "records": []
+}

@@ -22,8 +22,8 @@ if TOOLS not in sys.path:
 SCHEMA_VERSION = 'm4-director/1'
 CONTEXT_VERSION = 'm4-context/1'
 ADAPTER_VERSION = 'm4-adapter/2'
-COMPILE_VERSION = 'm4-compile/3'
-RENDER_VERSION = 'm4-render/2'
+COMPILE_VERSION = 'm4-compile/4'
+RENDER_VERSION = 'm4-render/3'
 PROJECT_ID_RE = re.compile(r'^[a-z][a-z0-9_-]{0,47}$')
 SCENE_ID_RE = re.compile(r'^[a-z][a-z0-9_-]{0,47}$')
 SEGMENT_ID_RE = re.compile(r'^[A-Za-z0-9_.:-]{1,64}$')
@@ -1103,11 +1103,11 @@ def retime_scene(project, plan, scene, out_dir, scene_json, wait_map, slots, rou
                 with open(html_path, 'w', encoding='utf-8', newline='\n') as handle:
                     handle.write(styled)
     return {'ok': bool(result.get('ok')), 'build': result, 'waits': wait_map, 'history': history,
-            'sceneFile': os.path.relpath(scene_file, GOC).replace('\\', '/'),
+            'slots': slots, 'sceneFile': os.path.relpath(scene_file, GOC).replace('\\', '/'),
             'composition': os.path.relpath(out_dir, GOC).replace('\\', '/')}
 
 
-def compile_plan(project, plan, validate=True, progress=None, log=None, cancelled=None, deadline=None):
+def compile_plan(project, plan, validate=True, progress=None, log=None, cancelled=None, deadline=None, mark=None):
     """Compile with real per-segment audio, without rewriting the narration record.
 
     The imported manifest can point every segment at the full narration file.
@@ -1187,12 +1187,21 @@ def compile_plan(project, plan, validate=True, progress=None, log=None, cancelle
             errors.append(f'{scene["id"]}: ' + '; '.join(result.get('errors', [])[:3]))
             continue
         span = round(float(scene['end']) - float(scene['start']), 6)
+        artifacts = composition_artifact_hashes(ident)
+        composition_digest = hashlib.sha256(json.dumps(
+            {key: artifacts[key] for key in ('index', 'timings', 'build')},
+            sort_keys=True).encode('utf-8')).hexdigest()
         compiled.append({'id': scene['id'], 'compositionId': ident, 'start': scene['start'], 'end': scene['end'],
                          'duration': span, 'measuredDuration': (result.get('build') or {}).get('duration'),
+                         'sceneJsonSha256': artifacts['sceneJson'],
+                         'compositionSha256': composition_digest,
                          **result})
         write_json(os.path.join(out_dir, 'm4-compile.json'),
-                   {'projectId': project['id'], 'scene': scene, 'waits': result['waits'],
-                    'history': result['history'], 'compiledAt': utc_now()})
+                   {'projectId': project['id'], 'scene': scene, 'fingerprint': mark,
+                    'compileVersion': COMPILE_VERSION, 'waits': result['waits'],
+                    'history': result['history'], 'slots': result.get('slots') or [],
+                    'sceneJsonSha256': artifacts['sceneJson'],
+                    'compositionSha256': composition_digest, 'compiledAt': utc_now()})
         if log:
             log(f'scene {scene["id"]}: xong ({len(compiled)}/{total})')
         if progress:
@@ -1204,8 +1213,9 @@ def compile_plan(project, plan, validate=True, progress=None, log=None, cancelle
     if progress:
         progress(90, {'phase': 'sync'})
     return {'ok': True, 'scenes': compiled, 'warnings': [],
+            'projectId': project['id'], 'revision': plan_revision(plan, mark),
             'duration': work['narration']['duration'], 'compiledAt': utc_now(),
-            'compileVersion': COMPILE_VERSION}
+            'fingerprint': mark, 'compileVersion': COMPILE_VERSION}
 
 
 def audio_sync_report(project, plan, compiled):
@@ -1256,6 +1266,130 @@ def fingerprint(project, plan):
                'runtime': runtime_snapshot(), 'adapter': ADAPTER_VERSION, 'catalogHash': catalog_hash()}
     digest.update(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode('utf-8'))
     return digest.hexdigest()
+
+
+def plan_revision(plan, mark):
+    """Human-readable identity shown by Director Studio and output listings."""
+    return {
+        'name': str((plan or {}).get('name') or ''),
+        'contextRevision': str((plan or {}).get('contextRevision') or ''),
+        'fingerprint': mark,
+        'short': str(mark or '')[:12],
+    }
+
+
+def composition_artifact_paths(ident):
+    """Files whose bytes define a compiled scene (excluding the report itself)."""
+    base = os.path.join(COMPOSITIONS, ident)
+    return {
+        'sceneJson': os.path.join(COMPOSITIONS, ident + '.json'),
+        'index': os.path.join(base, 'index.html'),
+        'timings': os.path.join(base, 'timings.json'),
+        'build': os.path.join(base, 'build.json'),
+    }
+
+
+def composition_artifact_hashes(ident):
+    return {name: (sha256_file(path) if os.path.isfile(path) else None)
+            for name, path in composition_artifact_paths(ident).items()}
+
+
+def compile_scene_cache_valid(item, plan_scene, mark, project_id):
+    """A cached scene is usable only when its real artifacts still match the plan."""
+    if not isinstance(item, dict) or not isinstance(plan_scene, dict):
+        return False
+    ident = scene_identity(project_id or '', plan_scene.get('id') or '')
+    if item.get('compositionId') != ident:
+        return False
+    for field, expected in (('start', plan_scene.get('start')), ('end', plan_scene.get('end'))):
+        try:
+            if abs(float(item.get(field) or 0) - float(expected or 0)) > FRAME:
+                return False
+        except (TypeError, ValueError):
+            return False
+    actual = composition_artifact_hashes(ident)
+    if item.get('sceneJsonSha256') != actual['sceneJson'] or item.get('compositionSha256') != hashlib.sha256(
+            json.dumps({key: actual[key] for key in ('index', 'timings', 'build')},
+                       sort_keys=True).encode('utf-8')).hexdigest():
+        return False
+    scene_report = read_json(os.path.join(COMPOSITIONS, ident, 'm4-compile.json'), {}) or {}
+    return (scene_report.get('fingerprint') == mark
+            and scene_report.get('compileVersion') == COMPILE_VERSION)
+
+
+def compile_cache_valid(cached, plan, mark):
+    """Compile cache must be revision- and artifact-valid, not just a matching hash string."""
+    if not isinstance(cached, dict) or not cached.get('ok'):
+        return False
+    if cached.get('compileVersion') != COMPILE_VERSION or cached.get('fingerprint') != mark:
+        return False
+    scenes = cached.get('scenes') or []
+    planned = plan.get('scenes') or []
+    if not scenes or len(scenes) != len(planned):
+        return False
+    project_id = plan.get('projectId') or cached.get('projectId')
+    return all(compile_scene_cache_valid(item, item_plan, mark, project_id)
+               for item, item_plan in zip(scenes, planned))
+
+
+def render_output_rel(ident, mark):
+    """Revision-scoped output: a new plan can never silently reuse the legacy MP4."""
+    return f'v2/output/{ident}-director-v2-{str(mark)[:12]}.mp4'
+
+
+def render_cache_valid(cached, mark):
+    """Render cache must prove the exact MP4 bytes, not only a report fingerprint."""
+    if not isinstance(cached, dict) or not cached.get('ok'):
+        return False
+    if cached.get('renderVersion') != RENDER_VERSION or cached.get('fingerprint') != mark:
+        return False
+    if cached.get('compileFingerprint') != mark or cached.get('outputRevision') != mark:
+        return False
+    output = cached.get('outputAbs') or os.path.join(GOC, str(cached.get('output') or ''))
+    if not output or not os.path.isfile(output):
+        return False
+    actual_sha = sha256_file(output)
+    actual_bytes = os.path.getsize(output)
+    verify = cached.get('verify') or {}
+    return bool(cached.get('outputSha256') == actual_sha
+                and cached.get('outputBytes') == actual_bytes
+                and verify.get('sha256') == actual_sha
+                and verify.get('bytes') == actual_bytes
+                and verify.get('path') == cached.get('output')
+                and verify.get('ok'))
+
+
+def render_output_status(ident):
+    """What the download/UI layer may present as the current Director render."""
+    project = load_project(ident)
+    if project is None:
+        return {'status': 'missing', 'reason': 'project not found'}
+    dest = project_dir(ident)
+    plan = read_json(os.path.join(dest, 'plan.json')) or {}
+    compile_report = read_json(os.path.join(dest, 'compile.json')) or {}
+    mark = fingerprint(project, plan) if plan else None
+    cached = read_json(os.path.join(dest, 'render.json')) or {}
+    result = {'status': 'missing', 'fingerprint': mark, 'revision': plan_revision(plan, mark)}
+    if not mark:
+        result['reason'] = 'no Director Plan'
+        return result
+    if not compile_cache_valid(compile_report, plan, mark):
+        result['status'] = 'stale-compile'
+        result['reason'] = 'compiled scenes no longer match the Director Plan'
+        return result
+    if not render_cache_valid(cached, mark):
+        result['status'] = 'stale-render'
+        result['reason'] = 'render report does not prove current MP4 bytes'
+        return result
+    result.update({
+        'status': 'current',
+        'output': cached.get('output'),
+        'outputAbs': cached.get('outputAbs'),
+        'sha256': cached.get('outputSha256'),
+        'bytes': cached.get('outputBytes'),
+        'renderedAt': cached.get('renderedAt'),
+    })
+    return result
 
 
 # ── Project storage and Director API helpers ──────────────────────────────
@@ -1492,7 +1626,7 @@ def validate_project_plan(ident, plan, persist=True):
     return verdict, None
 
 
-def compile_project(ident, plan=None, progress=None, log=None, cancelled=None, timeout=900):
+def compile_project(ident, plan=None, progress=None, log=None, cancelled=None, timeout=900, force=False):
     project = load_project(ident)
     if project is None or not project.get('narration'):
         return None, 'project not found or narration not imported'
@@ -1508,23 +1642,30 @@ def compile_project(ident, plan=None, progress=None, log=None, cancelled=None, t
     mark = fingerprint(project, plan)
     deadline = time.time() + max(30, int(timeout))
     cached = read_json(os.path.join(dest, 'compile.json'), {}) or {}
-    if (cached.get('ok') and cached.get('compileVersion') == COMPILE_VERSION
-            and cached.get('fingerprint') == mark
-            and all(os.path.isfile(os.path.join(COMPOSITIONS, item['compositionId'], 'timings.json'))
-                    for item in cached.get('scenes') or [])):
+    if not force and compile_cache_valid(cached, plan, mark):
         sync = read_json(os.path.join(dest, 'sync.json'), {}) or {}
         if log:
-            log('fingerprint unchanged — reusing the previous compile')
+            log('fingerprint và artifact unchanged — reusing the previous compile')
         if progress:
             progress(100, {'phase': 'done'})
         return {'ok': True, 'cached': True, 'scenes': cached.get('scenes') or [],
-                'sync': sync, 'fingerprint': mark, 'compileVersion': COMPILE_VERSION}, None
-    result = compile_plan(project, plan, progress=progress, log=log, cancelled=cancelled, deadline=deadline)
+                'sync': sync, 'fingerprint': mark, 'revision': cached.get('revision') or plan_revision(plan, mark),
+                'compileVersion': COMPILE_VERSION}, None
+    if log:
+        log(('force rebuild' if force else 'stale compile artifacts') + ' — compiling every scene again')
+    result = compile_plan(project, plan, progress=progress, log=log, cancelled=cancelled,
+                          deadline=deadline, mark=mark)
     if result.get('cancelled') or result.get('timeout'):
         return result, None
     result['fingerprint'] = mark
+    result['revision'] = plan_revision(plan, mark)
     result['plan'] = plan
     result['compiledAt'] = utc_now()
+    # A fresh compile makes any previously rendered MP4 stale, even at the same fingerprint.
+    write_json(os.path.join(dest, 'render.json'),
+               {'ok': False, 'fingerprint': mark, 'renderVersion': RENDER_VERSION,
+                'errors': ['compiled scenes were rebuilt — render again'],
+                'invalidatedAt': utc_now()})
     write_json(os.path.join(dest, 'compile.json'), result)
     if result.get('ok'):
         sync = audio_sync_report(project, plan, result['scenes'])
@@ -1609,7 +1750,7 @@ def _freeze_clip(source, output, source_frame, frames, log_file):
     return False, detail
 
 
-def render_project(ident, plan=None, job_id=None, progress=None, log=None, register=None, cancelled=None):
+def render_project(ident, plan=None, job_id=None, progress=None, log=None, register=None, cancelled=None, force=False):
     """Render each compiled scene, trim it to its planned span, concat, then mux real narration."""
     project = load_project(ident)
     if project is None or not project.get('narration'):
@@ -1617,11 +1758,11 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
     dest = project_dir(ident)
     compile_report = read_json(os.path.join(dest, 'compile.json'), {}) or {}
     plan = plan if isinstance(plan, dict) else read_json(os.path.join(dest, 'plan.json'))
-    if not compile_report.get('ok') or not isinstance(plan, dict):
-        return None, 'compile the plan before rendering'
+    if not isinstance(plan, dict):
+        return None, 'no Director Plan saved — validate and compile first'
     mark = fingerprint(project, plan)
-    if compile_report.get('fingerprint') != mark:
-        return None, 'the plan or narration changed — recompile before rendering'
+    if not compile_cache_valid(compile_report, plan, mark):
+        return None, 'compiled scenes are stale — recompile before rendering'
     sync = read_json(os.path.join(dest, 'sync.json'), {}) or {}
     if sync.get('status') != 'PASS':
         return None, 'audio sync is not PASS — rendering refused'
@@ -1630,7 +1771,7 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
         return None, 'no compiled scenes'
     narration = project['narration']
     video_dur = float(narration['duration'])
-    out_dir = os.path.join(RENDER_DIR, ident)
+    out_dir = os.path.join(RENDER_DIR, ident, mark[:12])
     parts_dir = os.path.join(out_dir, 'parts')
     os.makedirs(parts_dir, exist_ok=True)
     log_file = os.path.join(out_dir, 'render.log')
@@ -1638,15 +1779,15 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
         handle.write(f'M4 Director render · {ident} · {utc_now()}\nfingerprint {mark}\n')
     report_path = os.path.join(dest, 'render.json')
     cached = read_json(report_path, {}) or {}
-    if (cached.get('ok') and cached.get('fingerprint') == mark
-            and cached.get('renderVersion') == RENDER_VERSION
-            and os.path.isfile(cached.get('outputAbs') or '')):
+    if not force and render_cache_valid(cached, mark):
         if log:
-            log('fingerprint unchanged — reusing the previous render')
+            log('render fingerprint + MP4 SHA-256 unchanged — reusing the previous render')
         if progress:
             progress(100, {'phase': 'done'})
         return {'ok': True, 'cached': True, 'output': cached['output'],
                 'verify': cached.get('verify'), 'fingerprint': mark,
+                'outputSha256': cached.get('outputSha256'), 'outputBytes': cached.get('outputBytes'),
+                'revision': cached.get('revision'),
                 'renderVersion': RENDER_VERSION}, None
     env = os.environ.copy()
     env.update({'HF_BAT': os.path.join(GOC, 'env-v2.bat'), 'HF_ROOT': GOC,
@@ -1660,7 +1801,7 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
         frames = int(round(span * 30))
         part = os.path.join(parts_dir, f'{index + 1:02d}_{composition}.mp4')
         raw = os.path.join(parts_dir, f'{index + 1:02d}_{composition}_raw.mp4')
-        if not os.path.isfile(part):
+        if force or not os.path.isfile(part):
             scene_rel = os.path.relpath(os.path.join(COMPOSITIONS, composition), GOC).replace('\\', '/')
             raw_rel = os.path.relpath(raw, GOC).replace('\\', '/')
             scene_env = dict(env)
@@ -1769,7 +1910,8 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
         progress(88, {'phase': 'mux'})
     if log:
         log('ghép audio thật và kiểm tra MP4…')
-    output_rel = f'evidence/m4-director-story.mp4' if ident == 'm4-story' else f'v2/output/{ident}-director.mp4'
+    output_rel = ('evidence/m4-director-story.mp4' if ident == 'm4-story'
+                  else render_output_rel(ident, mark))
     output = os.path.join(GOC, output_rel)
     os.makedirs(os.path.dirname(output), exist_ok=True)
     final_audio = os.path.join(dest, 'audio', 'final.mp3')
@@ -1790,6 +1932,8 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
         probed_frames = int(video.get('nb_frames') or 0)
     except (TypeError, ValueError):
         probed_frames = 0
+    output_sha = sha256_file(output)
+    output_bytes = os.path.getsize(output)
     verify = {'ok': bool(video and audio and abs(measured - video_dur) <= FRAME + 0.01
                          and timeline['status'] == 'PASS' and probed_frames == timeline['videoFrames']),
               'duration': round(measured, 6), 'expected': video_dur,
@@ -1797,9 +1941,14 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
               'fps': video.get('r_frame_rate'), 'width': video.get('width'), 'height': video.get('height'),
               'videoCodec': video.get('codec_name'), 'audioCodec': audio.get('codec_name'),
               'sampleRate': audio.get('sample_rate'), 'channels': audio.get('channels'),
-              'bytes': os.path.getsize(output), 'path': output_rel, 'audioSha256': sha256_file(final_audio)}
+              'sha256': output_sha, 'bytes': output_bytes, 'path': output_rel,
+              'audioSha256': sha256_file(final_audio)}
     result = {'ok': verify['ok'], 'output': output_rel, 'outputAbs': output, 'verify': verify,
               'timeline': timeline, 'fingerprint': mark, 'renderVersion': RENDER_VERSION,
+              'compileFingerprint': compile_report.get('fingerprint'),
+              'compileVersion': compile_report.get('compileVersion'),
+              'outputSha256': output_sha, 'outputBytes': output_bytes, 'outputRevision': mark,
+              'revision': plan_revision(plan, mark),
               'scenes': [{'id': s['id'], 'part': os.path.relpath(p, GOC).replace('\\', '/')}
                          for s, p in zip(scenes, parts)],
               'log': os.path.relpath(log_file, GOC).replace('\\', '/'), 'renderedAt': utc_now()}

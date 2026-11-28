@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "scene": "m4_m5_p877be90ae19_s1",
+  "output": "v2/scenes/m4_m5_p877be90ae19_s1",
+  "duration": 9.9,
+  "timelineDuration": 9.9,
+  "durationSource": "timings.json / composition data-duration",
+  "rawTimelineDuration": null,
+  "captionLayout": {
+    "enabled": true,
+    "leftPercent": 50,
+    "widthPercent": 88,
+    "topPercent": 73,
+    "bottomPercent": null,
+    "fontSize": 54,
+    "color": "#f5f8fa",
+    "outline": true,
+    "background": true,
+    "align": "center",
+    "maxChars": 24,
+    "maxLines": 2,
+    "padding": 12,
+    "cameraFill": 0.58,
+    "cameraCenterY": 0.38,
+    "safeMargins": {
+      "top": 96,
+      "right": 48,
+      "bottom": 180,
+      "left": 48
+    },
+    "orientation": "vertical"
+  },
+  "problems": [],
+  "warnings": [],
+  "storyWarnings": [],
+  "snapshots": [],
+  "info": {
+    "orientation": "vertical",
+    "aspectRatio": "9:16",
+    "backgroundImage": "../data/backgrounds/living-room.svg",
+    "characters": 2,
+    "turns": 4,
+    "problems": 0
+  },
+  "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_p877be90ae19_s1\\index.html\n  2 characters Â· 4 script entries Â· 0 voice lines Â· 2 voice-over cues Â· 9.9 s\n  voice-over seg_0: at 0.00 s (3.73 s)\n  voice-over seg_1: at 4.42 s (2.54 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_p877be90ae19_s1\\index.html      # timings, warnings and a contact sheet\n",
+  "indexSha256": "53da3c852d77fc0774dd0bf33b59f309a8c8df0397c1563accb2afc6e968697c"
+}

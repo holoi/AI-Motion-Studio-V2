@@ -10,9 +10,9 @@
       "sourceStart": 0.0,
       "sourceEnd": 3.735,
       "compiledStart": 0.0,
-      "compiledEnd": 3.73,
+      "compiledEnd": 3.735,
       "deltaStart": 0.0,
-      "deltaEnd": -0.005,
+      "deltaEnd": 0.0,
       "framesStart": 0,
       "framesEnd": 0,
       "sourceFrameStart": 0,
@@ -26,9 +26,9 @@
       "sourceStart": 4.415,
       "sourceEnd": 6.954,
       "compiledStart": 4.415,
-      "compiledEnd": 6.955,
+      "compiledEnd": 6.954,
       "deltaStart": 0.0,
-      "deltaEnd": 0.001,
+      "deltaEnd": 0.0,
       "framesStart": 0,
       "framesEnd": 0,
       "sourceFrameStart": 132,
@@ -42,9 +42,9 @@
       "sourceStart": 7.634,
       "sourceEnd": 10.742,
       "compiledStart": 7.634,
-      "compiledEnd": 10.744,
+      "compiledEnd": 10.742,
       "deltaStart": 0.0,
-      "deltaEnd": 0.002,
+      "deltaEnd": 0.0,
       "framesStart": 0,
       "framesEnd": 0,
       "sourceFrameStart": 229,
@@ -58,9 +58,9 @@
       "sourceStart": 11.422,
       "sourceEnd": 16.367,
       "compiledStart": 11.422,
-      "compiledEnd": 16.372,
+      "compiledEnd": 16.368,
       "deltaStart": 0.0,
-      "deltaEnd": 0.005,
+      "deltaEnd": 0.001,
       "framesStart": 0,
       "framesEnd": 0,
       "sourceFrameStart": 343,
@@ -74,9 +74,9 @@
       "sourceStart": 17.047,
       "sourceEnd": 20.921,
       "compiledStart": 17.047,
-      "compiledEnd": 20.917,
+      "compiledEnd": 20.921,
       "deltaStart": 0.0,
-      "deltaEnd": -0.004,
+      "deltaEnd": 0.0,
       "framesStart": 0,
       "framesEnd": 0,
       "sourceFrameStart": 511,
@@ -106,9 +106,9 @@
       "sourceStart": 24.021,
       "sourceEnd": 28.803,
       "compiledStart": 24.021,
-      "compiledEnd": 28.801,
+      "compiledEnd": 28.803,
       "deltaStart": 0.0,
-      "deltaEnd": -0.002,
+      "deltaEnd": -0.0,
       "framesStart": 0,
       "framesEnd": 0,
       "sourceFrameStart": 721,
@@ -122,9 +122,9 @@
       "sourceStart": 29.483,
       "sourceEnd": 36.784,
       "compiledStart": 29.483,
-      "compiledEnd": 36.783,
+      "compiledEnd": 36.784,
       "deltaStart": 0.0,
-      "deltaEnd": -0.001,
+      "deltaEnd": 0.0,
       "framesStart": 0,
       "framesEnd": 0,
       "sourceFrameStart": 884,
@@ -138,9 +138,9 @@
       "sourceStart": 37.364,
       "sourceEnd": 41.377,
       "compiledStart": 37.364,
-      "compiledEnd": 41.374,
+      "compiledEnd": 41.377,
       "deltaStart": 0.0,
-      "deltaEnd": -0.003,
+      "deltaEnd": -0.0,
       "framesStart": 0,
       "framesEnd": 0,
       "sourceFrameStart": 1121,
@@ -154,9 +154,9 @@
       "sourceStart": 42.057,
       "sourceEnd": 45.301,
       "compiledStart": 42.057,
-      "compiledEnd": 45.297,
+      "compiledEnd": 45.301,
       "deltaStart": 0.0,
-      "deltaEnd": -0.004,
+      "deltaEnd": 0.0,
       "framesStart": 0,
       "framesEnd": 0,
       "sourceFrameStart": 1262,
@@ -177,27 +177,27 @@
     {
       "after": "seg_0",
       "declared": 0.68,
-      "compiled": 0.685
+      "compiled": 0.68
     },
     {
       "after": "seg_1",
       "declared": 0.68,
-      "compiled": 0.679
+      "compiled": 0.68
     },
     {
       "after": "seg_2",
       "declared": 0.68,
-      "compiled": 0.678
+      "compiled": 0.68
     },
     {
       "after": "seg_3",
       "declared": 0.68,
-      "compiled": 0.675
+      "compiled": 0.679
     },
     {
       "after": "seg_4",
       "declared": 0.68,
-      "compiled": 0.684
+      "compiled": 0.68
     },
     {
       "after": "seg_5",
@@ -207,17 +207,17 @@
     {
       "after": "seg_6",
       "declared": 0.68,
-      "compiled": 0.682
+      "compiled": 0.68
     },
     {
       "after": "seg_7",
       "declared": 0.58,
-      "compiled": 0.581
+      "compiled": 0.58
     },
     {
       "after": "seg_8",
       "declared": 0.68,
-      "compiled": 0.683
+      "compiled": 0.68
     }
   ]
 }

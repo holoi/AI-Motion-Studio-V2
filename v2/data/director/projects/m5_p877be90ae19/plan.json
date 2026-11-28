@@ -15,7 +15,7 @@
   },
   "fps": 30,
   "captions": true,
-  "name": "Cuộc gọi về cho mẹ",
+  "name": "Cuộc gọi về cho mẹ — Director Plan V2",
   "casting": [
     {
       "instance": "me",
@@ -73,7 +73,22 @@
           "talking": false
         }
       ],
-      "actions": [],
+      "actions": [
+        {
+          "id": "s1_v2_a1",
+          "at": 0,
+          "character": "con_nho",
+          "action": "nod",
+          "duration": 1.4
+        },
+        {
+          "id": "s1_v2_a2",
+          "at": 4.415,
+          "character": "me",
+          "action": "wave",
+          "duration": 2.25
+        }
+      ],
       "expressions": [
         {
           "at": 0,
@@ -95,6 +110,10 @@
       "cameraTracks": [
         {
           "at": 0,
+          "shot": "full"
+        },
+        {
+          "at": 4.415,
           "shot": "full"
         }
       ],
@@ -131,11 +150,18 @@
       ],
       "actions": [
         {
-          "id": "a2_walk",
+          "id": "s2_v2_a1",
           "at": 7.634,
           "character": "con_nho",
           "action": "walk",
           "duration": 2.43
+        },
+        {
+          "id": "s2_v2_a2",
+          "at": 7.634,
+          "character": "me",
+          "action": "wave",
+          "duration": 2.25
         }
       ],
       "expressions": [
@@ -182,13 +208,13 @@
       "dialogueSegments": [
         {
           "segmentId": "seg_3",
-          "character": "dong_nghiep",
+          "character": "con_lon",
           "talking": false
         }
       ],
       "actions": [
         {
-          "id": "a3_walk",
+          "id": "s3_v2_a1",
           "at": 11.422,
           "character": "con_lon",
           "action": "walk",
@@ -198,11 +224,6 @@
       "expressions": [
         {
           "at": 11.422,
-          "character": "con_lon",
-          "expression": "thinking"
-        },
-        {
-          "at": 14.4,
           "character": "con_lon",
           "expression": "tired"
         }
@@ -240,17 +261,20 @@
           "talking": false
         }
       ],
-      "actions": [],
+      "actions": [
+        {
+          "id": "s4_v2_a1",
+          "at": 17.047,
+          "character": "con_lon",
+          "action": "shake",
+          "duration": 1.5
+        }
+      ],
       "expressions": [
         {
           "at": 17.047,
           "character": "con_lon",
           "expression": "tired"
-        },
-        {
-          "at": 19.5,
-          "character": "con_lon",
-          "expression": "worried"
         }
       ],
       "props": [],
@@ -291,20 +315,23 @@
           "talking": false
         }
       ],
-      "actions": [],
+      "actions": [
+        {
+          "id": "s5_v2_a1",
+          "at": 21.601,
+          "character": "me",
+          "action": "nod",
+          "duration": 1.4
+        }
+      ],
       "expressions": [
         {
           "at": 21.601,
           "character": "me",
-          "expression": "sad"
-        },
-        {
-          "at": 24.021,
-          "character": "me",
           "expression": "worried"
         },
         {
-          "at": 27.8,
+          "at": 24.021,
           "character": "me",
           "expression": "happy"
         }
@@ -313,6 +340,10 @@
       "cameraTracks": [
         {
           "at": 21.601,
+          "shot": "chest"
+        },
+        {
+          "at": 24.021,
           "shot": "chest"
         }
       ],
@@ -339,22 +370,20 @@
           "talking": false
         }
       ],
-      "actions": [],
+      "actions": [
+        {
+          "id": "s6_v2_a1",
+          "at": 29.483,
+          "character": "con_lon",
+          "action": "headInHands",
+          "duration": 2.35
+        }
+      ],
       "expressions": [
         {
           "at": 29.483,
           "character": "con_lon",
-          "expression": "tired"
-        },
-        {
-          "at": 32.7,
-          "character": "con_lon",
           "expression": "sad"
-        },
-        {
-          "at": 36,
-          "character": "con_lon",
-          "expression": "thinking"
         }
       ],
       "props": [],
@@ -390,15 +419,18 @@
           "talking": false
         }
       ],
-      "actions": [],
+      "actions": [
+        {
+          "id": "s7_v2_a1",
+          "at": 37.364,
+          "character": "con_lon",
+          "action": "nod",
+          "duration": 1.4
+        }
+      ],
       "expressions": [
         {
           "at": 37.364,
-          "character": "con_lon",
-          "expression": "thinking"
-        },
-        {
-          "at": 40.5,
           "character": "con_lon",
           "expression": "happy"
         }
@@ -433,7 +465,15 @@
           "talking": false
         }
       ],
-      "actions": [],
+      "actions": [
+        {
+          "id": "s8_v2_a1",
+          "at": 42.057,
+          "character": "me",
+          "action": "wave",
+          "duration": 2.25
+        }
+      ],
       "expressions": [
         {
           "at": 42.057,

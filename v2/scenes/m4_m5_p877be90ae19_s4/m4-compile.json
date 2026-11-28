@@ -1,0 +1,88 @@
+{
+  "projectId": "m5_p877be90ae19",
+  "scene": {
+    "id": "s4",
+    "start": 17.047,
+    "end": 21.601,
+    "background": "street",
+    "seed": 74,
+    "characters": [
+      {
+        "instance": "con_lon",
+        "assetId": "young_man",
+        "x": 540,
+        "height": 760,
+        "holds": {
+          "R": "phone"
+        }
+      }
+    ],
+    "dialogueSegments": [
+      {
+        "segmentId": "seg_4",
+        "character": "con_lon",
+        "talking": false
+      }
+    ],
+    "actions": [
+      {
+        "id": "s4_v2_a1",
+        "at": 17.047,
+        "character": "con_lon",
+        "action": "shake",
+        "duration": 1.5
+      }
+    ],
+    "expressions": [
+      {
+        "at": 17.047,
+        "character": "con_lon",
+        "expression": "tired"
+      }
+    ],
+    "props": [],
+    "cameraTracks": [
+      {
+        "at": 17.047,
+        "shot": "chest"
+      }
+    ],
+    "transitions": []
+  },
+  "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+  "compileVersion": "m4-compile/4",
+  "waits": {
+    "w0": 0.808
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "duration": 6.8,
+      "lines": [
+        {
+          "start": 0,
+          "end": 3.874,
+          "text": "Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận."
+        }
+      ],
+      "adjusted": []
+    }
+  ],
+  "slots": [
+    [
+      "event",
+      "action:s4_v2_a1"
+    ],
+    [
+      "event",
+      "expression:0.0"
+    ],
+    [
+      "wait",
+      "w0"
+    ]
+  ],
+  "sceneJsonSha256": "9eb7b1afabba0a7b57f4937848583512ac677c70dffd814f86311c07c855f685",
+  "compositionSha256": "9cd778fcf055cdf91164612886d110b252c431fbc8642dfb73d76a74838f5caf",
+  "compiledAt": "2026-11-28T12:26:29+00:00"
+}

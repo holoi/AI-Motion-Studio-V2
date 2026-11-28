@@ -1,0 +1,413 @@
+{
+  "schemaVersion": "m5-1-director-hotfix/1",
+  "status": "TECHNICAL_PASS",
+  "visualReviewStatus": "PENDING_USER",
+  "userAcceptanceStatus": "PENDING_USER",
+  "scope": {
+    "includes": [
+      "Director revision/cache/download hotfix",
+      "Director Studio metadata layout",
+      "approval classification policy",
+      "forced compile/render of the saved V2 plan",
+      "real runtime timings",
+      "baseline-vs-V2 contact sheet"
+    ],
+    "excludes": [
+      "Milestone 6",
+      "new Director JSON",
+      "narration/voice regeneration",
+      "Character Runtime rewrite",
+      "Rig Engine change",
+      "SVG redesign",
+      "GSAP/HyperFrames replacement",
+      "new TTS",
+      "Voice Engine internals",
+      "TaoGiongDoc edit",
+      "validator loosening",
+      "assistant visual/user approval",
+      "push"
+    ]
+  },
+  "sourceOfTruth": {
+    "plan": "v2/data/director/projects/m5_p877be90ae19/plan.json",
+    "planName": "Cuộc gọi về cho mẹ — Director Plan V2",
+    "contextRevision": "1:b562bc7ec87e16bf",
+    "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+    "duration": 45.98,
+    "scenes": 8,
+    "actions": 10
+  },
+  "baseline": {
+    "bytes": 6456446,
+    "exists": true,
+    "sha256": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74"
+  },
+  "compile": {
+    "seconds": 48.021,
+    "version": "m4-compile/4",
+    "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+    "ok": true,
+    "scenes": 8,
+    "actionSlots": [
+      {
+        "scene": "s1",
+        "actionId": "s1_v2_a1"
+      },
+      {
+        "scene": "s1",
+        "actionId": "s1_v2_a2"
+      },
+      {
+        "scene": "s2",
+        "actionId": "s2_v2_a1"
+      },
+      {
+        "scene": "s2",
+        "actionId": "s2_v2_a2"
+      },
+      {
+        "scene": "s3",
+        "actionId": "s3_v2_a1"
+      },
+      {
+        "scene": "s4",
+        "actionId": "s4_v2_a1"
+      },
+      {
+        "scene": "s5",
+        "actionId": "s5_v2_a1"
+      },
+      {
+        "scene": "s6",
+        "actionId": "s6_v2_a1"
+      },
+      {
+        "scene": "s7",
+        "actionId": "s7_v2_a1"
+      },
+      {
+        "scene": "s8",
+        "actionId": "s8_v2_a1"
+      }
+    ],
+    "syncStatus": "PASS",
+    "evidence": [
+      "evidence/m5-1-director-hotfix/compile-run.json",
+      "evidence/m5-1-director-hotfix/compile.json",
+      "evidence/m5-1-director-hotfix/sync.json"
+    ]
+  },
+  "render": {
+    "seconds": 286.137,
+    "version": "m4-render/3",
+    "output": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+    "sha256": "f0101e1a16597b73a0e4c0b4cec615a302c789c085e8ec97a150eed29ee1d092",
+    "bytes": 6612390,
+    "outputRevision": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+    "compileFingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+    "verify": {
+      "audioCodec": "aac",
+      "audioSha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5",
+      "bytes": 6612390,
+      "channels": 1,
+      "duration": 45.998047,
+      "expected": 45.98,
+      "fps": "30/1",
+      "height": 1920,
+      "ok": true,
+      "path": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+      "sampleRate": "44100",
+      "sha256": "f0101e1a16597b73a0e4c0b4cec615a302c789c085e8ec97a150eed29ee1d092",
+      "videoCodec": "h264",
+      "videoDuration": "45.998047",
+      "videoFrames": 1380,
+      "width": 1080
+    },
+    "timelineStatus": "PASS",
+    "distinctFromBaseline": true,
+    "status": {
+      "bytes": 6612390,
+      "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+      "output": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+      "outputAbs": "D:\\AI-Motion-Studio-V2\\v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+      "renderedAt": "2026-11-28T12:31:35+00:00",
+      "revision": {
+        "contextRevision": "1:b562bc7ec87e16bf",
+        "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+        "name": "Cuộc gọi về cho mẹ — Director Plan V2",
+        "short": "eb55b86afd10"
+      },
+      "sha256": "f0101e1a16597b73a0e4c0b4cec615a302c789c085e8ec97a150eed29ee1d092",
+      "status": "current"
+    },
+    "evidence": [
+      "evidence/m5-1-director-hotfix/render-run.json",
+      "evidence/m5-1-director-hotfix/render.json",
+      "evidence/m5-1-director-hotfix/render-evidence.json"
+    ]
+  },
+  "runtimeTimings": {
+    "ok": true,
+    "taskCount": 10,
+    "measuredCount": 10,
+    "failureCount": 0,
+    "runtime": "0.81.0",
+    "gsap": "3.15.1",
+    "durationSource": "GSAP timeline returned by runtime/index.js sequence(): timeline.duration()",
+    "actions": [
+      {
+        "id": "s1_v2_a1",
+        "action": "nod",
+        "plannedAt": 0,
+        "plannedDurationSeconds": 1.4,
+        "runtimeDurationSeconds": 1.4,
+        "runtimeEndOffsetSeconds": 1.4,
+        "plannedRuntimeStartSeconds": 0.0,
+        "plannedRuntimeEndSeconds": 1.4
+      },
+      {
+        "id": "s1_v2_a2",
+        "action": "wave",
+        "plannedAt": 4.415,
+        "plannedDurationSeconds": 2.25,
+        "runtimeDurationSeconds": 2.25,
+        "runtimeEndOffsetSeconds": 2.25,
+        "plannedRuntimeStartSeconds": 4.415,
+        "plannedRuntimeEndSeconds": 6.665
+      },
+      {
+        "id": "s2_v2_a1",
+        "action": "walk",
+        "plannedAt": 7.634,
+        "plannedDurationSeconds": 2.43,
+        "runtimeDurationSeconds": 2.43,
+        "runtimeEndOffsetSeconds": 2.43,
+        "plannedRuntimeStartSeconds": 7.634,
+        "plannedRuntimeEndSeconds": 10.064
+      },
+      {
+        "id": "s2_v2_a2",
+        "action": "wave",
+        "plannedAt": 7.634,
+        "plannedDurationSeconds": 2.25,
+        "runtimeDurationSeconds": 2.25,
+        "runtimeEndOffsetSeconds": 2.25,
+        "plannedRuntimeStartSeconds": 7.634,
+        "plannedRuntimeEndSeconds": 9.884
+      },
+      {
+        "id": "s3_v2_a1",
+        "action": "walk",
+        "plannedAt": 11.422,
+        "plannedDurationSeconds": 2.43,
+        "runtimeDurationSeconds": 2.43,
+        "runtimeEndOffsetSeconds": 2.43,
+        "plannedRuntimeStartSeconds": 11.422,
+        "plannedRuntimeEndSeconds": 13.852
+      },
+      {
+        "id": "s4_v2_a1",
+        "action": "shake",
+        "plannedAt": 17.047,
+        "plannedDurationSeconds": 1.5,
+        "runtimeDurationSeconds": 1.5,
+        "runtimeEndOffsetSeconds": 1.5,
+        "plannedRuntimeStartSeconds": 17.047,
+        "plannedRuntimeEndSeconds": 18.547
+      },
+      {
+        "id": "s5_v2_a1",
+        "action": "nod",
+        "plannedAt": 21.601,
+        "plannedDurationSeconds": 1.4,
+        "runtimeDurationSeconds": 1.4,
+        "runtimeEndOffsetSeconds": 1.4,
+        "plannedRuntimeStartSeconds": 21.601,
+        "plannedRuntimeEndSeconds": 23.001
+      },
+      {
+        "id": "s6_v2_a1",
+        "action": "headInHands",
+        "plannedAt": 29.483,
+        "plannedDurationSeconds": 2.35,
+        "runtimeDurationSeconds": 2.35,
+        "runtimeEndOffsetSeconds": 2.35,
+        "plannedRuntimeStartSeconds": 29.483,
+        "plannedRuntimeEndSeconds": 31.833
+      },
+      {
+        "id": "s7_v2_a1",
+        "action": "nod",
+        "plannedAt": 37.364,
+        "plannedDurationSeconds": 1.4,
+        "runtimeDurationSeconds": 1.4,
+        "runtimeEndOffsetSeconds": 1.4,
+        "plannedRuntimeStartSeconds": 37.364,
+        "plannedRuntimeEndSeconds": 38.764
+      },
+      {
+        "id": "s8_v2_a1",
+        "action": "wave",
+        "plannedAt": 42.057,
+        "plannedDurationSeconds": 2.25,
+        "runtimeDurationSeconds": 2.25,
+        "runtimeEndOffsetSeconds": 2.25,
+        "plannedRuntimeStartSeconds": 42.057,
+        "plannedRuntimeEndSeconds": 44.307
+      }
+    ],
+    "evidence": [
+      "evidence/m5-1-director-hotfix/v2-timing-plan.json",
+      "evidence/m5-1-director-hotfix/v2-timing-browser-report.json",
+      "evidence/m5-1-director-hotfix/v2-action-timings.json"
+    ]
+  },
+  "visualComparison": {
+    "sheet": "evidence/m5-1-director-hotfix/director-v2-contact-sheet.png",
+    "size": {
+      "width": 1896,
+      "height": 790
+    },
+    "baseline": {
+      "path": "v2/output/m5_p877be90ae19-director.mp4",
+      "sha256": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74",
+      "bytes": 6456446,
+      "duration": 45.998047,
+      "frames": "1380"
+    },
+    "current": {
+      "path": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+      "sha256": "f0101e1a16597b73a0e4c0b4cec615a302c789c085e8ec97a150eed29ee1d092",
+      "bytes": 6612390,
+      "duration": 45.998047,
+      "frames": "1380"
+    },
+    "samples": [
+      {
+        "timestamp": 0.5,
+        "meanAbsoluteRgbDifference": 1.487,
+        "changedPixelRatio": 0.028
+      },
+      {
+        "timestamp": 4.8,
+        "meanAbsoluteRgbDifference": 2.429,
+        "changedPixelRatio": 0.041
+      },
+      {
+        "timestamp": 8.0,
+        "meanAbsoluteRgbDifference": 2.078,
+        "changedPixelRatio": 0.0327
+      },
+      {
+        "timestamp": 12.0,
+        "meanAbsoluteRgbDifference": 0.873,
+        "changedPixelRatio": 0.0201
+      },
+      {
+        "timestamp": 18.0,
+        "meanAbsoluteRgbDifference": 6.219,
+        "changedPixelRatio": 0.1223
+      },
+      {
+        "timestamp": 22.5,
+        "meanAbsoluteRgbDifference": 7.256,
+        "changedPixelRatio": 0.1593
+      },
+      {
+        "timestamp": 30.5,
+        "meanAbsoluteRgbDifference": 11.831,
+        "changedPixelRatio": 0.1908
+      },
+      {
+        "timestamp": 38.0,
+        "meanAbsoluteRgbDifference": 10.786,
+        "changedPixelRatio": 0.1586
+      },
+      {
+        "timestamp": 42.6,
+        "meanAbsoluteRgbDifference": 4.229,
+        "changedPixelRatio": 0.0723
+      },
+      {
+        "timestamp": 45.598,
+        "meanAbsoluteRgbDifference": 6.995,
+        "changedPixelRatio": 0.1173
+      }
+    ],
+    "evidence": [
+      "evidence/m5-1-director-hotfix/contact-sheet.json",
+      "evidence/m5-1-director-hotfix/director-v2-contact-sheet.png"
+    ],
+    "note": "Frame comparison only; visual approval remains user-owned."
+  },
+  "approvalPolicy": {
+    "registry": "v2/data/director/visual-approvals.json",
+    "counts": {
+      "unsupported": 0,
+      "catalog-only": 0,
+      "runtime-verified": 86,
+      "visual-pending": 157,
+      "visual-approved": 0
+    },
+    "explicitVisualApprovalRecords": 0,
+    "evidence": "evidence/m5-action-catalog.json"
+  },
+  "ui": {
+    "ok": true,
+    "apiChecks": {
+      "currentOutputListed": true,
+      "legacyLabeledStale": true,
+      "legacyNotMarkedCurrent": true,
+      "renderOutputMatchesEvidence": true,
+      "renderRevisionShortMatches": true,
+      "renderStatusCurrent": true
+    },
+    "directorChecks": {
+      "cardsMaxWidth": true,
+      "chipsFitHost": true,
+      "noHorizontalOverflow": true,
+      "readyRenderStatusCurrent": true,
+      "readyRevisionMatches": true,
+      "showsCompileOk": true,
+      "showsRenderCurrent": true
+    },
+    "renderChecks": {
+      "noHorizontalOverflow": true,
+      "showsCurrentMp4Link": true,
+      "showsRenderReady": true
+    },
+    "screenshots": [
+      "evidence/m5-1-director-hotfix/director-hotfix.png",
+      "evidence/m5-1-director-hotfix/render-hotfix.png"
+    ],
+    "evidence": "evidence/m5-1-director-hotfix/ui-qa.json"
+  },
+  "checks": {
+    "planIsSavedSourceOfTruth": true,
+    "planHasEightScenes": true,
+    "planHasTenActions": true,
+    "fingerprintStable": true,
+    "forcedCompileOk": true,
+    "compileVersionBumped": true,
+    "compiledActionSlotsTen": true,
+    "audioSyncPass": true,
+    "forcedRenderOk": true,
+    "renderVersionBumped": true,
+    "verifyOk": true,
+    "currentStatus": true,
+    "outputDistinctFromBaseline": true,
+    "bytesAndHashMatch": true,
+    "framesMatch": true,
+    "durationMatchesNarration": true,
+    "tenRuntimeTimingsMeasured": true,
+    "contactSheetBuilt": true,
+    "noFalseVisualApproval": true,
+    "uiHotfixPass": true
+  },
+  "excludedEvidence": [
+    "docs/M5_1_PRODUCTION_ANIMATION_QUALITY_REPORT.md (stale handoff result)",
+    "docs/qa/m5-1-animation-quality.json (stale handoff result)",
+    "v2/data/director/projects/m5_p877be90ae19/context.m5-1-production-animation-quality.json (stale handoff context)",
+    "v2/output/m5_p877be90ae19-director.mp4 (baseline only, not current render proof)"
+  ]
+}

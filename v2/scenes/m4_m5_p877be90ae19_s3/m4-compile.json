@@ -1,0 +1,91 @@
+{
+  "projectId": "m5_p877be90ae19",
+  "scene": {
+    "id": "s3",
+    "start": 11.422,
+    "end": 17.047,
+    "background": "street",
+    "seed": 73,
+    "characters": [
+      {
+        "instance": "con_lon",
+        "assetId": "young_man",
+        "x": 350,
+        "height": 760
+      },
+      {
+        "instance": "dong_nghiep",
+        "assetId": "young_woman",
+        "x": 770,
+        "height": 720
+      }
+    ],
+    "dialogueSegments": [
+      {
+        "segmentId": "seg_3",
+        "character": "con_lon",
+        "talking": false
+      }
+    ],
+    "actions": [
+      {
+        "id": "s3_v2_a1",
+        "at": 11.422,
+        "character": "con_lon",
+        "action": "walk",
+        "duration": 2.43
+      }
+    ],
+    "expressions": [
+      {
+        "at": 11.422,
+        "character": "con_lon",
+        "expression": "tired"
+      }
+    ],
+    "props": [],
+    "cameraTracks": [
+      {
+        "at": 11.422,
+        "shot": "wide"
+      }
+    ],
+    "transitions": []
+  },
+  "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+  "compileVersion": "m4-compile/4",
+  "waits": {
+    "w0": 1.02
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "duration": 7.8,
+      "lines": [
+        {
+          "start": 0,
+          "end": 4.946,
+          "text": "Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình."
+        }
+      ],
+      "adjusted": []
+    }
+  ],
+  "slots": [
+    [
+      "event",
+      "action:s3_v2_a1"
+    ],
+    [
+      "event",
+      "expression:0.0"
+    ],
+    [
+      "wait",
+      "w0"
+    ]
+  ],
+  "sceneJsonSha256": "d2853fc323a048acdd817802545d31f0052c3f482c2fe6dfa8067be2913180d4",
+  "compositionSha256": "9a8209da50aab6e1666d8b9f5bc32a2babb1ab8fac1d53b290eb65c4330b841d",
+  "compiledAt": "2026-11-28T12:26:24+00:00"
+}

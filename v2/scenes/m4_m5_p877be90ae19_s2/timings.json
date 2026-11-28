@@ -1,0 +1,83 @@
+{
+ "duration": 4.6,
+ "lines": [
+  {
+   "id": "seg_2",
+   "start": 0,
+   "end": 3.108,
+   "text": "Mỗi chiều, mẹ đứng trước cửa chờ ta trở về.",
+   "character": "me"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "seg_2",
+   "start": 0,
+   "end": 3.108,
+   "text": "Mỗi chiều, mẹ đứng trước cửa chờ ta trở về.",
+   "character": "me"
+  }
+ ],
+ "captionLines": [
+  {
+   "start": 0,
+   "end": 0.7580487804878049,
+   "text": "Mỗi chiều,",
+   "character": "me"
+  },
+  {
+   "start": 0.7580487804878049,
+   "end": 2.046731707317073,
+   "text": "mẹ đứng trước cửa",
+   "character": "me"
+  },
+  {
+   "start": 2.046731707317073,
+   "end": 3.108,
+   "text": "chờ ta trở về.",
+   "character": "me"
+  }
+ ],
+ "actionSteps": [
+  {
+   "who": "con_nho",
+   "name": "walk",
+   "start": 0,
+   "end": 2.43,
+   "duration": 2.43,
+   "speech": 0
+  },
+  {
+   "who": "me",
+   "name": "wave",
+   "start": 0,
+   "end": 2.25,
+   "duration": 2.25,
+   "speech": 0
+  },
+  {
+   "who": "me",
+   "name": "express",
+   "start": 2.25,
+   "end": 3.87,
+   "duration": 1.62,
+   "speech": 0
+  },
+  {
+   "who": "con_nho",
+   "name": "express",
+   "start": 2.43,
+   "end": 4.050000000000001,
+   "duration": 1.62,
+   "speech": 0
+  },
+  {
+   "who": "me",
+   "name": "idle",
+   "start": 4.05,
+   "end": 4.05,
+   "duration": 0,
+   "speech": 0
+  }
+ ]
+}

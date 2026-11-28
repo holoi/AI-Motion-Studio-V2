@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "bytes": 6456446,
+    "exists": true,
+    "sha256": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74"
+  },
+  "baselineAfter": {
+    "bytes": 6456446,
+    "exists": true,
+    "sha256": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74"
+  },
+  "compileSeconds": 48.021,
+  "current": {
+    "bytes": 6612390,
+    "distinctFromBaseline": true,
+    "exists": true,
+    "path": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+    "sha256": "f0101e1a16597b73a0e4c0b4cec615a302c789c085e8ec97a150eed29ee1d092",
+    "status": {
+      "bytes": 6612390,
+      "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+      "output": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+      "outputAbs": "D:\\AI-Motion-Studio-V2\\v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+      "renderedAt": "2026-11-28T12:31:35+00:00",
+      "revision": {
+        "contextRevision": "1:b562bc7ec87e16bf",
+        "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+        "name": "Cuộc gọi về cho mẹ — Director Plan V2",
+        "short": "eb55b86afd10"
+      },
+      "sha256": "f0101e1a16597b73a0e4c0b4cec615a302c789c085e8ec97a150eed29ee1d092",
+      "status": "current"
+    }
+  },
+  "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+  "planName": "Cuộc gọi về cho mẹ — Director Plan V2",
+  "renderSeconds": 286.137
+}

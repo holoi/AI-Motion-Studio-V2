@@ -1,0 +1,115 @@
+{
+ "duration": 7.9,
+ "lines": [
+  {
+   "id": "seg_5",
+   "start": 0,
+   "end": 1.84,
+   "text": "Nhưng mẹ chưa bao giờ trách.",
+   "character": "me"
+  },
+  {
+   "id": "seg_6",
+   "start": 2.42,
+   "end": 7.202,
+   "text": "Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức.",
+   "character": "me"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "seg_5",
+   "start": 0,
+   "end": 1.84,
+   "text": "Nhưng mẹ chưa bao giờ trách.",
+   "character": "me"
+  },
+  {
+   "id": "seg_6",
+   "start": 2.42,
+   "end": 7.202,
+   "text": "Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức.",
+   "character": "me"
+  }
+ ],
+ "captionLines": [
+  {
+   "start": 0,
+   "end": 0.885925925925926,
+   "text": "Nhưng mẹ chưa",
+   "character": "me"
+  },
+  {
+   "start": 0.885925925925926,
+   "end": 1.8400000000000003,
+   "text": "bao giờ trách.",
+   "character": "me"
+  },
+  {
+   "start": 2.42,
+   "end": 3.5619701492537312,
+   "text": "Mẹ chỉ nhẹ nhàng",
+   "character": "me"
+  },
+  {
+   "start": 3.5619701492537312,
+   "end": 4.275701492537314,
+   "text": "nhắc rằng,",
+   "character": "me"
+  },
+  {
+   "start": 4.275701492537314,
+   "end": 5.63179104477612,
+   "text": "nhớ ăn uống đầy đủ,",
+   "character": "me"
+  },
+  {
+   "start": 5.63179104477612,
+   "end": 7.202000000000001,
+   "text": "đừng làm việc quá sức.",
+   "character": "me"
+  }
+ ],
+ "actionSteps": [
+  {
+   "who": "me",
+   "name": "nod",
+   "start": 0,
+   "end": 1.4,
+   "duration": 1.4,
+   "speech": 0
+  },
+  {
+   "who": "me",
+   "name": "express",
+   "start": 1.4,
+   "end": 3.02,
+   "duration": 1.62,
+   "speech": 0
+  },
+  {
+   "who": "me",
+   "name": "idle",
+   "start": 3.02,
+   "end": 4.04,
+   "duration": 1.02,
+   "speech": 0
+  },
+  {
+   "who": "me",
+   "name": "express",
+   "start": 4.04,
+   "end": 5.66,
+   "duration": 1.62,
+   "speech": 0
+  },
+  {
+   "who": "me",
+   "name": "idle",
+   "start": 5.66,
+   "end": 7.304,
+   "duration": 1.644,
+   "speech": 0
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+  "actions": [
+    {
+      "action": "nod",
+      "characterId": "boy",
+      "characterRole": "con_nho",
+      "failure": null,
+      "id": "s1_v2_a1",
+      "methodFound": true,
+      "plannedAt": 0,
+      "plannedDurationSeconds": 1.4,
+      "plannedRuntimeEndSeconds": 1.4,
+      "plannedRuntimeStartSeconds": 0.0,
+      "runtimeDurationSeconds": 1.4,
+      "runtimeEndOffsetSeconds": 1.4,
+      "runtimeHintUsed": false,
+      "runtimeStartOffsetSeconds": 0.0,
+      "sceneId": "s1",
+      "timelineSteps": [
+        {
+          "duration": 1.4,
+          "name": "nod",
+          "start": 0
+        }
+      ]
+    },
+    {
+      "action": "wave",
+      "characterId": "mother",
+      "characterRole": "me",
+      "failure": null,
+      "id": "s1_v2_a2",
+      "methodFound": true,
+      "plannedAt": 4.415,
+      "plannedDurationSeconds": 2.25,
+      "plannedRuntimeEndSeconds": 6.665,
+      "plannedRuntimeStartSeconds": 4.415,
+      "runtimeDurationSeconds": 2.25,
+      "runtimeEndOffsetSeconds": 2.25,
+      "runtimeHintUsed": false,
+      "runtimeStartOffsetSeconds": 0.0,
+      "sceneId": "s1",
+      "timelineSteps": [
+        {
+          "duration": 2.25,
+          "name": "wave",
+          "start": 0
+        }
+      ]
+    },
+    {
+      "action": "walk",
+      "characterId": "boy",
+      "characterRole": "con_nho",
+      "failure": null,
+      "id": "s2_v2_a1",
+      "methodFound": true,
+      "plannedAt": 7.634,
+      "plannedDurationSeconds": 2.43,
+      "plannedRuntimeEndSeconds": 10.064,
+      "plannedRuntimeStartSeconds": 7.634,
+      "runtimeDurationSeconds": 2.43,
+      "runtimeEndOffsetSeconds": 2.43,
+      "runtimeHintUsed": false,
+      "runtimeStartOffsetSeconds": 0.0,
+      "sceneId": "s2",
+      "timelineSteps": [
+        {
+          "duration": 2.43,
+          "name": "walk",
+          "start": 0
+        }
+      ]
+    },
+    {
+      "action": "wave",
+      "characterId": "mother",
+      "characterRole": "me",
+      "failure": null,
+      "id": "s2_v2_a2",
+      "methodFound": true,
+      "plannedAt": 7.634,
+      "plannedDurationSeconds": 2.25,
+      "plannedRuntimeEndSeconds": 9.884,
+      "plannedRuntimeStartSeconds": 7.634,
+      "runtimeDurationSeconds": 2.25,
+      "runtimeEndOffsetSeconds": 2.25,
+      "runtimeHintUsed": false,
+      "runtimeStartOffsetSeconds": 0.0,
+      "sceneId": "s2",
+      "timelineSteps": [
+        {
+          "duration": 2.25,
+          "name": "wave",
+          "start": 0
+        }
+      ]
+    },
+    {
+      "action": "walk",
+      "characterId": "young_man",
+      "characterRole": "con_lon",
+      "failure": null,
+      "id": "s3_v2_a1",
+      "methodFound": true,
+      "plannedAt": 11.422,
+      "plannedDurationSeconds": 2.43,
+      "plannedRuntimeEndSeconds": 13.852,
+      "plannedRuntimeStartSeconds": 11.422,
+      "runtimeDurationSeconds": 2.43,
+      "runtimeEndOffsetSeconds": 2.43,
+      "runtimeHintUsed": false,
+      "runtimeStartOffsetSeconds": 0.0,
+      "sceneId": "s3",
+      "timelineSteps": [
+        {
+          "duration": 2.43,
+          "name": "walk",
+          "start": 0
+        }
+      ]
+    },
+    {
+      "action": "shake",
+      "characterId": "young_man",
+      "characterRole": "con_lon",
+      "failure": null,
+      "id": "s4_v2_a1",
+      "methodFound": true,
+      "plannedAt": 17.047,
+      "plannedDurationSeconds": 1.5,
+      "plannedRuntimeEndSeconds": 18.547,
+      "plannedRuntimeStartSeconds": 17.047,
+      "runtimeDurationSeconds": 1.5,
+      "runtimeEndOffsetSeconds": 1.5,
+      "runtimeHintUsed": false,
+      "runtimeStartOffsetSeconds": 0.0,
+      "sceneId": "s4",
+      "timelineSteps": [
+        {
+          "duration": 1.5,
+          "name": "shake",
+          "start": 0
+        }
+      ]
+    },
+    {
+      "action": "nod",
+      "characterId": "mother",
+      "characterRole": "me",
+      "failure": null,
+      "id": "s5_v2_a1",
+      "methodFound": true,
+      "plannedAt": 21.601,
+      "plannedDurationSeconds": 1.4,
+      "plannedRuntimeEndSeconds": 23.001,
+      "plannedRuntimeStartSeconds": 21.601,
+      "runtimeDurationSeconds": 1.4,
+      "runtimeEndOffsetSeconds": 1.4,
+      "runtimeHintUsed": false,
+      "runtimeStartOffsetSeconds": 0.0,
+      "sceneId": "s5",
+      "timelineSteps": [
+        {
+          "duration": 1.4,
+          "name": "nod",
+          "start": 0
+        }
+      ]
+    },
+    {
+      "action": "headInHands",
+      "characterId": "young_man",
+      "characterRole": "con_lon",
+      "failure": null,
+      "id": "s6_v2_a1",
+      "methodFound": true,
+      "plannedAt": 29.483,
+      "plannedDurationSeconds": 2.35,
+      "plannedRuntimeEndSeconds": 31.833,
+      "plannedRuntimeStartSeconds": 29.483,
+      "runtimeDurationSeconds": 2.35,
+      "runtimeEndOffsetSeconds": 2.35,
+      "runtimeHintUsed": false,
+      "runtimeStartOffsetSeconds": 0.0,
+      "sceneId": "s6",
+      "timelineSteps": [
+        {
+          "duration": 2.35,
+          "name": "headInHands",
+          "start": 0
+        }
+      ]
+    },
+    {
+      "action": "nod",
+      "characterId": "young_man",
+      "characterRole": "con_lon",
+      "failure": null,
+      "id": "s7_v2_a1",
+      "methodFound": true,
+      "plannedAt": 37.364,
+      "plannedDurationSeconds": 1.4,
+      "plannedRuntimeEndSeconds": 38.764,
+      "plannedRuntimeStartSeconds": 37.364,
+      "runtimeDurationSeconds": 1.4,
+      "runtimeEndOffsetSeconds": 1.4,
+      "runtimeHintUsed": false,
+      "runtimeStartOffsetSeconds": 0.0,
+      "sceneId": "s7",
+      "timelineSteps": [
+        {
+          "duration": 1.4,
+          "name": "nod",
+          "start": 0
+        }
+      ]
+    },
+    {
+      "action": "wave",
+      "characterId": "mother",
+      "characterRole": "me",
+      "failure": null,
+      "id": "s8_v2_a1",
+      "methodFound": true,
+      "plannedAt": 42.057,
+      "plannedDurationSeconds": 2.25,
+      "plannedRuntimeEndSeconds": 44.307,
+      "plannedRuntimeStartSeconds": 42.057,
+      "runtimeDurationSeconds": 2.25,
+      "runtimeEndOffsetSeconds": 2.25,
+      "runtimeHintUsed": false,
+      "runtimeStartOffsetSeconds": 0.0,
+      "sceneId": "s8",
+      "timelineSteps": [
+        {
+          "duration": 2.25,
+          "name": "wave",
+          "start": 0
+        }
+      ]
+    }
+  ],
+  "failureCount": 0,
+  "measuredCount": 10,
+  "ok": true,
+  "schemaVersion": "m5-1-director-v2-timings/1",
+  "source": {
+    "browserPage": "/tools/m5_action_review.html",
+    "contextRevision": "1:b562bc7ec87e16bf",
+    "defaultDurationUsed": false,
+    "durationSource": "GSAP timeline returned by runtime/index.js sequence(): timeline.duration()",
+    "gsapVersion": "3.15.1",
+    "plan": "v2/data/director/projects/m5_p877be90ae19/plan.json",
+    "planName": "Cuộc gọi về cho mẹ — Director Plan V2",
+    "runtimeModule": "0.81.0"
+  },
+  "taskCount": 10
+}

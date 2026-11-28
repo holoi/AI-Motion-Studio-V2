@@ -7,7 +7,7 @@
     "catalog-only": "The label/library record exists only in a catalog/QA layer, not as a runtime action name (steps may still work).",
     "runtime-verified": "A method, public list entry or COMBO definition for the action was found in the runtime sources. Definition-level only - not a visual acceptance.",
     "visual-pending": "A review record exists but is pending, or the Director layer says the action is not visually accepted. Never granted automatically.",
-    "visual-approved": "Only an explicit visual approval record can set this. This tool never infers it from runtime or catalog data."
+    "visual-approved": "Only a validated record in v2/data/director/visual-approvals.json can set this. Runtime, catalog, QA and policy text never do."
   },
   "counts": {
     "catalogPeopleRows": 157,
@@ -149,8 +149,8 @@
       "key": "v2_director",
       "path": "tools/v2_director.py",
       "present": true,
-      "bytes": 85804,
-      "sha256": "12648744195fa8e7c1cadae836120e214cb51f4928a086ab30209f1e3a144557"
+      "bytes": 107248,
+      "sha256": "d18a8743a8eb42aa92a9e466b24700f44cb64839ab53c588f741c19823906eb0"
     },
     {
       "key": "v2_scene_data",
@@ -165,9 +165,16 @@
       "present": true,
       "bytes": 95420,
       "sha256": "246e9d58b2c49ebfde584c66d112961c211b5572f40167b8c96e2895abd12ca5"
+    },
+    {
+      "key": "visual_approvals",
+      "path": "v2/data/director/visual-approvals.json",
+      "present": true,
+      "bytes": 227,
+      "sha256": "66640ab3f8971229815c108503a437854f3da714eefd99c13058b85a843b7df9"
     }
   ],
-  "sourceManifestDigest": "1ddd1bb2f5512a4868518d3c6a4859e84474c0be12d5e4b42e016bdd93f322d4",
+  "sourceManifestDigest": "fd63e70a8e265f6231f90b11c5db2532ae91a534a088cf2973017568dcdf1222",
   "runtimeSnapshot": {
     "version": "0.81.0",
     "personGroups": {

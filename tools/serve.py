@@ -239,7 +239,7 @@ def director_tool():
     return v2_director
 
 
-def director_render_worker(job_id, ident):
+def director_render_worker(job_id, ident, force=False):
     job = job_of(job_id) or {'id': job_id}
     log_file = os.path.join(V2_JOBS, job_id + '.log')
     os.makedirs(V2_JOBS, exist_ok=True)
@@ -278,7 +278,8 @@ def director_render_worker(job_id, ident):
 
     try:
         result, error = director_tool().render_project(ident, progress=progress, log=log,
-                                                        register=register, cancelled=cancelled)
+                                                        register=register, cancelled=cancelled,
+                                                        force=force)
         live = job_of(job_id) or job
         if error == 'cancelled':
             live['status'] = 'cancelled'
@@ -288,6 +289,9 @@ def director_render_worker(job_id, ident):
             live['status'], live['progress'] = 'done', 100
             live['output'] = result.get('output')
             live['verify'] = result.get('verify')
+            for key in ('fingerprint', 'revision', 'outputSha256', 'outputBytes', 'compileFingerprint'):
+                if key in result:
+                    live[key] = result[key]
         else:
             live['status'] = 'error'
             live['error'] = '; '.join((result or {}).get('errors', ['render failed']))[:800]
@@ -305,7 +309,7 @@ def director_render_worker(job_id, ident):
         write_job(live)
 
 
-def director_compile_worker(job_id, ident, plan):
+def director_compile_worker(job_id, ident, plan, force=False):
     """Async Compile job: persisted phase, scene count, log tail and safe cancel."""
     job = job_of(job_id) or {'id': job_id}
     log_file = os.path.join(V2_JOBS, job_id + '.log')
@@ -340,7 +344,8 @@ def director_compile_worker(job_id, ident, plan):
 
     try:
         result, error = director_tool().compile_project(
-            ident, plan, progress=progress, log=log, cancelled=cancelled, timeout=COMPILE_TIMEOUT)
+            ident, plan, progress=progress, log=log, cancelled=cancelled,
+            timeout=COMPILE_TIMEOUT, force=force)
         live = job_of(job_id) or job
         result = result or {}
         if cancelled() or result.get('cancelled'):
@@ -352,7 +357,7 @@ def director_compile_worker(job_id, ident, plan):
         elif result.get('ok'):
             live['status'], live['progress'] = 'done', 100
             live['phase'] = 'done'
-            live['result'] = {'ok': True, 'cached': bool(result.get('cached')),
+            live['result'] = {'ok': True, 'cached': bool(result.get('cached')), 'force': bool(force),
                               'sceneCount': len(result.get('scenes') or []),
                               'duration': result.get('duration'),
                               'fingerprint': result.get('fingerprint'),
@@ -412,6 +417,15 @@ def director_project_detail(ident):
         detail['instructions'] = open(path, encoding='utf-8').read()
     detail['files'] = sorted(os.path.relpath(os.path.join(root, name), GOC).replace(os.sep, '/')
                              for root, _, names in os.walk(base) for name in names)
+    detail['renderStatus'] = tool.render_output_status(ident)
+    # The raw render report stays auditable, but only a byte-validated report
+    # may drive the UI's green "rendered" state.
+    status = detail['renderStatus']
+    if isinstance(detail.get('render'), dict) and status.get('status') != 'current':
+        detail['render'] = dict(detail['render'])
+        detail['render']['ok'] = False
+        detail['render']['status'] = status.get('status')
+        detail['render']['statusReason'] = status.get('reason')
     return detail
 
 
@@ -841,7 +855,7 @@ class H(http.server.SimpleHTTPRequestHandler):
                 base = m5_projects.project_dir(pid)
                 items, seen = [], set()
 
-                def add(target, source, url, label=None):
+                def add(target, source, url, label=None, status=None):
                     target = os.path.realpath(target)
                     if target in seen or os.path.islink(target) or not os.path.isfile(target):
                         return
@@ -849,9 +863,12 @@ class H(http.server.SimpleHTTPRequestHandler):
                     if size == 0:
                         return
                     seen.add(target)
-                    items.append({'path': os.path.relpath(target, GOC).replace(os.sep, '/'),
-                                  'bytes': size, 'url': url, 'source': source,
-                                  'label': label or os.path.basename(target)})
+                    item = {'path': os.path.relpath(target, GOC).replace(os.sep, '/'),
+                            'bytes': size, 'url': url, 'source': source,
+                            'label': label or os.path.basename(target)}
+                    if status:
+                        item['renderStatus'] = status
+                    items.append(item)
 
                 for folder in ('render', 'output'):
                     root = os.path.join(base, folder)
@@ -862,8 +879,21 @@ class H(http.server.SimpleHTTPRequestHandler):
                             rel = os.path.relpath(target, base).replace(os.sep, '/')
                             add(target, 'Project', '/v2/projects/' + pid + '/' + rel)
                 legacy = 'm5_' + pid
-                add(os.path.join(V2_OUTPUT, legacy + '-director.mp4'), 'Director Render',
-                    '/v2/output/' + legacy + '-director.mp4', 'Video đã render')
+                render_status = director_tool().render_output_status(legacy)
+                current = render_status.get('status') == 'current' and render_status.get('output')
+                if current:
+                    current_rel = str(current)
+                    add(os.path.join(GOC, current_rel), 'Director Render',
+                        '/' + current_rel.replace('\\', '/'),
+                        'Video đã render · revision ' + str((render_status.get('revision') or {}).get('short') or '—'),
+                        'current')
+                # The fixed legacy filename is retained for comparison only.  It
+                # must never be presented as the render of the current plan.
+                add(os.path.join(V2_OUTPUT, legacy + '-director.mp4'),
+                    'Baseline (stale)' if not current else 'Baseline (reference)',
+                    '/v2/output/' + legacy + '-director.mp4',
+                    'Stale baseline MP4 · không phải plan hiện tại' if not current
+                    else 'Stale baseline MP4 · chỉ để so sánh', 'stale-baseline')
                 for name in ('render.json', 'render.log'):
                     target = os.path.join(m5_projects.DIRECTOR_PROJECTS, legacy, name)
                     add(target, 'Director Report',
@@ -979,6 +1009,12 @@ class H(http.server.SimpleHTTPRequestHandler):
             if error:
                 return self._tra(400, {'error': error})
             return self._tra(200, result)
+        m = re.fullmatch(r'/api/v2/director/project/([a-z][a-z0-9_-]{0,47})/render-status', path)
+        if m:
+            ident = m.group(1)
+            if not ident.startswith('m5_'):
+                ident = 'm5_' + ident
+            return self._tra(200, director_tool().render_output_status(ident))
         m = re.fullmatch(r'/api/v2/director/project/([a-z][a-z0-9_-]{0,47})', path)
         if m:
             detail = director_project_detail(m.group(1))
@@ -1336,6 +1372,7 @@ class H(http.server.SimpleHTTPRequestHandler):
                 return self._tra(400, {'error': 'JSON body required'})
             if not isinstance(payload, dict):
                 return self._tra(400, {'error': 'Director Plan phải là đối tượng JSON'})
+            force = payload.get('force') is True
             with LOCK:
                 active = compile_jobs_for(ident, active_only=True)
                 if active:
@@ -1343,11 +1380,12 @@ class H(http.server.SimpleHTTPRequestHandler):
                                            'job': active[0].get('id')})
                 job_id = 'mc' + __import__('secrets').token_hex(6)
                 job = {'id': job_id, 'kind': 'compile', 'status': 'queued', 'scene': ident,
-                       'progress': 0, 'phase': 'queued', 'scenesDone': 0,
+                       'progress': 0, 'phase': 'queued', 'scenesDone': 0, 'force': force,
                        'totalScenes': len(payload.get('scenes') or []), 'logTail': [],
                        'cancelRequested': False, 'startedAt': time.time()}
                 write_job(job, True)
-            threading.Thread(target=director_compile_worker, args=(job_id, ident, payload), daemon=True).start()
+            threading.Thread(target=director_compile_worker,
+                             args=(job_id, ident, payload, force), daemon=True).start()
             return self._tra(202, {'status': 'accepted', 'job': job_id})
         m = re.fullmatch(r'/api/v2/director/compile/([a-z0-9]{1,24})/cancel', path)
         if m:
@@ -1376,16 +1414,18 @@ class H(http.server.SimpleHTTPRequestHandler):
                 if error:
                     return self._tra(400, {'error': error})
                 return self._tra(200 if verdict['ok'] else 422, verdict)
+            force = payload.get('force') is True if isinstance(payload, dict) else False
             if action == 'compile':
-                result, error = director_tool().compile_project(ident, payload or None)
+                result, error = director_tool().compile_project(ident, payload or None, force=force)
                 if error:
                     return self._tra(400, {'error': error})
                 return self._tra(200 if result.get('ok') else 422, result)
             job_id = 'm4' + __import__('secrets').token_hex(6)
             job = {'id': job_id, 'scene': ident, 'status': 'queued', 'progress': 0,
-                   'cancelRequested': False, 'logTail': []}
+                   'force': force, 'cancelRequested': False, 'logTail': []}
             write_job(job)
-            threading.Thread(target=director_render_worker, args=(job_id, ident), daemon=True).start()
+            threading.Thread(target=director_render_worker,
+                             args=(job_id, ident, force), daemon=True).start()
             return self._tra(202, {'status': 'accepted', 'job': job_id})
         m = re.fullmatch(r'/api/v2/director/render/([a-z0-9]{1,24})/cancel', path)
         if m:

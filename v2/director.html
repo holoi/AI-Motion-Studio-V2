@@ -8,9 +8,10 @@
 <link rel="stylesheet" href="m5.css">
 <style>
   /* Page-local layout only; colours come from the shared dark theme. */
-  .plan-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 12px; }
-  .preview-card { padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--panel-2); font-size: 12px; }
+  .plan-summary { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin-top: 10px; max-width: 100%; }
+  .plan-summary .tag { flex: 0 1 auto; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 260px)); justify-content: start; gap: 10px; margin-top: 12px; max-width: 100%; }
+  .preview-card { min-width: 0; max-width: 100%; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--panel-2); font-size: 12px; overflow-wrap: anywhere; }
   details.tech { margin-top: 14px; }
   details.tech summary { cursor: pointer; color: var(--muted); font-size: 12px; }
 </style>
@@ -121,7 +122,7 @@ const TRACKS = ['Narration', 'Dialogue', 'Character', 'Action', 'Expression', 'P
 const state = {
   pid: '', name: '', project: null, narrationDoc: null, narration: null,
   flags: {}, duration: 0, segments: [], gate: null, context: null,
-  fileName: '', plan: null, validation: null, compile: null, detail: null, loading: false,
+  fileName: '', plan: null, validation: null, compile: null, detail: null, renderStatus: null, loading: false,
   compileBusy: false, compileJobId: '', compileJob: null, compilePoll: 0, compileClock: 0,
 };
 window.__directorState = state;
@@ -132,6 +133,8 @@ function ready(extra = {}) {
     narrationReady: !!(state.gate && state.gate.ready), duration: state.duration,
     tracks: TRACKS.length, hasPlan: !!state.plan, validationOk: !!(state.validation && state.validation.ok),
     compiled: !!(state.compile && state.compile.ok),
+    planRevision: (state.detail && state.detail.renderStatus && state.detail.renderStatus.revision) || null,
+    renderStatus: (state.detail && state.detail.renderStatus && state.detail.renderStatus.status) || 'unknown',
     compileJob: state.compileJob ? state.compileJob.status : null,
     compileProgress: state.compileJob ? Number(state.compileJob.progress || 0) : null,
     compileScene: state.compileJob ? (state.compileJob.currentScene || null) : null,
@@ -237,8 +240,12 @@ function renderVerdict(verdict) {
 
 function renderCompile() {
   const result = state.compile;
-  if (!result || !result.ok) {
-    $('compileInfo').textContent = result ? 'Compile chưa đạt; xem lỗi validate ở trên.' : 'Chưa compile.';
+  const stale = !!(state.renderStatus && state.renderStatus.status === 'stale-compile');
+  if (!result || !result.ok || stale) {
+    const text = stale
+      ? 'COMPILE STALE · artifacts không còn khớp Director Plan V2; hãy compile lại.'
+      : result ? 'Compile chưa đạt; xem lỗi validate ở trên.' : 'Chưa compile.';
+    $('compileInfo').textContent = text;
     $('sceneLinks').hidden = true;
     return;
   }
@@ -272,15 +279,29 @@ function renderPlanSummary() {
   const plan = state.plan;
   const scenes = Array.isArray(plan.scenes) ? plan.scenes : [];
   const segmentCount = scenes.reduce((sum, scene) => sum + ((scene && scene.dialogueSegments || []).length), 0);
+  const actionCount = scenes.reduce((sum, scene) => sum + ((scene && scene.actions || []).length), 0);
+  const rs = state.renderStatus || {};
+  const revision = rs.revision || {};
+  const fingerprint = String(plan.fingerprint || revision.fingerprint || rs.fingerprint || '—');
+  const renderValue = rs.status === 'current'
+    ? 'CURRENT · ' + String(revision.short || fingerprint.slice(0, 12))
+    : String(rs.status || 'unknown').toUpperCase();
   const parts = [
-    ['Tệp', state.fileName || 'tệp JSON đã chọn'],
-    ['schemaVersion', String(plan.schemaVersion || '—')],
-    ['Scenes', String(scenes.length)],
-    ['Dialogue', String(segmentCount)],
-    ['Tổng thời lượng plan', clock(plan.totalDuration)],
-    ['Audio tham chiếu', clock((plan.narrationRef || {}).duration)],
+    ['Tệp', state.fileName || 'tệp JSON đã chọn', ''],
+    ['Plan', String(plan.name || state.name || '—'), String(plan.name || '')],
+    ['schemaVersion', String(plan.schemaVersion || '—'), ''],
+    ['Scenes', String(scenes.length), ''],
+    ['Actions', String(actionCount), ''],
+    ['Dialogue', String(segmentCount), ''],
+    ['Tổng thời lượng plan', clock(plan.totalDuration), ''],
+    ['Audio tham chiếu', clock((plan.narrationRef || {}).duration), ''],
+    ['contextRevision', String(plan.contextRevision || '—'), ''],
+    ['Fingerprint', fingerprint.slice(0, 16), fingerprint],
+    ['Compile', rs.status === 'stale-compile' ? 'STALE' : state.compile && state.compile.ok ? 'OK' : 'CHƯA', ''],
+    ['Render', renderValue, String(rs.statusReason || rs.reason || '')],
   ];
-  host.innerHTML = parts.map(([label, value]) => `<span class="tag">${esc(label)} · ${esc(value)}</span>`).join('');
+  host.innerHTML = parts.map(([label, value, title]) =>
+    `<span class="tag"${title ? ` title="${esc(title)}"` : ''}>${esc(label)} · ${esc(value)}</span>`).join('');
 }
 
 function renderTech() {
@@ -442,6 +463,7 @@ async function loadDirectorDetail() {
   try { state.detail = await api('/director/project/m5_' + encodeURIComponent(state.pid)); }
   catch { state.detail = null; return; }
   const detail = state.detail;
+  state.renderStatus = detail.renderStatus || null;
   if (detail.context && !state.context) state.context = { contextFile: detail.context && detail.contextFile };
   // Restore the previously validated plan so Retry and active-job resume stay usable.
   if (detail.plan && !state.plan) { state.plan = detail.plan; state.fileName = state.fileName || 'plan.json'; }
@@ -451,7 +473,7 @@ async function loadDirectorDetail() {
 
 async function load(pid, force = false) {
   if (!pid) {
-    state.pid = ''; state.name = ''; state.project = null; state.gate = null;
+    state.pid = ''; state.name = ''; state.project = null; state.gate = null; state.renderStatus = null;
     setActions(true);
     $('gateInfo').textContent = 'Chưa có dự án. Hãy tạo dự án ở trang Dự án.';
     $('narrationInfo').textContent = 'Chưa có dự án.';
@@ -464,7 +486,7 @@ async function load(pid, force = false) {
   if (state.pid === pid && !force && state.loading) return ready();
   state.loading = true;
   state.pid = pid;
-  state.plan = null; state.validation = null; state.compile = null; state.context = null; state.fileName = '';
+  state.plan = null; state.validation = null; state.compile = null; state.context = null; state.renderStatus = null; state.fileName = '';
   note('Đang tải trạng thái dự án…');
   try {
     const [project, narrationDoc] = await Promise.all([

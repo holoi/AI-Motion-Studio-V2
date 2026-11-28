@@ -1,0 +1,272 @@
+{
+  "meta": {
+    "actionCount": 10,
+    "contextRevision": "1:b562bc7ec87e16bf",
+    "defaultDurationUsed": false,
+    "durationSource": "GSAP timeline returned by runtime sequence()",
+    "planName": "Cuộc gọi về cho mẹ — Director Plan V2",
+    "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+  },
+  "tasks": [
+    {
+      "action": "nod",
+      "characterId": "boy",
+      "characterRole": "con_nho",
+      "configPath": null,
+      "id": "s1_v2_a1",
+      "label": "Director Plan V2 · s1",
+      "libraryHintSeconds": 1.4,
+      "method": "nod",
+      "plannedAt": 0,
+      "requirements": {
+        "at": 0,
+        "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+        "plannedDuration": 1.4,
+        "scene": "s1",
+        "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+      },
+      "sceneEnd": 7.634,
+      "sceneId": "s1",
+      "sceneStart": 0,
+      "setup": {},
+      "steps": [
+        "nod"
+      ],
+      "variant": "director-plan-v2"
+    },
+    {
+      "action": "wave",
+      "characterId": "mother",
+      "characterRole": "me",
+      "configPath": "/configs/mother.json",
+      "id": "s1_v2_a2",
+      "label": "Director Plan V2 · s1",
+      "libraryHintSeconds": 2.25,
+      "method": "wave",
+      "plannedAt": 4.415,
+      "requirements": {
+        "at": 4.415,
+        "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+        "plannedDuration": 2.25,
+        "scene": "s1",
+        "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+      },
+      "sceneEnd": 7.634,
+      "sceneId": "s1",
+      "sceneStart": 0,
+      "setup": {},
+      "steps": [
+        "wave"
+      ],
+      "variant": "director-plan-v2"
+    },
+    {
+      "action": "walk",
+      "characterId": "boy",
+      "characterRole": "con_nho",
+      "configPath": null,
+      "id": "s2_v2_a1",
+      "label": "Director Plan V2 · s2",
+      "libraryHintSeconds": 2.43,
+      "method": "walk",
+      "plannedAt": 7.634,
+      "requirements": {
+        "at": 7.634,
+        "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+        "plannedDuration": 2.43,
+        "scene": "s2",
+        "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+      },
+      "sceneEnd": 11.422,
+      "sceneId": "s2",
+      "sceneStart": 7.634,
+      "setup": {},
+      "steps": [
+        "walk"
+      ],
+      "variant": "director-plan-v2"
+    },
+    {
+      "action": "wave",
+      "characterId": "mother",
+      "characterRole": "me",
+      "configPath": "/configs/mother.json",
+      "id": "s2_v2_a2",
+      "label": "Director Plan V2 · s2",
+      "libraryHintSeconds": 2.25,
+      "method": "wave",
+      "plannedAt": 7.634,
+      "requirements": {
+        "at": 7.634,
+        "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+        "plannedDuration": 2.25,
+        "scene": "s2",
+        "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+      },
+      "sceneEnd": 11.422,
+      "sceneId": "s2",
+      "sceneStart": 7.634,
+      "setup": {},
+      "steps": [
+        "wave"
+      ],
+      "variant": "director-plan-v2"
+    },
+    {
+      "action": "walk",
+      "characterId": "young_man",
+      "characterRole": "con_lon",
+      "configPath": "/configs/young_man.json",
+      "id": "s3_v2_a1",
+      "label": "Director Plan V2 · s3",
+      "libraryHintSeconds": 2.43,
+      "method": "walk",
+      "plannedAt": 11.422,
+      "requirements": {
+        "at": 11.422,
+        "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+        "plannedDuration": 2.43,
+        "scene": "s3",
+        "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+      },
+      "sceneEnd": 17.047,
+      "sceneId": "s3",
+      "sceneStart": 11.422,
+      "setup": {},
+      "steps": [
+        "walk"
+      ],
+      "variant": "director-plan-v2"
+    },
+    {
+      "action": "shake",
+      "characterId": "young_man",
+      "characterRole": "con_lon",
+      "configPath": "/configs/young_man.json",
+      "id": "s4_v2_a1",
+      "label": "Director Plan V2 · s4",
+      "libraryHintSeconds": 1.5,
+      "method": "shake",
+      "plannedAt": 17.047,
+      "requirements": {
+        "at": 17.047,
+        "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+        "plannedDuration": 1.5,
+        "scene": "s4",
+        "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+      },
+      "sceneEnd": 21.601,
+      "sceneId": "s4",
+      "sceneStart": 17.047,
+      "setup": {},
+      "steps": [
+        "shake"
+      ],
+      "variant": "director-plan-v2"
+    },
+    {
+      "action": "nod",
+      "characterId": "mother",
+      "characterRole": "me",
+      "configPath": "/configs/mother.json",
+      "id": "s5_v2_a1",
+      "label": "Director Plan V2 · s5",
+      "libraryHintSeconds": 1.4,
+      "method": "nod",
+      "plannedAt": 21.601,
+      "requirements": {
+        "at": 21.601,
+        "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+        "plannedDuration": 1.4,
+        "scene": "s5",
+        "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+      },
+      "sceneEnd": 29.483,
+      "sceneId": "s5",
+      "sceneStart": 21.601,
+      "setup": {},
+      "steps": [
+        "nod"
+      ],
+      "variant": "director-plan-v2"
+    },
+    {
+      "action": "headInHands",
+      "characterId": "young_man",
+      "characterRole": "con_lon",
+      "configPath": "/configs/young_man.json",
+      "id": "s6_v2_a1",
+      "label": "Director Plan V2 · s6",
+      "libraryHintSeconds": 2.35,
+      "method": "headInHands",
+      "plannedAt": 29.483,
+      "requirements": {
+        "at": 29.483,
+        "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+        "plannedDuration": 2.35,
+        "scene": "s6",
+        "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+      },
+      "sceneEnd": 37.364,
+      "sceneId": "s6",
+      "sceneStart": 29.483,
+      "setup": {},
+      "steps": [
+        "headInHands"
+      ],
+      "variant": "director-plan-v2"
+    },
+    {
+      "action": "nod",
+      "characterId": "young_man",
+      "characterRole": "con_lon",
+      "configPath": "/configs/young_man.json",
+      "id": "s7_v2_a1",
+      "label": "Director Plan V2 · s7",
+      "libraryHintSeconds": 1.4,
+      "method": "nod",
+      "plannedAt": 37.364,
+      "requirements": {
+        "at": 37.364,
+        "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+        "plannedDuration": 1.4,
+        "scene": "s7",
+        "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+      },
+      "sceneEnd": 42.057,
+      "sceneId": "s7",
+      "sceneStart": 37.364,
+      "setup": {},
+      "steps": [
+        "nod"
+      ],
+      "variant": "director-plan-v2"
+    },
+    {
+      "action": "wave",
+      "characterId": "mother",
+      "characterRole": "me",
+      "configPath": "/configs/mother.json",
+      "id": "s8_v2_a1",
+      "label": "Director Plan V2 · s8",
+      "libraryHintSeconds": 2.25,
+      "method": "wave",
+      "plannedAt": 42.057,
+      "requirements": {
+        "at": 42.057,
+        "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+        "plannedDuration": 2.25,
+        "scene": "s8",
+        "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+      },
+      "sceneEnd": 45.98,
+      "sceneId": "s8",
+      "sceneStart": 42.057,
+      "setup": {},
+      "steps": [
+        "wave"
+      ],
+      "variant": "director-plan-v2"
+    }
+  ]
+}

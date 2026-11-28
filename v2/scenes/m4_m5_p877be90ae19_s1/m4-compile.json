@@ -1,0 +1,141 @@
+{
+  "projectId": "m5_p877be90ae19",
+  "scene": {
+    "id": "s1",
+    "start": 0,
+    "end": 7.634,
+    "background": "living-room",
+    "seed": 71,
+    "characters": [
+      {
+        "instance": "me",
+        "assetId": "mother",
+        "x": 360,
+        "height": 760,
+        "faces": "con_nho"
+      },
+      {
+        "instance": "con_nho",
+        "assetId": "boy",
+        "x": 720,
+        "height": 590,
+        "faces": "me"
+      }
+    ],
+    "dialogueSegments": [
+      {
+        "segmentId": "seg_0",
+        "character": "con_nho",
+        "talking": false
+      },
+      {
+        "segmentId": "seg_1",
+        "character": "me",
+        "talking": false
+      }
+    ],
+    "actions": [
+      {
+        "id": "s1_v2_a1",
+        "at": 0,
+        "character": "con_nho",
+        "action": "nod",
+        "duration": 1.4
+      },
+      {
+        "id": "s1_v2_a2",
+        "at": 4.415,
+        "character": "me",
+        "action": "wave",
+        "duration": 2.25
+      }
+    ],
+    "expressions": [
+      {
+        "at": 0,
+        "character": "me",
+        "expression": "happy"
+      },
+      {
+        "at": 0,
+        "character": "con_nho",
+        "expression": "happy"
+      },
+      {
+        "at": 4.415,
+        "character": "con_nho",
+        "expression": "sleepy"
+      }
+    ],
+    "props": [],
+    "cameraTracks": [
+      {
+        "at": 0,
+        "shot": "full"
+      },
+      {
+        "at": 4.415,
+        "shot": "full"
+      }
+    ],
+    "transitions": []
+  },
+  "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+  "compileVersion": "m4-compile/4",
+  "waits": {
+    "w0": 3.015,
+    "w1": 0.0
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "duration": 9.9,
+      "lines": [
+        {
+          "start": 0,
+          "end": 3.735,
+          "text": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó."
+        },
+        {
+          "start": 4.415,
+          "end": 6.954,
+          "text": "Mỗi sáng, mẹ gọi ta thức dậy."
+        }
+      ],
+      "adjusted": []
+    }
+  ],
+  "slots": [
+    [
+      "event",
+      "action:s1_v2_a1"
+    ],
+    [
+      "event",
+      "expression:0.0"
+    ],
+    [
+      "event",
+      "expression:0.0"
+    ],
+    [
+      "wait",
+      "w0"
+    ],
+    [
+      "event",
+      "action:s1_v2_a2"
+    ],
+    [
+      "event",
+      "expression:4.415"
+    ],
+    [
+      "wait",
+      "w1"
+    ]
+  ],
+  "sceneJsonSha256": "1bae6737427c8daaae6e156562aef5f0a26587ee4b2ef08c22dd68d423d7b5b5",
+  "compositionSha256": "a4e1bf30cf8aacfb383a2cc1a767c0f41a10b87455c334b05747f12fdd82edfc",
+  "compiledAt": "2026-11-28T12:26:12+00:00"
+}

@@ -1,0 +1,73 @@
+{
+ "duration": 5.7,
+ "lines": [
+  {
+   "id": "seg_3",
+   "start": 0,
+   "end": 4.946,
+   "text": "Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình.",
+   "character": "con_lon"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "seg_3",
+   "start": 0,
+   "end": 4.946,
+   "text": "Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình.",
+   "character": "con_lon"
+  }
+ ],
+ "captionLines": [
+  {
+   "start": 0,
+   "end": 0.9056056338028169,
+   "text": "Rồi một ngày,",
+   "character": "con_lon"
+  },
+  {
+   "start": 0.9056056338028169,
+   "end": 1.671887323943662,
+   "text": "ta lớn lên,",
+   "character": "con_lon"
+  },
+  {
+   "start": 1.671887323943662,
+   "end": 3.343774647887324,
+   "text": "rời xa quê nhà và mải mê",
+   "character": "con_lon"
+  },
+  {
+   "start": 3.343774647887324,
+   "end": 4.946,
+   "text": "với công việc của mình.",
+   "character": "con_lon"
+  }
+ ],
+ "actionSteps": [
+  {
+   "who": "con_lon",
+   "name": "walk",
+   "start": 0,
+   "end": 2.43,
+   "duration": 2.43,
+   "speech": 0
+  },
+  {
+   "who": "con_lon",
+   "name": "express",
+   "start": 2.43,
+   "end": 4.050000000000001,
+   "duration": 1.62,
+   "speech": 0
+  },
+  {
+   "who": "con_lon",
+   "name": "idle",
+   "start": 4.05,
+   "end": 5.07,
+   "duration": 1.02,
+   "speech": 0
+  }
+ ]
+}

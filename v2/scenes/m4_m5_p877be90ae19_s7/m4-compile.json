@@ -1,0 +1,88 @@
+{
+  "projectId": "m5_p877be90ae19",
+  "scene": {
+    "id": "s7",
+    "start": 37.364,
+    "end": 42.057,
+    "background": "living-room",
+    "seed": 77,
+    "characters": [
+      {
+        "instance": "con_lon",
+        "assetId": "young_man",
+        "x": 540,
+        "height": 760,
+        "holds": {
+          "R": "phone"
+        }
+      }
+    ],
+    "dialogueSegments": [
+      {
+        "segmentId": "seg_8",
+        "character": "con_lon",
+        "talking": false
+      }
+    ],
+    "actions": [
+      {
+        "id": "s7_v2_a1",
+        "at": 37.364,
+        "character": "con_lon",
+        "action": "nod",
+        "duration": 1.4
+      }
+    ],
+    "expressions": [
+      {
+        "at": 37.364,
+        "character": "con_lon",
+        "expression": "happy"
+      }
+    ],
+    "props": [],
+    "cameraTracks": [
+      {
+        "at": 37.364,
+        "shot": "chest"
+      }
+    ],
+    "transitions": []
+  },
+  "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+  "compileVersion": "m4-compile/4",
+  "waits": {
+    "w0": 1.086
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "duration": 6.9,
+      "lines": [
+        {
+          "start": 0,
+          "end": 4.013,
+          "text": "Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi."
+        }
+      ],
+      "adjusted": []
+    }
+  ],
+  "slots": [
+    [
+      "event",
+      "action:s7_v2_a1"
+    ],
+    [
+      "event",
+      "expression:0.0"
+    ],
+    [
+      "wait",
+      "w0"
+    ]
+  ],
+  "sceneJsonSha256": "43536f73682d291bcabaeb8a528e422e6f23052d4874de482327f7dada3a6aa2",
+  "compositionSha256": "cc1b0761d3a7f7b55bfe6a8e9c0246a0dd72429cc3b9b3f2038149483a8f1afd",
+  "compiledAt": "2026-11-28T12:26:44+00:00"
+}

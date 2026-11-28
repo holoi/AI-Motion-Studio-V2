@@ -2,7 +2,26 @@
   "verdict": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "scenes[0].actions[0]: 'nod' is catalog-only, not production-ready",
+      "scenes[0].actions[0]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[0].actions[1]: 'wave' is catalog-only, not production-ready",
+      "scenes[0].actions[1]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[1].actions[0]: M5.1 runtime measured 2.43–2.43s (8 browser runs, median 2.43s); planned 2.43s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[1].actions[1]: 'wave' is catalog-only, not production-ready",
+      "scenes[1].actions[1]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[2].actions[0]: M5.1 runtime measured 2.43–2.43s (8 browser runs, median 2.43s); planned 2.43s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[3].actions[0]: 'shake' is catalog-only, not production-ready",
+      "scenes[3].actions[0]: M5.1 runtime measured 1.50–1.50s (8 browser runs, median 1.50s); planned 1.50s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[4].actions[0]: 'nod' is catalog-only, not production-ready",
+      "scenes[4].actions[0]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[5].actions[0]: 'headInHands' is catalog-only, not production-ready",
+      "scenes[5].actions[0]: M5.1 runtime measured 2.35–2.35s (8 browser runs, median 2.35s); planned 2.35s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[6].actions[0]: 'nod' is catalog-only, not production-ready",
+      "scenes[6].actions[0]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[7].actions[0]: 'wave' is catalog-only, not production-ready",
+      "scenes[7].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+    ],
     "info": {
       "scenes": 8,
       "segments": 10,
@@ -10,6 +29,6 @@
     }
   },
   "schema": "m4-director/1",
-  "validatedAt": "2026-11-27T14:43:45+00:00",
-  "fingerprint": "d489fd0a617561f543605c51d48d548ff3ecb5f6e662b2580fa6ead71deb0d3b"
+  "validatedAt": "2026-11-28T05:10:18+00:00",
+  "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9"
 }

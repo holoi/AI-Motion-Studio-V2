@@ -27,6 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA_VERSION = 'm5-action-catalog/1'
 CONTEXT_VERSION = 'm5-action-context/1'
 DEFAULT_REPORT = os.path.join(ROOT, 'evidence', 'm5-action-catalog.json')
+VISUAL_APPROVAL_FILE = os.path.join(ROOT, 'v2', 'data', 'director', 'visual-approvals.json')
 
 SOURCE_FILES = {
     'action_catalog': 'tools/action-catalog.json',
@@ -44,6 +45,7 @@ SOURCE_FILES = {
     'v2_catalog_js': 'tools/v2_catalog.js',
     'v2_scene_data': 'tools/v2_scene_data.py',
     'v2_director': 'tools/v2_director.py',
+    'visual_approvals': 'v2/data/director/visual-approvals.json',
 }
 
 TIER_ORDER = ('unsupported', 'catalog-only', 'runtime-verified',
@@ -58,8 +60,6 @@ IDENT = r'[A-Za-z_$][A-Za-z0-9_$]*'
 QUOTED_JS = re.compile(r"'([^']+)'")
 METHOD_RE = re.compile(r'^  (?!(?:static|constructor|if|for|while|switch|catch)\b)('
                        + IDENT + r')\s*\(([^\n]*?)\)\s*\{', re.M)
-APPROVAL_RE = re.compile(r'visual(?:ly)?[- ]approved|approved visually|'
-                         r'visual acceptance granted', re.I)
 
 STATUS_DEFINITIONS = {
     'unsupported': 'A step action has no definition in the runtime sources.',
@@ -71,8 +71,8 @@ STATUS_DEFINITIONS = {
     'visual-pending': 'A review record exists but is pending, or the Director layer '
                       'says the action is not visually accepted. Never granted '
                       'automatically.',
-    'visual-approved': 'Only an explicit visual approval record can set this. This '
-                       'tool never infers it from runtime or catalog data.',
+    'visual-approved': 'Only a validated record in v2/data/director/visual-approvals.json '
+                       'can set this. Runtime, catalog, QA and policy text never do.',
 }
 
 
@@ -461,16 +461,59 @@ def parse_director(text):
     return {'verified': verified, 'unverified': sorted(unverified), 'caveat': caveat}
 
 
-def find_approvals(texts):
-    found = []
-    for key, text in sorted(texts.items()):
-        if not text:
+def load_visual_approvals():
+    """Valid, explicit user approval records.  No free-text inference.
+
+    An earlier normaliser scanned every source file for the phrase
+    `visual-approved`; a policy note or a report title could therefore promote
+    all 243 catalog rows at once.  Approval now comes only from a dedicated
+    registry with an approver, a timestamp and an explicit decision.
+    """
+    raw = read_json('visual_approvals', {}) or {}
+    if not isinstance(raw, dict) or raw.get('schemaVersion') not in (None, 'm5-visual-approvals/1'):
+        return []
+    records = []
+    for index, item in enumerate(raw.get('records') or []):
+        if not isinstance(item, dict) or item.get('explicit') is not True:
             continue
-        for number, line in enumerate(text.splitlines(), 1):
-            if APPROVAL_RE.search(line):
-                found.append({'source': SOURCE_FILES[key], 'line': number,
-                              'text': line.strip()[:240]})
-    return found
+        approver = str(item.get('approvedBy') or '').strip()
+        decision = str(item.get('decision') or item.get('status') or '').strip().lower()
+        if not approver or decision not in ('approved', 'visual-approved'):
+            continue
+        if not str(item.get('approvedAt') or '').strip():
+            continue
+        targets = []
+        for key in ('actionId', 'action', 'label'):
+            value = item.get(key)
+            if isinstance(value, str) and value.strip():
+                targets.append(value.strip())
+            elif isinstance(value, list):
+                targets.extend(str(part).strip() for part in value
+                               if isinstance(part, str) and part.strip())
+        if not targets:
+            continue
+        records.append({
+            'registryIndex': index,
+            'source': SOURCE_FILES['visual_approvals'],
+            'targets': sorted(set(targets)),
+            'approvedBy': approver,
+            'approvedAt': str(item.get('approvedAt')).strip(),
+            'decision': decision,
+            'note': str(item.get('note') or '')[:240],
+        })
+    return records
+
+
+def approval_for_entry(entry, approvals):
+    """Approvals are per catalog entry; no global 'one phrase approves all' path."""
+    targets = {str(entry.get('id') or ''), str(entry.get('label') or ''),
+               str(entry.get('primaryAction') or '')}
+    for name in entry.get('stepNames') or []:
+        if isinstance(name, str) and name:
+            targets.add(name)
+    targets.discard('')
+    return [record for record in approvals
+            if any(target in targets for target in record['targets'])]
 
 
 # ------------------------------------------------------------------ normalise
@@ -646,7 +689,10 @@ def normalize_entry(raw, domain, index, ctx):
     visual_warning = bool(library_record and
                           library_record.get('id') in ctx['director']['unverified'])
     library_status = 'in-ai-context' if library_record else 'catalog-only'
-    approval = bool(ctx['approvals'])
+    entry_approvals = approval_for_entry(
+        {'id': '{}:{}'.format(domain, index), 'label': label,
+         'primaryAction': primary, 'stepNames': ordered_names}, ctx['approvals'])
+    approval = bool(entry_approvals)
     if approval:
         visual_status = 'visual-approved'
     elif library_record and (review_status == 'pending-runtime-check' or visual_warning
@@ -768,7 +814,7 @@ def normalize_entry(raw, domain, index, ctx):
             'directorCaveat': ctx['director']['caveat'],
             'visualWarning': visual_warning,
             'visualStatus': visual_status,
-            'explicitVisualApprovalRecords': ctx['approvals'],
+            'explicitVisualApprovalRecords': entry_approvals,
             'productionReady': 'visual-approved' in tiers,
         },
         'qualifications': tiers,
@@ -888,12 +934,7 @@ def build_ctx():
     runtime = parse_runtime()
     doc_rows = parse_doc_tables(texts.get('doc_actions'))
     director = parse_director(texts.get('v2_director'))
-    approvals = find_approvals({key: value for key, value in texts.items()
-                                if key in ('action_catalog', 'actions_html', 'actions_sh',
-                                           'runtime_index', 'runtime_rig_svg',
-                                           'runtime_rig_thu', 'runtime_combos', 'skill',
-                                           'doc_actions', 'qa_runtime_catalog', 'v2_catalog',
-                                           'v2_scene_library', 'v2_director')})
+    approvals = load_visual_approvals()
     prop_compatibility = collections.defaultdict(list)
     for group in ('props', 'heldProps'):
         for item in library.get(group) or []:

@@ -1,0 +1,91 @@
+{
+ "duration": 8.0,
+ "lines": [
+  {
+   "id": "seg_7",
+   "start": 0,
+   "end": 7.301,
+   "text": "Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta.",
+   "character": "con_lon"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "seg_7",
+   "start": 0,
+   "end": 7.301,
+   "text": "Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta.",
+   "character": "con_lon"
+  }
+ ],
+ "captionLines": [
+  {
+   "start": 0,
+   "end": 1.3058699186991871,
+   "text": "Đến khi trải qua những",
+   "character": "con_lon"
+  },
+  {
+   "start": 1.3058699186991871,
+   "end": 2.374308943089431,
+   "text": "ngày mệt mỏi nhất,",
+   "character": "con_lon"
+  },
+  {
+   "start": 2.374308943089431,
+   "end": 3.383390243902439,
+   "text": "ta mới hiểu rằng,",
+   "character": "con_lon"
+  },
+  {
+   "start": 3.383390243902439,
+   "end": 4.62990243902439,
+   "text": "người thực sự mong ta",
+   "character": "con_lon"
+  },
+  {
+   "start": 4.62990243902439,
+   "end": 5.876414634146341,
+   "text": "bình an đôi khi chẳng",
+   "character": "con_lon"
+  },
+  {
+   "start": 5.876414634146341,
+   "end": 6.469991869918699,
+   "text": "cần bất cứ",
+   "character": "con_lon"
+  },
+  {
+   "start": 6.469991869918699,
+   "end": 7.301,
+   "text": "điều gì từ ta.",
+   "character": "con_lon"
+  }
+ ],
+ "actionSteps": [
+  {
+   "who": "con_lon",
+   "name": "headInHands",
+   "start": 0,
+   "end": 2.35,
+   "duration": 2.35,
+   "speech": 0
+  },
+  {
+   "who": "con_lon",
+   "name": "express",
+   "start": 2.35,
+   "end": 3.97,
+   "duration": 1.62,
+   "speech": 0
+  },
+  {
+   "who": "con_lon",
+   "name": "idle",
+   "start": 3.97,
+   "end": 7.282,
+   "duration": 3.312,
+   "speech": 0
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+  "api": {
+    "checks": {
+      "currentOutputListed": true,
+      "legacyLabeledStale": true,
+      "legacyNotMarkedCurrent": true,
+      "renderOutputMatchesEvidence": true,
+      "renderRevisionShortMatches": true,
+      "renderStatusCurrent": true
+    },
+    "outputs": [
+      {
+        "bytes": 6456446,
+        "label": "Stale baseline MP4 · chỉ để so sánh",
+        "path": "v2/output/m5_p877be90ae19-director.mp4",
+        "renderStatus": "stale-baseline",
+        "source": "Baseline (reference)",
+        "url": "/v2/output/m5_p877be90ae19-director.mp4"
+      },
+      {
+        "bytes": 6612390,
+        "label": "Video đã render · revision eb55b86afd10",
+        "path": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+        "renderStatus": "current",
+        "source": "Director Render",
+        "url": "/v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4"
+      },
+      {
+        "bytes": 4183,
+        "label": "render.json",
+        "path": "v2/data/director/projects/m5_p877be90ae19/render.json",
+        "source": "Director Report",
+        "url": "/v2/data/director/projects/m5_p877be90ae19/render.json"
+      }
+    ],
+    "renderStatus": {
+      "bytes": 6612390,
+      "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+      "output": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+      "outputAbs": "D:\\AI-Motion-Studio-V2\\v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+      "renderedAt": "2026-11-28T12:31:35+00:00",
+      "revision": {
+        "contextRevision": "1:b562bc7ec87e16bf",
+        "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+        "name": "Cuộc gọi về cho mẹ — Director Plan V2",
+        "short": "eb55b86afd10"
+      },
+      "sha256": "f0101e1a16597b73a0e4c0b4cec615a302c789c085e8ec97a150eed29ee1d092",
+      "status": "current"
+    }
+  },
+  "director": {
+    "checks": {
+      "cardsMaxWidth": true,
+      "chipsFitHost": true,
+      "noHorizontalOverflow": true,
+      "readyRenderStatusCurrent": true,
+      "readyRevisionMatches": true,
+      "showsCompileOk": true,
+      "showsRenderCurrent": true
+    },
+    "error": null,
+    "exitCode": 0,
+    "externalRequests": [],
+    "ok": true,
+    "pageErrors": [],
+    "result": {
+      "cardCount": 8,
+      "chipCount": 12,
+      "compileText": "COMPILE OK · 8 scene · fingerprint eb55b86afd100f62",
+      "horizontalOverflow": false,
+      "hostWidth": 1058,
+      "maxCardWidth": 260,
+      "maxChipWidth": 239,
+      "planText": "Tệp · plan.json\nPlan · Cuộc gọi về cho mẹ — Director Plan V2\nschemaVersion · m4-director/1\nScenes · 8\nActions · 10\nDialogue · 10\nTổng thời lượng plan · 45.980s\nAudio tham chiếu · 45.980s\ncontextRevision · 1:b562bc7ec87e16bf\nFingerprint · eb55b86afd100f62\nCompile · OK\nRender · CURRENT · eb55b86afd10\n1. s1 · 0.000s → 7.634s\nMở scene →\n2. s2 · 7.634s → 11.422s\nMở scene →\n3. s3 · 11.422s → 17.047s\nMở scene →\n4. s4 · 17.047s → 21.601s\nMở scene →\n5. s5 · 21.601s → 29.483s\nMở scene →\n6. s6 · 29.483s → 37.364s\nMở scene →\n7. s7 · 37.364s → 42.057s\nMở scene →\n8. s8 · 42.057s → 45.980s\nMở scene →",
+      "ready": {
+        "compileJob": "done",
+        "compileProgress": 100,
+        "compileScene": null,
+        "compiled": true,
+        "duration": 45.98,
+        "hasPlan": true,
+        "narrationReady": true,
+        "page": "director",
+        "planRevision": {
+          "contextRevision": "1:b562bc7ec87e16bf",
+          "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+          "name": "Cuộc gọi về cho mẹ — Director Plan V2",
+          "short": "eb55b86afd10"
+        },
+        "project": "p877be90ae19",
+        "projectName": "Cuộc gọi về cho mẹ",
+        "renderStatus": "current",
+        "tracks": 8,
+        "validationOk": true
+      }
+    },
+    "stderr": ""
+  },
+  "ok": true,
+  "pid": "p877be90ae19",
+  "render": {
+    "checks": {
+      "noHorizontalOverflow": true,
+      "showsCurrentMp4Link": true,
+      "showsRenderReady": true
+    },
+    "error": null,
+    "exitCode": 0,
+    "externalRequests": [],
+    "ok": true,
+    "pageErrors": [],
+    "result": {
+      "horizontalOverflow": false,
+      "pipeline": "Handoff: SẴN AI Context: SẴN Plan: SẴN Validate: SẴN Compile: SẴN Audio sync: SẴN Render: SẴN",
+      "ready": {
+        "canRender": true,
+        "job": null,
+        "jobProgress": 0,
+        "jobStatus": null,
+        "outputs": 3,
+        "page": "render",
+        "project": "p877be90ae19",
+        "projectName": "Cuộc gọi về cho mẹ",
+        "status": "Render Completed",
+        "tab": "render"
+      },
+      "result": "RENDER COMPLETE\nTải MP4\nMở tệp\nThời lượng 45.998s · Video H264 · 1080×1920 · 30/1 FPS · Audio AAC · Kích thước 6.31 MB · Đường dẫn v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4"
+    },
+    "stderr": ""
+  },
+  "schemaVersion": "m5-1-director-ui-qa/1",
+  "server": "http://127.0.0.1:8311"
+}

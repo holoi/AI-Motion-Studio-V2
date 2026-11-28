@@ -1,0 +1,146 @@
+{
+  "ok": true,
+  "output": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+  "outputAbs": "D:\\AI-Motion-Studio-V2\\v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+  "verify": {
+    "ok": true,
+    "duration": 45.998047,
+    "expected": 45.98,
+    "videoDuration": "45.998047",
+    "videoFrames": 1380,
+    "fps": "30/1",
+    "width": 1080,
+    "height": 1920,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "sampleRate": "44100",
+    "channels": 1,
+    "sha256": "f0101e1a16597b73a0e4c0b4cec615a302c789c085e8ec97a150eed29ee1d092",
+    "bytes": 6612390,
+    "path": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+    "audioSha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5"
+  },
+  "timeline": {
+    "frameSeconds": 0.03333333333333333,
+    "status": "PASS",
+    "scenes": [
+      {
+        "id": "s1",
+        "compiledStart": 0.0,
+        "renderStart": 0.0,
+        "frame": 0,
+        "delta": 0.0,
+        "pass": true
+      },
+      {
+        "id": "s2",
+        "compiledStart": 7.634,
+        "renderStart": 7.633333,
+        "frame": 229,
+        "delta": -0.000667,
+        "pass": true
+      },
+      {
+        "id": "s3",
+        "compiledStart": 11.422,
+        "renderStart": 11.433333,
+        "frame": 343,
+        "delta": 0.011333,
+        "pass": true
+      },
+      {
+        "id": "s4",
+        "compiledStart": 17.047,
+        "renderStart": 17.066667,
+        "frame": 512,
+        "delta": 0.019667,
+        "pass": true
+      },
+      {
+        "id": "s5",
+        "compiledStart": 21.601,
+        "renderStart": 21.633333,
+        "frame": 649,
+        "delta": 0.032333,
+        "pass": true
+      },
+      {
+        "id": "s6",
+        "compiledStart": 29.483,
+        "renderStart": 29.5,
+        "frame": 885,
+        "delta": 0.017,
+        "pass": true
+      },
+      {
+        "id": "s7",
+        "compiledStart": 37.364,
+        "renderStart": 37.366667,
+        "frame": 1121,
+        "delta": 0.002667,
+        "pass": true
+      },
+      {
+        "id": "s8",
+        "compiledStart": 42.057,
+        "renderStart": 42.066667,
+        "frame": 1262,
+        "delta": 0.009667,
+        "pass": true
+      }
+    ],
+    "gaps": [],
+    "videoFrames": 1380,
+    "videoDuration": 46.0,
+    "narrationDuration": 45.98
+  },
+  "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+  "renderVersion": "m4-render/3",
+  "compileFingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+  "compileVersion": "m4-compile/4",
+  "outputSha256": "f0101e1a16597b73a0e4c0b4cec615a302c789c085e8ec97a150eed29ee1d092",
+  "outputBytes": 6612390,
+  "outputRevision": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+  "revision": {
+    "name": "Cuộc gọi về cho mẹ — Director Plan V2",
+    "contextRevision": "1:b562bc7ec87e16bf",
+    "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+    "short": "eb55b86afd10"
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "part": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/01_m4_m5_p877be90ae19_s1.mp4"
+    },
+    {
+      "id": "s2",
+      "part": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/02_m4_m5_p877be90ae19_s2.mp4"
+    },
+    {
+      "id": "s3",
+      "part": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/03_m4_m5_p877be90ae19_s3.mp4"
+    },
+    {
+      "id": "s4",
+      "part": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/04_m4_m5_p877be90ae19_s4.mp4"
+    },
+    {
+      "id": "s5",
+      "part": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/05_m4_m5_p877be90ae19_s5.mp4"
+    },
+    {
+      "id": "s6",
+      "part": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/06_m4_m5_p877be90ae19_s6.mp4"
+    },
+    {
+      "id": "s7",
+      "part": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/07_m4_m5_p877be90ae19_s7.mp4"
+    },
+    {
+      "id": "s8",
+      "part": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/08_m4_m5_p877be90ae19_s8.mp4"
+    }
+  ],
+  "log": "v2/render/director/m5_p877be90ae19/eb55b86afd10/render.log",
+  "renderedAt": "2026-11-28T12:31:35+00:00"
+}

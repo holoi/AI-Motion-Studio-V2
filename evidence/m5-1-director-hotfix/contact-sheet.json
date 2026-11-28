@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "m5-1-director-contact-sheet/1",
+  "baseline": {
+    "path": "v2/output/m5_p877be90ae19-director.mp4",
+    "sha256": "00bc27e8654f0270826b8074c9f268b4710f38d62c5188b9d45045eccb5fdd74",
+    "bytes": 6456446,
+    "duration": 45.998047,
+    "frames": "1380"
+  },
+  "current": {
+    "path": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+    "sha256": "f0101e1a16597b73a0e4c0b4cec615a302c789c085e8ec97a150eed29ee1d092",
+    "bytes": 6612390,
+    "duration": 45.998047,
+    "frames": "1380"
+  },
+  "timestamps": [
+    {
+      "timestamp": 0.5,
+      "meanAbsoluteRgbDifference": 1.487,
+      "changedPixelRatio": 0.028
+    },
+    {
+      "timestamp": 4.8,
+      "meanAbsoluteRgbDifference": 2.429,
+      "changedPixelRatio": 0.041
+    },
+    {
+      "timestamp": 8.0,
+      "meanAbsoluteRgbDifference": 2.078,
+      "changedPixelRatio": 0.0327
+    },
+    {
+      "timestamp": 12.0,
+      "meanAbsoluteRgbDifference": 0.873,
+      "changedPixelRatio": 0.0201
+    },
+    {
+      "timestamp": 18.0,
+      "meanAbsoluteRgbDifference": 6.219,
+      "changedPixelRatio": 0.1223
+    },
+    {
+      "timestamp": 22.5,
+      "meanAbsoluteRgbDifference": 7.256,
+      "changedPixelRatio": 0.1593
+    },
+    {
+      "timestamp": 30.5,
+      "meanAbsoluteRgbDifference": 11.831,
+      "changedPixelRatio": 0.1908
+    },
+    {
+      "timestamp": 38.0,
+      "meanAbsoluteRgbDifference": 10.786,
+      "changedPixelRatio": 0.1586
+    },
+    {
+      "timestamp": 42.6,
+      "meanAbsoluteRgbDifference": 4.229,
+      "changedPixelRatio": 0.0723
+    },
+    {
+      "timestamp": 45.598,
+      "meanAbsoluteRgbDifference": 6.995,
+      "changedPixelRatio": 0.1173
+    }
+  ],
+  "sheet": "evidence/m5-1-director-hotfix/director-v2-contact-sheet.png",
+  "size": {
+    "width": 1896,
+    "height": 790
+  },
+  "note": "Frame comparison only; it is not visual approval or user acceptance."
+}

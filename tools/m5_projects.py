@@ -442,29 +442,35 @@ def _bytes_report(directory):
 
 
 def _director_render(pid):
-    """Read the M5 Director render artifact without trusting absolute paths.
+    """Read the Director render through the same revision/byte validation as the API.
 
-    Director writes into its own legacy-compatible project directory and into
-    `v2/output/`.  A unified project is only marked rendered when the recorded
-    relative output exists inside this repository.
+    A report saying `ok: true` is not proof: earlier hotfix attempts patched the
+    fingerprint while the MP4 stayed byte-identical to the baseline.  The
+    Director helper now checks compile artifacts, versions, output revision and
+    the actual SHA-256/byte count of the named MP4.
     """
     ident = 'm5_' + _check_id(pid)
-    report = _read_json(os.path.join(DIRECTOR_PROJECTS, ident, 'render.json'), {}) or {}
-    if not isinstance(report, dict):
-        report = {}
-    rel = report.get('output')
-    exists = False
-    if (isinstance(rel, str) and rel and not os.path.isabs(rel)
-            and not rel.startswith(('/', '\\')) and '..' not in re.split(r'[\\/]+', rel)):
-        candidate = os.path.realpath(os.path.join(ROOT, rel.replace('/', os.sep)))
-        try:
-            inside = os.path.commonpath([os.path.realpath(ROOT), candidate]) == os.path.realpath(ROOT)
-        except ValueError:
-            inside = False
-        exists = inside and os.path.isfile(candidate)
-    verify = report.get('verify') if isinstance(report.get('verify'), dict) else None
-    return {'ok': report.get('ok') is True and exists, 'report': report,
-            'output': rel if isinstance(rel, str) else None, 'exists': exists, 'verify': verify}
+    tools = os.path.dirname(os.path.abspath(__file__))
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    raw = _read_json(os.path.join(DIRECTOR_PROJECTS, ident, 'render.json'), {}) or {}
+    if not isinstance(raw, dict):
+        raw = {}
+    try:
+        import v2_director
+        status = v2_director.render_output_status(ident) or {}
+    except Exception as error:  # defensive: a broken report must not claim success
+        status = {'status': 'error', 'reason': str(error)[:200]}
+    ok = status.get('status') == 'current'
+    # Keep the report's own `ok` for genuine render failures.  A missing or
+    # merely stale render must not turn an ordinary project into "Render Failed".
+    report = dict(raw)
+    report.update({key: value for key, value in status.items() if key not in ('ok',)})
+    rel = status.get('output') if isinstance(status.get('output'), str) else None
+    return {'ok': ok, 'report': report, 'output': rel, 'exists': ok,
+            'verify': {'sha256': status.get('sha256'), 'bytes': status.get('bytes'),
+                       'renderedAt': status.get('renderedAt'), 'status': status.get('status'),
+                       'reason': status.get('reason')}}
 
 
 def compute_status(pid):

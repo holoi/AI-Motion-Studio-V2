@@ -1,0 +1,85 @@
+{
+  "projectId": "m5_p877be90ae19",
+  "scene": {
+    "id": "s8",
+    "start": 42.057,
+    "end": 45.98,
+    "background": "yard",
+    "seed": 78,
+    "characters": [
+      {
+        "instance": "me",
+        "assetId": "mother",
+        "x": 540,
+        "height": 760
+      }
+    ],
+    "dialogueSegments": [
+      {
+        "segmentId": "seg_9",
+        "character": "me",
+        "talking": false
+      }
+    ],
+    "actions": [
+      {
+        "id": "s8_v2_a1",
+        "at": 42.057,
+        "character": "me",
+        "action": "wave",
+        "duration": 2.25
+      }
+    ],
+    "expressions": [
+      {
+        "at": 42.057,
+        "character": "me",
+        "expression": "happy"
+      }
+    ],
+    "props": [],
+    "cameraTracks": [
+      {
+        "at": 42.057,
+        "shot": "full"
+      }
+    ],
+    "transitions": []
+  },
+  "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+  "compileVersion": "m4-compile/4",
+  "waits": {
+    "w0": 0.0
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "duration": 6.1,
+      "lines": [
+        {
+          "start": 0,
+          "end": 3.244,
+          "text": "Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức."
+        }
+      ],
+      "adjusted": []
+    }
+  ],
+  "slots": [
+    [
+      "event",
+      "action:s8_v2_a1"
+    ],
+    [
+      "event",
+      "expression:0.0"
+    ],
+    [
+      "wait",
+      "w0"
+    ]
+  ],
+  "sceneJsonSha256": "f49dce91e13ffcb01f68a4b8a531466428299a556945380eaecbed19dfe1c820",
+  "compositionSha256": "02ea924d5e932f1b2421375af8fb77a974d538742e42e9103584e98242a7f81f",
+  "compiledAt": "2026-11-28T12:26:49+00:00"
+}

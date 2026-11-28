@@ -1,0 +1,67 @@
+{
+ "duration": 5.4,
+ "lines": [
+  {
+   "id": "seg_9",
+   "start": 0,
+   "end": 3.244,
+   "text": "Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức.",
+   "character": "me"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "seg_9",
+   "start": 0,
+   "end": 3.244,
+   "text": "Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức.",
+   "character": "me"
+  }
+ ],
+ "captionLines": [
+  {
+   "start": 0,
+   "end": 1.162943396226415,
+   "text": "Đừng để sự quan tâm",
+   "character": "me"
+  },
+  {
+   "start": 1.162943396226415,
+   "end": 2.264679245283019,
+   "text": "trở thành điều chỉ",
+   "character": "me"
+  },
+  {
+   "start": 2.264679245283019,
+   "end": 3.244,
+   "text": "còn trong ký ức.",
+   "character": "me"
+  }
+ ],
+ "actionSteps": [
+  {
+   "who": "me",
+   "name": "wave",
+   "start": 0,
+   "end": 2.25,
+   "duration": 2.25,
+   "speech": 0
+  },
+  {
+   "who": "me",
+   "name": "express",
+   "start": 2.25,
+   "end": 3.87,
+   "duration": 1.62,
+   "speech": 0
+  },
+  {
+   "who": "me",
+   "name": "idle",
+   "start": 3.87,
+   "end": 3.87,
+   "duration": 0,
+   "speech": 0
+  }
+ ]
+}

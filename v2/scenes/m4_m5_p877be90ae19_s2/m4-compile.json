@@ -1,0 +1,113 @@
+{
+  "projectId": "m5_p877be90ae19",
+  "scene": {
+    "id": "s2",
+    "start": 7.634,
+    "end": 11.422,
+    "background": "yard",
+    "seed": 72,
+    "characters": [
+      {
+        "instance": "me",
+        "assetId": "mother",
+        "x": 360,
+        "height": 760,
+        "faces": "con_nho"
+      },
+      {
+        "instance": "con_nho",
+        "assetId": "boy",
+        "x": 720,
+        "height": 590,
+        "faces": "me"
+      }
+    ],
+    "dialogueSegments": [
+      {
+        "segmentId": "seg_2",
+        "character": "me",
+        "talking": false
+      }
+    ],
+    "actions": [
+      {
+        "id": "s2_v2_a1",
+        "at": 7.634,
+        "character": "con_nho",
+        "action": "walk",
+        "duration": 2.43
+      },
+      {
+        "id": "s2_v2_a2",
+        "at": 7.634,
+        "character": "me",
+        "action": "wave",
+        "duration": 2.25
+      }
+    ],
+    "expressions": [
+      {
+        "at": 7.634,
+        "character": "me",
+        "expression": "happy"
+      },
+      {
+        "at": 7.634,
+        "character": "con_nho",
+        "expression": "happy"
+      }
+    ],
+    "props": [],
+    "cameraTracks": [
+      {
+        "at": 7.634,
+        "shot": "wide"
+      }
+    ],
+    "transitions": []
+  },
+  "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+  "compileVersion": "m4-compile/4",
+  "waits": {
+    "w0": 0.0
+  },
+  "history": [
+    {
+      "attempt": 1,
+      "duration": 6.0,
+      "lines": [
+        {
+          "start": 0,
+          "end": 3.108,
+          "text": "Mỗi chiều, mẹ đứng trước cửa chờ ta trở về."
+        }
+      ],
+      "adjusted": []
+    }
+  ],
+  "slots": [
+    [
+      "event",
+      "action:s2_v2_a1"
+    ],
+    [
+      "event",
+      "action:s2_v2_a2"
+    ],
+    [
+      "event",
+      "expression:0.0"
+    ],
+    [
+      "event",
+      "expression:0.0"
+    ],
+    [
+      "wait",
+      "w0"
+    ]
+  ],
+  "sceneJsonSha256": "435fcd652d28b188579204ccea2da10a5d7656b65ee2ff6435a0b973453418a5",
+  "compositionSha256": "3bc7f94e1357545e4af7d502e6495c8d706a9a93e355f23652428b0423d63ec1",
+  "compiledAt": "2026-11-28T12:26:19+00:00"
+}

@@ -1,13 +1,13 @@
 {
   "status": "PASS",
   "command": "python tools/m5_projects.py smoke",
-  "generatedAt": "2026-11-27T05:45:17+00:00",
+  "generatedAt": "2026-11-28T12:36:39+00:00",
   "rootResolution": "module file (path-independent)",
   "assertions": [
     {
       "name": "create.id",
       "pass": true,
-      "detail": "m5smoke71b3087a"
+      "detail": "m5smoke9b3199f6"
     },
     {
       "name": "create.layout",
@@ -62,12 +62,12 @@
     {
       "name": "importAudio.bytes",
       "pass": true,
-      "detail": "{'name': 'extra.wav', 'kind': 'wav', 'bytes': 1644, 'sha256': 'c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908', 'importedAt': '2026-11-27T05:45:17+00:00', 'path': 'v2/projects/m5smoke71b3087a/voice/imports/extra.wav'}"
+      "detail": "{'name': 'extra.wav', 'kind': 'wav', 'bytes': 1644, 'sha256': 'c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908', 'importedAt': '2026-11-28T12:36:39+00:00', 'path': 'v2/projects/m5smoke9b3199f6/voice/imports/extra.wav'}"
     },
     {
       "name": "handoff.id",
       "pass": true,
-      "detail": "m5_m5smoke71b3087a"
+      "detail": "m5_m5smoke9b3199f6"
     },
     {
       "name": "handoff.idempotent",
@@ -87,7 +87,7 @@
     {
       "name": "handoff.notM4",
       "pass": true,
-      "detail": "m5_m5smoke71b3087a"
+      "detail": "m5_m5smoke9b3199f6"
     },
     {
       "name": "package.relativeNames",
@@ -102,7 +102,7 @@
     {
       "name": "importPackage.newId",
       "pass": true,
-      "detail": "p4f7ee42ae26"
+      "detail": "pf8c1ba2ae94"
     },
     {
       "name": "importPackage.script",
@@ -117,7 +117,7 @@
     {
       "name": "saveScript.newVersion",
       "pass": true,
-      "detail": "{'id': 'v0002', 'savedAt': '2026-11-27T05:45:17+00:00', 'bytes': 42, 'sha256': 'd156436f44c44aee629c192c775f0dedd45c03af8e0009233f495336ce2c7965', 'note': 'stale marker', 'unchanged': False, 'stale': True}"
+      "detail": "{'id': 'v0002', 'savedAt': '2026-11-28T12:36:39+00:00', 'bytes': 42, 'sha256': 'd156436f44c44aee629c192c775f0dedd45c03af8e0009233f495336ce2c7965', 'note': 'stale marker', 'unchanged': False, 'stale': True}"
     },
     {
       "name": "saveScript.staleMarker",
@@ -162,7 +162,7 @@
     {
       "name": "delete.permanent",
       "pass": true,
-      "detail": "{'ok': True, 'pid': 'm5smoke71b3087a', 'action': 'delete_permanent', 'deleted': True, 'from': 'active'}"
+      "detail": "{'ok': True, 'pid': 'm5smoke9b3199f6', 'action': 'delete_permanent', 'deleted': True, 'from': 'active'}"
     },
     {
       "name": "cleanup.noSmokeProject",
@@ -185,13 +185,13 @@
     "wavSha256": "c726d333dd159a31423f3480dbb1c5c4a9dfcd30efe1f7e12ade390dc92e8908",
     "mp3Sha256": "f1927c9ad88428637620171a1f03fe31494742bcf208a4c74bc5f44f0b80e310",
     "srtSha256": "300a921507068a4f4546ba442acbd3e85c10bf468336ba7e1121656d17e69579",
-    "handoffFingerprint": "de6c30a14bf2ea9999d81a1559c67217eb502d85cb2b03998f067ed41271ad1b",
-    "packageSha256": "cb31850e91348ffb1cb0201b8566d64a6a2350de9c7170f2a12cc1202598c04f"
+    "handoffFingerprint": "ab379d66cedd5a225c367744774ab79a341f7000885b67827bd1525a1dc582a8",
+    "packageSha256": "98dce486be70eb2e25b9dfaa1dea88586a30478ff80883130aaa48999809690d"
   },
   "ids": {
-    "temporaryProject": "m5smoke71b3087a",
-    "legacyDirectorProject": "m5_m5smoke71b3087a",
-    "importedProject": "p4f7ee42ae26"
+    "temporaryProject": "m5smoke9b3199f6",
+    "legacyDirectorProject": "m5_m5smoke9b3199f6",
+    "importedProject": "pf8c1ba2ae94"
   },
   "details": {
     "handoffRevision": 1,

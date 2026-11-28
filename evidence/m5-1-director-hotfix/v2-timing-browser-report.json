@@ -1,0 +1,394 @@
+{
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "documentTitle": "DONE",
+  "error": null,
+  "exitCode": 0,
+  "externalRequests": [],
+  "failureCount": 0,
+  "measurementCount": 10,
+  "offlineChromeFlag": true,
+  "ok": true,
+  "page": "/tools/m5_action_review.html",
+  "pageErrors": [],
+  "plan": "/evidence/m5-1-director-hotfix/v2-timing-plan.json",
+  "result": {
+    "failures": [],
+    "measurements": [
+      {
+        "action": "nod",
+        "characterId": "boy",
+        "characterRole": "con_nho",
+        "durationSeconds": 1.4,
+        "id": "s1_v2_a1",
+        "label": "Director Plan V2 · s1",
+        "libraryHintSeconds": 1.4,
+        "libraryHintUsed": false,
+        "method": "nod",
+        "methodFound": true,
+        "partnerDurationSeconds": null,
+        "partnerId": null,
+        "partnerMethodFound": null,
+        "requirements": {
+          "at": 0,
+          "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+          "plannedDuration": 1.4,
+          "scene": "s1",
+          "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+        },
+        "setup": {},
+        "steps": [
+          "nod"
+        ],
+        "timelineSteps": [
+          {
+            "duration": 1.4,
+            "name": "nod",
+            "start": 0
+          }
+        ],
+        "timelineType": "Timeline",
+        "variant": "director-plan-v2"
+      },
+      {
+        "action": "wave",
+        "characterId": "mother",
+        "characterRole": "me",
+        "durationSeconds": 2.25,
+        "id": "s1_v2_a2",
+        "label": "Director Plan V2 · s1",
+        "libraryHintSeconds": 2.25,
+        "libraryHintUsed": false,
+        "method": "wave",
+        "methodFound": true,
+        "partnerDurationSeconds": null,
+        "partnerId": null,
+        "partnerMethodFound": null,
+        "requirements": {
+          "at": 4.415,
+          "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+          "plannedDuration": 2.25,
+          "scene": "s1",
+          "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+        },
+        "setup": {},
+        "steps": [
+          "wave"
+        ],
+        "timelineSteps": [
+          {
+            "duration": 2.25,
+            "name": "wave",
+            "start": 0
+          }
+        ],
+        "timelineType": "Timeline",
+        "variant": "director-plan-v2"
+      },
+      {
+        "action": "walk",
+        "characterId": "boy",
+        "characterRole": "con_nho",
+        "durationSeconds": 2.43,
+        "id": "s2_v2_a1",
+        "label": "Director Plan V2 · s2",
+        "libraryHintSeconds": 2.43,
+        "libraryHintUsed": false,
+        "method": "walk",
+        "methodFound": true,
+        "partnerDurationSeconds": null,
+        "partnerId": null,
+        "partnerMethodFound": null,
+        "requirements": {
+          "at": 7.634,
+          "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+          "plannedDuration": 2.43,
+          "scene": "s2",
+          "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+        },
+        "setup": {},
+        "steps": [
+          "walk"
+        ],
+        "timelineSteps": [
+          {
+            "duration": 2.43,
+            "name": "walk",
+            "start": 0
+          }
+        ],
+        "timelineType": "Timeline",
+        "variant": "director-plan-v2"
+      },
+      {
+        "action": "wave",
+        "characterId": "mother",
+        "characterRole": "me",
+        "durationSeconds": 2.25,
+        "id": "s2_v2_a2",
+        "label": "Director Plan V2 · s2",
+        "libraryHintSeconds": 2.25,
+        "libraryHintUsed": false,
+        "method": "wave",
+        "methodFound": true,
+        "partnerDurationSeconds": null,
+        "partnerId": null,
+        "partnerMethodFound": null,
+        "requirements": {
+          "at": 7.634,
+          "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+          "plannedDuration": 2.25,
+          "scene": "s2",
+          "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+        },
+        "setup": {},
+        "steps": [
+          "wave"
+        ],
+        "timelineSteps": [
+          {
+            "duration": 2.25,
+            "name": "wave",
+            "start": 0
+          }
+        ],
+        "timelineType": "Timeline",
+        "variant": "director-plan-v2"
+      },
+      {
+        "action": "walk",
+        "characterId": "young_man",
+        "characterRole": "con_lon",
+        "durationSeconds": 2.43,
+        "id": "s3_v2_a1",
+        "label": "Director Plan V2 · s3",
+        "libraryHintSeconds": 2.43,
+        "libraryHintUsed": false,
+        "method": "walk",
+        "methodFound": true,
+        "partnerDurationSeconds": null,
+        "partnerId": null,
+        "partnerMethodFound": null,
+        "requirements": {
+          "at": 11.422,
+          "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+          "plannedDuration": 2.43,
+          "scene": "s3",
+          "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+        },
+        "setup": {},
+        "steps": [
+          "walk"
+        ],
+        "timelineSteps": [
+          {
+            "duration": 2.43,
+            "name": "walk",
+            "start": 0
+          }
+        ],
+        "timelineType": "Timeline",
+        "variant": "director-plan-v2"
+      },
+      {
+        "action": "shake",
+        "characterId": "young_man",
+        "characterRole": "con_lon",
+        "durationSeconds": 1.5,
+        "id": "s4_v2_a1",
+        "label": "Director Plan V2 · s4",
+        "libraryHintSeconds": 1.5,
+        "libraryHintUsed": false,
+        "method": "shake",
+        "methodFound": true,
+        "partnerDurationSeconds": null,
+        "partnerId": null,
+        "partnerMethodFound": null,
+        "requirements": {
+          "at": 17.047,
+          "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+          "plannedDuration": 1.5,
+          "scene": "s4",
+          "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+        },
+        "setup": {},
+        "steps": [
+          "shake"
+        ],
+        "timelineSteps": [
+          {
+            "duration": 1.5,
+            "name": "shake",
+            "start": 0
+          }
+        ],
+        "timelineType": "Timeline",
+        "variant": "director-plan-v2"
+      },
+      {
+        "action": "nod",
+        "characterId": "mother",
+        "characterRole": "me",
+        "durationSeconds": 1.4,
+        "id": "s5_v2_a1",
+        "label": "Director Plan V2 · s5",
+        "libraryHintSeconds": 1.4,
+        "libraryHintUsed": false,
+        "method": "nod",
+        "methodFound": true,
+        "partnerDurationSeconds": null,
+        "partnerId": null,
+        "partnerMethodFound": null,
+        "requirements": {
+          "at": 21.601,
+          "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+          "plannedDuration": 1.4,
+          "scene": "s5",
+          "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+        },
+        "setup": {},
+        "steps": [
+          "nod"
+        ],
+        "timelineSteps": [
+          {
+            "duration": 1.4,
+            "name": "nod",
+            "start": 0
+          }
+        ],
+        "timelineType": "Timeline",
+        "variant": "director-plan-v2"
+      },
+      {
+        "action": "headInHands",
+        "characterId": "young_man",
+        "characterRole": "con_lon",
+        "durationSeconds": 2.35,
+        "id": "s6_v2_a1",
+        "label": "Director Plan V2 · s6",
+        "libraryHintSeconds": 2.35,
+        "libraryHintUsed": false,
+        "method": "headInHands",
+        "methodFound": true,
+        "partnerDurationSeconds": null,
+        "partnerId": null,
+        "partnerMethodFound": null,
+        "requirements": {
+          "at": 29.483,
+          "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+          "plannedDuration": 2.35,
+          "scene": "s6",
+          "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+        },
+        "setup": {},
+        "steps": [
+          "headInHands"
+        ],
+        "timelineSteps": [
+          {
+            "duration": 2.35,
+            "name": "headInHands",
+            "start": 0
+          }
+        ],
+        "timelineType": "Timeline",
+        "variant": "director-plan-v2"
+      },
+      {
+        "action": "nod",
+        "characterId": "young_man",
+        "characterRole": "con_lon",
+        "durationSeconds": 1.4,
+        "id": "s7_v2_a1",
+        "label": "Director Plan V2 · s7",
+        "libraryHintSeconds": 1.4,
+        "libraryHintUsed": false,
+        "method": "nod",
+        "methodFound": true,
+        "partnerDurationSeconds": null,
+        "partnerId": null,
+        "partnerMethodFound": null,
+        "requirements": {
+          "at": 37.364,
+          "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+          "plannedDuration": 1.4,
+          "scene": "s7",
+          "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+        },
+        "setup": {},
+        "steps": [
+          "nod"
+        ],
+        "timelineSteps": [
+          {
+            "duration": 1.4,
+            "name": "nod",
+            "start": 0
+          }
+        ],
+        "timelineType": "Timeline",
+        "variant": "director-plan-v2"
+      },
+      {
+        "action": "wave",
+        "characterId": "mother",
+        "characterRole": "me",
+        "durationSeconds": 2.25,
+        "id": "s8_v2_a1",
+        "label": "Director Plan V2 · s8",
+        "libraryHintSeconds": 2.25,
+        "libraryHintUsed": false,
+        "method": "wave",
+        "methodFound": true,
+        "partnerDurationSeconds": null,
+        "partnerId": null,
+        "partnerMethodFound": null,
+        "requirements": {
+          "at": 42.057,
+          "note": "No durationHint is used as a measurement; sequence().duration() is authoritative.",
+          "plannedDuration": 2.25,
+          "scene": "s8",
+          "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+        },
+        "setup": {},
+        "steps": [
+          "wave"
+        ],
+        "timelineSteps": [
+          {
+            "duration": 2.25,
+            "name": "wave",
+            "start": 0
+          }
+        ],
+        "timelineType": "Timeline",
+        "variant": "director-plan-v2"
+      }
+    ],
+    "plan": {
+      "meta": {
+        "actionCount": 10,
+        "contextRevision": "1:b562bc7ec87e16bf",
+        "defaultDurationUsed": false,
+        "durationSource": "GSAP timeline returned by runtime sequence()",
+        "planName": "Cuộc gọi về cho mẹ — Director Plan V2",
+        "source": "v2/data/director/projects/m5_p877be90ae19/plan.json"
+      },
+      "taskCount": 10
+    },
+    "runtime": {
+      "defaultDurationUsed": false,
+      "durationSource": "GSAP timeline returned by runtime/index.js sequence(): timeline.duration()",
+      "globalName": "VGCharacter",
+      "gsapVersion": "3.15.1",
+      "moduleVersion": "0.81.0",
+      "sequenceSource": "runtime/index.js"
+    },
+    "schemaVersion": "m5-action-review-browser/1",
+    "status": "DONE",
+    "title": "DONE"
+  },
+  "seconds": 5.65,
+  "stderr": "",
+  "url": "http://127.0.0.1:<loopback-port>/tools/m5_action_review.html?plan=/evidence/m5-1-director-hotfix/v2-timing-plan.json"
+}

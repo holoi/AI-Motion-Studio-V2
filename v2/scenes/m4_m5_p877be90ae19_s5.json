@@ -1,0 +1,86 @@
+{
+  "id": "m4_m5_p877be90ae19_s5",
+  "seed": 75,
+  "width": 1080,
+  "height": 1920,
+  "background": {
+    "image": "../data/backgrounds/living-room.svg",
+    "wallDark": "#e9e4d8"
+  },
+  "characters": [
+    {
+      "x": 540,
+      "height": 760,
+      "holds": {
+        "R": "phone"
+      },
+      "name": "me",
+      "id": "mother"
+    }
+  ],
+  "props": [],
+  "script": [
+    {
+      "together": [
+        {
+          "who": "me",
+          "do": [
+            "nod"
+          ],
+          "shot": "chest"
+        },
+        {
+          "who": "me",
+          "mood": "worried",
+          "shot": "chest"
+        }
+      ]
+    },
+    {
+      "who": "me",
+      "do": [
+        [
+          "idle",
+          1.02
+        ]
+      ]
+    },
+    {
+      "who": "me",
+      "mood": "happy",
+      "shot": "chest"
+    },
+    {
+      "who": "me",
+      "do": [
+        [
+          "idle",
+          1.644
+        ]
+      ]
+    }
+  ],
+  "voiceover": [
+    {
+      "id": "seg_5",
+      "at": 0.0,
+      "dur": 1.84,
+      "audio": "audio/m4_m5_p877be90ae19_seg_5.mp3",
+      "text": "Nhưng mẹ chưa bao giờ trách.",
+      "character": "me"
+    },
+    {
+      "id": "seg_6",
+      "at": 2.42,
+      "dur": 4.782,
+      "audio": "audio/m4_m5_p877be90ae19_seg_6.mp3",
+      "text": "Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức.",
+      "character": "me"
+    }
+  ],
+  "camera": true,
+  "captions": true,
+  "gap": 0,
+  "leadIn": 0,
+  "stepGap": 0
+}
