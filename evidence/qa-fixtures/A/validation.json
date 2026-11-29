@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "scenes[0].actions[0]: 'lookAt' is catalog-only, not production-ready",
+    "scenes[0].actions[0]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+    "scenes[0].actions[1]: 'nod' is catalog-only, not production-ready",
+    "scenes[0].actions[1]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+    "scenes[0].actions[2]: 'wave' is catalog-only, not production-ready",
+    "scenes[0].actions[2]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+    "scenes[1]: 0.67s of the timeline has no scene",
+    "scenes[1].actions[0]: 'handOver' is catalog-only, not production-ready",
+    "scenes[1].actions[0]: M5.1 runtime measured 1.33–1.33s (8 browser runs, median 1.33s); planned 1.33s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+    "scenes[2]: 0.53s of the timeline has no scene",
+    "scenes[2].actions[0]: 'wave' is catalog-only, not production-ready",
+    "scenes[2].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+    "scenes[2].actions[1]: 'shake' is catalog-only, not production-ready",
+    "scenes[2].actions[1]: M5.1 runtime measured 1.50–1.50s (8 browser runs, median 1.50s); planned 1.50s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+    "scenes[3]: 0.63s of the timeline has no scene",
+    "scenes[3].actions[0]: 'wave' is catalog-only, not production-ready",
+    "scenes[3].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+    "scenes[3].actions[1]: 'nod' is catalog-only, not production-ready",
+    "scenes[3].actions[1]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+    "scenes[3].actions[2]: 'lookAt' is catalog-only, not production-ready",
+    "scenes[3].actions[2]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+    "0.66s of narration after the final scene has no scene"
+  ],
+  "info": {
+    "scenes": 4,
+    "segments": 5,
+    "catalogHash": "c24c5180e9c47692df4e59fa8cce4e78f6870996544dfa205926063f314f426a"
+  }
+}

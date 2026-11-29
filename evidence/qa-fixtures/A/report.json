@@ -1,0 +1,1874 @@
+{
+  "schemaVersion": "m5-2-qa-fixture/1",
+  "fixture": "A",
+  "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+  "generatedAt": "2026-11-28T15:28:07+00:00",
+  "baseUrl": "http://127.0.0.1:8320",
+  "authoredBy": "tools/m5_2_qa_fixtures.py",
+  "isUserPlan": false,
+  "isChatGptWebPlan": false,
+  "script": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đưa chiếc cốc, và người kia nhận lấy. Camera lần lượt chuyển từ toàn cảnh đến toàn thân, trung cảnh rồi cận mặt. Phụ đề luôn nằm trong vùng an toàn.",
+  "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+  "orientation": "vertical",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "checks": [
+    {
+      "name": "serverHealthy",
+      "pass": true,
+      "detail": {
+        "status": "ok",
+        "characters": 1,
+        "trash": 0,
+        "upstream": "f7f3512"
+      }
+    },
+    {
+      "name": "projectCreated",
+      "pass": true,
+      "detail": "pd28702ad7b4"
+    },
+    {
+      "name": "settingsApplied",
+      "pass": true,
+      "detail": {
+        "settings": {
+          "schemaVersion": "m5-project/1",
+          "id": "pd28702ad7b4",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:28:07+00:00",
+          "updatedAt": "2026-11-28T15:28:07+00:00",
+          "version": 2,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": false,
+            "status": "empty",
+            "scriptSha256": null,
+            "scriptVersion": null,
+            "sourceTaskId": null,
+            "duration": null,
+            "segments": 0,
+            "hasWav": false,
+            "hasMp3": false,
+            "hasSrt": false,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "missing",
+                "reason": "project not found"
+              }
+            }
+          },
+          "status": "Script Ready",
+          "statusDetail": {
+            "status": "Script Ready",
+            "label": "Script Ready",
+            "labels": [
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": false,
+              "hasWav": false,
+              "hasMp3": false,
+              "hasSrt": false,
+              "narrationReady": false,
+              "hasContext": false,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": false,
+            "hasWav": false,
+            "hasMp3": false,
+            "hasSrt": false,
+            "narrationReady": false,
+            "hasContext": false,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 1730,
+            "files": 5,
+            "script": 1091,
+            "voice": 177,
+            "context": 0,
+            "production": 0
+          }
+        },
+        "expectedOrientation": "vertical"
+      }
+    },
+    {
+      "name": "voiceReady",
+      "pass": true,
+      "detail": {
+        "ready": true,
+        "voice": "minhquang"
+      }
+    },
+    {
+      "name": "analysisPreservesScript",
+      "pass": true,
+      "detail": {
+        "segments": 5,
+        "characters": 306
+      }
+    },
+    {
+      "name": "ttsTaskCreated",
+      "pass": true,
+      "detail": "3a74909b2513"
+    },
+    {
+      "name": "ttsMerged",
+      "pass": true,
+      "detail": "in_memory"
+    },
+    {
+      "name": "ttsDone",
+      "pass": true,
+      "detail": {
+        "status": "done",
+        "error": null
+      }
+    },
+    {
+      "name": "actualTimingOnly",
+      "pass": true,
+      "detail": {
+        "chunks": 5,
+        "timed": 5
+      }
+    },
+    {
+      "name": "srtActualSegments",
+      "pass": true,
+      "detail": "actual-segment"
+    },
+    {
+      "name": "duration20To30s",
+      "pass": true,
+      "detail": {
+        "seconds": 21.53
+      }
+    },
+    {
+      "name": "narrationAttached",
+      "pass": true,
+      "detail": [
+        {
+          "name": "final.wav",
+          "bytes": 949638,
+          "sha256": "7719555c8456b3d470fcb07648603697e0a1cc58e4e417f871d6fed1257767e1"
+        },
+        {
+          "name": "final.mp3",
+          "bytes": 864173,
+          "sha256": "fba54d7f7138200da2272506b15df40fb641a1ac3186e12a1fd5d6bdead3644b"
+        },
+        {
+          "name": "final.srt",
+          "bytes": 563,
+          "sha256": "252aeebee70c334b73e7b65f1c82159f528e2090500983db523b1cf4f45a4e13"
+        }
+      ]
+    },
+    {
+      "name": "directorHandoff",
+      "pass": true,
+      "detail": "m5_pd28702ad7b4"
+    },
+    {
+      "name": "stateMissingBeforePlan",
+      "pass": true,
+      "detail": {
+        "status": "missing",
+        "fingerprint": null,
+        "revision": {
+          "name": "",
+          "contextRevision": "",
+          "fingerprint": null,
+          "short": ""
+        },
+        "reason": "no Director Plan"
+      }
+    },
+    {
+      "name": "contextExported",
+      "pass": true,
+      "detail": {
+        "contextRevision": "1:a94d22e30959d60e",
+        "contextFile": "v2/data/director/projects/m5_pd28702ad7b4/context.json"
+      }
+    },
+    {
+      "name": "contextQualificationHonest",
+      "pass": true,
+      "detail": {
+        "contextVersion": "m4-context/1",
+        "counts": {
+          "unsupported": 0,
+          "catalog-only": 0,
+          "runtime-verified": 86,
+          "visual-pending": 157,
+          "visual-approved": 0
+        }
+      }
+    },
+    {
+      "name": "validationPass",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "errors": [],
+        "warnings": 22
+      }
+    },
+    {
+      "name": "stateStaleCompileAfterPlan",
+      "pass": true,
+      "detail": {
+        "status": "stale-compile",
+        "fingerprint": "0a62c16290cc6be7f040ce075a717ef3816cf0fd1c930768f4c86045ef89d231",
+        "revision": {
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED — Director Plan",
+          "contextRevision": "1:a94d22e30959d60e",
+          "fingerprint": "0a62c16290cc6be7f040ce075a717ef3816cf0fd1c930768f4c86045ef89d231",
+          "short": "0a62c16290cc"
+        },
+        "reason": "compiled scenes no longer match the Director Plan"
+      }
+    },
+    {
+      "name": "compilePass",
+      "pass": true,
+      "detail": {
+        "version": "m4-compile/5",
+        "scenes": 4
+      }
+    },
+    {
+      "name": "compileVersionExpected",
+      "pass": true,
+      "detail": "m4-compile/5"
+    },
+    {
+      "name": "audioSyncPass",
+      "pass": true,
+      "detail": "PASS"
+    },
+    {
+      "name": "stateStaleRenderAfterCompile",
+      "pass": true,
+      "detail": {
+        "status": "stale-render",
+        "fingerprint": "0a62c16290cc6be7f040ce075a717ef3816cf0fd1c930768f4c86045ef89d231",
+        "revision": {
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED — Director Plan",
+          "contextRevision": "1:a94d22e30959d60e",
+          "fingerprint": "0a62c16290cc6be7f040ce075a717ef3816cf0fd1c930768f4c86045ef89d231",
+          "short": "0a62c16290cc"
+        },
+        "reason": "render report does not prove current MP4 bytes"
+      }
+    },
+    {
+      "name": "cachedCompileReused",
+      "pass": true,
+      "detail": {
+        "cached": true,
+        "version": "m4-compile/5"
+      }
+    },
+    {
+      "name": "stateStillStaleRenderAfterCachedCompile",
+      "pass": true,
+      "detail": {
+        "status": "stale-render",
+        "fingerprint": "0a62c16290cc6be7f040ce075a717ef3816cf0fd1c930768f4c86045ef89d231",
+        "revision": {
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED — Director Plan",
+          "contextRevision": "1:a94d22e30959d60e",
+          "fingerprint": "0a62c16290cc6be7f040ce075a717ef3816cf0fd1c930768f4c86045ef89d231",
+          "short": "0a62c16290cc"
+        },
+        "reason": "render report does not prove current MP4 bytes"
+      }
+    },
+    {
+      "name": "stateCurrentAfterRender",
+      "pass": true,
+      "detail": {
+        "status": "current",
+        "fingerprint": "0a62c16290cc6be7f040ce075a717ef3816cf0fd1c930768f4c86045ef89d231",
+        "revision": {
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED — Director Plan",
+          "contextRevision": "1:a94d22e30959d60e",
+          "fingerprint": "0a62c16290cc6be7f040ce075a717ef3816cf0fd1c930768f4c86045ef89d231",
+          "short": "0a62c16290cc"
+        },
+        "output": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4",
+        "outputAbs": "D:\\AI-Motion-Studio-V2\\v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4",
+        "sha256": "fc0a6408c0f956f1f4006912b0464db91db3578432caf0dfa706413f4f3b7c31",
+        "bytes": 2246173,
+        "renderedAt": "2026-11-28T15:30:33+00:00"
+      }
+    },
+    {
+      "name": "cachedCompileAfterRenderKeepsCurrent",
+      "pass": true,
+      "detail": {
+        "cached": true
+      }
+    },
+    {
+      "name": "forcedCompileRebuilt",
+      "pass": true,
+      "detail": {
+        "cached": null,
+        "version": "m4-compile/5"
+      }
+    },
+    {
+      "name": "forcedCompileVersionExpected",
+      "pass": true,
+      "detail": "m4-compile/5"
+    },
+    {
+      "name": "forcedCompileInvalidatesRender",
+      "pass": true,
+      "detail": {
+        "status": "stale-render",
+        "fingerprint": "0a62c16290cc6be7f040ce075a717ef3816cf0fd1c930768f4c86045ef89d231",
+        "revision": {
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED — Director Plan",
+          "contextRevision": "1:a94d22e30959d60e",
+          "fingerprint": "0a62c16290cc6be7f040ce075a717ef3816cf0fd1c930768f4c86045ef89d231",
+          "short": "0a62c16290cc"
+        },
+        "reason": "render report does not prove current MP4 bytes"
+      }
+    },
+    {
+      "name": "actionTimingPass",
+      "pass": true,
+      "detail": {
+        "plannedActions": 9,
+        "matchedActions": 9,
+        "withinOneFrame": 9,
+        "partialActions": 0,
+        "overlapConflicts": 0,
+        "concurrentGroups": 3,
+        "concurrentGroupsPass": 3,
+        "status": "PASS"
+      }
+    },
+    {
+      "name": "actionTimingWithinOneFrame",
+      "pass": true,
+      "detail": {
+        "plannedActions": 9,
+        "matchedActions": 9,
+        "withinOneFrame": 9,
+        "partialActions": 0,
+        "overlapConflicts": 0,
+        "concurrentGroups": 3,
+        "concurrentGroupsPass": 3,
+        "status": "PASS"
+      }
+    },
+    {
+      "name": "concurrencyPass",
+      "pass": true,
+      "detail": [
+        {
+          "plannedStart": 0.4,
+          "actions": [
+            "s1_a1",
+            "s1_a2"
+          ],
+          "characters": [
+            "a",
+            "b"
+          ],
+          "actualStartSpreadSeconds": 0.0,
+          "maxStartDriftFrames": 0.0,
+          "status": "PASS"
+        },
+        {
+          "plannedStart": 8.733333,
+          "actions": [
+            "s3_a1",
+            "s3_a2"
+          ],
+          "characters": [
+            "a",
+            "b"
+          ],
+          "actualStartSpreadSeconds": 0.0,
+          "maxStartDriftFrames": 0.0,
+          "status": "PASS"
+        },
+        {
+          "plannedStart": 14.0,
+          "actions": [
+            "s4_a1",
+            "s4_a2"
+          ],
+          "characters": [
+            "a",
+            "b"
+          ],
+          "actualStartSpreadSeconds": 0.0,
+          "maxStartDriftFrames": 0.0,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "noActionOverlapConflicts",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "propCupPartnerAndHiddenHold",
+      "pass": true,
+      "detail": {
+        "sceneId": "s2",
+        "compositionId": "m4_m5_pd28702ad7b4_s2",
+        "lookAtTargetPoint": false,
+        "lookAtCompiled": false,
+        "handOverSteps": 1,
+        "takeSteps": 1,
+        "handOverTakeSameStart": true,
+        "partnerTogetherInSceneScript": true,
+        "runtimeCodePath": "v2/scenes/m4_m5_pd28702ad7b4_s2/index.html",
+        "holdsCup": true,
+        "stepNames": [
+          "idle",
+          "idle",
+          "handOver",
+          "take",
+          "idle"
+        ]
+      }
+    },
+    {
+      "name": "trueHandOverTakeInteraction",
+      "pass": true,
+      "detail": {
+        "sceneId": "s2",
+        "compositionId": "m4_m5_pd28702ad7b4_s2",
+        "lookAtTargetPoint": false,
+        "lookAtCompiled": false,
+        "handOverSteps": 1,
+        "takeSteps": 1,
+        "handOverTakeSameStart": true,
+        "partnerTogetherInSceneScript": true,
+        "runtimeCodePath": "v2/scenes/m4_m5_pd28702ad7b4_s2/index.html",
+        "holdsCup": true,
+        "stepNames": [
+          "idle",
+          "idle",
+          "handOver",
+          "take",
+          "idle"
+        ]
+      }
+    },
+    {
+      "name": "lookAtTargetPointCompiled",
+      "pass": true,
+      "detail": [
+        {
+          "sceneId": "s1",
+          "lookAtTargetPoint": true,
+          "lookAtCompiled": true
+        },
+        {
+          "sceneId": "s2",
+          "lookAtTargetPoint": false,
+          "lookAtCompiled": false
+        },
+        {
+          "sceneId": "s3",
+          "lookAtTargetPoint": false,
+          "lookAtCompiled": false
+        },
+        {
+          "sceneId": "s4",
+          "lookAtTargetPoint": true,
+          "lookAtCompiled": true
+        }
+      ]
+    },
+    {
+      "name": "previewTimelineId_s1",
+      "pass": true,
+      "detail": "m4_m5_pd28702ad7b4_s1"
+    },
+    {
+      "name": "previewPass_s1",
+      "pass": true,
+      "detail": {
+        "failed": [],
+        "shotKinds": [
+          "wide"
+        ],
+        "caption": {
+          "left": 64.8,
+          "top": 1402,
+          "right": 1015.2,
+          "bottom": 1493.5,
+          "width": 950.39,
+          "height": 91.5
+        }
+      }
+    },
+    {
+      "name": "previewTimelineId_s2",
+      "pass": true,
+      "detail": "m4_m5_pd28702ad7b4_s2"
+    },
+    {
+      "name": "previewPass_s2",
+      "pass": true,
+      "detail": {
+        "failed": [],
+        "shotKinds": [
+          "full",
+          "wide"
+        ],
+        "caption": {
+          "left": 64.8,
+          "top": 1402,
+          "right": 1015.2,
+          "bottom": 1493.5,
+          "width": 950.39,
+          "height": 91.5
+        }
+      }
+    },
+    {
+      "name": "previewTimelineId_s3",
+      "pass": true,
+      "detail": "m4_m5_pd28702ad7b4_s3"
+    },
+    {
+      "name": "previewPass_s3",
+      "pass": true,
+      "detail": {
+        "failed": [],
+        "shotKinds": [
+          "chest",
+          "wide"
+        ],
+        "caption": {
+          "left": 64.8,
+          "top": 1402,
+          "right": 1015.2,
+          "bottom": 1493.5,
+          "width": 950.39,
+          "height": 91.5
+        }
+      }
+    },
+    {
+      "name": "previewTimelineId_s4",
+      "pass": true,
+      "detail": "m4_m5_pd28702ad7b4_s4"
+    },
+    {
+      "name": "previewPass_s4",
+      "pass": true,
+      "detail": {
+        "failed": [],
+        "shotKinds": [
+          "face",
+          "wide"
+        ],
+        "caption": {
+          "left": 64.8,
+          "top": 1402,
+          "right": 1015.2,
+          "bottom": 1493.5,
+          "width": 950.39,
+          "height": 91.5
+        }
+      }
+    },
+    {
+      "name": "cameraWideFullChestFace",
+      "pass": true,
+      "detail": {
+        "observed": [
+          "chest",
+          "face",
+          "full",
+          "wide"
+        ]
+      }
+    },
+    {
+      "name": "subtitleSafeArea",
+      "pass": true,
+      "detail": [
+        {
+          "sceneId": "s1",
+          "rect": {
+            "left": 64.8,
+            "top": 1402,
+            "right": 1015.2,
+            "bottom": 1493.5,
+            "width": 950.39,
+            "height": 91.5
+          }
+        },
+        {
+          "sceneId": "s2",
+          "rect": {
+            "left": 64.8,
+            "top": 1402,
+            "right": 1015.2,
+            "bottom": 1493.5,
+            "width": 950.39,
+            "height": 91.5
+          }
+        },
+        {
+          "sceneId": "s3",
+          "rect": {
+            "left": 64.8,
+            "top": 1402,
+            "right": 1015.2,
+            "bottom": 1493.5,
+            "width": 950.39,
+            "height": 91.5
+          }
+        },
+        {
+          "sceneId": "s4",
+          "rect": {
+            "left": 64.8,
+            "top": 1402,
+            "right": 1015.2,
+            "bottom": 1493.5,
+            "width": 950.39,
+            "height": 91.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "finalRenderCurrent",
+      "pass": true,
+      "detail": {
+        "status": "current",
+        "fingerprint": "0a62c16290cc6be7f040ce075a717ef3816cf0fd1c930768f4c86045ef89d231",
+        "revision": {
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED — Director Plan",
+          "contextRevision": "1:a94d22e30959d60e",
+          "fingerprint": "0a62c16290cc6be7f040ce075a717ef3816cf0fd1c930768f4c86045ef89d231",
+          "short": "0a62c16290cc"
+        },
+        "output": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4",
+        "outputAbs": "D:\\AI-Motion-Studio-V2\\v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4",
+        "sha256": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055",
+        "bytes": 2241637,
+        "renderedAt": "2026-11-28T15:33:07+00:00"
+      }
+    },
+    {
+      "name": "finalRenderJobDone",
+      "pass": true,
+      "detail": "done"
+    },
+    {
+      "name": "renderOutputDeclared",
+      "pass": true,
+      "detail": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4"
+    },
+    {
+      "name": "mp4BytesMatchRenderStatus",
+      "pass": true,
+      "detail": {
+        "downloaded": 2241637,
+        "status": 2241637,
+        "report": 2241637
+      }
+    },
+    {
+      "name": "mp4ShaMatchesRenderEvidence",
+      "pass": true,
+      "detail": {
+        "downloaded": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055",
+        "status": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055",
+        "verify": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055"
+      }
+    },
+    {
+      "name": "videoCodecH264",
+      "pass": true,
+      "detail": "h264"
+    },
+    {
+      "name": "audioCodecAac",
+      "pass": true,
+      "detail": "aac"
+    },
+    {
+      "name": "resolutionMatchesFixture",
+      "pass": true,
+      "detail": {
+        "actual": [
+          1080,
+          1920
+        ],
+        "expected": {
+          "width": 1080,
+          "height": 1920
+        }
+      }
+    },
+    {
+      "name": "fps30",
+      "pass": true,
+      "detail": "4961280/165371"
+    },
+    {
+      "name": "duration20To30s",
+      "pass": true,
+      "detail": 21.532682
+    },
+    {
+      "name": "frameCountMatchesTimeline",
+      "pass": true,
+      "detail": {
+        "counted": 646,
+        "expected": 646
+      }
+    },
+    {
+      "name": "fullDecodeClean",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "noBlackLongerThanHalfSecond",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "noSilenceLongerThanTwoSeconds",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "renderTimelinePass",
+      "pass": true,
+      "detail": {
+        "status": "PASS",
+        "frames": 646
+      }
+    },
+    {
+      "name": "contactSheetFrames",
+      "pass": true,
+      "detail": [
+        {
+          "index": 1,
+          "sceneId": "s1",
+          "timeSeconds": 2.45,
+          "image": "evidence/qa-fixtures/A/frame_01.png",
+          "sha256": "e34496522061b2f5fa60c03b6e74aecbb40f75b669e69b0c7bc1bb89322923ae",
+          "pass": true
+        },
+        {
+          "index": 2,
+          "sceneId": "s2",
+          "timeSeconds": 6.633,
+          "image": "evidence/qa-fixtures/A/frame_02.png",
+          "sha256": "ebe8cab8ff6a5d42d7e2438e23f05f7647a9a84f11e7cf2f37a669496dd9c0da",
+          "pass": true
+        },
+        {
+          "index": 3,
+          "sceneId": "s3",
+          "timeSeconds": 10.55,
+          "image": "evidence/qa-fixtures/A/frame_03.png",
+          "sha256": "5bff18ff6a77a59ffaea7d53726c81886ce298d3bf5f1f4f0379c61a0a7bb89a",
+          "pass": true
+        },
+        {
+          "index": 4,
+          "sceneId": "s4",
+          "timeSeconds": 17.183,
+          "image": "evidence/qa-fixtures/A/frame_04.png",
+          "sha256": "60e41b7d9246da4d2a84e1a534f692faf056d7011bccd63ec28ee159b41fdf52",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "contactSheetCreated",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "statuses": {
+    "VALIDATION_STATUS": "PASS",
+    "COMPILE_STATUS": "PASS",
+    "PREVIEW_STATUS": "PASS",
+    "RENDER_STATUS": "PASS",
+    "ACTION_TIMING_STATUS": "PASS",
+    "INTERACTION_STATUS": "PASS",
+    "CAMERA_CONTROL_STATUS": "PASS",
+    "SUBTITLE_SAFETY_STATUS": "PASS",
+    "AUDIO_SYNC_STATUS": "PASS",
+    "CACHE_STATUS": "PASS",
+    "TECHNICAL_STATUS": "PASS",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+  },
+  "project": {
+    "id": "pd28702ad7b4",
+    "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+    "settings": {
+      "schemaVersion": "m5-project/1",
+      "id": "pd28702ad7b4",
+      "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+      "orientation": "vertical",
+      "resolution": {
+        "width": 1080,
+        "height": 1920
+      },
+      "fps": 30,
+      "snapshots": {},
+      "createdAt": "2026-11-28T15:28:07+00:00",
+      "updatedAt": "2026-11-28T15:28:07+00:00",
+      "version": 2,
+      "scriptVersion": "v0001",
+      "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+      "trashed": false,
+      "script": {
+        "currentVersion": "v0001",
+        "selected": "v0001",
+        "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+        "bytes": 398,
+        "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+        "versionCount": 1,
+        "versions": [
+          "v0001"
+        ]
+      },
+      "narration": {
+        "attached": false,
+        "status": "empty",
+        "scriptSha256": null,
+        "scriptVersion": null,
+        "sourceTaskId": null,
+        "duration": null,
+        "segments": 0,
+        "hasWav": false,
+        "hasMp3": false,
+        "hasSrt": false,
+        "stale": false,
+        "directorRender": {
+          "ok": false,
+          "output": null,
+          "exists": false,
+          "verify": {
+            "sha256": null,
+            "bytes": null,
+            "renderedAt": null,
+            "status": "missing",
+            "reason": "project not found"
+          }
+        }
+      },
+      "status": "Script Ready",
+      "statusDetail": {
+        "status": "Script Ready",
+        "label": "Script Ready",
+        "labels": [
+          "Script Ready"
+        ],
+        "flags": {
+          "hasScript": true,
+          "stale": false,
+          "scriptStale": false,
+          "narrationStale": false,
+          "narrationGenerating": false,
+          "hasNarration": false,
+          "hasWav": false,
+          "hasMp3": false,
+          "hasSrt": false,
+          "narrationReady": false,
+          "hasContext": false,
+          "hasPlan": false,
+          "validationPassed": false,
+          "validationFailed": false,
+          "compiled": false,
+          "rendering": false,
+          "rendered": false,
+          "renderFailed": false,
+          "trashed": false,
+          "directorRendered": false,
+          "directorRenderOutput": null
+        },
+        "reasons": [
+          "derived from persisted project artifacts"
+        ],
+        "stale": false
+      },
+      "flags": {
+        "hasScript": true,
+        "stale": false,
+        "scriptStale": false,
+        "narrationStale": false,
+        "narrationGenerating": false,
+        "hasNarration": false,
+        "hasWav": false,
+        "hasMp3": false,
+        "hasSrt": false,
+        "narrationReady": false,
+        "hasContext": false,
+        "hasPlan": false,
+        "validationPassed": false,
+        "validationFailed": false,
+        "compiled": false,
+        "rendering": false,
+        "rendered": false,
+        "renderFailed": false,
+        "trashed": false,
+        "directorRendered": false,
+        "directorRenderOutput": null
+      },
+      "bytes": {
+        "total": 1730,
+        "files": 5,
+        "script": 1091,
+        "voice": 177,
+        "context": 0,
+        "production": 0
+      }
+    }
+  },
+  "voice": {
+    "taskId": "3a74909b2513",
+    "voiceId": "minhquang",
+    "style": "cham_rai",
+    "durationSeconds": 21.53,
+    "segmentCount": 5,
+    "manifestSha256": "ea18f699efdee77521386922b80345bcd88d9b7c28add6752c46596656c5cdde"
+  },
+  "director": {
+    "id": "m5_pd28702ad7b4",
+    "revision": 1,
+    "fingerprint": "a94d22e30959d60eba9fc4f6fba6195e98b9af848561a455acab21b506320fcb"
+  },
+  "plan": {
+    "path": "evidence/qa-fixtures/A/plan.json",
+    "sceneCount": 4,
+    "actionCount": 9,
+    "cameraTracks": [
+      "wide",
+      "full",
+      "chest",
+      "face"
+    ]
+  },
+  "renderStates": {
+    "beforePlan": "missing",
+    "afterPlan": "stale-compile",
+    "afterCompile": "stale-render",
+    "afterCachedCompile": "stale-render",
+    "afterRender": "current",
+    "afterForcedCompile": "stale-render",
+    "afterForcedRender": "current"
+  },
+  "firstRender": {
+    "job": "m4d31735239cc7",
+    "status": "done",
+    "output": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4"
+  },
+  "actionTiming": {
+    "plannedActions": 9,
+    "matchedActions": 9,
+    "withinOneFrame": 9,
+    "partialActions": 0,
+    "overlapConflicts": 0,
+    "concurrentGroups": 3,
+    "concurrentGroupsPass": 3,
+    "status": "PASS"
+  },
+  "interactions": [
+    {
+      "sceneId": "s1",
+      "compositionId": "m4_m5_pd28702ad7b4_s1",
+      "lookAtTargetPoint": true,
+      "lookAtCompiled": true,
+      "handOverSteps": 0,
+      "takeSteps": 0,
+      "handOverTakeSameStart": false,
+      "partnerTogetherInSceneScript": false,
+      "runtimeCodePath": "v2/scenes/m4_m5_pd28702ad7b4_s1/index.html",
+      "holdsCup": true,
+      "stepNames": [
+        "idle",
+        "idle",
+        "lookAt",
+        "nod",
+        "idle",
+        "wave",
+        "idle"
+      ]
+    },
+    {
+      "sceneId": "s2",
+      "compositionId": "m4_m5_pd28702ad7b4_s2",
+      "lookAtTargetPoint": false,
+      "lookAtCompiled": false,
+      "handOverSteps": 1,
+      "takeSteps": 1,
+      "handOverTakeSameStart": true,
+      "partnerTogetherInSceneScript": true,
+      "runtimeCodePath": "v2/scenes/m4_m5_pd28702ad7b4_s2/index.html",
+      "holdsCup": true,
+      "stepNames": [
+        "idle",
+        "idle",
+        "handOver",
+        "take",
+        "idle"
+      ]
+    },
+    {
+      "sceneId": "s3",
+      "compositionId": "m4_m5_pd28702ad7b4_s3",
+      "lookAtTargetPoint": false,
+      "lookAtCompiled": false,
+      "handOverSteps": 0,
+      "takeSteps": 0,
+      "handOverTakeSameStart": false,
+      "partnerTogetherInSceneScript": false,
+      "runtimeCodePath": "v2/scenes/m4_m5_pd28702ad7b4_s3/index.html",
+      "holdsCup": true,
+      "stepNames": [
+        "idle",
+        "idle",
+        "wave",
+        "shake",
+        "idle"
+      ]
+    },
+    {
+      "sceneId": "s4",
+      "compositionId": "m4_m5_pd28702ad7b4_s4",
+      "lookAtTargetPoint": true,
+      "lookAtCompiled": true,
+      "handOverSteps": 0,
+      "takeSteps": 0,
+      "handOverTakeSameStart": false,
+      "partnerTogetherInSceneScript": false,
+      "runtimeCodePath": "v2/scenes/m4_m5_pd28702ad7b4_s4/index.html",
+      "holdsCup": true,
+      "stepNames": [
+        "idle",
+        "idle",
+        "wave",
+        "nod",
+        "idle",
+        "lookAt",
+        "idle",
+        "idle"
+      ]
+    }
+  ],
+  "previews": [
+    {
+      "sceneId": "s1",
+      "compositionId": "m4_m5_pd28702ad7b4_s1",
+      "timelineId": "m4-m5-pd28702ad7b4-s1",
+      "expectedShot": "wide",
+      "shotKinds": [
+        "wide"
+      ],
+      "shots": [
+        {
+          "localStart": 0,
+          "localEnd": 0.6,
+          "duration": 0.6,
+          "kind": "wide",
+          "target": {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          },
+          "subjects": []
+        }
+      ],
+      "samples": [
+        {
+          "at": 0.6,
+          "shotKind": "wide",
+          "wallTransform": "matrix(1, 0, 0, 1, 0, 0)",
+          "computedWallScale": 1,
+          "targetScale": 1,
+          "captionTransform": "matrix(1, 0, 0, 1, -475.195, 0)"
+        }
+      ],
+      "overlappingShots": false,
+      "scaleDeltas": [
+        0.0
+      ],
+      "actionStepCount": 7,
+      "shotLogEntries": 0,
+      "framingEntries": 0,
+      "caption": {
+        "exists": true,
+        "layoutIgnore": true,
+        "text": "do QA dựng trực tiếp",
+        "rect": {
+          "left": 64.8,
+          "top": 1402,
+          "right": 1015.2,
+          "bottom": 1493.5,
+          "width": 950.39,
+          "height": 91.5
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": 1
+      },
+      "safeMargins": {
+        "top": 96,
+        "right": 48,
+        "bottom": 180,
+        "left": 48
+      },
+      "captionInsideSafeArea": true,
+      "viewport": {
+        "width": 1080,
+        "height": 1920,
+        "scrollWidth": 1080,
+        "horizontalOverflow": false
+      },
+      "seekSeconds": 2.443,
+      "checks": {
+        "exit0": true,
+        "timelineLoaded": true,
+        "firstShotMatchesPlan": true,
+        "mandatoryShotKind": true,
+        "shotScalesMatchTargets": true,
+        "captionLayoutIgnore": true,
+        "captionInsideSafeArea": true,
+        "captionUnaffectedByCamera": true,
+        "noHorizontalOverflow": true,
+        "screenshotSaved": true,
+        "noPageErrors": true,
+        "noExternalRequests": true
+      },
+      "pass": true,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "evidence/qa-fixtures/A/preview-s1.png",
+      "screenshotSha256": "d68d68976d51335ed45db993d7940a4a8f1636e3577b6e326d6eb8b391dd74e4",
+      "stderrTail": ""
+    },
+    {
+      "sceneId": "s2",
+      "compositionId": "m4_m5_pd28702ad7b4_s2",
+      "timelineId": "m4-m5-pd28702ad7b4-s2",
+      "expectedShot": "full",
+      "shotKinds": [
+        "full",
+        "wide"
+      ],
+      "shots": [
+        {
+          "localStart": 0,
+          "localEnd": 0.6,
+          "duration": 0.6,
+          "kind": "full",
+          "target": {
+            "x": -361.14040378278526,
+            "y": -1111.0464045588005,
+            "scale": 1.5786700023743754
+          },
+          "subjects": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "localStart": 0.05,
+          "localEnd": 0.65,
+          "duration": 0.6,
+          "kind": "wide",
+          "target": {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          },
+          "subjects": []
+        }
+      ],
+      "samples": [
+        {
+          "at": 0.04,
+          "shotKind": "full",
+          "wallTransform": "matrix(1.0007, 0, 0, 1.0007, -0.428, -1.3168)",
+          "computedWallScale": 1.0007,
+          "targetScale": 1.5786700023743754,
+          "captionTransform": "matrix(1, 0, 0, 1, -475.195, 0)"
+        },
+        {
+          "at": 0.65,
+          "shotKind": "wide",
+          "wallTransform": "matrix(1, 0, 0, 1, 0, 0)",
+          "computedWallScale": 1,
+          "targetScale": 1,
+          "captionTransform": "matrix(1, 0, 0, 1, -475.195, 0)"
+        }
+      ],
+      "overlappingShots": true,
+      "scaleDeltas": [
+        0.5779700023743755,
+        0.0
+      ],
+      "actionStepCount": 5,
+      "shotLogEntries": 0,
+      "framingEntries": 0,
+      "caption": {
+        "exists": true,
+        "layoutIgnore": true,
+        "text": "trong khung hình dọc.",
+        "rect": {
+          "left": 64.8,
+          "top": 1402,
+          "right": 1015.2,
+          "bottom": 1493.5,
+          "width": 950.39,
+          "height": 91.5
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": 1
+      },
+      "safeMargins": {
+        "top": 96,
+        "right": 48,
+        "bottom": 180,
+        "left": 48
+      },
+      "captionInsideSafeArea": true,
+      "viewport": {
+        "width": 1080,
+        "height": 1920,
+        "scrollWidth": 1080,
+        "horizontalOverflow": false
+      },
+      "seekSeconds": 1.054,
+      "checks": {
+        "exit0": true,
+        "timelineLoaded": true,
+        "firstShotMatchesPlan": true,
+        "mandatoryShotKind": true,
+        "shotScalesMatchTargets": true,
+        "captionLayoutIgnore": true,
+        "captionInsideSafeArea": true,
+        "captionUnaffectedByCamera": true,
+        "noHorizontalOverflow": true,
+        "screenshotSaved": true,
+        "noPageErrors": true,
+        "noExternalRequests": true
+      },
+      "pass": true,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "evidence/qa-fixtures/A/preview-s2.png",
+      "screenshotSha256": "4178cdafdad4da38be64d498d1e789ccd93fc19676052249f3b6811ff8a8902e",
+      "stderrTail": ""
+    },
+    {
+      "sceneId": "s3",
+      "compositionId": "m4_m5_pd28702ad7b4_s3",
+      "timelineId": "m4-m5-pd28702ad7b4-s3",
+      "expectedShot": "chest",
+      "shotKinds": [
+        "chest",
+        "wide"
+      ],
+      "shots": [
+        {
+          "localStart": 0,
+          "localEnd": 0.6,
+          "duration": 0.6,
+          "kind": "chest",
+          "target": {
+            "x": -550.5980736876404,
+            "y": -1377.2395669754073,
+            "scale": 1.8985471915935912
+          },
+          "subjects": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "localStart": 0.25,
+          "localEnd": 0.85,
+          "duration": 0.6,
+          "kind": "wide",
+          "target": {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          },
+          "subjects": []
+        }
+      ],
+      "samples": [
+        {
+          "at": 0.24,
+          "shotKind": "chest",
+          "wallTransform": "matrix(1.23, 0, 0, 1.23, -140.953, -352.573)",
+          "computedWallScale": 1.23,
+          "targetScale": 1.8985471915935912,
+          "captionTransform": "matrix(1, 0, 0, 1, -475.195, 0)"
+        },
+        {
+          "at": 0.85,
+          "shotKind": "wide",
+          "wallTransform": "matrix(1, 0, 0, 1, 0, 0)",
+          "computedWallScale": 1,
+          "targetScale": 1,
+          "captionTransform": "matrix(1, 0, 0, 1, -475.195, 0)"
+        }
+      ],
+      "overlappingShots": true,
+      "scaleDeltas": [
+        0.6685471915935912,
+        0.0
+      ],
+      "actionStepCount": 5,
+      "shotLogEntries": 0,
+      "framingEntries": 0,
+      "caption": {
+        "exists": true,
+        "layoutIgnore": true,
+        "text": "đưa chiếc cốc,",
+        "rect": {
+          "left": 64.8,
+          "top": 1402,
+          "right": 1015.2,
+          "bottom": 1493.5,
+          "width": 950.39,
+          "height": 91.5
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": 1
+      },
+      "safeMargins": {
+        "top": 96,
+        "right": 48,
+        "bottom": 180,
+        "left": 48
+      },
+      "captionInsideSafeArea": true,
+      "viewport": {
+        "width": 1080,
+        "height": 1920,
+        "scrollWidth": 1080,
+        "horizontalOverflow": false
+      },
+      "seekSeconds": 2.314,
+      "checks": {
+        "exit0": true,
+        "timelineLoaded": true,
+        "firstShotMatchesPlan": true,
+        "mandatoryShotKind": true,
+        "shotScalesMatchTargets": true,
+        "captionLayoutIgnore": true,
+        "captionInsideSafeArea": true,
+        "captionUnaffectedByCamera": true,
+        "noHorizontalOverflow": true,
+        "screenshotSaved": true,
+        "noPageErrors": true,
+        "noExternalRequests": true
+      },
+      "pass": true,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "evidence/qa-fixtures/A/preview-s3.png",
+      "screenshotSha256": "cda62f679f978ff2ef5f46d707d628e32af1e9c1be3a11a59edfd0861156ae2c",
+      "stderrTail": ""
+    },
+    {
+      "sceneId": "s4",
+      "compositionId": "m4_m5_pd28702ad7b4_s4",
+      "timelineId": "m4-m5-pd28702ad7b4-s4",
+      "expectedShot": "face",
+      "shotKinds": [
+        "face",
+        "wide"
+      ],
+      "shots": [
+        {
+          "localStart": 0,
+          "localEnd": 0.6,
+          "duration": 0.6,
+          "kind": "face",
+          "target": {
+            "x": -704.1807256326001,
+            "y": -1489.075627864102,
+            "scale": 2.16615286226324
+          },
+          "subjects": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "localStart": 0.25,
+          "localEnd": 0.85,
+          "duration": 0.6,
+          "kind": "wide",
+          "target": {
+            "x": 0,
+            "y": 0,
+            "scale": 1
+          },
+          "subjects": []
+        }
+      ],
+      "samples": [
+        {
+          "at": 0.24,
+          "shotKind": "face",
+          "wallTransform": "matrix(1.2985, 0, 0, 1.2985, -180.27, -381.203)",
+          "computedWallScale": 1.2985,
+          "targetScale": 2.16615286226324,
+          "captionTransform": "matrix(1, 0, 0, 1, -475.195, 0)"
+        },
+        {
+          "at": 0.85,
+          "shotKind": "wide",
+          "wallTransform": "matrix(1, 0, 0, 1, 0, 0)",
+          "computedWallScale": 1,
+          "targetScale": 1,
+          "captionTransform": "matrix(1, 0, 0, 1, -475.195, 0)"
+        }
+      ],
+      "overlappingShots": true,
+      "scaleDeltas": [
+        0.8676528622632402,
+        0.0
+      ],
+      "actionStepCount": 8,
+      "shotLogEntries": 0,
+      "framingEntries": 0,
+      "caption": {
+        "exists": true,
+        "layoutIgnore": true,
+        "text": "trong vùng an toàn.",
+        "rect": {
+          "left": 64.8,
+          "top": 1402,
+          "right": 1015.2,
+          "bottom": 1493.5,
+          "width": 950.39,
+          "height": 91.5
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": 1
+      },
+      "safeMargins": {
+        "top": 96,
+        "right": 48,
+        "bottom": 180,
+        "left": 48
+      },
+      "captionInsideSafeArea": true,
+      "viewport": {
+        "width": 1080,
+        "height": 1920,
+        "scrollWidth": 1080,
+        "horizontalOverflow": false
+      },
+      "seekSeconds": 6.253,
+      "checks": {
+        "exit0": true,
+        "timelineLoaded": true,
+        "firstShotMatchesPlan": true,
+        "mandatoryShotKind": true,
+        "shotScalesMatchTargets": true,
+        "captionLayoutIgnore": true,
+        "captionInsideSafeArea": true,
+        "captionUnaffectedByCamera": true,
+        "noHorizontalOverflow": true,
+        "screenshotSaved": true,
+        "noPageErrors": true,
+        "noExternalRequests": true
+      },
+      "pass": true,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "evidence/qa-fixtures/A/preview-s4.png",
+      "screenshotSha256": "b048253982471ac56e4029c45acc35ca07a2dca03d7de0a601fbd7db9296109a",
+      "stderrTail": ""
+    }
+  ],
+  "cameraKinds": [
+    "chest",
+    "face",
+    "full",
+    "wide"
+  ],
+  "render": {
+    "job": "m4119dfa0035b5",
+    "status": "done",
+    "state": "current",
+    "output": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4"
+  },
+  "video": {
+    "output": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4",
+    "downloaded": "evidence/qa-fixtures/A/fixture-A.mp4",
+    "bytes": 2241637,
+    "sha256": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055",
+    "renderStatusSha256": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055",
+    "verify": {
+      "ok": true,
+      "duration": 21.532682,
+      "expected": 21.53,
+      "videoDuration": "21.532682",
+      "videoFrames": 646,
+      "fps": "30/1",
+      "width": 1080,
+      "height": 1920,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "sampleRate": "44100",
+      "channels": 1,
+      "sha256": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055",
+      "bytes": 2241637,
+      "path": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4",
+      "audioSha256": "fba54d7f7138200da2272506b15df40fb641a1ac3186e12a1fd5d6bdead3644b"
+    },
+    "probe": {
+      "format": {
+        "filename": "D:\\AI-Motion-Studio-V2\\evidence\\qa-fixtures\\A\\fixture-A.mp4",
+        "nb_streams": 2,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "21.532682",
+        "size": "2241637",
+        "bit_rate": "832831",
+        "probe_score": 100,
+        "tags": {
+          "major_brand": "isom",
+          "minor_version": "512",
+          "compatible_brands": "isomiso2avc1mp41",
+          "encoder": "Lavf63.1.102"
+        }
+      },
+      "video": {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "mime_codec_string": "avc1.640028",
+        "width": 1080,
+        "height": 1920,
+        "coded_width": 1080,
+        "coded_height": 1920,
+        "has_b_frames": 2,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "9:16",
+        "pix_fmt": "yuv420p",
+        "level": 40,
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "4961280/165371",
+        "time_base": "1/15360",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 330742,
+        "duration": "21.532682",
+        "bit_rate": "726147",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "646",
+        "extradata_size": 50,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "encoder": "Lavc63.1.102 libx264"
+        }
+      },
+      "audio": {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "mime_codec_string": "mp4a.40.2",
+        "sample_fmt": "fltp",
+        "sample_rate": "44100",
+        "channels": 1,
+        "channel_layout": "mono",
+        "bits_per_sample": 0,
+        "initial_padding": 1024,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/44100",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 949473,
+        "duration": "21.530000",
+        "bit_rate": "97407",
+        "nb_frames": "929",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler"
+        }
+      }
+    },
+    "durationSeconds": 21.532682,
+    "fps": 30.00090705141772,
+    "frameCount": 646,
+    "blackIntervals": [],
+    "silenceGaps": [],
+    "timeline": {
+      "frameSeconds": 0.03333333333333333,
+      "status": "PASS",
+      "scenes": [
+        {
+          "id": "s1",
+          "compiledStart": 0.0,
+          "renderStart": 0.0,
+          "frame": 0,
+          "delta": 0.0,
+          "pass": true
+        },
+        {
+          "id": "s2",
+          "compiledStart": 5.566667,
+          "renderStart": 5.566667,
+          "frame": 167,
+          "delta": -0.0,
+          "pass": true
+        },
+        {
+          "id": "s3",
+          "compiledStart": 8.233333,
+          "renderStart": 8.233333,
+          "frame": 247,
+          "delta": 0.0,
+          "pass": true
+        },
+        {
+          "id": "s4",
+          "compiledStart": 13.5,
+          "renderStart": 13.5,
+          "frame": 405,
+          "delta": 0.0,
+          "pass": true
+        }
+      ],
+      "gaps": [
+        {
+          "after": "s1",
+          "before": "s2",
+          "declared": 0.666667,
+          "rendered": 0.666667,
+          "frames": 20,
+          "delta": -0.0,
+          "pass": true
+        },
+        {
+          "after": "s2",
+          "before": "s3",
+          "declared": 0.533333,
+          "rendered": 0.533333,
+          "frames": 16,
+          "delta": 0.0,
+          "pass": true
+        },
+        {
+          "after": "s3",
+          "before": "s4",
+          "declared": 0.633333,
+          "rendered": 0.633333,
+          "frames": 19,
+          "delta": 0.0,
+          "pass": true
+        }
+      ],
+      "videoFrames": 646,
+      "videoDuration": 21.533333,
+      "narrationDuration": 21.53
+    }
+  },
+  "contactSheet": {
+    "frames": [
+      {
+        "index": 1,
+        "sceneId": "s1",
+        "timeSeconds": 2.45,
+        "image": "evidence/qa-fixtures/A/frame_01.png",
+        "sha256": "e34496522061b2f5fa60c03b6e74aecbb40f75b669e69b0c7bc1bb89322923ae",
+        "pass": true
+      },
+      {
+        "index": 2,
+        "sceneId": "s2",
+        "timeSeconds": 6.633,
+        "image": "evidence/qa-fixtures/A/frame_02.png",
+        "sha256": "ebe8cab8ff6a5d42d7e2438e23f05f7647a9a84f11e7cf2f37a669496dd9c0da",
+        "pass": true
+      },
+      {
+        "index": 3,
+        "sceneId": "s3",
+        "timeSeconds": 10.55,
+        "image": "evidence/qa-fixtures/A/frame_03.png",
+        "sha256": "5bff18ff6a77a59ffaea7d53726c81886ce298d3bf5f1f4f0379c61a0a7bb89a",
+        "pass": true
+      },
+      {
+        "index": 4,
+        "sceneId": "s4",
+        "timeSeconds": 17.183,
+        "image": "evidence/qa-fixtures/A/frame_04.png",
+        "sha256": "60e41b7d9246da4d2a84e1a534f692faf056d7011bccd63ec28ee159b41fdf52",
+        "pass": true
+      }
+    ],
+    "path": "evidence/qa-fixtures/A/contact-sheet.png",
+    "sha256": "f7e67d3b11e4c6733b7e04ba37ff01ac693d34b9a5cdc9f83f0e59c1a975ff36",
+    "bytes": 133339
+  },
+  "status": "PASS"
+}

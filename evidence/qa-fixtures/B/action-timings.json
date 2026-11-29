@@ -1,0 +1,436 @@
+{
+  "schemaVersion": "m5-2-action-timing/1",
+  "projectId": "m5_p96a990dc9ba",
+  "generatedAt": "2026-11-28T15:04:47.671235+00:00",
+  "source": {
+    "compile": "v2/data/director/projects/m5_p96a990dc9ba/compile.json",
+    "plan": "v2/data/director/projects/m5_p96a990dc9ba/plan.json",
+    "timings": "v2/scenes/<compositionId>/timings.json",
+    "authority": "compiled timings.json.actionSteps, not isolated sequence().duration(); plan actions[].at is absolute, actionSteps[].start is scene-relative",
+    "frameSeconds": 0.03333333333333333,
+    "toleranceFrames": 1.0
+  },
+  "summary": {
+    "plannedActions": 9,
+    "matchedActions": 9,
+    "withinOneFrame": 9,
+    "partialActions": 0,
+    "overlapConflicts": 0,
+    "concurrentGroups": 3,
+    "concurrentGroupsPass": 3,
+    "status": "PASS"
+  },
+  "scenes": [
+    {
+      "sceneId": "s1",
+      "compositionId": "m4_m5_p96a990dc9ba_s1",
+      "plannedStart": 0.0,
+      "plannedEnd": 4.966667,
+      "plannedDuration": 4.966667,
+      "compiledMeasuredDuration": 5.6,
+      "timingsDuration": 5.6,
+      "actionStepCount": 7,
+      "plannedActionCount": 3,
+      "compileVersion": null
+    },
+    {
+      "sceneId": "s2",
+      "compositionId": "m4_m5_p96a990dc9ba_s2",
+      "plannedStart": 5.633333,
+      "plannedEnd": 8.233333,
+      "plannedDuration": 2.6,
+      "compiledMeasuredDuration": 3.3,
+      "timingsDuration": 3.3,
+      "actionStepCount": 5,
+      "plannedActionCount": 1,
+      "compileVersion": null
+    },
+    {
+      "sceneId": "s3",
+      "compositionId": "m4_m5_p96a990dc9ba_s3",
+      "plannedStart": 8.766667,
+      "plannedEnd": 11.666667,
+      "plannedDuration": 2.9,
+      "compiledMeasuredDuration": 3.4,
+      "timingsDuration": 3.4,
+      "actionStepCount": 5,
+      "plannedActionCount": 2,
+      "compileVersion": null
+    },
+    {
+      "sceneId": "s4",
+      "compositionId": "m4_m5_p96a990dc9ba_s4",
+      "plannedStart": 11.866667,
+      "plannedEnd": 20.466667,
+      "plannedDuration": 8.6,
+      "compiledMeasuredDuration": 9.3,
+      "timingsDuration": 9.3,
+      "actionStepCount": 8,
+      "plannedActionCount": 3,
+      "compileVersion": null
+    }
+  ],
+  "actions": [
+    {
+      "id": "s1_a1",
+      "sceneId": "s1",
+      "character": "a",
+      "catalogAction": "lookAt",
+      "runtimeAction": "lookAt",
+      "expandedSteps": [
+        "lookAt"
+      ],
+      "plannedStart": 0.4,
+      "actualStart": 0.4,
+      "plannedEnd": 2.3,
+      "actualEnd": 2.3,
+      "plannedDuration": 1.9,
+      "actualDuration": 1.9,
+      "plannedDurationSource": "director plan",
+      "deltaSeconds": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "deltaFrames": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "withinOneFrame": true,
+      "status": "PASS",
+      "reasons": [],
+      "compiledSteps": [
+        {
+          "name": "lookAt",
+          "start": 0.4,
+          "end": 2.3
+        }
+      ]
+    },
+    {
+      "id": "s1_a2",
+      "sceneId": "s1",
+      "character": "b",
+      "catalogAction": "nod",
+      "runtimeAction": "nod",
+      "expandedSteps": [
+        "nod"
+      ],
+      "plannedStart": 0.4,
+      "actualStart": 0.4,
+      "plannedEnd": 1.8,
+      "actualEnd": 1.8,
+      "plannedDuration": 1.4,
+      "actualDuration": 1.4,
+      "plannedDurationSource": "director plan",
+      "deltaSeconds": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "deltaFrames": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "withinOneFrame": true,
+      "status": "PASS",
+      "reasons": [],
+      "compiledSteps": [
+        {
+          "name": "nod",
+          "start": 0.4,
+          "end": 1.8
+        }
+      ]
+    },
+    {
+      "id": "s1_a3",
+      "sceneId": "s1",
+      "character": "a",
+      "catalogAction": "wave",
+      "runtimeAction": "wave",
+      "expandedSteps": [
+        "wave"
+      ],
+      "plannedStart": 2.6,
+      "actualStart": 2.6,
+      "plannedEnd": 4.85,
+      "actualEnd": 4.85,
+      "plannedDuration": 2.25,
+      "actualDuration": 2.25,
+      "plannedDurationSource": "director plan",
+      "deltaSeconds": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "deltaFrames": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "withinOneFrame": true,
+      "status": "PASS",
+      "reasons": [],
+      "compiledSteps": [
+        {
+          "name": "wave",
+          "start": 2.6,
+          "end": 4.85
+        }
+      ]
+    },
+    {
+      "id": "s2_a1",
+      "sceneId": "s2",
+      "character": "a",
+      "catalogAction": "handOver",
+      "runtimeAction": "handOver",
+      "expandedSteps": [
+        "handOver"
+      ],
+      "plannedStart": 5.933333,
+      "actualStart": 5.933333,
+      "plannedEnd": 7.263333,
+      "actualEnd": 7.263333,
+      "plannedDuration": 1.33,
+      "actualDuration": 1.33,
+      "plannedDurationSource": "director plan",
+      "deltaSeconds": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "deltaFrames": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "withinOneFrame": true,
+      "status": "PASS",
+      "reasons": [],
+      "compiledSteps": [
+        {
+          "name": "handOver",
+          "start": 5.933333,
+          "end": 7.263333
+        }
+      ]
+    },
+    {
+      "id": "s3_a1",
+      "sceneId": "s3",
+      "character": "b",
+      "catalogAction": "wave",
+      "runtimeAction": "wave",
+      "expandedSteps": [
+        "wave"
+      ],
+      "plannedStart": 9.266667,
+      "actualStart": 9.266667,
+      "plannedEnd": 11.516667,
+      "actualEnd": 11.516667,
+      "plannedDuration": 2.25,
+      "actualDuration": 2.25,
+      "plannedDurationSource": "director plan",
+      "deltaSeconds": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "deltaFrames": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "withinOneFrame": true,
+      "status": "PASS",
+      "reasons": [],
+      "compiledSteps": [
+        {
+          "name": "wave",
+          "start": 9.266667,
+          "end": 11.516667
+        }
+      ]
+    },
+    {
+      "id": "s3_a2",
+      "sceneId": "s3",
+      "character": "a",
+      "catalogAction": "shake",
+      "runtimeAction": "shake",
+      "expandedSteps": [
+        "shake"
+      ],
+      "plannedStart": 9.266667,
+      "actualStart": 9.266667,
+      "plannedEnd": 10.766667,
+      "actualEnd": 10.766667,
+      "plannedDuration": 1.5,
+      "actualDuration": 1.5,
+      "plannedDurationSource": "director plan",
+      "deltaSeconds": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "deltaFrames": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "withinOneFrame": true,
+      "status": "PASS",
+      "reasons": [],
+      "compiledSteps": [
+        {
+          "name": "shake",
+          "start": 9.266667,
+          "end": 10.766667
+        }
+      ]
+    },
+    {
+      "id": "s4_a1",
+      "sceneId": "s4",
+      "character": "a",
+      "catalogAction": "wave",
+      "runtimeAction": "wave",
+      "expandedSteps": [
+        "wave"
+      ],
+      "plannedStart": 12.366667,
+      "actualStart": 12.366667,
+      "plannedEnd": 14.616667,
+      "actualEnd": 14.616667,
+      "plannedDuration": 2.25,
+      "actualDuration": 2.25,
+      "plannedDurationSource": "director plan",
+      "deltaSeconds": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "deltaFrames": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "withinOneFrame": true,
+      "status": "PASS",
+      "reasons": [],
+      "compiledSteps": [
+        {
+          "name": "wave",
+          "start": 12.366667,
+          "end": 14.616667
+        }
+      ]
+    },
+    {
+      "id": "s4_a2",
+      "sceneId": "s4",
+      "character": "b",
+      "catalogAction": "nod",
+      "runtimeAction": "nod",
+      "expandedSteps": [
+        "nod"
+      ],
+      "plannedStart": 12.366667,
+      "actualStart": 12.366667,
+      "plannedEnd": 13.766667,
+      "actualEnd": 13.766667,
+      "plannedDuration": 1.4,
+      "actualDuration": 1.4,
+      "plannedDurationSource": "director plan",
+      "deltaSeconds": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "deltaFrames": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "withinOneFrame": true,
+      "status": "PASS",
+      "reasons": [],
+      "compiledSteps": [
+        {
+          "name": "nod",
+          "start": 12.366667,
+          "end": 13.766667
+        }
+      ]
+    },
+    {
+      "id": "s4_a3",
+      "sceneId": "s4",
+      "character": "a",
+      "catalogAction": "lookAt",
+      "runtimeAction": "lookAt",
+      "expandedSteps": [
+        "lookAt"
+      ],
+      "plannedStart": 14.866667,
+      "actualStart": 14.866667,
+      "plannedEnd": 16.766667,
+      "actualEnd": 16.766667,
+      "plannedDuration": 1.9,
+      "actualDuration": 1.9,
+      "plannedDurationSource": "director plan",
+      "deltaSeconds": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "deltaFrames": {
+        "start": 0.0,
+        "end": 0.0
+      },
+      "withinOneFrame": true,
+      "status": "PASS",
+      "reasons": [],
+      "compiledSteps": [
+        {
+          "name": "lookAt",
+          "start": 14.866667,
+          "end": 16.766667
+        }
+      ]
+    }
+  ],
+  "overlaps": [],
+  "concurrency": [
+    {
+      "plannedStart": 0.4,
+      "actions": [
+        "s1_a1",
+        "s1_a2"
+      ],
+      "characters": [
+        "a",
+        "b"
+      ],
+      "actualStartSpreadSeconds": 0.0,
+      "maxStartDriftFrames": 0.0,
+      "status": "PASS"
+    },
+    {
+      "plannedStart": 9.266667,
+      "actions": [
+        "s3_a1",
+        "s3_a2"
+      ],
+      "characters": [
+        "a",
+        "b"
+      ],
+      "actualStartSpreadSeconds": 0.0,
+      "maxStartDriftFrames": 0.0,
+      "status": "PASS"
+    },
+    {
+      "plannedStart": 12.366667,
+      "actions": [
+        "s4_a1",
+        "s4_a2"
+      ],
+      "characters": [
+        "a",
+        "b"
+      ],
+      "actualStartSpreadSeconds": 0.0,
+      "maxStartDriftFrames": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "problems": []
+}

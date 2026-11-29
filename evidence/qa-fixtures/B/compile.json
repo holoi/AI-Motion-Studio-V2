@@ -1,0 +1,1141 @@
+{
+  "ok": true,
+  "scenes": [
+    {
+      "id": "s1",
+      "compositionId": "m4_m5_pbfd1423419c_s1",
+      "start": 0.0,
+      "end": 4.933333,
+      "duration": 4.933333,
+      "measuredDuration": 5.6,
+      "sceneJsonSha256": "7c35a92d01b56e6f1b4aff5e25b80e22492a74782f313ba62c64e47a13e0f75b",
+      "compositionSha256": "c1998eba47f580faad80be18fd9625180baa223fb0a0c90bc67167f297d1983f",
+      "warnings": [],
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_pbfd1423419c_s1",
+        "output": "v2/scenes/m4_m5_pbfd1423419c_s1",
+        "duration": 5.6,
+        "timelineDuration": 5.6,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 72,
+          "topPercent": null,
+          "bottomPercent": 5,
+          "fontSize": 44,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 42,
+          "maxLines": 2,
+          "padding": 10,
+          "cameraFill": 0.66,
+          "cameraCenterY": 0.45,
+          "safeMargins": {
+            "top": 60,
+            "right": 80,
+            "bottom": 48,
+            "left": 80
+          },
+          "orientation": "landscape"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "landscape",
+          "aspectRatio": "16:9",
+          "backgroundImage": "../data/backgrounds/living-room.svg",
+          "characters": 2,
+          "turns": 6,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_pbfd1423419c_s1\\index.html\n  2 characters · 6 script entries · 0 voice lines · 1 voice-over cues · 5.6 s\n  voice-over seg_0: at 0.00 s (4.93 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_pbfd1423419c_s1\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "47f2148d78453b02c710f61b5585801143e03d639d57f477253020d87679fbd5"
+      },
+      "waits": {
+        "w0": 0.15,
+        "w1": 0.2667,
+        "w2": 0.0
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 5.6,
+          "lines": [
+            {
+              "start": 0,
+              "end": 4.933,
+              "text": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "slots": [
+        [
+          "event",
+          "camera:0.0"
+        ],
+        [
+          "wait",
+          "w0"
+        ],
+        [
+          "event",
+          "action:s1_a1"
+        ],
+        [
+          "event",
+          "action:s1_a2"
+        ],
+        [
+          "wait",
+          "w1"
+        ],
+        [
+          "event",
+          "action:s1_a3"
+        ],
+        [
+          "wait",
+          "w2"
+        ]
+      ],
+      "sceneFile": "v2/scenes/m4_m5_pbfd1423419c_s1.json",
+      "composition": "v2/scenes/m4_m5_pbfd1423419c_s1",
+      "actionTargets": [
+        {
+          "id": "s1_a1",
+          "action": "lookAt",
+          "character": "a",
+          "relativeAt": 0.4,
+          "absoluteAt": 0.4,
+          "plannedDuration": 1.9,
+          "steps": [
+            "lookAt"
+          ]
+        },
+        {
+          "id": "s1_a2",
+          "action": "nod",
+          "character": "b",
+          "relativeAt": 0.4,
+          "absoluteAt": 0.4,
+          "plannedDuration": 1.4,
+          "steps": [
+            "nod"
+          ]
+        },
+        {
+          "id": "s1_a3",
+          "action": "wave",
+          "character": "a",
+          "relativeAt": 2.566667,
+          "absoluteAt": 2.566667,
+          "plannedDuration": 2.25,
+          "steps": [
+            "wave"
+          ]
+        }
+      ],
+      "actionTiming": [
+        {
+          "id": "s1_a1",
+          "character": "a",
+          "action": "lookAt",
+          "plannedStart": 0.4,
+          "actualStart": 0.4,
+          "plannedEnd": 2.3,
+          "actualEnd": 2.3,
+          "plannedDuration": 1.9,
+          "actualDuration": 1.9,
+          "durationSource": "plan",
+          "deltaSeconds": 0.0,
+          "deltaFrames": 0.0,
+          "status": "PASS",
+          "reasons": [],
+          "compiledStep": "lookAt"
+        },
+        {
+          "id": "s1_a2",
+          "character": "b",
+          "action": "nod",
+          "plannedStart": 0.4,
+          "actualStart": 0.4,
+          "plannedEnd": 1.8,
+          "actualEnd": 1.8,
+          "plannedDuration": 1.4,
+          "actualDuration": 1.4,
+          "durationSource": "plan",
+          "deltaSeconds": 0.0,
+          "deltaFrames": 0.0,
+          "status": "PASS",
+          "reasons": [],
+          "compiledStep": "nod"
+        },
+        {
+          "id": "s1_a3",
+          "character": "a",
+          "action": "wave",
+          "plannedStart": 2.566667,
+          "actualStart": 2.567,
+          "plannedEnd": 4.816667,
+          "actualEnd": 4.817,
+          "plannedDuration": 2.25,
+          "actualDuration": 2.25,
+          "durationSource": "plan",
+          "deltaSeconds": 0.000333,
+          "deltaFrames": 0.01,
+          "status": "PASS",
+          "reasons": [],
+          "compiledStep": "wave"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "compositionId": "m4_m5_pbfd1423419c_s2",
+      "start": 5.6,
+      "end": 8.166667,
+      "duration": 2.566667,
+      "measuredDuration": 3.2,
+      "sceneJsonSha256": "6fc19b723b950fa96273afd4cfcc05e4124fa2e02d10fe677e176816cebf3a5b",
+      "compositionSha256": "ca6291d2719140fce2d813bfca49356768a773c3fddaaeb1d11987f239df68e7",
+      "warnings": [],
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_pbfd1423419c_s2",
+        "output": "v2/scenes/m4_m5_pbfd1423419c_s2",
+        "duration": 3.2,
+        "timelineDuration": 3.2,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 72,
+          "topPercent": null,
+          "bottomPercent": 5,
+          "fontSize": 44,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 42,
+          "maxLines": 2,
+          "padding": 10,
+          "cameraFill": 0.66,
+          "cameraCenterY": 0.45,
+          "safeMargins": {
+            "top": 60,
+            "right": 80,
+            "bottom": 48,
+            "left": 80
+          },
+          "orientation": "landscape"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "landscape",
+          "aspectRatio": "16:9",
+          "backgroundImage": "../data/backgrounds/living-room.svg",
+          "characters": 2,
+          "turns": 4,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_pbfd1423419c_s2\\index.html\n  2 characters · 4 script entries · 0 voice lines · 1 voice-over cues · 3.2 s\n  voice-over seg_1: at 0.01 s (2.54 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_pbfd1423419c_s2\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "90d936efb2f29619b8d59eac0daac1d8fa591c952a266eed51f720a499006d2c"
+      },
+      "waits": {
+        "w0": 0.05,
+        "w1": 0.3034
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 3.2,
+          "lines": [
+            {
+              "start": 0.013,
+              "end": 2.549,
+              "text": "Hai nhân vật đứng gần nhau phía trước bối cảnh."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "slots": [
+        [
+          "event",
+          "camera:0.0"
+        ],
+        [
+          "wait",
+          "w0"
+        ],
+        [
+          "event",
+          "action:s2_a1"
+        ],
+        [
+          "wait",
+          "w1"
+        ]
+      ],
+      "sceneFile": "v2/scenes/m4_m5_pbfd1423419c_s2.json",
+      "composition": "v2/scenes/m4_m5_pbfd1423419c_s2",
+      "actionTargets": [
+        {
+          "id": "s2_a1",
+          "action": "handOver",
+          "character": "a",
+          "relativeAt": 0.3,
+          "absoluteAt": 5.8999999999999995,
+          "plannedDuration": 1.33,
+          "steps": [
+            "handOver"
+          ]
+        }
+      ],
+      "actionTiming": [
+        {
+          "id": "s2_a1",
+          "character": "a",
+          "action": "handOver",
+          "plannedStart": 5.9,
+          "actualStart": 5.9,
+          "plannedEnd": 7.23,
+          "actualEnd": 7.23,
+          "plannedDuration": 1.33,
+          "actualDuration": 1.33,
+          "durationSource": "plan",
+          "deltaSeconds": 0.0,
+          "deltaFrames": 0.0,
+          "status": "PASS",
+          "reasons": [],
+          "compiledStep": "handOver"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "compositionId": "m4_m5_pbfd1423419c_s3",
+      "start": 8.7,
+      "end": 11.6,
+      "duration": 2.9,
+      "measuredDuration": 3.4,
+      "sceneJsonSha256": "44698b88d7ea9dea298033be34a2b2d5b8d2e233c7750243bd494eae9be04c69",
+      "compositionSha256": "89d4378ef2ecbfc6bdc874cd2c272da320f1975d1856cb6fd2210beeeba7f4cf",
+      "warnings": [],
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_pbfd1423419c_s3",
+        "output": "v2/scenes/m4_m5_pbfd1423419c_s3",
+        "duration": 3.4,
+        "timelineDuration": 3.4,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 72,
+          "topPercent": null,
+          "bottomPercent": 5,
+          "fontSize": 44,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 42,
+          "maxLines": 2,
+          "padding": 10,
+          "cameraFill": 0.66,
+          "cameraCenterY": 0.45,
+          "safeMargins": {
+            "top": 60,
+            "right": 80,
+            "bottom": 48,
+            "left": 80
+          },
+          "orientation": "landscape"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "landscape",
+          "aspectRatio": "16:9",
+          "backgroundImage": "../data/backgrounds/living-room.svg",
+          "characters": 2,
+          "turns": 4,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_pbfd1423419c_s3\\index.html\n  2 characters · 4 script entries · 0 voice lines · 1 voice-over cues · 3.4 s\n  voice-over seg_2: at 0.03 s (2.40 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_pbfd1423419c_s3\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "ff1024bf7c0dae51894615669036c625967b9c7af455375727003fd578bb7bd3"
+      },
+      "waits": {
+        "w0": 0.25,
+        "w1": 0.0
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 3.5,
+          "lines": [
+            {
+              "start": 0.029,
+              "end": 2.426,
+              "text": "Họ trao nhau chiếc cốc rồi cùng vẫy tay."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "slots": [
+        [
+          "event",
+          "camera:0.0"
+        ],
+        [
+          "wait",
+          "w0"
+        ],
+        [
+          "event",
+          "action:s3_a1"
+        ],
+        [
+          "event",
+          "action:s3_a2"
+        ],
+        [
+          "wait",
+          "w1"
+        ]
+      ],
+      "sceneFile": "v2/scenes/m4_m5_pbfd1423419c_s3.json",
+      "composition": "v2/scenes/m4_m5_pbfd1423419c_s3",
+      "actionTargets": [
+        {
+          "id": "s3_a1",
+          "action": "wave",
+          "character": "b",
+          "relativeAt": 0.5,
+          "absoluteAt": 9.2,
+          "plannedDuration": 2.25,
+          "steps": [
+            "wave"
+          ]
+        },
+        {
+          "id": "s3_a2",
+          "action": "shake",
+          "character": "a",
+          "relativeAt": 0.5,
+          "absoluteAt": 9.2,
+          "plannedDuration": 1.5,
+          "steps": [
+            "shake"
+          ]
+        }
+      ],
+      "actionTiming": [
+        {
+          "id": "s3_a1",
+          "character": "b",
+          "action": "wave",
+          "plannedStart": 9.2,
+          "actualStart": 9.2,
+          "plannedEnd": 11.45,
+          "actualEnd": 11.45,
+          "plannedDuration": 2.25,
+          "actualDuration": 2.25,
+          "durationSource": "plan",
+          "deltaSeconds": 0.0,
+          "deltaFrames": 0.0,
+          "status": "PASS",
+          "reasons": [],
+          "compiledStep": "wave"
+        },
+        {
+          "id": "s3_a2",
+          "character": "a",
+          "action": "shake",
+          "plannedStart": 9.2,
+          "actualStart": 9.2,
+          "plannedEnd": 10.7,
+          "actualEnd": 10.7,
+          "plannedDuration": 1.5,
+          "actualDuration": 1.5,
+          "durationSource": "plan",
+          "deltaSeconds": 0.0,
+          "deltaFrames": 0.0,
+          "status": "PASS",
+          "reasons": [],
+          "compiledStep": "shake"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "compositionId": "m4_m5_pbfd1423419c_s4",
+      "start": 11.8,
+      "end": 20.566667,
+      "duration": 8.766667,
+      "measuredDuration": 9.4,
+      "sceneJsonSha256": "08245369d19517a020db0c8aeccd466be8814ddc7448f0498901144f35f8e0aa",
+      "compositionSha256": "e5686fc6be8f4d494aceecd05f1544b5a3ec758cd03414434db8571ed11f11ec",
+      "warnings": [],
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_pbfd1423419c_s4",
+        "output": "v2/scenes/m4_m5_pbfd1423419c_s4",
+        "duration": 9.4,
+        "timelineDuration": 9.4,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 72,
+          "topPercent": null,
+          "bottomPercent": 5,
+          "fontSize": 44,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 42,
+          "maxLines": 2,
+          "padding": 10,
+          "cameraFill": 0.66,
+          "cameraCenterY": 0.45,
+          "safeMargins": {
+            "top": 60,
+            "right": 80,
+            "bottom": 48,
+            "left": 80
+          },
+          "orientation": "landscape"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "orientation": "landscape",
+          "aspectRatio": "16:9",
+          "backgroundImage": "../data/backgrounds/living-room.svg",
+          "characters": 2,
+          "turns": 7,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_pbfd1423419c_s4\\index.html\n  2 characters · 7 script entries · 0 voice lines · 2 voice-over cues · 9.4 s\n  voice-over seg_3: at 0.01 s (4.67 s)\n  voice-over seg_4: at 5.36 s (3.39 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_pbfd1423419c_s4\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "7bc798e8653ee76863a859ca0c0a00935e3986baeb3f4f154014ca9bbe4bb71c"
+      },
+      "waits": {
+        "w0": 0.25,
+        "w1": 0.25,
+        "w2": 0.461,
+        "w3": 2.7724
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 9.4,
+          "lines": [
+            {
+              "start": 0.006,
+              "end": 4.681,
+              "text": "Máy quay đi từ toàn cảnh đến cận mặt, các cạnh phụ đề vẫn cách đều mép hình."
+            },
+            {
+              "start": 5.361,
+              "end": 8.747,
+              "text": "Toàn bộ là dữ kiện QA, không phải phim nghiệm thu."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "slots": [
+        [
+          "event",
+          "camera:0.0"
+        ],
+        [
+          "wait",
+          "w0"
+        ],
+        [
+          "event",
+          "action:s4_a1"
+        ],
+        [
+          "event",
+          "action:s4_a2"
+        ],
+        [
+          "wait",
+          "w1"
+        ],
+        [
+          "event",
+          "action:s4_a3"
+        ],
+        [
+          "wait",
+          "w2"
+        ],
+        [
+          "wait",
+          "w3"
+        ]
+      ],
+      "sceneFile": "v2/scenes/m4_m5_pbfd1423419c_s4.json",
+      "composition": "v2/scenes/m4_m5_pbfd1423419c_s4",
+      "actionTargets": [
+        {
+          "id": "s4_a1",
+          "action": "wave",
+          "character": "a",
+          "relativeAt": 0.5,
+          "absoluteAt": 12.3,
+          "plannedDuration": 2.25,
+          "steps": [
+            "wave"
+          ]
+        },
+        {
+          "id": "s4_a2",
+          "action": "nod",
+          "character": "b",
+          "relativeAt": 0.5,
+          "absoluteAt": 12.3,
+          "plannedDuration": 1.4,
+          "steps": [
+            "nod"
+          ]
+        },
+        {
+          "id": "s4_a3",
+          "action": "lookAt",
+          "character": "a",
+          "relativeAt": 3.0,
+          "absoluteAt": 14.8,
+          "plannedDuration": 1.9,
+          "steps": [
+            "lookAt"
+          ]
+        }
+      ],
+      "actionTiming": [
+        {
+          "id": "s4_a1",
+          "character": "a",
+          "action": "wave",
+          "plannedStart": 12.3,
+          "actualStart": 12.3,
+          "plannedEnd": 14.55,
+          "actualEnd": 14.55,
+          "plannedDuration": 2.25,
+          "actualDuration": 2.25,
+          "durationSource": "plan",
+          "deltaSeconds": 0.0,
+          "deltaFrames": 0.0,
+          "status": "PASS",
+          "reasons": [],
+          "compiledStep": "wave"
+        },
+        {
+          "id": "s4_a2",
+          "character": "b",
+          "action": "nod",
+          "plannedStart": 12.3,
+          "actualStart": 12.3,
+          "plannedEnd": 13.7,
+          "actualEnd": 13.7,
+          "plannedDuration": 1.4,
+          "actualDuration": 1.4,
+          "durationSource": "plan",
+          "deltaSeconds": 0.0,
+          "deltaFrames": 0.0,
+          "status": "PASS",
+          "reasons": [],
+          "compiledStep": "nod"
+        },
+        {
+          "id": "s4_a3",
+          "character": "a",
+          "action": "lookAt",
+          "plannedStart": 14.8,
+          "actualStart": 14.8,
+          "plannedEnd": 16.7,
+          "actualEnd": 16.7,
+          "plannedDuration": 1.9,
+          "actualDuration": 1.9,
+          "durationSource": "plan",
+          "deltaSeconds": 0.0,
+          "deltaFrames": 0.0,
+          "status": "PASS",
+          "reasons": [],
+          "compiledStep": "lookAt"
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "projectId": "m5_pbfd1423419c",
+  "revision": {
+    "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED — Director Plan",
+    "contextRevision": "1:3c45703046239005",
+    "fingerprint": "09a17f24b775c48f225c6f626d1d85604d4c219a7d979e1c5685000c578485f6",
+    "short": "09a17f24b775"
+  },
+  "duration": 21.23,
+  "compiledAt": "2026-11-28T15:33:42+00:00",
+  "fingerprint": "09a17f24b775c48f225c6f626d1d85604d4c219a7d979e1c5685000c578485f6",
+  "compileVersion": "m4-compile/5",
+  "plan": {
+    "schemaVersion": "m4-director/1",
+    "projectId": "m5_pbfd1423419c",
+    "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED — Director Plan",
+    "catalogHash": "c24c5180e9c47692df4e59fa8cce4e78f6870996544dfa205926063f314f426a",
+    "contextRevision": "1:3c45703046239005",
+    "narrationRef": {
+      "audioSha256": "a19858825b931cbb0dda1d65b5526e3c199f4f2e88e88a8a626fc94e020b4922",
+      "duration": 21.23
+    },
+    "totalDuration": 21.23,
+    "orientation": "landscape",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "fps": 30,
+    "captions": true,
+    "casting": [
+      {
+        "instance": "a",
+        "characterId": "young_man",
+        "snapshotRef": "live"
+      },
+      {
+        "instance": "b",
+        "characterId": "young_woman",
+        "snapshotRef": "live"
+      }
+    ],
+    "camera": null,
+    "globalStyle": null,
+    "scenes": [
+      {
+        "id": "s1",
+        "start": 0.0,
+        "end": 4.933333,
+        "background": "living-room",
+        "seed": 71,
+        "characters": [
+          {
+            "instance": "a",
+            "assetId": "young_man",
+            "x": 885,
+            "height": 620,
+            "faces": "b",
+            "holds": "cup"
+          },
+          {
+            "instance": "b",
+            "assetId": "young_woman",
+            "x": 1035,
+            "height": 620,
+            "faces": "a",
+            "holds": "cup",
+            "holdsHidden": true
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_0",
+            "character": "a",
+            "talking": false
+          }
+        ],
+        "actions": [
+          {
+            "id": "s1_a1",
+            "at": 0.4,
+            "character": "a",
+            "action": "lookAt",
+            "duration": 1.9,
+            "args": [
+              {
+                "x": 390,
+                "y": 150
+              },
+              {
+                "hold": 1.2
+              }
+            ]
+          },
+          {
+            "id": "s1_a2",
+            "at": 0.4,
+            "character": "b",
+            "action": "nod",
+            "duration": 1.4
+          },
+          {
+            "id": "s1_a3",
+            "at": 2.566667,
+            "character": "a",
+            "action": "wave",
+            "duration": 2.25
+          }
+        ],
+        "expressions": [],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 0.0,
+            "shot": "wide"
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s2",
+        "start": 5.6,
+        "end": 8.166667,
+        "background": "living-room",
+        "seed": 84,
+        "characters": [
+          {
+            "instance": "a",
+            "assetId": "young_man",
+            "x": 885,
+            "height": 620,
+            "faces": "b",
+            "holds": "cup"
+          },
+          {
+            "instance": "b",
+            "assetId": "young_woman",
+            "x": 1035,
+            "height": 620,
+            "faces": "a",
+            "holds": "cup",
+            "holdsHidden": true
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_1",
+            "character": "a",
+            "talking": false
+          }
+        ],
+        "actions": [
+          {
+            "id": "s2_a1",
+            "at": 5.9,
+            "character": "a",
+            "action": "handOver",
+            "duration": 1.33,
+            "args": [
+              "@b"
+            ]
+          }
+        ],
+        "expressions": [],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 5.6,
+            "shot": "full"
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s3",
+        "start": 8.7,
+        "end": 11.6,
+        "background": "living-room",
+        "seed": 97,
+        "characters": [
+          {
+            "instance": "a",
+            "assetId": "young_man",
+            "x": 885,
+            "height": 620,
+            "faces": "b",
+            "holds": "cup"
+          },
+          {
+            "instance": "b",
+            "assetId": "young_woman",
+            "x": 1035,
+            "height": 620,
+            "faces": "a",
+            "holds": "cup",
+            "holdsHidden": true
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_2",
+            "character": "a",
+            "talking": false
+          }
+        ],
+        "actions": [
+          {
+            "id": "s3_a1",
+            "at": 9.2,
+            "character": "b",
+            "action": "wave",
+            "duration": 2.25
+          },
+          {
+            "id": "s3_a2",
+            "at": 9.2,
+            "character": "a",
+            "action": "shake",
+            "duration": 1.5
+          }
+        ],
+        "expressions": [],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 8.7,
+            "shot": "chest"
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s4",
+        "start": 11.8,
+        "end": 20.566667,
+        "background": "living-room",
+        "seed": 110,
+        "characters": [
+          {
+            "instance": "a",
+            "assetId": "young_man",
+            "x": 885,
+            "height": 620,
+            "faces": "b",
+            "holds": "cup"
+          },
+          {
+            "instance": "b",
+            "assetId": "young_woman",
+            "x": 1035,
+            "height": 620,
+            "faces": "a",
+            "holds": "cup",
+            "holdsHidden": true
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_3",
+            "character": "a",
+            "talking": false
+          },
+          {
+            "segmentId": "seg_4",
+            "character": "b",
+            "talking": false
+          }
+        ],
+        "actions": [
+          {
+            "id": "s4_a1",
+            "at": 12.3,
+            "character": "a",
+            "action": "wave",
+            "duration": 2.25
+          },
+          {
+            "id": "s4_a2",
+            "at": 12.3,
+            "character": "b",
+            "action": "nod",
+            "duration": 1.4
+          },
+          {
+            "id": "s4_a3",
+            "at": 14.8,
+            "character": "a",
+            "action": "lookAt",
+            "duration": 1.9,
+            "args": [
+              {
+                "x": 390,
+                "y": 150
+              },
+              {
+                "hold": 1.2
+              }
+            ]
+          }
+        ],
+        "expressions": [],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 11.8,
+            "shot": "face"
+          }
+        ],
+        "transitions": []
+      }
+    ],
+    "qaFixture": {
+      "fixture": "B",
+      "authoredBy": "tools/m5_2_qa_fixtures.py",
+      "authoredByQA": true,
+      "isUserPlan": false,
+      "isChatGptWebPlan": false,
+      "purpose": "M5.2 production action scheduling and interaction verification",
+      "visualReviewStatus": "PENDING_USER",
+      "userAcceptanceStatus": "PENDING_USER"
+    }
+  },
+  "sync": {
+    "status": "PASS",
+    "frameSeconds": 0.03333333333333333,
+    "rounding": " timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ",
+    "segments": [
+      {
+        "segmentId": "seg_0",
+        "text": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục.",
+        "scene": "s1",
+        "sourceStart": 0.0,
+        "sourceEnd": 4.933,
+        "compiledStart": 0.0,
+        "compiledEnd": 4.933,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 0,
+        "compiledFrameStart": 0,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_1",
+        "text": " Hai nhân vật đứng gần nhau phía trước bối cảnh.",
+        "scene": "s2",
+        "sourceStart": 5.613,
+        "sourceEnd": 8.149,
+        "compiledStart": 5.613,
+        "compiledEnd": 8.149,
+        "deltaStart": -0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 168,
+        "compiledFrameStart": 168,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_2",
+        "text": " Họ trao nhau chiếc cốc rồi cùng vẫy tay.",
+        "scene": "s3",
+        "sourceStart": 8.729,
+        "sourceEnd": 11.126,
+        "compiledStart": 8.729,
+        "compiledEnd": 11.126,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 262,
+        "compiledFrameStart": 262,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_3",
+        "text": " Máy quay đi từ toàn cảnh đến cận mặt, các cạnh phụ đề vẫn cách đều mép hình.",
+        "scene": "s4",
+        "sourceStart": 11.806,
+        "sourceEnd": 16.481,
+        "compiledStart": 11.806,
+        "compiledEnd": 16.481,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 354,
+        "compiledFrameStart": 354,
+        "pass": true
+      },
+      {
+        "segmentId": "seg_4",
+        "text": " Toàn bộ là dữ kiện QA, không phải phim nghiệm thu.",
+        "scene": "s4",
+        "sourceStart": 17.161,
+        "sourceEnd": 20.547,
+        "compiledStart": 17.161,
+        "compiledEnd": 20.547,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 515,
+        "compiledFrameStart": 515,
+        "pass": true
+      }
+    ],
+    "problems": [],
+    "audio": {
+      "duration": 21.23,
+      "format": "mp3",
+      "codec": "mp3",
+      "size": 851635,
+      "sha256": "a19858825b931cbb0dda1d65b5526e3c199f4f2e88e88a8a626fc94e020b4922",
+      "integrity": "copied from unified project"
+    },
+    "gaps": [
+      {
+        "after": "seg_0",
+        "declared": 0.68,
+        "compiled": 0.68
+      },
+      {
+        "after": "seg_1",
+        "declared": 0.58,
+        "compiled": 0.58
+      },
+      {
+        "after": "seg_2",
+        "declared": 0.68,
+        "compiled": 0.68
+      },
+      {
+        "after": "seg_3",
+        "declared": 0.68,
+        "compiled": 0.68
+      }
+    ]
+  }
+}

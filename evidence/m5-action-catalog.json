@@ -25,6 +25,8 @@
       "pet": 99
     },
     "runtimeCombos": 16,
+    "runtimeMeasuredActions": 24,
+    "runtimeMeasurementEvidenceSha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
     "documentedActionRows": 216,
     "uniqueStepNames": 208,
     "primaryQualification": {
@@ -90,6 +92,13 @@
       "sha256": "8890f88d1a49f9556d9a1b09855d8f8560b00d534dadecdc31f18b5d53f62700"
     },
     {
+      "key": "m51_action_review",
+      "path": "docs/qa/m5-1-action-review.json",
+      "present": true,
+      "bytes": 648031,
+      "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d"
+    },
+    {
       "key": "qa_runtime_catalog",
       "path": "docs/qa/runtime-catalog.json",
       "present": true,
@@ -149,8 +158,8 @@
       "key": "v2_director",
       "path": "tools/v2_director.py",
       "present": true,
-      "bytes": 107248,
-      "sha256": "d18a8743a8eb42aa92a9e466b24700f44cb64839ab53c588f741c19823906eb0"
+      "bytes": 118915,
+      "sha256": "989db6368747f19b602c6fe9b0957c5cd71dc5914768693d7ce6bbdf33cd1682"
     },
     {
       "key": "v2_scene_data",
@@ -174,7 +183,7 @@
       "sha256": "66640ab3f8971229815c108503a437854f3da714eefd99c13058b85a843b7df9"
     }
   ],
-  "sourceManifestDigest": "fd63e70a8e265f6231f90b11c5db2532ae91a534a088cf2973017568dcdf1222",
+  "sourceManifestDigest": "259bb187137051e77f5379585ae54208a74bbeaa8d64b1c57efd231b3db0c5cd",
   "runtimeSnapshot": {
     "version": "0.81.0",
     "personGroups": {
@@ -1437,6 +1446,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -1632,6 +1675,40 @@
             "documentedRaw": "2.3"
           }
         ]
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.25,
+          "max": 2.25,
+          "median": 2.25
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "wave"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -1829,6 +1906,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -2037,6 +2115,40 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.05,
+          "max": 2.05,
+          "median": 2.05
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "point"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -2201,6 +2313,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -2358,6 +2471,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.4,
+          "max": 1.4,
+          "median": 1.4
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "nod"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -2514,6 +2661,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.5,
+          "max": 1.5,
+          "median": 1.5
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "shake"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -2679,6 +2860,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -2879,6 +3061,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -3089,6 +3272,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -3253,6 +3437,40 @@
             "documentedRaw": "2.1"
           }
         ]
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.15,
+          "max": 2.15,
+          "median": 2.15
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "worry"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -3505,6 +3723,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -3759,6 +4011,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -4011,6 +4297,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -4265,6 +4585,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -4517,6 +4871,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -4771,6 +5159,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -5024,6 +5446,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -5246,6 +5702,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -5472,6 +5962,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -5696,6 +6220,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -5922,6 +6480,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -6146,6 +6738,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -6372,6 +6998,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -6596,6 +7256,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -6822,6 +7516,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -7046,6 +7774,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -7272,6 +8034,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -7497,6 +8293,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -7721,6 +8551,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -7978,6 +8842,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.75,
+          "max": 2.75,
+          "median": 2.75
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "speak"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -8233,6 +9131,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -8484,6 +9383,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -8789,6 +9689,46 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 0.45,
+          "max": 2.5,
+          "median": 2.5
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "face"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": {
+            "kind": "direction",
+            "value": "right",
+            "source": "tools/action-catalog.json steps"
+          },
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": [
+            "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+          ]
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -8990,6 +9930,49 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.9,
+          "max": 1.9,
+          "median": 1.9
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "lookAt"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": {
+            "kind": "point",
+            "value": {
+              "x": 390,
+              "y": 150
+            },
+            "source": "tools/action-catalog.json steps"
+          },
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": [
+            "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+          ]
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -9284,6 +10267,49 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.9,
+          "max": 1.9,
+          "median": 1.9
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "lookAt"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": {
+            "kind": "point",
+            "value": {
+              "x": 390,
+              "y": 150
+            },
+            "source": "tools/action-catalog.json steps"
+          },
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": [
+            "The runtime method takes a direction/point, not a new actor; the exact direction or point from the catalog demo row is passed to sequence()."
+          ]
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -9477,6 +10503,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -9771,6 +10798,53 @@
             "documentedRaw": "0.55"
           }
         ]
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 0.55,
+          "max": 2.7,
+          "median": 2.7
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "sitDown"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": {
+            "id": "stool",
+            "kind": "stool",
+            "anchor": {
+              "seat": [
+                0.5,
+                0.55
+              ]
+            },
+            "sceneField": "props[]",
+            "source": "v2/data/scene-library.json props[] compatibleActions"
+          },
+          "wearPerson": [],
+          "notes": [
+            "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+          ]
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -10158,6 +11232,40 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.75,
+          "max": 2.75,
+          "median": 2.75
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "speak"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -10366,6 +11474,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -10572,6 +11681,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -10778,6 +11888,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -11000,6 +12111,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.43,
+          "max": 2.43,
+          "median": 2.43
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "walk"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -11206,6 +12351,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -11532,6 +12678,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -11739,6 +12886,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -11956,6 +13104,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -12173,6 +13322,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -12420,6 +13570,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -12607,6 +13758,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -12860,6 +14012,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -13026,6 +14179,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -13205,6 +14359,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -13403,6 +14558,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -13715,6 +14871,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -13949,6 +15106,48 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.33,
+          "max": 1.33,
+          "median": 1.33
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "handOver"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [
+            {
+              "hand": "R",
+              "kind": "cup",
+              "sceneField": "characters[].holds",
+              "libraryId": "held-cup",
+              "interactionVerified": false
+            }
+          ],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -14185,6 +15384,48 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.33,
+          "max": 1.33,
+          "median": 1.33
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "take"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [
+            {
+              "hand": "R",
+              "kind": "cup",
+              "sceneField": "characters[].holds",
+              "libraryId": "held-cup",
+              "interactionVerified": false
+            }
+          ],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -14450,6 +15691,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -14715,6 +15957,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -15143,6 +16386,48 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 0.8,
+          "max": 4.25,
+          "median": 4.25
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "phoneUp"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [
+            {
+              "hand": "R",
+              "kind": "phone",
+              "sceneField": "characters[].holds",
+              "libraryId": "held-phone",
+              "interactionVerified": false
+            }
+          ],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -15515,6 +16800,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -15779,6 +17065,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -16051,6 +17338,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -16307,6 +17595,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -16563,6 +17852,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -16819,6 +18109,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -17058,6 +18349,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -17368,6 +18660,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -17619,6 +18912,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -17812,6 +19106,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -18078,6 +19373,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -18484,6 +19780,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -18681,6 +19978,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -18874,6 +20172,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -19100,6 +20399,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -19266,6 +20566,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -19462,6 +20763,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -19652,6 +20954,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.35,
+          "max": 2.35,
+          "median": 2.35
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "headInHands"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -19851,6 +21187,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -20015,6 +21352,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -20219,6 +21557,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -20445,6 +21784,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.7,
+          "max": 2.7,
+          "median": 2.7
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "ponder"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -20638,6 +22011,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -20831,6 +22205,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -21029,6 +22404,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -21247,6 +22623,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -21445,6 +22822,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -21602,6 +22980,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -21766,6 +23145,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -21986,6 +23366,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -22184,6 +23565,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -22402,6 +23784,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -22622,6 +24005,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -22842,6 +24226,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -23062,6 +24447,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -23282,6 +24668,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -23468,6 +24855,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.75,
+          "max": 2.75,
+          "median": 2.75
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "laugh"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -23667,6 +25088,40 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 5.55,
+          "max": 5.55,
+          "median": 5.55
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "wipeTears"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -23852,6 +25307,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -24039,6 +25495,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -24259,6 +25716,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -24446,6 +25904,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -24650,6 +26109,40 @@
             "documentedRaw": "~5 s"
           }
         ]
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 5.55,
+          "max": 5.55,
+          "median": 5.55
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "wipeTears"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -24962,6 +26455,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -25448,6 +26942,53 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 0.55,
+          "max": 2.7,
+          "median": 2.7
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "sitDown"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": {
+            "id": "stool",
+            "kind": "stool",
+            "anchor": {
+              "seat": [
+                0.5,
+                0.55
+              ]
+            },
+            "sceneField": "props[]",
+            "source": "v2/data/scene-library.json props[] compatibleActions"
+          },
+          "wearPerson": [],
+          "notes": [
+            "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+          ]
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -25658,6 +27199,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -25882,6 +27424,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -26107,6 +27650,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -26373,6 +27917,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -26587,6 +28132,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -27009,6 +28555,53 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 0.55,
+          "max": 2.7,
+          "median": 2.7
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "sitDown"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": {
+            "id": "stool",
+            "kind": "stool",
+            "anchor": {
+              "seat": [
+                0.5,
+                0.55
+              ]
+            },
+            "sceneField": "props[]",
+            "source": "v2/data/scene-library.json props[] compatibleActions"
+          },
+          "wearPerson": [],
+          "notes": [
+            "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+          ]
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -27338,6 +28931,40 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.4,
+          "max": 1.4,
+          "median": 1.4
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "nod"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -27595,6 +29222,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -27854,6 +29482,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -28099,6 +29728,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -28348,6 +29978,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -28616,6 +30247,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -28879,6 +30511,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -29085,6 +30718,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -29318,6 +30952,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -29548,6 +31183,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -29778,6 +31414,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -30011,6 +31648,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -30238,6 +31876,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -30592,6 +32231,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -30818,6 +32458,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -31151,6 +32792,53 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 0.55,
+          "max": 2.7,
+          "median": 2.7
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "standUp"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": {
+            "id": "stool",
+            "kind": "stool",
+            "anchor": {
+              "seat": [
+                0.5,
+                0.55
+              ]
+            },
+            "sceneField": "props[]",
+            "source": "v2/data/scene-library.json props[] compatibleActions"
+          },
+          "wearPerson": [],
+          "notes": [
+            "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+          ]
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -31473,6 +33161,40 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -31711,6 +33433,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -32057,6 +33780,40 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.4,
+          "max": 1.4,
+          "median": 1.4
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "nod"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -32347,6 +34104,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.4,
+          "max": 1.4,
+          "median": 1.4
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "nod"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -32705,6 +34496,53 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 0.55,
+          "max": 2.7,
+          "median": 2.7
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "standUp"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": {
+            "id": "stool",
+            "kind": "stool",
+            "anchor": {
+              "seat": [
+                0.5,
+                0.55
+              ]
+            },
+            "sceneField": "props[]",
+            "source": "v2/data/scene-library.json props[] compatibleActions"
+          },
+          "wearPerson": [],
+          "notes": [
+            "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+          ]
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -32974,6 +34812,40 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.4,
+          "max": 1.4,
+          "median": 1.4
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "nod"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -33213,6 +35085,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -33484,6 +35357,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -33755,6 +35629,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -33958,6 +35833,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -34111,6 +35987,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -34379,6 +36256,40 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.4,
+          "max": 1.4,
+          "median": 1.4
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "nod"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -34508,6 +36419,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -34633,6 +36545,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -34758,6 +36671,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -34883,6 +36797,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -35045,6 +36960,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -35230,6 +37146,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -35384,6 +37301,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -35509,6 +37427,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -35712,6 +37631,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -35928,6 +37848,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -36180,6 +38101,53 @@
             "documentedRaw": "2.1"
           }
         ]
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.1,
+          "max": 2.1,
+          "median": 2.1
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "highFive"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": {
+            "id": "nurse",
+            "personSteps": [
+              [
+                "highFive",
+                "@self"
+              ]
+            ],
+            "gapPx": 103,
+            "scale": null,
+            "items": null,
+            "itemsHidden": false,
+            "source": "tools/action-catalog.json"
+          },
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -36442,6 +38410,53 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.1,
+          "max": 2.1,
+          "median": 2.1
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "highFive"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": {
+            "id": "nurse",
+            "personSteps": [
+              [
+                "highFive",
+                "@self"
+              ]
+            ],
+            "gapPx": 103,
+            "scale": null,
+            "items": null,
+            "itemsHidden": false,
+            "source": "tools/action-catalog.json"
+          },
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -36701,6 +38716,53 @@
             "documentedRaw": "3.6"
           }
         ]
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 3.6,
+          "max": 3.6,
+          "median": 3.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "hug"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": {
+            "id": "nurse",
+            "personSteps": [
+              [
+                "hug",
+                "@self"
+              ]
+            ],
+            "gapPx": 80,
+            "scale": null,
+            "items": null,
+            "itemsHidden": false,
+            "source": "tools/action-catalog.json"
+          },
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -36962,6 +39024,53 @@
             "documentedRaw": "3.6"
           }
         ]
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 3.6,
+          "max": 3.6,
+          "median": 3.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "hug"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": {
+            "id": "nurse",
+            "personSteps": [
+              [
+                "hug",
+                "@self"
+              ]
+            ],
+            "gapPx": 80,
+            "scale": null,
+            "items": null,
+            "itemsHidden": false,
+            "source": "tools/action-catalog.json"
+          },
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -37241,6 +39350,56 @@
           }
         ]
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 3.5,
+          "max": 3.5,
+          "median": 3.5
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "patShoulder"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": {
+            "id": "granny",
+            "personSteps": [
+              [
+                "lookAt",
+                "@self",
+                {
+                  "hold": 2.4
+                }
+              ]
+            ],
+            "gapPx": 75,
+            "scale": null,
+            "items": null,
+            "itemsHidden": false,
+            "source": "tools/action-catalog.json"
+          },
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -37498,6 +39657,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -37759,6 +39919,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -38035,6 +40196,7 @@
           }
         ]
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -38235,6 +40397,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -38460,6 +40656,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.43,
+          "max": 2.43,
+          "median": 2.43
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "walk"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -38623,6 +40853,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -38879,6 +41110,53 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 0.55,
+          "max": 2.7,
+          "median": 2.7
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "sitDown"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": {
+            "id": "stool",
+            "kind": "stool",
+            "anchor": {
+              "seat": [
+                0.5,
+                0.55
+              ]
+            },
+            "sceneField": "props[]",
+            "source": "v2/data/scene-library.json props[] compatibleActions"
+          },
+          "wearPerson": [],
+          "notes": [
+            "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+          ]
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -39171,6 +41449,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -39402,6 +41714,53 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 0.55,
+          "max": 2.7,
+          "median": 2.7
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "standUp"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": {
+            "id": "stool",
+            "kind": "stool",
+            "anchor": {
+              "seat": [
+                0.5,
+                0.55
+              ]
+            },
+            "sceneField": "props[]",
+            "source": "v2/data/scene-library.json props[] compatibleActions"
+          },
+          "wearPerson": [],
+          "notes": [
+            "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+          ]
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -39565,6 +41924,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -39853,6 +42213,53 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 0.55,
+          "max": 2.7,
+          "median": 2.7
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "standUp"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": {
+            "id": "stool",
+            "kind": "stool",
+            "anchor": {
+              "seat": [
+                0.5,
+                0.55
+              ]
+            },
+            "sceneField": "props[]",
+            "source": "v2/data/scene-library.json props[] compatibleActions"
+          },
+          "wearPerson": [],
+          "notes": [
+            "The action-catalog demo row has no prop field; scene-library.json declares stool/chair compatible with sitDown/standUp. A real stool prop is created in the browser probe and its requirement is recorded here."
+          ]
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -40062,6 +42469,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -40267,6 +42708,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -40474,6 +42949,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -40679,6 +43188,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -40886,6 +43429,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -41091,6 +43668,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -41298,6 +43909,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -41504,6 +44149,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -41709,6 +44388,40 @@
         "defaultDurationIsMeasured": false,
         "demoPausesSeconds": [],
         "conflicts": []
+      },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.92,
+          "max": 1.92,
+          "median": 1.92
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "express"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
       },
       "loop": {
         "value": false,
@@ -42021,6 +44734,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 2.43,
+          "max": 2.43,
+          "median": 2.43
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "walk"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -42218,6 +44965,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -42409,6 +45157,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -42635,6 +45384,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -42832,6 +45582,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -43027,6 +45778,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -43220,6 +45972,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -43412,6 +46165,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -43603,6 +46357,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -43766,6 +46521,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -43927,6 +46683,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -44120,6 +46877,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -44281,6 +47039,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -44470,6 +47229,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -44660,6 +47420,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -44852,6 +47613,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -45237,6 +47999,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -45473,6 +48269,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -45703,6 +48500,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -45900,6 +48698,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -46130,6 +48929,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -46464,6 +49264,7 @@
         ],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -46661,6 +49462,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -46863,6 +49665,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -47025,6 +49828,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -47211,6 +50015,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -47399,6 +50204,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -47596,6 +50402,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -47756,6 +50563,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -47914,6 +50722,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -48072,6 +50881,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -48199,6 +51009,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -48324,6 +51135,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -48449,6 +51261,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -48639,6 +51452,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -48833,6 +51647,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -49027,6 +51842,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -49262,6 +52078,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -49495,6 +52312,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -49730,6 +52548,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -49955,6 +52774,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -50240,6 +53060,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -50428,6 +53249,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -50616,6 +53438,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -50776,6 +53599,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -50934,6 +53758,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -51092,6 +53917,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -51250,6 +54076,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -51408,6 +54235,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -51566,6 +54394,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -51724,6 +54553,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -51916,6 +54746,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -52110,6 +54941,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -52304,6 +55136,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -52498,6 +55331,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -52692,6 +55526,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -52886,6 +55721,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -53080,6 +55916,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -53364,6 +56201,40 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": {
+        "source": "docs/qa/m5-1-action-review.json",
+        "sha256": "e5644d5670cf3ba140f1b6baf3933b99fd98fdc486573c14ad33dfc67c33490d",
+        "measurementCount": 8,
+        "durationSeconds": {
+          "min": 1.6,
+          "max": 1.6,
+          "median": 1.6
+        },
+        "characters": [
+          "boy",
+          "u_character_15f55ff6",
+          "young_man",
+          "young_woman"
+        ],
+        "variants": [
+          "catalog-demo-row",
+          "primary-action"
+        ],
+        "methods": [
+          "idle"
+        ],
+        "status": "runtime-verified / visual-pending",
+        "qualification": "runtime-verified",
+        "requirements": {
+          "target": null,
+          "partner": null,
+          "heldProps": [],
+          "seatProp": null,
+          "wearPerson": [],
+          "notes": []
+        },
+        "visualApproved": false
+      },
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -53564,6 +56435,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -53758,6 +56630,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -53947,6 +56820,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -54137,6 +57011,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -54332,6 +57207,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -54526,6 +57402,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -54844,6 +57721,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -55163,6 +58041,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -55396,6 +58275,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",
@@ -55592,6 +58472,7 @@
         "demoPausesSeconds": [],
         "conflicts": []
       },
+      "measuredDuration": null,
       "loop": {
         "value": false,
         "source": "tools/v2_director.py context_for(): loop = False (hard-coded)",

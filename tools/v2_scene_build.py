@@ -48,7 +48,9 @@ PROP_ACTIONS = {'showItem', 'hideItem', 'handOver', 'take'}
 CAPTION_DEFAULTS = {
     'landscape': {
         'enabled': True, 'leftPercent': 50, 'widthPercent': 72, 'topPercent': None,
-        'bottomPercent': 4, 'fontSize': 44, 'color': '#f5f8fa', 'outline': True,
+        # 5% = 54px at 1080p, clearing the declared 48px bottom safe margin.
+        # The previous 4% (43px) put the caption box 5px inside the unsafe band.
+        'bottomPercent': 5, 'fontSize': 44, 'color': '#f5f8fa', 'outline': True,
         'background': True, 'align': 'center', 'maxChars': 42, 'maxLines': 2,
         'padding': 10, 'cameraFill': 0.66, 'cameraCenterY': 0.45,
         'safeMargins': {'top': 60, 'right': 80, 'bottom': 48, 'left': 80},

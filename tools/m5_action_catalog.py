@@ -45,6 +45,7 @@ SOURCE_FILES = {
     'v2_catalog_js': 'tools/v2_catalog.js',
     'v2_scene_data': 'tools/v2_scene_data.py',
     'v2_director': 'tools/v2_director.py',
+    'm51_action_review': 'docs/qa/m5-1-action-review.json',
     'visual_approvals': 'v2/data/director/visual-approvals.json',
 }
 
@@ -117,6 +118,65 @@ def source_manifest():
                          'bytes': None, 'sha256': None})
     digest = sha256_bytes(json.dumps(rows, sort_keys=True, ensure_ascii=False).encode('utf-8'))
     return rows, digest
+
+
+def runtime_measurements():
+    """Real browser timeline durations from the preserved M5.1 review evidence.
+
+    These are definition/timing measurements only.  They must never set visual
+    approval or replace the step-count `durationHint` in the scene library.
+    """
+    path = path_of('m51_action_review')
+    try:
+        with open(path, 'rb') as handle:
+            raw = handle.read()
+    except OSError:
+        return {}, None
+    digest = sha256_bytes(raw)
+    try:
+        report = json.loads(raw.decode('utf-8'))
+    except (ValueError, UnicodeDecodeError):
+        return {}, digest
+    matrix = {row.get('action'): row for row in report.get('reviewMatrix', [])
+              if isinstance(row, dict) and row.get('action')}
+    grouped = {}
+    for row in report.get('measurements', []) or []:
+        if not isinstance(row, dict) or not row.get('action'):
+            continue
+        value = row.get('durationSeconds')
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            continue
+        item = grouped.setdefault(row['action'], {
+            'durations': [], 'characters': set(), 'variants': set(), 'methods': set(),
+            'requirements': {},
+        })
+        item['durations'].append(float(value))
+        for key, field in (('characters', 'characterId'), ('variants', 'variant'), ('methods', 'method')):
+            if row.get(field):
+                item[key].add(str(row[field]))
+        if row.get('requirements'):
+            item['requirements'] = row['requirements']
+    out = {}
+    for action, item in grouped.items():
+        values = sorted(item['durations'])
+        meta = matrix.get(action) or {}
+        evidence = meta.get('runtimeMethodEvidence') or {}
+        out[action] = {
+            'source': SOURCE_FILES['m51_action_review'],
+            'sha256': digest,
+            'measurementCount': len(values),
+            'durationSeconds': {
+                'min': values[0], 'max': values[-1], 'median': values[len(values) // 2],
+            },
+            'characters': sorted(item['characters']),
+            'variants': sorted(item['variants']),
+            'methods': sorted(item['methods']),
+            'status': meta.get('status') or 'visual-pending',
+            'qualification': evidence.get('qualification') or 'runtime-verified',
+            'requirements': item['requirements'],
+            'visualApproved': False,
+        }
+    return out, digest
 
 
 # ------------------------------------------------------------ JS/JSON parsing
@@ -685,6 +745,12 @@ def normalize_entry(raw, domain, index, ctx):
 
     review_status = library_record.get('reviewStatus') if library_record else None
     director_key = library_record.get('action') if library_record else primary
+    measured = None
+    candidates = [label, primary, director_key] + ordered_names
+    for candidate in candidates:
+        if candidate and candidate in ctx['measured_actions']:
+            measured = ctx['measured_actions'][candidate]
+            break
     verification = ctx['director']['verified'].get(director_key)
     visual_warning = bool(library_record and
                           library_record.get('id') in ctx['director']['unverified'])
@@ -783,6 +849,7 @@ def normalize_entry(raw, domain, index, ctx):
             'demoPausesSeconds': pauses,
             'conflicts': conflicts,
         },
+        'measuredDuration': measured,
         'loop': {
             'value': False,
             'source': 'tools/v2_director.py context_for(): loop = False (hard-coded)',
@@ -935,6 +1002,7 @@ def build_ctx():
     doc_rows = parse_doc_tables(texts.get('doc_actions'))
     director = parse_director(texts.get('v2_director'))
     approvals = load_visual_approvals()
+    measured_actions, measured_sha256 = runtime_measurements()
     prop_compatibility = collections.defaultdict(list)
     for group in ('props', 'heldProps'):
         for item in library.get(group) or []:
@@ -945,6 +1013,7 @@ def build_ctx():
         'runtime': runtime, 'doc_rows': doc_rows,
         'doc_index': doc_records(doc_rows, 'people'),
         'director': director, 'approvals': approvals,
+        'measured_actions': measured_actions, 'measured_sha256': measured_sha256,
         'prop_compatibility': dict(prop_compatibility),
         'library_by_label': {('people', item.get('id')): item
                              for item in library.get('actions') or []},
@@ -997,6 +1066,8 @@ def build_report():
                 'person': len(ctx['runtime']['personMethods']),
                 'pet': len(ctx['runtime']['petMethods'])},
             'runtimeCombos': len(ctx['runtime']['combos']),
+            'runtimeMeasuredActions': len(ctx['measured_actions']),
+            'runtimeMeasurementEvidenceSha256': ctx['measured_sha256'],
             'documentedActionRows': len(ctx['doc_rows']),
             'uniqueStepNames': len(ctx['action_name_union']),
             'primaryQualification': {tier: primary_counts.get(tier, 0) for tier in TIER_ORDER},
@@ -1063,6 +1134,7 @@ def build_context(report):
             'parameters': entry['parameters'],
             'runtimeSignature': method['signatureRaw'] if method else None,
             'duration': entry['duration'],
+            'measuredDuration': entry.get('measuredDuration'),
             'loop': entry['loop'],
             'stance': entry['stance'],
             'props': {'held': entry['demo']['heldProps'],

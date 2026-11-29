@@ -1,0 +1,310 @@
+{
+  "schemaVersion": "m4-director/1",
+  "projectId": "m5_pd28702ad7b4",
+  "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED — Director Plan",
+  "catalogHash": "c24c5180e9c47692df4e59fa8cce4e78f6870996544dfa205926063f314f426a",
+  "contextRevision": "1:a94d22e30959d60e",
+  "narrationRef": {
+    "audioSha256": "fba54d7f7138200da2272506b15df40fb641a1ac3186e12a1fd5d6bdead3644b",
+    "duration": 21.53
+  },
+  "totalDuration": 21.53,
+  "orientation": "vertical",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 30,
+  "captions": true,
+  "casting": [
+    {
+      "instance": "a",
+      "characterId": "young_woman",
+      "snapshotRef": "live"
+    },
+    {
+      "instance": "b",
+      "characterId": "young_man",
+      "snapshotRef": "live"
+    }
+  ],
+  "camera": null,
+  "globalStyle": null,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0.0,
+      "end": 4.9,
+      "background": "yard",
+      "seed": 71,
+      "characters": [
+        {
+          "instance": "a",
+          "assetId": "young_woman",
+          "x": 480,
+          "height": 720,
+          "faces": "b",
+          "holds": "cup"
+        },
+        {
+          "instance": "b",
+          "assetId": "young_man",
+          "x": 660,
+          "height": 720,
+          "faces": "a",
+          "holds": "cup",
+          "holdsHidden": true
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_0",
+          "character": "a",
+          "talking": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "s1_a1",
+          "at": 0.4,
+          "character": "a",
+          "action": "lookAt",
+          "duration": 1.9,
+          "args": [
+            {
+              "x": 390,
+              "y": 150
+            },
+            {
+              "hold": 1.2
+            }
+          ]
+        },
+        {
+          "id": "s1_a2",
+          "at": 0.4,
+          "character": "b",
+          "action": "nod",
+          "duration": 1.4
+        },
+        {
+          "id": "s1_a3",
+          "at": 2.533333,
+          "character": "a",
+          "action": "wave",
+          "duration": 2.25
+        }
+      ],
+      "expressions": [],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 0.0,
+          "shot": "wide"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s2",
+      "start": 5.566667,
+      "end": 7.7,
+      "background": "yard",
+      "seed": 84,
+      "characters": [
+        {
+          "instance": "a",
+          "assetId": "young_woman",
+          "x": 480,
+          "height": 720,
+          "faces": "b",
+          "holds": "cup"
+        },
+        {
+          "instance": "b",
+          "assetId": "young_man",
+          "x": 660,
+          "height": 720,
+          "faces": "a",
+          "holds": "cup",
+          "holdsHidden": true
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_1",
+          "character": "a",
+          "talking": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "s2_a1",
+          "at": 5.866667,
+          "character": "a",
+          "action": "handOver",
+          "duration": 1.33,
+          "args": [
+            "@b"
+          ]
+        }
+      ],
+      "expressions": [],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 5.566667,
+          "shot": "full"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s3",
+      "start": 8.233333,
+      "end": 12.866667,
+      "background": "yard",
+      "seed": 97,
+      "characters": [
+        {
+          "instance": "a",
+          "assetId": "young_woman",
+          "x": 480,
+          "height": 720,
+          "faces": "b",
+          "holds": "cup"
+        },
+        {
+          "instance": "b",
+          "assetId": "young_man",
+          "x": 660,
+          "height": 720,
+          "faces": "a",
+          "holds": "cup",
+          "holdsHidden": true
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_2",
+          "character": "a",
+          "talking": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "s3_a1",
+          "at": 8.733333,
+          "character": "b",
+          "action": "wave",
+          "duration": 2.25
+        },
+        {
+          "id": "s3_a2",
+          "at": 8.733333,
+          "character": "a",
+          "action": "shake",
+          "duration": 1.5
+        }
+      ],
+      "expressions": [],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 8.233333,
+          "shot": "chest"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s4",
+      "start": 13.5,
+      "end": 20.866667,
+      "background": "yard",
+      "seed": 110,
+      "characters": [
+        {
+          "instance": "a",
+          "assetId": "young_woman",
+          "x": 480,
+          "height": 720,
+          "faces": "b",
+          "holds": "cup"
+        },
+        {
+          "instance": "b",
+          "assetId": "young_man",
+          "x": 660,
+          "height": 720,
+          "faces": "a",
+          "holds": "cup",
+          "holdsHidden": true
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_3",
+          "character": "a",
+          "talking": false
+        },
+        {
+          "segmentId": "seg_4",
+          "character": "b",
+          "talking": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "s4_a1",
+          "at": 14.0,
+          "character": "a",
+          "action": "wave",
+          "duration": 2.25
+        },
+        {
+          "id": "s4_a2",
+          "at": 14.0,
+          "character": "b",
+          "action": "nod",
+          "duration": 1.4
+        },
+        {
+          "id": "s4_a3",
+          "at": 16.5,
+          "character": "a",
+          "action": "lookAt",
+          "duration": 1.9,
+          "args": [
+            {
+              "x": 390,
+              "y": 150
+            },
+            {
+              "hold": 1.2
+            }
+          ]
+        }
+      ],
+      "expressions": [],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 13.5,
+          "shot": "face"
+        }
+      ],
+      "transitions": []
+    }
+  ],
+  "qaFixture": {
+    "fixture": "A",
+    "authoredBy": "tools/m5_2_qa_fixtures.py",
+    "authoredByQA": true,
+    "isUserPlan": false,
+    "isChatGptWebPlan": false,
+    "purpose": "M5.2 production action scheduling and interaction verification",
+    "visualReviewStatus": "PENDING_USER",
+    "userAcceptanceStatus": "PENDING_USER"
+  }
+}

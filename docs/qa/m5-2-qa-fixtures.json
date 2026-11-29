@@ -1,0 +1,618 @@
+{
+  "schemaVersion": "m5-2-qa-fixtures/1",
+  "generatedAt": "2026-11-28T15:23:23+00:00",
+  "baseUrl": "http://127.0.0.1:8320",
+  "purpose": "Two real QA-authored Director fixtures, not user plans and not ChatGPT Web plans",
+  "status": "FAIL",
+  "fixtures": [
+    {
+      "schemaVersion": "m5-2-qa-fixture/1",
+      "fixture": "A",
+      "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+      "generatedAt": "2026-11-28T15:23:18+00:00",
+      "baseUrl": "http://127.0.0.1:8320",
+      "authoredBy": "tools/m5_2_qa_fixtures.py",
+      "isUserPlan": false,
+      "isChatGptWebPlan": false,
+      "script": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đưa chiếc cốc, và người kia nhận lấy. Camera lần lượt chuyển từ toàn cảnh đến toàn thân, trung cảnh rồi cận mặt. Phụ đề luôn nằm trong vùng an toàn.",
+      "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+      "orientation": "vertical",
+      "resolution": {
+        "width": 1080,
+        "height": 1920
+      },
+      "checks": [
+        {
+          "name": "serverHealthy",
+          "pass": true,
+          "detail": {
+            "status": "ok",
+            "characters": 1,
+            "trash": 0,
+            "upstream": "f7f3512"
+          }
+        },
+        {
+          "name": "projectCreated",
+          "pass": true,
+          "detail": "p898f228f898"
+        },
+        {
+          "name": "settingsApplied",
+          "pass": true,
+          "detail": {
+            "settings": {
+              "schemaVersion": "m5-project/1",
+              "id": "p898f228f898",
+              "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+              "orientation": "vertical",
+              "resolution": {
+                "width": 1080,
+                "height": 1920
+              },
+              "fps": 30,
+              "snapshots": {},
+              "createdAt": "2026-11-28T15:23:18+00:00",
+              "updatedAt": "2026-11-28T15:23:18+00:00",
+              "version": 2,
+              "scriptVersion": "v0001",
+              "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+              "trashed": false,
+              "script": {
+                "currentVersion": "v0001",
+                "selected": "v0001",
+                "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+                "bytes": 398,
+                "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+                "versionCount": 1,
+                "versions": [
+                  "v0001"
+                ]
+              },
+              "narration": {
+                "attached": false,
+                "status": "empty",
+                "scriptSha256": null,
+                "scriptVersion": null,
+                "sourceTaskId": null,
+                "duration": null,
+                "segments": 0,
+                "hasWav": false,
+                "hasMp3": false,
+                "hasSrt": false,
+                "stale": false,
+                "directorRender": {
+                  "ok": false,
+                  "output": null,
+                  "exists": false,
+                  "verify": {
+                    "sha256": null,
+                    "bytes": null,
+                    "renderedAt": null,
+                    "status": "missing",
+                    "reason": "project not found"
+                  }
+                }
+              },
+              "status": "Script Ready",
+              "statusDetail": {
+                "status": "Script Ready",
+                "label": "Script Ready",
+                "labels": [
+                  "Script Ready"
+                ],
+                "flags": {
+                  "hasScript": true,
+                  "stale": false,
+                  "scriptStale": false,
+                  "narrationStale": false,
+                  "narrationGenerating": false,
+                  "hasNarration": false,
+                  "hasWav": false,
+                  "hasMp3": false,
+                  "hasSrt": false,
+                  "narrationReady": false,
+                  "hasContext": false,
+                  "hasPlan": false,
+                  "validationPassed": false,
+                  "validationFailed": false,
+                  "compiled": false,
+                  "rendering": false,
+                  "rendered": false,
+                  "renderFailed": false,
+                  "trashed": false,
+                  "directorRendered": false,
+                  "directorRenderOutput": null
+                },
+                "reasons": [
+                  "derived from persisted project artifacts"
+                ],
+                "stale": false
+              },
+              "flags": {
+                "hasScript": true,
+                "stale": false,
+                "scriptStale": false,
+                "narrationStale": false,
+                "narrationGenerating": false,
+                "hasNarration": false,
+                "hasWav": false,
+                "hasMp3": false,
+                "hasSrt": false,
+                "narrationReady": false,
+                "hasContext": false,
+                "hasPlan": false,
+                "validationPassed": false,
+                "validationFailed": false,
+                "compiled": false,
+                "rendering": false,
+                "rendered": false,
+                "renderFailed": false,
+                "trashed": false,
+                "directorRendered": false,
+                "directorRenderOutput": null
+              },
+              "bytes": {
+                "total": 1730,
+                "files": 5,
+                "script": 1091,
+                "voice": 177,
+                "context": 0,
+                "production": 0
+              }
+            },
+            "expectedOrientation": "vertical"
+          }
+        }
+      ],
+      "statuses": {
+        "VALIDATION_STATUS": "NOT_RUN",
+        "COMPILE_STATUS": "NOT_RUN",
+        "PREVIEW_STATUS": "NOT_RUN",
+        "RENDER_STATUS": "NOT_RUN",
+        "ACTION_TIMING_STATUS": "NOT_RUN",
+        "INTERACTION_STATUS": "NOT_RUN",
+        "CAMERA_CONTROL_STATUS": "NOT_RUN",
+        "SUBTITLE_SAFETY_STATUS": "NOT_RUN",
+        "AUDIO_SYNC_STATUS": "NOT_RUN",
+        "CACHE_STATUS": "NOT_RUN",
+        "TECHNICAL_STATUS": "NOT_RUN",
+        "VISUAL_REVIEW_STATUS": "PENDING_USER",
+        "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+      },
+      "project": {
+        "id": "p898f228f898",
+        "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "settings": {
+          "schemaVersion": "m5-project/1",
+          "id": "p898f228f898",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:23:18+00:00",
+          "updatedAt": "2026-11-28T15:23:18+00:00",
+          "version": 2,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": false,
+            "status": "empty",
+            "scriptSha256": null,
+            "scriptVersion": null,
+            "sourceTaskId": null,
+            "duration": null,
+            "segments": 0,
+            "hasWav": false,
+            "hasMp3": false,
+            "hasSrt": false,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "missing",
+                "reason": "project not found"
+              }
+            }
+          },
+          "status": "Script Ready",
+          "statusDetail": {
+            "status": "Script Ready",
+            "label": "Script Ready",
+            "labels": [
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": false,
+              "hasWav": false,
+              "hasMp3": false,
+              "hasSrt": false,
+              "narrationReady": false,
+              "hasContext": false,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": false,
+            "hasWav": false,
+            "hasMp3": false,
+            "hasSrt": false,
+            "narrationReady": false,
+            "hasContext": false,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 1730,
+            "files": 5,
+            "script": 1091,
+            "voice": 177,
+            "context": 0,
+            "production": 0
+          }
+        }
+      },
+      "status": "FAIL",
+      "error": "FixtureError: GET /v2/api/voice/tts/health -> HTTP 503: {\"error\": \"voice service unavailable\", \"detail\": \"<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\"}"
+    },
+    {
+      "schemaVersion": "m5-2-qa-fixture/1",
+      "fixture": "B",
+      "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+      "generatedAt": "2026-11-28T15:23:21+00:00",
+      "baseUrl": "http://127.0.0.1:8320",
+      "authoredBy": "tools/m5_2_qa_fixtures.py",
+      "isUserPlan": false,
+      "isChatGptWebPlan": false,
+      "script": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục. Hai nhân vật đứng gần nhau phía trước bối cảnh. Họ trao nhau chiếc cốc rồi cùng vẫy tay. Máy quay đi từ toàn cảnh đến cận mặt, các cạnh phụ đề vẫn cách đều mép hình. Toàn bộ là dữ kiện QA, không phải phim nghiệm thu.",
+      "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+      "orientation": "horizontal",
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": [
+        {
+          "name": "serverHealthy",
+          "pass": true,
+          "detail": {
+            "status": "ok",
+            "characters": 1,
+            "trash": 0,
+            "upstream": "f7f3512"
+          }
+        },
+        {
+          "name": "projectCreated",
+          "pass": true,
+          "detail": "pcd8398a49e5"
+        },
+        {
+          "name": "settingsApplied",
+          "pass": true,
+          "detail": {
+            "settings": {
+              "schemaVersion": "m5-project/1",
+              "id": "pcd8398a49e5",
+              "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+              "orientation": "landscape",
+              "resolution": {
+                "width": 1920,
+                "height": 1080
+              },
+              "fps": 30,
+              "snapshots": {},
+              "createdAt": "2026-11-28T15:23:21+00:00",
+              "updatedAt": "2026-11-28T15:23:21+00:00",
+              "version": 2,
+              "scriptVersion": "v0001",
+              "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+              "trashed": false,
+              "script": {
+                "currentVersion": "v0001",
+                "selected": "v0001",
+                "sha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+                "bytes": 389,
+                "preview": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục. Hai nhân vật đứng gần nhau phía trước bối cảnh. Họ trao nhau chiếc cốc rồi cùng ",
+                "versionCount": 1,
+                "versions": [
+                  "v0001"
+                ]
+              },
+              "narration": {
+                "attached": false,
+                "status": "empty",
+                "scriptSha256": null,
+                "scriptVersion": null,
+                "sourceTaskId": null,
+                "duration": null,
+                "segments": 0,
+                "hasWav": false,
+                "hasMp3": false,
+                "hasSrt": false,
+                "stale": false,
+                "directorRender": {
+                  "ok": false,
+                  "output": null,
+                  "exists": false,
+                  "verify": {
+                    "sha256": null,
+                    "bytes": null,
+                    "renderedAt": null,
+                    "status": "missing",
+                    "reason": "project not found"
+                  }
+                }
+              },
+              "status": "Script Ready",
+              "statusDetail": {
+                "status": "Script Ready",
+                "label": "Script Ready",
+                "labels": [
+                  "Script Ready"
+                ],
+                "flags": {
+                  "hasScript": true,
+                  "stale": false,
+                  "scriptStale": false,
+                  "narrationStale": false,
+                  "narrationGenerating": false,
+                  "hasNarration": false,
+                  "hasWav": false,
+                  "hasMp3": false,
+                  "hasSrt": false,
+                  "narrationReady": false,
+                  "hasContext": false,
+                  "hasPlan": false,
+                  "validationPassed": false,
+                  "validationFailed": false,
+                  "compiled": false,
+                  "rendering": false,
+                  "rendered": false,
+                  "renderFailed": false,
+                  "trashed": false,
+                  "directorRendered": false,
+                  "directorRenderOutput": null
+                },
+                "reasons": [
+                  "derived from persisted project artifacts"
+                ],
+                "stale": false
+              },
+              "flags": {
+                "hasScript": true,
+                "stale": false,
+                "scriptStale": false,
+                "narrationStale": false,
+                "narrationGenerating": false,
+                "hasNarration": false,
+                "hasWav": false,
+                "hasMp3": false,
+                "hasSrt": false,
+                "narrationReady": false,
+                "hasContext": false,
+                "hasPlan": false,
+                "validationPassed": false,
+                "validationFailed": false,
+                "compiled": false,
+                "rendering": false,
+                "rendered": false,
+                "renderFailed": false,
+                "trashed": false,
+                "directorRendered": false,
+                "directorRenderOutput": null
+              },
+              "bytes": {
+                "total": 1715,
+                "files": 5,
+                "script": 1073,
+                "voice": 177,
+                "context": 0,
+                "production": 0
+              }
+            },
+            "expectedOrientation": "landscape"
+          }
+        }
+      ],
+      "statuses": {
+        "VALIDATION_STATUS": "NOT_RUN",
+        "COMPILE_STATUS": "NOT_RUN",
+        "PREVIEW_STATUS": "NOT_RUN",
+        "RENDER_STATUS": "NOT_RUN",
+        "ACTION_TIMING_STATUS": "NOT_RUN",
+        "INTERACTION_STATUS": "NOT_RUN",
+        "CAMERA_CONTROL_STATUS": "NOT_RUN",
+        "SUBTITLE_SAFETY_STATUS": "NOT_RUN",
+        "AUDIO_SYNC_STATUS": "NOT_RUN",
+        "CACHE_STATUS": "NOT_RUN",
+        "TECHNICAL_STATUS": "NOT_RUN",
+        "VISUAL_REVIEW_STATUS": "PENDING_USER",
+        "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+      },
+      "project": {
+        "id": "pcd8398a49e5",
+        "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+        "settings": {
+          "schemaVersion": "m5-project/1",
+          "id": "pcd8398a49e5",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:23:21+00:00",
+          "updatedAt": "2026-11-28T15:23:21+00:00",
+          "version": 2,
+          "scriptVersion": "v0001",
+          "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "bytes": 389,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục. Hai nhân vật đứng gần nhau phía trước bối cảnh. Họ trao nhau chiếc cốc rồi cùng ",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": false,
+            "status": "empty",
+            "scriptSha256": null,
+            "scriptVersion": null,
+            "sourceTaskId": null,
+            "duration": null,
+            "segments": 0,
+            "hasWav": false,
+            "hasMp3": false,
+            "hasSrt": false,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "missing",
+                "reason": "project not found"
+              }
+            }
+          },
+          "status": "Script Ready",
+          "statusDetail": {
+            "status": "Script Ready",
+            "label": "Script Ready",
+            "labels": [
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": false,
+              "hasWav": false,
+              "hasMp3": false,
+              "hasSrt": false,
+              "narrationReady": false,
+              "hasContext": false,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": false,
+            "hasWav": false,
+            "hasMp3": false,
+            "hasSrt": false,
+            "narrationReady": false,
+            "hasContext": false,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 1715,
+            "files": 5,
+            "script": 1073,
+            "voice": 177,
+            "context": 0,
+            "production": 0
+          }
+        }
+      },
+      "status": "FAIL",
+      "error": "FixtureError: GET /v2/api/voice/tts/health -> HTTP 503: {\"error\": \"voice service unavailable\", \"detail\": \"<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\"}"
+    }
+  ],
+  "statuses": {
+    "TECHNICAL_STATUS": "FAIL",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+  }
+}

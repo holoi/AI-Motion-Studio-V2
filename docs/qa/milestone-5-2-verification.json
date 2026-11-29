@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "m5-2-verification/1",
+  "generatedAt": "2026-11-29T09:32:00+00:00",
+  "baselineHead": "31f69b450d78f6ee4da936f5a0258cde08dedc72",
+  "scope": "Recovery of existing M5.2 work; no reimplementation, no push, no new background agent",
+  "overallStatus": "PARTIAL",
+  "statuses": {
+    "WORKSPACE_RECOVERY_STATUS": "PASS",
+    "PROCESS_CLEANUP_STATUS": "PASS",
+    "TIMEOUT_POLICY_STATUS": "PASS",
+    "ACTION_ABSOLUTE_SCHEDULING_STATUS": "PASS",
+    "MULTI_ACTION_SEQUENCE_STATUS": "PASS",
+    "MULTI_CHARACTER_CONCURRENCY_STATUS": "PASS",
+    "ACTION_DURATION_CATALOG_STATUS": "PARTIAL",
+    "CHARACTER_PERFORMANCE_STATUS": "PARTIAL",
+    "PROP_INTERACTION_STATUS": "PARTIAL",
+    "CAMERA_CONTROL_STATUS": "PASS",
+    "CONTEXT_EXPORT_STATUS": "PASS",
+    "AUDIO_SYNC_STATUS": "PASS",
+    "REGRESSION_STATUS": "FAIL",
+    "TECHNICAL_STATUS": "PARTIAL",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+  },
+  "reusedEvidence": [
+    {"path": "evidence/m5-2/timing-probe-action-timings.json", "status": "PASS", "summary": "10/10 actions, deltaFrames 0, 1 concurrent group PASS"},
+    {"path": "evidence/qa-fixtures/A/report.json", "status": "PASS", "summary": "full pipeline PASS, 9/9 actions within one frame, 3 concurrent groups"},
+    {"path": "evidence/qa-fixtures/B/action-timings.json", "status": "PASS", "summary": "9/9 actions within one frame; report overwritten by voice 503"},
+    {"path": "evidence/qa-fixtures/A/context.json", "status": "PASS", "summary": "157 items, 55 measured durations, 0 productionReady, 0 visual-approved"},
+    {"path": "evidence/m5-action-catalog.json", "status": "PASS", "summary": "157 people entries, 24 measured primary actions, 0 approvals"}
+  ],
+  "runThisSession": [
+    {"name": "pythonSyntax", "status": "PASS", "target": "six m5_2 tools and four modified production tools"},
+    {"name": "intentionalTimeoutProbe", "status": "PASS", "target": "0.2s HTTP timeout and browser page timeout with structured records"},
+    {"name": "readOnlyRegression", "status": "FAIL", "path": "evidence/m5-2/regression/report.json", "reason": "stale QA aggregate plus voice service HTTP 503"},
+    {"name": "mp4Verification", "status": "PASS", "target": "fixture A and B MP4s, ffprobe and SHA-256"}
+  ],
+  "videos": [
+    {"path": "evidence/qa-fixtures/A/fixture-A.mp4", "durationSeconds": 21.532682, "width": 1080, "height": 1920, "frames": 646, "sha256": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055", "reportStatus": "PASS"},
+    {"path": "evidence/qa-fixtures/B/fixture-B.mp4", "durationSeconds": 21.133333, "width": 1920, "height": 1080, "frames": 634, "sha256": "196623a69587d8a98a8e9c8f31bda69a0a15e740eac3a3ed6ae3978547af308e", "reportStatus": "PARTIAL"}
+  ],
+  "blocked": [
+    {"name": "voiceLiveChecks", "status": "BLOCKED", "reason": "voice worker port 8130 refused connections; Studio proxy returned HTTP 503"},
+    {"name": "fixtureBAggregate", "status": "BLOCKED", "reason": "requires voice service to regenerate B report; earlier video and timing artifacts preserved"}
+  ],
+  "sourceChanged": [
+    "tools/v2_director.py",
+    "tools/m5_projects.py",
+    "tools/v2_scene_build.py",
+    "tools/m5_action_catalog.py",
+    "tools/m5_2_regression.py",
+    "tools/m5_2_context_handoff.py",
+    "tools/m5_2_action_timing.py",
+    "tools/m5_2_qa_fixtures.py",
+    "tools/m5_2_final_report.py",
+    "tools/m5_2_timing_probe.py",
+    "evidence/m5-action-catalog.json",
+    "v2/data/director/projects/m5_p877be90ae19/validation.json"
+  ],
+  "constraints": {
+    "gitPush": false,
+    "milestone6Started": false,
+    "v3Created": false,
+    "m51EvidenceOverwritten": false,
+    "backgroundAgentCreated": false,
+    "newRenderStarted": false
+  },
+  "report": "docs/MILESTONE_5_2_FINAL_REPORT.md"
+}

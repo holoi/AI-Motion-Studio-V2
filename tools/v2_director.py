@@ -22,7 +22,7 @@ if TOOLS not in sys.path:
 SCHEMA_VERSION = 'm4-director/1'
 CONTEXT_VERSION = 'm4-context/1'
 ADAPTER_VERSION = 'm4-adapter/2'
-COMPILE_VERSION = 'm4-compile/4'
+COMPILE_VERSION = 'm4-compile/5'
 RENDER_VERSION = 'm4-render/3'
 PROJECT_ID_RE = re.compile(r'^[a-z][a-z0-9_-]{0,47}$')
 SCENE_ID_RE = re.compile(r'^[a-z][a-z0-9_-]{0,47}$')
@@ -132,10 +132,20 @@ def action_qualification():
         try:
             import m5_action_catalog
             report = m5_action_catalog.build_report()
+            by_id = {}
+            for entry in report.get('entries', []):
+                if entry.get('domain') != 'people':
+                    continue
+                keys = [entry.get('id'), entry.get('label'), entry.get('primaryAction')]
+                keys.extend(item.get('name') for item in entry.get('actions', [])
+                            if isinstance(item, dict))
+                keys.extend(entry.get('stepNames') or [])
+                for key in keys:
+                    if key and str(key) not in by_id:
+                        by_id[str(key)] = entry
             _ACTION_QUALIFICATION = {
                 'digest': report.get('sourceManifestDigest'),
-                'byId': {str(entry.get('label')): entry for entry in report.get('entries', [])
-                         if entry.get('domain') == 'people'},
+                'byId': by_id,
                 'counts': report.get('counts') or {},
             }
         except (ImportError, OSError, ValueError, TypeError, KeyError):
@@ -397,17 +407,21 @@ def context_for(project):
             'stance': item.get('stance'),
             'prop': item.get('prop'),
             'reviewStatus': item.get('reviewStatus'),
-            'productionReady': verified,
-            'verification': VERIFIED_ACTIONS.get(ident, 'catalog only — not visually accepted'),
+            'productionReady': False,
+            'verification': (VERIFIED_ACTIONS.get(ident) + '; no visual approval' if verified
+                             else 'catalog only — not visually accepted'),
             'visualWarning': ident in UNVERIFIED_INTERACTIONS,
         })
     qualification = action_qualification()
+    review_overlay = m51_action_review()
     for action in actions:
         entry = qualification['byId'].get(action['id'])
         if not entry:
             continue
         review = entry.get('review') or {}
         duration = entry.get('duration') or {}
+        compatibility = entry.get('compatibility') or {}
+        measured = entry.get('measuredDuration')
         primary = next((item for item in entry.get('actions') or []
                         if item.get('name') == entry.get('primaryAction')), None)
         method = (primary or {}).get('runtime') or {}
@@ -421,9 +435,19 @@ def context_for(project):
             'runtimeSignature': method.get('signatureRaw'),
             'durationHintSource': duration.get('defaultDurationSource'),
             'durationHintIsMeasured': duration.get('defaultDurationIsMeasured'),
+            'measuredDuration': measured,
+            'durationEvidenceSource': ('M5.1 real browser timeline measurement'
+                                       if measured else 'none'),
+            'propInteractionVerified': bool(compatibility.get('propInteractionVerified')),
             'loopSource': (entry.get('loop') or {}).get('source'),
             'visualStatus': review.get('visualStatus'),
             'explicitVisualApproval': review.get('visualStatus') == APPROVED_TIER,
+            'productionReady': bool(review.get('productionReady')),
+            'verification': (review.get('directorVerification') or
+                             ('runtime definition found; no visual acceptance record'
+                              if entry.get('runtimeStepStatus') == 'runtime-verified'
+                              else action['verification'])),
+            'visualWarning': bool(review.get('visualWarning', action['visualWarning'])),
         })
     people = [{'id': ident, 'name': ident, 'reviewStatus': 'catalog', 'source': 'V2 catalog'}
               for ident in known_people()]
@@ -504,6 +528,14 @@ def context_for(project):
             'policy': 'Runtime definition evidence is not visual sign-off. No action is '
                       'granted sign-off without an explicit review record.',
         },
+        'actionReview': {
+            'source': review_overlay['source'],
+            'sha256': review_overlay['sha256'],
+            'summary': review_overlay['summary'],
+            'byAction': review_overlay['byAction'],
+            'policy': 'Timeline duration measurements are timing evidence only; they never '
+                      'grant visual approval or change defaultDuration.',
+        },
         'constraints': {
             'noArbitraryCode': True, 'noPerVideoCoding': True, 'absoluteTimestamps': True,
             'audioStretch': False, 'autoSilence': False, 'talkingRequiresPlan': True,
@@ -514,6 +546,15 @@ def context_for(project):
 def instructions_for(context):
     project = context['project']
     context_revision = context.get('contextRevision')
+    action_items = (context.get('actions') or {}).get('items') or []
+    production_ready = [item['id'] for item in action_items if item.get('productionReady')]
+    visual_approved = [item['id'] for item in action_items
+                       if item.get('visualStatus') == APPROVED_TIER]
+    prop_unverified = [item['id'] for item in action_items
+                       if item.get('prop') and not item.get('propInteractionVerified')]
+    measured = [(item['id'], item['measuredDuration']['durationSeconds']['median'])
+                for item in action_items if isinstance(item.get('measuredDuration'), dict)]
+    measured.sort(key=lambda pair: pair[1])
     lines = [
         '# AI Director Instructions',
         '',
@@ -567,9 +608,15 @@ def instructions_for(context):
         '',
         '## Catalog',
         '',
-        f"- {len(context['actions']['items'])} action entries gồm action thật, alias, variant và combo — "
-        'xem kỹ `kind`. Các mục `productionReady: true` đã được kiểm thử runtime M3.1 nhưng Visual Review vẫn PARTIAL.',
-        '- `interactionVerified: false` trên chair/table/cup: action ghế/ly cần kiểm tra trực quan thêm.',
+        f"- {len(action_items)} action entries gồm action thật, alias, variant và combo — "
+        f"xem kỹ `kind`. productionReady (explicit visual approval): "
+        f"{', '.join(production_ready) if production_ready else 'none'}. "
+        'Runtime hay timing measurement không tự động cấp visual-approved.',
+        '- Các action có prop chưa `interactionVerified`: '
+        f"{', '.join(prop_unverified[:12]) if prop_unverified else 'none'}"
+        f"{' …' if len(prop_unverified) > 12 else ''}.",
+        '- `measuredDuration` là thời lượng timeline đo bằng browser thật, chỉ là bằng chứng timing; '
+        '`defaultDuration` vẫn là gợi ý theo số bước. Không tự coi một action là visual-approved.',
         f"- Background: {', '.join(item['id'] for item in context['backgrounds'])}.",
         f"- Camera: {', '.join(str(value) for value in context['cameras'].get('shotValues', []) if isinstance(value, str))}.",
     ]
@@ -951,7 +998,13 @@ def make_scene_json(project, plan, scene, waits=None):
         else:
             turns = []
             for item in actions:
-                turns.append({'who': item['character'], 'do': [_action_steps(item)], 'shot': shot or 'wide'})
+                turn = {'who': item['character'], 'do': [_action_steps(item)]}
+                # Leave paired interactions as a bare turn so scene.py can add the
+                # partner's matching step; the camera is still carried by the
+                # surrounding turns/tracks in the same scene.
+                if not _needs_partner_autopair(item, library):
+                    turn['shot'] = shot or 'wide'
+                turns.append(turn)
                 slots.append(('event', 'action:' + str(item.get('id'))))
                 clock = max(clock, item['at'] + estimate_duration(item, library))
             for item in expressions:
@@ -999,6 +1052,176 @@ def _action_steps(item):
     return str(action)
 
 
+_RUNTIME_COMBOS = None
+
+
+def runtime_combos():
+    """Read the native combo table shared by the runtime and the compiler.
+
+    This is read-only.  The compiler needs it only to know which runtime step
+    names a planned combo expands to, so compiled action evidence can be
+    matched back to a Director action id.
+    """
+    global _RUNTIME_COMBOS
+    if _RUNTIME_COMBOS is not None:
+        return _RUNTIME_COMBOS
+    table = {}
+    try:
+        text = open(os.path.join(GOC, 'runtime', 'combos.js'), encoding='utf-8').read()
+        match = re.search(r'BEGIN COMBOS(.*?)END COMBOS', text, re.S)
+        if match:
+            block = match.group(1)
+            start, end = block.find('{'), block.rfind('}')
+            if start >= 0 and end > start:
+                parsed = json.loads(block[start:end + 1])
+                if isinstance(parsed, dict):
+                    table = parsed
+    except (OSError, ValueError):
+        table = {}
+    _RUNTIME_COMBOS = table
+    return table
+
+
+def _expand_combo(name, table, seen=None):
+    seen = set(seen or ())
+    if name not in table or name in seen:
+        return [name]
+    seen.add(name)
+    out = []
+    for raw in table[name].get('steps') or []:
+        step = raw.get('step') if isinstance(raw, dict) else raw
+        if isinstance(step, (list, tuple)) and step:
+            child = str(step[0])
+        elif isinstance(step, str):
+            child = step
+        else:
+            continue
+        if child in table:
+            out.extend(_expand_combo(child, table, seen))
+        elif child not in {'idle', 'mark', 'mood', 'express'}:
+            out.append(child)
+    return out or [name]
+
+
+def _action_runtime_steps(item, library=None):
+    """Runtime step names a planned action expands to on its own rig."""
+    raw = _action_steps(item)
+    names = list(raw) if isinstance(raw, (list, tuple)) else [raw]
+    if not names:
+        names = [item.get('action')]
+    first = names[0]
+    if isinstance(first, (list, tuple)) and first:
+        first = first[0]
+    first = str(first or '')
+    library = library if library is not None else load_catalogs()['library']
+    meta = next((a for a in library.get('actions', []) if a.get('id') == first), {})
+    name = str(meta.get('action') or first)
+    table = runtime_combos()
+    if name in table:
+        return _expand_combo(name, table)
+    return [name]
+
+
+# scene.py只对“裸步骤”回合自动补上对手动作（例如 handOver -> take）。给这些回合
+# 附加 `shot` 会让 turn_code 返回 `{ turn: …, shot: … }`，自动配对条件就不再成立。
+PARTNER_AUTO_STEPS = {
+    'handOver', 'handOverPet', 'handOverBag', 'handshake',
+    'highFive', 'hug', 'patShoulder', 'whisper', 'stroke',
+}
+
+
+def _needs_partner_autopair(item, library=None):
+    """Whether scene.py must auto-add the partner's matching step for this action."""
+    return any(str(name) in PARTNER_AUTO_STEPS
+               for name in _action_runtime_steps(item, library))
+
+
+def _action_targets(project, plan, scene, library=None):
+    """One absolute/scene-relative target per planned action in one scene."""
+    scene_start = float(scene.get('start') or 0)
+    library = library if library is not None else load_catalogs()['library']
+    targets = []
+    for index, event in enumerate(plan_events(project, plan, scene, scene_start)):
+        if event.get('kind') != 'action':
+            continue
+        relative_at = float(event.get('at') or 0)
+        first = str(event.get('action') or '')
+        meta = next((a for a in library.get('actions', []) if a.get('id') == first), {})
+        hint = float(event.get('duration') or meta.get('durationHint') or 1.4)
+        targets.append({
+            'id': str(event.get('id') or f'{scene.get("id")}_a{index + 1}'),
+            'action': first,
+            'character': str(event.get('character') or ''),
+            'relativeAt': relative_at,
+            'absoluteAt': scene_start + relative_at,
+            'plannedDuration': hint,
+            'steps': _action_runtime_steps(event, library),
+            'item': event,
+        })
+    return sorted(targets, key=lambda row: (row['relativeAt'], row['id']))
+
+
+def _measure_action_steps(targets, timings):
+    """Match compiled actionSteps to planned actions by rig + runtime name."""
+    rows = [row for row in (timings.get('actionSteps') or []) if isinstance(row, dict)]
+    cursor, found = {}, {}
+    for target in targets:
+        who, names = target['character'], set(target['steps'])
+        for index in range(cursor.get(who, 0), len(rows)):
+            row = rows[index]
+            if str(row.get('who')) != who or str(row.get('name')) not in names:
+                continue
+            start = float(row.get('start') or 0)
+            end = float(row.get('end') or (start + float(row.get('duration') or 0)))
+            found[target['id']] = {
+                'step': str(row.get('name')), 'start': start, 'end': end,
+                'duration': round(max(0.0, end - start), 6), 'rowIndex': index,
+            }
+            cursor[who] = index + 1
+            break
+    return found
+
+
+def _action_timing_rows(targets, measurements, scene):
+    """Prove compiled action placement against the plan, in absolute time."""
+    scene_start, scene_end = float(scene.get('start') or 0), float(scene.get('end') or 0)
+    rows = []
+    for target in targets:
+        measured = measurements.get(target['id'])
+        planned_end = target['absoluteAt'] + target['plannedDuration']
+        if not measured:
+            rows.append({
+                'id': target['id'], 'character': target['character'], 'action': target['action'],
+                'plannedStart': round(target['absoluteAt'], 6), 'actualStart': None,
+                'plannedEnd': round(planned_end, 6), 'actualEnd': None,
+                'deltaSeconds': None, 'deltaFrames': None,
+                'status': 'MISSING', 'reasons': ['compiled action step not found'],
+            })
+            continue
+        actual_start = scene_start + measured['start']
+        actual_end = scene_start + measured['end']
+        delta_seconds = measured['start'] - target['relativeAt']
+        delta_frames = delta_seconds / FRAME
+        beyond = actual_end > scene_end + FRAME + 1e-6
+        reasons = []
+        if abs(delta_frames) > 1.0 + 1e-9:
+            reasons.append(f'start drift {delta_frames:.2f} frames')
+        if beyond:
+            reasons.append(f'action tail exceeds scene end by {actual_end - scene_end:.3f}s')
+        rows.append({
+            'id': target['id'], 'character': target['character'], 'action': target['action'],
+            'plannedStart': round(target['absoluteAt'], 6), 'actualStart': round(actual_start, 6),
+            'plannedEnd': round(planned_end, 6), 'actualEnd': round(actual_end, 6),
+            'plannedDuration': round(target['plannedDuration'], 6),
+            'actualDuration': measured['duration'],
+            'durationSource': 'plan' if target['item'].get('duration') else 'scene library hint (not measured)',
+            'deltaSeconds': round(delta_seconds, 6), 'deltaFrames': round(delta_frames, 3),
+            'status': 'PASS' if not reasons else 'PARTIAL', 'reasons': reasons,
+            'compiledStep': measured['step'],
+        })
+    return rows
+
+
 def _scene_character(item, plan):
     result = {key: item[key] for key in ('name', 'id', 'species', 'x', 'height', 'faces', 'holds', 'holdsHidden', 'z', 'on')
               if key in item}
@@ -1038,6 +1261,7 @@ def retime_scene(project, plan, scene, out_dir, scene_json, wait_map, slots, rou
     scene_file = os.path.join(COMPOSITIONS, scene_json['id'] + '.json')
     write_json(scene_file, scene_json)
     targets = [item for item in plan_events(project, plan, scene, float(scene['start'])) if item['kind'] == 'speech']
+    action_targets = _action_targets(project, plan, scene)
     history, result = [], None
     for attempt in range(rounds):
         if cancelled and cancelled():
@@ -1059,12 +1283,29 @@ def retime_scene(project, plan, scene, out_dir, scene_json, wait_map, slots, rou
                 handle.write(styled)
         timings = read_json(os.path.join(out_dir, 'timings.json'), {}) or {}
         lines = timings.get('lines', [])
+        measured_actions = _measure_action_steps(action_targets, timings)
         deltas = []
         for slot_index, (kind, name) in enumerate(slots):
             if kind != 'wait' or name not in wait_map:
                 continue
             after = next((entry for entry in slots[slot_index + 1:] if entry[0] == 'event'), None)
-            if not after or not after[1].startswith('speech:'):
+            if not after:
+                continue
+            if after[1].startswith('action:'):
+                # Absolute action starts are the authority here.  Earlier floats came
+                # from estimating the preceding expression/action durations; the
+                # compiled timeline reports the real start of each runtime step.
+                action_id = after[1].split(':', 1)[1]
+                target_item = next((item for item in action_targets if item['id'] == action_id), None)
+                measured = measured_actions.get(action_id)
+                if not target_item or not measured:
+                    continue
+                delta = target_item['relativeAt'] - measured['start']
+                if abs(delta) > 0.002:
+                    wait_map[name] = round(max(0.0, wait_map[name] + delta), 4)
+                    deltas.append({'wait': name, 'action': action_id, 'delta': round(delta, 4)})
+                continue
+            if not after[1].startswith('speech:'):
                 continue
             seg_id = after[1].split(':', 1)[1]
             target_item = next((item for item in targets if item['segment']['id'] == seg_id), None)
@@ -1102,9 +1343,15 @@ def retime_scene(project, plan, scene, out_dir, scene_json, wait_map, slots, rou
             if styled != html:
                 with open(html_path, 'w', encoding='utf-8', newline='\n') as handle:
                     handle.write(styled)
+    timings = read_json(os.path.join(out_dir, 'timings.json'), {}) or {}
+    measured_actions = _measure_action_steps(action_targets, timings)
+    action_timing = _action_timing_rows(action_targets, measured_actions, scene)
     return {'ok': bool(result.get('ok')), 'build': result, 'waits': wait_map, 'history': history,
             'slots': slots, 'sceneFile': os.path.relpath(scene_file, GOC).replace('\\', '/'),
-            'composition': os.path.relpath(out_dir, GOC).replace('\\', '/')}
+            'composition': os.path.relpath(out_dir, GOC).replace('\\', '/'),
+            'actionTargets': [{key: value for key, value in target.items() if key != 'item'}
+                              for target in action_targets],
+            'actionTiming': action_timing}
 
 
 def compile_plan(project, plan, validate=True, progress=None, log=None, cancelled=None, deadline=None, mark=None):
@@ -1166,7 +1413,7 @@ def compile_plan(project, plan, validate=True, progress=None, log=None, cancelle
             progress(min(10, round(10 * (index + 1) / max(1, len(work_segments)))),
                      {'phase': 'audio', 'currentSegment': str(segment['id'])})
 
-    compiled, errors = [], []
+    compiled, errors, warnings = [], [], []
     for index, scene in enumerate(plan['scenes']):
         if cancelled and cancelled():
             return {'ok': False, 'cancelled': True, 'errors': ['cancelled'], 'warnings': [], 'scenes': compiled}
@@ -1186,6 +1433,14 @@ def compile_plan(project, plan, validate=True, progress=None, log=None, cancelle
         if not result['ok']:
             errors.append(f'{scene["id"]}: ' + '; '.join(result.get('errors', [])[:3]))
             continue
+        scene_warnings = list(result.get('warnings') or [])
+        unresolved = [row for row in (result.get('actionTiming') or [])
+                      if row.get('status') != 'PASS']
+        if unresolved:
+            scene_warnings.append(
+                f'{scene["id"]}: {len(unresolved)} action(s) outside the one-frame target — '
+                'see actionTiming in compile evidence')
+        warnings.extend(scene_warnings)
         span = round(float(scene['end']) - float(scene['start']), 6)
         artifacts = composition_artifact_hashes(ident)
         composition_digest = hashlib.sha256(json.dumps(
@@ -1195,11 +1450,14 @@ def compile_plan(project, plan, validate=True, progress=None, log=None, cancelle
                          'duration': span, 'measuredDuration': (result.get('build') or {}).get('duration'),
                          'sceneJsonSha256': artifacts['sceneJson'],
                          'compositionSha256': composition_digest,
+                         'warnings': scene_warnings,
                          **result})
         write_json(os.path.join(out_dir, 'm4-compile.json'),
                    {'projectId': project['id'], 'scene': scene, 'fingerprint': mark,
                     'compileVersion': COMPILE_VERSION, 'waits': result['waits'],
                     'history': result['history'], 'slots': result.get('slots') or [],
+                    'actionTargets': result.get('actionTargets') or [],
+                    'actionTiming': result.get('actionTiming') or [],
                     'sceneJsonSha256': artifacts['sceneJson'],
                     'compositionSha256': composition_digest, 'compiledAt': utc_now()})
         if log:
@@ -1209,10 +1467,10 @@ def compile_plan(project, plan, validate=True, progress=None, log=None, cancelle
                      {'phase': 'scenes', 'scenesDone': len(compiled), 'currentScene': str(scene['id']),
                       'totalScenes': total})
     if errors:
-        return {'ok': False, 'errors': errors, 'warnings': [], 'scenes': compiled}
+        return {'ok': False, 'errors': errors, 'warnings': warnings, 'scenes': compiled}
     if progress:
         progress(90, {'phase': 'sync'})
-    return {'ok': True, 'scenes': compiled, 'warnings': [],
+    return {'ok': True, 'scenes': compiled, 'warnings': warnings,
             'projectId': project['id'], 'revision': plan_revision(plan, mark),
             'duration': work['narration']['duration'], 'compiledAt': utc_now(),
             'fingerprint': mark, 'compileVersion': COMPILE_VERSION}
@@ -1634,6 +1892,11 @@ def compile_project(ident, plan=None, progress=None, log=None, cancelled=None, t
     plan = plan if isinstance(plan, dict) else read_json(os.path.join(dest, 'plan.json'))
     if not isinstance(plan, dict):
         return None, 'no Director Plan saved — validate a plan first'
+    # The HTTP handler reads `force` from the same JSON body it forwards as the
+    # Director Plan.  Keep that control flag out of the persisted plan so the
+    # render fingerprint still matches the validated plan.
+    if 'force' in plan:
+        plan = {key: value for key, value in plan.items() if key != 'force'}
     if cancelled and cancelled():
         return {'ok': False, 'cancelled': True, 'errors': ['cancelled'], 'warnings': []}, None
     verdict = validate_plan(project, plan)
