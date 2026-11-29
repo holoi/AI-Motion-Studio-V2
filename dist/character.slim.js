@@ -6416,6 +6416,7 @@ class RigThu {
     return { ...this.shape };
   }
   static SHAPE_RANGE = SHAPE_RANGE;
+  static DEFAULT_SHAPE = DEFAULT_SHAPE;
   datNghi() { Object.assign(this.s, this.NGHI); this.apDung(); }
   wear(kind, on = true) {
     if (!WEARABLES.includes(kind)) throw new Error(`[character] wear: no accessory "${kind}" (available: ${WEARABLES.join(', ')})`);
@@ -11592,6 +11593,35 @@ const __default = [
     }
   },
   {
+    "id": "u_animal_m53_qa1",
+    "type": "animal",
+    "name": "QA chó nâu M5.3",
+    "group": "Động vật",
+    "baseSpecies": "dog",
+    "base": "dog",
+    "configVersion": 1,
+    "wear": [],
+    "config": {
+      "colors": {
+        "fur": "#7a4b2a",
+        "furLight": "#f6e2c8",
+        "nose": "#241a1c",
+        "iris": "#3b2418"
+      },
+      "shape": {
+        "headSize": 1.2,
+        "tailLength": 1.3
+      }
+    },
+    "source": "V2 Universal Character Builder · native pet runtime",
+    "reviewStatus": "draft",
+    "license": "MIT (upstream-derived)",
+    "thumbnail": "/v2/data/characters/thumbs/u_animal_m53_qa1.png",
+    "createdAt": "2026-11-29T03:23:46+00:00",
+    "updatedAt": "2026-11-29T03:26:06+00:00",
+    "version": 4
+  },
+  {
     "name": "Gia đình V2 · Nam trưởng thành",
     "group": "Gia đình",
     "base": "default",
@@ -11704,10 +11734,11 @@ function makeDefine(record) {
   };
 }
 function registerV2(record, register, id = record.id) {
+  if (record.type === 'animal') throw new Error(`[v2] ${record.id}: animal records use createPet(), not the human adapter`);
   register({ id, base: record.base || 'default', define: makeDefine(record) });
   return id;
 }
-const __default = RECORDS.map((record) => ({
+const __default = RECORDS.filter((record) => record.type !== 'animal').map((record) => ({
   id: record.id,
   base: record.base || 'default',
   define: makeDefine(record),
@@ -11921,6 +11952,26 @@ function createPet(host, { species = 'dog', config, wear = [] } = {}) {
   applyConfig(rig, config);
   for (const kind of Array.isArray(wear) ? wear : [wear]) rig.wear(kind);      // phụ kiện đeo sẵn: 'cone', 'bandage'
   return { rig, id: species };
+}
+function petTemplate(species) {
+  const template = RigThu.LOAI[species];
+  if (!template) throw new Error(`[character] no species "${species}" (available: ${Object.keys(RigThu.LOAI).join(', ')})`);
+  const colors = {};
+  for (const [publicKey, internalKey] of Object.entries(COLOR_KEYS)) {
+    if (template.mau && template.mau[internalKey] !== undefined) colors[publicKey] = template.mau[internalKey];
+  }
+  const group = template.loai || species;
+  return {
+    id: species,
+    name: displayName(species, template),
+    group,
+    colors,
+    shape: { ...RigThu.DEFAULT_SHAPE, ...(template.shape || {}) },
+    shapeRanges: { ...RigThu.SHAPE_RANGE },
+    actions: [...new Set([...(RigThu.DONG_TAC[group] || []), ...RigThu.STANCE])],
+    expressions: Object.keys(RigThu.EXPRESSIONS),
+    wear: ['cone', 'bandage'],
+  };
 }
 function seed(value) { RigSVG.gieo(value); RigThu.gieo(value); }
 const BUILT_IN_NAMES = {
@@ -12362,8 +12413,8 @@ function conversation(turnList, { gap = 0.25, waiting = true, stepGap = 0.1, cam
 }
 dangKyDau(RigSVG, 'vet');
 for (const character of CUSTOM_CHARACTERS) registerCharacter(character);
-return { VERSION, GLOBAL_NAME, kit, validateConfig, registerCharacter, __setBakedConfigs, applyConfig, createCharacter, createPet, seed, list, sequence, shot, captions, conversation, RigSVG, RigThu, createProp, createSet, OVERVIEW, CAMERA_LIMITS, COMBOS, combo, expandCombo };
+return { VERSION, GLOBAL_NAME, kit, validateConfig, registerCharacter, __setBakedConfigs, applyConfig, createCharacter, createPet, petTemplate, seed, list, sequence, shot, captions, conversation, RigSVG, RigThu, createProp, createSet, OVERVIEW, CAMERA_LIMITS, COMBOS, combo, expandCombo };
 })();
-__m['runtime/index.js'].__setBakedConfigs({"elder_man": {"proportions": {"headSize": 1.34, "neckDrop": 16, "torsoScale": 0.9, "legScale": 0.62}, "arms": {"upperArmLength": 1.0, "forearmLength": 0.78, "armThickness": 0.88, "handSize": 0.95, "restUpperArm": 10, "restForearm": -84}, "legs": {"thighLength": 1.22, "shinLength": 1.12, "legThickness": 0.98, "legGap": 14, "footSize": 1}, "posture": {"stoop": 0.55}, "faceShape": {"widestY": -7, "jawSquareness": -0.25}, "brows": {"halfLength": 10.5, "thickness": 2.6, "arch": 1.4, "taper": 0.5, "slant": -4}}, "elder_woman": {"proportions": {"headSize": 1.34, "neckDrop": 16, "torsoScale": 0.9, "legScale": 0.62}, "arms": {"upperArmLength": 1.0, "forearmLength": 0.78, "armThickness": 0.88, "handSize": 0.95, "restUpperArm": 8, "restForearm": -10}, "legs": {"thighLength": 1.22, "shinLength": 1.12, "legThickness": 0.98, "legGap": 14, "footSize": 1}, "posture": {"stoop": 0.6, "skirtLength": 1.4, "skirtFlare": 5}, "faceShape": {"widestY": -7, "jawSquareness": -0.25}, "brows": {"halfLength": 10.5, "thickness": 2.6, "arch": 1.4, "taper": 0.5, "slant": -4}}, "father": {"proportions": {"headSize": 1.24, "neckDrop": 5, "torsoScale": 1.0, "legScale": 0.88}, "arms": {"upperArmLength": 1.02, "forearmLength": 0.92, "armThickness": 0.92, "handSize": 1.0, "restUpperArm": 14, "restForearm": -72}, "legs": {"thighLength": 1.22, "shinLength": 1.15, "legThickness": 1.0, "legGap": 14, "footSize": 1}, "faceShape": {"halfWidth": 49, "crownHeight": 54, "chinLength": 58, "jawSquareness": 0.42, "chinWidth": 0.92}, "brows": {"halfLength": 11.2, "thickness": 3.6, "arch": 1.3, "taper": 0.3, "slant": 2}, "features": {"eyeSize": 0.86, "noseSize": 1.12, "mouthWidth": 1.4}}, "mother": {"proportions": {"headSize": 1.22, "neckDrop": 5, "torsoScale": 0.96, "legScale": 0.9}, "arms": {"upperArmLength": 0.98, "forearmLength": 0.88, "armThickness": 0.78, "handSize": 0.92, "restUpperArm": 9, "restForearm": -10}, "legs": {"thighLength": 1.2, "shinLength": 1.16, "legThickness": 0.92, "legGap": 13, "footSize": 0.95}, "faceShape": {"halfWidth": 47, "crownHeight": 56, "chinLength": 58, "jawSquareness": -0.22, "chinWidth": 0.82}, "brows": {"halfLength": 10.2, "thickness": 2.4, "arch": 3.4, "taper": 0.5, "slant": -1}, "features": {"eyeSize": 1.02, "noseSize": 0.92, "mouthWidth": 1.42}}, "u_character_15f55ff6": {"proportions": {"headSize": 1.37, "neckDrop": 9, "torsoScale": 0.94, "legScale": 0.68}, "arms": {"upperArmLength": 1.09, "forearmLength": 0.7, "armThickness": 0.68, "handSize": 0.95, "restUpperArm": 19, "restForearm": -97}, "legs": {"thighLength": 1.4, "shinLength": 1.25, "legThickness": 1, "legGap": 14, "footSize": 1}}, "young_man": {"proportions": {"headSize": 1.2, "neckDrop": 4, "torsoScale": 0.96, "legScale": 0.9}, "arms": {"upperArmLength": 1.04, "forearmLength": 0.92, "armThickness": 0.8, "handSize": 0.95, "restUpperArm": 15, "restForearm": -70}, "legs": {"thighLength": 1.22, "shinLength": 1.18, "legThickness": 0.9, "legGap": 14, "footSize": 1}, "faceShape": {"halfWidth": 46, "crownHeight": 56, "chinLength": 60, "jawSquareness": 0.1, "chinWidth": 0.88}, "brows": {"halfLength": 11, "thickness": 3.1, "arch": 2.1, "taper": 0.4, "slant": 3}}, "young_woman": {"proportions": {"headSize": 1.18, "neckDrop": 3, "torsoScale": 0.92, "legScale": 0.94}, "arms": {"upperArmLength": 0.96, "forearmLength": 0.86, "armThickness": 0.72, "handSize": 0.9, "restUpperArm": 8, "restForearm": -10}, "legs": {"thighLength": 1.26, "shinLength": 1.2, "legThickness": 0.86, "legGap": 13, "footSize": 0.92}, "faceShape": {"halfWidth": 45, "crownHeight": 57, "chinLength": 60, "jawSquareness": -0.35, "chinWidth": 0.7}, "brows": {"halfLength": 10, "thickness": 2.2, "arch": 4.2, "taper": 0.55, "slant": -1}, "features": {"eyeSize": 1.08, "noseSize": 0.9, "mouthWidth": 1.36}}});
+__m['runtime/index.js'].__setBakedConfigs({"elder_man": {"proportions": {"headSize": 1.34, "neckDrop": 16, "torsoScale": 0.9, "legScale": 0.62}, "arms": {"upperArmLength": 1.0, "forearmLength": 0.78, "armThickness": 0.88, "handSize": 0.95, "restUpperArm": 10, "restForearm": -84}, "legs": {"thighLength": 1.22, "shinLength": 1.12, "legThickness": 0.98, "legGap": 14, "footSize": 1}, "posture": {"stoop": 0.55}, "faceShape": {"widestY": -7, "jawSquareness": -0.25}, "brows": {"halfLength": 10.5, "thickness": 2.6, "arch": 1.4, "taper": 0.5, "slant": -4}}, "elder_woman": {"proportions": {"headSize": 1.34, "neckDrop": 16, "torsoScale": 0.9, "legScale": 0.62}, "arms": {"upperArmLength": 1.0, "forearmLength": 0.78, "armThickness": 0.88, "handSize": 0.95, "restUpperArm": 8, "restForearm": -10}, "legs": {"thighLength": 1.22, "shinLength": 1.12, "legThickness": 0.98, "legGap": 14, "footSize": 1}, "posture": {"stoop": 0.6, "skirtLength": 1.4, "skirtFlare": 5}, "faceShape": {"widestY": -7, "jawSquareness": -0.25}, "brows": {"halfLength": 10.5, "thickness": 2.6, "arch": 1.4, "taper": 0.5, "slant": -4}}, "father": {"proportions": {"headSize": 1.24, "neckDrop": 5, "torsoScale": 1.0, "legScale": 0.88}, "arms": {"upperArmLength": 1.02, "forearmLength": 0.92, "armThickness": 0.92, "handSize": 1.0, "restUpperArm": 14, "restForearm": -72}, "legs": {"thighLength": 1.22, "shinLength": 1.15, "legThickness": 1.0, "legGap": 14, "footSize": 1}, "faceShape": {"halfWidth": 49, "crownHeight": 54, "chinLength": 58, "jawSquareness": 0.42, "chinWidth": 0.92}, "brows": {"halfLength": 11.2, "thickness": 3.6, "arch": 1.3, "taper": 0.3, "slant": 2}, "features": {"eyeSize": 0.86, "noseSize": 1.12, "mouthWidth": 1.4}}, "mother": {"proportions": {"headSize": 1.22, "neckDrop": 5, "torsoScale": 0.96, "legScale": 0.9}, "arms": {"upperArmLength": 0.98, "forearmLength": 0.88, "armThickness": 0.78, "handSize": 0.92, "restUpperArm": 9, "restForearm": -10}, "legs": {"thighLength": 1.2, "shinLength": 1.16, "legThickness": 0.92, "legGap": 13, "footSize": 0.95}, "faceShape": {"halfWidth": 47, "crownHeight": 56, "chinLength": 58, "jawSquareness": -0.22, "chinWidth": 0.82}, "brows": {"halfLength": 10.2, "thickness": 2.4, "arch": 3.4, "taper": 0.5, "slant": -1}, "features": {"eyeSize": 1.02, "noseSize": 0.92, "mouthWidth": 1.42}}, "u_animal_m53_qa1": {"colors": {"fur": "#7a4b2a", "furLight": "#f6e2c8", "nose": "#241a1c", "iris": "#3b2418"}, "shape": {"headSize": 1.2, "tailLength": 1.3}}, "u_character_15f55ff6": {"proportions": {"headSize": 1.37, "neckDrop": 9, "torsoScale": 0.94, "legScale": 0.68}, "arms": {"upperArmLength": 1.09, "forearmLength": 0.7, "armThickness": 0.68, "handSize": 0.95, "restUpperArm": 19, "restForearm": -97}, "legs": {"thighLength": 1.4, "shinLength": 1.25, "legThickness": 1, "legGap": 14, "footSize": 1}}, "young_man": {"proportions": {"headSize": 1.2, "neckDrop": 4, "torsoScale": 0.96, "legScale": 0.9}, "arms": {"upperArmLength": 1.04, "forearmLength": 0.92, "armThickness": 0.8, "handSize": 0.95, "restUpperArm": 15, "restForearm": -70}, "legs": {"thighLength": 1.22, "shinLength": 1.18, "legThickness": 0.9, "legGap": 14, "footSize": 1}, "faceShape": {"halfWidth": 46, "crownHeight": 56, "chinLength": 60, "jawSquareness": 0.1, "chinWidth": 0.88}, "brows": {"halfLength": 11, "thickness": 3.1, "arch": 2.1, "taper": 0.4, "slant": 3}}, "young_woman": {"proportions": {"headSize": 1.18, "neckDrop": 3, "torsoScale": 0.92, "legScale": 0.94}, "arms": {"upperArmLength": 0.96, "forearmLength": 0.86, "armThickness": 0.72, "handSize": 0.9, "restUpperArm": 8, "restForearm": -10}, "legs": {"thighLength": 1.26, "shinLength": 1.2, "legThickness": 0.86, "legGap": 13, "footSize": 0.92}, "faceShape": {"halfWidth": 45, "crownHeight": 57, "chinLength": 60, "jawSquareness": -0.35, "chinWidth": 0.7}, "brows": {"halfLength": 10, "thickness": 2.2, "arch": 4.2, "taper": 0.55, "slant": -1}, "features": {"eyeSize": 1.08, "noseSize": 0.9, "mouthWidth": 1.36}}});
 return __m['runtime/index.js'];
 })();

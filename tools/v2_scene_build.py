@@ -5,7 +5,7 @@ Không tạo schema riêng: chỉ kiểm tra trước các field mà compiler s�
 config của nhân vật vào composition đã sinh (VGCharacter.__setBakedConfigs), rồi ghi log.
 Không đọc/eval JS từ JSON; asset id không hợp lệ là LỖI, không thay bằng mặc định.
 """
-import argparse, copy, hashlib, json, os, re, subprocess, sys
+import argparse, copy, glob, hashlib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools')
@@ -33,6 +33,7 @@ CONFIG_GROUPS = {
     'browPosition': {'browSpacing', 'browY'},
     'posture': {'stoop', 'skirtLength', 'skirtFlare'},
     'features': {'eyeSpacing', 'eyeY', 'eyeSize', 'noseOffsetY', 'noseSize', 'mouthY', 'mouthWidth'},
+    'shape': {'headSize', 'bodyLength', 'bodyThickness', 'legLength', 'tailLength', 'tailCurl', 'earSize'},
 }
 CONTROL_STEPS = {
     'mark', 'express', 'face', 'lookAt', 'walk', 'enter', 'exit', 'idle', 'sit', 'sitDown', 'standUp',
@@ -90,6 +91,7 @@ def known_ids():
                 if record.get('id'):
                     people.add(record['id'])
     actions = set(catalog.get('personActions', [])) | set(catalog.get('combos', [])) | CONTROL_STEPS
+    actions |= set(catalog.get('petActionIds', []))
     for row in catalog.get('demoRows', []):
         steps = row.get('steps') or []
         first = steps[0] if steps else None
@@ -97,6 +99,48 @@ def known_ids():
         elif isinstance(first, list) and first: actions.add(str(first[0]))
     props = set(catalog.get('props', []))
     return people, pets, actions, props, catalog
+
+
+def animal_records():
+    """Active custom animal records only (trash/ is never read as an asset)."""
+    out = {}
+    folder = os.path.join(DATA, 'characters')
+    for file in sorted(glob.glob(os.path.join(folder, '*.json'))):
+        record = read_json(file, {}) or {}
+        if record.get('type') == 'animal' and record.get('id'):
+            out[record['id']] = record
+    return out
+
+
+def normalise_animals(scene, snapshots=None):
+    """Resolve `animal: <stable id>` to native `species + config snapshot`.
+
+    No custom ID is ever passed to createPet(); unknown IDs are errors, never a fallback.
+    """
+    scene = copy.deepcopy(scene)
+    problems, resolved = [], {}
+    records = animal_records()
+    snapshots = snapshots or {}
+    for index, who in enumerate(scene.get('characters') or []):
+        if not isinstance(who, dict) or not who.get('animal'):
+            continue
+        ident = who['animal']
+        record = records.get(ident)
+        if not record:
+            problems.append(f'characters[{index}].animal: unknown animal record {ident!r}')
+            continue
+        species = record.get('baseSpecies')
+        if species not in {p['id'] for p in (read_json(CATALOG, {}) or {}).get('pets', [])}:
+            problems.append(f'characters[{index}].animal: invalid baseSpecies {species!r}')
+            continue
+        config = snapshots.get(ident) or record.get('config') or {}
+        problems += [f'characters[{index}].animal: ' + p for p in validate_snapshot(config)]
+        resolved[ident] = {'baseSpecies': species, 'config': config}
+        who['species'] = species
+        who['config'] = config
+        who['baseSpecies'] = species
+        del who['animal']
+    return scene, problems, resolved
 
 
 def validate_snapshot(config):
@@ -247,10 +291,15 @@ def apply_caption_layout(index_html, layout, width, height):
 
 def validate(scene, base_dir=None, snapshots=None):
     """Trả (problems, info). Không sửa scene, không thay thế id không hợp lệ."""
-    problems, info = [], {}
+    resolved = {}
+    if isinstance(scene, dict):
+        scene, animal_problems, resolved = normalise_animals(scene, snapshots)
+    else:
+        animal_problems = []
+    problems, info = list(animal_problems), {'customAnimals': resolved}
     base_dir = base_dir or SCENES
     if not isinstance(scene, dict):
-        return ['scene must be a JSON object'], info
+        return ['scene must be a JSON object'] + problems, info
     unknown = set(scene) - set(upstream.TOP_KEYS)
     if unknown:
         problems.append('scene: unknown key(s) ' + ', '.join(sorted(unknown)) + ' — allowed: ' + ', '.join(upstream.TOP_KEYS))
@@ -447,10 +496,21 @@ def build(scene_file, out_dir, snapshots=None, ui=None, force=True):
     env = os.environ.copy()
     env['PYTHONUTF8'] = '1'
     env['PYTHONIOENCODING'] = 'utf-8'
-    command = [sys.executable, os.path.join(TOOLS, 'scene.py'), scene_file, '-o', out_dir]
+    normalised = normalise_animals(scene, snapshots)[0]
+    compile_file = scene_file
+    if normalised != scene:
+        compile_file = scene_file + '.m53-normalized.json'
+        with open(compile_file, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(normalised, f, ensure_ascii=False, indent=2)
+            f.write('\n')
+    command = [sys.executable, os.path.join(TOOLS, 'scene.py'), compile_file, '-o', out_dir]
     if force:
         command.append('--force')
-    done = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=180)
+    try:
+        done = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=180)
+    finally:
+        if compile_file != scene_file and os.path.isfile(compile_file):
+            os.remove(compile_file)
     log = (done.stdout or '') + (('\n[stderr]\n' + done.stderr) if done.stderr else '')
     if done.returncode != 0:
         return {'ok': False, 'errors': [line for line in log.splitlines() if line.strip()][-30:], 'log': log, 'info': info}

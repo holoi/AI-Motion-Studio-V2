@@ -293,6 +293,31 @@ export function createPet(host, { species = 'dog', config, wear = [] } = {}) {
   return { rig, id: species };
 }
 
+/**
+ * Dữ liệu chỉ-đọc cho Universal Builder: bản mẫu gốc của một loài thú đã đăng ký.
+ * Không tạo ID mới, không vẽ hình; Builder chỉ đọc bảng màu/khoảng shape/action có thật.
+ */
+export function petTemplate(species) {
+  const template = RigThu.LOAI[species];
+  if (!template) throw new Error(`[character] no species "${species}" (available: ${Object.keys(RigThu.LOAI).join(', ')})`);
+  const colors = {};
+  for (const [publicKey, internalKey] of Object.entries(COLOR_KEYS)) {
+    if (template.mau && template.mau[internalKey] !== undefined) colors[publicKey] = template.mau[internalKey];
+  }
+  const group = template.loai || species;
+  return {
+    id: species,
+    name: displayName(species, template),
+    group,
+    colors,
+    shape: { ...RigThu.DEFAULT_SHAPE, ...(template.shape || {}) },
+    shapeRanges: { ...RigThu.SHAPE_RANGE },
+    actions: [...new Set([...(RigThu.DONG_TAC[group] || []), ...RigThu.STANCE])],
+    expressions: Object.keys(RigThu.EXPRESSIONS),
+    wear: ['cone', 'bandage'],
+  };
+}
+
 /** Gieo hạt cho MỌI thứ ngẫu nhiên (chớp mắt, khẩu hình, cử chỉ). Bắt buộc khi dựng video. */
 export function seed(value) { RigSVG.gieo(value); RigThu.gieo(value); }
 

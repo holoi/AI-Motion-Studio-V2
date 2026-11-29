@@ -1,0 +1,24 @@
+{
+ "duration": 3.5,
+ "lines": [],
+ "voiceover": [],
+ "captionLines": [],
+ "actionSteps": [
+  {
+   "who": "qa_pet",
+   "name": "mood",
+   "start": 0,
+   "end": 0.4,
+   "duration": 0.4,
+   "speech": 0
+  },
+  {
+   "who": "qa_pet",
+   "name": "wagTail",
+   "start": 0.5,
+   "end": 2.4,
+   "duration": 1.9,
+   "speech": 0
+  }
+ ]
+}

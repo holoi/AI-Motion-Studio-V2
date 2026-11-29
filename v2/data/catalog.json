@@ -6,7 +6,8 @@
     "people": 20,
     "pets": 12,
     "personActions": 124,
-    "petActions": 3,
+    "petActions": 72,
+    "petActionGroups": 3,
     "combos": 16,
     "expressions": 12,
     "props": 17,
@@ -295,6 +296,1641 @@
     "cat",
     "rabbit"
   ],
+  "petActionGroups": [
+    "dog",
+    "cat",
+    "rabbit"
+  ],
+  "petActionIds": [
+    "idle",
+    "wagTail",
+    "bark",
+    "sit",
+    "tiltHead",
+    "jump",
+    "beg",
+    "givePaw",
+    "sniff",
+    "unwell",
+    "walk",
+    "enter",
+    "exit",
+    "scratchItch",
+    "limp",
+    "tremble",
+    "eat",
+    "drink",
+    "cough",
+    "openMouth",
+    "shakeOff",
+    "sneeze",
+    "pant",
+    "yawn",
+    "rub",
+    "fetch",
+    "greet",
+    "play",
+    "chew",
+    "express",
+    "rollOver",
+    "chaseTail",
+    "lick",
+    "hide",
+    "playBow",
+    "howl",
+    "dig",
+    "carryToy",
+    "leanOnLeg",
+    "tugOfWar",
+    "shiverAtVet",
+    "struggle",
+    "groggy",
+    "pawAtCone",
+    "sitDown",
+    "standUp",
+    "face",
+    "lieDown",
+    "sleep",
+    "goIn",
+    "comeOut",
+    "meow",
+    "purr",
+    "lickPaw",
+    "stretch",
+    "hiss",
+    "tailSwish",
+    "pounce",
+    "knead",
+    "groomFace",
+    "loaf",
+    "slowBlink",
+    "batToy",
+    "archBack",
+    "sitInBox",
+    "hop",
+    "thump",
+    "eatCarrot",
+    "binky",
+    "flop",
+    "periscope",
+    "noseTwitch"
+  ],
+  "petActionsByGroup": {
+    "dog": [
+      "idle",
+      "wagTail",
+      "bark",
+      "sit",
+      "tiltHead",
+      "jump",
+      "beg",
+      "givePaw",
+      "sniff",
+      "unwell",
+      "walk",
+      "enter",
+      "exit",
+      "scratchItch",
+      "limp",
+      "tremble",
+      "eat",
+      "drink",
+      "cough",
+      "openMouth",
+      "shakeOff",
+      "sneeze",
+      "pant",
+      "yawn",
+      "rub",
+      "fetch",
+      "greet",
+      "play",
+      "chew",
+      "express",
+      "rollOver",
+      "chaseTail",
+      "lick",
+      "hide",
+      "playBow",
+      "howl",
+      "dig",
+      "carryToy",
+      "leanOnLeg",
+      "tugOfWar",
+      "shiverAtVet",
+      "struggle",
+      "groggy",
+      "pawAtCone",
+      "sitDown",
+      "standUp",
+      "face",
+      "lieDown",
+      "sleep",
+      "goIn",
+      "comeOut"
+    ],
+    "cat": [
+      "idle",
+      "meow",
+      "purr",
+      "lickPaw",
+      "stretch",
+      "hiss",
+      "tailSwish",
+      "tiltHead",
+      "pounce",
+      "unwell",
+      "walk",
+      "enter",
+      "exit",
+      "scratchItch",
+      "limp",
+      "tremble",
+      "eat",
+      "drink",
+      "cough",
+      "openMouth",
+      "shakeOff",
+      "sneeze",
+      "pant",
+      "yawn",
+      "rub",
+      "fetch",
+      "greet",
+      "play",
+      "chew",
+      "express",
+      "rollOver",
+      "knead",
+      "lick",
+      "hide",
+      "groomFace",
+      "loaf",
+      "slowBlink",
+      "batToy",
+      "archBack",
+      "sitInBox",
+      "shiverAtVet",
+      "struggle",
+      "groggy",
+      "pawAtCone",
+      "sitDown",
+      "standUp",
+      "face",
+      "lieDown",
+      "sleep",
+      "goIn",
+      "comeOut"
+    ],
+    "rabbit": [
+      "idle",
+      "hop",
+      "thump",
+      "tiltHead",
+      "unwell",
+      "walk",
+      "enter",
+      "exit",
+      "scratchItch",
+      "limp",
+      "tremble",
+      "eat",
+      "drink",
+      "cough",
+      "openMouth",
+      "shakeOff",
+      "sneeze",
+      "pant",
+      "yawn",
+      "rub",
+      "play",
+      "chew",
+      "express",
+      "hide",
+      "eatCarrot",
+      "binky",
+      "flop",
+      "periscope",
+      "noseTwitch",
+      "shiverAtVet",
+      "struggle",
+      "groggy",
+      "pawAtCone",
+      "sitDown",
+      "standUp",
+      "face",
+      "lieDown",
+      "sleep",
+      "goIn",
+      "comeOut"
+    ]
+  },
+  "petExpressions": [
+    "happy",
+    "excited",
+    "sad",
+    "scared",
+    "angry",
+    "curious",
+    "guilty",
+    "pain",
+    "sleepy"
+  ],
+  "petCapabilities": {
+    "dog": {
+      "name": "Dog (golden puppy)",
+      "group": "dog",
+      "actions": [
+        "idle",
+        "wagTail",
+        "bark",
+        "sit",
+        "tiltHead",
+        "jump",
+        "beg",
+        "givePaw",
+        "sniff",
+        "unwell",
+        "walk",
+        "enter",
+        "exit",
+        "scratchItch",
+        "limp",
+        "tremble",
+        "eat",
+        "drink",
+        "cough",
+        "openMouth",
+        "shakeOff",
+        "sneeze",
+        "pant",
+        "yawn",
+        "rub",
+        "fetch",
+        "greet",
+        "play",
+        "chew",
+        "express",
+        "rollOver",
+        "chaseTail",
+        "lick",
+        "hide",
+        "playBow",
+        "howl",
+        "dig",
+        "carryToy",
+        "leanOnLeg",
+        "tugOfWar",
+        "shiverAtVet",
+        "struggle",
+        "groggy",
+        "pawAtCone",
+        "sitDown",
+        "standUp",
+        "face",
+        "lieDown",
+        "sleep",
+        "goIn",
+        "comeOut"
+      ],
+      "expressions": [
+        "happy",
+        "excited",
+        "sad",
+        "scared",
+        "angry",
+        "curious",
+        "guilty",
+        "pain",
+        "sleepy"
+      ],
+      "wear": [
+        "cone",
+        "bandage"
+      ],
+      "colors": {
+        "iris": "#2e1c12",
+        "lips": "#5a2530",
+        "cheeks": "#f2a3a3",
+        "outline": "#1d0d10",
+        "lineStroke": "#2a1519",
+        "tongue": "#ef8a94",
+        "fur": "#dc9a4c",
+        "furLight": "#fbead0",
+        "furDark": "#b87a34",
+        "nose": "#2a2024",
+        "collar": "#d6453d",
+        "tag": "#f1c232"
+      },
+      "shapeRanges": {
+        "headSize": [
+          0.7,
+          1.4
+        ],
+        "bodyLength": [
+          0.7,
+          1.5
+        ],
+        "bodyThickness": [
+          0.7,
+          1.4
+        ],
+        "legLength": [
+          0.6,
+          1.5
+        ],
+        "tailLength": [
+          0.3,
+          1.8
+        ],
+        "tailCurl": [
+          -1,
+          1
+        ],
+        "earSize": [
+          0.6,
+          1.6
+        ]
+      }
+    },
+    "cat": {
+      "name": "Cat (grey tabby)",
+      "group": "cat",
+      "actions": [
+        "idle",
+        "meow",
+        "purr",
+        "lickPaw",
+        "stretch",
+        "hiss",
+        "tailSwish",
+        "tiltHead",
+        "pounce",
+        "unwell",
+        "walk",
+        "enter",
+        "exit",
+        "scratchItch",
+        "limp",
+        "tremble",
+        "eat",
+        "drink",
+        "cough",
+        "openMouth",
+        "shakeOff",
+        "sneeze",
+        "pant",
+        "yawn",
+        "rub",
+        "fetch",
+        "greet",
+        "play",
+        "chew",
+        "express",
+        "rollOver",
+        "knead",
+        "lick",
+        "hide",
+        "groomFace",
+        "loaf",
+        "slowBlink",
+        "batToy",
+        "archBack",
+        "sitInBox",
+        "shiverAtVet",
+        "struggle",
+        "groggy",
+        "pawAtCone",
+        "sitDown",
+        "standUp",
+        "face",
+        "lieDown",
+        "sleep",
+        "goIn",
+        "comeOut"
+      ],
+      "expressions": [
+        "happy",
+        "excited",
+        "sad",
+        "scared",
+        "angry",
+        "curious",
+        "guilty",
+        "pain",
+        "sleepy"
+      ],
+      "wear": [
+        "cone",
+        "bandage"
+      ],
+      "colors": {
+        "iris": "#8cc45a",
+        "lips": "#5a2530",
+        "cheeks": "#f2a3a3",
+        "outline": "#1d0d10",
+        "lineStroke": "#2a1519",
+        "tongue": "#ef8a94",
+        "fur": "#9ba4af",
+        "furLight": "#f5f2ed",
+        "furDark": "#7c8591",
+        "stripes": "#6b7480",
+        "nose": "#e58b96",
+        "collar": "#2f9e8f",
+        "tag": "#f1c232",
+        "earInner": "#f0a9b4"
+      },
+      "shapeRanges": {
+        "headSize": [
+          0.7,
+          1.4
+        ],
+        "bodyLength": [
+          0.7,
+          1.5
+        ],
+        "bodyThickness": [
+          0.7,
+          1.4
+        ],
+        "legLength": [
+          0.6,
+          1.5
+        ],
+        "tailLength": [
+          0.3,
+          1.8
+        ],
+        "tailCurl": [
+          -1,
+          1
+        ],
+        "earSize": [
+          0.6,
+          1.6
+        ]
+      }
+    },
+    "shiba": {
+      "name": "Dog (shiba)",
+      "group": "dog",
+      "actions": [
+        "idle",
+        "wagTail",
+        "bark",
+        "sit",
+        "tiltHead",
+        "jump",
+        "beg",
+        "givePaw",
+        "sniff",
+        "unwell",
+        "walk",
+        "enter",
+        "exit",
+        "scratchItch",
+        "limp",
+        "tremble",
+        "eat",
+        "drink",
+        "cough",
+        "openMouth",
+        "shakeOff",
+        "sneeze",
+        "pant",
+        "yawn",
+        "rub",
+        "fetch",
+        "greet",
+        "play",
+        "chew",
+        "express",
+        "rollOver",
+        "chaseTail",
+        "lick",
+        "hide",
+        "playBow",
+        "howl",
+        "dig",
+        "carryToy",
+        "leanOnLeg",
+        "tugOfWar",
+        "shiverAtVet",
+        "struggle",
+        "groggy",
+        "pawAtCone",
+        "sitDown",
+        "standUp",
+        "face",
+        "lieDown",
+        "sleep",
+        "goIn",
+        "comeOut"
+      ],
+      "expressions": [
+        "happy",
+        "excited",
+        "sad",
+        "scared",
+        "angry",
+        "curious",
+        "guilty",
+        "pain",
+        "sleepy"
+      ],
+      "wear": [
+        "cone",
+        "bandage"
+      ],
+      "colors": {
+        "iris": "#2e1c12",
+        "lips": "#5a2530",
+        "cheeks": "#f2a3a3",
+        "outline": "#1d0d10",
+        "lineStroke": "#2a1519",
+        "tongue": "#ef8a94",
+        "fur": "#e08a3c",
+        "furLight": "#fff3e0",
+        "furDark": "#b96a25",
+        "nose": "#2a2024",
+        "collar": "#2f6fd0",
+        "tag": "#f1c232"
+      },
+      "shapeRanges": {
+        "headSize": [
+          0.7,
+          1.4
+        ],
+        "bodyLength": [
+          0.7,
+          1.5
+        ],
+        "bodyThickness": [
+          0.7,
+          1.4
+        ],
+        "legLength": [
+          0.6,
+          1.5
+        ],
+        "tailLength": [
+          0.3,
+          1.8
+        ],
+        "tailCurl": [
+          -1,
+          1
+        ],
+        "earSize": [
+          0.6,
+          1.6
+        ]
+      }
+    },
+    "orange_cat": {
+      "name": "Cat (orange tabby)",
+      "group": "cat",
+      "actions": [
+        "idle",
+        "meow",
+        "purr",
+        "lickPaw",
+        "stretch",
+        "hiss",
+        "tailSwish",
+        "tiltHead",
+        "pounce",
+        "unwell",
+        "walk",
+        "enter",
+        "exit",
+        "scratchItch",
+        "limp",
+        "tremble",
+        "eat",
+        "drink",
+        "cough",
+        "openMouth",
+        "shakeOff",
+        "sneeze",
+        "pant",
+        "yawn",
+        "rub",
+        "fetch",
+        "greet",
+        "play",
+        "chew",
+        "express",
+        "rollOver",
+        "knead",
+        "lick",
+        "hide",
+        "groomFace",
+        "loaf",
+        "slowBlink",
+        "batToy",
+        "archBack",
+        "sitInBox",
+        "shiverAtVet",
+        "struggle",
+        "groggy",
+        "pawAtCone",
+        "sitDown",
+        "standUp",
+        "face",
+        "lieDown",
+        "sleep",
+        "goIn",
+        "comeOut"
+      ],
+      "expressions": [
+        "happy",
+        "excited",
+        "sad",
+        "scared",
+        "angry",
+        "curious",
+        "guilty",
+        "pain",
+        "sleepy"
+      ],
+      "wear": [
+        "cone",
+        "bandage"
+      ],
+      "colors": {
+        "iris": "#7cb342",
+        "lips": "#5a2530",
+        "cheeks": "#f2a3a3",
+        "outline": "#1d0d10",
+        "lineStroke": "#2a1519",
+        "tongue": "#ef8a94",
+        "fur": "#eda24a",
+        "furLight": "#fff6e8",
+        "furDark": "#c9802e",
+        "stripes": "#c9712a",
+        "nose": "#e58b96",
+        "collar": "#d6453d",
+        "tag": "#f1c232",
+        "earInner": "#f0a9b4"
+      },
+      "shapeRanges": {
+        "headSize": [
+          0.7,
+          1.4
+        ],
+        "bodyLength": [
+          0.7,
+          1.5
+        ],
+        "bodyThickness": [
+          0.7,
+          1.4
+        ],
+        "legLength": [
+          0.6,
+          1.5
+        ],
+        "tailLength": [
+          0.3,
+          1.8
+        ],
+        "tailCurl": [
+          -1,
+          1
+        ],
+        "earSize": [
+          0.6,
+          1.6
+        ]
+      }
+    },
+    "rabbit": {
+      "name": "Rabbit",
+      "group": "rabbit",
+      "actions": [
+        "idle",
+        "hop",
+        "thump",
+        "tiltHead",
+        "unwell",
+        "walk",
+        "enter",
+        "exit",
+        "scratchItch",
+        "limp",
+        "tremble",
+        "eat",
+        "drink",
+        "cough",
+        "openMouth",
+        "shakeOff",
+        "sneeze",
+        "pant",
+        "yawn",
+        "rub",
+        "play",
+        "chew",
+        "express",
+        "hide",
+        "eatCarrot",
+        "binky",
+        "flop",
+        "periscope",
+        "noseTwitch",
+        "shiverAtVet",
+        "struggle",
+        "groggy",
+        "pawAtCone",
+        "sitDown",
+        "standUp",
+        "face",
+        "lieDown",
+        "sleep",
+        "goIn",
+        "comeOut"
+      ],
+      "expressions": [
+        "happy",
+        "excited",
+        "sad",
+        "scared",
+        "angry",
+        "curious",
+        "guilty",
+        "pain",
+        "sleepy"
+      ],
+      "wear": [
+        "cone",
+        "bandage"
+      ],
+      "colors": {
+        "iris": "#2b1d1a",
+        "lips": "#5a2530",
+        "cheeks": "#f2a3a3",
+        "outline": "#1d0d10",
+        "lineStroke": "#2a1519",
+        "tongue": "#ef8a94",
+        "fur": "#d9d6d2",
+        "furLight": "#ffffff",
+        "furDark": "#b9b4ae",
+        "nose": "#e58b96",
+        "collar": "#2f9e8f",
+        "tag": "#f1c232",
+        "earInner": "#f2aab6"
+      },
+      "shapeRanges": {
+        "headSize": [
+          0.7,
+          1.4
+        ],
+        "bodyLength": [
+          0.7,
+          1.5
+        ],
+        "bodyThickness": [
+          0.7,
+          1.4
+        ],
+        "legLength": [
+          0.6,
+          1.5
+        ],
+        "tailLength": [
+          0.3,
+          1.8
+        ],
+        "tailCurl": [
+          -1,
+          1
+        ],
+        "earSize": [
+          0.6,
+          1.6
+        ]
+      }
+    },
+    "corgi": {
+      "name": "Dog (corgi)",
+      "group": "dog",
+      "actions": [
+        "idle",
+        "wagTail",
+        "bark",
+        "sit",
+        "tiltHead",
+        "jump",
+        "beg",
+        "givePaw",
+        "sniff",
+        "unwell",
+        "walk",
+        "enter",
+        "exit",
+        "scratchItch",
+        "limp",
+        "tremble",
+        "eat",
+        "drink",
+        "cough",
+        "openMouth",
+        "shakeOff",
+        "sneeze",
+        "pant",
+        "yawn",
+        "rub",
+        "fetch",
+        "greet",
+        "play",
+        "chew",
+        "express",
+        "rollOver",
+        "chaseTail",
+        "lick",
+        "hide",
+        "playBow",
+        "howl",
+        "dig",
+        "carryToy",
+        "leanOnLeg",
+        "tugOfWar",
+        "shiverAtVet",
+        "struggle",
+        "groggy",
+        "pawAtCone",
+        "sitDown",
+        "standUp",
+        "face",
+        "lieDown",
+        "sleep",
+        "goIn",
+        "comeOut"
+      ],
+      "expressions": [
+        "happy",
+        "excited",
+        "sad",
+        "scared",
+        "angry",
+        "curious",
+        "guilty",
+        "pain",
+        "sleepy"
+      ],
+      "wear": [
+        "cone",
+        "bandage"
+      ],
+      "colors": {
+        "iris": "#2e1c12",
+        "lips": "#5a2530",
+        "cheeks": "#f2a3a3",
+        "outline": "#1d0d10",
+        "lineStroke": "#2a1519",
+        "tongue": "#ef8a94",
+        "fur": "#e3974a",
+        "furLight": "#fffaf2",
+        "furDark": "#bf7631",
+        "nose": "#2a2024",
+        "collar": "#d6453d",
+        "tag": "#f1c232"
+      },
+      "shapeRanges": {
+        "headSize": [
+          0.7,
+          1.4
+        ],
+        "bodyLength": [
+          0.7,
+          1.5
+        ],
+        "bodyThickness": [
+          0.7,
+          1.4
+        ],
+        "legLength": [
+          0.6,
+          1.5
+        ],
+        "tailLength": [
+          0.3,
+          1.8
+        ],
+        "tailCurl": [
+          -1,
+          1
+        ],
+        "earSize": [
+          0.6,
+          1.6
+        ]
+      }
+    },
+    "poodle": {
+      "name": "Dog (poodle)",
+      "group": "dog",
+      "actions": [
+        "idle",
+        "wagTail",
+        "bark",
+        "sit",
+        "tiltHead",
+        "jump",
+        "beg",
+        "givePaw",
+        "sniff",
+        "unwell",
+        "walk",
+        "enter",
+        "exit",
+        "scratchItch",
+        "limp",
+        "tremble",
+        "eat",
+        "drink",
+        "cough",
+        "openMouth",
+        "shakeOff",
+        "sneeze",
+        "pant",
+        "yawn",
+        "rub",
+        "fetch",
+        "greet",
+        "play",
+        "chew",
+        "express",
+        "rollOver",
+        "chaseTail",
+        "lick",
+        "hide",
+        "playBow",
+        "howl",
+        "dig",
+        "carryToy",
+        "leanOnLeg",
+        "tugOfWar",
+        "shiverAtVet",
+        "struggle",
+        "groggy",
+        "pawAtCone",
+        "sitDown",
+        "standUp",
+        "face",
+        "lieDown",
+        "sleep",
+        "goIn",
+        "comeOut"
+      ],
+      "expressions": [
+        "happy",
+        "excited",
+        "sad",
+        "scared",
+        "angry",
+        "curious",
+        "guilty",
+        "pain",
+        "sleepy"
+      ],
+      "wear": [
+        "cone",
+        "bandage"
+      ],
+      "colors": {
+        "iris": "#2e1c12",
+        "lips": "#5a2530",
+        "cheeks": "#f2a3a3",
+        "outline": "#1d0d10",
+        "lineStroke": "#2a1519",
+        "tongue": "#ef8a94",
+        "fur": "#e8c39a",
+        "furLight": "#f7e6d2",
+        "furDark": "#c99f74",
+        "nose": "#2a2024",
+        "collar": "#8a5ad6",
+        "tag": "#f1c232"
+      },
+      "shapeRanges": {
+        "headSize": [
+          0.7,
+          1.4
+        ],
+        "bodyLength": [
+          0.7,
+          1.5
+        ],
+        "bodyThickness": [
+          0.7,
+          1.4
+        ],
+        "legLength": [
+          0.6,
+          1.5
+        ],
+        "tailLength": [
+          0.3,
+          1.8
+        ],
+        "tailCurl": [
+          -1,
+          1
+        ],
+        "earSize": [
+          0.6,
+          1.6
+        ]
+      }
+    },
+    "husky": {
+      "name": "Dog (husky)",
+      "group": "dog",
+      "actions": [
+        "idle",
+        "wagTail",
+        "bark",
+        "sit",
+        "tiltHead",
+        "jump",
+        "beg",
+        "givePaw",
+        "sniff",
+        "unwell",
+        "walk",
+        "enter",
+        "exit",
+        "scratchItch",
+        "limp",
+        "tremble",
+        "eat",
+        "drink",
+        "cough",
+        "openMouth",
+        "shakeOff",
+        "sneeze",
+        "pant",
+        "yawn",
+        "rub",
+        "fetch",
+        "greet",
+        "play",
+        "chew",
+        "express",
+        "rollOver",
+        "chaseTail",
+        "lick",
+        "hide",
+        "playBow",
+        "howl",
+        "dig",
+        "carryToy",
+        "leanOnLeg",
+        "tugOfWar",
+        "shiverAtVet",
+        "struggle",
+        "groggy",
+        "pawAtCone",
+        "sitDown",
+        "standUp",
+        "face",
+        "lieDown",
+        "sleep",
+        "goIn",
+        "comeOut"
+      ],
+      "expressions": [
+        "happy",
+        "excited",
+        "sad",
+        "scared",
+        "angry",
+        "curious",
+        "guilty",
+        "pain",
+        "sleepy"
+      ],
+      "wear": [
+        "cone",
+        "bandage"
+      ],
+      "colors": {
+        "iris": "#3d8fd6",
+        "lips": "#5a2530",
+        "cheeks": "#f2a3a3",
+        "outline": "#1d0d10",
+        "lineStroke": "#2a1519",
+        "tongue": "#ef8a94",
+        "fur": "#7d8895",
+        "furLight": "#f6f7f8",
+        "furDark": "#5f6975",
+        "nose": "#2a2024",
+        "collar": "#d6453d",
+        "tag": "#f1c232"
+      },
+      "shapeRanges": {
+        "headSize": [
+          0.7,
+          1.4
+        ],
+        "bodyLength": [
+          0.7,
+          1.5
+        ],
+        "bodyThickness": [
+          0.7,
+          1.4
+        ],
+        "legLength": [
+          0.6,
+          1.5
+        ],
+        "tailLength": [
+          0.3,
+          1.8
+        ],
+        "tailCurl": [
+          -1,
+          1
+        ],
+        "earSize": [
+          0.6,
+          1.6
+        ]
+      }
+    },
+    "black_dog": {
+      "name": "Dog (black)",
+      "group": "dog",
+      "actions": [
+        "idle",
+        "wagTail",
+        "bark",
+        "sit",
+        "tiltHead",
+        "jump",
+        "beg",
+        "givePaw",
+        "sniff",
+        "unwell",
+        "walk",
+        "enter",
+        "exit",
+        "scratchItch",
+        "limp",
+        "tremble",
+        "eat",
+        "drink",
+        "cough",
+        "openMouth",
+        "shakeOff",
+        "sneeze",
+        "pant",
+        "yawn",
+        "rub",
+        "fetch",
+        "greet",
+        "play",
+        "chew",
+        "express",
+        "rollOver",
+        "chaseTail",
+        "lick",
+        "hide",
+        "playBow",
+        "howl",
+        "dig",
+        "carryToy",
+        "leanOnLeg",
+        "tugOfWar",
+        "shiverAtVet",
+        "struggle",
+        "groggy",
+        "pawAtCone",
+        "sitDown",
+        "standUp",
+        "face",
+        "lieDown",
+        "sleep",
+        "goIn",
+        "comeOut"
+      ],
+      "expressions": [
+        "happy",
+        "excited",
+        "sad",
+        "scared",
+        "angry",
+        "curious",
+        "guilty",
+        "pain",
+        "sleepy"
+      ],
+      "wear": [
+        "cone",
+        "bandage"
+      ],
+      "colors": {
+        "iris": "#1a1210",
+        "lips": "#5a2530",
+        "cheeks": "#c98a8a",
+        "outline": "#1d0d10",
+        "lineStroke": "#2a1519",
+        "tongue": "#ef8a94",
+        "fur": "#2f2b2b",
+        "furLight": "#5b5352",
+        "furDark": "#1d1a1a",
+        "nose": "#2a2024",
+        "collar": "#f1c232",
+        "tag": "#f1c232"
+      },
+      "shapeRanges": {
+        "headSize": [
+          0.7,
+          1.4
+        ],
+        "bodyLength": [
+          0.7,
+          1.5
+        ],
+        "bodyThickness": [
+          0.7,
+          1.4
+        ],
+        "legLength": [
+          0.6,
+          1.5
+        ],
+        "tailLength": [
+          0.3,
+          1.8
+        ],
+        "tailCurl": [
+          -1,
+          1
+        ],
+        "earSize": [
+          0.6,
+          1.6
+        ]
+      }
+    },
+    "white_cat": {
+      "name": "Cat (white)",
+      "group": "cat",
+      "actions": [
+        "idle",
+        "meow",
+        "purr",
+        "lickPaw",
+        "stretch",
+        "hiss",
+        "tailSwish",
+        "tiltHead",
+        "pounce",
+        "unwell",
+        "walk",
+        "enter",
+        "exit",
+        "scratchItch",
+        "limp",
+        "tremble",
+        "eat",
+        "drink",
+        "cough",
+        "openMouth",
+        "shakeOff",
+        "sneeze",
+        "pant",
+        "yawn",
+        "rub",
+        "fetch",
+        "greet",
+        "play",
+        "chew",
+        "express",
+        "rollOver",
+        "knead",
+        "lick",
+        "hide",
+        "groomFace",
+        "loaf",
+        "slowBlink",
+        "batToy",
+        "archBack",
+        "sitInBox",
+        "shiverAtVet",
+        "struggle",
+        "groggy",
+        "pawAtCone",
+        "sitDown",
+        "standUp",
+        "face",
+        "lieDown",
+        "sleep",
+        "goIn",
+        "comeOut"
+      ],
+      "expressions": [
+        "happy",
+        "excited",
+        "sad",
+        "scared",
+        "angry",
+        "curious",
+        "guilty",
+        "pain",
+        "sleepy"
+      ],
+      "wear": [
+        "cone",
+        "bandage"
+      ],
+      "colors": {
+        "iris": "#5aa9e6",
+        "lips": "#5a2530",
+        "cheeks": "#f2a3a3",
+        "outline": "#1d0d10",
+        "lineStroke": "#2a1519",
+        "tongue": "#ef8a94",
+        "fur": "#f4f1ec",
+        "furLight": "#ffffff",
+        "furDark": "#d9d4cc",
+        "stripes": "#f4f1ec",
+        "nose": "#e58b96",
+        "collar": "#d6453d",
+        "tag": "#f1c232",
+        "earInner": "#f0a9b4"
+      },
+      "shapeRanges": {
+        "headSize": [
+          0.7,
+          1.4
+        ],
+        "bodyLength": [
+          0.7,
+          1.5
+        ],
+        "bodyThickness": [
+          0.7,
+          1.4
+        ],
+        "legLength": [
+          0.6,
+          1.5
+        ],
+        "tailLength": [
+          0.3,
+          1.8
+        ],
+        "tailCurl": [
+          -1,
+          1
+        ],
+        "earSize": [
+          0.6,
+          1.6
+        ]
+      }
+    },
+    "calico": {
+      "name": "Cat (calico)",
+      "group": "cat",
+      "actions": [
+        "idle",
+        "meow",
+        "purr",
+        "lickPaw",
+        "stretch",
+        "hiss",
+        "tailSwish",
+        "tiltHead",
+        "pounce",
+        "unwell",
+        "walk",
+        "enter",
+        "exit",
+        "scratchItch",
+        "limp",
+        "tremble",
+        "eat",
+        "drink",
+        "cough",
+        "openMouth",
+        "shakeOff",
+        "sneeze",
+        "pant",
+        "yawn",
+        "rub",
+        "fetch",
+        "greet",
+        "play",
+        "chew",
+        "express",
+        "rollOver",
+        "knead",
+        "lick",
+        "hide",
+        "groomFace",
+        "loaf",
+        "slowBlink",
+        "batToy",
+        "archBack",
+        "sitInBox",
+        "shiverAtVet",
+        "struggle",
+        "groggy",
+        "pawAtCone",
+        "sitDown",
+        "standUp",
+        "face",
+        "lieDown",
+        "sleep",
+        "goIn",
+        "comeOut"
+      ],
+      "expressions": [
+        "happy",
+        "excited",
+        "sad",
+        "scared",
+        "angry",
+        "curious",
+        "guilty",
+        "pain",
+        "sleepy"
+      ],
+      "wear": [
+        "cone",
+        "bandage"
+      ],
+      "colors": {
+        "iris": "#c9a227",
+        "lips": "#5a2530",
+        "cheeks": "#f2a3a3",
+        "outline": "#1d0d10",
+        "lineStroke": "#2a1519",
+        "tongue": "#ef8a94",
+        "fur": "#f7f3ec",
+        "furLight": "#ffffff",
+        "furDark": "#d9d2c6",
+        "stripes": "#e08a3c",
+        "nose": "#e58b96",
+        "collar": "#2f9e8f",
+        "tag": "#f1c232",
+        "earInner": "#f0a9b4",
+        "patches": "#3a3234"
+      },
+      "shapeRanges": {
+        "headSize": [
+          0.7,
+          1.4
+        ],
+        "bodyLength": [
+          0.7,
+          1.5
+        ],
+        "bodyThickness": [
+          0.7,
+          1.4
+        ],
+        "legLength": [
+          0.6,
+          1.5
+        ],
+        "tailLength": [
+          0.3,
+          1.8
+        ],
+        "tailCurl": [
+          -1,
+          1
+        ],
+        "earSize": [
+          0.6,
+          1.6
+        ]
+      }
+    },
+    "black_cat": {
+      "name": "Cat (black)",
+      "group": "cat",
+      "actions": [
+        "idle",
+        "meow",
+        "purr",
+        "lickPaw",
+        "stretch",
+        "hiss",
+        "tailSwish",
+        "tiltHead",
+        "pounce",
+        "unwell",
+        "walk",
+        "enter",
+        "exit",
+        "scratchItch",
+        "limp",
+        "tremble",
+        "eat",
+        "drink",
+        "cough",
+        "openMouth",
+        "shakeOff",
+        "sneeze",
+        "pant",
+        "yawn",
+        "rub",
+        "fetch",
+        "greet",
+        "play",
+        "chew",
+        "express",
+        "rollOver",
+        "knead",
+        "lick",
+        "hide",
+        "groomFace",
+        "loaf",
+        "slowBlink",
+        "batToy",
+        "archBack",
+        "sitInBox",
+        "shiverAtVet",
+        "struggle",
+        "groggy",
+        "pawAtCone",
+        "sitDown",
+        "standUp",
+        "face",
+        "lieDown",
+        "sleep",
+        "goIn",
+        "comeOut"
+      ],
+      "expressions": [
+        "happy",
+        "excited",
+        "sad",
+        "scared",
+        "angry",
+        "curious",
+        "guilty",
+        "pain",
+        "sleepy"
+      ],
+      "wear": [
+        "cone",
+        "bandage"
+      ],
+      "colors": {
+        "iris": "#f1c232",
+        "lips": "#5a2530",
+        "cheeks": "#f2a3a3",
+        "outline": "#1d0d10",
+        "lineStroke": "#2a1519",
+        "tongue": "#ef8a94",
+        "fur": "#2f2d35",
+        "furLight": "#4b4853",
+        "furDark": "#211f26",
+        "stripes": "#2f2d35",
+        "nose": "#4a3f47",
+        "collar": "#8a5ad6",
+        "tag": "#f1c232",
+        "earInner": "#6b5560"
+      },
+      "shapeRanges": {
+        "headSize": [
+          0.7,
+          1.4
+        ],
+        "bodyLength": [
+          0.7,
+          1.5
+        ],
+        "bodyThickness": [
+          0.7,
+          1.4
+        ],
+        "legLength": [
+          0.6,
+          1.5
+        ],
+        "tailLength": [
+          0.3,
+          1.8
+        ],
+        "tailCurl": [
+          -1,
+          1
+        ],
+        "earSize": [
+          0.6,
+          1.6
+        ]
+      }
+    }
+  },
   "combos": [
     "greetCustomer",
     "fullCheckup",
@@ -2022,7 +3658,7 @@
     },
     {
       "label": "tiltHead",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "sitDown → standUp",
@@ -2034,11 +3670,11 @@
     },
     {
       "label": "sleep",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "chew",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "mark zzz → sleep",
@@ -2086,23 +3722,23 @@
     },
     {
       "label": "unwell",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "scratchItch",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "limp",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "tremble",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "eat",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "drink",
@@ -2110,39 +3746,39 @@
     },
     {
       "label": "cough",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "openMouth",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "shakeOff",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "sneeze",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "pant",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "yawn",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "rub",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "greet",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "play",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "goIn → comeOut",
@@ -2150,7 +3786,7 @@
     },
     {
       "label": "fetch",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "wearing cone + bandage: limp",
@@ -2158,7 +3794,7 @@
     },
     {
       "label": "shiverAtVet",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "struggle (squirm on the floor)",
@@ -2170,7 +3806,7 @@
     },
     {
       "label": "groggy",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "wearing cone: pawAtCone",
@@ -2350,7 +3986,7 @@
     },
     {
       "label": "hide",
-      "kind": "alias"
+      "kind": "action"
     },
     {
       "label": "rabbit: eatCarrot",
@@ -2360,23 +3996,5 @@
   "explanation": {
     "galleryImage": "evidence/character-gallery.png (Milestone 0/1) chỉ chụp 7 con thú do khung nhìn/crop của tools/gallery.html; runtime list() trả về 12 loài.",
     "kinds": "action = một động tác đơn trong personActions; combo = chuỗi có tên trong combos; alias = cùng động tác với nhãn ngữ cảnh; variant = nhiều bước/đạo cụ/kiểu ngồi → xem steps."
-  },
-  "sceneStudio": {
-    "version": 1,
-    "sceneLibrary": "scene-library.json",
-    "backgrounds": "backgrounds/index.json",
-    "sceneIds": [
-      "m3-family-story",
-      "m3-vertical-story"
-    ],
-    "counts": {
-      "props": 17,
-      "heldProps": 10,
-      "actions": 157,
-      "expressions": 12,
-      "combos": 16,
-      "backgrounds": 5
-    },
-    "note": "Milestone 3 cross-reference generated from the unchanged runtime catalog; Scene Studio reads scene-library.json, not a new rig inventory."
   }
 }

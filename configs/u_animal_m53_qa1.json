@@ -1,0 +1,12 @@
+{
+  "colors": {
+    "fur": "#7a4b2a",
+    "furLight": "#f6e2c8",
+    "nose": "#241a1c",
+    "iris": "#3b2418"
+  },
+  "shape": {
+    "headSize": 1.2,
+    "tailLength": 1.3
+  }
+}

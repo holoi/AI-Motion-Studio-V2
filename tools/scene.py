@@ -236,7 +236,7 @@ def known(where, given, allowed):
 
 TOP_KEYS = ('id', 'width', 'height', 'seed', 'gap', 'leadIn', 'stepGap', 'background', 'characters', 'props', 'script', 'camera', 'captions', 'layout', 'music', 'musicVolume', 'set', 'sides', 'intro', 'outro', 'marks', 'sounds', 'hook', 'voiceover')
 CARD_KEYS = ('title', 'text', 'cta', 'logo', 'dur', 'color')
-CHARACTER_KEYS = ('name', 'id', 'species', 'x', 'height', 'enter', 'seated', 'faces', 'voice', 'holds', 'holdsHidden', 'z', 'on', 'wears', 'side', 'rides')
+CHARACTER_KEYS = ('name', 'id', 'species', 'config', 'baseSpecies', 'x', 'height', 'enter', 'seated', 'faces', 'voice', 'holds', 'holdsHidden', 'z', 'on', 'wears', 'side', 'rides')
 WEARABLES = ('cone', 'bandage')                          # phụ kiện thú đeo suốt cảnh (rig.wear)
 PERSON_WEARABLES = ('mask', 'gloves', 'cap')              # phụ kiện người: khẩu trang, găng tay, mũ phẫu thuật
 PROP_KEYS = ('kind', 'x', 'height', 'color', 'width', 'tabletop', 'back', 'front', 'fill', 'reading', 'door', 'facing')
@@ -1091,7 +1091,14 @@ def light_moments(timings, stage_set, power_ops, sky_ops, lamp_ops, gear_ops, na
 
 def read_timings(folder, target):
     """Load the composition once in headless Chrome and return its window.__sceneTimings."""
-    chrome = subprocess.run(['sh', os.path.join(HERE, 'chrome.sh')], capture_output=True, text=True).stdout.strip()
+    try:
+        chrome = subprocess.run(['sh', os.path.join(HERE, 'chrome.sh')], capture_output=True, text=True).stdout.strip()
+    except OSError:
+        # Windows has no POSIX `sh`; resolve the same headless Chrome directly.
+        candidates = [os.environ.get('CHROME_BIN', ''),
+                      os.path.join(os.environ.get('ProgramFiles', ''), 'Google', 'Chrome', 'Application', 'chrome.exe'),
+                      os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Google', 'Chrome', 'Application', 'chrome.exe')]
+        chrome = next((p for p in candidates if p and os.path.isfile(p)), '')
     if not chrome: fail('no Chrome found (tools/chrome.sh) — it is needed to time the audio clips')
     with socket.socket() as probe_socket:                   # một cổng trống do hệ điều hành cấp
         probe_socket.bind(('127.0.0.1', 0)); port = probe_socket.getsockname()[1]
@@ -3120,7 +3127,8 @@ def main():
                 name = copy_asset(base, out, item['image'], copied)
                 item = dict(item, image=name)
             held[side] = item
-        make = f"VGCharacter.createPet({mount}, {{ species: {js(who['species'])}" + (f", wear: {js(who['wears'])}" if who.get('wears') else '') + " })" if who['_pet'] else f"VGCharacter.createCharacter({mount}, {{ id: {js(who['id'])}" + (f", items: {js(held)}" + (f", itemsHidden: {js(who['holdsHidden'])}" if who.get('holdsHidden') else '') if who.get('holds') else '') + (f", wear: {js(who['wears'])}" if who.get('wears') else '') + " })"
+        pet_config = f", config: {js(who['config'])}" if who['_pet'] and isinstance(who.get('config'), dict) and who['config'] else ''
+        make = f"VGCharacter.createPet({mount}, {{ species: {js(who['species'])}{pet_config}" + (f", wear: {js(who['wears'])}" if who.get('wears') else '') + " })" if who['_pet'] else f"VGCharacter.createCharacter({mount}, {{ id: {js(who['id'])}" + (f", items: {js(held)}" + (f", itemsHidden: {js(who['holdsHidden'])}" if who.get('holdsHidden') else '') if who.get('holds') else '') + (f", wear: {js(who['wears'])}" if who.get('wears') else '') + " })"
         setup.append(f"    const {who['name']} = {make}.rig;")
         if stage_set is not None:
             boxes = [box.get('name') for box in stage_set.get('boxes', [])]

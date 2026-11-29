@@ -939,6 +939,7 @@ export class RigThu {
     return { ...this.shape };
   }
   static SHAPE_RANGE = SHAPE_RANGE;
+  static DEFAULT_SHAPE = DEFAULT_SHAPE;
 
   datNghi() { Object.assign(this.s, this.NGHI); this.apDung(); }
 

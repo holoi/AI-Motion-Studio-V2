@@ -50,6 +50,14 @@ COLOR_KEYS = {'skin', 'skinShadow', 'hair', 'hairHighlight', 'top', 'topShadow',
               'cheeks', 'accent', 'outline', 'lineStroke', 'brows', 'mouthInside', 'tongue', 'teeth', 'hat', 'hatHighlight',
               'innerShirt', 'stethoscope', 'buttons', 'tie', 'drawstrings', 'fur', 'furLight', 'furDark', 'stripes', 'nose',
               'collar', 'tag', 'earInner', 'patches', 'skirt'}
+PET_SHAPE_KEYS = {'headSize', 'bodyLength', 'bodyThickness', 'legLength', 'tailLength', 'tailCurl', 'earSize'}
+PET_SHAPE_RANGES = {
+    'headSize': (0.7, 1.4), 'bodyLength': (0.7, 1.5), 'bodyThickness': (0.7, 1.4),
+    'legLength': (0.6, 1.5), 'tailLength': (0.3, 1.8), 'tailCurl': (-1, 1), 'earSize': (0.6, 1.6),
+}
+PET_COLOR_KEYS = {'fur', 'furLight', 'furDark', 'stripes', 'nose', 'collar', 'tag', 'earInner', 'patches', 'iris'}
+PET_WEAR = {'cone', 'bandage'}
+ANIMAL_CONFIG_GROUPS = {'colors': COLOR_KEYS, 'shape': PET_SHAPE_KEYS}
 CONFIG_GROUPS = {
     'colors': COLOR_KEYS,
     'restPose': {'x', 'y', 'opacity', 'scale', 'facing', 'lean', 'breath', 'shoulders', 'headTilt', 'headX', 'headY',
@@ -76,8 +84,8 @@ HAIRS = {'crop', 'sidePart', 'bob', 'long', 'ponytail', 'bun', 'pigtails', 'curl
 PARTS = {'roundGlasses', 'shortBeard', 'moustache', 'wrinkles', 'apronBib', 'cup', 'clipboard', 'phone', 'syringe',
          'pills', 'leash', 'bag', 'card', 'stampcard', 'cash'}
 FACE_EXTRAS = {'roundGlasses', 'wrinkles', 'apronBib'}
-RECORD_KEYS = {'id', 'name', 'base', 'group', 'reviewStatus', 'source', 'license', 'createdAt', 'updatedAt', 'version',
-               'thumbnail', 'definition', 'config'}
+RECORD_KEYS = {'id', 'name', 'type', 'base', 'baseSpecies', 'configVersion', 'wear', 'group', 'reviewStatus', 'source',
+               'license', 'createdAt', 'updatedAt', 'version', 'thumbnail', 'definition', 'config'}
 
 
 def atomic_write(path, text):
@@ -114,21 +122,27 @@ def reserved_ids():
     return ids
 
 
-def validate_config(config, label='config'):
+def known_pets():
+    catalog = read_json(os.path.join(GOC, 'docs', 'qa', 'runtime-catalog.json'), {}) or {}
+    return set(catalog.get('pets', {}))
+
+
+def validate_config(config, label='config', kind='person'):
     problems = []
     if config is None:
         return problems
     if not isinstance(config, dict):
         return [f'{label} must be an object']
+    groups = ANIMAL_CONFIG_GROUPS if kind == 'animal' else CONFIG_GROUPS
     for group, value in config.items():
-        if group not in CONFIG_GROUPS:
+        if group not in groups:
             problems.append(f'{label}.{group}: unsupported group')
             continue
         if not isinstance(value, dict):
             problems.append(f'{label}.{group}: must be an object')
             continue
         for key, v in value.items():
-            if key not in CONFIG_GROUPS[group]:
+            if key not in groups[group] or (kind == 'animal' and group == 'colors' and key not in PET_COLOR_KEYS):
                 problems.append(f'{label}.{group}.{key}: unsupported key')
             elif group == 'colors':
                 if not isinstance(v, str) or not HEX_RE.match(v):
@@ -141,6 +155,10 @@ def validate_config(config, label='config'):
                     problems.append(f'{label}.restPose.{key}: must be a number')
             elif not isinstance(v, (int, float)) or isinstance(v, bool):
                 problems.append(f'{label}.{group}.{key}: must be a number')
+            elif kind == 'animal' and group == 'shape':
+                low, high = PET_SHAPE_RANGES.get(key, (None, None))
+                if (low is not None and not low <= v <= high):
+                    problems.append(f'{label}.shape.{key}: must be between {low} and {high}')
     return problems
 
 
@@ -199,9 +217,22 @@ def validate_record(record, creating=False):
         problems.append('record.id: reserved upstream/preset id')
     if not isinstance(record.get('name'), str) or not record['name'].strip():
         problems.append('record.name: required')
-    if creating:
+    kind = record.get('type', 'human')
+    if kind not in ('human', 'animal'):
+        problems.append('record.type: must be human or animal')
+    if kind == 'animal':
+        if record.get('baseSpecies') not in known_pets():
+            problems.append('record.baseSpecies: unknown native pet species')
+        if record.get('configVersion') is not None and (isinstance(record['configVersion'], bool) or not isinstance(record['configVersion'], int)):
+            problems.append('record.configVersion: must be an integer')
+        wear = record.get('wear')
+        if wear is not None and (not isinstance(wear, list) or any(w not in PET_WEAR for w in wear)):
+            problems.append('record.wear: only cone and bandage are supported')
+        if record.get('definition'):
+            problems.append('record.definition: animal records use baseSpecies + config only')
+    elif creating:
         problems += validate_definition(record.get('definition'), 'record.definition')
-    problems += validate_config(record.get('config'), 'record.config')
+    problems += validate_config(record.get('config'), 'record.config', kind)
     return problems
 
 
@@ -1052,7 +1083,13 @@ class H(http.server.SimpleHTTPRequestHandler):
             if os.path.exists(os.path.join(V2_DATA, ident + '.json')) or os.path.exists(os.path.join(V2_TRASH, ident + '.json')):
                 return self._tra(409, {'error': 'id already exists'})
             now = __import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(timespec='seconds')
-            record.setdefault('base', 'default')
+            record.setdefault('type', 'human')
+            if record['type'] == 'animal':
+                record.setdefault('configVersion', 1)
+                record.setdefault('base', record.get('baseSpecies'))
+                record.setdefault('source', 'V2 Universal Character Builder · native pet runtime')
+            else:
+                record.setdefault('base', 'default')
             record.setdefault('group', 'Người dùng')
             record.setdefault('reviewStatus', 'draft')
             record.setdefault('source', 'V2 Character Builder')

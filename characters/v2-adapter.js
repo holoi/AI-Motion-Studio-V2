@@ -63,11 +63,14 @@ function makeDefine(record) {
 // Builder preview cần đăng ký một bản tạm từ dữ liệu chưa lưu — dùng chung define() này,
 // không sinh hàm render riêng. `register` được truyền vào để tránh import vòng tròn.
 export function registerV2(record, register, id = record.id) {
+  if (record.type === 'animal') throw new Error(`[v2] ${record.id}: animal records use createPet(), not the human adapter`);
   register({ id, base: record.base || 'default', define: makeDefine(record) });
   return id;
 }
 
-export default RECORDS.map((record) => ({
+// Animal records are data-only snapshots: their `baseSpecies` must be passed to
+// createPet(). They intentionally have no human define() entry.
+export default RECORDS.filter((record) => record.type !== 'animal').map((record) => ({
   id: record.id,
   base: record.base || 'default',
   define: makeDefine(record),

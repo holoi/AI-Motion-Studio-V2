@@ -11,9 +11,18 @@ const live = VGCharacter.list();
 const names = (obj) => Array.isArray(obj) ? [...obj] : Object.keys(obj || {});
 const actions = names(live.personActions);
 const combos = names(live.combos);
-const petActions = names(live.petActions);
+const petActionsByGroup = live.petActions && typeof live.petActions === 'object' ? live.petActions : {};
+const petActionGroups = Object.keys(petActionsByGroup);
+const petActionIds = [...new Set(petActionGroups.flatMap((group) => petActionsByGroup[group] || []))];
+const petActions = petActionGroups; // back-compatible field: these are GROUP keys, not action IDs
 const people = names(live.people);
 const pets = names(live.pets);
+const petTemplates = pets.map((id) => VGCharacter.petTemplate(id));
+const petExpressions = [...new Set(petTemplates.flatMap((item) => item.expressions))];
+const petCapabilities = Object.fromEntries(petTemplates.map((item) => [item.id, {
+  name: item.name, group: item.group, actions: item.actions, expressions: item.expressions,
+  wear: item.wear, colors: item.colors, shapeRanges: item.shapeRanges,
+}]));
 
 const upstream = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'qa', 'runtime-catalog.json'), 'utf8'));
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'action-catalog.json'), 'utf8'));
@@ -28,7 +37,7 @@ function classify(label) {
 }
 
 const demoRows = (catalog.people || []).map((row) => ({ label: row.label, kind: classify(row.label), steps: row.steps }));
-const petRows = (catalog.pets || []).map((row) => ({ label: row.label, kind: petActions.includes(row.label) ? 'action' : classify(row.label) }));
+const petRows = (catalog.pets || []).map((row) => ({ label: row.label, kind: petActionIds.includes(row.label) ? 'action' : classify(row.label) }));
 
 const presetsDir = path.join(ROOT, 'v2', 'data', 'presets');
 const presets = fs.readdirSync(presetsDir).filter((f) => f.endsWith('.json')).sort().map((f) => {
@@ -42,7 +51,7 @@ const out = {
   upstream: 'f7f3512ea5a5b0d2e69469c90ca387e684803a1d',
   counts: {
     people: people.length, pets: pets.length,
-    personActions: actions.length, petActions: petActions.length,
+    personActions: actions.length, petActions: petActionIds.length, petActionGroups: petActionGroups.length,
     combos: combos.length, expressions: names(live.expressions).length,
     props: names(live.props).length, v2Presets: presets.length,
   },
@@ -50,6 +59,11 @@ const out = {
   pets: pets.map((id) => ({ id, name: upstream.pets?.[id] || id })),
   personActions: actions,
   petActions,
+  petActionGroups,
+  petActionIds,
+  petActionsByGroup,
+  petExpressions,
+  petCapabilities,
   combos,
   expressions: names(live.expressions),
   props: names(live.props),

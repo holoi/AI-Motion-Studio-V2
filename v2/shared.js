@@ -1,11 +1,12 @@
 // shared.js — V2 Shell dùng chung cho Library / Builder / Catalog.
 // Mọi nhân vật đều dựng bằng runtime gốc; trang này không vẽ SVG và không định nghĩa action.
-import { createCharacter, applyConfig, registerCharacter, sequence, list } from '../runtime/index.js';
+import { createCharacter, createPet, applyConfig, registerCharacter, sequence, list } from '../runtime/index.js';
 import { registerV2 } from '../characters/v2-adapter.js';
 import { khungMat } from '../studio/params.js';
 
 export const API = '/api/v2';
 export const FULL_VIEW = '0 0 400 470';
+export const PET_VIEW = '0 0 400 330';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -368,9 +369,26 @@ export async function mount(host, record, { config = undefined, view = FULL_VIEW
   return rig;
 }
 
+/** Dựng một thú bằng createPet(); config là snapshot runtime thật, không phải CSS scale/SVG mới. */
+export async function mountPet(host, species, config = null, wear = []) {
+  host.innerHTML = '';
+  const built = createPet(host, { species, config: config || null, wear: Array.isArray(wear) ? wear : [] });
+  built.rig.svg.setAttribute('viewBox', PET_VIEW);
+  host._rig = built.rig;
+  return built.rig;
+}
+
+/** Record animal → baseSpecies + config snapshot → native Pet Runtime. */
+export async function mountAnimalRecord(host, record, { config = undefined } = {}) {
+  if (!record || record.type !== 'animal') throw new Error('mountAnimalRecord: not an animal record');
+  const live = config === undefined ? (record.liveConfig || record.config || null) : config;
+  return mountPet(host, record.baseSpecies, live, record.wear || []);
+}
+
 export function setView(rig, mode) {
   if (!rig) return;
-  rig.svg.setAttribute('viewBox', mode === 'face' ? khungMat(rig, 108) : FULL_VIEW);
+  const pet = rig.NGHI && 'duoi' in rig.NGHI;
+  rig.svg.setAttribute('viewBox', pet ? PET_VIEW : (mode === 'face' ? khungMat(rig, 108) : FULL_VIEW));
 }
 
 export function play(rig, actionId) {

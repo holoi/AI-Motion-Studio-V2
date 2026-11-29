@@ -24,8 +24,11 @@
   <div class="notice" id="notice" hidden></div>
 
   <div class="toolbar">
-    <div class="field"><label for="search">Tìm kiếm theo tên hoặc ID</label><input type="search" id="search" placeholder="father, elder_woman, u_character_…"></div>
-    <div class="field small"><label for="group">Nhóm</label><select id="group"><option value="">Tất cả</option><option>Upstream</option><option>Gia đình</option><option>Người dùng</option><option value="__trash">Thùng rác</option></select></div>
+    <div class="field"><label for="search">Tìm kiếm theo tên hoặc ID</label><input type="search" id="search" placeholder="father, dog, u_animal_…"></div>
+    <div class="field small"><label for="typeFilter">Loại nhân vật</label><select id="typeFilter"><option value="">Tất cả</option><option value="human">Con người</option><option value="animal">Động vật</option></select></div>
+    <div class="field small"><label for="sourceFilter">Nguồn</label><select id="sourceFilter"><option value="">Tất cả</option><option value="system">Mẫu hệ thống</option><option value="user">Mẫu người dùng</option></select></div>
+    <div class="field small"><label for="speciesFilter">Nhóm thú</label><select id="speciesFilter"><option value="">Tất cả</option><option value="dog">Chó</option><option value="cat">Mèo</option><option value="rabbit">Thỏ</option></select></div>
+    <div class="field small"><label for="group">Nhóm ghi chú</label><select id="group"><option value="">Tất cả</option><option>Upstream</option><option>Gia đình</option><option>Người dùng</option><option>Động vật</option><option value="__trash">Thùng rác</option></select></div>
     <button class="btn" id="reloadBtn">Tải lại</button>
   </div>
 
@@ -65,24 +68,40 @@
 </main>
 
 <script type="module">
-import { shell, api, post, put, del, esc, status, note, mount, setView, play, pngOf, downloadJson, pickJson, FULL_VIEW } from './shared.js';
+import { shell, api, post, put, del, esc, status, note, mount, mountAnimalRecord, setView, play, pngOf, downloadJson, pickJson, FULL_VIEW } from './shared.js';
+import { petTemplate } from '../runtime/index.js';
 import RECORDS from '../characters/v2-records.js';
 
 shell('library.html');
 const $ = (id) => document.getElementById(id);
 const TESTED_ACTIONS = ['idle', 'wave', 'nod', 'speak', 'point', 'cheer'];
+const PET_PREVIEW_ACTIONS = ['idle', 'walk', 'sit', 'lieDown', 'sleep', 'wagTail', 'bark', 'eat', 'drink', 'playBow', 'groomFace', 'binky'];
 let records = [], selected = null, rig = null, thumbCache = new Map(), dirty = false, view = 'body';
 
 const upstreamName = (id) => id;
 function mergeRecords(catalog, users) {
   const fromRecords = new Map(RECORDS.map((r) => [r.id, r]));
-  const out = catalog.people.map((p) => {
+  const people = catalog.people.map((p) => {
     const r = fromRecords.get(p.id);
-    return { id: p.id, name: p.name || upstreamName(p.id), group: r?.group || 'Upstream', definition: r?.definition || {}, base: r?.base || 'default', version: 1, upstream: !r, source: r?.source || 'upstream' };
+    return { id: p.id, name: p.name || upstreamName(p.id), type: 'human', group: r?.group || 'Upstream', definition: r?.definition || {}, base: r?.base || 'default', version: 1, upstream: !r, source: r?.source || 'upstream' };
   });
+  const animals = (catalog.pets || []).map((p) => {
+    const template = petTemplate(p.id);
+    return { id: p.id, name: p.name || p.id, type: 'animal', baseSpecies: p.id, base: p.id, species: template.group,
+      group: 'Động vật', config: { colors: template.colors, shape: template.shape }, version: 1,
+      upstream: true, source: 'native pet runtime', configVersion: 1,
+      actionCompatibility: `${template.group} · ${template.actions.length} runtime actions` };
+  });
+  const out = [...people, ...animals];
   for (const user of users.characters || []) {
     const idx = out.findIndex((x) => x.id === user.id);
-    const item = { ...(fromRecords.get(user.id) || {}), ...user, group: user.group || 'Người dùng' };
+    const item = { ...(fromRecords.get(user.id) || {}), ...user, type: user.type || 'human', group: user.group || (user.type === 'animal' ? 'Động vật' : 'Người dùng') };
+    if (item.type === 'animal') {
+      const template = petTemplate(item.baseSpecies);
+      item.species = template.group;
+      item.config = { colors: { ...template.colors, ...(item.config?.colors || {}) }, shape: { ...template.shape, ...(item.config?.shape || {}) } };
+      item.actionCompatibility = `${template.group} · ${template.actions.length} runtime actions`;
+    }
     if (idx >= 0) out[idx] = item; else out.push(item);
   }
   return out;
@@ -100,11 +119,15 @@ async function load() {
 
 function visible() {
   const q = $('search').value.trim().toLowerCase();
-  const group = $('group').value;
+  const group = $('group').value, type = $('typeFilter').value, source = $('sourceFilter').value, species = $('speciesFilter').value;
   return records.filter((r) => {
     if (group === '__trash') return !!r.trashed;
     if (r.trashed) return false;
     if (group && r.group !== group) return false;
+    if (type && (r.type || 'human') !== type) return false;
+    if (source === 'system' && !r.upstream) return false;
+    if (source === 'user' && r.upstream) return false;
+    if (species && r.type === 'animal' && r.species !== species) return false;
     return !q || r.id.toLowerCase().includes(q) || String(r.name).toLowerCase().includes(q);
   });
 }
@@ -116,8 +139,10 @@ async function thumbnail(record) {
   host.style.cssText = 'position:absolute;left:-9999px;top:0;width:400px;height:470px';
   document.body.appendChild(host);
   try {
-    const r = await mount(host, record);
-    const url = await pngOf(r, 260, 306);
+    const r = record.type === 'animal'
+      ? await mountAnimalRecord(host, record)
+      : await mount(host, record);
+    const url = record.type === 'animal' ? await pngOf(r, 300, 248) : await pngOf(r, 260, 306);
     thumbCache.set(key, url);
     return url;
   } finally { host.remove(); }
@@ -132,9 +157,12 @@ async function render() {
   for (const record of list) {
     const card = document.createElement('button');
     card.className = 'char-card' + (selected?.id === record.id ? ' selected' : '');
+    const animal = record.type === 'animal';
     card.innerHTML = `<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><span class="name">${esc(record.name)}</span>
       <span class="meta"><span class="mono">${esc(record.id)}</span><span>${record.trashed ? '🗑' : esc(record.group)}</span></span>
-      <span class="meta"><span class="tag ${record.trashed ? 'trash' : record.reviewStatus || (record.upstream ? 'ready' : 'draft')}">${record.trashed ? 'Trash' : record.reviewStatus || (record.upstream ? 'upstream' : 'draft')}</span><span>v${record.version || 1}</span></span>`;
+      <span class="meta"><span class="tag">${animal ? 'Động vật' : 'Con người'}</span><span>${animal ? esc(record.baseSpecies) : esc(record.base || 'default')}</span></span>
+      <span class="meta"><span class="tag ${record.trashed ? 'trash' : record.reviewStatus || (record.upstream ? 'ready' : 'draft')}">${record.trashed ? 'Trash' : record.reviewStatus || (record.upstream ? 'upstream' : 'draft')}</span><span>v${record.version || 1} · ${esc(record.source || '')}</span></span>
+      ${animal ? `<span class="meta"><span class="muted">${esc(record.actionCompatibility || '')}</span></span>` : ''}`;
     card.onclick = () => select(record);
     cards.appendChild(card);
     pending.push(thumbnail(record).then((url) => { card.querySelector('img').src = url; }).catch((error) => {
@@ -154,16 +182,22 @@ async function select(record) {
   $('previewId').textContent = record.id;
   render();
   try {
-    rig = await mount($('preview'), record);
-    setView(rig, view);
+    rig = record.type === 'animal' ? await mountAnimalRecord($('preview'), record) : await mount($('preview'), record);
+    if (record.type !== 'animal') setView(rig, view);
     const user = !record.upstream && !record.trashed;
+    const animal = record.type === 'animal';
+    const template = animal ? petTemplate(record.baseSpecies) : null;
+    const actions = animal ? PET_PREVIEW_ACTIONS.filter((a) => template.actions.includes(a)) : TESTED_ACTIONS;
+    $('actions').innerHTML = actions.map((a) => `<button class="btn small" data-action="${esc(a)}">${esc(a)}</button>`).join('');
+    $('viewTabs').querySelector('[data-view="face"]').disabled = animal;
     $('editBtn').href = `builder.html?id=${encodeURIComponent(record.id)}`;
     $('dupBtn').disabled = !user;
     $('exportBtn').disabled = false;
     $('trashBtn').disabled = !user;
     $('restoreBtn').disabled = !record.trashed;
     $('deleteBtn').disabled = !record.trashed;
-    $('stateTag').textContent = record.trashed ? 'Trong thùng rác' : record.upstream ? 'Upstream' : 'Người dùng';
+    $('stateTag').textContent = record.trashed ? 'Trong thùng rác'
+      : `${animal ? 'Động vật · ' + esc(record.baseSpecies) : 'Con người'} · ${record.upstream ? 'Hệ thống' : 'Người dùng'}`;
     status('Đã dựng ' + record.id);
   } catch (error) { note(esc(error.message), 'err'); status('Lỗi dựng nhân vật', true); }
 }
@@ -182,7 +216,7 @@ $('viewTabs').onclick = (event) => {
   setView(rig, v);
 };
 $('search').oninput = render;
-$('group').onchange = render;
+for (const filter of ['typeFilter', 'sourceFilter', 'speciesFilter', 'group']) $(filter).onchange = render;
 $('reloadBtn').onclick = load;
 $('editName').oninput = () => {
   dirty = true;
@@ -201,7 +235,11 @@ $('saveBtn').onclick = async () => {
 $('dupBtn').onclick = async () => {
   if (!selected) return;
   try {
-    const copy = { name: (selected.name || 'Nhân vật') + ' (bản sao)', definition: selected.definition, config: selected.config || {}, group: selected.group || 'Người dùng' };
+    const copy = selected.type === 'animal'
+      ? { name: (selected.name || 'Động vật') + ' (bản sao)', type: 'animal', baseSpecies: selected.baseSpecies,
+          base: selected.baseSpecies, configVersion: selected.configVersion || 1, wear: selected.wear || [],
+          config: selected.config || {}, group: selected.group || 'Động vật' }
+      : { name: (selected.name || 'Nhân vật') + ' (bản sao)', definition: selected.definition, config: selected.config || {}, group: selected.group || 'Người dùng' };
     const result = await post('/characters', copy);
     status('Đã tạo ' + result.id); await load();
     select(records.find((r) => r.id === result.id));

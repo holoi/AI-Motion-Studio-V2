@@ -373,8 +373,29 @@ def known_people():
     for path in sorted(os.listdir(CHARACTERS)) if os.path.isdir(CHARACTERS) else []:
         if path.endswith('.json') and not path.startswith('.'):
             record = read_json(os.path.join(CHARACTERS, path), {}) or {}
-            if record.get('id'):
+            if record.get('id') and record.get('type') != 'animal':
                 ids.add(record['id'])
+    return sorted(ids)
+
+
+def known_animals():
+    """Custom animal assets: stable ID + native baseSpecies + config snapshot."""
+    out = {}
+    for path in sorted(os.listdir(CHARACTERS)) if os.path.isdir(CHARACTERS) else []:
+        if not path.endswith('.json') or path.startswith('.'):
+            continue
+        record = read_json(os.path.join(CHARACTERS, path), {}) or {}
+        if record.get('type') == 'animal' and record.get('id'):
+            out[record['id']] = record
+    return out
+
+
+def pet_action_ids(data=None):
+    data = data or load_catalogs()
+    catalog = data['catalog']
+    ids = set(catalog.get('petActionIds') or [])
+    for values in (catalog.get('petActionsByGroup') or {}).values():
+        ids.update(values or [])
     return sorted(ids)
 
 
@@ -497,6 +518,21 @@ def context_for(project):
                           'reviewStatus': record.get('reviewStatus'),
                           'source': 'user-created in Character Builder',
                           'appearance': record.get('definition'), 'snapshot': record.get('config')})
+    animals = known_animals()
+    animal_items = []
+    for ident, record in animals.items():
+        species = record.get('baseSpecies')
+        capability = (data['catalog'].get('petCapabilities') or {}).get(species) or {}
+        animal_items.append({
+            'id': ident, 'name': record.get('name') or ident, 'type': 'animal',
+            'baseSpecies': species, 'source': 'user-created in Universal Character Builder',
+            'group': record.get('group'), 'configVersion': record.get('configVersion') or 1,
+            'snapshot': record.get('config'), 'wear': record.get('wear') or [],
+            'compatibleActions': [a for a in capability.get('actions', [])],
+            'visualQualification': 'runtime definition only — no visual approval',
+        })
+    animal_templates = [{'id': item['id'], 'name': item.get('name'), 'type': 'animal', 'source': 'native pet template'}
+                        for item in data['catalog'].get('pets', [])]
     backgrounds = [{'id': item['id'], 'name': item.get('name'), 'group': item.get('group'),
                     'width': item.get('width'), 'height': item.get('height'),
                     'aspectRatio': item.get('aspectRatio'),
@@ -544,8 +580,19 @@ def context_for(project):
         },
         'characters': {
             'count': len(people), 'items': people,
+            'humanTemplates': [item for item in people if item.get('source') == 'V2 catalog'],
+            'customHumans': [item for item in people if item.get('source') != 'V2 catalog'],
+            'animalTemplates': animal_templates,
+            'customAnimals': animal_items,
             'snapshots': project.get('snapshots') or {},
-            'note': 'Giữ nguyên characterId + snapshot của một nhân vật xuyên các scene.',
+            'note': 'Giữ nguyên characterId + snapshot của một nhân vật xuyên các scene. Animal dùng baseSpecies + config snapshot.',
+        },
+        'petActions': {
+            'groups': data['catalog'].get('petActionGroups') or list((data['catalog'].get('petActionsByGroup') or {}).keys()),
+            'ids': pet_action_ids(data),
+            'byGroup': data['catalog'].get('petActionsByGroup') or {},
+            'expressions': data['catalog'].get('petExpressions') or [],
+            'note': 'Khoá dog/cat/rabbit trong petActions là NHÓM loài, không phải action. Không dùng action người cho thú.',
         },
         'actions': {
             'count': len(actions), 'items': actions,
@@ -593,6 +640,10 @@ def instructions_for(context):
     measured = [(item['id'], item['measuredDuration']['durationSeconds']['median'])
                 for item in action_items if isinstance(item.get('measuredDuration'), dict)]
     measured.sort(key=lambda pair: pair[1])
+    animal_assets = (context.get('characters') or {}).get('customAnimals') or []
+    animal_line = ('Animal assets hợp lệ (stable ID → baseSpecies): '
+                   + ', '.join(f'`{a["id"]}` → `{a.get("baseSpecies")}`' for a in animal_assets) + '.') \
+        if animal_assets else 'Không có animal asset tùy biến trong project này.'
     lines = [
         '# AI Director Instructions',
         '',
@@ -606,6 +657,13 @@ def instructions_for(context):
         'Chỉ dùng ID có trong `ai-director-context.json`. Không bịa action ID, character ID hay background ID.',
         '`actionQualification` là bằng chứng định nghĩa runtime, không phải nghiệm thu hình ảnh; '
         'không được tự nâng trạng thái nghiệm thu hình ảnh. `defaultDuration` là gợi ý theo số bước, không phải thời lượng đo được.',
+        'Động vật nằm ở `characters.customAnimals` / `animalTemplates`; dùng stable ID làm `assetId`, '
+        'runtime sẽ chuyển sang `baseSpecies + config snapshot`. Không truyền custom ID vào `species`.',
+        '`petActions.groups` là nhóm loài (dog/cat/rabbit), KHÔNG phải action ID; action thú chỉ lấy từ '
+        '`petActions.byGroup[nhóm]` / `petActions.ids`. Không dùng action người cho thú và ngược lại.',
+        'Mood của thú chỉ lấy từ `petActions.expressions`; mọi action/cảm xúc đều giữ trạng thái PARTIAL '
+        'cho đến khi có nghiệm thu hình ảnh riêng.',
+        animal_line,
         '',
         '## Cấu trúc tối thiểu',
         '',
@@ -726,6 +784,10 @@ def validate_plan(project, plan):
 
     data = load_catalogs()
     people = set(known_people())
+    animals = known_animals()
+    pet_ids = pet_action_ids(data)
+    pet_expr_ids = set(data['catalog'].get('petExpressions') or [])
+    capabilities = data['catalog'].get('petCapabilities') or {}
     action_ids = {item['id'] for item in data['library'].get('actions', [])}
     expression_ids = {item['id'] for item in data['library'].get('expressions', [])}
     background_ids = {item['id'] for item in data['backgrounds'].get('items', [])}
@@ -738,8 +800,12 @@ def validate_plan(project, plan):
     segments = {item['id']: item for item in narration.get('segments', [])}
     casting = {item.get('instance'): item for item in (plan.get('casting') or [])
                if isinstance(item, dict) and isinstance(item.get('instance'), str)}
+    asset_kind = {instance: ('animal' if item.get('characterId') in animals else 'human')
+                  for instance, item in casting.items()}
+    animal_species = {instance: animals[item['characterId']].get('baseSpecies')
+                      for instance, item in casting.items() if item.get('characterId') in animals}
     for instance, item in casting.items():
-        if item.get('characterId') not in people:
+        if item.get('characterId') not in people and item.get('characterId') not in animals:
             errors.append(f'casting.{instance}.characterId: unknown character {item.get("characterId")!r}')
     scenes = plan.get('scenes')
     if not isinstance(scenes, list) or not scenes:
@@ -779,7 +845,7 @@ def validate_plan(project, plan):
             if instance in instances:
                 errors.append(f'{tag}: duplicate instance {instance!r}')
             instances.add(instance)
-            if who.get('assetId') not in people:
+            if who.get('assetId') not in people and who.get('assetId') not in animals:
                 errors.append(f'{tag}.assetId: unknown character {who.get("assetId")!r}')
             if instance not in casting:
                 errors.append(f'{tag}: instance missing from casting')
@@ -818,8 +884,20 @@ def validate_plan(project, plan):
             tag = f'{where}.actions[{n}]'
             if not isinstance(item, dict):
                 errors.append(f'{tag}: must be an object'); continue
-            if item.get('action') not in action_ids:
-                errors.append(f'{tag}.action: unknown action {item.get("action")!r}')
+            action = item.get('action')
+            kind = asset_kind.get(item.get('character'), 'human')
+            if kind == 'animal':
+                species = animal_species.get(item.get('character'))
+                allowed = set((capabilities.get(species) or {}).get('actions') or [])
+                if action not in allowed:
+                    errors.append(f'{tag}.action: {action!r} is not compatible with animal {species!r}')
+                if action in action_ids:
+                    errors.append(f'{tag}.action: human action {action!r} cannot be used on an animal')
+            else:
+                if action not in action_ids:
+                    errors.append(f'{tag}.action: unknown action {action!r}')
+                if action in pet_ids:
+                    errors.append(f'{tag}.action: pet-only action {action!r} cannot be used on a human')
             if item.get('character') not in instances:
                 errors.append(f'{tag}.character: character is not in this scene')
             at = item.get('at')
@@ -857,8 +935,12 @@ def validate_plan(project, plan):
             tag = f'{where}.expressions[{n}]'
             if not isinstance(item, dict):
                 errors.append(f'{tag}: must be an object'); continue
-            if item.get('expression') not in expression_ids:
-                errors.append(f'{tag}.expression: unknown expression {item.get("expression")!r}')
+            expression = item.get('expression')
+            if asset_kind.get(item.get('character'), 'human') == 'animal':
+                if expression not in pet_expr_ids:
+                    errors.append(f'{tag}.expression: unknown pet expression {expression!r}')
+            elif expression not in expression_ids:
+                errors.append(f'{tag}.expression: unknown expression {expression!r}')
             if item.get('character') not in instances:
                 errors.append(f'{tag}.character: character is not in this scene')
             if not isinstance(item.get('at'), (int, float)) or not start - FRAME <= item['at'] <= end + FRAME:
@@ -1272,10 +1354,14 @@ def _scene_character(item, plan):
     result = {key: item[key] for key in ('name', 'id', 'species', 'x', 'height', 'faces', 'holds', 'holdsHidden', 'z', 'on')
               if key in item}
     result.setdefault('name', item.get('instance'))
-    if 'id' not in result and 'species' not in result:
-        casting = next((c for c in plan.get('casting', []) if c.get('instance') == item.get('instance')), {})
-        if casting.get('characterId'):
-            result['id'] = casting['characterId']
+    casting = next((c for c in plan.get('casting', []) if c.get('instance') == item.get('instance')), {})
+    asset = casting.get('characterId')
+    if asset in known_animals():
+        result['animal'] = asset
+        result.pop('id', None)
+        result.pop('species', None)
+    elif 'id' not in result and 'species' not in result and asset:
+        result['id'] = asset
     return result
 
 

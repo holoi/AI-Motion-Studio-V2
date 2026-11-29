@@ -1,0 +1,399 @@
+{
+  "runId": "20261129T1019Z-m53",
+  "createdAt": "2026-11-29T03:26:06+00:00",
+  "checks": {
+    "animalCreate": {
+      "status": "PASS",
+      "http": 200,
+      "response": {
+        "status": "ok",
+        "id": "u_animal_m53_qa1",
+        "version": 4
+      }
+    },
+    "animalReload": {
+      "status": "PASS",
+      "http": 200,
+      "config": {
+        "colors": {
+          "fur": "#7a4b2a",
+          "furLight": "#f6e2c8",
+          "nose": "#241a1c",
+          "iris": "#3b2418"
+        },
+        "shape": {
+          "headSize": 1.2,
+          "tailLength": 1.3
+        }
+      }
+    },
+    "invalidSpeciesRejected": {
+      "status": "PASS",
+      "http": 400,
+      "response": {
+        "error": "record.baseSpecies: unknown native pet species"
+      }
+    },
+    "invalidShapeRejected": {
+      "status": "PASS",
+      "http": 400,
+      "response": {
+        "error": "record.config.shape.headSize: must be between 0.7 and 1.4"
+      }
+    },
+    "pathTraversalRejected": {
+      "status": "PASS",
+      "http": 404
+    },
+    "sceneCompile": {
+      "status": "PASS",
+      "returncode": 0,
+      "output": "{\n  \"ok\": true,\n  \"scene\": \"m5-3-animal-qa\",\n  \"output\": \"evidence/qa-runs/20261129T1019Z-m53/compiled\",\n  \"duration\": 3.5,\n  \"timelineDuration\": 3.5,\n  \"durationSource\": \"timings.json / composition data-duration\",\n  \"rawTimelineDuration\": null,\n  \"captionLayout\": {\n    \"enabled\": true,\n    \"leftPercent\": 50,\n    \"widthPercent\": 72,\n    \"topPercent\": null,\n    \"bottomPercent\": 5,\n    \"fontSize\": 44,\n    \"color\": \"#f5f8fa\",\n    \"outline\": true,\n    \"background\": true,\n    \"align\": \"center\",\n    \"maxChars\": 42,\n    \"maxLines\": 2,\n    \"padding\": 10,\n    \"cameraFill\": 0.66,\n    \"cameraCenterY\": 0.45,\n    \"safeMargins\": {\n      \"top\": 60,\n      \"right\": 80,\n      \"bottom\": 48,\n      \"left\": 80\n    },\n    \"orientation\": \"landscape\"\n  },\n  \"problems\": [],\n  \"warnings\": [],\n  \"storyWarnings\": [],\n  \"snapshots\": [],\n  \"info\": {\n    \"customAnimals\": {\n      \"u_animal_m53_qa1\": {\n        \"baseSpecies\": \"dog\",\n        \"config\": {\n          \"colors\": {\n            \"fur\": \"#7a4b2a\",\n            \"furLight\": \"#f6e2c8\",\n            \"nose\": \"#241a1c\",\n            \"iris\": \"#3b2418\"\n          },\n          \"shape\": {\n            \"headSize\": 1.2,\n            \"tailLength\": 1.3\n          }\n        }\n      }\n    },\n    \"orientation\": \"landscape\",\n    \"aspectRatio\": \"16:9\",\n    \"characters\": 1,\n    \"turns\": 1,\n    \"problems\": 0\n  },\n  \"indexSha256\": \"f9180fd084550c655facd3dae85aadb8579c639998c9bf6d613baad6b4a1c12b\"\n}\n\n[stderr]\n",
+      "build": {
+        "ok": true,
+        "scene": "m5-3-animal-qa",
+        "output": "evidence/qa-runs/20261129T1019Z-m53/compiled",
+        "duration": 3.5,
+        "timelineDuration": 3.5,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 72,
+          "topPercent": null,
+          "bottomPercent": 5,
+          "fontSize": 44,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 42,
+          "maxLines": 2,
+          "padding": 10,
+          "cameraFill": 0.66,
+          "cameraCenterY": 0.45,
+          "safeMargins": {
+            "top": 60,
+            "right": 80,
+            "bottom": 48,
+            "left": 80
+          },
+          "orientation": "landscape"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "customAnimals": {
+            "u_animal_m53_qa1": {
+              "baseSpecies": "dog",
+              "config": {
+                "colors": {
+                  "fur": "#7a4b2a",
+                  "furLight": "#f6e2c8",
+                  "nose": "#241a1c",
+                  "iris": "#3b2418"
+                },
+                "shape": {
+                  "headSize": 1.2,
+                  "tailLength": 1.3
+                }
+              }
+            }
+          },
+          "orientation": "landscape",
+          "aspectRatio": "16:9",
+          "characters": 1,
+          "turns": 1,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\evidence\\qa-runs\\20261129T1019Z-m53\\compiled\\index.html\n  1 characters Â· 1 script entries Â· 0 voice lines Â· 0 voice-over cues Â· 3.5 s\nnext: sh tools/peek.sh evidence\\qa-runs\\20261129T1019Z-m53\\compiled\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "f9180fd084550c655facd3dae85aadb8579c639998c9bf6d613baad6b4a1c12b"
+      }
+    },
+    "contextExport": {
+      "status": "PASS",
+      "animals": [
+        {
+          "id": "u_animal_m53_qa1",
+          "name": "QA chó nâu M5.3",
+          "type": "animal",
+          "baseSpecies": "dog",
+          "source": "user-created in Universal Character Builder",
+          "group": "Động vật",
+          "configVersion": 1,
+          "snapshot": {
+            "colors": {
+              "fur": "#7a4b2a",
+              "furLight": "#f6e2c8",
+              "nose": "#241a1c",
+              "iris": "#3b2418"
+            },
+            "shape": {
+              "headSize": 1.2,
+              "tailLength": 1.3
+            }
+          },
+          "wear": [],
+          "compatibleActions": [
+            "idle",
+            "wagTail",
+            "bark",
+            "sit",
+            "tiltHead",
+            "jump",
+            "beg",
+            "givePaw",
+            "sniff",
+            "unwell",
+            "walk",
+            "enter",
+            "exit",
+            "scratchItch",
+            "limp",
+            "tremble",
+            "eat",
+            "drink",
+            "cough",
+            "openMouth",
+            "shakeOff",
+            "sneeze",
+            "pant",
+            "yawn",
+            "rub",
+            "fetch",
+            "greet",
+            "play",
+            "chew",
+            "express",
+            "rollOver",
+            "chaseTail",
+            "lick",
+            "hide",
+            "playBow",
+            "howl",
+            "dig",
+            "carryToy",
+            "leanOnLeg",
+            "tugOfWar",
+            "shiverAtVet",
+            "struggle",
+            "groggy",
+            "pawAtCone",
+            "sitDown",
+            "standUp",
+            "face",
+            "lieDown",
+            "sleep",
+            "goIn",
+            "comeOut"
+          ],
+          "visualQualification": "runtime definition only — no visual approval"
+        }
+      ],
+      "petActions": [
+        "archBack",
+        "bark",
+        "batToy",
+        "beg",
+        "binky",
+        "carryToy",
+        "chaseTail",
+        "chew"
+      ]
+    },
+    "directorLegacyPlan": {
+      "status": "PASS",
+      "verdict": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "scenes[0].actions[0]: 'lookAt' is catalog-only, not production-ready",
+          "scenes[0].actions[0]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[0].actions[1]: 'nod' is catalog-only, not production-ready",
+          "scenes[0].actions[1]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[0].actions[2]: 'wave' is catalog-only, not production-ready",
+          "scenes[0].actions[2]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[1]: 0.67s of the timeline has no scene",
+          "scenes[1].actions[0]: 'handOver' is catalog-only, not production-ready",
+          "scenes[1].actions[0]: M5.1 runtime measured 1.33–1.33s (8 browser runs, median 1.33s); planned 1.33s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[2]: 0.57s of the timeline has no scene",
+          "scenes[2].actions[0]: 'wave' is catalog-only, not production-ready",
+          "scenes[2].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[2].actions[1]: 'shake' is catalog-only, not production-ready",
+          "scenes[2].actions[1]: M5.1 runtime measured 1.50–1.50s (8 browser runs, median 1.50s); planned 1.50s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3]: 0.67s of the timeline has no scene",
+          "scenes[3].actions[0]: 'wave' is catalog-only, not production-ready",
+          "scenes[3].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3].actions[1]: 'nod' is catalog-only, not production-ready",
+          "scenes[3].actions[1]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3].actions[2]: 'lookAt' is catalog-only, not production-ready",
+          "scenes[3].actions[2]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "0.65s of narration after the final scene has no scene"
+        ],
+        "info": {
+          "scenes": 4,
+          "segments": 5,
+          "catalogHash": "0fc399d5b7d48cec5f48f0c0d77ad20a18aa35ddc1e82d614e7f36e7be32e29c"
+        }
+      }
+    },
+    "directorAnimalPlan": {
+      "status": "PASS",
+      "verdict": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "scenes[0].actions[0]: 'lookAt' is catalog-only, not production-ready",
+          "scenes[0].actions[0]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[0].actions[1]: 'nod' is catalog-only, not production-ready",
+          "scenes[0].actions[1]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[0].actions[2]: 'wave' is catalog-only, not production-ready",
+          "scenes[0].actions[2]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[0].actions[3]: 'wagTail' is catalog-only, not production-ready",
+          "scenes[1]: 0.67s of the timeline has no scene",
+          "scenes[1].actions[0]: 'handOver' is catalog-only, not production-ready",
+          "scenes[1].actions[0]: M5.1 runtime measured 1.33–1.33s (8 browser runs, median 1.33s); planned 1.33s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[2]: 0.57s of the timeline has no scene",
+          "scenes[2].actions[0]: 'wave' is catalog-only, not production-ready",
+          "scenes[2].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[2].actions[1]: 'shake' is catalog-only, not production-ready",
+          "scenes[2].actions[1]: M5.1 runtime measured 1.50–1.50s (8 browser runs, median 1.50s); planned 1.50s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3]: 0.67s of the timeline has no scene",
+          "scenes[3].actions[0]: 'wave' is catalog-only, not production-ready",
+          "scenes[3].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3].actions[1]: 'nod' is catalog-only, not production-ready",
+          "scenes[3].actions[1]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3].actions[2]: 'lookAt' is catalog-only, not production-ready",
+          "scenes[3].actions[2]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "0.65s of narration after the final scene has no scene"
+        ],
+        "info": {
+          "scenes": 4,
+          "segments": 5,
+          "catalogHash": "0fc399d5b7d48cec5f48f0c0d77ad20a18aa35ddc1e82d614e7f36e7be32e29c"
+        }
+      }
+    },
+    "directorInvalidActionRejected": {
+      "status": "PASS",
+      "verdict": {
+        "ok": false,
+        "errors": [
+          "scenes[0].actions[3].action: 'wave' is not compatible with animal 'dog'",
+          "scenes[0].actions[3].action: human action 'wave' cannot be used on an animal"
+        ],
+        "warnings": [
+          "scenes[0].actions[0]: 'lookAt' is catalog-only, not production-ready",
+          "scenes[0].actions[0]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[0].actions[1]: 'nod' is catalog-only, not production-ready",
+          "scenes[0].actions[1]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[0].actions[2]: 'wave' is catalog-only, not production-ready",
+          "scenes[0].actions[2]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[0].actions[3]: 'wave' is catalog-only, not production-ready",
+          "scenes[0].actions[3]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 1.10s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[1]: 0.67s of the timeline has no scene",
+          "scenes[1].actions[0]: 'handOver' is catalog-only, not production-ready",
+          "scenes[1].actions[0]: M5.1 runtime measured 1.33–1.33s (8 browser runs, median 1.33s); planned 1.33s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[2]: 0.57s of the timeline has no scene",
+          "scenes[2].actions[0]: 'wave' is catalog-only, not production-ready",
+          "scenes[2].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[2].actions[1]: 'shake' is catalog-only, not production-ready",
+          "scenes[2].actions[1]: M5.1 runtime measured 1.50–1.50s (8 browser runs, median 1.50s); planned 1.50s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3]: 0.67s of the timeline has no scene",
+          "scenes[3].actions[0]: 'wave' is catalog-only, not production-ready",
+          "scenes[3].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3].actions[1]: 'nod' is catalog-only, not production-ready",
+          "scenes[3].actions[1]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3].actions[2]: 'lookAt' is catalog-only, not production-ready",
+          "scenes[3].actions[2]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "0.65s of narration after the final scene has no scene"
+        ],
+        "info": {
+          "scenes": 4,
+          "segments": 5,
+          "catalogHash": "0fc399d5b7d48cec5f48f0c0d77ad20a18aa35ddc1e82d614e7f36e7be32e29c"
+        }
+      }
+    }
+  },
+  "savedAnimal": {
+    "id": "u_animal_m53_qa1",
+    "type": "animal",
+    "name": "QA chó nâu M5.3",
+    "group": "Động vật",
+    "baseSpecies": "dog",
+    "base": "dog",
+    "configVersion": 1,
+    "wear": [],
+    "config": {
+      "colors": {
+        "fur": "#7a4b2a",
+        "furLight": "#f6e2c8",
+        "nose": "#241a1c",
+        "iris": "#3b2418"
+      },
+      "shape": {
+        "headSize": 1.2,
+        "tailLength": 1.3
+      }
+    },
+    "source": "V2 Universal Character Builder · native pet runtime",
+    "reviewStatus": "draft",
+    "license": "MIT (upstream-derived)",
+    "thumbnail": "/v2/data/characters/thumbs/u_animal_m53_qa1.png",
+    "createdAt": "2026-11-29T03:23:46+00:00",
+    "updatedAt": "2026-11-29T03:26:06+00:00",
+    "version": 4,
+    "liveConfig": {
+      "colors": {
+        "fur": "#7a4b2a",
+        "furLight": "#f6e2c8",
+        "nose": "#241a1c",
+        "iris": "#3b2418"
+      },
+      "shape": {
+        "headSize": 1.2,
+        "tailLength": 1.3
+      }
+    }
+  },
+  "browserQa": {
+    "status": "PASS",
+    "viewport": "1440x900",
+    "checks": [
+      {
+        "page": "human-builder",
+        "url": "/v2/builder.html",
+        "title": "DONE",
+        "eval": "human",
+        "screenshot": "human-builder.png"
+      },
+      {
+        "page": "animal-builder",
+        "url": "/v2/builder.html?id=u_animal_m53_qa1",
+        "title": "DONE",
+        "eval": "dog|10",
+        "screenshot": "animal-builder.png"
+      },
+      {
+        "page": "animal-action",
+        "url": "/v2/builder.html?id=u_animal_m53_qa1&action=wagTail",
+        "title": "DONE",
+        "eval": "DONE|dog|",
+        "note": "wagTail action preview button present and deep-link preview ran",
+        "screenshot": "animal-action.png"
+      },
+      {
+        "page": "library",
+        "url": "/v2/library.html",
+        "title": "DONE",
+        "eval": "33 cards",
+        "screenshot": "library.png"
+      }
+    ],
+    "note": "Technical/DOM evidence only — no visual or user approval."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "m5-3-animal-qa",
+  "seed": 53,
+  "width": 1920,
+  "height": 1080,
+  "background": {
+    "preset": "clinic"
+  },
+  "characters": [
+    {
+      "name": "qa_pet",
+      "animal": "u_animal_m53_qa1",
+      "x": 960,
+      "height": 420
+    }
+  ],
+  "props": [],
+  "script": [
+    {
+      "who": "qa_pet",
+      "do": [
+        [
+          "wagTail",
+          1.2
+        ]
+      ],
+      "dur": 2.0,
+      "mood": "happy",
+      "shot": "wide"
+    }
+  ]
+}

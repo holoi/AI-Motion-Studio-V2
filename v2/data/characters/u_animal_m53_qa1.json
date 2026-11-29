@@ -1,0 +1,29 @@
+{
+  "id": "u_animal_m53_qa1",
+  "type": "animal",
+  "name": "QA chó nâu M5.3",
+  "group": "Động vật",
+  "baseSpecies": "dog",
+  "base": "dog",
+  "configVersion": 1,
+  "wear": [],
+  "config": {
+    "colors": {
+      "fur": "#7a4b2a",
+      "furLight": "#f6e2c8",
+      "nose": "#241a1c",
+      "iris": "#3b2418"
+    },
+    "shape": {
+      "headSize": 1.2,
+      "tailLength": 1.3
+    }
+  },
+  "source": "V2 Universal Character Builder · native pet runtime",
+  "reviewStatus": "draft",
+  "license": "MIT (upstream-derived)",
+  "thumbnail": "/v2/data/characters/thumbs/u_animal_m53_qa1.png",
+  "createdAt": "2026-11-29T03:23:46+00:00",
+  "updatedAt": "2026-11-29T03:26:06+00:00",
+  "version": 4
+}
