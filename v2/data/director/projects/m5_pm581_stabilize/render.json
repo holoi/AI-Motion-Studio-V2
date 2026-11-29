@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "fingerprint": "7259a03193a29b6217222f0bcc0ea215c12705b598b0f9966a9773b412b310d3",
+  "renderVersion": "m4-render/3",
+  "errors": [
+    "compiled scenes were rebuilt — render again"
+  ],
+  "invalidatedAt": "2026-11-29T14:02:23+00:00"
+}

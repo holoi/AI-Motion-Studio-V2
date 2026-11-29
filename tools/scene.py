@@ -234,7 +234,7 @@ def known(where, given, allowed):
         fail(f'{where}: unknown key "{key}"{hint}')
 
 
-TOP_KEYS = ('id', 'width', 'height', 'seed', 'gap', 'leadIn', 'stepGap', 'background', 'characters', 'props', 'script', 'camera', 'captions', 'layout', 'music', 'musicVolume', 'set', 'sides', 'intro', 'outro', 'marks', 'sounds', 'hook', 'voiceover')
+TOP_KEYS = ('id', 'width', 'height', 'seed', 'gap', 'leadIn', 'stepGap', 'background', 'characters', 'props', 'script', 'camera', 'captions', 'layout', 'music', 'musicVolume', 'set', 'sides', 'intro', 'outro', 'marks', 'sounds', 'hook', 'voiceover', 'minDuration')
 CARD_KEYS = ('title', 'text', 'cta', 'logo', 'dur', 'color')
 CHARACTER_KEYS = ('name', 'id', 'species', 'anthropomorphic', 'geometryProfile', 'config', 'baseSpecies', 'x', 'height', 'enter', 'seated', 'faces', 'voice', 'holds', 'holdsHidden', 'z', 'on', 'wears', 'side', 'rides')
 WEARABLES = ('cone', 'bandage')                          # phụ kiện thú đeo suốt cảnh (rig.wear)
@@ -326,7 +326,7 @@ PET_ACT_ASK.update({'shiverAtVet': 'Is the animal cowering low, ears flat back, 
                     'pawAtCone': 'Is the animal wearing a cone and pawing at its rim with a front paw, then sitting sadly?'})
 CAT_BREEDS = ('calico',)                                 # giống mèo mà tên không có chữ "cat" (runtime/rig-thu.js LOAI)
 GSAP_FILE = 'gsap-3.15.1.min.js'                          # vendor/ — GSAP ghim phiên bản (đợt 27)
-TURN_KEYS = ('who', 'say', 'audio', 'dur', 'do', 'shot', 'mood', 'show', 'voice', 'enter', 'exit', 'view', 'phone', 'toast', 'popup', 'mark', 'lamp', 'power', 'sky')
+TURN_KEYS = ('who', 'say', 'audio', 'dur', 'do', 'shot', 'mood', 'show', 'voice', 'enter', 'exit', 'view', 'phone', 'toast', 'popup', 'mark', 'lamp', 'power', 'sky', 'at')
 # Independent narration: audio and subtitles live on the master timeline.  A
 # character named here is only the camera/story subject — it is NOT speaking.
 VOICEOVER_KEYS = ('id', 'at', 'dur', 'audio', 'text', 'character')
@@ -1994,6 +1994,10 @@ def main():
             steps.append("['idle', 0.9]" if who['_pet'] else f"['point', set.targetPoint({who['name']}, set.lampPoint({js(lamp_name)}))]")
         if not steps: fail(f'{where}: a turn needs "say", "do", "mood", "enter" or "exit"')
         body = f"[{who['name']}, " + ', '.join(steps) + ']'
+        if 'at' in turn:
+            if isinstance(turn['at'], bool) or not isinstance(turn['at'], (int, float)) or turn['at'] < 0:
+                fail(f'{where}: "at" must be a scene-relative start in seconds')
+            turn = dict(turn, at=float(turn['at']))   # M5.8.1 absolute scheduling
         # Câu nói NHẮC TÊN một con vật trong cảnh ("Bella rất khoẻ mạnh") mà không khai `shot`: đưa cả con vật vào khung.
         if 'shot' not in turn and 'say' in turn:
             mentioned = [other['name'] for other in names.values() if other['_pet'] and re.search(r'(?<!\w)' + re.escape(other['name']) + r'(?!\w)', str(turn['say']), re.IGNORECASE)]
@@ -2006,7 +2010,11 @@ def main():
                 shot_code = '[' + ', '.join(shot) + ']'
             elif shot is False or shot in ('face', 'chest', 'full', 'wide'): shot_code = js(shot)
             else: fail(f'{where}: "shot" must be "face", "chest", "full", "wide", false, or a list of character names')
-            return f'{{ turn: {body}, shot: {shot_code} }}'
+            return f'{{ turn: {body}, shot: {shot_code}, at: {float(turn["at"]):.6f} }}' if 'at' in turn else f'{{ turn: {body}, shot: {shot_code} }}'
+        if 'at' in turn:
+            if isinstance(turn['at'], bool) or not isinstance(turn['at'], (int, float)) or turn['at'] < 0:
+                fail(f'{where}: "at" must be a scene-relative start in seconds')
+            return f'{{ turn: {body}, at: {float(turn["at"]):.6f} }}'
         return body
 
     turns = []
@@ -3338,9 +3346,12 @@ def main():
     # disabled and no rig happens to be active.  This is an inert timeline holder,
     # not a speech step, so no mouth moves and no `speakCues` are generated.
     voiceover_code = ''
-    if voiceover:
-        vo_end = max(cue['at'] + cue['length'] for cue in voiceover)
-        voiceover_code = (f"    tl.to({{}}, {{ duration: {vo_end:g} }}, T0);   "
+    min_duration = float(scene.get('minDuration') or 0)
+    vo_end = max([cue['at'] + cue['length'] for cue in voiceover] or [0])
+    if voiceover or min_duration > vo_end:
+        # Explicit scene span: an inert master holder only. It never stretches
+        # audio or invents speech; it keeps the composition boundary honest.
+        voiceover_code = (f"    tl.to({{}}, {{ duration: {max(vo_end, min_duration):g} }}, T0);   "
                           "// master narration clock (no rig speech)\n")
     if popups:
         caption_code += "\n    // Notifications on the screens of props in the set (they follow the camera with the prop)."
@@ -3495,7 +3506,7 @@ def main():
 {framing_code}    window.__timelines = window.__timelines || {{}};
     window.__timelines[{js(scene_id)}] = tl;
     // Read by tools/scene.py to fill in the audio clips' data-start; harmless in a render.
-    window.__sceneTimings = {{ duration: tl.duration(), outro: T1, turns: talk.turns.map((turn) => [T0 + turn.start, T0 + turn.end]), speech: talk.turns.flatMap((turn) => turn.steps.filter((step) => step.name === 'speakCues').map((step) => ({{ start: T0 + step.start, sound: step.sound, length: step.speech }}))),
+    window.__sceneTimings = {{ duration: {js(min_duration)}, rawTimelineDuration: tl.duration(), outro: T1, turns: talk.turns.map((turn) => [T0 + turn.start, T0 + turn.end]), speech: talk.turns.flatMap((turn) => turn.steps.filter((step) => step.name === 'speakCues').map((step) => ({{ start: T0 + step.start, sound: step.sound, length: step.speech }}))),
       lines: [...talk.turns.flatMap((turn) => turn.steps.filter((step) => step.text).map((step) => ({{ start: T0 + step.start, end: T0 + step.start + (step.speech || step.duration), text: step.text }}))),
         ...(typeof VOICEOVER_CUES === 'undefined' ? [] : VOICEOVER_CUES.map((cue) => ({{ id: cue.id, start: T0 + cue.start, end: T0 + cue.end, text: cue.text, character: cue.character }})))],
       voiceover: (typeof VOICEOVER_CUES === 'undefined' ? [] : VOICEOVER_CUES.map((cue) => ({{ id: cue.id, start: T0 + cue.start, end: T0 + cue.end, text: cue.text, character: cue.character }}))),

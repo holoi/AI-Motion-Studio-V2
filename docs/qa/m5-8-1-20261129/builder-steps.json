@@ -1,0 +1,5 @@
+[
+  {
+    "eval": "(async () => { const t = document.getElementById('charType'); t.value = 'anthropomorphic'; t.dispatchEvent(new Event('change', { bubbles: true })); await new Promise((r) => setTimeout(r, 400)); return { type: t.value, panelsHidden: document.getElementById('anthroPanels').hidden, profiles: [...document.getElementById('anthroProfile').options].map((o) => o.value), previewSvg: !!document.querySelector('#preview svg'), sliderLabels: [...document.querySelectorAll('#anthroSliders label')].map((x) => x.textContent.trim()), typeNote: document.getElementById('typeNote').textContent.trim() }; })()"
+  }
+]

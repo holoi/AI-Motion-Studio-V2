@@ -1,0 +1,107 @@
+{
+  "id": "m4_m5_pm581_stabilize_s1",
+  "seed": 23,
+  "width": 1920,
+  "height": 1080,
+  "background": {
+    "image": "../data/backgrounds/living-room.svg",
+    "wallDark": "#e9e4d8"
+  },
+  "characters": [
+    {
+      "x": 620,
+      "height": 720,
+      "name": "nhan_vat_a",
+      "id": "u_anthro_m581_a"
+    },
+    {
+      "x": 1240,
+      "height": 720,
+      "name": "nhan_vat_b",
+      "id": "u_anthro_m581_b"
+    }
+  ],
+  "props": [],
+  "script": [
+    {
+      "who": "nhan_vat_b",
+      "do": [
+        "wave"
+      ],
+      "shot": "wide",
+      "at": 0.0
+    },
+    {
+      "who": "nhan_vat_a",
+      "say": "Ủa, nay đi đâu sớm vậy?",
+      "audio": "audio/m4_m5_pm581_stabilize_line_2.mp3",
+      "shot": "wide",
+      "at": 1.575
+    },
+    {
+      "who": "nhan_vat_b",
+      "mood": "happy",
+      "shot": "full",
+      "at": 2.6
+    },
+    {
+      "who": "nhan_vat_b",
+      "say": "Đi làm chứ đi đâu!",
+      "audio": "audio/m4_m5_pm581_stabilize_line_3.mp3",
+      "shot": "wide",
+      "at": 4.667
+    },
+    {
+      "who": "nhan_vat_a",
+      "say": "Tưởng nay là Chủ nhật chứ!",
+      "audio": "audio/m4_m5_pm581_stabilize_line_4.mp3",
+      "shot": "wide",
+      "at": 6.4
+    },
+    {
+      "who": "nhan_vat_b",
+      "do": [
+        "march"
+      ],
+      "shot": "wide",
+      "at": 6.7
+    },
+    {
+      "who": "nhan_vat_a",
+      "do": [
+        "speak"
+      ],
+      "shot": "wide",
+      "at": 9.05
+    },
+    {
+      "who": "nhan_vat_b",
+      "say": "Thế thì đi thôi.",
+      "audio": "audio/m4_m5_pm581_stabilize_line_6.mp3",
+      "shot": "wide",
+      "at": 11.081
+    }
+  ],
+  "voiceover": [
+    {
+      "id": "line_1",
+      "at": 0.0,
+      "dur": 1.375,
+      "audio": "audio/m4_m5_pm581_stabilize_line_1.mp3",
+      "text": "Một buổi sáng nọ."
+    },
+    {
+      "id": "line_5",
+      "at": 9.132,
+      "dur": 1.549,
+      "audio": "audio/m4_m5_pm581_stabilize_line_5.mp3",
+      "text": "Hai người cùng cười."
+    }
+  ],
+  "camera": true,
+  "captions": true,
+  "gap": 0,
+  "leadIn": 0,
+  "stepGap": 0,
+  "minDuration": 12.55
+}

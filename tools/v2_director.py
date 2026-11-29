@@ -1073,6 +1073,11 @@ def validate_plan(project, plan):
             measured = m51_action_review()['byAction'].get(item.get('action'))
             if measured:
                 span = measured['durationSeconds']
+                planned_seconds = float(item.get('duration') or hint)
+                if planned_seconds + 0.03 < float(span['median']):
+                    errors.append(
+                        f'{tag}: impossible duration {planned_seconds:.2f}s — native median is '
+                        f'{float(span["median"]):.2f}s; use the measured native contract or move the action')
                 warnings.append(
                     f'{tag}: M5.1 runtime measured {span["min"]:.2f}–{span["max"]:.2f}s '
                     f'({measured["measurementCount"]} browser runs, median {span["median"]:.2f}s); '
@@ -1200,136 +1205,86 @@ def plan_events(project, plan, scene, scene_start):
 
 
 def make_scene_json(project, plan, scene, waits=None):
-    """Build an ordinary Scene JSON; waits are indexed by event slot for re-timing."""
+    """M5.8.1: emit scene-relative absolute turns; never advance a master cursor.
+
+    Narration actual_start/actual_end is the authority.  Every speech, action,
+    expression and camera carries `at`; runtime/conversation() places each rig's
+    native timeline directly at that time.  Different rigs can therefore overlap;
+    same-rig conflicts are rejected by validate_plan().  No wait padding is used
+    to repair drift, and minDuration is only an inert composition-boundary holder.
+    """
     library = load_catalogs()['library']
     ident = scene_identity(project['id'], scene['id'])
     resolution = plan['resolution']
-    script = []
-    wait_map = {}
-    voiceovers = []
-    events = plan_events(project, plan, scene, float(scene['start']))
-    scene_instances = {item.get('instance') for item in (scene.get('characters') or [])
-                       if isinstance(item, dict)}
-    clock = 0.0
-    index = 0
-    slots = []
-    while index < len(events):
-        at = events[index]['at']
-        if at > clock + 0.005:
-            slot = f'w{len(wait_map)}'
-            wait = round(max(0.0, at - clock), 4)
-            if waits and slot in waits:
-                wait = waits[slot]
-            wait_map[slot] = wait
-            # Chờ bằng đúng nhân vật sẽ diễn tiếp. Nếu dùng nhân vật vừa nói, runtime bắt lượt
-            # đó đứng yên thêm 0,55s "về chỗ" + 0,1s stepGap trước khi nhận idle → không bao giờ
-            # kéo được timestamp sớm lại (flooring ở 0.05s trong lần đo trước).
-            upcoming = events[index]
-            who = upcoming.get('character')
-            if who not in scene_instances:
-                who = scene['characters'][0]['instance']
-            script.append({'who': who, 'do': [['idle', wait]]})
-            slots.append(('wait', slot))
-            clock = at
-        group = []
-        while index < len(events) and abs(events[index]['at'] - at) < 0.005:
-            group.append(events[index]); index += 1
-        # Chỉ `talking: true` mới là thoại của rig.  `talking: false` là voice-over:
-        # audio + phụ đề đi trên master timeline, còn rig nhận động tác hoàn toàn độc lập.
-        speech = next((item for item in group if item['kind'] == 'speech' and item.get('talking')), None)
+    scene_start = float(scene['start'])
+    span = round(float(scene['end']) - scene_start, 6)
+    events = plan_events(project, plan, scene, scene_start)
+    by_time = {}
+    for event in events:
+        by_time.setdefault(round(float(event['at']), 6), []).append(event)
+    script, voiceovers, slots = [], [], []
+    for at, group in sorted(by_time.items()):
+        timed = [item for item in group if item['kind'] != 'camera']
+        cameras = [item for item in group if item['kind'] == 'camera']
+        shot = cameras[0]['shot'] if cameras else None
         for item in group:
             if item['kind'] == 'speech' and not item.get('talking'):
                 seg = item['segment']
-                audio_source = seg.get('audioRef') or seg.get('audioName')
-                voiceover = {
+                source = seg.get('audioRef') or seg.get('audioName')
+                entry = {
                     'id': seg['id'], 'at': round(item['at'], 6),
                     'dur': round(item['end'] - item['at'], 6),
-                    'audio': os.path.relpath(audio_source, COMPOSITIONS).replace('\\', '/'),
+                    'audio': os.path.relpath(source, COMPOSITIONS).replace('\\', '/'),
                     'text': str(seg.get('text') or '').strip(),
                 }
-                # Off-screen narrator is not a rig instance: keep it only as a caption/audio
-                # master event, never as a character turn.
-                if item.get('character') in scene_instances:
-                    voiceover['character'] = item['character']
-                voiceovers.append(voiceover)
-        actions = [item for item in group if item['kind'] == 'action']
-        expressions = [item for item in group if item['kind'] == 'expression']
-        cameras = [item for item in group if item['kind'] == 'camera']
-        shot = cameras[0]['shot'] if cameras else None
-        if speech:
-            seg = speech['segment']
-            audio_source = seg.get('audioRef') or seg.get('audioName')
-            turn = {'who': speech['character'], 'say': str(seg.get('text') or '').strip(),
-                    'audio': os.path.relpath(audio_source, COMPOSITIONS).replace('\\', '/'),
-                    'mood': expressions[0]['expression'] if expressions else None,
-                    'shot': shot or 'wide'}
-            turn = {key: value for key, value in turn.items() if value is not None}
-            # Một action trùng lời nói phải chạy SONG SONG (`together`) trên rig KHÁC. Nối sau `say`
-            # làm câu dài thêm và đẩy mọi timestamp kế tiếp; validator sẽ chặn action cùng rig.
-            together = [turn]
-            for item in actions:
-                if item['character'] == speech['character']:
+                if item.get('character') in {c.get('instance') for c in scene.get('characters') or []}:
+                    entry['character'] = item['character']
+                voiceovers.append(entry)
+                slots.append(('event', 'voiceover:' + seg['id']))
+        for item in timed:
+            turn = None
+            if item['kind'] == 'speech':
+                if not item.get('talking'):
                     continue
-                steps = []
-                offset = item['at'] - speech['at']
-                if offset > 0.005:
-                    steps.append(['idle', round(offset, 4)])
-                steps.append(_action_steps(item))
-                together.append({'who': item['character'], 'do': steps, 'shot': False})
-            for item in expressions:
-                if item['character'] == speech['character']:
-                    continue
-                together.append({'who': item['character'], 'mood': item['expression'], 'shot': False})
-            script.append({'together': together} if len(together) > 1 else turn)
-            slots.append(('event', 'speech:' + seg['id']))
-            clock = max(clock, speech['end'])
-        else:
-            turns = []
-            for item in actions:
-                turn = {'who': item['character'], 'do': [_action_steps(item)]}
-                # Leave paired interactions as a bare turn so scene.py can add the
-                # partner's matching step; the camera is still carried by the
-                # surrounding turns/tracks in the same scene.
+                seg = item['segment']
+                source = seg.get('audioRef') or seg.get('audioName')
+                turn = {'who': item['character'], 'say': str(seg.get('text') or '').strip(),
+                        'audio': os.path.relpath(source, COMPOSITIONS).replace('\\', '/'),
+                        'shot': shot or 'wide'}
+                slots.append(('event', 'speech:' + seg['id']))
+            elif item['kind'] == 'action':
+                steps = item.get('steps') or _action_steps(item)
+                if isinstance(steps, str):
+                    steps = [steps]
+                turn = {'who': item['character'], 'do': steps}
                 if not _needs_partner_autopair(item, library):
                     turn['shot'] = shot or 'wide'
-                turns.append(turn)
-                slots.append(('event', 'action:' + str(item.get('id'))))
-                clock = max(clock, item['at'] + estimate_duration(item, library))
-            for item in expressions:
-                turns.append({'who': item['character'], 'mood': item['expression'], 'shot': shot or 'full'})
-                slots.append(('event', 'expression:' + str(item.get('at'))))
-                clock = max(clock, item['at'] + 0.9)
-            if turns:
-                script.append({'together': turns} if len(turns) > 1 else turns[0])
-            elif cameras:
-                turn = {'who': scene['characters'][0]['instance'], 'do': [['idle', 0.25]], 'shot': cameras[0]['shot']}
+                slots.append(('event', 'action:' + str(item.get('id') or at)))
+            elif item['kind'] == 'expression':
+                turn = {'who': item['character'], 'mood': item['expression'],
+                        'shot': shot or 'full'}
+                slots.append(('event', 'expression:' + str(item.get('id') or at)))
+            if turn is not None:
+                turn['at'] = round(item['at'], 6)
                 script.append(turn)
-                slots.append(('event', 'camera:' + str(cameras[0]['at'])))
-                clock = max(clock, cameras[0]['at'] + 0.25)
-    tail = float(scene['end']) - float(scene['start']) - clock
-    if tail > 0.05:
-        slot = f'w{len(wait_map)}'
-        wait = waits[slot] if waits and slot in waits else round(tail, 4)
-        wait_map[slot] = wait
-        script.append({'who': scene['characters'][0]['instance'], 'do': [['idle', wait]]})
-        slots.append(('wait', slot))
-    image = background_image(scene, plan['orientation'])
+        if cameras and not timed:
+            turn = {'who': scene['characters'][0]['instance'], 'do': [['idle', 0.25]],
+                    'shot': cameras[0]['shot'], 'at': round(cameras[0]['at'], 6)}
+            script.append(turn)
+            slots.append(('event', 'camera:' + str(cameras[0]['at'])))
     data = {
         'id': ident, 'seed': int(scene.get('seed') or 23),
         'width': int(resolution['width']), 'height': int(resolution['height']),
-        'background': {'image': image, 'wallDark': scene.get('wallDark') or '#e9e4d8'},
+        'background': {'image': background_image(scene, plan['orientation']),
+                       'wallDark': scene.get('wallDark') or '#e9e4d8'},
         'characters': [_scene_character(item, plan) for item in scene['characters']],
         'props': [dict(item) for item in (scene.get('props') or [])],
         'script': script, 'voiceover': voiceovers,
         'camera': True, 'captions': bool(plan.get('captions', True)),
-        # Director narration uses gaps as small as 0.58s between two lines spoken by the
-        # same rig.  The runtime's default 0.1s stepGap plus its 0.55s speech settle
-        # makes that physically impossible (minimum 0.75s), so compiled scenes use the
-        # runtime's existing stepGap option.  This does not change the runtime, rig or
-        # narration; retime_scene still measures and places every speech at its real time.
         'gap': 0, 'leadIn': 0, 'stepGap': 0,
+        'minDuration': span,
     }
-    return data, wait_map, slots
+    return data, {}, slots
 
 
 def _action_steps(item):
@@ -1547,98 +1502,38 @@ def _text_key(value):
 
 def retime_scene(project, plan, scene, out_dir, scene_json, wait_map, slots, rounds=4,
                  progress=None, log=None, cancelled=None, deadline=None):
+    """Single deterministic build: absolute turns remove the old wait-retry loop."""
     import v2_scene_build
     env = ensure_build_env()
     os.environ.update({key: env[key] for key in ('PYTHONUTF8', 'PYTHONIOENCODING', 'CHROME', 'PATH') if key in env})
     scene_file = os.path.join(COMPOSITIONS, scene_json['id'] + '.json')
     write_json(scene_file, scene_json)
-    targets = [item for item in plan_events(project, plan, scene, float(scene['start'])) if item['kind'] == 'speech']
-    action_targets = _action_targets(project, plan, scene)
-    history, result = [], None
-    for attempt in range(rounds):
-        if cancelled and cancelled():
-            return {'ok': False, 'cancelled': True, 'errors': ['cancelled'], 'history': history, 'build': result}
-        if deadline and time.time() > deadline:
-            return {'ok': False, 'timeout': True, 'errors': ['compile timeout'], 'history': history, 'build': result}
-        if log:
-            log(f'{scene["id"]}: dựng composition, lượt {attempt + 1}/{rounds}')
-        result = v2_scene_build.build(scene_file, out_dir, project.get('snapshots') or {},
-                                      {'captionStyle': plan.get('captionStyle') or {},
-                                       'storyRules': {'allowUnverifiedInteractions': True}})
-        if not result.get('ok'):
-            return {'ok': False, 'errors': result.get('errors', [])[:20], 'history': history, 'build': result}
-        html_path = os.path.join(out_dir, 'index.html')
-        html = open(html_path, encoding='utf-8').read()
-        styled = apply_caption_style(html, plan.get('captionStyle') or {})
-        if styled != html:
-            with open(html_path, 'w', encoding='utf-8', newline='\n') as handle:
-                handle.write(styled)
-        timings = read_json(os.path.join(out_dir, 'timings.json'), {}) or {}
-        lines = timings.get('lines', [])
-        measured_actions = _measure_action_steps(action_targets, timings)
-        deltas = []
-        for slot_index, (kind, name) in enumerate(slots):
-            if kind != 'wait' or name not in wait_map:
-                continue
-            after = next((entry for entry in slots[slot_index + 1:] if entry[0] == 'event'), None)
-            if not after:
-                continue
-            if after[1].startswith('action:'):
-                # Absolute action starts are the authority here.  Earlier floats came
-                # from estimating the preceding expression/action durations; the
-                # compiled timeline reports the real start of each runtime step.
-                action_id = after[1].split(':', 1)[1]
-                target_item = next((item for item in action_targets if item['id'] == action_id), None)
-                measured = measured_actions.get(action_id)
-                if not target_item or not measured:
-                    continue
-                delta = target_item['relativeAt'] - measured['start']
-                if abs(delta) > 0.002:
-                    wait_map[name] = round(max(0.0, wait_map[name] + delta), 4)
-                    deltas.append({'wait': name, 'action': action_id, 'delta': round(delta, 4)})
-                continue
-            if not after[1].startswith('speech:'):
-                continue
-            seg_id = after[1].split(':', 1)[1]
-            target_item = next((item for item in targets if item['segment']['id'] == seg_id), None)
-            target = target_item['at'] if target_item else None
-            wanted = _text_key(target_item['segment'].get('text')) if target_item else None
-            actual = next((line['start'] for line in lines if _text_key(line.get('text')) == wanted), None) if wanted else None
-            if target is None or actual is None:
-                continue
-            delta = target - actual
-            if abs(delta) > 0.002:
-                wait_map[name] = round(max(0.0, wait_map[name] + delta), 4)
-                deltas.append({'wait': name, 'delta': round(delta, 4)})
-        history.append({'attempt': attempt + 1, 'duration': timings.get('duration'),
-                        'lines': [{'start': line['start'], 'end': line['end'], 'text': line['text']} for line in lines],
-                        'adjusted': deltas})
-        if not deltas:
-            break
-        rebuilt, _, _ = make_scene_json(project, plan, scene, wait_map)
-        write_json(scene_file, rebuilt)
-    tail_target = float(scene['end']) - float(scene['start'])
-    tail_wait = next((name for name in reversed(list(wait_map)) if True), None)
-    last_wait = f'w{len(wait_map) - 1}'
-    if tail_wait == last_wait and slots and slots[-1] == ('wait', last_wait):
-        current = timings.get('duration') or 0
-        delta = tail_target - current
-        if abs(delta) > FRAME:
-            wait_map[last_wait] = round(max(0.0, wait_map[last_wait] + delta), 4)
-            rebuilt, _, _ = make_scene_json(project, plan, scene, wait_map)
-            write_json(scene_file, rebuilt)
-            result = v2_scene_build.build(scene_file, out_dir, project.get('snapshots') or {},
-                                          {'captionStyle': plan.get('captionStyle') or {},
-                                           'storyRules': {'allowUnverifiedInteractions': True}})
-            html = open(html_path, encoding='utf-8').read()
-            styled = apply_caption_style(html, plan.get('captionStyle') or {})
-            if styled != html:
-                with open(html_path, 'w', encoding='utf-8', newline='\n') as handle:
-                    handle.write(styled)
+    if cancelled and cancelled():
+        return {'ok': False, 'cancelled': True, 'errors': ['cancelled'], 'history': []}
+    if deadline and time.time() > deadline:
+        return {'ok': False, 'timeout': True, 'errors': ['compile timeout'], 'history': []}
+    if log:
+        log(f'{scene["id"]}: dựng composition absolute timeline')
+    result = v2_scene_build.build(scene_file, out_dir, project.get('snapshots') or {},
+                                  {'captionStyle': plan.get('captionStyle') or {},
+                                   'storyRules': {'allowUnverifiedInteractions': True}})
+    if not result.get('ok'):
+        return {'ok': False, 'errors': result.get('errors', [])[:20], 'history': [], 'build': result}
+    html_path = os.path.join(out_dir, 'index.html')
+    html = open(html_path, encoding='utf-8').read()
+    styled = apply_caption_style(html, plan.get('captionStyle') or {})
+    if styled != html:
+        with open(html_path, 'w', encoding='utf-8', newline='\n') as handle:
+            handle.write(styled)
     timings = read_json(os.path.join(out_dir, 'timings.json'), {}) or {}
+    action_targets = _action_targets(project, plan, scene)
     measured_actions = _measure_action_steps(action_targets, timings)
     action_timing = _action_timing_rows(action_targets, measured_actions, scene)
-    return {'ok': bool(result.get('ok')), 'build': result, 'waits': wait_map, 'history': history,
+    history = [{'attempt': 1, 'duration': timings.get('duration'),
+                'lines': [{'start': line['start'], 'end': line['end'], 'text': line['text']}
+                          for line in timings.get('lines', [])], 'adjusted': [],
+                'scheduling': 'scene-relative absolute turns; no wait adjustment'}]
+    return {'ok': True, 'build': result, 'waits': {}, 'history': history,
             'slots': slots, 'sceneFile': os.path.relpath(scene_file, GOC).replace('\\', '/'),
             'composition': os.path.relpath(out_dir, GOC).replace('\\', '/'),
             'actionTargets': [{key: value for key, value in target.items() if key != 'item'}
@@ -1729,11 +1624,18 @@ def compile_plan(project, plan, validate=True, progress=None, log=None, cancelle
         unresolved = [row for row in (result.get('actionTiming') or [])
                       if row.get('status') != 'PASS']
         if unresolved:
-            scene_warnings.append(
-                f'{scene["id"]}: {len(unresolved)} action(s) outside the one-frame target — '
-                'see actionTiming in compile evidence')
-        warnings.extend(scene_warnings)
+            details = '; '.join(f'{row["id"]}: ' + ', '.join(row.get('reasons') or [])
+                                for row in unresolved[:6])
+            errors.append(f'{scene["id"]}: invalid action timing — {details}')
         span = round(float(scene['end']) - float(scene['start']), 6)
+        measured = float((result.get('build') or {}).get('duration') or 0)
+        if abs(measured - span) > FRAME + 1e-6:
+            # Native speech settle may extend the raw GSAP timeline past the
+            # narration span.  Render trims to the declared span only after every
+            # action start/end is proven inside it; keep the raw value visible.
+            scene_warnings.append(f'{scene["id"]}: raw timeline {measured:.3f}s exceeds declared span '
+                                  f'{span:.3f}s; render will trim only proven-safe tails')
+        warnings.extend(scene_warnings)
         artifacts = composition_artifact_hashes(ident)
         composition_digest = hashlib.sha256(json.dumps(
             {key: artifacts[key] for key in ('index', 'timings', 'build')},
@@ -2322,6 +2224,12 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
     if sync.get('status') != 'PASS':
         return None, 'audio sync is not PASS — rendering refused'
     scenes = compile_report.get('scenes') or []
+    for scene in scenes:
+        if any(row.get('status') != 'PASS' for row in (scene.get('actionTiming') or [])):
+            return None, f'{scene.get("id")}: invalid action timing — rendering refused'
+        span = float(scene.get('end') or 0) - float(scene.get('start') or 0)
+        if span <= 0:
+            return None, f'{scene.get("id")}: invalid composition span — rendering refused'
     if not scenes:
         return None, 'no compiled scenes'
     narration = project['narration']

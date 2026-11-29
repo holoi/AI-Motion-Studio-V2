@@ -13,7 +13,7 @@
     <div>
       <span class="eyebrow">Universal character builder</span>
       <h1>Character Builder</h1>
-      <p>Mọi điều khiển ở đây ghi vào định nghĩa hoặc bộ số mà runtime <code>0.81.0</code> thật sự dùng. Người dùng <code>createCharacter()</code>; động vật dùng <code>createPet()</code> với <code>baseSpecies + config snapshot</code>. Không vẽ lại hình học, không scale toàn bộ nhân vật.</p>
+      <p>Mọi điều khiển ở đây ghi vào định nghĩa hoặc bộ số mà runtime <code>0.81.0</code> thật sự dùng. Người dùng <code>createCharacter()</code>; động vật dùng <code>createPet()</code> với <code>baseSpecies + config snapshot</code>. Geometry được mở rộng tại head/face slots đã định nghĩa; không thay skeleton, native animation engine hay scale toàn bộ nhân vật.</p>
     </div>
     <div class="btn-row">
       <a class="btn" href="library.html">← Về thư viện</a>
@@ -144,7 +144,7 @@
             <div class="controls" id="anthroColors"></div>
             <div class="controls" id="anthroSliders" style="margin-top:10px"></div>
             <div class="field" style="margin-top:10px"><label for="anthroOutfit">Trang phục (kit.outfits)</label><select id="anthroOutfit"></select></div>
-            <p class="muted" style="font-size:12px;margin:10px 0 0">Chỉ bật profile có factory và đã runtime-probe. Không có slider nào ngoài config người/lông đã tồn tại.</p>
+            <p class="muted" style="font-size:12px;margin:10px 0 0">Profile, màu và tỉ lệ ghi thẳng vào config snapshot mà factory và runtime thật sử dụng; không có control giả.</p>
           </div>
         </section>
       </div>
@@ -210,8 +210,8 @@ function animalBlank(species = 'dog') {
     wear: [], config: { colors: { ...template.colors }, shape: { ...template.shape } } };
 }
 
-const ANTHRO_COLOR_KEYS = [['fur', 'Lông'], ['furLight', 'Lông sáng'], ['furDark', 'Lông tối'], ['top', 'Áo'], ['iris', 'Mắt']];
-const ANTHRO_SLIDERS = [['headSize', 0.9, 1.6, 0.01], ['torsoScale', 0.75, 1.2, 0.01], ['legScale', 0.6, 1.15, 0.01], ['eyeSize', 0.7, 1.4, 0.02]];
+const ANTHRO_COLOR_KEYS = [['fur', 'Màu lông'], ['furLight', 'Màu lông sáng'], ['furDark', 'Màu lông tối'], ['top', 'Trang phục'], ['iris', 'Màu mắt']];
+const ANTHRO_SLIDERS = [['headSize', 'Kích thước đầu', 0.9, 1.6, 0.01], ['torsoScale', 'Tỷ lệ thân', 0.75, 1.2, 0.01], ['legScale', 'Tỷ lệ chân', 0.6, 1.15, 0.01], ['eyeSize', 'Kích thước mắt', 0.7, 1.4, 0.02]];
 
 function anthroBlank(profile = 'capybara') {
   const template = anthroTemplate(profile);
@@ -251,7 +251,7 @@ async function init() {
   options($('anthroProfile'), Object.values(anthroProfiles).map((p) => [p.id, `${p.name} · ${p.geometryClass}`]), 'capybara');
   options($('anthroOutfit'), OUTFITS.map((x) => [x, x || '— không đổi —']), 'tee');
   $('anthroColors').innerHTML = ANTHRO_COLOR_KEYS.map(([key, label]) => `<div class="field"><label>${label} · ${key}</label><input type="color" data-acolor="${key}" value="#888888"></div>`).join('');
-  $('anthroSliders').innerHTML = ANTHRO_SLIDERS.map(([key, min, max, step]) => `<div class="field"><label>${key}</label>
+  $('anthroSliders').innerHTML = ANTHRO_SLIDERS.map(([key, label, min, max, step]) => `<div class="field"><label>${label}</label>
     <input type="range" min="${min}" max="${max}" step="${step}" data-aslider="${key}">
     <span class="control-value"><span class="mono">${min}</span><b class="mono" data-avalue="${key}">—</b><span class="mono">${max}</span></span></div>`).join('');
   syncAnthroInputs();
@@ -369,7 +369,7 @@ function syncAnthroInputs() {
   const colors = { fur: '#876442', furLight: '#a98258', furDark: '#63472e', top: '#4a6b78', iris: '#241a12', ...(base.colors || {}) };
   const numbers = { headSize: 1.24, torsoScale: 0.94, legScale: 0.92, eyeSize: 1.05, ...(base.proportions || {}), ...(base.features || {}) };
   for (const [key] of ANTHRO_COLOR_KEYS) document.querySelector(`[data-acolor="${key}"]`).value = colors[key];
-  for (const [key, min, max] of ANTHRO_SLIDERS) {
+  for (const [key, label, min, max] of ANTHRO_SLIDERS) {
     const input = document.querySelector(`[data-aslider="${key}"]`);
     input.value = Math.min(max, Math.max(min, numbers[key]));
     document.querySelector(`[data-avalue="${key}"]`).textContent = Number(input.value).toFixed(2);
@@ -390,7 +390,7 @@ function currentAnthroRecord() {
     colors[key] = value;
   }
   const proportions = {}, features = {};
-  for (const [key, min, max] of ANTHRO_SLIDERS) {
+  for (const [key, label, min, max] of ANTHRO_SLIDERS) {
     const value = Number(document.querySelector(`[data-aslider="${key}"]`).value);
     if (!Number.isFinite(value) || value < min || value > max) throw new Error(`Invalid ${key}`);
     if (key === 'eyeSize') features[key] = value; else proportions[key] = value;

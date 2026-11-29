@@ -1,33 +1,136 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><title>anthro probe</title>
-<style>body{margin:0;background:#f4efe6}#stage{width:760px;height:860px;display:flex;align-items:center;justify-content:center}#probe{font:12px monospace;white-space:pre}</style>
+<style>body{margin:0;background:#f4efe6}#stage{width:760px;height:860px;display:flex;align-items:center;justify-content:center}#probe{font:12px monospace;white-space:pre-wrap}</style>
 <script src="../vendor/gsap-3.15.1.min.js"></script></head>
 <body><div id="stage"><div id="host" style="width:640px;height:750px"></div></div><pre id="probe"></pre>
 <script type="module">
 import { createAnthropomorphic, sequence, assertAnthropomorphicAction, seed } from '../runtime/index.js';
+
+const q = new URLSearchParams(location.search);
+const mode = q.get('mode') || (q.get('action') ? 'one' : 'all');
+const id = q.get('id') || 'qa_anthro_capybara';
+const profile = q.get('profile') || 'capybara';
+const ACTIONS = ['idle', 'march', 'wave', 'speak', 'sitDown', 'standUp'];
+const EXPRESSIONS = ['neutral', 'happy', 'sad', 'angry', 'surprised'];
+const IDS = ['khuon', 'matL', 'matR', 'mui', 'mieng', 'taiL', 'taiR', 'batL', 'batR', 'hongL', 'hongR', 'ao'];
+
+function configFor(recordId) {
+  return fetch(`../configs/${encodeURIComponent(recordId)}.json`).then((r) => r.ok ? r.json() : null);
+}
+function clean(value) {
+  return Number.isFinite(value) ? +value.toFixed(4) : String(value);
+}
+function snapshot(rig) {
+  const out = {};
+  for (const [key, value] of Object.entries(rig.s)) {
+    if (typeof value === 'number') out[key] = clean(value);
+  }
+  out.moodKind = rig.m && typeof rig.m.kind === 'string' ? rig.m.kind : null;
+  out.moodAlpha = clean((rig.m && rig.m.a) || 0);
+  return out;
+}
+function differences(a, b, keys) {
+  const out = {};
+  for (const key of keys) {
+    const x = typeof a[key] === 'number' ? a[key] : null;
+    const y = typeof b[key] === 'number' ? b[key] : null;
+    if (x !== null && y !== null) out[key] = clean(Math.abs(y - x));
+  }
+  return out;
+}
+function changed(diffs, threshold = 0.01) {
+  return Object.entries(diffs).filter(([, value]) => value > threshold).map(([key]) => key);
+}
+function finiteSamples(samples) {
+  return samples.every((s) => Object.values(s).every((v) => typeof v !== 'number' || Number.isFinite(v)));
+}
+
+async function probeAction(built, action) {
+  assertAnthropomorphicAction(profile, action);
+  const step = action === 'speak' ? [action, 'Xin chào các bạn', 1.6]
+    : action === 'march' ? [action, 1.6]
+      : action === 'idle' ? [action, 1.6] : [action];
+  const rig = built.rig;
+  const tl = sequence(rig, [step], { gap: 0, sampleRate: 60, breathe: false });
+  const native = tl.data.steps[0] || {};
+  const duration = Math.max(0.05, native.duration || tl.duration());
+  const times = [0, duration * 0.25, duration * 0.5, duration * 0.75, duration];
+  const samples = times.map((time) => { tl.pause(time); return snapshot(rig); });
+  const allKeys = Object.keys(samples[0]).filter((key) => typeof samples[0][key] === 'number');
+  const startMid = changed(differences(samples[0], samples[2], allKeys));
+  const midEnd = changed(differences(samples[2], samples[4], allKeys));
+  const mouthSeries = times.map((time) => { tl.pause(time); return clean(rig.s.mieng || 0); });
+  const mouthRange = clean(Math.max(...mouthSeries) - Math.min(...mouthSeries));
+  const report = {
+    action, duration: clean(duration), source: 'native GSAP timeline from sequence()',
+    steps: tl.data.steps.map((s) => ({ name: s.name, start: s.start, duration: s.duration })),
+    times: times.map(clean), samples,
+    changedStartToMiddle: startMid, changedMiddleToEnd: midEnd,
+    mouthSeries, mouthRange,
+    status: finiteSamples(samples) && (startMid.length || midEnd.length || action === 'idle') ? 'PASS' : 'FAIL',
+  };
+  if (action === 'speak') report.status = mouthRange > 0.02 ? 'PASS' : 'FAIL';
+  if (action === 'sitDown' || action === 'standUp') {
+    report.stanceTransition = { startToMiddle: startMid.length, middleToEnd: midEnd.length };
+    if (!startMid.length || !midEnd.length) report.status = 'FAIL';
+  }
+  tl.kill();
+  return report;
+}
+
+async function probeExpression(built, expression) {
+  const rig = built.rig;
+  const baseline = snapshot(rig);
+  if (expression === 'neutral') {
+    const after = snapshot(rig);
+    return { expression, duration: 0, baseline, samples: [baseline, after],
+      status: finiteSamples([baseline, after]) ? 'PASS' : 'FAIL',
+      note: 'neutral is the verified rest state; no expressive channel is animated' };
+  }
+  const tl = rig.express(expression, 0.8);
+  tl.pause(0);
+  const duration = Math.max(0.05, tl.duration());
+  const times = [0, duration * 0.25, duration * 0.5, duration];
+  const samples = times.map((time) => { tl.pause(time); return snapshot(rig); });
+  const numeric = Object.keys(baseline).filter((key) => typeof baseline[key] === 'number');
+  const change = changed(differences(baseline, samples[2], numeric));
+  const result = { expression, duration: clean(duration), times: times.map(clean), samples,
+    changedChannels: change,
+    status: finiteSamples(samples) && change.length ? 'PASS' : 'FAIL',
+    note: 'native express() channel measurement; visual approval remains pending' };
+  tl.kill();
+  return result;
+}
+
 (async () => {
-  const q = new URLSearchParams(location.search);
-  const action = q.get('action') || 'idle';
-  const expression = q.get('expression') || '';
-  let state = { action, expression, error: '' }, built = null;
+  let state = { mode, error: '', runtimeContract: null };
   try {
-    const config = q.get('config') === '0' ? null : await fetch('../configs/qa_anthro_capybara.json').then(r => r.json());
-    built = createAnthropomorphic(document.getElementById('host'), { id: 'qa_anthro_capybara', profile: 'capybara', config });
-    seed('m58-qa');
-    assertAnthropomorphicAction('capybara', action);
-    // `speak` is the only verified action whose native signature takes spoken text first.
-    const step = action === 'speak' ? [action, 'Xin chào các bạn', 1.6] : [action, 1.6];
-    const tl = sequence(built.rig, [step], { gap: 0, breathe: false });
-    tl.play(0);
-    if (expression) built.rig.express(expression, 1.6);
-    const rig = built.rig;
-    const ids = ['khuon','matL','matR','mui','mieng','taiL','taiR','batL','batR','hongL','hongR','ao'];
-    state = { action, expression, error: '', characterType: built.characterType, rigFamily: built.rigFamily,
-      geometryProfile: built.geometryProfile, frame: rig.svg.getAttribute('viewBox'),
-      ids: Object.fromEntries(ids.map(k => [k, !!rig.svg.querySelector(`[id$="-${k}"]`)])),
-      mouthOpen: rig.s.mieng, sample: { x: rig.s.x, y: rig.s.y }, actions: rig.actions.length };
-  } catch (e) { state.error = (e.message || String(e)) + ' :: ' + (e.stack || '').split('\n').slice(0, 4).join(' | '); }
+    const config = await configFor(id);
+    const built = createAnthropomorphic(document.getElementById('host'), { id, profile, config });
+    seed('m581-qa');
+    state.characterType = built.characterType;
+    state.rigFamily = built.rigFamily;
+    state.geometryProfile = built.geometryProfile;
+    state.runtimeContract = built.runtimeContract;
+    state.frame = built.rig.svg.getAttribute('viewBox');
+    state.geometryIds = Object.fromEntries(IDS.map((key) => [key, !!built.rig.svg.querySelector(`[id$="-${key}"]`)]));
+    if (mode === 'one') {
+      const action = q.get('action') || 'idle';
+      state.action = await probeAction(built, action);
+      const expression = q.get('expression');
+      if (expression) state.expression = await probeExpression(built, expression);
+    } else {
+      state.actions = [];
+      for (const action of ACTIONS) state.actions.push(await probeAction(built, action));
+      state.expressions = [];
+      for (const expression of EXPRESSIONS) state.expressions.push(await probeExpression(built, expression));
+    }
+    state.status = 'PASS';
+  } catch (e) {
+    state.error = (e.message || String(e)) + ' :: ' + (e.stack || '').split('\n').slice(0, 3).join(' | ');
+    state.status = 'ERROR';
+  }
   document.getElementById('probe').textContent = JSON.stringify(state);
-  document.title = state.error ? 'ERROR' : 'DONE';
+  document.title = state.status === 'PASS' ? 'DONE' : 'ERROR';
 })();
 </script></body></html>

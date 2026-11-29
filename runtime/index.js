@@ -25,6 +25,7 @@ import { COLOR_KEYS, PERSON_STATE_KEYS, PET_STATE_KEYS, HAND_SHAPES, CONFIG_GROU
 import { createSet, OVERVIEW, CAMERA_LIMITS } from './set3d.js';
 import { COMBOS, isCombo, expandCombo, combo } from './combos.js';
 import CUSTOM_CHARACTERS from '../characters/index.js';
+import V2_ANTHRO_RECORDS from '../characters/v2-anthro-records.js';
 
 export const VERSION = '0.81.0';
 /** Tên biến toàn cục của bản dựng IIFE. */
@@ -304,7 +305,13 @@ export function createAnthropomorphic(host, { id, profile = 'capybara', config, 
   const template = anthroTemplate(profile);                  // rejects unknown profiles
   if (!/^[a-z][a-z0-9_]{0,63}$/.test(id || '')) throw new Error('[anthro] id must be a lowercase stable ID');
   const definition = anthroDefinition(profile, kit.outfits[outfit] || kit.outfits.tee, definitionToInternal);
-  RigSVG.dangKy(id, definition);
+  // Builder preview mounts the same temporary ID repeatedly.  Register once; per-record
+  // colours/proportions live in the config snapshot, never in a new drawing function.
+  const existing = RigSVG.NHAN_VAT[id];
+  if (existing && existing.anthropomorphicProfile && existing.anthropomorphicProfile !== profile) {
+    throw new Error(`[anthro] id "${id}" is already registered as ${existing.anthropomorphicProfile}`);
+  }
+  if (!existing) RigSVG.dangKy(id, definition);
   const built = createCharacter(host, { id, config: config === undefined ? bakedConfigs[id] || null : config, items, itemsHidden, wear });
   built.characterType = 'anthropomorphic';
   built.rigFamily = 'humanoid_compatible';
@@ -940,19 +947,24 @@ export function conversation(turnList, { gap = 0.25, waiting = true, stepGap = 0
   // Cảnh mở đầu bằng LỜI NÓI thì chừa một nhịp: không thì nhân vật nói ngay từ khung hình đầu tiên, và
   // máy quay vẫn đang đẩy vào khi câu đã bắt đầu.
   const opening = (entry) => { const turn = entry && entry.turn ? entry.turn : entry; return turn && Array.isArray(turn.together) ? turn.together.map(opening).flat() : [Array.isArray(turn) ? turn[1] : null]; };
-  const speaksFirst = opening(turnList[0]).some((step) => SPEECH_STEPS.includes(Array.isArray(step) ? step[0] : step));
-  let clock = speaksFirst ? leadIn : 0;
+  const firstEntry = turnList[0];
+  const firstAbsoluteAt = !!firstEntry && typeof firstEntry.at === 'number';
+  const speaksFirst = !firstAbsoluteAt && opening(firstEntry).some((step) => SPEECH_STEPS.includes(Array.isArray(step) ? step[0] : step));
+  // M5.8.1: explicit `at` turns are scene-relative absolute starts.  The master
+  // clock still grows to the real end, but it no longer pushes later turns.
+  let clock = firstAbsoluteAt ? 0 : (speaksFirst ? leadIn : 0);
   let lastLine = null;                                     // câu nói kết thúc lượt trước: { rig, start }
   turnList.forEach((entry, index) => {
     // Một mục: [rig, ...bước] · { together: [[rig, …], …] } · { turn: [rig, …], shot } (ghi đè máy quay cho lượt ấy)
     const override = entry && !Array.isArray(entry) && 'shot' in entry ? entry.shot : undefined;
+    const absoluteAt = entry && !Array.isArray(entry) && typeof entry.at === 'number' ? Math.max(0, entry.at) : null;
     if (entry && !Array.isArray(entry) && Array.isArray(entry.turn)) entry = entry.turn;
     const parallel = entry && !Array.isArray(entry) && Array.isArray(entry.together) ? entry.together : [entry];
     // Lượt KHÔNG LỜI mở đầu bằng `enter` (con vật chạy vào, ai đó bước vào rồi mới làm gì đó), ngay sau câu nói của
     // người khác: cho bắt đầu sớm tới 1,2 s — nhân vật xuất hiện khi người kia đang nói nốt câu. Chờ dứt lời rồi mới
     // cho vào thì cả quãng đi vào là một khoảng lặng (đo được: hơn sáu giây khi con mèo chạy vào rồi kêu).
-    let begin = clock;
-    if (overlap && lastLine && parallel.length === 1) {
+    let begin = absoluteAt !== null ? absoluteAt : clock;
+    if (overlap && absoluteAt === null && lastLine && parallel.length === 1) {
       const only = parallel[0] && !Array.isArray(parallel[0]) && Array.isArray(parallel[0].turn) ? parallel[0].turn : parallel[0];
       const names = Array.isArray(only) ? only.slice(1).map((step) => (Array.isArray(step) ? step[0] : step)) : [];
       if (names[0] === 'enter' && !names.some((name) => SPEECH_STEPS.includes(name)) && only[0] !== lastLine.rig) begin = Math.max(lastLine.start + 0.5, clock - 1.2);
@@ -960,7 +972,7 @@ export function conversation(turnList, { gap = 0.25, waiting = true, stepGap = 0
     // ĐỢT 38 C — HAI NGƯỜI CÙNG DIỄN (đập tay, ôm, vỗ vai, thì thầm, đưa túi): mọi người trong `together` bắt đầu ĐÚNG CÙNG LÚC. Người vừa
     // nói xong lượt trước còn đang "về chỗ" (lượt sau được gối lên quãng ấy) thì cả nhóm chờ người ấy — không thì hai bàn tay lệch nhịp.
     const synced = (turn) => { const steps = turn && !Array.isArray(turn) && Array.isArray(turn.turn) ? turn.turn : turn; return Array.isArray(steps) && steps.slice(1).some((step) => Array.isArray(step) && PAIR_SYNC.includes(step[0])); };
-    if (parallel.length > 1 && parallel.some(synced)) {
+    if (absoluteAt === null && parallel.length > 1 && parallel.some(synced)) {
       for (const turn of parallel) {
         const rig = (turn && !Array.isArray(turn) && Array.isArray(turn.turn) ? turn.turn : turn)[0], known = rig && cast.get(rig);
         if (known && known.used) begin = Math.max(begin, known.end + stepGap);
@@ -986,7 +998,7 @@ export function conversation(turnList, { gap = 0.25, waiting = true, stepGap = 0
       // Cùng một nhân vật nói hai lượt liền nhau: lượt sau bắt đầu ngay khi lượt trước của CHÍNH NÓ xong hẳn
       // (đồng hồ chung đã chạy sớm hơn một chút vì lượt kế được phép gối lên quãng "về chỗ" — xem bên dưới).
       if (wait < 0) wait = 0;
-      if (waiting && wait > 0.8 && typeof rig.idle === 'function') {
+      if (waiting && absoluteAt === null && wait > 0.8 && typeof rig.idle === 'function') {
         mine.steps.push(['idle', +(wait - 0.3).toFixed(3)]);
         mine.end = measure(rig, mine.steps).duration; mine.used = true;
         wait = begin - mine.end - stepGap;
@@ -1100,6 +1112,14 @@ dangKyDau(RigSVG, 'vet');
 export const ANTHRO_BUILTIN_IDS = Object.fromEntries(Object.keys(ANTHRO_PROFILES).map((profile) => [profile, `qa_anthro_${profile}`]));
 for (const [profile, id] of Object.entries(ANTHRO_BUILTIN_IDS)) {
   RigSVG.dangKy(id, anthroDefinition(profile, kit.outfits.tee, definitionToInternal));
+}
+// M5.8.1: every Builder-authored anthropomorphic record becomes a real RigSVG
+// definition through the SAME generic adapter.  No per-character source edit.
+for (const record of V2_ANTHRO_RECORDS) {
+  if (!/^[a-z][a-z0-9_]{0,63}$/.test(record.id || '')) throw new Error(`[anthro] invalid custom id ${record.id}`);
+  if (RigSVG.NHAN_VAT[record.id]) continue;                  // built-in QA IDs are already registered
+  const profile = record.geometryProfile || record.profile || 'capybara';
+  RigSVG.dangKy(record.id, anthroDefinition(profile, kit.outfits[record.outfit] || kit.outfits.tee, definitionToInternal));
 }
 for (const character of CUSTOM_CHARACTERS) registerCharacter(character);
 

@@ -1,0 +1,71 @@
+{
+  "status": "REJECTED_BY_M5_8_1_VALIDATOR",
+  "reference": "docs/qa/m5-8-20261129_1923/m5-8-director-plan.json",
+  "verdict": {
+    "ok": false,
+    "errors": [
+      "scenes[0].actions[0]: impossible duration 1.20s — native median is 2.25s; use the measured native contract or move the action",
+      "scenes[0].actions[2]: impossible duration 1.20s — native median is 2.75s; use the measured native contract or move the action",
+      "scenes[0].actions[3]: impossible duration 1.20s — native median is 2.70s; use the measured native contract or move the action",
+      "scenes[0].actions[4]: impossible duration 1.20s — native median is 2.70s; use the measured native contract or move the action"
+    ],
+    "warnings": [
+      "scenes[0].actions[0]: 'wave' is catalog-only, not production-ready",
+      "scenes[0].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 1.20s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[0].actions[1]: 'march' is catalog-only, not production-ready",
+      "scenes[0].actions[2]: 'speak' is catalog-only, not production-ready",
+      "scenes[0].actions[2]: M5.1 runtime measured 2.75–2.75s (8 browser runs, median 2.75s); planned 1.20s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[0].actions[3]: visual quality of 'sitDown' is PARTIAL",
+      "scenes[0].actions[3]: M5.1 runtime measured 0.55–2.70s (8 browser runs, median 2.70s); planned 1.20s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[0].actions[4]: visual quality of 'standUp' is PARTIAL",
+      "scenes[0].actions[4]: M5.1 runtime measured 0.55–2.70s (8 browser runs, median 2.70s); planned 1.20s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+    ],
+    "info": {
+      "scenes": 1,
+      "segments": 6,
+      "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600"
+    }
+  },
+  "rootCause": {
+    "summary": "The M5.8 compiler emitted sequential turns and then tried to repair drift with nonnegative waits. Native action durations longer than the 1.20s plan advanced the shared cursor, so later captions and actions were pushed late. retime_scene() could only add waits and therefore could not move events earlier.",
+    "evidence": {
+      "compositionSeconds": 22.9,
+      "sceneSeconds": 12.55,
+      "actionTiming": {
+        "wave": [
+          0.2,
+          0.25,
+          2.25
+        ],
+        "march": [
+          2.0,
+          6.61,
+          2.68
+        ],
+        "speak": [
+          4.2,
+          9.29,
+          2.55
+        ],
+        "sitDown": [
+          6.5,
+          14.65,
+          0.55
+        ],
+        "standUp": [
+          9.2,
+          16.82,
+          0.55
+        ]
+      },
+      "dialogueDriftSeconds": {
+        "line_2": 2.545,
+        "line_3": 6.623,
+        "line_4": 6.32,
+        "line_6": 7.749
+      },
+      "syncStatusFromM5_8": "PARTIAL"
+    },
+    "verdictSource": "compiler/script sequencing, not geometry runtime"
+  }
+}

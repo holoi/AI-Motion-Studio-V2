@@ -1,0 +1,275 @@
+{
+  "projectId": "m5_pm581_stabilize",
+  "scene": {
+    "id": "s1",
+    "start": 0,
+    "end": 12.55,
+    "background": "living-room",
+    "characters": [
+      {
+        "instance": "nhan_vat_a",
+        "assetId": "u_anthro_m581_a",
+        "snapshotRef": "live",
+        "x": 620,
+        "height": 720
+      },
+      {
+        "instance": "nhan_vat_b",
+        "assetId": "u_anthro_m581_b",
+        "snapshotRef": "live",
+        "x": 1240,
+        "height": 720
+      }
+    ],
+    "dialogueSegments": [
+      {
+        "segmentId": "line_1",
+        "character": "narrator",
+        "talking": false
+      },
+      {
+        "segmentId": "line_2",
+        "character": "nhan_vat_a",
+        "talking": true
+      },
+      {
+        "segmentId": "line_3",
+        "character": "nhan_vat_b",
+        "talking": true
+      },
+      {
+        "segmentId": "line_4",
+        "character": "nhan_vat_a",
+        "talking": true
+      },
+      {
+        "segmentId": "line_5",
+        "character": "narrator",
+        "talking": false
+      },
+      {
+        "segmentId": "line_6",
+        "character": "nhan_vat_b",
+        "talking": true
+      }
+    ],
+    "actions": [
+      {
+        "id": "m581_wave",
+        "at": 0.0,
+        "character": "nhan_vat_b",
+        "action": "wave",
+        "duration": 2.25
+      },
+      {
+        "id": "m581_march",
+        "at": 6.7,
+        "character": "nhan_vat_b",
+        "action": "march",
+        "duration": 2.68
+      },
+      {
+        "id": "m581_speak",
+        "at": 9.05,
+        "character": "nhan_vat_a",
+        "action": "speak",
+        "duration": 2.75
+      }
+    ],
+    "expressions": [
+      {
+        "at": 2.6,
+        "character": "nhan_vat_b",
+        "expression": "happy"
+      }
+    ],
+    "cameraTracks": [
+      {
+        "at": 0,
+        "shot": "wide"
+      }
+    ],
+    "transitions": [
+      {
+        "at": 0,
+        "type": "cut"
+      }
+    ]
+  },
+  "fingerprint": "7259a03193a29b6217222f0bcc0ea215c12705b598b0f9966a9773b412b310d3",
+  "compileVersion": "m4-compile/5",
+  "waits": {},
+  "history": [
+    {
+      "attempt": 1,
+      "duration": 13.2,
+      "lines": [
+        {
+          "start": 1.575,
+          "end": 4.065,
+          "text": "Ủa, nay đi đâu sớm vậy?"
+        },
+        {
+          "start": 4.667,
+          "end": 6.0969999999999995,
+          "text": "Đi làm chứ đi đâu!"
+        },
+        {
+          "start": 6.4,
+          "end": 8.33,
+          "text": "Tưởng nay là Chủ nhật chứ!"
+        },
+        {
+          "start": 11.081,
+          "end": 12.350999999999999,
+          "text": "Thế thì đi thôi."
+        },
+        {
+          "start": 0,
+          "end": 1.375,
+          "text": "Một buổi sáng nọ."
+        },
+        {
+          "start": 9.132,
+          "end": 10.681,
+          "text": "Hai người cùng cười."
+        }
+      ],
+      "adjusted": [],
+      "scheduling": "scene-relative absolute turns; no wait adjustment"
+    }
+  ],
+  "slots": [
+    [
+      "event",
+      "voiceover:line_1"
+    ],
+    [
+      "event",
+      "action:m581_wave"
+    ],
+    [
+      "event",
+      "speech:line_2"
+    ],
+    [
+      "event",
+      "expression:2.6"
+    ],
+    [
+      "event",
+      "speech:line_3"
+    ],
+    [
+      "event",
+      "speech:line_4"
+    ],
+    [
+      "event",
+      "action:m581_march"
+    ],
+    [
+      "event",
+      "action:m581_speak"
+    ],
+    [
+      "event",
+      "voiceover:line_5"
+    ],
+    [
+      "event",
+      "speech:line_6"
+    ]
+  ],
+  "actionTargets": [
+    {
+      "id": "m581_wave",
+      "action": "wave",
+      "character": "nhan_vat_b",
+      "relativeAt": 0.0,
+      "absoluteAt": 0.0,
+      "plannedDuration": 2.25,
+      "steps": [
+        "wave"
+      ]
+    },
+    {
+      "id": "m581_march",
+      "action": "march",
+      "character": "nhan_vat_b",
+      "relativeAt": 6.7,
+      "absoluteAt": 6.7,
+      "plannedDuration": 2.68,
+      "steps": [
+        "march"
+      ]
+    },
+    {
+      "id": "m581_speak",
+      "action": "speak",
+      "character": "nhan_vat_a",
+      "relativeAt": 9.05,
+      "absoluteAt": 9.05,
+      "plannedDuration": 2.75,
+      "steps": [
+        "speak"
+      ]
+    }
+  ],
+  "actionTiming": [
+    {
+      "id": "m581_wave",
+      "character": "nhan_vat_b",
+      "action": "wave",
+      "plannedStart": 0.0,
+      "actualStart": 0.0,
+      "plannedEnd": 2.25,
+      "actualEnd": 2.25,
+      "plannedDuration": 2.25,
+      "actualDuration": 2.25,
+      "durationSource": "plan",
+      "deltaSeconds": 0.0,
+      "deltaFrames": 0.0,
+      "status": "PASS",
+      "reasons": [],
+      "compiledStep": "wave"
+    },
+    {
+      "id": "m581_march",
+      "character": "nhan_vat_b",
+      "action": "march",
+      "plannedStart": 6.7,
+      "actualStart": 6.7,
+      "plannedEnd": 9.38,
+      "actualEnd": 9.38,
+      "plannedDuration": 2.68,
+      "actualDuration": 2.68,
+      "durationSource": "plan",
+      "deltaSeconds": 0.0,
+      "deltaFrames": 0.0,
+      "status": "PASS",
+      "reasons": [],
+      "compiledStep": "march"
+    },
+    {
+      "id": "m581_speak",
+      "character": "nhan_vat_a",
+      "action": "speak",
+      "plannedStart": 9.05,
+      "actualStart": 9.05,
+      "plannedEnd": 11.8,
+      "actualEnd": 11.6,
+      "plannedDuration": 2.75,
+      "actualDuration": 2.55,
+      "durationSource": "plan",
+      "deltaSeconds": 0.0,
+      "deltaFrames": 0.0,
+      "status": "PASS",
+      "reasons": [],
+      "compiledStep": "speak"
+    }
+  ],
+  "sceneJsonSha256": "fcd858b84d72ed13f7ac178e0044ef6acd1b402441280f256c4aad084093c174",
+  "compositionSha256": "6e1af8c414faf925ff05393148692425e4c0f540f8cd11386c0733d2da4be83f",
+  "compiledAt": "2026-11-29T14:02:23+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "scene": "m4_m5_pm581_stabilize_s1",
+  "output": "v2/scenes/m4_m5_pm581_stabilize_s1",
+  "duration": 13.2,
+  "timelineDuration": 13.2,
+  "durationSource": "timings.json / composition data-duration",
+  "rawTimelineDuration": null,
+  "captionLayout": {
+    "enabled": true,
+    "leftPercent": 50,
+    "widthPercent": 72,
+    "topPercent": null,
+    "bottomPercent": 5,
+    "fontSize": 44,
+    "color": "#f5f8fa",
+    "outline": true,
+    "background": true,
+    "align": "center",
+    "maxChars": 42,
+    "maxLines": 2,
+    "padding": 10,
+    "cameraFill": 0.66,
+    "cameraCenterY": 0.45,
+    "safeMargins": {
+      "top": 60,
+      "right": 80,
+      "bottom": 48,
+      "left": 80
+    },
+    "orientation": "landscape"
+  },
+  "problems": [],
+  "warnings": [],
+  "storyWarnings": [],
+  "snapshots": [],
+  "info": {
+    "customAnimals": {},
+    "orientation": "landscape",
+    "aspectRatio": "16:9",
+    "backgroundImage": "../data/backgrounds/living-room.svg",
+    "characters": 2,
+    "turns": 8,
+    "problems": 0
+  },
+  "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_pm581_stabilize_s1\\index.html\n  2 characters · 8 script entries · 4 voice lines · 2 voice-over cues · 13.2 s\n  m4_m5_pm581_stabilize_line_2.mp3: nhan_vat_a at 1.57 s (2.49 s)\n  m4_m5_pm581_stabilize_line_3.mp3: nhan_vat_b at 4.67 s (1.43 s)\n  m4_m5_pm581_stabilize_line_4.mp3: nhan_vat_a at 6.40 s (1.93 s)\n  m4_m5_pm581_stabilize_line_6.mp3: nhan_vat_b at 11.08 s (1.27 s)\n  voice-over line_1: at 0.00 s (1.38 s)\n  voice-over line_5: at 9.13 s (1.55 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_pm581_stabilize_s1\\index.html      # timings, warnings and a contact sheet\n",
+  "indexSha256": "3e94eeadfe230f59dfd81783d7c94f03ea861af60f3649d31447efefc135d5eb"
+}

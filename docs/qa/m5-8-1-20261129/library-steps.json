@@ -1,0 +1,5 @@
+[
+  {
+    "eval": "(async () => { const f = document.getElementById('typeFilter'); f.value = 'anthropomorphic'; f.dispatchEvent(new Event('change', { bubbles: true })); await new Promise((r) => setTimeout(r, 200)); const cards = [...document.querySelectorAll('.char-card')]; return { total: cards.length, count: document.getElementById('count').textContent, ids: [...document.querySelectorAll('.char-card .mono')].map((x) => x.textContent.trim()), labels: cards.map((c) => c.textContent.replace(/\\s+/g, ' ').trim()).slice(0, 8) }; })()"
+  }
+]

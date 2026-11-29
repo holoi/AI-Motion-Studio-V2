@@ -1,0 +1,159 @@
+{
+ "duration": 13.2,
+ "lines": [
+  {
+   "start": 1.575,
+   "end": 4.065,
+   "text": "Ủa, nay đi đâu sớm vậy?"
+  },
+  {
+   "start": 4.667,
+   "end": 6.0969999999999995,
+   "text": "Đi làm chứ đi đâu!"
+  },
+  {
+   "start": 6.4,
+   "end": 8.33,
+   "text": "Tưởng nay là Chủ nhật chứ!"
+  },
+  {
+   "start": 11.081,
+   "end": 12.350999999999999,
+   "text": "Thế thì đi thôi."
+  },
+  {
+   "id": "line_1",
+   "start": 0,
+   "end": 1.375,
+   "text": "Một buổi sáng nọ.",
+   "character": ""
+  },
+  {
+   "id": "line_5",
+   "start": 9.132,
+   "end": 10.681,
+   "text": "Hai người cùng cười.",
+   "character": ""
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "line_1",
+   "start": 0,
+   "end": 1.375,
+   "text": "Một buổi sáng nọ.",
+   "character": ""
+  },
+  {
+   "id": "line_5",
+   "start": 9.132,
+   "end": 10.681,
+   "text": "Hai người cùng cười.",
+   "character": ""
+  }
+ ],
+ "captionLines": [
+  {
+   "start": 0,
+   "end": 1.375,
+   "text": "Một buổi sáng nọ.",
+   "character": ""
+  },
+  {
+   "start": 1.575,
+   "end": 4.065,
+   "text": "Ủa, nay đi đâu sớm vậy?",
+   "character": "u_anthro_m581_a"
+  },
+  {
+   "start": 4.667,
+   "end": 6.0969999999999995,
+   "text": "Đi làm chứ đi đâu!",
+   "character": "u_anthro_m581_b"
+  },
+  {
+   "start": 6.4,
+   "end": 8.531999999999998,
+   "text": "Tưởng nay là Chủ nhật chứ!",
+   "character": "u_anthro_m581_a"
+  },
+  {
+   "start": 9.132,
+   "end": 10.681,
+   "text": "Hai người cùng cười.",
+   "character": ""
+  },
+  {
+   "start": 11.081,
+   "end": 14.081,
+   "text": "Thế thì đi thôi.",
+   "character": "u_anthro_m581_b"
+  }
+ ],
+ "actionSteps": [
+  {
+   "who": "nhan_vat_b",
+   "name": "wave",
+   "start": 0,
+   "end": 2.25,
+   "duration": 2.25,
+   "speech": 0
+  },
+  {
+   "who": "nhan_vat_a",
+   "name": "speakCues",
+   "start": 1.575,
+   "end": 4.615,
+   "duration": 3.04,
+   "speech": 2.49
+  },
+  {
+   "who": "nhan_vat_b",
+   "name": "express",
+   "start": 2.6,
+   "end": 4.220000000000001,
+   "duration": 1.62,
+   "speech": 0
+  },
+  {
+   "who": "nhan_vat_b",
+   "name": "speakCues",
+   "start": 4.667,
+   "end": 6.647,
+   "duration": 1.98,
+   "speech": 1.43
+  },
+  {
+   "who": "nhan_vat_a",
+   "name": "speakCues",
+   "start": 6.4,
+   "end": 8.88,
+   "duration": 2.48,
+   "speech": 1.93
+  },
+  {
+   "who": "nhan_vat_b",
+   "name": "march",
+   "start": 6.7,
+   "end": 9.38,
+   "duration": 2.68,
+   "speech": 0
+  },
+  {
+   "who": "nhan_vat_a",
+   "name": "speak",
+   "start": 9.05,
+   "end": 11.600000000000001,
+   "duration": 2.55,
+   "speech": 1.9999999999999998
+  },
+  {
+   "who": "nhan_vat_b",
+   "name": "speakCues",
+   "start": 11.081,
+   "end": 12.901,
+   "duration": 1.82,
+   "speech": 1.27
+  }
+ ]
+}

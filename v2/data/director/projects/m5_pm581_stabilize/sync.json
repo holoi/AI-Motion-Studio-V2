@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "frameSeconds": 0.03333333333333333,
+  "rounding": " timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ",
+  "segments": [
+    {
+      "segmentId": "line_1",
+      "text": "Một buổi sáng nọ.",
+      "scene": "s1",
+      "sourceStart": 0.0,
+      "sourceEnd": 1.375,
+      "compiledStart": 0.0,
+      "compiledEnd": 1.375,
+      "deltaStart": 0.0,
+      "deltaEnd": 0.0,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 0,
+      "compiledFrameStart": 0,
+      "pass": true
+    },
+    {
+      "segmentId": "line_2",
+      "text": "Ủa, nay đi đâu sớm vậy?",
+      "scene": "s1",
+      "sourceStart": 1.575,
+      "sourceEnd": 4.067,
+      "compiledStart": 1.575,
+      "compiledEnd": 4.065,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.002,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 47,
+      "compiledFrameStart": 47,
+      "pass": true
+    },
+    {
+      "segmentId": "line_3",
+      "text": "Đi làm chứ đi đâu!",
+      "scene": "s1",
+      "sourceStart": 4.667,
+      "sourceEnd": 6.1,
+      "compiledStart": 4.667,
+      "compiledEnd": 6.097,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.003,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 140,
+      "compiledFrameStart": 140,
+      "pass": true
+    },
+    {
+      "segmentId": "line_4",
+      "text": "Tưởng nay là Chủ nhật chứ!",
+      "scene": "s1",
+      "sourceStart": 6.4,
+      "sourceEnd": 8.332,
+      "compiledStart": 6.4,
+      "compiledEnd": 8.33,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.002,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 192,
+      "compiledFrameStart": 192,
+      "pass": true
+    },
+    {
+      "segmentId": "line_5",
+      "text": "Hai người cùng cười.",
+      "scene": "s1",
+      "sourceStart": 9.132,
+      "sourceEnd": 10.681,
+      "compiledStart": 9.132,
+      "compiledEnd": 10.681,
+      "deltaStart": 0.0,
+      "deltaEnd": 0.0,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 274,
+      "compiledFrameStart": 274,
+      "pass": true
+    },
+    {
+      "segmentId": "line_6",
+      "text": "Thế thì đi thôi.",
+      "scene": "s1",
+      "sourceStart": 11.081,
+      "sourceEnd": 12.352,
+      "compiledStart": 11.081,
+      "compiledEnd": 12.351,
+      "deltaStart": 0.0,
+      "deltaEnd": -0.001,
+      "framesStart": 0,
+      "framesEnd": 0,
+      "sourceFrameStart": 332,
+      "compiledFrameStart": 332,
+      "pass": true
+    }
+  ],
+  "problems": [],
+  "audio": {
+    "duration": 12.55,
+    "format": "mp3",
+    "revision": "4d7d2b5be4888a0b95684e152b69d6c552fb538c2836767a8c68533cb7b2467b",
+    "mergeFingerprint": "9012a5b68a14fcb0eae775cd2c73f1638439d6b448a309ddea63d740f8b7b48b",
+    "codec": "mp3",
+    "size": 504728,
+    "sha256": "9e900da7680a91b87130375ef215488a4800c73e695a4a22f5a21469d7bad4d9",
+    "integrity": "copied from unified project"
+  },
+  "gaps": [
+    {
+      "after": "line_1",
+      "declared": 0.2,
+      "compiled": 0.2
+    },
+    {
+      "after": "line_2",
+      "declared": 0.6,
+      "compiled": 0.602
+    },
+    {
+      "after": "line_3",
+      "declared": 0.3,
+      "compiled": 0.303
+    },
+    {
+      "after": "line_4",
+      "declared": 0.8,
+      "compiled": 0.802
+    },
+    {
+      "after": "line_5",
+      "declared": 0.4,
+      "compiled": 0.4
+    }
+  ]
+}

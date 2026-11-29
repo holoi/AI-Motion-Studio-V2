@@ -1,6 +1,6 @@
 // shared.js — V2 Shell dùng chung cho Library / Builder / Catalog.
 // Mọi nhân vật đều dựng bằng runtime gốc; trang này không vẽ SVG và không định nghĩa action.
-import { createCharacter, createPet, applyConfig, registerCharacter, sequence, list } from '../runtime/index.js';
+import { createCharacter, createPet, applyConfig, registerCharacter, sequence, list, createAnthropomorphic } from '../runtime/index.js';
 import { registerV2 } from '../characters/v2-adapter.js';
 import { khungMat } from '../studio/params.js';
 
@@ -368,6 +368,21 @@ export async function mount(host, record, { config = undefined, view = FULL_VIEW
   rig.svg.setAttribute('viewBox', view);
   host._rig = rig;
   return rig;
+}
+
+/** Dựng một động vật nhân hóa qua factory chung; mọi record hợp lệ đều resolve được. */
+export async function mountAnthropomorphicRecord(host, record, { config = undefined, view = FULL_VIEW } = {}) {
+  if (!record || record.type !== 'anthropomorphic') throw new Error('mountAnthropomorphicRecord: not an anthropomorphic record');
+  host.innerHTML = '';
+  const built = createAnthropomorphic(host, {
+    id: record.id, profile: record.geometryProfile || record.profile || 'capybara',
+    config: config === undefined ? record.config : config,
+    outfit: record.outfit || 'tee', wear: record.wear || [],
+  });
+  built.rig.render();
+  built.rig.svg.setAttribute('viewBox', view);
+  host._rig = built.rig;
+  return built.rig;
 }
 
 /** Dựng một thú bằng createPet(); config là snapshot runtime thật, không phải CSS scale/SVG mới. */

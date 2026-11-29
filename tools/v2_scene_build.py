@@ -83,6 +83,15 @@ def known_ids():
             record = read_json(os.path.join(DATA, file), {}) or {}
             if record.get('id') and isinstance(record.get('config'), dict):
                 people.add(record['id'])
+    # M5.8.1: Builder-authored anthropomorphic records resolve through the same
+    # generic factory; the Scene compiler must accept them as person-rig assets.
+    chars_dir = os.path.join(DATA, 'characters')
+    for file in os.listdir(chars_dir) if os.path.isdir(chars_dir) else []:
+        if not file.endswith('.json'):
+            continue
+        record = read_json(os.path.join(chars_dir, file), {}) or {}
+        if record.get('id') and record.get('type') == 'anthropomorphic':
+            people.add(record['id'])
     presets_dir = os.path.join(DATA, 'presets')
     if os.path.isdir(presets_dir):
         for file in os.listdir(presets_dir):
@@ -523,7 +532,7 @@ def build(scene_file, out_dir, snapshots=None, ui=None, force=True):
     with open(index_html, 'w', encoding='utf-8', newline='\n') as f:
         f.write(html)
     timings = read_json(os.path.join(out_dir, 'timings.json'), {}) or {}
-    raw_duration = re.search(r'(?:window\.)?__sceneTimings\s*=\s*\{\s*duration:\s*([0-9.]+)', html)
+    raw_duration = re.search(r'(?:window\.)?__sceneTimings\s*=\s*\{\s*duration:\s*[0-9.]+,\s*rawTimelineDuration:\s*([0-9.]+)', html)
     technical, story = story_warnings(scene, (ui or {}).get('storyRules'))
     try:
         output_label = os.path.relpath(out_dir, ROOT).replace('\\', '/')

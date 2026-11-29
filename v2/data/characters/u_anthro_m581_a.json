@@ -1,0 +1,26 @@
+{
+  "id": "u_anthro_m581_a",
+  "name": "Capybara QA A · M5.8.1",
+  "group": "Động vật nhân hóa",
+  "type": "anthropomorphic",
+  "characterType": "anthropomorphic",
+  "rigFamily": "humanoid_compatible",
+  "geometryProfile": "capybara",
+  "version": 1,
+  "configVersion": 1,
+  "outfit": "tee",
+  "source": "M5.8.1 QA-authored Builder record",
+  "reviewStatus": "draft",
+  "config": {
+    "colors": {
+      "skin": "#8a6643", "skinShadow": "#63472e", "hair": "#63472e", "hairHighlight": "#b48c60",
+      "top": "#315f78", "topShadow": "#274c60", "trousers": "#4b4438", "shoes": "#3d352b",
+      "accent": "#c99652", "lips": "#70483c", "iris": "#241a12", "brows": "#63472e",
+      "fur": "#8a6643", "furLight": "#b48c60", "furDark": "#63472e", "nose": "#39291f", "earInner": "#c08e79"
+    },
+    "proportions": { "headSize": 1.28, "torsoScale": 0.92, "legScale": 0.9, "neckDrop": 12 },
+    "arms": { "upperArmLength": 1.02, "forearmLength": 0.82, "armThickness": 0.88, "handSize": 1.05 },
+    "legs": { "thighLength": 1.18, "shinLength": 1.08, "legThickness": 1.12, "legGap": 15, "footSize": 1.08 },
+    "features": { "eyeSize": 1.08, "mouthWidth": 1.7 }
+  }
+}
