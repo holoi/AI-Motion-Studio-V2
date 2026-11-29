@@ -22,7 +22,25 @@ const petExpressions = [...new Set(petTemplates.flatMap((item) => item.expressio
 const petCapabilities = Object.fromEntries(petTemplates.map((item) => [item.id, {
   name: item.name, group: item.group, actions: item.actions, expressions: item.expressions,
   wear: item.wear, colors: item.colors, shapeRanges: item.shapeRanges,
+  configSchema: { colors: Object.keys(item.colors), shape: Object.keys(item.shapeRanges) },
+  extension: item.extension,
 }]));
+const capabilities = VGCharacter.characterCapabilities();
+const speciesForAction = (id) => petActionGroups.filter((group) => (petActionsByGroup[group] || []).includes(id));
+const actionCompatibility = {
+  human: Object.fromEntries(actions.map((id) => [id, {
+    action: id, characterTypes: ['human'], rigFamilies: ['humanoid'], species: [],
+    propRequirements: [], partnerRequirements: [], runtimeVerified: true,
+    visualQualification: 'PENDING_USER',
+  }])),
+  animal: Object.fromEntries(petActionIds.map((id) => [id, {
+    action: id, characterTypes: ['animal'], rigFamilies: ['quadruped'], species: speciesForAction(id),
+    propRequirements: [], partnerRequirements: [], runtimeVerified: true,
+    visualQualification: 'PENDING_USER',
+  }])),
+  anthropomorphic: {},
+  note: 'propRequirements/partnerRequirements are not remeasured in M5.4; empty means "not declared", not "proven absent". Visual qualification is never granted by the catalog.',
+};
 
 const upstream = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'qa', 'runtime-catalog.json'), 'utf8'));
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'action-catalog.json'), 'utf8'));
@@ -64,6 +82,8 @@ const out = {
   petActionsByGroup,
   petExpressions,
   petCapabilities,
+  characterCapabilities: capabilities,
+  actionCompatibility,
   combos,
   expressions: names(live.expressions),
   props: names(live.props),

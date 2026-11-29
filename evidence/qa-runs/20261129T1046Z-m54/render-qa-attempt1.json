@@ -1,0 +1,21 @@
+{
+  "runId": "20261129T1046Z-m54",
+  "generatedAt": "2026-11-29T03:51:37+00:00",
+  "status": "FAIL",
+  "scene": "m5-3-animal-qa",
+  "output": "v2/output/m54_animal_qa.mp4",
+  "checks": [
+    {
+      "name": "sceneSaved",
+      "status": "FAIL",
+      "http": 400,
+      "response": "{\"error\": \"scene must be a JSON object\"}"
+    },
+    {
+      "name": "sceneCompiled",
+      "status": "FAIL",
+      "http": 404,
+      "response": "{\"error\": \"not found\"}"
+    }
+  ]
+}

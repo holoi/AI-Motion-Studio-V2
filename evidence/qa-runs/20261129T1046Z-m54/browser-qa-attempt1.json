@@ -1,0 +1,71 @@
+{
+  "runId": "20261129T1046Z-m54",
+  "generatedAt": "2026-11-29T03:48:29+00:00",
+  "baseUrl": "http://127.0.0.1:8300",
+  "viewport": "1440x900",
+  "offline": true,
+  "assertion": "Technical page readiness, schema-driven Animal Builder controls, no page error or external request; not visual/user acceptance.",
+  "results": [
+    {
+      "name": "human-builder",
+      "url": "/v2/builder.html",
+      "status": "FAIL",
+      "exitCode": 0,
+      "eval": {
+        "title": "ERROR",
+        "overflow": false,
+        "objectText": false,
+        "humanVisible": true,
+        "animalHidden": true,
+        "actions": 6
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshotBytes": 88791,
+      "screenshot": "evidence/qa-runs/20261129T1046Z-m54/browser/human-builder.png"
+    },
+    {
+      "name": "animal-builder",
+      "url": "/v2/builder.html?id=u_animal_m54_qa1",
+      "status": "FAIL",
+      "exitCode": 0,
+      "eval": {
+        "title": "DONE",
+        "overflow": false,
+        "objectText": false,
+        "animalVisible": true,
+        "species": "cat",
+        "colors": 14,
+        "shapes": 7,
+        "actions": 7,
+        "moods": 9,
+        "wearShown": 2
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshotBytes": 136444,
+      "screenshot": "evidence/qa-runs/20261129T1046Z-m54/browser/animal-builder.png"
+    },
+    {
+      "name": "library",
+      "url": "/v2/library.html",
+      "status": "PASS",
+      "exitCode": 0,
+      "eval": {
+        "title": "DONE",
+        "overflow": false,
+        "objectText": false,
+        "cards": 35
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshotBytes": 166400,
+      "screenshot": "evidence/qa-runs/20261129T1046Z-m54/browser/library.png"
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "passed": 1,
+    "failed": 2
+  }
+}

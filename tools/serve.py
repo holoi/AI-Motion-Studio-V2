@@ -84,8 +84,13 @@ HAIRS = {'crop', 'sidePart', 'bob', 'long', 'ponytail', 'bun', 'pigtails', 'curl
 PARTS = {'roundGlasses', 'shortBeard', 'moustache', 'wrinkles', 'apronBib', 'cup', 'clipboard', 'phone', 'syringe',
          'pills', 'leash', 'bag', 'card', 'stampcard', 'cash'}
 FACE_EXTRAS = {'roundGlasses', 'wrinkles', 'apronBib'}
-RECORD_KEYS = {'id', 'name', 'type', 'base', 'baseSpecies', 'configVersion', 'wear', 'group', 'reviewStatus', 'source',
-               'license', 'createdAt', 'updatedAt', 'version', 'thumbnail', 'definition', 'config'}
+# M5.4 — character type is metadata DISTINCT from rig family. Only families that the
+# shipping runtime actually implements may be persisted as supported characters.
+CHARACTER_TYPES = {'human': 'humanoid', 'animal': 'quadruped'}
+UNSUPPORTED_TYPES = {'anthropomorphic': 'REQUIRES_RUNTIME_EXTENSION'}
+RECORD_KEYS = {'id', 'name', 'type', 'characterType', 'rigFamily', 'runtimeRequirements', 'base', 'baseSpecies',
+               'configVersion', 'wear', 'group', 'reviewStatus', 'source', 'license', 'createdAt', 'updatedAt',
+               'version', 'thumbnail', 'definition', 'config'}
 
 
 def atomic_write(path, text):
@@ -220,6 +225,16 @@ def validate_record(record, creating=False):
     kind = record.get('type', 'human')
     if kind not in ('human', 'animal'):
         problems.append('record.type: must be human or animal')
+    ctype = record.get('characterType', kind)
+    if ctype in UNSUPPORTED_TYPES:
+        problems.append(f'record.characterType: {ctype} is {UNSUPPORTED_TYPES[ctype]} — no production rig exists')
+    elif ctype not in CHARACTER_TYPES:
+        problems.append('record.characterType: must be human or animal')
+    elif ctype != kind:
+        problems.append('record.characterType: must agree with record.type')
+    expected_family = CHARACTER_TYPES.get(ctype)
+    if expected_family and record.get('rigFamily') not in (None, expected_family):
+        problems.append(f'record.rigFamily: {ctype} requires {expected_family} in runtime 0.81.0')
     if kind == 'animal':
         if record.get('baseSpecies') not in known_pets():
             problems.append('record.baseSpecies: unknown native pet species')
@@ -1084,6 +1099,9 @@ class H(http.server.SimpleHTTPRequestHandler):
                 return self._tra(409, {'error': 'id already exists'})
             now = __import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(timespec='seconds')
             record.setdefault('type', 'human')
+            record.setdefault('characterType', record['type'])
+            record.setdefault('rigFamily', CHARACTER_TYPES[record['characterType']])
+            record['runtimeRequirements'] = {'runtime': '0.81.0', 'rig': record['rigFamily']}
             if record['type'] == 'animal':
                 record.setdefault('configVersion', 1)
                 record.setdefault('base', record.get('baseSpecies'))

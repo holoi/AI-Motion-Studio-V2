@@ -587,6 +587,8 @@ def context_for(project):
             'snapshots': project.get('snapshots') or {},
             'note': 'Giữ nguyên characterId + snapshot của một nhân vật xuyên các scene. Animal dùng baseSpecies + config snapshot.',
         },
+        'characterCapabilities': data['catalog'].get('characterCapabilities') or {},
+        'actionCompatibility': data['catalog'].get('actionCompatibility') or {},
         'petActions': {
             'groups': data['catalog'].get('petActionGroups') or list((data['catalog'].get('petActionsByGroup') or {}).keys()),
             'ids': pet_action_ids(data),
@@ -664,6 +666,10 @@ def instructions_for(context):
         'Mood của thú chỉ lấy từ `petActions.expressions`; mọi action/cảm xúc đều giữ trạng thái PARTIAL '
         'cho đến khi có nghiệm thu hình ảnh riêng.',
         animal_line,
+        '`characterCapabilities.types` cho biết type nào có factory thật. `anthropomorphic` có '
+        '`supported=false` / `REQUIRES_RUNTIME_EXTENSION`: KHÔNG được đưa vào casting hay plan production.',
+        '`actionCompatibility` mô tả characterType/rigFamily/species được phép của từng action; '
+        'mảng rỗng nghĩa là "chưa khai báo", không phải "đã chứng minh là không có".',
         '',
         '## Cấu trúc tối thiểu',
         '',
@@ -752,6 +758,11 @@ def validate_plan(project, plan):
     for path, value in _walk_strings(plan):
         if FORBIDDEN_CODE.search(value) or FORBIDDEN_PATH.search(value):
             errors.append(f'{path}: arbitrary code or path traversal is not allowed')
+        # M5.4: unsupported families must never reach a production plan.
+        if path.endswith('characterType') and value not in ('human', 'animal'):
+            errors.append(f'{path}: characterType {value!r} is REQUIRES_RUNTIME_EXTENSION — not production-ready')
+        if path.endswith('rigFamily') and value not in ('humanoid', 'quadruped'):
+            errors.append(f'{path}: rigFamily {value!r} has no implemented runtime')
     if plan.get('schemaVersion') != SCHEMA_VERSION:
         errors.append(f'schemaVersion: expected {SCHEMA_VERSION!r}')
     if plan.get('projectId') != project.get('id'):

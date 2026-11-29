@@ -315,7 +315,59 @@ export function petTemplate(species) {
     actions: [...new Set([...(RigThu.DONG_TAC[group] || []), ...RigThu.STANCE])],
     expressions: Object.keys(RigThu.EXPRESSIONS),
     wear: ['cone', 'bandage'],
+    extension: {
+      class: 'A_config_based',
+      scope: 'config variant of an existing native species — NOT a new species',
+      geometryExtension: false,
+      rigExtension: false,
+      versionedBy: 'configVersion',
+      snapshot: 'config',
+    },
   };
+}
+
+/**
+ * Read-only capability map of the SHIPPING runtime. It describes what actually exists;
+ * it never advertises a rig family or factory that is not implemented.
+ */
+export function characterCapabilities() {
+  const humanoidActions = [...RigSVG.DONG_TAC, ...RigSVG.DI_NGANG, ...RigSVG.STANCE, ...RigSVG.EXCHANGE, ...RigSVG.WITH_ITEM];
+  return {
+    runtime: VERSION,
+    types: {
+      human: {
+        characterType: 'human', rigFamily: 'humanoid', supported: true, factory: 'createCharacter',
+        actions: humanoidActions, expressions: Object.keys(RigSVG.EXPRESSIONS), wear: [...RigSVG.WEARABLES],
+        configGroups: Object.keys(CONFIG_GROUPS), snapshot: 'config', versionedBy: 'version',
+      },
+      animal: {
+        characterType: 'animal', rigFamily: 'quadruped', supported: true, factory: 'createPet',
+        actions: petActionIds(), expressions: Object.keys(RigThu.EXPRESSIONS), wear: [...RigThu.WEARABLES],
+        configGroups: ['colors', 'shape'], snapshot: 'config', versionedBy: 'configVersion',
+      },
+      anthropomorphic: {
+        characterType: 'anthropomorphic', rigFamily: 'humanoid_compatible', supported: false,
+        status: 'REQUIRES_RUNTIME_EXTENSION', factory: null,
+        missing: ['animal head/ear/muzzle/tail geometry slots', 'matching expression anchors', 'bipedal topology validation'],
+        note: 'Metadata only. No factory, no geometry and no action set — never sent to a Director plan.',
+      },
+    },
+    rigFamilies: {
+      humanoid: { frame: { ...RigSVG.KHUNG }, supported: true },
+      quadruped: { frame: { ...RigThu.KHUNG }, supported: true },
+      humanoid_compatible: { frame: null, supported: false, status: 'REQUIRES_RUNTIME_EXTENSION' },
+    },
+    extensionClasses: {
+      A_config_based: 'existing species + config snapshot (variant only, not a new species)',
+      B_geometry_extension: 'new drawing slots on an existing rig — REQUIRES_RUNTIME_EXTENSION',
+      C_rig_extension: 'new topology/animation contract — REQUIRES_RUNTIME_EXTENSION',
+      D_unsupported: 'no safe extension path today',
+    },
+  };
+}
+
+function petActionIds() {
+  return [...new Set(Object.values(RigThu.DONG_TAC).flatMap((names) => [...names, ...RigThu.STANCE]))];
 }
 
 /** Gieo hạt cho MỌI thứ ngẫu nhiên (chớp mắt, khẩu hình, cử chỉ). Bắt buộc khi dựng video. */

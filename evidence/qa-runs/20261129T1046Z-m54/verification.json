@@ -1,0 +1,251 @@
+{
+  "runId": "20261129T1046Z-m54",
+  "createdAt": "2026-11-29T03:47:24+00:00",
+  "scope": "M5.4 targeted QA only; no full regression, no new species, no render",
+  "checks": {
+    "characterCapabilitySchema": {
+      "status": "PASS",
+      "types": {
+        "human": "humanoid",
+        "animal": "quadruped",
+        "anthropomorphic": "humanoid_compatible"
+      },
+      "note": "characterType and rigFamily are distinct; unsupported type is advertised as unsupported."
+    },
+    "speciesConfigSchema": {
+      "status": "PASS",
+      "extension": "A_config_based",
+      "schema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "nose",
+          "collar",
+          "tag"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "note": "Existing RigThu.LOAI is the species registry; config variant is not a new species."
+    },
+    "actionCompatibilityExport": {
+      "status": "PASS",
+      "counts": {
+        "human": 124,
+        "animal": 72,
+        "anthropomorphic": 0
+      },
+      "note": "Runtime membership only; visual approval is never inferred."
+    },
+    "unsupportedAnthropomorphicRejected": {
+      "status": "PASS",
+      "http": 400,
+      "response": {
+        "error": "record.characterType: anthropomorphic is REQUIRES_RUNTIME_EXTENSION — no production rig exists"
+      }
+    },
+    "humanPersistenceRegression": {
+      "status": "PASS",
+      "http": 200,
+      "metadata": {
+        "type": "human",
+        "characterType": "human",
+        "rigFamily": "humanoid",
+        "runtimeRequirements": {
+          "runtime": "0.81.0",
+          "rig": "humanoid"
+        }
+      }
+    },
+    "animalPersistenceRegression": {
+      "status": "PASS",
+      "http": 200,
+      "config": {
+        "colors": {
+          "fur": "#778899"
+        },
+        "shape": {
+          "headSize": 1.1
+        }
+      }
+    },
+    "directorContextExport": {
+      "status": "PASS",
+      "customAnimals": 2,
+      "capabilityTypes": [
+        "human",
+        "animal",
+        "anthropomorphic"
+      ],
+      "note": "Legacy M5.3 animal fixture remains visible; unsupported type is labelled in instructions."
+    },
+    "directorLegacyPlanRegression": {
+      "status": "PASS",
+      "verdict": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "scenes[0].actions[0]: 'lookAt' is catalog-only, not production-ready",
+          "scenes[0].actions[0]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[0].actions[1]: 'nod' is catalog-only, not production-ready",
+          "scenes[0].actions[1]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[0].actions[2]: 'wave' is catalog-only, not production-ready",
+          "scenes[0].actions[2]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[1]: 0.67s of the timeline has no scene",
+          "scenes[1].actions[0]: 'handOver' is catalog-only, not production-ready",
+          "scenes[1].actions[0]: M5.1 runtime measured 1.33–1.33s (8 browser runs, median 1.33s); planned 1.33s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[2]: 0.57s of the timeline has no scene",
+          "scenes[2].actions[0]: 'wave' is catalog-only, not production-ready",
+          "scenes[2].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[2].actions[1]: 'shake' is catalog-only, not production-ready",
+          "scenes[2].actions[1]: M5.1 runtime measured 1.50–1.50s (8 browser runs, median 1.50s); planned 1.50s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3]: 0.67s of the timeline has no scene",
+          "scenes[3].actions[0]: 'wave' is catalog-only, not production-ready",
+          "scenes[3].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3].actions[1]: 'nod' is catalog-only, not production-ready",
+          "scenes[3].actions[1]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3].actions[2]: 'lookAt' is catalog-only, not production-ready",
+          "scenes[3].actions[2]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "0.65s of narration after the final scene has no scene"
+        ],
+        "info": {
+          "scenes": 4,
+          "segments": 5,
+          "catalogHash": "98a3bfe9de0293aaad308876802e8bc13d21f3b4f171bad7c762ec0f88ad47d2"
+        }
+      }
+    },
+    "directorUnsupportedTypeRejected": {
+      "status": "PASS",
+      "verdict": {
+        "ok": false,
+        "errors": [
+          "plan.casting[2].characterType: characterType 'anthropomorphic' is REQUIRES_RUNTIME_EXTENSION — not production-ready",
+          "plan.casting[2].rigFamily: rigFamily 'humanoid_compatible' has no implemented runtime"
+        ],
+        "warnings": [
+          "scenes[0].actions[0]: 'lookAt' is catalog-only, not production-ready",
+          "scenes[0].actions[0]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[0].actions[1]: 'nod' is catalog-only, not production-ready",
+          "scenes[0].actions[1]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[0].actions[2]: 'wave' is catalog-only, not production-ready",
+          "scenes[0].actions[2]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[1]: 0.67s of the timeline has no scene",
+          "scenes[1].actions[0]: 'handOver' is catalog-only, not production-ready",
+          "scenes[1].actions[0]: M5.1 runtime measured 1.33–1.33s (8 browser runs, median 1.33s); planned 1.33s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[2]: 0.57s of the timeline has no scene",
+          "scenes[2].actions[0]: 'wave' is catalog-only, not production-ready",
+          "scenes[2].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[2].actions[1]: 'shake' is catalog-only, not production-ready",
+          "scenes[2].actions[1]: M5.1 runtime measured 1.50–1.50s (8 browser runs, median 1.50s); planned 1.50s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3]: 0.67s of the timeline has no scene",
+          "scenes[3].actions[0]: 'wave' is catalog-only, not production-ready",
+          "scenes[3].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3].actions[1]: 'nod' is catalog-only, not production-ready",
+          "scenes[3].actions[1]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[3].actions[2]: 'lookAt' is catalog-only, not production-ready",
+          "scenes[3].actions[2]: M5.1 runtime measured 1.90–1.90s (8 browser runs, median 1.90s); planned 1.90s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "0.65s of narration after the final scene has no scene"
+        ],
+        "info": {
+          "scenes": 4,
+          "segments": 5,
+          "catalogHash": "98a3bfe9de0293aaad308876802e8bc13d21f3b4f171bad7c762ec0f88ad47d2"
+        }
+      }
+    },
+    "sceneCompileAndSnapshot": {
+      "status": "PASS",
+      "returncode": 0,
+      "output": "lineDuration\": null,\n  \"captionLayout\": {\n    \"enabled\": true,\n    \"leftPercent\": 50,\n    \"widthPercent\": 72,\n    \"topPercent\": null,\n    \"bottomPercent\": 5,\n    \"fontSize\": 44,\n    \"color\": \"#f5f8fa\",\n    \"outline\": true,\n    \"background\": true,\n    \"align\": \"center\",\n    \"maxChars\": 42,\n    \"maxLines\": 2,\n    \"padding\": 10,\n    \"cameraFill\": 0.66,\n    \"cameraCenterY\": 0.45,\n    \"safeMargins\": {\n      \"top\": 60,\n      \"right\": 80,\n      \"bottom\": 48,\n      \"left\": 80\n    },\n    \"orientation\": \"landscape\"\n  },\n  \"problems\": [],\n  \"warnings\": [],\n  \"storyWarnings\": [],\n  \"snapshots\": [],\n  \"info\": {\n    \"customAnimals\": {\n      \"u_animal_m53_qa1\": {\n        \"baseSpecies\": \"dog\",\n        \"config\": {\n          \"colors\": {\n            \"fur\": \"#7a4b2a\",\n            \"furLight\": \"#f6e2c8\",\n            \"nose\": \"#241a1c\",\n            \"iris\": \"#3b2418\"\n          },\n          \"shape\": {\n            \"headSize\": 1.2,\n            \"tailLength\": 1.3\n          }\n        }\n      }\n    },\n    \"orientation\": \"landscape\",\n    \"aspectRatio\": \"16:9\",\n    \"characters\": 1,\n    \"turns\": 1,\n    \"problems\": 0\n  },\n  \"indexSha256\": \"f9180fd084550c655facd3dae85aadb8579c639998c9bf6d613baad6b4a1c12b\"\n}\n\n[stderr]\n",
+      "build": {
+        "ok": true,
+        "scene": "m5-3-animal-qa",
+        "output": "evidence/qa-runs/20261129T1046Z-m54/compiled",
+        "duration": 3.5,
+        "timelineDuration": 3.5,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 72,
+          "topPercent": null,
+          "bottomPercent": 5,
+          "fontSize": 44,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 42,
+          "maxLines": 2,
+          "padding": 10,
+          "cameraFill": 0.66,
+          "cameraCenterY": 0.45,
+          "safeMargins": {
+            "top": 60,
+            "right": 80,
+            "bottom": 48,
+            "left": 80
+          },
+          "orientation": "landscape"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "customAnimals": {
+            "u_animal_m53_qa1": {
+              "baseSpecies": "dog",
+              "config": {
+                "colors": {
+                  "fur": "#7a4b2a",
+                  "furLight": "#f6e2c8",
+                  "nose": "#241a1c",
+                  "iris": "#3b2418"
+                },
+                "shape": {
+                  "headSize": 1.2,
+                  "tailLength": 1.3
+                }
+              }
+            }
+          },
+          "orientation": "landscape",
+          "aspectRatio": "16:9",
+          "characters": 1,
+          "turns": 1,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\evidence\\qa-runs\\20261129T1046Z-m54\\compiled\\index.html\n  1 characters Â· 1 script entries Â· 0 voice lines Â· 0 voice-over cues Â· 3.5 s\nnext: sh tools/peek.sh evidence\\qa-runs\\20261129T1046Z-m54\\compiled\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "f9180fd084550c655facd3dae85aadb8579c639998c9bf6d613baad6b4a1c12b"
+      },
+      "note": "M5.3 QA scene reused unchanged; config snapshot survived compile without fallback."
+    },
+    "securityPathTraversalRejected": {
+      "status": "PASS",
+      "http": 404
+    }
+  },
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "runId": "20261129T1046Z-m54",
+  "generatedAt": "2026-11-29T03:52:18+00:00",
+  "status": "PASS",
+  "scene": "m5-3-animal-qa",
+  "output": "v2/output/m54_animal_qa.mp4",
+  "checks": [
+    {
+      "name": "sceneSaved",
+      "status": "PASS",
+      "http": 200,
+      "response": "{\"status\": \"ok\", \"id\": \"m5-3-animal-qa\", \"version\": 1}"
+    },
+    {
+      "name": "sceneCompiled",
+      "status": "PASS",
+      "http": 200,
+      "response": "{\"ok\": true, \"scene\": \"m5-3-animal-qa\", \"output\": \"v2/scenes/m5-3-animal-qa\", \"duration\": 3.5, \"timelineDuration\": 3.5, \"durationSource\": \"timings.json / composition data-duration\", \"rawTimelineDuration\": null, \"captionLayout\": {\"enabled\": true, \"leftPercent\": 50, \"widthPercent\": 72, \"topPercent\": n"
+    },
+    {
+      "name": "renderAccepted",
+      "status": "PASS",
+      "http": 202,
+      "job": "dee2502777f8"
+    },
+    {
+      "name": "renderCompleted",
+      "jobStatus": {
+        "id": "dee2502777f8",
+        "scene": "m5-3-animal-qa",
+        "status": "done",
+        "progress": 100,
+        "output": "v2/output/m54_animal_qa.mp4",
+        "cancelRequested": false,
+        "logTail": [
+          "[static-dedup] reused 4/35 frame(s) (11%), est. ~356ms saved (avg 89ms/frame)",
+          "[static-dedup] reused 5/35 frame(s) (14%), est. ~445ms saved (avg 89ms/frame)",
+          "[INFO] [Render:trace] {\"renderJobId\":\"b05c7d3d-be86-41f3-8c0c-d63ca9305d99\",\"phase\":\"capture_disk\",\"status\":\"end\",\"elapsedMs\":12883,\"durationMs\":6550,\"stagePhase\":\"capturing\",\"needsAlpha\":false,\"workerCount\":3,\"forceScreenshot\":false,\"totalFrames\":105,\"framesCompleted\":105,\"captureMode\":\"screenshot\",\"captureOperation\":\"encode\"}",
+          "[INFO] [Render:trace] {\"renderJobId\":\"b05c7d3d-be86-41f3-8c0c-d63ca9305d99\",\"phase\":\"encode\",\"status\":\"start\",\"elapsedMs\":12883,\"stagePhase\":\"capturing\",\"hasAudio\":false,\"isPngSequence\":false,\"isGif\":false,\"chunkedEncode\":false,\"workerCount\":3,\"forceScreenshot\":false,\"totalFrames\":105,\"framesCompleted\":105,\"captureMode\":\"screenshot\",\"captureOperation\":\"encode\"}",
+          "[INFO] [Render] Encoded frames while capturing {\"renderJobId\":\"b05c7d3d-be86-41f3-8c0c-d63ca9305d99\",\"framesFed\":105,\"totalFrames\":105}",
+          "  ██████████████████░░░░░░░  75%  Encoding video",
+          "@hf-progress {\"code\":\"encode\",\"done\":0,\"total\":105,\"pct\":75}",
+          "  ██████████████████████░░░  90%  Encoding frame 105/105",
+          "@hf-progress {\"code\":\"encode\",\"done\":105,\"total\":105,\"pct\":90}",
+          "[INFO] [Render:trace] {\"renderJobId\":\"b05c7d3d-be86-41f3-8c0c-d63ca9305d99\",\"phase\":\"encode\",\"status\":\"end\",\"elapsedMs\":13074,\"durationMs\":191,\"stagePhase\":\"capturing\",\"hasAudio\":false,\"isPngSequence\":false,\"isGif\":false,\"chunkedEncode\":false,\"workerCount\":3,\"forceScreenshot\":false,\"totalFrames\":105,\"framesCompleted\":105,\"captureMode\":\"screenshot\",\"captureOperation\":\"encode\"}",
+          "[INFO] [Render:trace] {\"renderJobId\":\"b05c7d3d-be86-41f3-8c0c-d63ca9305d99\",\"phase\":\"assemble\",\"status\":\"start\",\"elapsedMs\":13074,\"stagePhase\":\"capturing\",\"hasAudio\":false,\"workerCount\":3,\"forceScreenshot\":false,\"totalFrames\":105,\"framesCompleted\":105,\"captureMode\":\"screenshot\",\"captureOperation\":\"encode\"}",
+          "  ██████████████████████░░░  90%  Assembling final video",
+          "@hf-progress {\"code\":\"assemble\",\"done\":0,\"total\":3.5,\"pct\":90}",
+          "  ████████████████████████░  99%  Assembling final video",
+          "@hf-progress {\"code\":\"assemble\",\"done\":3.5,\"total\":3.5,\"pct\":99}",
+          "[INFO] [Render:trace] {\"renderJobId\":\"b05c7d3d-be86-41f3-8c0c-d63ca9305d99\",\"phase\":\"assemble\",\"status\":\"end\",\"elapsedMs\":13172,\"durationMs\":97,\"stagePhase\":\"capturing\",\"hasAudio\":false,\"workerCount\":3,\"forceScreenshot\":false,\"totalFrames\":105,\"framesCompleted\":105,\"captureMode\":\"screenshot\",\"captureOperation\":\"encode\"}",
+          "[INFO] [Render:trace] {\"renderJobId\":\"b05c7d3d-be86-41f3-8c0c-d63ca9305d99\",\"phase\":\"pipeline\",\"status\":\"checkpoint\",\"elapsedMs\":13255,\"message\":\"artifact validated\",\"totalElapsedMs\":13251}",
+          "  █████████████████████████  100%  Render complete",
+          "",
+          "◇  D:\\AI-Motion-Studio-V2\\v2\\output\\m54_animal_qa.mp4",
+          "   181.5 KB · 3.5s video · rendered in 13.3s",
+          "   screenshot capture · hardware gpu · compile 0.1s · extract 0.0s · audio 0.0s · probe 0.0s · setup 6.2s · capture 6.6s · encode 0.2s · assemble 0.1s",
+          "   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?os=windows&src=cli",
+          "@hf-result {\"version\":1,\"operation\":\"render\",\"reference_background\":{\"kind\":\"solid\",\"rgb\":[11,18,24]}}"
+        ],
+        "startedAt": 1795924340.853681,
+        "command": "call \"%HF_BAT%\" && cd /d \"%HF_ROOT%\" && call npx.cmd --offline hyperframes@0.9.52 render \"%HF_SCENE%\" -o \"%HF_OUTPUT%\" --fps 30 --strict",
+        "pid": 340,
+        "returnCode": 0,
+        "cancelKill": {
+          "pid": 340,
+          "killed": true,
+          "detail": "ERROR: The process \"340\" not found."
+        },
+        "finishedAt": 1795924367.6977704,
+        "seconds": 26.84,
+        "log": "v2/render/jobs/dee2502777f8.log"
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "mp4Exists",
+      "status": "PASS",
+      "bytes": 185842
+    },
+    {
+      "name": "mp4Decodes",
+      "status": "PASS",
+      "duration": 3.5,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "duration": "3.500000",
+          "size": "185842"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "milestone": "5.4",
+  "runId": "20261129T1046Z-m54",
+  "createdAt": "2026-11-29T10:53:00+07:00",
+  "runtime": "0.81.0",
+  "commitScope": "local commit only; no push",
+  "statuses": {
+    "CHARACTER_TYPE_SCHEMA_STATUS": "PASS",
+    "RIG_FAMILY_COMPATIBILITY_STATUS": "PASS",
+    "SPECIES_EXTENSION_STATUS": "PASS",
+    "ANTHROPOMORPHIC_FEASIBILITY_STATUS": "DESIGN_ONLY",
+    "ANTHROPOMORPHIC_FOUNDATION_STATUS": "REQUIRES_RUNTIME_EXTENSION",
+    "HUMAN_BUILDER_REGRESSION_STATUS": "PASS",
+    "ANIMAL_BUILDER_REGRESSION_STATUS": "PASS",
+    "ACTION_COMPATIBILITY_STATUS": "PASS",
+    "DIRECTOR_COMPATIBILITY_STATUS": "PASS",
+    "CHARACTER_SNAPSHOT_STATUS": "PASS",
+    "ANIMAL_RENDER_STATUS": "PASS",
+    "MULTI_VOICE_DESIGN_STATUS": "DESIGN_ONLY",
+    "SECURITY_STATUS": "PASS",
+    "TECHNICAL_STATUS": "PASS",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+  },
+  "evidence": {
+    "targetedQa": {
+      "path": "evidence/qa-runs/20261129T1046Z-m54/verification.json",
+      "summary": "11/11 PASS",
+      "checks": [
+        "characterCapabilitySchema",
+        "speciesConfigSchema",
+        "actionCompatibilityExport",
+        "unsupportedAnthropomorphicRejected",
+        "humanPersistenceRegression",
+        "animalPersistenceRegression",
+        "directorContextExport",
+        "directorLegacyPlanRegression",
+        "directorUnsupportedTypeRejected",
+        "sceneCompileAndSnapshot",
+        "securityPathTraversalRejected"
+      ]
+    },
+    "browserQa": {
+      "path": "evidence/qa-runs/20261129T1046Z-m54/browser-qa.json",
+      "firstAttempt": "evidence/qa-runs/20261129T1046Z-m54/browser-qa-attempt1.json",
+      "summary": "3/3 PASS after one root-cause fix",
+      "firstAttemptFinding": "Human preview lacked a registerCharacter import; Animal preview filtered runtime actions through a hard-coded 12-action list.",
+      "fix": "Imported registerCharacter and used petCapabilities[species].actions as the Animal Builder action list.",
+      "pages": ["human-builder", "animal-builder", "library"],
+      "assertion": "Technical readiness only; not visual approval"
+    },
+    "renderQa": {
+      "path": "evidence/qa-runs/20261129T1046Z-m54/render-qa.json",
+      "firstAttempt": "evidence/qa-runs/20261129T1046Z-m54/render-qa-attempt1.json",
+      "summary": "6/6 PASS",
+      "scene": "m5-3-animal-qa (M5.3 QA fixture reused; no new character)",
+      "output": "v2/output/m54_animal_qa.mp4",
+      "durationSeconds": 3.5,
+      "probe": "h264 1920x1080, 185842 bytes",
+      "note": "Report field name corrected without rerunning the successful render; log and MP4 are unchanged."
+    },
+    "staticChecks": {
+      "python": "python -m py_compile tools/serve.py tools/v2_director.py — PASS",
+      "node": "node --check tools/v2_catalog.js runtime/index.js builder module — PASS",
+      "build": "python tools/build.py — v0.81.0 · 25 modules · 8 baked configs",
+      "catalog": "node tools/v2_catalog.js — 20 people · 12 pets · 124 actions · 16 combos"
+    }
+  },
+  "boundaries": {
+    "anthropomorphic": "No factory, no geometry slots, no expression anchors and no production plan support. characterCapabilities reports supported=false / REQUIRES_RUNTIME_EXTENSION.",
+    "species": "No new species was created. Existing RigThu.LOAI entries remain the registry; custom records are config variants (A_config_based).",
+    "visual": "MP4 decode and browser readiness are technical checks only. Visual review and user acceptance remain PENDING_USER.",
+    "voice": "Design-only metadata planning; no model, API, clone or narration pipeline change."
+  }
+}

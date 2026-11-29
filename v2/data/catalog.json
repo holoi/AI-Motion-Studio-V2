@@ -3,7 +3,7 @@
   "runtimeVersion": "0.81.0",
   "upstream": "f7f3512ea5a5b0d2e69469c90ca387e684803a1d",
   "counts": {
-    "people": 20,
+    "people": 21,
     "pets": 12,
     "personActions": 124,
     "petActions": 72,
@@ -112,6 +112,11 @@
     {
       "id": "u_character_15f55ff6",
       "name": "u_character_15f55ff6",
+      "v2": false
+    },
+    {
+      "id": "u_human_m54_qa1",
+      "name": "u_human_m54_qa1",
       "v2": false
     }
   ],
@@ -651,6 +656,39 @@
           0.6,
           1.6
         ]
+      },
+      "configSchema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "nose",
+          "collar",
+          "tag"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "extension": {
+        "class": "A_config_based",
+        "scope": "config variant of an existing native species — NOT a new species",
+        "geometryExtension": false,
+        "rigExtension": false,
+        "versionedBy": "configVersion",
+        "snapshot": "config"
       }
     },
     "cat": {
@@ -769,6 +807,41 @@
           0.6,
           1.6
         ]
+      },
+      "configSchema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "stripes",
+          "nose",
+          "collar",
+          "tag",
+          "earInner"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "extension": {
+        "class": "A_config_based",
+        "scope": "config variant of an existing native species — NOT a new species",
+        "geometryExtension": false,
+        "rigExtension": false,
+        "versionedBy": "configVersion",
+        "snapshot": "config"
       }
     },
     "shiba": {
@@ -885,6 +958,39 @@
           0.6,
           1.6
         ]
+      },
+      "configSchema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "nose",
+          "collar",
+          "tag"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "extension": {
+        "class": "A_config_based",
+        "scope": "config variant of an existing native species — NOT a new species",
+        "geometryExtension": false,
+        "rigExtension": false,
+        "versionedBy": "configVersion",
+        "snapshot": "config"
       }
     },
     "orange_cat": {
@@ -1003,6 +1109,41 @@
           0.6,
           1.6
         ]
+      },
+      "configSchema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "stripes",
+          "nose",
+          "collar",
+          "tag",
+          "earInner"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "extension": {
+        "class": "A_config_based",
+        "scope": "config variant of an existing native species — NOT a new species",
+        "geometryExtension": false,
+        "rigExtension": false,
+        "versionedBy": "configVersion",
+        "snapshot": "config"
       }
     },
     "rabbit": {
@@ -1109,6 +1250,40 @@
           0.6,
           1.6
         ]
+      },
+      "configSchema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "nose",
+          "collar",
+          "tag",
+          "earInner"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "extension": {
+        "class": "A_config_based",
+        "scope": "config variant of an existing native species — NOT a new species",
+        "geometryExtension": false,
+        "rigExtension": false,
+        "versionedBy": "configVersion",
+        "snapshot": "config"
       }
     },
     "corgi": {
@@ -1225,6 +1400,39 @@
           0.6,
           1.6
         ]
+      },
+      "configSchema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "nose",
+          "collar",
+          "tag"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "extension": {
+        "class": "A_config_based",
+        "scope": "config variant of an existing native species — NOT a new species",
+        "geometryExtension": false,
+        "rigExtension": false,
+        "versionedBy": "configVersion",
+        "snapshot": "config"
       }
     },
     "poodle": {
@@ -1341,6 +1549,39 @@
           0.6,
           1.6
         ]
+      },
+      "configSchema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "nose",
+          "collar",
+          "tag"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "extension": {
+        "class": "A_config_based",
+        "scope": "config variant of an existing native species — NOT a new species",
+        "geometryExtension": false,
+        "rigExtension": false,
+        "versionedBy": "configVersion",
+        "snapshot": "config"
       }
     },
     "husky": {
@@ -1457,6 +1698,39 @@
           0.6,
           1.6
         ]
+      },
+      "configSchema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "nose",
+          "collar",
+          "tag"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "extension": {
+        "class": "A_config_based",
+        "scope": "config variant of an existing native species — NOT a new species",
+        "geometryExtension": false,
+        "rigExtension": false,
+        "versionedBy": "configVersion",
+        "snapshot": "config"
       }
     },
     "black_dog": {
@@ -1573,6 +1847,39 @@
           0.6,
           1.6
         ]
+      },
+      "configSchema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "nose",
+          "collar",
+          "tag"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "extension": {
+        "class": "A_config_based",
+        "scope": "config variant of an existing native species — NOT a new species",
+        "geometryExtension": false,
+        "rigExtension": false,
+        "versionedBy": "configVersion",
+        "snapshot": "config"
       }
     },
     "white_cat": {
@@ -1691,6 +1998,41 @@
           0.6,
           1.6
         ]
+      },
+      "configSchema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "stripes",
+          "nose",
+          "collar",
+          "tag",
+          "earInner"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "extension": {
+        "class": "A_config_based",
+        "scope": "config variant of an existing native species — NOT a new species",
+        "geometryExtension": false,
+        "rigExtension": false,
+        "versionedBy": "configVersion",
+        "snapshot": "config"
       }
     },
     "calico": {
@@ -1810,6 +2152,42 @@
           0.6,
           1.6
         ]
+      },
+      "configSchema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "stripes",
+          "nose",
+          "collar",
+          "tag",
+          "earInner",
+          "patches"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "extension": {
+        "class": "A_config_based",
+        "scope": "config variant of an existing native species — NOT a new species",
+        "geometryExtension": false,
+        "rigExtension": false,
+        "versionedBy": "configVersion",
+        "snapshot": "config"
       }
     },
     "black_cat": {
@@ -1928,8 +2306,3319 @@
           0.6,
           1.6
         ]
+      },
+      "configSchema": {
+        "colors": [
+          "iris",
+          "lips",
+          "cheeks",
+          "outline",
+          "lineStroke",
+          "tongue",
+          "fur",
+          "furLight",
+          "furDark",
+          "stripes",
+          "nose",
+          "collar",
+          "tag",
+          "earInner"
+        ],
+        "shape": [
+          "headSize",
+          "bodyLength",
+          "bodyThickness",
+          "legLength",
+          "tailLength",
+          "tailCurl",
+          "earSize"
+        ]
+      },
+      "extension": {
+        "class": "A_config_based",
+        "scope": "config variant of an existing native species — NOT a new species",
+        "geometryExtension": false,
+        "rigExtension": false,
+        "versionedBy": "configVersion",
+        "snapshot": "config"
       }
     }
+  },
+  "characterCapabilities": {
+    "runtime": "0.81.0",
+    "types": {
+      "human": {
+        "characterType": "human",
+        "rigFamily": "humanoid",
+        "supported": true,
+        "factory": "createCharacter",
+        "actions": [
+          "idle",
+          "wave",
+          "thumbsUp",
+          "point",
+          "present",
+          "nod",
+          "shake",
+          "shrug",
+          "march",
+          "stroll",
+          "stepInPlace",
+          "walkForward",
+          "walkAway",
+          "speak",
+          "explain",
+          "worry",
+          "express",
+          "turn",
+          "sit",
+          "cheer",
+          "drink",
+          "stroke",
+          "write",
+          "call",
+          "typing",
+          "listen",
+          "clap",
+          "countFingers",
+          "checkWatch",
+          "scratchHead",
+          "headInHands",
+          "bow",
+          "wai",
+          "examine",
+          "giveTreat",
+          "shine",
+          "ponder",
+          "crossArms",
+          "handsOnHips",
+          "introduce",
+          "callOut",
+          "relief",
+          "startle",
+          "lookAround",
+          "thumbsDown",
+          "stopSign",
+          "fingerWag",
+          "beckon",
+          "fingerHeart",
+          "vSign",
+          "brush",
+          "throwBall",
+          "takeTemp",
+          "laugh",
+          "wipeTears",
+          "facepalm",
+          "shush",
+          "okSign",
+          "salute",
+          "bandage",
+          "putCone",
+          "showXray",
+          "offerHand",
+          "offerCheek",
+          "clipNails",
+          "eyeDrops",
+          "cleanEars",
+          "scanChip",
+          "restrain",
+          "washHands",
+          "holdSign",
+          "showSize",
+          "yawnStretch",
+          "wipeCounter",
+          "walk",
+          "enter",
+          "exit",
+          "hurry",
+          "sitDown",
+          "standUp",
+          "face",
+          "hideItem",
+          "showItem",
+          "phoneDown",
+          "kneel",
+          "ride",
+          "getOff",
+          "lookAt",
+          "putOnGloves",
+          "handOver",
+          "take",
+          "carry",
+          "handshake",
+          "handOverPet",
+          "takePet",
+          "weigh",
+          "givePill",
+          "highFive",
+          "hug",
+          "patShoulder",
+          "whisper",
+          "hearWhisper",
+          "handOverBag",
+          "takeBag",
+          "joinSelfie",
+          "giveChange",
+          "takeChange",
+          "takeCard",
+          "pullToy",
+          "showPhone",
+          "tapPhone",
+          "phoneUp",
+          "inject",
+          "putDown",
+          "leash",
+          "unleash",
+          "notify",
+          "readChart",
+          "takeOffGloves",
+          "takeSelfie",
+          "payByQR",
+          "payByCard",
+          "stampCard",
+          "pourDrink"
+        ],
+        "expressions": [
+          "happy",
+          "sad",
+          "surprised",
+          "angry",
+          "thinking",
+          "laughing",
+          "worried",
+          "confused",
+          "tired",
+          "crying",
+          "embarrassed",
+          "sleepy"
+        ],
+        "wear": [
+          "mask",
+          "gloves",
+          "cap"
+        ],
+        "configGroups": [
+          "proportions",
+          "arms",
+          "sleeves",
+          "legs",
+          "faceShape",
+          "brows",
+          "browPosition",
+          "posture",
+          "features"
+        ],
+        "snapshot": "config",
+        "versionedBy": "version"
+      },
+      "animal": {
+        "characterType": "animal",
+        "rigFamily": "quadruped",
+        "supported": true,
+        "factory": "createPet",
+        "actions": [
+          "idle",
+          "wagTail",
+          "bark",
+          "sit",
+          "tiltHead",
+          "jump",
+          "beg",
+          "givePaw",
+          "sniff",
+          "unwell",
+          "walk",
+          "enter",
+          "exit",
+          "scratchItch",
+          "limp",
+          "tremble",
+          "eat",
+          "drink",
+          "cough",
+          "openMouth",
+          "shakeOff",
+          "sneeze",
+          "pant",
+          "yawn",
+          "rub",
+          "fetch",
+          "greet",
+          "play",
+          "chew",
+          "express",
+          "rollOver",
+          "chaseTail",
+          "lick",
+          "hide",
+          "playBow",
+          "howl",
+          "dig",
+          "carryToy",
+          "leanOnLeg",
+          "tugOfWar",
+          "shiverAtVet",
+          "struggle",
+          "groggy",
+          "pawAtCone",
+          "sitDown",
+          "standUp",
+          "face",
+          "lieDown",
+          "sleep",
+          "goIn",
+          "comeOut",
+          "meow",
+          "purr",
+          "lickPaw",
+          "stretch",
+          "hiss",
+          "tailSwish",
+          "pounce",
+          "knead",
+          "groomFace",
+          "loaf",
+          "slowBlink",
+          "batToy",
+          "archBack",
+          "sitInBox",
+          "hop",
+          "thump",
+          "eatCarrot",
+          "binky",
+          "flop",
+          "periscope",
+          "noseTwitch"
+        ],
+        "expressions": [
+          "happy",
+          "excited",
+          "sad",
+          "scared",
+          "angry",
+          "curious",
+          "guilty",
+          "pain",
+          "sleepy"
+        ],
+        "wear": [
+          "cone",
+          "bandage"
+        ],
+        "configGroups": [
+          "colors",
+          "shape"
+        ],
+        "snapshot": "config",
+        "versionedBy": "configVersion"
+      },
+      "anthropomorphic": {
+        "characterType": "anthropomorphic",
+        "rigFamily": "humanoid_compatible",
+        "supported": false,
+        "status": "REQUIRES_RUNTIME_EXTENSION",
+        "factory": null,
+        "missing": [
+          "animal head/ear/muzzle/tail geometry slots",
+          "matching expression anchors",
+          "bipedal topology validation"
+        ],
+        "note": "Metadata only. No factory, no geometry and no action set — never sent to a Director plan."
+      }
+    },
+    "rigFamilies": {
+      "humanoid": {
+        "frame": {
+          "w": 400,
+          "h": 470
+        },
+        "supported": true
+      },
+      "quadruped": {
+        "frame": {
+          "w": 400,
+          "h": 330
+        },
+        "supported": true
+      },
+      "humanoid_compatible": {
+        "frame": null,
+        "supported": false,
+        "status": "REQUIRES_RUNTIME_EXTENSION"
+      }
+    },
+    "extensionClasses": {
+      "A_config_based": "existing species + config snapshot (variant only, not a new species)",
+      "B_geometry_extension": "new drawing slots on an existing rig — REQUIRES_RUNTIME_EXTENSION",
+      "C_rig_extension": "new topology/animation contract — REQUIRES_RUNTIME_EXTENSION",
+      "D_unsupported": "no safe extension path today"
+    }
+  },
+  "actionCompatibility": {
+    "human": {
+      "idle": {
+        "action": "idle",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "wave": {
+        "action": "wave",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "thumbsUp": {
+        "action": "thumbsUp",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "point": {
+        "action": "point",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "present": {
+        "action": "present",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "nod": {
+        "action": "nod",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "shake": {
+        "action": "shake",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "shrug": {
+        "action": "shrug",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "march": {
+        "action": "march",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "stroll": {
+        "action": "stroll",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "stepInPlace": {
+        "action": "stepInPlace",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "walkForward": {
+        "action": "walkForward",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "walkAway": {
+        "action": "walkAway",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "speak": {
+        "action": "speak",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "explain": {
+        "action": "explain",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "worry": {
+        "action": "worry",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "express": {
+        "action": "express",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "turn": {
+        "action": "turn",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "sit": {
+        "action": "sit",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "cheer": {
+        "action": "cheer",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "drink": {
+        "action": "drink",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "stroke": {
+        "action": "stroke",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "write": {
+        "action": "write",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "call": {
+        "action": "call",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "typing": {
+        "action": "typing",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "listen": {
+        "action": "listen",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "clap": {
+        "action": "clap",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "countFingers": {
+        "action": "countFingers",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "checkWatch": {
+        "action": "checkWatch",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "scratchHead": {
+        "action": "scratchHead",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "headInHands": {
+        "action": "headInHands",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "bow": {
+        "action": "bow",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "wai": {
+        "action": "wai",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "examine": {
+        "action": "examine",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "giveTreat": {
+        "action": "giveTreat",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "shine": {
+        "action": "shine",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "ponder": {
+        "action": "ponder",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "crossArms": {
+        "action": "crossArms",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "handsOnHips": {
+        "action": "handsOnHips",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "introduce": {
+        "action": "introduce",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "callOut": {
+        "action": "callOut",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "relief": {
+        "action": "relief",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "startle": {
+        "action": "startle",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "lookAround": {
+        "action": "lookAround",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "thumbsDown": {
+        "action": "thumbsDown",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "stopSign": {
+        "action": "stopSign",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "fingerWag": {
+        "action": "fingerWag",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "beckon": {
+        "action": "beckon",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "fingerHeart": {
+        "action": "fingerHeart",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "vSign": {
+        "action": "vSign",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "brush": {
+        "action": "brush",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "throwBall": {
+        "action": "throwBall",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "takeTemp": {
+        "action": "takeTemp",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "laugh": {
+        "action": "laugh",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "wipeTears": {
+        "action": "wipeTears",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "facepalm": {
+        "action": "facepalm",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "shush": {
+        "action": "shush",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "okSign": {
+        "action": "okSign",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "salute": {
+        "action": "salute",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "bandage": {
+        "action": "bandage",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "putCone": {
+        "action": "putCone",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "showXray": {
+        "action": "showXray",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "offerHand": {
+        "action": "offerHand",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "offerCheek": {
+        "action": "offerCheek",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "clipNails": {
+        "action": "clipNails",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "eyeDrops": {
+        "action": "eyeDrops",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "cleanEars": {
+        "action": "cleanEars",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "scanChip": {
+        "action": "scanChip",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "restrain": {
+        "action": "restrain",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "washHands": {
+        "action": "washHands",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "holdSign": {
+        "action": "holdSign",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "showSize": {
+        "action": "showSize",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "yawnStretch": {
+        "action": "yawnStretch",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "wipeCounter": {
+        "action": "wipeCounter",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "walk": {
+        "action": "walk",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "enter": {
+        "action": "enter",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "exit": {
+        "action": "exit",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "hurry": {
+        "action": "hurry",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "sitDown": {
+        "action": "sitDown",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "standUp": {
+        "action": "standUp",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "face": {
+        "action": "face",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "hideItem": {
+        "action": "hideItem",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "showItem": {
+        "action": "showItem",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "phoneDown": {
+        "action": "phoneDown",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "kneel": {
+        "action": "kneel",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "ride": {
+        "action": "ride",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "getOff": {
+        "action": "getOff",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "lookAt": {
+        "action": "lookAt",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "putOnGloves": {
+        "action": "putOnGloves",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "handOver": {
+        "action": "handOver",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "take": {
+        "action": "take",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "carry": {
+        "action": "carry",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "handshake": {
+        "action": "handshake",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "handOverPet": {
+        "action": "handOverPet",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "takePet": {
+        "action": "takePet",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "weigh": {
+        "action": "weigh",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "givePill": {
+        "action": "givePill",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "highFive": {
+        "action": "highFive",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "hug": {
+        "action": "hug",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "patShoulder": {
+        "action": "patShoulder",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "whisper": {
+        "action": "whisper",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "hearWhisper": {
+        "action": "hearWhisper",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "handOverBag": {
+        "action": "handOverBag",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "takeBag": {
+        "action": "takeBag",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "joinSelfie": {
+        "action": "joinSelfie",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "giveChange": {
+        "action": "giveChange",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "takeChange": {
+        "action": "takeChange",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "takeCard": {
+        "action": "takeCard",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "pullToy": {
+        "action": "pullToy",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "showPhone": {
+        "action": "showPhone",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "tapPhone": {
+        "action": "tapPhone",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "phoneUp": {
+        "action": "phoneUp",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "inject": {
+        "action": "inject",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "putDown": {
+        "action": "putDown",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "leash": {
+        "action": "leash",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "unleash": {
+        "action": "unleash",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "notify": {
+        "action": "notify",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "readChart": {
+        "action": "readChart",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "takeOffGloves": {
+        "action": "takeOffGloves",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "takeSelfie": {
+        "action": "takeSelfie",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "payByQR": {
+        "action": "payByQR",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "payByCard": {
+        "action": "payByCard",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "stampCard": {
+        "action": "stampCard",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "pourDrink": {
+        "action": "pourDrink",
+        "characterTypes": [
+          "human"
+        ],
+        "rigFamilies": [
+          "humanoid"
+        ],
+        "species": [],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      }
+    },
+    "animal": {
+      "idle": {
+        "action": "idle",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "wagTail": {
+        "action": "wagTail",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "bark": {
+        "action": "bark",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "sit": {
+        "action": "sit",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "tiltHead": {
+        "action": "tiltHead",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "jump": {
+        "action": "jump",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "beg": {
+        "action": "beg",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "givePaw": {
+        "action": "givePaw",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "sniff": {
+        "action": "sniff",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "unwell": {
+        "action": "unwell",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "walk": {
+        "action": "walk",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "enter": {
+        "action": "enter",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "exit": {
+        "action": "exit",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "scratchItch": {
+        "action": "scratchItch",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "limp": {
+        "action": "limp",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "tremble": {
+        "action": "tremble",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "eat": {
+        "action": "eat",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "drink": {
+        "action": "drink",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "cough": {
+        "action": "cough",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "openMouth": {
+        "action": "openMouth",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "shakeOff": {
+        "action": "shakeOff",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "sneeze": {
+        "action": "sneeze",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "pant": {
+        "action": "pant",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "yawn": {
+        "action": "yawn",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "rub": {
+        "action": "rub",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "fetch": {
+        "action": "fetch",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "greet": {
+        "action": "greet",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "play": {
+        "action": "play",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "chew": {
+        "action": "chew",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "express": {
+        "action": "express",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "rollOver": {
+        "action": "rollOver",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "chaseTail": {
+        "action": "chaseTail",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "lick": {
+        "action": "lick",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "hide": {
+        "action": "hide",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "playBow": {
+        "action": "playBow",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "howl": {
+        "action": "howl",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "dig": {
+        "action": "dig",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "carryToy": {
+        "action": "carryToy",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "leanOnLeg": {
+        "action": "leanOnLeg",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "tugOfWar": {
+        "action": "tugOfWar",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "shiverAtVet": {
+        "action": "shiverAtVet",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "struggle": {
+        "action": "struggle",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "groggy": {
+        "action": "groggy",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "pawAtCone": {
+        "action": "pawAtCone",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "sitDown": {
+        "action": "sitDown",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "standUp": {
+        "action": "standUp",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "face": {
+        "action": "face",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "lieDown": {
+        "action": "lieDown",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "sleep": {
+        "action": "sleep",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "goIn": {
+        "action": "goIn",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "comeOut": {
+        "action": "comeOut",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "dog",
+          "cat",
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "meow": {
+        "action": "meow",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "purr": {
+        "action": "purr",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "lickPaw": {
+        "action": "lickPaw",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "stretch": {
+        "action": "stretch",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "hiss": {
+        "action": "hiss",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "tailSwish": {
+        "action": "tailSwish",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "pounce": {
+        "action": "pounce",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "knead": {
+        "action": "knead",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "groomFace": {
+        "action": "groomFace",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "loaf": {
+        "action": "loaf",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "slowBlink": {
+        "action": "slowBlink",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "batToy": {
+        "action": "batToy",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "archBack": {
+        "action": "archBack",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "sitInBox": {
+        "action": "sitInBox",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "cat"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "hop": {
+        "action": "hop",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "thump": {
+        "action": "thump",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "eatCarrot": {
+        "action": "eatCarrot",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "binky": {
+        "action": "binky",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "flop": {
+        "action": "flop",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "periscope": {
+        "action": "periscope",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "noseTwitch": {
+        "action": "noseTwitch",
+        "characterTypes": [
+          "animal"
+        ],
+        "rigFamilies": [
+          "quadruped"
+        ],
+        "species": [
+          "rabbit"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      }
+    },
+    "anthropomorphic": {},
+    "note": "propRequirements/partnerRequirements are not remeasured in M5.4; empty means \"not declared\", not \"proven absent\". Visual qualification is never granted by the catalog."
   },
   "combos": [
     "greetCustomer",

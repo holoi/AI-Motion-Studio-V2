@@ -111,7 +111,7 @@
           <div class="panel-head"><h2>Hình dáng runtime</h2><span class="tag">config.shape</span></div>
           <div class="panel-body">
             <div class="controls" id="animalShapes"></div>
-            <p class="muted" style="font-size:12px;margin:10px 0 0">Chỉ các khoá trong <code>PET_SHAPE_KEYS</code> được hiển thị. Giá trị 1 / 0 là dáng gốc của giống; mọi thay đổi đi thẳng vào <code>rig.setShape()</code>.</p>
+            <p class="muted" style="font-size:12px;margin:10px 0 0">Các khoá và khoảng giá trị được đọc từ <code>petCapabilities[species].configSchema</code> do runtime xuất ra; giá trị 1 / 0 là dáng gốc. Không có slider nào ngoài schema. Mọi thay đổi đi thẳng vào <code>rig.setShape()</code>.</p>
           </div>
         </section>
 
@@ -134,7 +134,7 @@
 import { shell, api, post, put, esc, status, note, mount, mountPet, setView, play, pngOf } from './shared.js';
 import { registerV2 } from '../characters/v2-adapter.js';
 import { CONFIG_GROUPS, PET_SHAPE_KEYS } from '../runtime/schema.js';
-import { petTemplate } from '../runtime/index.js';
+import { petTemplate, registerCharacter } from '../runtime/index.js';
 import RECORDS from '../characters/v2-records.js';
 
 shell('builder.html');
@@ -161,6 +161,19 @@ const PET_ACTIONS = ['idle', 'walk', 'sit', 'lieDown', 'sleep', 'wagTail', 'bark
 const ACTIONS = ['idle', 'wave', 'nod', 'speak', 'point', 'cheer'];
 let profiles = [], profileById = new Map(), catalog = null, usersRes = null, record = null, rig = null;
 let mode = 'human', dirty = true, view = 'body', previewNo = 0, zoom = 1, templates = new Map();
+// M5.4 — animal dials come from the exported species config schema, not a hard-coded list.
+let capabilities = new Map();
+function schemaFor(species) {
+  const cap = capabilities.get(species) || {};
+  return {
+    colors: cap.configSchema?.colors || Object.keys(cap.colors || {}),
+    shape: cap.configSchema?.shape || Object.keys(cap.shapeRanges || {}),
+    ranges: cap.shapeRanges || {},
+    wear: cap.wear || [],
+    actions: cap.actions || [],
+    expressions: cap.expressions || [],
+  };
+}
 
 function blank() {
   return { name: '', group: 'Người dùng', base: 'default',
@@ -195,6 +208,7 @@ async function init() {
   profiles = profileData.profiles || profileData;
   profileById = new Map(profiles.map((p) => [p.id, p]));
   for (const pet of catalog.pets || []) templates.set(pet.id, petTemplate(pet.id));
+  for (const [id, cap] of Object.entries(catalog.petCapabilities || {})) capabilities.set(id, cap);
   options($('base'), [['default', 'default'], ...catalog.people.filter((p) => p.id !== 'default').map((p) => [p.id, p.name])], 'default');
   options($('species'), (catalog.pets || []).map((p) => [p.id, `${p.name} · ${templates.get(p.id).group}`]), 'dog');
   options($('outfit'), OUTFITS.map((x) => [x, x]), 'tee');
@@ -314,18 +328,22 @@ function syncAnimalInputs() {
   const cfg = record?.config || { colors: {}, shape: {} };
   const colors = { ...template.colors, ...(cfg.colors || {}) };
   const shape = { ...template.shape, ...(cfg.shape || {}) };
-  $('animalColors').innerHTML = Object.keys(colors).filter((key) => PET_COLOR_LABELS[key]).map((key) =>
-    `<div class="field"><label>${esc(PET_COLOR_LABELS[key])} · ${esc(key)}</label><input type="color" data-pcolor="${esc(key)}" value="${esc(colors[key])}"></div>`).join('');
-  $('animalShapes').innerHTML = Object.keys(template.shape).filter((key) => PET_SHAPE_KEYS.includes(key)).map((key) => {
+  const schema = schemaFor(species);
+  $('animalColors').innerHTML = schema.colors.filter((key) => colors[key] !== undefined).map((key) =>
+    `<div class="field"><label>${esc(PET_COLOR_LABELS[key] || key)} · ${esc(key)}</label><input type="color" data-pcolor="${esc(key)}" value="${esc(colors[key])}"></div>`).join('');
+  $('animalShapes').innerHTML = schema.shape.filter((key) => template.shapeRanges[key]).map((key) => {
     const [min, max] = template.shapeRanges[key];
     return `<div class="field"><label>${esc(key)}</label>
       <input type="range" min="${min}" max="${max}" step="0.01" data-pshape="${esc(key)}" value="${esc(shape[key])}">
       <span class="control-value"><span class="mono">${min}</span><b class="mono" data-pvalue="${esc(key)}">${Number(shape[key]).toFixed(2)}</b><span class="mono">${max}</span></span>
     </div>`;
   }).join('');
-  for (const input of document.querySelectorAll('[data-wear]')) input.checked = (record?.wear || []).includes(input.dataset.wear);
-  const available = new Set(template.actions);
-  const actions = PET_ACTIONS.filter((a) => available.has(a));
+  for (const input of document.querySelectorAll('[data-wear]')) {
+    input.checked = (record?.wear || []).includes(input.dataset.wear);
+    input.closest('label').hidden = !schema.wear.includes(input.dataset.wear);
+  }
+  const available = new Set(schema.actions.length ? schema.actions : template.actions);
+  const actions = [...available].filter((a) => typeof a === 'string' && a.length);
   $('actions').innerHTML = actions.map((a) => `<button class="btn small" data-action="${esc(a)}">${esc(a)}</button>`).join('')
     + `<span class="tag">${template.group}</span>`;
   $('moods').innerHTML = template.expressions.map((m) => `<button class="btn small" data-mood="${esc(m)}">express ${esc(m)}</button>`).join('');
@@ -341,6 +359,8 @@ function currentRecord() {
   return {
     id: record?.id || 'u_character_preview',
     name: $('name').value.trim() || 'Nhân vật chưa đặt tên',
+    characterType: 'human',
+    rigFamily: 'humanoid',
     group: $('group').value.trim() || 'Người dùng',
     base: $('base').value,
     definition: { ...d, outfit: $('outfit').value || undefined, hair: $('hair').value || undefined, body: $('bodyFit').value || undefined },
@@ -352,14 +372,14 @@ function currentAnimalRecord() {
   const species = $('species').value;
   const template = templates.get(species);
   if (!template) throw new Error('Invalid base species: ' + species);
-  const colors = {}, shape = {};
-  for (const [key] of Object.entries(PET_COLOR_LABELS)) {
+  const colors = {}, shape = {}, schema = schemaFor(species);
+  for (const key of schema.colors) {
     const input = document.querySelector(`[data-pcolor="${key}"]`);
-    if (!input) continue; // species template does not expose this colour dial
+    if (!input) continue; // species schema does not expose this colour dial
     if (!/^#[0-9a-fA-F]{6}$/.test(input.value)) throw new Error(`Invalid colour for ${key}`);
     colors[key] = input.value;
   }
-  for (const key of PET_SHAPE_KEYS) {
+  for (const key of schema.shape) {
     const input = document.querySelector(`[data-pshape="${key}"]`);
     if (!input) continue;
     const value = Number(input.value), [min, max] = template.shapeRanges[key];
@@ -370,6 +390,9 @@ function currentAnimalRecord() {
   return {
     id: record?.id || 'u_animal_preview',
     type: 'animal',
+    characterType: 'animal',
+    rigFamily: 'quadruped',
+    runtimeRequirements: { runtime: '0.81.0', rig: 'quadruped' },
     name: $('animalName').value.trim() || 'Động vật chưa đặt tên',
     group: $('animalGroup').value.trim() || 'Động vật',
     base: species,
@@ -511,8 +534,8 @@ $('saveBtn').onclick = async () => {
     let result;
     if (record?.id && !record.id.startsWith('u_character_preview') && !record.id.startsWith('u_animal_preview') && (await api('/characters/' + record.id).catch(() => null))) {
       result = await put('/characters/' + record.id, animal
-        ? { name: candidate.name, group: candidate.group, type: 'animal', baseSpecies: candidate.baseSpecies, base: candidate.baseSpecies, configVersion: candidate.configVersion, wear: candidate.wear, config: candidate.config }
-        : { name: candidate.name, group: candidate.group, definition: candidate.definition, config: candidate.config, base: candidate.base });
+        ? { name: candidate.name, group: candidate.group, type: 'animal', characterType: 'animal', rigFamily: 'quadruped', runtimeRequirements: candidate.runtimeRequirements, baseSpecies: candidate.baseSpecies, base: candidate.baseSpecies, configVersion: candidate.configVersion, wear: candidate.wear, config: candidate.config }
+        : { name: candidate.name, group: candidate.group, characterType: 'human', rigFamily: 'humanoid', definition: candidate.definition, config: candidate.config, base: candidate.base });
     } else {
       delete candidate.id;
       result = await post('/characters', candidate);
