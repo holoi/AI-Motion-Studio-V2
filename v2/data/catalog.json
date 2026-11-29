@@ -3,7 +3,7 @@
   "runtimeVersion": "0.81.0",
   "upstream": "f7f3512ea5a5b0d2e69469c90ca387e684803a1d",
   "counts": {
-    "people": 21,
+    "people": 22,
     "pets": 12,
     "personActions": 124,
     "petActions": 72,
@@ -11,7 +11,9 @@
     "combos": 16,
     "expressions": 12,
     "props": 17,
-    "v2Presets": 6
+    "v2Presets": 6,
+    "anthropomorphicProfiles": 1,
+    "anthropomorphicActions": 6
   },
   "people": [
     {
@@ -37,6 +39,11 @@
     {
       "id": "doctor",
       "name": "Doctor with glasses",
+      "v2": false
+    },
+    {
+      "id": "qa_anthro_capybara",
+      "name": "qa_anthro_capybara",
       "v2": false
     },
     {
@@ -2344,6 +2351,63 @@
       }
     }
   },
+  "anthropomorphicProfiles": {
+    "capybara": {
+      "id": "capybara",
+      "name": "Capybara (QA biped)",
+      "rigFamily": "humanoid_compatible",
+      "geometryClass": "B_geometry_extension",
+      "version": 1,
+      "actions": [
+        "idle",
+        "march",
+        "wave",
+        "speak",
+        "sitDown",
+        "standUp"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "sad",
+        "angry",
+        "surprised"
+      ],
+      "speech": true,
+      "props": [
+        "cup",
+        "clipboard",
+        "phone"
+      ],
+      "wear": [
+        "mask",
+        "gloves",
+        "cap"
+      ],
+      "limits": [
+        "no long tail",
+        "no phoneme-level lip-sync",
+        "no quadruped actions",
+        "not visually approved"
+      ],
+      "configGroups": [
+        "proportions",
+        "arms",
+        "legs",
+        "faceShape",
+        "features",
+        "colors"
+      ]
+    }
+  },
+  "anthropomorphicActions": [
+    "idle",
+    "march",
+    "wave",
+    "speak",
+    "sitDown",
+    "standUp"
+  ],
   "characterCapabilities": {
     "runtime": "0.81.0",
     "types": {
@@ -2615,15 +2679,60 @@
       "anthropomorphic": {
         "characterType": "anthropomorphic",
         "rigFamily": "humanoid_compatible",
-        "supported": false,
-        "status": "REQUIRES_RUNTIME_EXTENSION",
-        "factory": null,
-        "missing": [
-          "animal head/ear/muzzle/tail geometry slots",
-          "matching expression anchors",
-          "bipedal topology validation"
-        ],
-        "note": "Metadata only. No factory, no geometry and no action set — never sent to a Director plan."
+        "supported": true,
+        "factory": "createAnthropomorphic",
+        "contract": "m5-8-anthro/1",
+        "profiles": {
+          "capybara": {
+            "id": "capybara",
+            "name": "Capybara (QA biped)",
+            "rigFamily": "humanoid_compatible",
+            "geometryClass": "B_geometry_extension",
+            "version": 1,
+            "actions": [
+              "idle",
+              "march",
+              "wave",
+              "speak",
+              "sitDown",
+              "standUp"
+            ],
+            "expressions": [
+              "neutral",
+              "happy",
+              "sad",
+              "angry",
+              "surprised"
+            ],
+            "speech": true,
+            "props": [
+              "cup",
+              "clipboard",
+              "phone"
+            ],
+            "wear": [
+              "mask",
+              "gloves",
+              "cap"
+            ],
+            "limits": [
+              "no long tail",
+              "no phoneme-level lip-sync",
+              "no quadruped actions",
+              "not visually approved"
+            ],
+            "configGroups": [
+              "proportions",
+              "arms",
+              "legs",
+              "faceShape",
+              "features",
+              "colors"
+            ]
+          }
+        },
+        "status": "RUNTIME_EXTENSION_INSTALLED",
+        "note": "B_geometry_extension on RigSVG. Runtime mechanics are native humanoid; only head/face drawing slots are species-specific."
       }
     },
     "rigFamilies": {
@@ -2642,9 +2751,12 @@
         "supported": true
       },
       "humanoid_compatible": {
-        "frame": null,
-        "supported": false,
-        "status": "REQUIRES_RUNTIME_EXTENSION"
+        "frame": {
+          "w": 400,
+          "h": 470
+        },
+        "supported": true,
+        "factory": "createAnthropomorphic"
       }
     },
     "extensionClasses": {
@@ -5617,7 +5729,104 @@
         "visualQualification": "PENDING_USER"
       }
     },
-    "anthropomorphic": {},
+    "anthropomorphic": {
+      "idle": {
+        "action": "idle",
+        "characterTypes": [
+          "anthropomorphic"
+        ],
+        "rigFamilies": [
+          "humanoid_compatible"
+        ],
+        "species": [
+          "capybara"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "march": {
+        "action": "march",
+        "characterTypes": [
+          "anthropomorphic"
+        ],
+        "rigFamilies": [
+          "humanoid_compatible"
+        ],
+        "species": [
+          "capybara"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "wave": {
+        "action": "wave",
+        "characterTypes": [
+          "anthropomorphic"
+        ],
+        "rigFamilies": [
+          "humanoid_compatible"
+        ],
+        "species": [
+          "capybara"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "speak": {
+        "action": "speak",
+        "characterTypes": [
+          "anthropomorphic"
+        ],
+        "rigFamilies": [
+          "humanoid_compatible"
+        ],
+        "species": [
+          "capybara"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "sitDown": {
+        "action": "sitDown",
+        "characterTypes": [
+          "anthropomorphic"
+        ],
+        "rigFamilies": [
+          "humanoid_compatible"
+        ],
+        "species": [
+          "capybara"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      },
+      "standUp": {
+        "action": "standUp",
+        "characterTypes": [
+          "anthropomorphic"
+        ],
+        "rigFamilies": [
+          "humanoid_compatible"
+        ],
+        "species": [
+          "capybara"
+        ],
+        "propRequirements": [],
+        "partnerRequirements": [],
+        "runtimeVerified": true,
+        "visualQualification": "PENDING_USER"
+      }
+    },
     "note": "propRequirements/partnerRequirements are not remeasured in M5.4; empty means \"not declared\", not \"proven absent\". Visual qualification is never granted by the catalog."
   },
   "combos": [

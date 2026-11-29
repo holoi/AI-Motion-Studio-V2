@@ -88,11 +88,12 @@ PARTS = {'roundGlasses', 'shortBeard', 'moustache', 'wrinkles', 'apronBib', 'cup
 FACE_EXTRAS = {'roundGlasses', 'wrinkles', 'apronBib'}
 # M5.4 — character type is metadata DISTINCT from rig family. Only families that the
 # shipping runtime actually implements may be persisted as supported characters.
-CHARACTER_TYPES = {'human': 'humanoid', 'animal': 'quadruped'}
-UNSUPPORTED_TYPES = {'anthropomorphic': 'REQUIRES_RUNTIME_EXTENSION'}
+CHARACTER_TYPES = {'human': 'humanoid', 'animal': 'quadruped', 'anthropomorphic': 'humanoid_compatible'}
+UNSUPPORTED_TYPES = {}
+ANTHRO_PROFILES = {'capybara'}
 RECORD_KEYS = {'id', 'name', 'type', 'characterType', 'rigFamily', 'runtimeRequirements', 'base', 'baseSpecies',
                'configVersion', 'wear', 'group', 'reviewStatus', 'source', 'license', 'createdAt', 'updatedAt',
-               'version', 'thumbnail', 'definition', 'config'}
+               'version', 'thumbnail', 'definition', 'config', 'geometryProfile'}
 
 
 def atomic_write(path, text):
@@ -225,8 +226,8 @@ def validate_record(record, creating=False):
     if not isinstance(record.get('name'), str) or not record['name'].strip():
         problems.append('record.name: required')
     kind = record.get('type', 'human')
-    if kind not in ('human', 'animal'):
-        problems.append('record.type: must be human or animal')
+    if kind not in CHARACTER_TYPES:
+        problems.append(f'record.type: must be one of {", ".join(sorted(CHARACTER_TYPES))}')
     ctype = record.get('characterType', kind)
     if ctype in UNSUPPORTED_TYPES:
         problems.append(f'record.characterType: {ctype} is {UNSUPPORTED_TYPES[ctype]} — no production rig exists')
@@ -247,6 +248,14 @@ def validate_record(record, creating=False):
             problems.append('record.wear: only cone and bandage are supported')
         if record.get('definition'):
             problems.append('record.definition: animal records use baseSpecies + config only')
+    elif kind == 'anthropomorphic':
+        profile = record.get('geometryProfile')
+        if profile not in ANTHRO_PROFILES:
+            problems.append(f'record.geometryProfile: only {", ".join(sorted(ANTHRO_PROFILES))} has a verified runtime factory')
+        if record.get('baseSpecies'):
+            problems.append('record.baseSpecies: anthropomorphic records use geometryProfile, not a quadruped species')
+        if record.get('definition'):
+            problems.append('record.definition: anthropomorphic records use geometryProfile + config only')
     elif creating:
         problems += validate_definition(record.get('definition'), 'record.definition')
     problems += validate_config(record.get('config'), 'record.config', kind)

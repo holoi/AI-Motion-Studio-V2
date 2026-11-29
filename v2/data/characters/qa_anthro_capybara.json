@@ -1,0 +1,42 @@
+{
+  "id": "qa_anthro_capybara",
+  "name": "QA Anthropomorphic Capybara",
+  "group": "QA · không phải mascot",
+  "type": "anthropomorphic",
+  "characterType": "anthropomorphic",
+  "rigFamily": "humanoid_compatible",
+  "geometryProfile": "capybara",
+  "version": 1,
+  "configVersion": 1,
+  "runtimeRequirements": {
+    "runtime": "0.81.0",
+    "rig": "humanoid",
+    "geometryClass": "B_geometry_extension",
+    "contract": "m5-8-anthro/1"
+  },
+  "config": {
+    "colors": {
+      "skin": "#876442",
+      "skinShadow": "#63472e",
+      "hair": "#63472e",
+      "hairHighlight": "#a98258",
+      "top": "#4a6b78",
+      "topShadow": "#39515c",
+      "trousers": "#4b4438",
+      "shoes": "#3d352b",
+      "accent": "#b98452",
+      "lips": "#70483c",
+      "iris": "#241a12",
+      "brows": "#63472e",
+      "fur": "#876442",
+      "furLight": "#a98258",
+      "furDark": "#63472e",
+      "nose": "#39291f",
+      "earInner": "#c08e79"
+    },
+    "proportions": { "headSize": 1.24, "torsoScale": 0.94, "legScale": 0.92, "neckDrop": 10 },
+    "arms": { "upperArmLength": 1.02, "forearmLength": 0.82, "armThickness": 0.88, "handSize": 1.05 },
+    "legs": { "thighLength": 1.18, "shinLength": 1.08, "legThickness": 1.12, "legGap": 15, "footSize": 1.08 },
+    "features": { "eyeSize": 1.05, "mouthWidth": 1.65 }
+  }
+}

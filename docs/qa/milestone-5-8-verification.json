@@ -1,0 +1,1910 @@
+{
+  "milestone": "M5.8",
+  "runId": "m5-8-20261129_1923",
+  "generatedAt": "2026-11-29T19:37:00+07:00",
+  "scope": {
+    "implementation": "B_geometry_extension on the native RigSVG humanoid",
+    "runtimeContract": "m5-8-anthro/1",
+    "enabledProfile": "capybara",
+    "enabledStableId": "qa_anthro_capybara",
+    "qaOnly": true,
+    "notOfficialDesign": "QA-only biped geometry prototype; not a mascot or official Từ Từ Lang character",
+    "voiceFoundation": "M5.7 unchanged: minhquang=2481d5fb5a4a0c509fd3b83735e18f73, ngochuyen=f494be65c8b679925960a21dc32e3160, sampleRate=22050; no Southern voice added"
+  },
+  "statuses": {
+    "ANTHROPOMORPHIC_RUNTIME_STATUS": "PASS_RUNTIME",
+    "ANTHROPOMORPHIC_GEOMETRY_STATUS": "PASS_RUNTIME_PENDING_USER_VISUAL",
+    "ANTHROPOMORPHIC_BUILDER_STATUS": "PASS_QA",
+    "CHARACTER_PERSISTENCE_STATUS": "PASS_QA_FOR_QA_ID",
+    "CHARACTER_LIBRARY_STATUS": "PASS_QA",
+    "NATIVE_ACTION_COMPATIBILITY_STATUS": "PASS_LIMITED_6_ACTIONS",
+    "EXPRESSION_STATUS": "PASS_LIMITED_5_EXPRESSIONS",
+    "SPEECH_ANIMATION_STATUS": "PASS_NATIVE_MOUTH_CHANNEL_NO_PHONEME",
+    "PROP_COMPATIBILITY_STATUS": "INHERITED_NOT_SEPARATELY_PROBED",
+    "SCENE_INTEGRATION_STATUS": "PASS_COMPILED_TIMING_PARTIAL",
+    "DIRECTOR_INTEGRATION_STATUS": "PASS_WITH_NEGATIVE_REJECTION",
+    "SPECIES_EXTENSION_STATUS": "PASS_ONE_PROFILE_OTHERS_BLOCKED",
+    "HUMAN_REGRESSION_STATUS": "CATALOG_SMOKE_ONLY",
+    "ANIMAL_REGRESSION_STATUS": "CATALOG_SMOKE_ONLY",
+    "RENDER_STATUS": "NOT_RUN",
+    "SECURITY_STATUS": "PASS_STATIC_AND_PLAN_VALIDATION",
+    "TIMEOUT_POLICY_STATUS": "PASS_ALL_COMMANDS_BOUNDED",
+    "TECHNICAL_STATUS": "PASS_WITH_DECLARED_LIMITATIONS",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING"
+  },
+  "runtimeProbe": {
+    "page": "v2/qa-anthro.html",
+    "browser": "Google Chrome headless (real DOM, real runtime bundle)",
+    "cases": [
+      {
+        "action": "idle",
+        "expression": "",
+        "category": "idle / posture",
+        "status": "PASS_RUNTIME",
+        "note": "neutral basic pose",
+        "probe": {
+          "action": "idle",
+          "expression": "",
+          "error": "",
+          "characterType": "anthropomorphic",
+          "rigFamily": "humanoid_compatible",
+          "geometryProfile": "capybara",
+          "frame": "0 0 400 470",
+          "ids": {
+            "khuon": true,
+            "matL": true,
+            "matR": true,
+            "mui": true,
+            "mieng": true,
+            "taiL": true,
+            "taiR": true,
+            "batL": true,
+            "batR": true,
+            "hongL": true,
+            "hongR": true,
+            "ao": true
+          },
+          "mouthOpen": 0.12,
+          "sample": {
+            "x": 0,
+            "y": 0
+          },
+          "actions": 124
+        },
+        "screenshot": "docs/qa/m5-8-20261129_1923/samples/idle.png",
+        "dom": "docs/qa/m5-8-20261129_1923/idle.dom.html"
+      },
+      {
+        "action": "march",
+        "expression": "",
+        "category": "locomotion",
+        "status": "PASS_RUNTIME",
+        "note": "native humanoid march",
+        "probe": {
+          "action": "march",
+          "expression": "",
+          "error": "",
+          "characterType": "anthropomorphic",
+          "rigFamily": "humanoid_compatible",
+          "geometryProfile": "capybara",
+          "frame": "0 0 400 470",
+          "ids": {
+            "khuon": true,
+            "matL": true,
+            "matR": true,
+            "mui": true,
+            "mieng": true,
+            "taiL": true,
+            "taiR": true,
+            "batL": true,
+            "batR": true,
+            "hongL": true,
+            "hongR": true,
+            "ao": true
+          },
+          "mouthOpen": 0.12,
+          "sample": {
+            "x": 0,
+            "y": -9.5e-05
+          },
+          "actions": 124
+        },
+        "screenshot": "docs/qa/m5-8-20261129_1923/samples/march.png",
+        "dom": "docs/qa/m5-8-20261129_1923/march.dom.html"
+      },
+      {
+        "action": "wave",
+        "expression": "",
+        "category": "gesture",
+        "status": "PASS_RUNTIME",
+        "note": "native humanoid wave",
+        "probe": {
+          "action": "wave",
+          "expression": "",
+          "error": "",
+          "characterType": "anthropomorphic",
+          "rigFamily": "humanoid_compatible",
+          "geometryProfile": "capybara",
+          "frame": "0 0 400 470",
+          "ids": {
+            "khuon": true,
+            "matL": true,
+            "matR": true,
+            "mui": true,
+            "mieng": true,
+            "taiL": true,
+            "taiR": true,
+            "batL": true,
+            "batR": true,
+            "hongL": true,
+            "hongR": true,
+            "ao": true
+          },
+          "mouthOpen": 0.12,
+          "sample": {
+            "x": 0,
+            "y": 0
+          },
+          "actions": 124
+        },
+        "screenshot": "docs/qa/m5-8-20261129_1923/samples/wave.png",
+        "dom": "docs/qa/m5-8-20261129_1923/wave.dom.html"
+      },
+      {
+        "action": "speak",
+        "expression": "happy",
+        "category": "speech",
+        "status": "PASS_RUNTIME",
+        "note": "native mouth channel + happy expression; config=0 retry after text-argument root-cause fix",
+        "probe": {
+          "action": "speak",
+          "expression": "happy",
+          "error": "",
+          "characterType": "anthropomorphic",
+          "rigFamily": "humanoid_compatible",
+          "geometryProfile": "capybara",
+          "frame": "0 0 400 470",
+          "ids": {
+            "khuon": true,
+            "matL": true,
+            "matR": true,
+            "mui": true,
+            "mieng": true,
+            "taiL": true,
+            "taiR": true,
+            "batL": true,
+            "batR": true,
+            "hongL": true,
+            "hongR": true,
+            "ao": true
+          },
+          "mouthOpen": 0.120009,
+          "sample": {
+            "x": 0,
+            "y": 0
+          },
+          "actions": 124
+        },
+        "screenshot": "docs/qa/m5-8-20261129_1923/samples/speak.png",
+        "dom": "docs/qa/m5-8-20261129_1923/speak.dom.html"
+      },
+      {
+        "action": "sitDown",
+        "expression": "",
+        "category": "posture transition",
+        "status": "PASS_RUNTIME",
+        "note": "native sitDown stance",
+        "probe": {
+          "action": "sitDown",
+          "expression": "",
+          "error": "",
+          "characterType": "anthropomorphic",
+          "rigFamily": "humanoid_compatible",
+          "geometryProfile": "capybara",
+          "frame": "0 0 400 470",
+          "ids": {
+            "khuon": true,
+            "matL": true,
+            "matR": true,
+            "mui": true,
+            "mieng": true,
+            "taiL": true,
+            "taiR": true,
+            "batL": true,
+            "batR": true,
+            "hongL": true,
+            "hongR": true,
+            "ao": true
+          },
+          "mouthOpen": 0.12,
+          "sample": {
+            "x": 0,
+            "y": 0
+          },
+          "actions": 124
+        },
+        "screenshot": "docs/qa/m5-8-20261129_1923/samples/sitDown.png",
+        "dom": "docs/qa/m5-8-20261129_1923/sitDown.dom.html"
+      },
+      {
+        "action": "standUp",
+        "expression": "sad",
+        "category": "posture transition",
+        "status": "PASS_RUNTIME",
+        "note": "native standUp stance + sad expression",
+        "probe": {
+          "action": "standUp",
+          "expression": "sad",
+          "error": "",
+          "characterType": "anthropomorphic",
+          "rigFamily": "humanoid_compatible",
+          "geometryProfile": "capybara",
+          "frame": "0 0 400 470",
+          "ids": {
+            "khuon": true,
+            "matL": true,
+            "matR": true,
+            "mui": true,
+            "mieng": true,
+            "taiL": true,
+            "taiR": true,
+            "batL": true,
+            "batR": true,
+            "hongL": true,
+            "hongR": true,
+            "ao": true
+          },
+          "mouthOpen": 0.12,
+          "sample": {
+            "x": 0,
+            "y": 0
+          },
+          "actions": 124
+        },
+        "screenshot": "docs/qa/m5-8-20261129_1923/samples/standUp.png",
+        "dom": "docs/qa/m5-8-20261129_1923/standUp.dom.html"
+      }
+    ],
+    "checkedChannels": [
+      "khuon",
+      "matL",
+      "matR",
+      "mui",
+      "mieng",
+      "taiL",
+      "taiR",
+      "batL",
+      "batR",
+      "hongL",
+      "hongR",
+      "ao"
+    ],
+    "nativeActionsExposed": 124,
+    "oneRetry": "speak probe initially passed a duration where native speak() expects text; root cause fixed in v2/qa-anthro.html and the single retry passed",
+    "nativeActionSetUnchanged": true,
+    "noCssRotationOrScale": true,
+    "noNewEngine": true
+  },
+  "geometryEvidence": {
+    "profile": {
+      "id": "capybara",
+      "name": "Capybara (QA biped)",
+      "rigFamily": "humanoid_compatible",
+      "geometryClass": "B_geometry_extension",
+      "version": 1,
+      "actions": [
+        "idle",
+        "march",
+        "wave",
+        "speak",
+        "sitDown",
+        "standUp"
+      ],
+      "expressions": [
+        "neutral",
+        "happy",
+        "sad",
+        "angry",
+        "surprised"
+      ],
+      "speech": true,
+      "props": [
+        "cup",
+        "clipboard",
+        "phone"
+      ],
+      "wear": [
+        "mask",
+        "gloves",
+        "cap"
+      ],
+      "limits": [
+        "no long tail",
+        "no phoneme-level lip-sync",
+        "no quadruped actions",
+        "not visually approved"
+      ],
+      "configGroups": [
+        "proportions",
+        "arms",
+        "legs",
+        "faceShape",
+        "features",
+        "colors"
+      ]
+    },
+    "features": [
+      "small round ears",
+      "blunt square muzzle",
+      "brown fur palette",
+      "biped torso with arms/hands",
+      "short legs",
+      "simple outfit",
+      "no long tail"
+    ],
+    "screenshots": [
+      "docs/qa/m5-8-20261129_1923/samples/idle.png",
+      "docs/qa/m5-8-20261129_1923/samples/march.png",
+      "docs/qa/m5-8-20261129_1923/samples/wave.png",
+      "docs/qa/m5-8-20261129_1923/samples/speak.png",
+      "docs/qa/m5-8-20261129_1923/samples/sitDown.png",
+      "docs/qa/m5-8-20261129_1923/samples/standUp.png"
+    ],
+    "visualApproval": "PENDING_USER — headless screenshots exist, no human/model visual sign-off recorded"
+  },
+  "builderEvidence": {
+    "url": "http://127.0.0.1:8300/v2/builder.html?id=qa_anthro_capybara",
+    "title": "DONE",
+    "screenshot": "docs/qa/m5-8-20261129_1923/builder-anthro.png",
+    "mode": "anthropomorphic",
+    "profileSelectOnlyVerifiedProfiles": true,
+    "controls": [
+      "fur",
+      "furLight",
+      "furDark",
+      "top",
+      "iris",
+      "headSize",
+      "torsoScale",
+      "legScale",
+      "eyeSize",
+      "outfit"
+    ],
+    "actionsExposed": [
+      "idle",
+      "march",
+      "wave",
+      "speak",
+      "sitDown",
+      "standUp"
+    ],
+    "moodsExposed": [
+      "neutral",
+      "happy",
+      "sad",
+      "angry",
+      "surprised"
+    ]
+  },
+  "persistenceEvidence": {
+    "recordFile": "v2/data/characters/qa_anthro_capybara.json",
+    "configFile": "configs/qa_anthro_capybara.json",
+    "apiRecord": {
+      "id": "qa_anthro_capybara",
+      "name": "QA Anthropomorphic Capybara",
+      "group": "QA · không phải mascot",
+      "type": "anthropomorphic",
+      "characterType": "anthropomorphic",
+      "rigFamily": "humanoid_compatible",
+      "geometryProfile": "capybara",
+      "version": 1,
+      "configVersion": 1,
+      "runtimeRequirements": {
+        "runtime": "0.81.0",
+        "rig": "humanoid",
+        "geometryClass": "B_geometry_extension",
+        "contract": "m5-8-anthro/1"
+      },
+      "config": {
+        "colors": {
+          "skin": "#876442",
+          "skinShadow": "#63472e",
+          "hair": "#63472e",
+          "hairHighlight": "#a98258",
+          "top": "#4a6b78",
+          "topShadow": "#39515c",
+          "trousers": "#4b4438",
+          "shoes": "#3d352b",
+          "accent": "#b98452",
+          "lips": "#70483c",
+          "iris": "#241a12",
+          "brows": "#63472e",
+          "fur": "#876442",
+          "furLight": "#a98258",
+          "furDark": "#63472e",
+          "nose": "#39291f",
+          "earInner": "#c08e79"
+        },
+        "proportions": {
+          "headSize": 1.24,
+          "torsoScale": 0.94,
+          "legScale": 0.92,
+          "neckDrop": 10
+        },
+        "arms": {
+          "upperArmLength": 1.02,
+          "forearmLength": 0.82,
+          "armThickness": 0.88,
+          "handSize": 1.05
+        },
+        "legs": {
+          "thighLength": 1.18,
+          "shinLength": 1.08,
+          "legThickness": 1.12,
+          "legGap": 15,
+          "footSize": 1.08
+        },
+        "features": {
+          "eyeSize": 1.05,
+          "mouthWidth": 1.65
+        }
+      },
+      "liveConfig": {
+        "colors": {
+          "skin": "#876442",
+          "skinShadow": "#63472e",
+          "hair": "#63472e",
+          "hairHighlight": "#a98258",
+          "top": "#4a6b78",
+          "topShadow": "#39515c",
+          "trousers": "#4b4438",
+          "shoes": "#3d352b",
+          "accent": "#b98452",
+          "lips": "#70483c",
+          "iris": "#241a12",
+          "brows": "#63472e",
+          "fur": "#876442",
+          "furLight": "#a98258",
+          "furDark": "#63472e",
+          "nose": "#39291f",
+          "earInner": "#c08e79"
+        },
+        "proportions": {
+          "headSize": 1.24,
+          "torsoScale": 0.94,
+          "legScale": 0.92,
+          "neckDrop": 10
+        },
+        "arms": {
+          "upperArmLength": 1.02,
+          "forearmLength": 0.82,
+          "armThickness": 0.88,
+          "handSize": 1.05
+        },
+        "legs": {
+          "thighLength": 1.18,
+          "shinLength": 1.08,
+          "legThickness": 1.12,
+          "legGap": 15,
+          "footSize": 1.08
+        },
+        "features": {
+          "eyeSize": 1.05,
+          "mouthWidth": 1.65
+        }
+      }
+    },
+    "builderReload": "DONE with hidden notice; no load error",
+    "note": "Reload proof is for the registered QA stable ID. Arbitrary new anthro IDs are not auto-registered by characters/v2-records.js in this milestone."
+  },
+  "libraryEvidence": {
+    "screenshot": "docs/qa/m5-8-20261129_1923/library-anthro.png",
+    "api": "/api/v2/characters/qa_anthro_capybara",
+    "validation": "tools/serve.py accepts type/characterType anthropomorphic, requires geometryProfile=capybara, rejects baseSpecies/definition"
+  },
+  "directorEvidence": {
+    "project": "m5_pm58anthroqa",
+    "clonedFrom": "m5_p26def00b958",
+    "originalFixtureUntouched": true,
+    "plan": "docs/qa/m5-8-20261129_1923/m5-8-director-plan.json",
+    "contextFile": "v2/data/director/projects/m5_pm58anthroqa/context.json",
+    "contextRevision": "1:29ac7891aab35ae0",
+    "contextCharacter": {
+      "id": "qa_anthro_capybara",
+      "name": "QA Anthropomorphic Capybara",
+      "type": "anthropomorphic",
+      "rigFamily": "humanoid_compatible",
+      "geometryProfile": "capybara",
+      "stableId": "qa_anthro_capybara",
+      "version": 1,
+      "source": "Universal Character Builder · B_geometry_extension",
+      "snapshot": {
+        "colors": {
+          "skin": "#876442",
+          "skinShadow": "#63472e",
+          "hair": "#63472e",
+          "hairHighlight": "#a98258",
+          "top": "#4a6b78",
+          "topShadow": "#39515c",
+          "trousers": "#4b4438",
+          "shoes": "#3d352b",
+          "accent": "#b98452",
+          "lips": "#70483c",
+          "iris": "#241a12",
+          "brows": "#63472e",
+          "fur": "#876442",
+          "furLight": "#a98258",
+          "furDark": "#63472e",
+          "nose": "#39291f",
+          "earInner": "#c08e79"
+        },
+        "proportions": {
+          "headSize": 1.24,
+          "torsoScale": 0.94,
+          "legScale": 0.92,
+          "neckDrop": 10
+        },
+        "arms": {
+          "upperArmLength": 1.02,
+          "forearmLength": 0.82,
+          "armThickness": 0.88,
+          "handSize": 1.05
+        },
+        "legs": {
+          "thighLength": 1.18,
+          "shinLength": 1.08,
+          "legThickness": 1.12,
+          "legGap": 15,
+          "footSize": 1.08
+        },
+        "features": {
+          "eyeSize": 1.05,
+          "mouthWidth": 1.65
+        }
+      },
+      "compatibleActions": [
+        "idle",
+        "march",
+        "wave",
+        "speak",
+        "sitDown",
+        "standUp"
+      ],
+      "compatibleExpressions": [
+        "neutral",
+        "happy",
+        "sad",
+        "angry",
+        "surprised"
+      ],
+      "speechSupport": true,
+      "propCompatibility": [
+        "cup",
+        "clipboard",
+        "phone"
+      ],
+      "visualQualification": "PENDING_USER — runtime probe only, no visual approval"
+    },
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "scenes[0].actions[0]: 'wave' is catalog-only, not production-ready",
+        "scenes[0].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 1.20s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+        "scenes[0].actions[1]: 'march' is catalog-only, not production-ready",
+        "scenes[0].actions[2]: 'speak' is catalog-only, not production-ready",
+        "scenes[0].actions[2]: M5.1 runtime measured 2.75–2.75s (8 browser runs, median 2.75s); planned 1.20s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+        "scenes[0].actions[3]: visual quality of 'sitDown' is PARTIAL",
+        "scenes[0].actions[3]: M5.1 runtime measured 0.55–2.70s (8 browser runs, median 2.70s); planned 1.20s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+        "scenes[0].actions[4]: visual quality of 'standUp' is PARTIAL",
+        "scenes[0].actions[4]: M5.1 runtime measured 0.55–2.70s (8 browser runs, median 2.70s); planned 1.20s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+      ],
+      "info": {
+        "scenes": 1,
+        "segments": 6,
+        "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600"
+      }
+    },
+    "negativeValidation": {
+      "ok": false,
+      "errors": [
+        "scenes[0].actions[0].action: 'bark' is not runtime-verified for anthropomorphic 'capybara'"
+      ],
+      "warnings": [
+        "scenes[0].actions[0]: 'bark' is catalog-only, not production-ready"
+      ],
+      "info": {
+        "scenes": 1,
+        "segments": 6,
+        "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600"
+      }
+    },
+    "negativeRejected": true
+  },
+  "sceneEvidence": {
+    "compile": {
+      "ok": true,
+      "warnings": [
+        "s1: 5 action(s) outside the one-frame target — see actionTiming in compile evidence"
+      ],
+      "scenes": [
+        {
+          "id": "s1",
+          "compositionId": "m4_m5_pm58anthroqa_s1",
+          "start": 0,
+          "end": 12.55,
+          "duration": 12.55,
+          "measuredDuration": 22.9,
+          "sceneJsonSha256": "3a3c759b74ba48b06db58c0a269f3dbb9d861d74d421ff8ea579dd01a26bf8d3",
+          "compositionSha256": "ce20282b8b7b6057dd13888e73c2ab722dde5e2200ff742cc36a09509ffd43c0",
+          "warnings": [
+            "s1: 5 action(s) outside the one-frame target — see actionTiming in compile evidence"
+          ],
+          "ok": true,
+          "build": {
+            "ok": true,
+            "scene": "m4_m5_pm58anthroqa_s1",
+            "output": "v2/scenes/m4_m5_pm58anthroqa_s1",
+            "duration": 22.9,
+            "timelineDuration": 22.9,
+            "durationSource": "timings.json / composition data-duration",
+            "rawTimelineDuration": null,
+            "captionLayout": {
+              "enabled": true,
+              "leftPercent": 50,
+              "widthPercent": 72,
+              "topPercent": null,
+              "bottomPercent": 5,
+              "fontSize": 44,
+              "color": "#f5f8fa",
+              "outline": true,
+              "background": true,
+              "align": "center",
+              "maxChars": 42,
+              "maxLines": 2,
+              "padding": 10,
+              "cameraFill": 0.66,
+              "cameraCenterY": 0.45,
+              "safeMargins": {
+                "top": 60,
+                "right": 80,
+                "bottom": 48,
+                "left": 80
+              },
+              "orientation": "landscape"
+            },
+            "problems": [],
+            "warnings": [],
+            "storyWarnings": [],
+            "snapshots": [],
+            "info": {
+              "customAnimals": {},
+              "orientation": "landscape",
+              "aspectRatio": "16:9",
+              "backgroundImage": "../data/backgrounds/living-room.svg",
+              "characters": 3,
+              "turns": 17,
+              "problems": 0
+            },
+            "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_pm58anthroqa_s1\\index.html\n  3 characters Â· 17 script entries Â· 4 voice lines Â· 2 voice-over cues Â· 22.9 s\n  m4_m5_pm58anthroqa_line_2.mp3: nhan_vat_a at 4.12 s (2.49 s)\n  m4_m5_pm58anthroqa_line_3.mp3: nhan_vat_b at 11.29 s (1.43 s)\n  m4_m5_pm58anthroqa_line_4.mp3: nhan_vat_a at 12.72 s (1.93 s)\n  m4_m5_pm58anthroqa_line_6.mp3: nhan_vat_b at 18.83 s (1.27 s)\n  voice-over line_1: at 0.00 s (1.38 s)\n  voice-over line_5: at 9.13 s (1.55 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_pm58anthroqa_s1\\index.html      # timings, warnings and a contact sheet\n",
+            "indexSha256": "51f0a2da0f2573273328c6aef6471a57c84e3c6d5842a19823704fe7498a3aed"
+          },
+          "waits": {
+            "w0": 0.0,
+            "w1": 0.0,
+            "w2": 0.0,
+            "w3": 0.0,
+            "w4": 0.0,
+            "w5": 0.0,
+            "w6": 0.0
+          },
+          "history": [
+            {
+              "attempt": 1,
+              "duration": 25.0,
+              "lines": [
+                {
+                  "start": 4.295,
+                  "end": 6.785,
+                  "text": "Ủa, nay đi đâu sớm vậy?"
+                },
+                {
+                  "start": 11.598,
+                  "end": 13.028,
+                  "text": "Đi làm chứ đi đâu!"
+                },
+                {
+                  "start": 13.328,
+                  "end": 15.258,
+                  "text": "Tưởng nay là Chủ nhật chứ!"
+                },
+                {
+                  "start": 20.987,
+                  "end": 22.256999999999998,
+                  "text": "Thế thì đi thôi."
+                },
+                {
+                  "start": 0,
+                  "end": 1.375,
+                  "text": "Một buổi sáng nọ."
+                },
+                {
+                  "start": 9.132,
+                  "end": 10.681,
+                  "text": "Hai người cùng cười."
+                }
+              ],
+              "adjusted": [
+                {
+                  "wait": "w0",
+                  "delta": -2.72
+                },
+                {
+                  "wait": "w1",
+                  "action": "m58_speak",
+                  "delta": -5.398
+                },
+                {
+                  "wait": "w2",
+                  "delta": -6.928
+                },
+                {
+                  "wait": "w3",
+                  "action": "m58_standUp",
+                  "delta": -9.096
+                },
+                {
+                  "wait": "w4",
+                  "action": "m58_standUp",
+                  "delta": -9.096
+                },
+                {
+                  "wait": "w5",
+                  "delta": -9.906
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "duration": 22.9,
+              "lines": [
+                {
+                  "start": 4.12,
+                  "end": 6.61,
+                  "text": "Ủa, nay đi đâu sớm vậy?"
+                },
+                {
+                  "start": 11.29,
+                  "end": 12.719999999999999,
+                  "text": "Đi làm chứ đi đâu!"
+                },
+                {
+                  "start": 12.72,
+                  "end": 14.65,
+                  "text": "Tưởng nay là Chủ nhật chứ!"
+                },
+                {
+                  "start": 18.83,
+                  "end": 20.099999999999998,
+                  "text": "Thế thì đi thôi."
+                },
+                {
+                  "start": 0,
+                  "end": 1.375,
+                  "text": "Một buổi sáng nọ."
+                },
+                {
+                  "start": 9.132,
+                  "end": 10.681,
+                  "text": "Hai người cùng cười."
+                }
+              ],
+              "adjusted": [
+                {
+                  "wait": "w0",
+                  "delta": -2.545
+                },
+                {
+                  "wait": "w1",
+                  "action": "m58_speak",
+                  "delta": -5.09
+                },
+                {
+                  "wait": "w2",
+                  "delta": -6.32
+                },
+                {
+                  "wait": "w3",
+                  "action": "m58_standUp",
+                  "delta": -7.62
+                },
+                {
+                  "wait": "w4",
+                  "action": "m58_standUp",
+                  "delta": -7.62
+                },
+                {
+                  "wait": "w5",
+                  "delta": -7.749
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "duration": 22.9,
+              "lines": [
+                {
+                  "start": 4.12,
+                  "end": 6.61,
+                  "text": "Ủa, nay đi đâu sớm vậy?"
+                },
+                {
+                  "start": 11.29,
+                  "end": 12.719999999999999,
+                  "text": "Đi làm chứ đi đâu!"
+                },
+                {
+                  "start": 12.72,
+                  "end": 14.65,
+                  "text": "Tưởng nay là Chủ nhật chứ!"
+                },
+                {
+                  "start": 18.83,
+                  "end": 20.099999999999998,
+                  "text": "Thế thì đi thôi."
+                },
+                {
+                  "start": 0,
+                  "end": 1.375,
+                  "text": "Một buổi sáng nọ."
+                },
+                {
+                  "start": 9.132,
+                  "end": 10.681,
+                  "text": "Hai người cùng cười."
+                }
+              ],
+              "adjusted": [
+                {
+                  "wait": "w0",
+                  "delta": -2.545
+                },
+                {
+                  "wait": "w1",
+                  "action": "m58_speak",
+                  "delta": -5.09
+                },
+                {
+                  "wait": "w2",
+                  "delta": -6.32
+                },
+                {
+                  "wait": "w3",
+                  "action": "m58_standUp",
+                  "delta": -7.62
+                },
+                {
+                  "wait": "w4",
+                  "action": "m58_standUp",
+                  "delta": -7.62
+                },
+                {
+                  "wait": "w5",
+                  "delta": -7.749
+                }
+              ]
+            },
+            {
+              "attempt": 4,
+              "duration": 22.9,
+              "lines": [
+                {
+                  "start": 4.12,
+                  "end": 6.61,
+                  "text": "Ủa, nay đi đâu sớm vậy?"
+                },
+                {
+                  "start": 11.29,
+                  "end": 12.719999999999999,
+                  "text": "Đi làm chứ đi đâu!"
+                },
+                {
+                  "start": 12.72,
+                  "end": 14.65,
+                  "text": "Tưởng nay là Chủ nhật chứ!"
+                },
+                {
+                  "start": 18.83,
+                  "end": 20.099999999999998,
+                  "text": "Thế thì đi thôi."
+                },
+                {
+                  "start": 0,
+                  "end": 1.375,
+                  "text": "Một buổi sáng nọ."
+                },
+                {
+                  "start": 9.132,
+                  "end": 10.681,
+                  "text": "Hai người cùng cười."
+                }
+              ],
+              "adjusted": [
+                {
+                  "wait": "w0",
+                  "delta": -2.545
+                },
+                {
+                  "wait": "w1",
+                  "action": "m58_speak",
+                  "delta": -5.09
+                },
+                {
+                  "wait": "w2",
+                  "delta": -6.32
+                },
+                {
+                  "wait": "w3",
+                  "action": "m58_standUp",
+                  "delta": -7.62
+                },
+                {
+                  "wait": "w4",
+                  "action": "m58_standUp",
+                  "delta": -7.62
+                },
+                {
+                  "wait": "w5",
+                  "delta": -7.749
+                }
+              ]
+            }
+          ],
+          "slots": [
+            [
+              "event",
+              "camera:0.0"
+            ],
+            [
+              "event",
+              "action:m58_wave"
+            ],
+            [
+              "event",
+              "expression:0.2"
+            ],
+            [
+              "wait",
+              "w0"
+            ],
+            [
+              "event",
+              "speech:line_2"
+            ],
+            [
+              "event",
+              "action:m58_march"
+            ],
+            [
+              "wait",
+              "w1"
+            ],
+            [
+              "event",
+              "action:m58_speak"
+            ],
+            [
+              "event",
+              "speech:line_3"
+            ],
+            [
+              "wait",
+              "w2"
+            ],
+            [
+              "event",
+              "speech:line_4"
+            ],
+            [
+              "event",
+              "action:m58_sitDown"
+            ],
+            [
+              "event",
+              "expression:6.5"
+            ],
+            [
+              "wait",
+              "w3"
+            ],
+            [
+              "wait",
+              "w4"
+            ],
+            [
+              "event",
+              "action:m58_standUp"
+            ],
+            [
+              "event",
+              "expression:9.2"
+            ],
+            [
+              "wait",
+              "w5"
+            ],
+            [
+              "event",
+              "speech:line_6"
+            ],
+            [
+              "wait",
+              "w6"
+            ]
+          ],
+          "sceneFile": "v2/scenes/m4_m5_pm58anthroqa_s1.json",
+          "composition": "v2/scenes/m4_m5_pm58anthroqa_s1",
+          "actionTargets": [
+            {
+              "id": "m58_wave",
+              "action": "wave",
+              "character": "anthro",
+              "relativeAt": 0.2,
+              "absoluteAt": 0.2,
+              "plannedDuration": 1.2,
+              "steps": [
+                "wave"
+              ]
+            },
+            {
+              "id": "m58_march",
+              "action": "march",
+              "character": "anthro",
+              "relativeAt": 2.0,
+              "absoluteAt": 2.0,
+              "plannedDuration": 1.2,
+              "steps": [
+                "march"
+              ]
+            },
+            {
+              "id": "m58_speak",
+              "action": "speak",
+              "character": "anthro",
+              "relativeAt": 4.2,
+              "absoluteAt": 4.2,
+              "plannedDuration": 1.2,
+              "steps": [
+                "speak"
+              ]
+            },
+            {
+              "id": "m58_sitDown",
+              "action": "sitDown",
+              "character": "anthro",
+              "relativeAt": 6.5,
+              "absoluteAt": 6.5,
+              "plannedDuration": 1.2,
+              "steps": [
+                "sitDown"
+              ]
+            },
+            {
+              "id": "m58_standUp",
+              "action": "standUp",
+              "character": "anthro",
+              "relativeAt": 9.2,
+              "absoluteAt": 9.2,
+              "plannedDuration": 1.2,
+              "steps": [
+                "standUp"
+              ]
+            }
+          ],
+          "actionTiming": [
+            {
+              "id": "m58_wave",
+              "character": "anthro",
+              "action": "wave",
+              "plannedStart": 0.2,
+              "actualStart": 0.25,
+              "plannedEnd": 1.4,
+              "actualEnd": 2.5,
+              "plannedDuration": 1.2,
+              "actualDuration": 2.25,
+              "durationSource": "plan",
+              "deltaSeconds": 0.05,
+              "deltaFrames": 1.5,
+              "status": "PARTIAL",
+              "reasons": [
+                "start drift 1.50 frames"
+              ],
+              "compiledStep": "wave"
+            },
+            {
+              "id": "m58_march",
+              "character": "anthro",
+              "action": "march",
+              "plannedStart": 2.0,
+              "actualStart": 6.61,
+              "plannedEnd": 3.2,
+              "actualEnd": 9.29,
+              "plannedDuration": 1.2,
+              "actualDuration": 2.68,
+              "durationSource": "plan",
+              "deltaSeconds": 4.61,
+              "deltaFrames": 138.3,
+              "status": "PARTIAL",
+              "reasons": [
+                "start drift 138.30 frames"
+              ],
+              "compiledStep": "march"
+            },
+            {
+              "id": "m58_speak",
+              "character": "anthro",
+              "action": "speak",
+              "plannedStart": 4.2,
+              "actualStart": 9.29,
+              "plannedEnd": 5.4,
+              "actualEnd": 11.84,
+              "plannedDuration": 1.2,
+              "actualDuration": 2.55,
+              "durationSource": "plan",
+              "deltaSeconds": 5.09,
+              "deltaFrames": 152.7,
+              "status": "PARTIAL",
+              "reasons": [
+                "start drift 152.70 frames"
+              ],
+              "compiledStep": "speak"
+            },
+            {
+              "id": "m58_sitDown",
+              "character": "anthro",
+              "action": "sitDown",
+              "plannedStart": 6.5,
+              "actualStart": 14.65,
+              "plannedEnd": 7.7,
+              "actualEnd": 15.2,
+              "plannedDuration": 1.2,
+              "actualDuration": 0.55,
+              "durationSource": "plan",
+              "deltaSeconds": 8.15,
+              "deltaFrames": 244.5,
+              "status": "PARTIAL",
+              "reasons": [
+                "start drift 244.50 frames",
+                "action tail exceeds scene end by 2.650s"
+              ],
+              "compiledStep": "sitDown"
+            },
+            {
+              "id": "m58_standUp",
+              "character": "anthro",
+              "action": "standUp",
+              "plannedStart": 9.2,
+              "actualStart": 16.82,
+              "plannedEnd": 10.4,
+              "actualEnd": 17.37,
+              "plannedDuration": 1.2,
+              "actualDuration": 0.55,
+              "durationSource": "plan",
+              "deltaSeconds": 7.62,
+              "deltaFrames": 228.6,
+              "status": "PARTIAL",
+              "reasons": [
+                "start drift 228.60 frames",
+                "action tail exceeds scene end by 4.820s"
+              ],
+              "compiledStep": "standUp"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "cab391d9ba0f7078c174685ac1a301af19e06c664a78ca9c797f111f674bd799",
+      "revision": {
+        "name": "",
+        "contextRevision": "1:29ac7891aab35ae0",
+        "fingerprint": "cab391d9ba0f7078c174685ac1a301af19e06c664a78ca9c797f111f674bd799",
+        "short": "cab391d9ba0f"
+      },
+      "compileVersion": "m4-compile/5",
+      "compiledAt": "2026-11-29T12:36:06+00:00",
+      "sync": {
+        "status": "PARTIAL",
+        "frameSeconds": 0.03333333333333333,
+        "rounding": " timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ",
+        "segments": [
+          {
+            "segmentId": "line_1",
+            "text": "Một buổi sáng nọ.",
+            "scene": "s1",
+            "sourceStart": 0.0,
+            "sourceEnd": 1.375,
+            "compiledStart": 0.0,
+            "compiledEnd": 1.375,
+            "deltaStart": 0.0,
+            "deltaEnd": 0.0,
+            "framesStart": 0,
+            "framesEnd": 0,
+            "sourceFrameStart": 0,
+            "compiledFrameStart": 0,
+            "pass": true
+          },
+          {
+            "segmentId": "line_2",
+            "text": "Ủa, nay đi đâu sớm vậy?",
+            "scene": "s1",
+            "sourceStart": 1.575,
+            "sourceEnd": 4.067,
+            "compiledStart": 4.12,
+            "compiledEnd": 6.61,
+            "deltaStart": 2.545,
+            "deltaEnd": 2.543,
+            "framesStart": 76,
+            "framesEnd": 76,
+            "sourceFrameStart": 47,
+            "compiledFrameStart": 124,
+            "pass": false
+          },
+          {
+            "segmentId": "line_3",
+            "text": "Đi làm chứ đi đâu!",
+            "scene": "s1",
+            "sourceStart": 4.667,
+            "sourceEnd": 6.1,
+            "compiledStart": 11.29,
+            "compiledEnd": 12.72,
+            "deltaStart": 6.623,
+            "deltaEnd": 6.62,
+            "framesStart": 199,
+            "framesEnd": 199,
+            "sourceFrameStart": 140,
+            "compiledFrameStart": 339,
+            "pass": false
+          },
+          {
+            "segmentId": "line_4",
+            "text": "Tưởng nay là Chủ nhật chứ!",
+            "scene": "s1",
+            "sourceStart": 6.4,
+            "sourceEnd": 8.332,
+            "compiledStart": 12.72,
+            "compiledEnd": 14.65,
+            "deltaStart": 6.32,
+            "deltaEnd": 6.318,
+            "framesStart": 190,
+            "framesEnd": 190,
+            "sourceFrameStart": 192,
+            "compiledFrameStart": 382,
+            "pass": false
+          },
+          {
+            "segmentId": "line_5",
+            "text": "Hai người cùng cười.",
+            "scene": "s1",
+            "sourceStart": 9.132,
+            "sourceEnd": 10.681,
+            "compiledStart": 9.132,
+            "compiledEnd": 10.681,
+            "deltaStart": 0.0,
+            "deltaEnd": 0.0,
+            "framesStart": 0,
+            "framesEnd": 0,
+            "sourceFrameStart": 274,
+            "compiledFrameStart": 274,
+            "pass": true
+          },
+          {
+            "segmentId": "line_6",
+            "text": "Thế thì đi thôi.",
+            "scene": "s1",
+            "sourceStart": 11.081,
+            "sourceEnd": 12.352,
+            "compiledStart": 18.83,
+            "compiledEnd": 20.1,
+            "deltaStart": 7.749,
+            "deltaEnd": 7.748,
+            "framesStart": 232,
+            "framesEnd": 232,
+            "sourceFrameStart": 332,
+            "compiledFrameStart": 565,
+            "pass": false
+          }
+        ],
+        "problems": [
+          "line_2: start Δ2.545s, end Δ2.543s exceeds one frame",
+          "line_3: start Δ6.623s, end Δ6.620s exceeds one frame",
+          "line_4: start Δ6.320s, end Δ6.318s exceeds one frame",
+          "line_6: start Δ7.749s, end Δ7.748s exceeds one frame"
+        ],
+        "audio": {
+          "duration": 12.55,
+          "format": "mp3",
+          "revision": "4d7d2b5be4888a0b95684e152b69d6c552fb538c2836767a8c68533cb7b2467b",
+          "mergeFingerprint": "9012a5b68a14fcb0eae775cd2c73f1638439d6b448a309ddea63d740f8b7b48b",
+          "codec": "mp3",
+          "size": 504728,
+          "sha256": "9e900da7680a91b87130375ef215488a4800c73e695a4a22f5a21469d7bad4d9",
+          "integrity": "copied from unified project"
+        },
+        "gaps": [
+          {
+            "after": "line_1",
+            "declared": 0.2,
+            "compiled": 2.745
+          },
+          {
+            "after": "line_2",
+            "declared": 0.6,
+            "compiled": 4.68
+          },
+          {
+            "after": "line_3",
+            "declared": 0.3,
+            "compiled": 0.0
+          },
+          {
+            "after": "line_4",
+            "declared": 0.8,
+            "compiled": -5.518
+          },
+          {
+            "after": "line_5",
+            "declared": 0.4,
+            "compiled": 8.149
+          }
+        ]
+      }
+    },
+    "sceneFile": "v2/scenes/m4_m5_pm58anthroqa_s1.json",
+    "composition": "v2/scenes/m4_m5_pm58anthroqa_s1",
+    "actionTargets": [
+      {
+        "id": "m58_wave",
+        "action": "wave",
+        "character": "anthro",
+        "relativeAt": 0.2,
+        "absoluteAt": 0.2,
+        "plannedDuration": 1.2,
+        "steps": [
+          "wave"
+        ]
+      },
+      {
+        "id": "m58_march",
+        "action": "march",
+        "character": "anthro",
+        "relativeAt": 2.0,
+        "absoluteAt": 2.0,
+        "plannedDuration": 1.2,
+        "steps": [
+          "march"
+        ]
+      },
+      {
+        "id": "m58_speak",
+        "action": "speak",
+        "character": "anthro",
+        "relativeAt": 4.2,
+        "absoluteAt": 4.2,
+        "plannedDuration": 1.2,
+        "steps": [
+          "speak"
+        ]
+      },
+      {
+        "id": "m58_sitDown",
+        "action": "sitDown",
+        "character": "anthro",
+        "relativeAt": 6.5,
+        "absoluteAt": 6.5,
+        "plannedDuration": 1.2,
+        "steps": [
+          "sitDown"
+        ]
+      },
+      {
+        "id": "m58_standUp",
+        "action": "standUp",
+        "character": "anthro",
+        "relativeAt": 9.2,
+        "absoluteAt": 9.2,
+        "plannedDuration": 1.2,
+        "steps": [
+          "standUp"
+        ]
+      }
+    ],
+    "actionTiming": [
+      {
+        "id": "m58_wave",
+        "character": "anthro",
+        "action": "wave",
+        "plannedStart": 0.2,
+        "actualStart": 0.25,
+        "plannedEnd": 1.4,
+        "actualEnd": 2.5,
+        "plannedDuration": 1.2,
+        "actualDuration": 2.25,
+        "durationSource": "plan",
+        "deltaSeconds": 0.05,
+        "deltaFrames": 1.5,
+        "status": "PARTIAL",
+        "reasons": [
+          "start drift 1.50 frames"
+        ],
+        "compiledStep": "wave"
+      },
+      {
+        "id": "m58_march",
+        "character": "anthro",
+        "action": "march",
+        "plannedStart": 2.0,
+        "actualStart": 6.61,
+        "plannedEnd": 3.2,
+        "actualEnd": 9.29,
+        "plannedDuration": 1.2,
+        "actualDuration": 2.68,
+        "durationSource": "plan",
+        "deltaSeconds": 4.61,
+        "deltaFrames": 138.3,
+        "status": "PARTIAL",
+        "reasons": [
+          "start drift 138.30 frames"
+        ],
+        "compiledStep": "march"
+      },
+      {
+        "id": "m58_speak",
+        "character": "anthro",
+        "action": "speak",
+        "plannedStart": 4.2,
+        "actualStart": 9.29,
+        "plannedEnd": 5.4,
+        "actualEnd": 11.84,
+        "plannedDuration": 1.2,
+        "actualDuration": 2.55,
+        "durationSource": "plan",
+        "deltaSeconds": 5.09,
+        "deltaFrames": 152.7,
+        "status": "PARTIAL",
+        "reasons": [
+          "start drift 152.70 frames"
+        ],
+        "compiledStep": "speak"
+      },
+      {
+        "id": "m58_sitDown",
+        "character": "anthro",
+        "action": "sitDown",
+        "plannedStart": 6.5,
+        "actualStart": 14.65,
+        "plannedEnd": 7.7,
+        "actualEnd": 15.2,
+        "plannedDuration": 1.2,
+        "actualDuration": 0.55,
+        "durationSource": "plan",
+        "deltaSeconds": 8.15,
+        "deltaFrames": 244.5,
+        "status": "PARTIAL",
+        "reasons": [
+          "start drift 244.50 frames",
+          "action tail exceeds scene end by 2.650s"
+        ],
+        "compiledStep": "sitDown"
+      },
+      {
+        "id": "m58_standUp",
+        "character": "anthro",
+        "action": "standUp",
+        "plannedStart": 9.2,
+        "actualStart": 16.82,
+        "plannedEnd": 10.4,
+        "actualEnd": 17.37,
+        "plannedDuration": 1.2,
+        "actualDuration": 0.55,
+        "durationSource": "plan",
+        "deltaSeconds": 7.62,
+        "deltaFrames": 228.6,
+        "status": "PARTIAL",
+        "reasons": [
+          "start drift 228.60 frames",
+          "action tail exceeds scene end by 4.820s"
+        ],
+        "compiledStep": "standUp"
+      }
+    ],
+    "timingStatus": "PARTIAL — compiler measured drift; no MP4 rendered in M5.8"
+  },
+  "capabilityMatrix": {
+    "runtime": "0.81.0",
+    "types": {
+      "human": {
+        "characterType": "human",
+        "rigFamily": "humanoid",
+        "supported": true,
+        "factory": "createCharacter",
+        "actions": [
+          "idle",
+          "wave",
+          "thumbsUp",
+          "point",
+          "present",
+          "nod",
+          "shake",
+          "shrug",
+          "march",
+          "stroll",
+          "stepInPlace",
+          "walkForward",
+          "walkAway",
+          "speak",
+          "explain",
+          "worry",
+          "express",
+          "turn",
+          "sit",
+          "cheer",
+          "drink",
+          "stroke",
+          "write",
+          "call",
+          "typing",
+          "listen",
+          "clap",
+          "countFingers",
+          "checkWatch",
+          "scratchHead",
+          "headInHands",
+          "bow",
+          "wai",
+          "examine",
+          "giveTreat",
+          "shine",
+          "ponder",
+          "crossArms",
+          "handsOnHips",
+          "introduce",
+          "callOut",
+          "relief",
+          "startle",
+          "lookAround",
+          "thumbsDown",
+          "stopSign",
+          "fingerWag",
+          "beckon",
+          "fingerHeart",
+          "vSign",
+          "brush",
+          "throwBall",
+          "takeTemp",
+          "laugh",
+          "wipeTears",
+          "facepalm",
+          "shush",
+          "okSign",
+          "salute",
+          "bandage",
+          "putCone",
+          "showXray",
+          "offerHand",
+          "offerCheek",
+          "clipNails",
+          "eyeDrops",
+          "cleanEars",
+          "scanChip",
+          "restrain",
+          "washHands",
+          "holdSign",
+          "showSize",
+          "yawnStretch",
+          "wipeCounter",
+          "walk",
+          "enter",
+          "exit",
+          "hurry",
+          "sitDown",
+          "standUp",
+          "face",
+          "hideItem",
+          "showItem",
+          "phoneDown",
+          "kneel",
+          "ride",
+          "getOff",
+          "lookAt",
+          "putOnGloves",
+          "handOver",
+          "take",
+          "carry",
+          "handshake",
+          "handOverPet",
+          "takePet",
+          "weigh",
+          "givePill",
+          "highFive",
+          "hug",
+          "patShoulder",
+          "whisper",
+          "hearWhisper",
+          "handOverBag",
+          "takeBag",
+          "joinSelfie",
+          "giveChange",
+          "takeChange",
+          "takeCard",
+          "pullToy",
+          "showPhone",
+          "tapPhone",
+          "phoneUp",
+          "inject",
+          "putDown",
+          "leash",
+          "unleash",
+          "notify",
+          "readChart",
+          "takeOffGloves",
+          "takeSelfie",
+          "payByQR",
+          "payByCard",
+          "stampCard",
+          "pourDrink"
+        ],
+        "expressions": [
+          "happy",
+          "sad",
+          "surprised",
+          "angry",
+          "thinking",
+          "laughing",
+          "worried",
+          "confused",
+          "tired",
+          "crying",
+          "embarrassed",
+          "sleepy"
+        ],
+        "wear": [
+          "mask",
+          "gloves",
+          "cap"
+        ],
+        "configGroups": [
+          "proportions",
+          "arms",
+          "sleeves",
+          "legs",
+          "faceShape",
+          "brows",
+          "browPosition",
+          "posture",
+          "features"
+        ],
+        "snapshot": "config",
+        "versionedBy": "version"
+      },
+      "animal": {
+        "characterType": "animal",
+        "rigFamily": "quadruped",
+        "supported": true,
+        "factory": "createPet",
+        "actions": [
+          "idle",
+          "wagTail",
+          "bark",
+          "sit",
+          "tiltHead",
+          "jump",
+          "beg",
+          "givePaw",
+          "sniff",
+          "unwell",
+          "walk",
+          "enter",
+          "exit",
+          "scratchItch",
+          "limp",
+          "tremble",
+          "eat",
+          "drink",
+          "cough",
+          "openMouth",
+          "shakeOff",
+          "sneeze",
+          "pant",
+          "yawn",
+          "rub",
+          "fetch",
+          "greet",
+          "play",
+          "chew",
+          "express",
+          "rollOver",
+          "chaseTail",
+          "lick",
+          "hide",
+          "playBow",
+          "howl",
+          "dig",
+          "carryToy",
+          "leanOnLeg",
+          "tugOfWar",
+          "shiverAtVet",
+          "struggle",
+          "groggy",
+          "pawAtCone",
+          "sitDown",
+          "standUp",
+          "face",
+          "lieDown",
+          "sleep",
+          "goIn",
+          "comeOut",
+          "meow",
+          "purr",
+          "lickPaw",
+          "stretch",
+          "hiss",
+          "tailSwish",
+          "pounce",
+          "knead",
+          "groomFace",
+          "loaf",
+          "slowBlink",
+          "batToy",
+          "archBack",
+          "sitInBox",
+          "hop",
+          "thump",
+          "eatCarrot",
+          "binky",
+          "flop",
+          "periscope",
+          "noseTwitch"
+        ],
+        "expressions": [
+          "happy",
+          "excited",
+          "sad",
+          "scared",
+          "angry",
+          "curious",
+          "guilty",
+          "pain",
+          "sleepy"
+        ],
+        "wear": [
+          "cone",
+          "bandage"
+        ],
+        "configGroups": [
+          "colors",
+          "shape"
+        ],
+        "snapshot": "config",
+        "versionedBy": "configVersion"
+      },
+      "anthropomorphic": {
+        "characterType": "anthropomorphic",
+        "rigFamily": "humanoid_compatible",
+        "supported": true,
+        "factory": "createAnthropomorphic",
+        "contract": "m5-8-anthro/1",
+        "profiles": {
+          "capybara": {
+            "id": "capybara",
+            "name": "Capybara (QA biped)",
+            "rigFamily": "humanoid_compatible",
+            "geometryClass": "B_geometry_extension",
+            "version": 1,
+            "actions": [
+              "idle",
+              "march",
+              "wave",
+              "speak",
+              "sitDown",
+              "standUp"
+            ],
+            "expressions": [
+              "neutral",
+              "happy",
+              "sad",
+              "angry",
+              "surprised"
+            ],
+            "speech": true,
+            "props": [
+              "cup",
+              "clipboard",
+              "phone"
+            ],
+            "wear": [
+              "mask",
+              "gloves",
+              "cap"
+            ],
+            "limits": [
+              "no long tail",
+              "no phoneme-level lip-sync",
+              "no quadruped actions",
+              "not visually approved"
+            ],
+            "configGroups": [
+              "proportions",
+              "arms",
+              "legs",
+              "faceShape",
+              "features",
+              "colors"
+            ]
+          }
+        },
+        "status": "RUNTIME_EXTENSION_INSTALLED",
+        "note": "B_geometry_extension on RigSVG. Runtime mechanics are native humanoid; only head/face drawing slots are species-specific."
+      }
+    },
+    "rigFamilies": {
+      "humanoid": {
+        "frame": {
+          "w": 400,
+          "h": 470
+        },
+        "supported": true
+      },
+      "quadruped": {
+        "frame": {
+          "w": 400,
+          "h": 330
+        },
+        "supported": true
+      },
+      "humanoid_compatible": {
+        "frame": {
+          "w": 400,
+          "h": 470
+        },
+        "supported": true,
+        "factory": "createAnthropomorphic"
+      }
+    },
+    "extensionClasses": {
+      "A_config_based": "existing species + config snapshot (variant only, not a new species)",
+      "B_geometry_extension": "new drawing slots on an existing rig — REQUIRES_RUNTIME_EXTENSION",
+      "C_rig_extension": "new topology/animation contract — REQUIRES_RUNTIME_EXTENSION",
+      "D_unsupported": "no safe extension path today"
+    }
+  },
+  "catalogCounts": {
+    "people": 22,
+    "pets": 12,
+    "personActions": 124,
+    "petActions": 72,
+    "petActionGroups": 3,
+    "combos": 16,
+    "expressions": 12,
+    "props": 17,
+    "v2Presets": 6,
+    "anthropomorphicProfiles": 1,
+    "anthropomorphicActions": 6
+  },
+  "fileHashes": {
+    "runtime/rig-anthro.js": "474a9d7d24d4ff57e0f13c1cb2ddee13a9898d5bccf30ec2895cf2111fc3fade",
+    "runtime/index.js": "1ead279dfd27f5ce6f4c805d8eb0048518baa06e63ea85928e54160552ae2ac0",
+    "dist/character.iife.js": "25901afdc69d9ddaf62beb0bc13e2295509edd2ef8266ad67c824a9f5500a4ff",
+    "v2/data/catalog.json": "b816499d8fc210b363bba03394755b58d3a361f382ef9ef2112b071b35097a1b",
+    "v2/data/characters/qa_anthro_capybara.json": "1c4108e7171583d0255560e180ab9588f13c853d051d34c89ac683b6386ba567",
+    "docs/qa/m5-8-20261129_1923/m5-8-director-plan.json": "2786b7ea6993d31a0a451f82eb50da041b5e0f87c6260bb67f5c81669c3f835c"
+  },
+  "limitations": [
+    "Visual review is PENDING_USER; screenshots are runtime evidence, not approval.",
+    "Only capybara profile and six actions are enabled; no 124-action blanket compatibility.",
+    "sitDown/standUp and other native actions are inherited, not re-authored.",
+    "Prop/wear slots are inherited from createCharacter but not separately runtime-probed.",
+    "Director compile succeeded but action timing is PARTIAL; no render performed.",
+    "Human/animal regression is catalog-level smoke only; no full regression rerun.",
+    "M5.7 Southern voice expansion remains BLOCKED; no new voice model or fake voice."
+  ]
+}

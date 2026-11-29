@@ -390,6 +390,18 @@ def known_animals():
     return out
 
 
+def known_anthros():
+    """M5.8 custom bipedal assets: stable ID + verified geometryProfile."""
+    out = {}
+    for path in sorted(os.listdir(CHARACTERS)) if os.path.isdir(CHARACTERS) else []:
+        if not path.endswith('.json') or path.startswith('.'):
+            continue
+        record = read_json(os.path.join(CHARACTERS, path), {}) or {}
+        if record.get('type') == 'anthropomorphic' and record.get('id'):
+            out[record['id']] = record
+    return out
+
+
 def pet_action_ids(data=None):
     data = data or load_catalogs()
     catalog = data['catalog']
@@ -534,6 +546,23 @@ def context_for(project):
         })
     animal_templates = [{'id': item['id'], 'name': item.get('name'), 'type': 'animal', 'source': 'native pet template'}
                         for item in data['catalog'].get('pets', [])]
+    anthro_items = []
+    profiles = data['catalog'].get('anthropomorphicProfiles') or {}
+    for ident, record in known_anthros().items():
+        profile = record.get('geometryProfile')
+        capability = profiles.get(profile) or {}
+        anthro_items.append({
+            'id': ident, 'name': record.get('name') or ident, 'type': 'anthropomorphic',
+            'rigFamily': 'humanoid_compatible', 'geometryProfile': profile,
+            'stableId': ident, 'version': record.get('version') or 1,
+            'source': 'Universal Character Builder · B_geometry_extension',
+            'snapshot': record.get('config'),
+            'compatibleActions': list(capability.get('actions') or []),
+            'compatibleExpressions': list(capability.get('expressions') or []),
+            'speechSupport': bool(capability.get('speech')),
+            'propCompatibility': list(capability.get('props') or []),
+            'visualQualification': 'PENDING_USER — runtime probe only, no visual approval',
+        })
     backgrounds = [{'id': item['id'], 'name': item.get('name'), 'group': item.get('group'),
                     'width': item.get('width'), 'height': item.get('height'),
                     'aspectRatio': item.get('aspectRatio'),
@@ -617,8 +646,9 @@ def context_for(project):
             'customHumans': [item for item in people if item.get('source') != 'V2 catalog'],
             'animalTemplates': animal_templates,
             'customAnimals': animal_items,
+            'customAnthropomorphic': anthro_items,
             'snapshots': project.get('snapshots') or {},
-            'note': 'Giữ nguyên characterId + snapshot của một nhân vật xuyên các scene. Animal dùng baseSpecies + config snapshot.',
+            'note': 'Giữ nguyên characterId + snapshot của một nhân vật xuyên các scene. Animal dùng baseSpecies; anthropomorphic dùng geometryProfile + config snapshot. Chỉ action trong compatibleActions được phép.',
         },
         'characterCapabilities': data['catalog'].get('characterCapabilities') or {},
         'actionCompatibility': data['catalog'].get('actionCompatibility') or {},
@@ -699,8 +729,11 @@ def instructions_for(context):
         'Mood của thú chỉ lấy từ `petActions.expressions`; mọi action/cảm xúc đều giữ trạng thái PARTIAL '
         'cho đến khi có nghiệm thu hình ảnh riêng.',
         animal_line,
-        '`characterCapabilities.types` cho biết type nào có factory thật. `anthropomorphic` có '
-        '`supported=false` / `REQUIRES_RUNTIME_EXTENSION`: KHÔNG được đưa vào casting hay plan production.',
+        'Anthropomorphic assets hợp lệ nằm ở `characters.customAnthropomorphic`; dùng stable ID làm '
+        '`assetId` và giữ `geometryProfile` từ context. Chỉ dùng action/expression trong '
+        '`compatibleActions`/`compatibleExpressions`; runtime là humanoid mở rộng geometry, không phải thú bốn chân.',
+        '`characterCapabilities.types` cho biết type nào có factory thật. Chỉ type có `supported=true` '
+        'và profile được runtime-probe mới được đưa vào plan; trạng thái thẩm mỹ vẫn là PENDING_USER.',
         '`actionCompatibility` mô tả characterType/rigFamily/species được phép của từng action; '
         'mảng rỗng nghĩa là "chưa khai báo", không phải "đã chứng minh là không có".',
         '`speakerId`, `voiceProfileId`, `characterId` và `instanceId` là bốn định danh riêng. '
@@ -806,9 +839,9 @@ def validate_plan(project, plan):
         if FORBIDDEN_CODE.search(value) or FORBIDDEN_PATH.search(value):
             errors.append(f'{path}: arbitrary code or path traversal is not allowed')
         # M5.4: unsupported families must never reach a production plan.
-        if path.endswith('characterType') and value not in ('human', 'animal'):
-            errors.append(f'{path}: characterType {value!r} is REQUIRES_RUNTIME_EXTENSION — not production-ready')
-        if path.endswith('rigFamily') and value not in ('humanoid', 'quadruped'):
+        if path.endswith('characterType') and value not in ('human', 'animal', 'anthropomorphic'):
+            errors.append(f'{path}: characterType {value!r} has no verified runtime')
+        if path.endswith('rigFamily') and value not in ('humanoid', 'quadruped', 'humanoid_compatible'):
             errors.append(f'{path}: rigFamily {value!r} has no implemented runtime')
     if plan.get('schemaVersion') != SCHEMA_VERSION:
         errors.append(f'schemaVersion: expected {SCHEMA_VERSION!r}')
@@ -843,6 +876,8 @@ def validate_plan(project, plan):
     data = load_catalogs()
     people = set(known_people())
     animals = known_animals()
+    anthros = known_anthros()
+    profiles = data['catalog'].get('anthropomorphicProfiles') or {}
     pet_ids = pet_action_ids(data)
     pet_expr_ids = set(data['catalog'].get('petExpressions') or [])
     capabilities = data['catalog'].get('petCapabilities') or {}
@@ -875,13 +910,18 @@ def validate_plan(project, plan):
         errors.append('dialogue audioRevision: attached narration is stale; merge the current dialogue revision first')
     casting = {item.get('instance'): item for item in (plan.get('casting') or [])
                if isinstance(item, dict) and isinstance(item.get('instance'), str)}
-    asset_kind = {instance: ('animal' if item.get('characterId') in animals else 'human')
+    asset_kind = {instance: ('animal' if item.get('characterId') in animals
+                             else 'anthropomorphic' if item.get('characterId') in anthros else 'human')
                   for instance, item in casting.items()}
     animal_species = {instance: animals[item['characterId']].get('baseSpecies')
                       for instance, item in casting.items() if item.get('characterId') in animals}
+    anthro_profile = {instance: anthros[item['characterId']].get('geometryProfile')
+                      for instance, item in casting.items() if item.get('characterId') in anthros}
     for instance, item in casting.items():
-        if item.get('characterId') not in people and item.get('characterId') not in animals:
+        if item.get('characterId') not in people and item.get('characterId') not in animals and item.get('characterId') not in anthros:
             errors.append(f'casting.{instance}.characterId: unknown character {item.get("characterId")!r}')
+        if item.get('characterId') in anthros and anthro_profile[instance] not in profiles:
+            errors.append(f'casting.{instance}.geometryProfile: unsupported profile {anthro_profile[instance]!r}')
     shared_assets = {}
     for instance, item in casting.items():
         shared_assets.setdefault(item.get('characterId'), set()).add(instance)
@@ -927,7 +967,7 @@ def validate_plan(project, plan):
             if instance in instances:
                 errors.append(f'{tag}: duplicate instance {instance!r}')
             instances.add(instance)
-            if who.get('assetId') not in people and who.get('assetId') not in animals:
+            if who.get('assetId') not in people and who.get('assetId') not in animals and who.get('assetId') not in anthros:
                 errors.append(f'{tag}.assetId: unknown character {who.get("assetId")!r}')
             if instance not in casting:
                 errors.append(f'{tag}: instance missing from casting')
@@ -983,6 +1023,7 @@ def validate_plan(project, plan):
             if not isinstance(item, dict):
                 errors.append(f'{tag}: must be an object'); continue
             action = item.get('action')
+            meta = actions_meta.get(action or {}, {})
             kind = asset_kind.get(item.get('character'), 'human')
             if kind == 'animal':
                 species = animal_species.get(item.get('character'))
@@ -991,6 +1032,15 @@ def validate_plan(project, plan):
                     errors.append(f'{tag}.action: {action!r} is not compatible with animal {species!r}')
                 if action in action_ids:
                     errors.append(f'{tag}.action: human action {action!r} cannot be used on an animal')
+            elif kind == 'anthropomorphic':
+                profile = anthro_profile.get(item.get('character'))
+                allowed = set((profiles.get(profile) or {}).get('actions') or [])
+                if action not in allowed:
+                    errors.append(f'{tag}.action: {action!r} is not runtime-verified for anthropomorphic {profile!r}')
+                elif item.get('props') or (meta.get('prop') and _has_prop(scene, meta['prop'])):
+                    allowed_props = set((profiles.get(profile) or {}).get('props') or [])
+                    if meta.get('prop') not in allowed_props:
+                        errors.append(f'{tag}.action: prop {meta.get("prop")!r} is not verified for anthropomorphic {profile!r}')
             else:
                 if action not in action_ids:
                     errors.append(f'{tag}.action: unknown action {action!r}')
@@ -1005,7 +1055,6 @@ def validate_plan(project, plan):
                     a - FRAME <= at <= b + FRAME for a, b in speaking.get(item.get('character'), [])):
                 errors.append(f'{tag}: action at {at:.3f}s overlaps {item.get("character")!r} speaking — '
                               'use another character or place it in a gap (actions appended after `say` shift later captions)')
-            meta = actions_meta.get(item.get('action') or {}, {})
             hint = float(meta.get('durationHint') or 1.4)
             finish = at + float(item.get('duration') or hint)
             if finish > end + 0.25:
@@ -1034,9 +1083,14 @@ def validate_plan(project, plan):
             if not isinstance(item, dict):
                 errors.append(f'{tag}: must be an object'); continue
             expression = item.get('expression')
-            if asset_kind.get(item.get('character'), 'human') == 'animal':
+            kind = asset_kind.get(item.get('character'), 'human')
+            if kind == 'animal':
                 if expression not in pet_expr_ids:
                     errors.append(f'{tag}.expression: unknown pet expression {expression!r}')
+            elif kind == 'anthropomorphic':
+                allowed = set((profiles.get(anthro_profile.get(item.get('character'))) or {}).get('expressions') or [])
+                if expression not in allowed:
+                    errors.append(f'{tag}.expression: {expression!r} is not supported by anthropomorphic profile')
             elif expression not in expression_ids:
                 errors.append(f'{tag}.expression: unknown expression {expression!r}')
             if item.get('character') not in instances:

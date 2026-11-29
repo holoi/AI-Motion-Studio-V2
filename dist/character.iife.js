@@ -11367,6 +11367,100 @@ class RigThu {
 return { RigThu };
 })();
 
+/* ───── runtime/rig-anthro.js ───── */
+__m['runtime/rig-anthro.js'] = (function () {
+// rig-anthro.js — M5.8 MINIMAL geometry extension for anthropomorphic animals.
+//
+// This module does NOT own a skeleton, action engine or lip-sync. It registers a
+// data-driven RigSVG definition: the native humanoid frame draws a bipedal body,
+// arms, hands, mouth channels and expressions; only the head/face drawing slots
+// are replaced with a species silhouette. No quadruped rig is rotated or scaled.
+
+const ANTHROPOMORPHIC_RUNTIME = 'm5-8-anthro/1';
+
+/** One verified profile. Additional species need their own reviewed geometry entry. */
+const ANTHRO_PROFILES = {
+  capybara: {
+    id: 'capybara',
+    name: 'Capybara (QA biped)',
+    rigFamily: 'humanoid_compatible',
+    geometryClass: 'B_geometry_extension',
+    version: 1,
+    actions: ['idle', 'march', 'wave', 'speak', 'sitDown', 'standUp'],
+    expressions: ['neutral', 'happy', 'sad', 'angry', 'surprised'],
+    speech: true,
+    props: ['cup', 'clipboard', 'phone'],
+    wear: ['mask', 'gloves', 'cap'],
+    limits: ['no long tail', 'no phoneme-level lip-sync', 'no quadruped actions', 'not visually approved'],
+  },
+};
+
+/** Public read-only template for the Builder and Director context. */
+function anthroTemplate(profile) {
+  const p = ANTHRO_PROFILES[profile];
+  if (!p) throw new Error(`[anthro] unsupported geometryProfile "${profile}" (available: ${Object.keys(ANTHRO_PROFILES).join(', ')})`);
+  return { ...p, actions: [...p.actions], expressions: [...p.expressions], wear: [...p.wear], props: [...p.props],
+           configGroups: ['proportions', 'arms', 'legs', 'faceShape', 'features', 'colors'] };
+}
+
+/**
+ * Build a RigSVG definition from the existing humanoid base + one geometry
+ * profile. `outfit` is the already-public kit.outfits.<name> object supplied by
+ * index.js; no drawing function is generated from user JSON.
+ */
+function anthroDefinition(profile, outfit, definitionToInternal) {
+  const p = anthroTemplate(profile);
+  const fur = '#876442', furDark = '#63472e', furLight = '#a98258';
+  const publicDefinition = {
+    ...(outfit || {}),
+    name: p.name,
+    backHair: 'none',
+    mauSoSau: 'skin',
+    colors: { skin: fur, skinShadow: furDark, hair: furDark, hairHighlight: furLight,
+              top: '#4a6b78', topShadow: '#39515c', trousers: '#4b4438', shoes: '#3d352b',
+              accent: '#b98452', lips: '#70483c', iris: '#241a12', brows: furDark,
+              fur: fur, furLight: furLight, furDark: furDark, nose: '#39291f', earInner: '#c08e79' },
+    proportions: undefined,
+    // Bipedal chibi proportions: broad head and barrel torso, short but real legs.
+    coDau: 1.24, coThan: 0.94, coChan: 0.92, dauLech: 10, torsoWidth: 1.12,
+    daiCanhTay: 1.02, daiCangTay: 0.82, dayTay: 0.88, coBanTay: 1.05,
+    daiDui: 1.18, daiOng: 1.08, dayChan: 1.12, cachChan: 15, coBanChan: 1.08,
+    tayDai: false, skirt: null,
+    khuon: { rong: 50, cao: 40, cam: 40, yRong: -8, tranVuong: 0.42, hamVuong: 0.34, rongTran: 0.98, rongCam: 0.9 },
+    matX: 22, matY: -2, mayY: -24, maY: 20, maX: 33, miengY: 35, moiRong: 2,
+    taiX: 43, maRong: 9, miengRong: 1.65, netLech: 20,
+    muiY: 12, muiCo: 1,
+    may: { dai: 8, day: 3, cong: 1.4, thon: 0.2, xech: 0 },
+    nghi: { cuoi: 0.2, mieng: 0.12, batL: 8, batR: 8, cangL: -18, cangR: -18 },
+    // Capybara silhouette: square blunt snout, small round ears, no human hair.
+    dau: () => 'M -48 -40 Q -48 -54 -32 -57 Q 0 -63 32 -57 Q 48 -54 48 -40 '
+             + 'L 47 6 Q 46 26 30 36 Q 0 46 -30 36 Q -46 26 -47 6 Z',
+    toc: (p, m) => `<g id="${p}-tocTruoc" fill="${m.toc}">
+      <path d="M -30 -52 Q -16 -62 0 -55 Q 16 -62 30 -52 Q 12 -57 0 -51 Q -12 -57 -30 -52 Z"/>
+      <path d="M -42 -45 Q -46 -58 -34 -61" fill="none" stroke="${m.tocSang}" stroke-width="2" opacity=".5"/>
+    </g>`,
+    mat: (p, ben, m) => `<g id="${p}-mat${ben}">
+      <ellipse rx="8" ry="7" fill="#f7ead8"/>
+      <g id="${p}-nguoi${ben}"><ellipse rx="6.4" ry="6" fill="${m.mat}"/>
+        <circle cx="1.6" cy="-1.8" r="1.8" fill="#fff"/><circle cx="-2" cy="2" r=".7" fill="#fff" opacity=".7"/></g>
+    </g>`,
+    mui: (m) => `<ellipse cx="0" cy="2" rx="9" ry="5.5" fill="${m.nose || '#39291f'}"/>
+      <path d="M -2.5 6 Q 0 9 2.5 6" stroke="#1f1712" stroke-width="1.1" fill="none" stroke-linecap="round"/>`,
+    net: (p, m) => `<g>
+      <ellipse cx="0" cy="24" rx="25" ry="16" fill="${m.furLight || m.da}" opacity=".9"/>
+      <path d="M -21 18 Q -10 12 0 14 Q 10 12 21 18" fill="none" stroke="${m.furDark || m.daToi}" stroke-width="1.3" opacity=".6"/>
+      <ellipse cx="-43" cy="-39" rx="6.5" ry="7.5" fill="${m.earInner || '#c08e79'}"/>
+      <ellipse cx="43" cy="-39" rx="6.5" ry="7.5" fill="${m.earInner || '#c08e79'}"/>
+    </g>`,
+    anthropomorphicProfile: profile,
+    runtimeRequirements: { runtime: '0.81.0', rig: 'humanoid', geometryClass: p.geometryClass, contract: ANTHROPOMORPHIC_RUNTIME },
+  };
+  return definitionToInternal(publicDefinition);
+}
+
+return { ANTHROPOMORPHIC_RUNTIME, ANTHRO_PROFILES, anthroTemplate, anthroDefinition };
+})();
+
 /* ───── runtime/characters.js ───── */
 __m['runtime/characters.js'] = (function () {
 // characters.js — BA NHÂN VẬT có sẵn, dựng trên bộ xương của bác sĩ thú y, và BỘ ĐỒ NGHỀ
@@ -16674,6 +16768,7 @@ __m['runtime/index.js'] = (function () {
 // tệp này là nơi DUY NHẤT gọi nó.
 const { RigSVG } = __m['runtime/rig-svg.js'];
 const { RigThu } = __m['runtime/rig-thu.js'];
+const { ANTHRO_PROFILES, ANTHROPOMORPHIC_RUNTIME, anthroTemplate, anthroDefinition } = __m['runtime/rig-anthro.js'];
 const { dangKyDau, KIT } = __m['runtime/characters.js'];
 const { createProp, PROP_KINDS } = __m['runtime/props.js'];
 const { child, teen, adult, tall, stocky } = __m['runtime/bodies.js'];
@@ -16955,6 +17050,32 @@ function createPet(host, { species = 'dog', config, wear = [] } = {}) {
 }
 
 /**
+ * M5.8 — anthropomorphic geometry extension. The factory registers a stable ID
+ * as a RigSVG definition, then reuses createCharacter() so the SAME humanoid
+ * skeleton, native action scheduling, mouth channels, expressions, props and
+ * camera are used. Only the head/face drawing slots are species-specific.
+ */
+function createAnthropomorphic(host, { id, profile = 'capybara', config, items = null, itemsHidden = false, wear = [], outfit = 'tee' } = {}) {
+  const template = anthroTemplate(profile);                  // rejects unknown profiles
+  if (!/^[a-z][a-z0-9_]{0,63}$/.test(id || '')) throw new Error('[anthro] id must be a lowercase stable ID');
+  const definition = anthroDefinition(profile, kit.outfits[outfit] || kit.outfits.tee, definitionToInternal);
+  RigSVG.dangKy(id, definition);
+  const built = createCharacter(host, { id, config: config === undefined ? bakedConfigs[id] || null : config, items, itemsHidden, wear });
+  built.characterType = 'anthropomorphic';
+  built.rigFamily = 'humanoid_compatible';
+  built.geometryProfile = profile;
+  built.runtimeContract = ANTHROPOMORPHIC_RUNTIME;
+  return built;
+}
+
+/** Reject actions that were never runtime-verified for an anthropomorphic profile. */
+function assertAnthropomorphicAction(profile, action) {
+  const template = anthroTemplate(profile);
+  if (!template.actions.includes(action)) throw new Error(`[anthro] action "${action}" is not runtime-verified for ${profile}`);
+  return action;
+}
+
+/**
  * Dữ liệu chỉ-đọc cho Universal Builder: bản mẫu gốc của một loài thú đã đăng ký.
  * Không tạo ID mới, không vẽ hình; Builder chỉ đọc bảng màu/khoảng shape/action có thật.
  */
@@ -17007,16 +17128,17 @@ function characterCapabilities() {
         configGroups: ['colors', 'shape'], snapshot: 'config', versionedBy: 'configVersion',
       },
       anthropomorphic: {
-        characterType: 'anthropomorphic', rigFamily: 'humanoid_compatible', supported: false,
-        status: 'REQUIRES_RUNTIME_EXTENSION', factory: null,
-        missing: ['animal head/ear/muzzle/tail geometry slots', 'matching expression anchors', 'bipedal topology validation'],
-        note: 'Metadata only. No factory, no geometry and no action set — never sent to a Director plan.',
+        characterType: 'anthropomorphic', rigFamily: 'humanoid_compatible', supported: true,
+        factory: 'createAnthropomorphic', contract: ANTHROPOMORPHIC_RUNTIME,
+        profiles: Object.fromEntries(Object.keys(ANTHRO_PROFILES).map((key) => [key, anthroTemplate(key)])),
+        status: 'RUNTIME_EXTENSION_INSTALLED',
+        note: 'B_geometry_extension on RigSVG. Runtime mechanics are native humanoid; only head/face drawing slots are species-specific.',
       },
     },
     rigFamilies: {
       humanoid: { frame: { ...RigSVG.KHUNG }, supported: true },
       quadruped: { frame: { ...RigThu.KHUNG }, supported: true },
-      humanoid_compatible: { frame: null, supported: false, status: 'REQUIRES_RUNTIME_EXTENSION' },
+      humanoid_compatible: { frame: { ...RigSVG.KHUNG }, supported: true, factory: 'createAnthropomorphic' },
     },
     extensionClasses: {
       A_config_based: 'existing species + config snapshot (variant only, not a new species)',
@@ -17050,6 +17172,8 @@ function list() {
     people: Object.fromEntries(Object.entries(RigSVG.NHAN_VAT).map(([k, v]) => [k, displayName(k, v)])),
     pets: Object.fromEntries(Object.entries(RigThu.LOAI).map(([k, v]) => [k, displayName(k, v)])),
     personActions: [...RigSVG.DONG_TAC, ...RigSVG.DI_NGANG, ...RigSVG.STANCE, ...RigSVG.EXCHANGE, ...RigSVG.WITH_ITEM],
+    anthropomorphicProfiles: Object.fromEntries(Object.keys(ANTHRO_PROFILES).map((key) => [key, anthroTemplate(key)])),
+    anthropomorphicActions: [...new Set(Object.values(ANTHRO_PROFILES).flatMap((p) => p.actions))],
     petActions: Object.fromEntries(Object.entries(RigThu.DONG_TAC).map(([kind, names]) => [kind, [...names, ...RigThu.STANCE]])),
     expressions: Object.keys(RigSVG.EXPRESSIONS),
     props: [...PROP_KINDS],
@@ -17726,12 +17850,18 @@ function conversation(turnList, { gap = 0.25, waiting = true, stepGap = 0.1, cam
 // Đăng ký nhân vật có sẵn rồi tới nhân vật tuỳ chỉnh. Đặt ở CUỐI module: việc đăng ký dùng
 // các hằng kiểm tra khai báo phía trên, chạy sớm hơn là đụng vào chúng trước khi chúng có giá trị.
 dangKyDau(RigSVG, 'vet');
+// M5.8 — stable QA IDs are registered at module load so the existing Scene
+// compiler can resolve them with createCharacter() without any special case.
+const ANTHRO_BUILTIN_IDS = Object.fromEntries(Object.keys(ANTHRO_PROFILES).map((profile) => [profile, `qa_anthro_${profile}`]));
+for (const [profile, id] of Object.entries(ANTHRO_BUILTIN_IDS)) {
+  RigSVG.dangKy(id, anthroDefinition(profile, kit.outfits.tee, definitionToInternal));
+}
 for (const character of CUSTOM_CHARACTERS) registerCharacter(character);
 
 
-return { VERSION, GLOBAL_NAME, kit, validateConfig, registerCharacter, __setBakedConfigs, applyConfig, createCharacter, createPet, petTemplate, characterCapabilities, seed, list, sequence, shot, captions, conversation, RigSVG, RigThu, createProp, createSet, OVERVIEW, CAMERA_LIMITS, COMBOS, combo, expandCombo };
+return { VERSION, GLOBAL_NAME, kit, validateConfig, registerCharacter, __setBakedConfigs, applyConfig, createCharacter, createPet, createAnthropomorphic, assertAnthropomorphicAction, petTemplate, characterCapabilities, seed, list, sequence, shot, captions, conversation, ANTHRO_BUILTIN_IDS, RigSVG, RigThu, createProp, createSet, OVERVIEW, CAMERA_LIMITS, COMBOS, combo, expandCombo, anthroTemplate };
 })();
 
-__m['runtime/index.js'].__setBakedConfigs({"elder_man": {"proportions": {"headSize": 1.34, "neckDrop": 16, "torsoScale": 0.9, "legScale": 0.62}, "arms": {"upperArmLength": 1.0, "forearmLength": 0.78, "armThickness": 0.88, "handSize": 0.95, "restUpperArm": 10, "restForearm": -84}, "legs": {"thighLength": 1.22, "shinLength": 1.12, "legThickness": 0.98, "legGap": 14, "footSize": 1}, "posture": {"stoop": 0.55}, "faceShape": {"widestY": -7, "jawSquareness": -0.25}, "brows": {"halfLength": 10.5, "thickness": 2.6, "arch": 1.4, "taper": 0.5, "slant": -4}}, "elder_woman": {"proportions": {"headSize": 1.34, "neckDrop": 16, "torsoScale": 0.9, "legScale": 0.62}, "arms": {"upperArmLength": 1.0, "forearmLength": 0.78, "armThickness": 0.88, "handSize": 0.95, "restUpperArm": 8, "restForearm": -10}, "legs": {"thighLength": 1.22, "shinLength": 1.12, "legThickness": 0.98, "legGap": 14, "footSize": 1}, "posture": {"stoop": 0.6, "skirtLength": 1.4, "skirtFlare": 5}, "faceShape": {"widestY": -7, "jawSquareness": -0.25}, "brows": {"halfLength": 10.5, "thickness": 2.6, "arch": 1.4, "taper": 0.5, "slant": -4}}, "father": {"proportions": {"headSize": 1.24, "neckDrop": 5, "torsoScale": 1.0, "legScale": 0.88}, "arms": {"upperArmLength": 1.02, "forearmLength": 0.92, "armThickness": 0.92, "handSize": 1.0, "restUpperArm": 14, "restForearm": -72}, "legs": {"thighLength": 1.22, "shinLength": 1.15, "legThickness": 1.0, "legGap": 14, "footSize": 1}, "faceShape": {"halfWidth": 49, "crownHeight": 54, "chinLength": 58, "jawSquareness": 0.42, "chinWidth": 0.92}, "brows": {"halfLength": 11.2, "thickness": 3.6, "arch": 1.3, "taper": 0.3, "slant": 2}, "features": {"eyeSize": 0.86, "noseSize": 1.12, "mouthWidth": 1.4}}, "mother": {"proportions": {"headSize": 1.22, "neckDrop": 5, "torsoScale": 0.96, "legScale": 0.9}, "arms": {"upperArmLength": 0.98, "forearmLength": 0.88, "armThickness": 0.78, "handSize": 0.92, "restUpperArm": 9, "restForearm": -10}, "legs": {"thighLength": 1.2, "shinLength": 1.16, "legThickness": 0.92, "legGap": 13, "footSize": 0.95}, "faceShape": {"halfWidth": 47, "crownHeight": 56, "chinLength": 58, "jawSquareness": -0.22, "chinWidth": 0.82}, "brows": {"halfLength": 10.2, "thickness": 2.4, "arch": 3.4, "taper": 0.5, "slant": -1}, "features": {"eyeSize": 1.02, "noseSize": 0.92, "mouthWidth": 1.42}}, "u_animal_m53_qa1": {"colors": {"fur": "#7a4b2a", "furLight": "#f6e2c8", "nose": "#241a1c", "iris": "#3b2418"}, "shape": {"headSize": 1.2, "tailLength": 1.3}}, "u_animal_m54_qa1": {"colors": {"fur": "#778899"}, "shape": {"headSize": 1.1}}, "u_character_15f55ff6": {"proportions": {"headSize": 1.37, "neckDrop": 9, "torsoScale": 0.94, "legScale": 0.68}, "arms": {"upperArmLength": 1.09, "forearmLength": 0.7, "armThickness": 0.68, "handSize": 0.95, "restUpperArm": 19, "restForearm": -97}, "legs": {"thighLength": 1.4, "shinLength": 1.25, "legThickness": 1, "legGap": 14, "footSize": 1}}, "u_human_m54_qa1": {}, "young_man": {"proportions": {"headSize": 1.2, "neckDrop": 4, "torsoScale": 0.96, "legScale": 0.9}, "arms": {"upperArmLength": 1.04, "forearmLength": 0.92, "armThickness": 0.8, "handSize": 0.95, "restUpperArm": 15, "restForearm": -70}, "legs": {"thighLength": 1.22, "shinLength": 1.18, "legThickness": 0.9, "legGap": 14, "footSize": 1}, "faceShape": {"halfWidth": 46, "crownHeight": 56, "chinLength": 60, "jawSquareness": 0.1, "chinWidth": 0.88}, "brows": {"halfLength": 11, "thickness": 3.1, "arch": 2.1, "taper": 0.4, "slant": 3}}, "young_woman": {"proportions": {"headSize": 1.18, "neckDrop": 3, "torsoScale": 0.92, "legScale": 0.94}, "arms": {"upperArmLength": 0.96, "forearmLength": 0.86, "armThickness": 0.72, "handSize": 0.9, "restUpperArm": 8, "restForearm": -10}, "legs": {"thighLength": 1.26, "shinLength": 1.2, "legThickness": 0.86, "legGap": 13, "footSize": 0.92}, "faceShape": {"halfWidth": 45, "crownHeight": 57, "chinLength": 60, "jawSquareness": -0.35, "chinWidth": 0.7}, "brows": {"halfLength": 10, "thickness": 2.2, "arch": 4.2, "taper": 0.55, "slant": -1}, "features": {"eyeSize": 1.08, "noseSize": 0.9, "mouthWidth": 1.36}}});
+__m['runtime/index.js'].__setBakedConfigs({"elder_man": {"proportions": {"headSize": 1.34, "neckDrop": 16, "torsoScale": 0.9, "legScale": 0.62}, "arms": {"upperArmLength": 1.0, "forearmLength": 0.78, "armThickness": 0.88, "handSize": 0.95, "restUpperArm": 10, "restForearm": -84}, "legs": {"thighLength": 1.22, "shinLength": 1.12, "legThickness": 0.98, "legGap": 14, "footSize": 1}, "posture": {"stoop": 0.55}, "faceShape": {"widestY": -7, "jawSquareness": -0.25}, "brows": {"halfLength": 10.5, "thickness": 2.6, "arch": 1.4, "taper": 0.5, "slant": -4}}, "elder_woman": {"proportions": {"headSize": 1.34, "neckDrop": 16, "torsoScale": 0.9, "legScale": 0.62}, "arms": {"upperArmLength": 1.0, "forearmLength": 0.78, "armThickness": 0.88, "handSize": 0.95, "restUpperArm": 8, "restForearm": -10}, "legs": {"thighLength": 1.22, "shinLength": 1.12, "legThickness": 0.98, "legGap": 14, "footSize": 1}, "posture": {"stoop": 0.6, "skirtLength": 1.4, "skirtFlare": 5}, "faceShape": {"widestY": -7, "jawSquareness": -0.25}, "brows": {"halfLength": 10.5, "thickness": 2.6, "arch": 1.4, "taper": 0.5, "slant": -4}}, "father": {"proportions": {"headSize": 1.24, "neckDrop": 5, "torsoScale": 1.0, "legScale": 0.88}, "arms": {"upperArmLength": 1.02, "forearmLength": 0.92, "armThickness": 0.92, "handSize": 1.0, "restUpperArm": 14, "restForearm": -72}, "legs": {"thighLength": 1.22, "shinLength": 1.15, "legThickness": 1.0, "legGap": 14, "footSize": 1}, "faceShape": {"halfWidth": 49, "crownHeight": 54, "chinLength": 58, "jawSquareness": 0.42, "chinWidth": 0.92}, "brows": {"halfLength": 11.2, "thickness": 3.6, "arch": 1.3, "taper": 0.3, "slant": 2}, "features": {"eyeSize": 0.86, "noseSize": 1.12, "mouthWidth": 1.4}}, "mother": {"proportions": {"headSize": 1.22, "neckDrop": 5, "torsoScale": 0.96, "legScale": 0.9}, "arms": {"upperArmLength": 0.98, "forearmLength": 0.88, "armThickness": 0.78, "handSize": 0.92, "restUpperArm": 9, "restForearm": -10}, "legs": {"thighLength": 1.2, "shinLength": 1.16, "legThickness": 0.92, "legGap": 13, "footSize": 0.95}, "faceShape": {"halfWidth": 47, "crownHeight": 56, "chinLength": 58, "jawSquareness": -0.22, "chinWidth": 0.82}, "brows": {"halfLength": 10.2, "thickness": 2.4, "arch": 3.4, "taper": 0.5, "slant": -1}, "features": {"eyeSize": 1.02, "noseSize": 0.92, "mouthWidth": 1.42}}, "qa_anthro_capybara": {"colors": {"skin": "#876442", "skinShadow": "#63472e", "hair": "#63472e", "hairHighlight": "#a98258", "top": "#4a6b78", "topShadow": "#39515c", "trousers": "#4b4438", "shoes": "#3d352b", "accent": "#b98452", "lips": "#70483c", "iris": "#241a12", "brows": "#63472e", "fur": "#876442", "furLight": "#a98258", "furDark": "#63472e", "nose": "#39291f", "earInner": "#c08e79"}, "proportions": {"headSize": 1.24, "torsoScale": 0.94, "legScale": 0.92, "neckDrop": 10}, "arms": {"upperArmLength": 1.02, "forearmLength": 0.82, "armThickness": 0.88, "handSize": 1.05}, "legs": {"thighLength": 1.18, "shinLength": 1.08, "legThickness": 1.12, "legGap": 15, "footSize": 1.08}, "features": {"eyeSize": 1.05, "mouthWidth": 1.65}}, "u_animal_m53_qa1": {"colors": {"fur": "#7a4b2a", "furLight": "#f6e2c8", "nose": "#241a1c", "iris": "#3b2418"}, "shape": {"headSize": 1.2, "tailLength": 1.3}}, "u_animal_m54_qa1": {"colors": {"fur": "#778899"}, "shape": {"headSize": 1.1}}, "u_character_15f55ff6": {"proportions": {"headSize": 1.37, "neckDrop": 9, "torsoScale": 0.94, "legScale": 0.68}, "arms": {"upperArmLength": 1.09, "forearmLength": 0.7, "armThickness": 0.68, "handSize": 0.95, "restUpperArm": 19, "restForearm": -97}, "legs": {"thighLength": 1.4, "shinLength": 1.25, "legThickness": 1, "legGap": 14, "footSize": 1}}, "u_human_m54_qa1": {}, "young_man": {"proportions": {"headSize": 1.2, "neckDrop": 4, "torsoScale": 0.96, "legScale": 0.9}, "arms": {"upperArmLength": 1.04, "forearmLength": 0.92, "armThickness": 0.8, "handSize": 0.95, "restUpperArm": 15, "restForearm": -70}, "legs": {"thighLength": 1.22, "shinLength": 1.18, "legThickness": 0.9, "legGap": 14, "footSize": 1}, "faceShape": {"halfWidth": 46, "crownHeight": 56, "chinLength": 60, "jawSquareness": 0.1, "chinWidth": 0.88}, "brows": {"halfLength": 11, "thickness": 3.1, "arch": 2.1, "taper": 0.4, "slant": 3}}, "young_woman": {"proportions": {"headSize": 1.18, "neckDrop": 3, "torsoScale": 0.92, "legScale": 0.94}, "arms": {"upperArmLength": 0.96, "forearmLength": 0.86, "armThickness": 0.72, "handSize": 0.9, "restUpperArm": 8, "restForearm": -10}, "legs": {"thighLength": 1.26, "shinLength": 1.2, "legThickness": 0.86, "legGap": 13, "footSize": 0.92}, "faceShape": {"halfWidth": 45, "crownHeight": 57, "chinLength": 60, "jawSquareness": -0.35, "chinWidth": 0.7}, "brows": {"halfLength": 10, "thickness": 2.2, "arch": 4.2, "taper": 0.55, "slant": -1}, "features": {"eyeSize": 1.08, "noseSize": 0.9, "mouthWidth": 1.36}}});
 return __m['runtime/index.js'];
 })();

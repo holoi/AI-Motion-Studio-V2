@@ -236,7 +236,7 @@ def known(where, given, allowed):
 
 TOP_KEYS = ('id', 'width', 'height', 'seed', 'gap', 'leadIn', 'stepGap', 'background', 'characters', 'props', 'script', 'camera', 'captions', 'layout', 'music', 'musicVolume', 'set', 'sides', 'intro', 'outro', 'marks', 'sounds', 'hook', 'voiceover')
 CARD_KEYS = ('title', 'text', 'cta', 'logo', 'dur', 'color')
-CHARACTER_KEYS = ('name', 'id', 'species', 'config', 'baseSpecies', 'x', 'height', 'enter', 'seated', 'faces', 'voice', 'holds', 'holdsHidden', 'z', 'on', 'wears', 'side', 'rides')
+CHARACTER_KEYS = ('name', 'id', 'species', 'anthropomorphic', 'geometryProfile', 'config', 'baseSpecies', 'x', 'height', 'enter', 'seated', 'faces', 'voice', 'holds', 'holdsHidden', 'z', 'on', 'wears', 'side', 'rides')
 WEARABLES = ('cone', 'bandage')                          # phụ kiện thú đeo suốt cảnh (rig.wear)
 PERSON_WEARABLES = ('mask', 'gloves', 'cap')              # phụ kiện người: khẩu trang, găng tay, mũ phẫu thuật
 PROP_KEYS = ('kind', 'x', 'height', 'color', 'width', 'tabletop', 'back', 'front', 'fill', 'reading', 'door', 'facing')
@@ -1448,6 +1448,9 @@ def main():
             who['x'] = (0 if who['side'] == 'left' else width / 2) + float(who.get('x', width / 4))
         elif 'side' in who: fail(f'character "{name}": "side" is for "layout": "split"')
         known(f'character "{name}"', who, CHARACTER_KEYS)
+        if who.get('anthropomorphic'):
+            if who.get('species'): fail(f'character "{name}": anthropomorphic cannot also be a quadruped species')
+            who['id'] = who.pop('anthropomorphic')       # stable QA/asset ID registered by createAnthropomorphic profile
         if name in names: fail(f'two characters are named "{name}"')
         if not re.match(r'^[A-Za-z_][A-Za-z0-9_]*$', name): fail(f'character name "{name}" must be a plain identifier (letters, digits, underscore)')
         if bool(who.get('id')) == bool(who.get('species')): fail(f'character "{name}" needs either "id" (a person) or "species" (a pet)')

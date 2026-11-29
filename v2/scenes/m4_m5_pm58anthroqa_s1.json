@@ -1,0 +1,213 @@
+{
+  "id": "m4_m5_pm58anthroqa_s1",
+  "seed": 23,
+  "width": 1920,
+  "height": 1080,
+  "background": {
+    "image": "../data/backgrounds/living-room.svg",
+    "wallDark": "#e9e4d8"
+  },
+  "characters": [
+    {
+      "x": 520,
+      "height": 740,
+      "name": "nhan_vat_a",
+      "id": "default"
+    },
+    {
+      "x": 930,
+      "height": 740,
+      "name": "nhan_vat_b",
+      "id": "vet"
+    },
+    {
+      "x": 1400,
+      "height": 720,
+      "name": "anthro",
+      "id": "qa_anthro_capybara"
+    }
+  ],
+  "props": [],
+  "script": [
+    {
+      "who": "nhan_vat_a",
+      "do": [
+        [
+          "idle",
+          0.25
+        ]
+      ],
+      "shot": "wide"
+    },
+    {
+      "together": [
+        {
+          "who": "anthro",
+          "do": [
+            "wave"
+          ],
+          "shot": "wide"
+        },
+        {
+          "who": "anthro",
+          "mood": "happy",
+          "shot": "full"
+        }
+      ]
+    },
+    {
+      "who": "nhan_vat_a",
+      "do": [
+        [
+          "idle",
+          0.0
+        ]
+      ]
+    },
+    {
+      "who": "nhan_vat_a",
+      "say": "Ủa, nay đi đâu sớm vậy?",
+      "audio": "audio/m4_m5_pm58anthroqa_line_2.mp3",
+      "shot": "wide"
+    },
+    {
+      "who": "anthro",
+      "do": [
+        "march"
+      ],
+      "shot": "wide"
+    },
+    {
+      "who": "anthro",
+      "do": [
+        [
+          "idle",
+          0.0
+        ]
+      ]
+    },
+    {
+      "who": "anthro",
+      "do": [
+        "speak"
+      ],
+      "shot": "full"
+    },
+    {
+      "who": "nhan_vat_b",
+      "say": "Đi làm chứ đi đâu!",
+      "audio": "audio/m4_m5_pm58anthroqa_line_3.mp3",
+      "shot": "wide"
+    },
+    {
+      "who": "nhan_vat_a",
+      "do": [
+        [
+          "idle",
+          0.0
+        ]
+      ]
+    },
+    {
+      "who": "nhan_vat_a",
+      "say": "Tưởng nay là Chủ nhật chứ!",
+      "audio": "audio/m4_m5_pm58anthroqa_line_4.mp3",
+      "shot": "wide"
+    },
+    {
+      "together": [
+        {
+          "who": "anthro",
+          "do": [
+            "sitDown"
+          ],
+          "shot": "wide"
+        },
+        {
+          "who": "anthro",
+          "mood": "sad",
+          "shot": "full"
+        }
+      ]
+    },
+    {
+      "who": "nhan_vat_a",
+      "do": [
+        [
+          "idle",
+          0.0
+        ]
+      ]
+    },
+    {
+      "who": "anthro",
+      "do": [
+        [
+          "idle",
+          0.0
+        ]
+      ]
+    },
+    {
+      "together": [
+        {
+          "who": "anthro",
+          "do": [
+            "standUp"
+          ],
+          "shot": "wide"
+        },
+        {
+          "who": "anthro",
+          "mood": "surprised",
+          "shot": "full"
+        }
+      ]
+    },
+    {
+      "who": "nhan_vat_b",
+      "do": [
+        [
+          "idle",
+          0.0
+        ]
+      ]
+    },
+    {
+      "who": "nhan_vat_b",
+      "say": "Thế thì đi thôi.",
+      "audio": "audio/m4_m5_pm58anthroqa_line_6.mp3",
+      "shot": "wide"
+    },
+    {
+      "who": "nhan_vat_a",
+      "do": [
+        [
+          "idle",
+          0.0
+        ]
+      ]
+    }
+  ],
+  "voiceover": [
+    {
+      "id": "line_1",
+      "at": 0.0,
+      "dur": 1.375,
+      "audio": "audio/m4_m5_pm58anthroqa_line_1.mp3",
+      "text": "Một buổi sáng nọ."
+    },
+    {
+      "id": "line_5",
+      "at": 9.132,
+      "dur": 1.549,
+      "audio": "audio/m4_m5_pm58anthroqa_line_5.mp3",
+      "text": "Hai người cùng cười."
+    }
+  ],
+  "camera": true,
+  "captions": true,
+  "gap": 0,
+  "leadIn": 0,
+  "stepGap": 0
+}

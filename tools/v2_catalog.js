@@ -19,6 +19,8 @@ const people = names(live.people);
 const pets = names(live.pets);
 const petTemplates = pets.map((id) => VGCharacter.petTemplate(id));
 const petExpressions = [...new Set(petTemplates.flatMap((item) => item.expressions))];
+const anthroProfiles = live.anthropomorphicProfiles || {};
+const anthroActions = names(live.anthropomorphicActions || []);
 const petCapabilities = Object.fromEntries(petTemplates.map((item) => [item.id, {
   name: item.name, group: item.group, actions: item.actions, expressions: item.expressions,
   wear: item.wear, colors: item.colors, shapeRanges: item.shapeRanges,
@@ -38,7 +40,14 @@ const actionCompatibility = {
     propRequirements: [], partnerRequirements: [], runtimeVerified: true,
     visualQualification: 'PENDING_USER',
   }])),
-  anthropomorphic: {},
+  anthropomorphic: Object.fromEntries(anthroActions.map((id) => {
+    const profiles = Object.values(anthroProfiles).filter((p) => p.actions.includes(id)).map((p) => p.id);
+    return [id, {
+      action: id, characterTypes: ['anthropomorphic'], rigFamilies: ['humanoid_compatible'], species: profiles,
+      propRequirements: [], partnerRequirements: [], runtimeVerified: true,
+      visualQualification: 'PENDING_USER',
+    }];
+  })),
   note: 'propRequirements/partnerRequirements are not remeasured in M5.4; empty means "not declared", not "proven absent". Visual qualification is never granted by the catalog.',
 };
 
@@ -72,6 +81,7 @@ const out = {
     personActions: actions.length, petActions: petActionIds.length, petActionGroups: petActionGroups.length,
     combos: combos.length, expressions: names(live.expressions).length,
     props: names(live.props).length, v2Presets: presets.length,
+    anthropomorphicProfiles: Object.keys(anthroProfiles).length, anthropomorphicActions: anthroActions.length,
   },
   people: people.map((id) => ({ id, name: upstream.people?.[id] || id, v2: presets.some((p) => p.id === id) })),
   pets: pets.map((id) => ({ id, name: upstream.pets?.[id] || id })),
@@ -82,6 +92,8 @@ const out = {
   petActionsByGroup,
   petExpressions,
   petCapabilities,
+  anthropomorphicProfiles: anthroProfiles,
+  anthropomorphicActions: anthroActions,
   characterCapabilities: capabilities,
   actionCompatibility,
   combos,

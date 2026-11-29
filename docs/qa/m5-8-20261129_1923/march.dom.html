@@ -1,0 +1,705 @@
+﻿<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>DONE</title>
+<style>body{margin:0;background:#f4efe6}#stage{width:760px;height:860px;display:flex;align-items:center;justify-content:center}#probe{font:12px monospace;white-space:pre}</style>
+<script src="../vendor/gsap-3.15.1.min.js"></script></head>
+<body><div id="stage"><div id="host" style="width: 640px; height: 750px; aspect-ratio: 400 / 470;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" width="100%" height="100%" style="display:block;overflow:visible">
+  <defs>
+    
+    
+    <clipPath id="rig1-momClip"><path id="rig1-momClipP" d="M -18.546 0 Q 0 1.6798177499999998 18.546 0 C 7.789319999999999 2.7358784999999997 -7.789319999999999 2.7358784999999997 -18.546 0 Z"></path></clipPath>
+    <style>.rig1-gloveL #rig1-tayL [fill="#876442"], .rig1-gloveL #rig1-itemL [data-grip] [fill="#876442"], .rig1-gloveR #rig1-tayR [fill="#876442"], .rig1-gloveR #rig1-itemR [data-grip] [fill="#876442"] { fill: #7b9be8; }</style>
+    <clipPath id="rig1-vaiCat"><rect id="rig1-vaiCatL" x="-70" y="-150" width="52" height="84.848"></rect><rect id="rig1-vaiCatR" x="18" y="-150" width="52" height="84.848"></rect></clipPath>
+    <clipPath id="rig1-phuKienClip" clipPathUnits="userSpaceOnUse"><rect id="rig1-phuKienRect" x="-400.00" y="-500" width="800.00" height="1000"></rect></clipPath>
+    <mask id="rig1-xaMask" maskUnits="userSpaceOnUse" x="-400" y="-500" width="800" height="1000">
+      <rect x="-400" y="-500" width="800" height="1000" fill="#fff"></rect>
+      <g id="rig1-xaMaskG" style="filter:brightness(0)" transform="translate(0 0)"><use href="#rig1-ao"></use><use href="#rig1-vaiL"></use><use href="#rig1-vaiR"></use></g>
+    </mask>
+    <clipPath id="rig1-lowHairClip"><rect id="rig1-lowHairClipR" x="-200" width="400" height="300" y="-12"></rect></clipPath>
+    <clipPath id="rig1-matClip"><path id="rig1-matClipP" d="M -48 -40 Q -48 -54 -32 -57 Q 0 -63 32 -57 Q 48 -54 48 -40 L 47 6 Q 46 26 30 36 Q 0 46 -30 36 Q -46 26 -47 6 Z"></path></clipPath>
+  </defs>
+  <!-- V├ÆNG LOA CHß╗ÉNG LIß║╛M ─æang cß║ºm (`putCone`, ─æß╗út 35 l╞░ß╗út hai): ß╗ƒ Gß╗ÉC SVG, SAU ng╞░ß╗¥i (hai b├án tay vß║╜ tr├¬n m├⌐p v├▓ng), ─æß║╖t theo `ringX/ringY` (khung cß╗ºa `#aimOf`) v├á cß╗í `ringR` ΓÇö
+       v├▓ng lu├┤n ─æ├║ng chß╗ù, hai b├án tay ─æß║╖t l├¬n m├⌐p n├│. -->
+  <g id="rig1-ring" style="display:none"><ellipse rx="40" ry="36" fill="#e6f3fa" fill-opacity=".72" stroke="#8fb8cf" stroke-width="3"></ellipse>
+    <ellipse rx="28" ry="25" fill="none" stroke="#8fb8cf" stroke-width="1.6" opacity=".6"></ellipse>
+    <path d="M -36 14 Q -32 -14 -12 -30" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"></path></g>
+  <g id="rig1-goc" transform="translate(0 23.88630499999998) translate(200 428) scale(1) translate(-200 -428)" opacity="1">
+    <ellipse id="rig1-bong" cx="200" cy="428" rx="62" ry="8" fill="#000" opacity="0.27999971500000004" transform="translate(200 434.1136) scale(0.99999940625 1) translate(-200 -428)"></ellipse>
+    <g id="rig1-sauChan" transform="translate(200 262) rotate(0.000038) scale(1.0528 0.94) translate(0 0)"></g>
+    <g id="rig1-chanG" transform="translate(200 262) scale(1 0.92)">
+      <g id="rig1-hongL" transform="translate(-15 0)">
+      <g id="rig1-chanL" transform="rotate(0.000114) scale(1 0.99999202)">
+        <g id="rig1-duiHinhL" transform="scale(1.12 1.18)">
+          <rect x="-13" y="-6" width="26" height="86" rx="12" fill="#4b4438"></rect>
+        </g>
+        <g id="rig1-ongL" transform="translate(0 92.03999999999999) scale(1 1.0000) rotate(0)">
+          <g id="rig1-ongHinhL" transform="scale(1.12 1.08)">
+            <circle cx="0" cy="0" r="11" fill="#4b4438"></circle>
+            <rect x="-11" y="-2" width="22" height="80" rx="10" fill="#4b4438"></rect>
+          </g>
+          <g id="rig1-banChanGL" transform="translate(0 84.24000000000001) scale(1.08) translate(0 -78)">
+          
+          <g id="rig1-banL" opacity="1" transform="rotate(0 0 78) scale(1 1)">
+            <path d="M -12 72 h 24 v 11 q 0 7 -7 7 h -10 q -7 0 -7 -7 z" fill="#3d352b"></path>
+            <path d="M -12 79 h 24" stroke="#c9d0d8" stroke-width="2.2"></path>
+          </g>
+          <!-- Vß║ích ─æß║┐ nß║▒m CHUNG nh├│m vß╗¢i gi├áy nghi├¬ng: ─æß╗â rß╗¥i th├¼ n├│ kh├┤ng xoay, kh├┤ng lß║¡t, kh├┤ng ß║⌐n theo gi├áy ΓÇö nh├¼n thß║│ng vß║½n hiß╗çn mß╗Öt vß║ích ngang qua m┼⌐i gi├áy. -->
+          <g id="rig1-banNgL" opacity="0" transform="rotate(0 0 78) scale(1 1)"><path d="M -10 75 Q -13 84 -6 88 L 18 88 Q 27 88 26 83 Q 25 79 15 77 L 5 74 Q -3 71 -10 75 Z" fill="#3d352b"></path>
+          <path d="M -8 83 L 18 83" stroke="#2c3442" stroke-width="1.2" opacity=".6" data-de="1"></path></g>
+          </g>
+        </g>
+      </g></g>
+      <g id="rig1-hongR" transform="translate(15 0)">
+      <g id="rig1-chanR" transform="rotate(0) scale(1 1)">
+        <g id="rig1-duiHinhR" transform="scale(1.12 1.18)">
+          <rect x="-13" y="-6" width="26" height="86" rx="12" fill="#4b4438"></rect>
+        </g>
+        <g id="rig1-ongR" transform="translate(0 92.03999999999999) scale(1 1.0000) rotate(0)">
+          <g id="rig1-ongHinhR" transform="scale(1.12 1.08)">
+            <circle cx="0" cy="0" r="11" fill="#4b4438"></circle>
+            <rect x="-11" y="-2" width="22" height="80" rx="10" fill="#4b4438"></rect>
+          </g>
+          <g id="rig1-banChanGR" transform="translate(0 84.24000000000001) scale(1.08) translate(0 -78)">
+          
+          <g id="rig1-banR" opacity="1" transform="rotate(0 0 78) scale(1 1)">
+            <path d="M -12 72 h 24 v 11 q 0 7 -7 7 h -10 q -7 0 -7 -7 z" fill="#3d352b"></path>
+            <path d="M -12 79 h 24" stroke="#c9d0d8" stroke-width="2.2"></path>
+          </g>
+          <!-- Vß║ích ─æß║┐ nß║▒m CHUNG nh├│m vß╗¢i gi├áy nghi├¬ng: ─æß╗â rß╗¥i th├¼ n├│ kh├┤ng xoay, kh├┤ng lß║¡t, kh├┤ng ß║⌐n theo gi├áy ΓÇö nh├¼n thß║│ng vß║½n hiß╗çn mß╗Öt vß║ích ngang qua m┼⌐i gi├áy. -->
+          <g id="rig1-banNgR" opacity="0" transform="rotate(0 0 78) scale(1 1)"><path d="M -10 75 Q -13 84 -6 88 L 18 88 Q 27 88 26 83 Q 25 79 15 77 L 5 74 Q -3 71 -10 75 Z" fill="#3d352b"></path>
+          <path d="M -8 83 L 18 83" stroke="#2c3442" stroke-width="1.2" opacity=".6" data-de="1"></path></g>
+          </g>
+        </g>
+      </g></g>
+      
+    </g>
+    <g id="rig1-than" transform="translate(200 262) rotate(0.000038) scale(1.0528 0.94)">
+      <g id="rig1-sau" transform="translate(0 0)"></g>
+      <g>
+      <path id="rig1-ao" d="M -31 20 Q 0 26 31 20 L 29 -40 Q 29.5 -70 35 -88 Q 30 -97 20 -101 Q 10 -105 0 -105 Q -10 -105 -20 -101 Q -30 -97 -35 -88 Q -29.5 -70 -29 -40 Z" fill="#4a6b78" transform="translate(0 0) scale(1 1)"></path>
+      <path id="rig1-vaiL" d="M 12 -5 Q 6 -8 -2 -6 Q -10 -4 -12 2 L -13.42 26.400000000000002 Q 0 26.400000000000002 10.67915965441172 23.216941980801277 Q 13.42 22.400000000000002 13.271979665980371 19.543832991452234 Z" fill="#4a6b78" transform="translate(-33 -90) rotate(0 27 -8) scale(0.88 1.02)"></path>
+      <path id="rig1-vaiR" d="M -12 -5 Q -6 -8 2 -6 Q 10 -4 12 2 L 13.42 26.400000000000002 Q 0 26.400000000000002 -10.67915965441172 23.216941980801277 Q -13.42 22.400000000000002 -13.271979665980371 19.543832991452234 Z" fill="#4a6b78" transform="translate(33 -90) rotate(0 -27 -8) scale(0.88 1.02)"></path>
+      <path id="rig1-mayVaiL" d="M 13 -4 Q 15.5 8 14.42 22.400000000000002" fill="none" stroke="#293b42" stroke-width="1.5" stroke-linecap="round" opacity="0.85" transform="translate(-33 -90) rotate(0 27 -8) scale(0.88 1.02)"></path>
+      <path id="rig1-mayVaiR" d="M -13 -4 Q -15.5 8 -14.42 22.400000000000002" fill="none" stroke="#293b42" stroke-width="1.5" stroke-linecap="round" opacity="0.85" transform="translate(33 -90) rotate(0 -27 -8) scale(0.88 1.02)"></path>
+      <path id="rig1-suon" d="M -35 -88 L -29.5 -70 L -29 -40 L -31 20 L -26 20 L -24 -40 L -24.5 -70 L -30 -88 Z M 35 -88 L 29.5 -70 L 29 -40 L 31 20 L 26 20 L 24 -40 L 24.5 -70 L 30 -88 Z" fill="#39515c" opacity="0.45" transform="translate(0 0) scale(1 1)"></path>
+      </g>
+      <g id="rig1-phuKienCat" clip-path="url(#rig1-phuKienClip)">
+      <g id="rig1-phuKien" transform="translate(0 0) scale(1 1)">
+        <path d="M -29.500 13 Q 0 19 29.500 13" stroke="#39515c" stroke-width="1.3" fill="none"></path>
+      </g></g>
+      <g id="rig1-tren" transform="translate(0 0)">
+        <g id="rig1-co" transform="translate(0 0) scale(1 1)">
+        <path id="rig1-coDa" d="M -13 -130 L 13 -130 L 13.5 -106 Q 15 -100 20 -96 L -20 -96 Q -15 -100 -13.5 -106 Z" fill="#876442"></path>
+        <path d="M -13 -130 L 13 -130 L 13 -118 Q 0 -113 -13 -118 Z" fill="#63472e" opacity=".55"></path>
+        </g>
+        <g id="rig1-coAo" transform="translate(0 0) scale(1 1)">
+        <path d="M -28.5 -96 Q -22 -102.5 -12.2 -103.5 L -8.5 -96 Z" fill="#4a6b78"></path>
+        <path d="M 28.5 -96 Q 22 -102.5 12.2 -103.5 L 8.5 -96 Z" fill="#4a6b78"></path>
+        <path d="M -12 -103 Q 0 -90 12 -103 Z" fill="#876442"></path>
+        <path d="M -13.500 -104 Q 0 -89 13.500 -104" stroke="#39515c" stroke-width="3" fill="none" stroke-linecap="round"></path></g>
+        <g id="rig1-dau" transform="translate(0 -93.000019) rotate(0) scale(1.107142857142857 1.24)">
+          <g transform="translate(0 -62)">
+            <g id="rig1-veTay">
+            <g id="rig1-tocLung"><ellipse id="rig1-tocLungE" fill="#876442" cx="0" cy="-8.8" rx="49" ry="30.200000000000003"></ellipse>
+              </g>
+            <path id="rig1-khuon" d="M -48 -40 Q -48 -54 -32 -57 Q 0 -63 32 -57 Q 48 -54 48 -40 L 47 6 Q 46 26 30 36 Q 0 46 -30 36 Q -46 26 -47 6 Z" fill="#876442"></path>
+            <g id="rig1-tocG" transform="scale(1.0000 1.0000)"><g id="rig1-tocTruoc" fill="#63472e" transform="translate(0 0.00)">
+      <path d="M -30 -52 Q -16 -62 0 -55 Q 16 -62 30 -52 Q 12 -57 0 -51 Q -12 -57 -30 -52 Z"></path>
+      <path d="M -42 -45 Q -46 -58 -34 -61" fill="none" stroke="#a98258" stroke-width="2" opacity=".5"></path>
+    </g>
+            </g>
+            <g clip-path="url(#rig1-matClip)"><g id="rig1-tocGay" fill="#63472e" transform="scale(1 1)"><path id="rig1-tocGayP" d=""></path></g></g>
+            <g id="rig1-taiL" transform="translate(-43 4.00) scale(1 1)"><ellipse rx="7" ry="9" fill="#876442"></ellipse>
+              <path id="rig1-taiNetL" d="M 1.8 -4.5 Q -3.2 -1 0.8 4.5" stroke="#63472e" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0"></path></g>
+            <g id="rig1-taiR" transform="translate(43 4.00) scale(1 1)"><ellipse rx="7" ry="9" fill="#876442"></ellipse>
+              <path id="rig1-taiNetR" d="M -1.8 -4.5 Q 3.2 -1 -0.8 4.5" stroke="#63472e" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0"></path></g>
+            <g id="rig1-muG" transform="scale(1.0000 1.0000) translate(0 0)"><g id="rig1-muMo" style="display:none">
+              <path d="M -49 -22 Q -57 -88 -10 -104 Q 0 -110 10 -104 Q 57 -88 49 -22 Q 0 -40 -49 -22 Z" fill="#5fb3a5" stroke="#3d8578" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M -47 -26 Q 0 -44 47 -26" stroke="#3d8578" stroke-width="3" fill="none" stroke-linecap="round"></path>
+              <path d="M -24 -80 q 8 6 16 0 M 6 -88 q 8 6 16 0 M -14 -60 q 8 6 16 0" stroke="#7cc6b9" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"></path>
+            </g></g>
+            <g clip-path="url(#rig1-matClip)"><g id="rig1-ma">
+            <ellipse id="rig1-maL" cy="20" ry="5.58" fill="#e99a8c" opacity="0.550" cx="-33" rx="9"></ellipse>
+            <ellipse id="rig1-maR" cy="20" ry="5.58" fill="#e99a8c" opacity="0.550" cx="33" rx="9"></ellipse>
+            </g></g>
+            </g>
+            <g id="rig1-net" transform="translate(0 0.00) scale(1 1.000)">
+            <g id="rig1-matL" transform="translate(-22 -2) scale(1.05 1.05)">
+      <ellipse rx="8" ry="7" fill="#f7ead8"></ellipse>
+      <g id="rig1-nguoiL" transform="translate(0 0)"><ellipse rx="6.4" ry="6" fill="#241a12"></ellipse>
+        <circle cx="1.6" cy="-1.8" r="1.8" fill="#fff"></circle><circle cx="-2" cy="2" r=".7" fill="#fff" opacity=".7"></circle></g>
+    </g>
+            <g id="rig1-matR" transform="translate(22 -2) scale(1.05 1.05)">
+      <ellipse rx="8" ry="7" fill="#f7ead8"></ellipse>
+      <g id="rig1-nguoiR" transform="translate(0 0)"><ellipse rx="6.4" ry="6" fill="#241a12"></ellipse>
+        <circle cx="1.6" cy="-1.8" r="1.8" fill="#fff"></circle><circle cx="-2" cy="2" r=".7" fill="#fff" opacity=".7"></circle></g>
+    </g>
+            <!-- N╞»ß╗ÜC Mß║«T (biß╗âu cß║úm kh├│c): mß╗Öt d├▓ng d╞░ß╗¢i mß╗ùi mß║»t v├á mß╗Öt giß╗ìt chß║úy xuß╗æng m├í theo `khocY`. -->
+            <g id="rig1-nuocMat" opacity="0.000">
+              <path d="M -26 7 Q -22 10 -18 7" stroke="#8fd0f0" stroke-width="3" fill="none" stroke-linecap="round"></path>
+              <path class="giot" d="M -22 10 q -4 6 0 9 q 4 -3 0 -9 z" fill="#8fd0f0" stroke="#5aa9d6" stroke-width=".8" transform="translate(0 0.00)"></path>
+              <path d="M 18 7 Q 22 10 26 7" stroke="#8fd0f0" stroke-width="3" fill="none" stroke-linecap="round"></path>
+              <path class="giot" d="M 22 10 q -4 6 0 9 q 4 -3 0 -9 z" fill="#8fd0f0" stroke="#5aa9d6" stroke-width=".8" transform="translate(0 0.00)"></path></g>
+            <!-- GIß╗îT Mß╗Æ H├öI ß╗ƒ th├íi d╞░╞íng (ng╞░ß╗úng, bß╗æi rß╗æi). -->
+            <path id="rig1-moHoi" d="M 44 -40 q -9 13 0 19 q 9 -6 0 -19 z" fill="#bfe6f7" stroke="#5aa9d6" stroke-width="1.4" opacity="0.000"></path>
+            <path id="rig1-mayL" d="M 8.00 0.00 L 7.60 -1.10 L 7.20 -1.50 L 6.80 -1.73 L 6.40 -1.85 L 6.00 -1.95 L 5.60 -2.04 L 5.20 -2.12 L 4.80 -2.20 L 4.40 -2.28 L 4.00 -2.36 L 3.60 -2.43 L 3.20 -2.49 L 2.80 -2.55 L 2.40 -2.60 L 2.00 -2.64 L 1.60 -2.68 L 1.20 -2.71 L 0.80 -2.74 L 0.40 -2.75 L 0.00 -2.76 L -0.40 -2.77 L -0.80 -2.76 L -1.20 -2.75 L -1.60 -2.73 L -2.00 -2.70 L -2.40 -2.66 L -2.80 -2.62 L -3.20 -2.56 L -3.60 -2.50 L -4.00 -2.43 L -4.40 -2.35 L -4.80 -2.26 L -5.20 -2.16 L -5.60 -2.05 L -6.00 -1.93 L -6.40 -1.80 L -6.80 -1.67 L -7.20 -1.45 L -7.60 -1.05 L -8.00 0.00 L -8.00 0.00 L -7.60 0.74 L -7.20 0.84 L -6.80 0.79 L -6.40 0.67 L -6.00 0.56 L -5.60 0.47 L -5.20 0.38 L -4.80 0.29 L -4.40 0.22 L -4.00 0.16 L -3.60 0.11 L -3.20 0.06 L -2.80 0.02 L -2.40 -0.00 L -2.00 -0.02 L -1.60 -0.04 L -1.20 -0.04 L -0.80 -0.04 L -0.40 -0.03 L 0.00 -0.01 L 0.40 0.02 L 0.80 0.05 L 1.20 0.09 L 1.60 0.14 L 2.00 0.19 L 2.40 0.25 L 2.80 0.31 L 3.20 0.39 L 3.60 0.46 L 4.00 0.54 L 4.40 0.63 L 4.80 0.72 L 5.20 0.82 L 5.60 0.91 L 6.00 1.01 L 6.40 1.12 L 6.80 1.19 L 7.20 1.15 L 7.60 0.94 L 8.00 0.00 Z" fill="#63472e" transform="translate(-22 -24.00002) scale(1 1) rotate(-0.000032)"></path>
+            <path id="rig1-mayR" d="M -8.00 0.00 L -7.60 -1.10 L -7.20 -1.50 L -6.80 -1.73 L -6.40 -1.85 L -6.00 -1.95 L -5.60 -2.04 L -5.20 -2.12 L -4.80 -2.20 L -4.40 -2.28 L -4.00 -2.36 L -3.60 -2.43 L -3.20 -2.49 L -2.80 -2.55 L -2.40 -2.60 L -2.00 -2.64 L -1.60 -2.68 L -1.20 -2.71 L -0.80 -2.74 L -0.40 -2.75 L 0.00 -2.76 L 0.40 -2.77 L 0.80 -2.76 L 1.20 -2.75 L 1.60 -2.73 L 2.00 -2.70 L 2.40 -2.66 L 2.80 -2.62 L 3.20 -2.56 L 3.60 -2.50 L 4.00 -2.43 L 4.40 -2.35 L 4.80 -2.26 L 5.20 -2.16 L 5.60 -2.05 L 6.00 -1.93 L 6.40 -1.80 L 6.80 -1.67 L 7.20 -1.45 L 7.60 -1.05 L 8.00 0.00 L 8.00 0.00 L 7.60 0.74 L 7.20 0.84 L 6.80 0.79 L 6.40 0.67 L 6.00 0.56 L 5.60 0.47 L 5.20 0.38 L 4.80 0.29 L 4.40 0.22 L 4.00 0.16 L 3.60 0.11 L 3.20 0.06 L 2.80 0.02 L 2.40 -0.00 L 2.00 -0.02 L 1.60 -0.04 L 1.20 -0.04 L 0.80 -0.04 L 0.40 -0.03 L 0.00 -0.01 L -0.40 0.02 L -0.80 0.05 L -1.20 0.09 L -1.60 0.14 L -2.00 0.19 L -2.40 0.25 L -2.80 0.31 L -3.20 0.39 L -3.60 0.46 L -4.00 0.54 L -4.40 0.63 L -4.80 0.72 L -5.20 0.82 L -5.60 0.91 L -6.00 1.01 L -6.40 1.12 L -6.80 1.19 L -7.20 1.15 L -7.60 0.94 L -8.00 0.00 Z" fill="#63472e" transform="translate(22 -24.00002) scale(1 1) rotate(0.000032)"></path>
+            <g id="rig1-mui" transform="translate(0 12) scale(1)"><ellipse cx="0" cy="2" rx="9" ry="5.5" fill="#39291f"></ellipse>
+      <path d="M -2.5 6 Q 0 9 2.5 6" stroke="#1f1712" stroke-width="1.1" fill="none" stroke-linecap="round"></path></g>
+            <g id="rig1-netThem" transform="translate(0 0.00) scale(1.0000 1.05)"><g>
+      <ellipse cx="0" cy="24" rx="25" ry="16" fill="#a98258" opacity=".9"></ellipse>
+      <path d="M -21 18 Q -10 12 0 14 Q 10 12 21 18" fill="none" stroke="#63472e" stroke-width="1.3" opacity=".6"></path>
+      <ellipse cx="-43" cy="-39" rx="6.5" ry="7.5" fill="#c08e79"></ellipse>
+      <ellipse cx="43" cy="-39" rx="6.5" ry="7.5" fill="#c08e79"></ellipse>
+    </g></g>
+            <g id="rig1-beard"></g>
+            <g id="rig1-momG" transform="translate(0 35)">
+              <path id="rig1-mieng" fill="#3e2821" stroke="#70483c" stroke-linejoin="round" stroke-linecap="round" d="M -18.546 0 Q 0 1.6798177499999998 18.546 0 C 7.789319999999999 2.7358784999999997 -7.789319999999999 2.7358784999999997 -18.546 0 Z" stroke-width="1.44"></path>
+              <g clip-path="url(#rig1-momClip)">
+                <path id="rig1-luoi" fill="#ba6d6f" opacity="0"></path>
+                    <path id="rig1-rang" fill="#fffaf4" opacity="1" d="M -18.546 0.15 Q 0 1.8298177499999997 18.546 0.15 Q 0 3.16301775 -18.546 0.15 Z"></path>
+              </g>
+              <path id="rig1-moiTren" fill="none" stroke="#70483c" stroke-linecap="round" d="M -18.546 0 Q 0 1.6798177499999998 18.546 0" stroke-width="2.3"></path>
+            </g>
+            <g id="rig1-khauTrang" style="display:none">
+              <path d="M -34 16 Q 0 6 34 16 L 31 42 Q 0 52 -31 42 Z" fill="#cfe6f5" stroke="#8fb6cf" stroke-width="1.4" stroke-linejoin="round"></path>
+              <path d="M -29 22.8 Q 0 25.8 29 22.8 M -29 31.8 Q 0 34.8 29 31.8 M -29 40.8 Q 0 43.8 29 40.8" stroke="#9fc3d9" stroke-width="1.1" fill="none" stroke-linecap="round"></path>
+              <path d="M -34 18 L -39 10 M -32 40 L -39 18 M 34 18 L 39 10 M 32 40 L 39 18" stroke="#e8f2f8" stroke-width="1.6" stroke-linecap="round"></path>
+            </g>
+            </g>
+          </g>
+        <g data-mark="" data-x="70" data-y="-128" data-size="1.35" data-kind=""></g></g>
+        <!-- xaCang SAU xaTruoc: b├án tay b╞░ng ─æß╗ô (ß╗ƒ xaCang) phß║úi nß║▒m tr├¬n phß║ºn cß║│ng tay l├│ ra ngo├ái m├⌐p ├ío cß╗ºa ch├¡nh n├│. -->
+        <g id="rig1-xaTruoc" mask="url(#rig1-xaMask)"></g>
+        <g id="rig1-xaCang"></g>
+        <!-- Ng─ân Bß║╛ TH├Ü: sau ─æß║ºu v├á sau c├íc lß╗¢p tay xa, tr╞░ß╗¢c tay gß║ºn ΓÇö tay gß║ºn ├┤m ─æ├¿ l├¬n con vß║¡t, tay xa nß║▒m sau n├│. -->
+        <g id="rig1-om"></g>
+        
+        
+      <g id="rig1-batL" transform="translate(-33 -90) rotate(8) scale(1 1)">
+      <g id="rig1-canhL">
+        <g id="rig1-canhHinhL" transform="scale(0.88 1.02)">
+          <circle cx="0" cy="4" r="9" fill="#876442"></circle>
+          <path d="M -10 0 Q -12.5 27.900000000000002 -8 62 L 8 62 Q 12.5 27.900000000000002 10 0 Z" fill="#876442"></path>
+          <path id="rig1-tayAoL" d="M 12 -5 Q 6 -8 -2 -6 Q -10 -4 -12 2 L -13.42 26.400000000000002 Q 0 26.400000000000002 10.67915965441172 23.216941980801277 Q 13.42 22.400000000000002 13.271979665980371 19.543832991452234 Z" fill="#4a6b78"></path>
+          <path id="rig1-gauTayAoL" d="M -13.42 26.400000000000002 Q 0 26.400000000000002 10.67915965441172 23.216941980801277" fill="none" stroke="#293b42" stroke-width="0" stroke-linecap="round"></path>
+        </g>
+        <g id="rig1-cangL" transform="translate(0 63.24) rotate(-18)">
+          <g id="rig1-cangHinhL" transform="scale(0.88 0.82)">
+            <circle cx="0" cy="0" r="8" fill="#876442"></circle>
+            <path d="M -8 0 Q -9.5 23.200000000000003 -6 58 L 6 58 Q 9.5 23.200000000000003 8 0 Z" fill="#876442"></path>
+            <circle cx="0" cy="58" r="6" fill="#876442"></circle>
+            
+          </g>
+          <g id="rig1-coTayL" transform="translate(0 47.559999999999995) scale(1.05)">
+      <g id="rig1-tayL" transform="scale(-1 1) rotate(0) scale(1 1)">
+        <g data-tay="mo" opacity="0">
+          <!-- B├án tay bu├┤ng, nh├¼n tß╗½ cß║ính: Mß╗ÿT khß╗æi thon dß║ºn tß╗¢i c├íc ─æß║ºu ng├│n h╞íi cong v├áo th├ón, ng├│n c├íi nß║▒m ph├¡a tr╞░ß╗¢c. -->
+          <path d="M -6.5 -3 Q -9.5 6 -8.6 15 Q -9.4 23 -7 28.5 Q -4.6 32.5 -1.6 30.6 Q 0.6 33.4 3.2 30.4 Q 5.8 31 6.8 27 Q 9.4 20 8.6 12 Q 9.4 4 6.5 -3 Q 0 -5 -6.5 -3 Z" fill="#876442"></path>
+          <path d="M -1.8 30 Q -1.2 26 -1.6 22 M 3 30 Q 3.4 26.5 3 23" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".45"></path>
+          <path d="M -4.6 3 Q -9.6 8 -7.4 17.5" stroke="#876442" stroke-width="5.6" stroke-linecap="round" fill="none"></path>
+          <path d="M -4.4 12 Q -3.6 15.5 -5.6 18.6" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".4"></path>
+        </g>
+        <g data-tay="xoe" opacity="0">
+          <!-- L├▓ng b├án tay hß║╣p ß╗ƒ cß╗ò tay, rß╗Öng dß║ºn tß╗¢i gß╗æc ng├│n; ng├│n c├íi l├á mß╗Öt khß╗æi RI├èNG ch─⌐a ch├⌐o ra ngo├ái. -->
+          <path d="M -6.5 -3 Q -10.5 3 -9.6 14 L 9.6 13 Q 10.5 3 6.5 -3 Q 0 -5 -6.5 -3 Z" fill="#876442"></path>
+          <rect x="-12.2" y="0" width="6.2" height="16" rx="3.1" fill="#876442" transform="rotate(44 -9 3)"></rect>
+          <rect x="-9.5" y="11" width="4.5" height="18" rx="2.25" fill="#876442" transform="rotate(-7 -7.25 11)"></rect><rect x="-4.7" y="11" width="4.5" height="20.5" rx="2.25" fill="#876442" transform="rotate(-2.2 -2.45 11)"></rect><rect x="0.1" y="11" width="4.5" height="19" rx="2.25" fill="#876442" transform="rotate(2.6 2.35 11)"></rect><rect x="4.9" y="11" width="4.5" height="15" rx="2.25" fill="#876442" transform="rotate(8 7.15 11)"></rect>
+          <path d="M -4.9 16 L -4.9 25" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".45" transform="rotate(-4.5 -4.9 11)"></path><path d="M -0.1 16 L -0.1 25" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".45" transform="rotate(0.2 -0.1 11)"></path><path d="M 4.7 16 L 4.7 25" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".45" transform="rotate(5.2 4.7 11)"></path>
+          <path d="M -8.5 6 Q -3 9.5 3 7" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".35"></path>
+        </g>
+        <g data-tay="nam" opacity="1">
+      <rect x="-10" y="-3" width="20" height="24" rx="8" fill="#876442"></rect>
+      <circle cx="-7" cy="20" r="3.4" fill="#876442"></circle><circle cx="-2.3" cy="21" r="3.4" fill="#876442"></circle>
+      <circle cx="2.3" cy="21" r="3.4" fill="#876442"></circle><circle cx="7" cy="20" r="3.4" fill="#876442"></circle>
+      <path d="M -4.5 21 L -4.5 23 M 0 22 L 0 24 M 4.5 21 L 4.5 23" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".5"></path>
+      <rect x="-11" y="7" width="15" height="7.5" rx="3.7" fill="#876442"></rect>
+      <path d="M -10 14.5 Q -3 15.5 4 13.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".45"></path></g>
+        <!-- ─Éß╗óT 39 B. SUß╗┤T: nß║»m tay nh├¼n nghi├¬ng, NG├ôN TRß╗Ä dß╗▒ng thß║│ng (viß╗ün mß║únh, t├ích khß╗Åi nß║»m tay) ΓÇö vß║╜ ─æß╗⌐ng thß║│ng nh╞░ 'cai'.
+             `data-tip39`: chß╗ù ng├│n trß╗Å ─æß║╖t l├¬n m├┤i (─æo, kh├┤ng vß║╜). -->
+        <g data-tay="suyt" opacity="0" style="display: none;">
+          <rect x="-2.9" y="-23" width="5.8" height="28" rx="2.9" fill="#876442" stroke="#63472e" stroke-width=".9"></rect>
+          <rect x="-8.5" y="-0.5" width="17" height="20" rx="7" fill="#876442"></rect>
+          <path d="M -7.5 5.5 Q 0 7.5 7.5 5 M -7.5 10.5 Q 0 12.5 7.5 10 M -7.5 15 Q 0 16.5 7 14.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".5"></path>
+          <path d="M -8 3 Q -3 2 -1 6" stroke="#876442" stroke-width="5" stroke-linecap="round" fill="none"></path>
+          <circle data-tip39="1" cx="0" cy="-13" r="0.6" fill="none"></circle>
+        </g>
+        <!-- ─Éß╗óT 39 B. RA Dß║ñU OK: ng├│n c├íi v├á ng├│n trß╗Å kh├⌐p th├ánh V├ÆNG TR├ÆN (lß╗ù giß╗»a ─æß╗â trß╗æng), ba ng├│n c├▓n lß║íi gi╞í xo├¿ ΓÇö vß║╜ ─æß╗⌐ng thß║│ng.
+             `data-tip39`: t├óm v├▓ng tr├▓n. -->
+        <g data-tay="ok" opacity="0" style="display: none;">
+          <rect x="-1.1" y="-17" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(2 1.6 7)"></rect><rect x="3.3" y="-15" width="5.4" height="22" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(12 6 7)"></rect><rect x="6.8999999999999995" y="-11.5" width="5.4" height="18.5" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(22 9.6 7)"></rect>
+          <circle cx="-5.5" cy="-4" r="8.6" fill="none" stroke="#63472e" stroke-width=".9"></circle>
+          <rect x="-10.5" y="-0.5" width="21" height="20" rx="7.5" fill="#876442"></rect>
+          <circle cx="-5.5" cy="-4" r="6.3" fill="none" stroke="#876442" stroke-width="4.6"></circle>
+          <circle cx="-5.5" cy="-4" r="4" fill="none" stroke="#63472e" stroke-width=".9"></circle>
+          <path d="M -9 10 Q -1 12.5 7 9" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".5"></path>
+          <circle data-tip39="1" cx="-5.5" cy="-4" r="0.6" fill="none"></circle>
+        </g>
+        <!-- ─Éß╗óT 39 B. B├ÇN TAY DUß╗ûI THß║▓NG, bß╗æn ng├│n kh├⌐p s├ít (ch├áo kiß╗âu qu├ón ─æß╗Öi; che tr├ín): mß╗Öt l╞░ß╗íi d├ái, ng├│n c├íi ├⌐p dß╗ìc m├⌐p trong.
+             ─Éi theo cß║│ng tay nh╞░ 'xoe'. `data-tip39`: ─æß║ºu c├íc ng├│n (chß║ím ch├ón m├áy khi ch├áo). -->
+        <g data-tay="chao" opacity="0" style="display: none;">
+          <path d="M -7 -3 Q -9.8 8 -8.6 19 L -8 31 Q -7.4 36.5 -3 36.5 L 3.6 36.8 Q 8 36.6 8.2 31.5 L 8.6 18 Q 9.8 6 7 -3 Q 0 -5 -7 -3 Z" fill="#876442"></path>
+          <path d="M -3.9 19 V 35 M 0.2 19.5 V 35.8 M 4.3 19 V 35" stroke="#63472e" stroke-width=".9" stroke-linecap="round" opacity=".45"></path>
+          <path d="M -6.2 3 Q -10.6 9 -9.4 18" stroke="#876442" stroke-width="5.4" stroke-linecap="round" fill="none"></path>
+          <path d="M -6.6 10 Q -7.6 14 -6.8 17.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".4"></path>
+          <circle data-tip39="1" cx="0" cy="35" r="0.6" fill="none"></circle>
+        </g>
+        <g data-tay="cai" opacity="0">
+          <!-- Vß║╜ trong hß╗ç ─Éß╗¿NG THß║▓NG quanh l├▓ng b├án tay (0, 9): apDung xoay cß║ú nh├│m cho ng├│n c├íi lu├┤n chß╗ë l├¬n trß╗¥i.
+               Nß║»m tay nh├¼n tß╗½ ph├¡a mu: bß╗æn ng├│n cuß╗Ön l├á bß╗æn dß║úi NGANG, ng├│n c├íi mß╗ìc l├¬n tß╗½ m├⌐p tr├¬n, lß╗çch vß╗ü ph├¡a th├ón. -->
+          <rect x="-4.6" y="-13" width="8.6" height="20" rx="4.3" fill="#876442" transform="rotate(-8 -1 2)"></rect>
+          <rect x="-11" y="-1.5" width="22" height="21" rx="7.5" fill="#876442"></rect>
+          <path d="M -1 4 L 9.5 4 M -2 9 L 10 9 M -1 14 L 9.5 14" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".5"></path>
+          <path d="M -5.2 -1 Q -6 3 -3.4 6" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".45"></path>
+        </g>
+        <g data-tay="chi" opacity="0">
+      <rect x="-10" y="-3" width="20" height="24" rx="8" fill="#876442"></rect>
+      <circle cx="-7" cy="20" r="3.4" fill="#876442"></circle><circle cx="-2.3" cy="21" r="3.4" fill="#876442"></circle>
+      <circle cx="2.3" cy="21" r="3.4" fill="#876442"></circle><circle cx="7" cy="20" r="3.4" fill="#876442"></circle>
+      <path d="M -4.5 21 L -4.5 23 M 0 22 L 0 24 M 4.5 21 L 4.5 23" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".5"></path>
+      <rect x="-11" y="7" width="15" height="7.5" rx="3.7" fill="#876442"></rect>
+      <path d="M -10 14.5 Q -3 15.5 4 13.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".45"></path>
+          <rect x="-3.5" y="15" width="7" height="23" rx="3.5" fill="#876442"></rect>
+        </g>
+        <g data-tay="mot" opacity="0">
+          <!-- ─Éß║╛M NG├ôN: vß║╜ trong hß╗ç ─Éß╗¿NG THß║▓NG nh╞░ 'cai' (apDung xoay cho ng├│n chß╗ë l├¬n trß╗¥i). Mß╗ùi ng├│n c├│ VIß╗ÇN Mß║óNH v├á xo├¿
+               ra quanh gß╗æc b├án tay ΓÇö kh├┤ng viß╗ün th├¼ hai, ba ng├│n d├¡nh th├ánh mß╗Öt khß╗æi. Ng├│n c├íi gß║¡p ngang l├▓ng b├án tay. -->
+          <rect x="-2.7" y="-18" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(0 0 7)"></rect>
+          <rect x="-10.5" y="-0.5" width="21" height="20" rx="7.5" fill="#876442"></rect>
+          <path d="M -9 7 Q -1 9.5 7 5.5" stroke="#876442" stroke-width="5.4" stroke-linecap="round" fill="none"></path>
+          <path d="M -8 10.5 Q -1 12.5 6 9.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".55"></path>
+        </g><g data-tay="hai" opacity="0">
+          <!-- ─Éß║╛M NG├ôN: vß║╜ trong hß╗ç ─Éß╗¿NG THß║▓NG nh╞░ 'cai' (apDung xoay cho ng├│n chß╗ë l├¬n trß╗¥i). Mß╗ùi ng├│n c├│ VIß╗ÇN Mß║óNH v├á xo├¿
+               ra quanh gß╗æc b├án tay ΓÇö kh├┤ng viß╗ün th├¼ hai, ba ng├│n d├¡nh th├ánh mß╗Öt khß╗æi. Ng├│n c├íi gß║¡p ngang l├▓ng b├án tay. -->
+          <rect x="-2.7" y="-18" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(-11 0 7)"></rect><rect x="-2.7" y="-18" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(11 0 7)"></rect>
+          <rect x="-10.5" y="-0.5" width="21" height="20" rx="7.5" fill="#876442"></rect>
+          <path d="M -9 7 Q -1 9.5 7 5.5" stroke="#876442" stroke-width="5.4" stroke-linecap="round" fill="none"></path>
+          <path d="M -8 10.5 Q -1 12.5 6 9.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".55"></path>
+        </g><g data-tay="ba" opacity="0">
+          <!-- ─Éß║╛M NG├ôN: vß║╜ trong hß╗ç ─Éß╗¿NG THß║▓NG nh╞░ 'cai' (apDung xoay cho ng├│n chß╗ë l├¬n trß╗¥i). Mß╗ùi ng├│n c├│ VIß╗ÇN Mß║óNH v├á xo├¿
+               ra quanh gß╗æc b├án tay ΓÇö kh├┤ng viß╗ün th├¼ hai, ba ng├│n d├¡nh th├ánh mß╗Öt khß╗æi. Ng├│n c├íi gß║¡p ngang l├▓ng b├án tay. -->
+          <rect x="-2.7" y="-18" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(-17 0 7)"></rect><rect x="-2.7" y="-19.5" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(0 0 7)"></rect><rect x="-2.7" y="-18" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(17 0 7)"></rect>
+          <rect x="-10.5" y="-0.5" width="21" height="20" rx="7.5" fill="#876442"></rect>
+          <path d="M -9 7 Q -1 9.5 7 5.5" stroke="#876442" stroke-width="5.4" stroke-linecap="round" fill="none"></path>
+          <path d="M -8 10.5 Q -1 12.5 6 9.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".55"></path>
+        </g>
+        <g data-tay="xuong" opacity="0">
+          <!-- NG├ôN C├üI CH─¿A XUß╗ÉNG: ─æ├║ng h├¼nh 'cai' lß║¡t ng╞░ß╗úc quanh l├▓ng b├án tay (apDung giß╗» n├│ ─æß╗⌐ng thß║│ng nh╞░ 'cai'). -->
+          <g transform="rotate(180 0 9)">
+            <rect x="-4.6" y="-13" width="8.6" height="20" rx="4.3" fill="#876442" transform="rotate(-8 -1 2)"></rect>
+            <rect x="-11" y="-1.5" width="22" height="21" rx="7.5" fill="#876442"></rect>
+            <path d="M -1 4 L 9.5 4 M -2 9 L 10 9 M -1 14 L 9.5 14" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".5"></path>
+          </g>
+        </g>
+        <g data-tay="tim" opacity="0">
+          <!-- Bß║«N TIM: nß║»m tay, ng├│n c├íi v├á ng├│n trß╗Å bß║»t ch├⌐o ß╗ƒ ─æß╗ënh (c├│ viß╗ün mß║únh cho hai ng├│n t├ích nhau), mß╗Öt tr├íi tim
+               ─æß╗Å bß║¡t ra ph├¡a tr├¬n (─æß╗Ö lß╗¢n theo k├¬nh heart). Vß║╜ ─æß╗⌐ng thß║│ng nh╞░ 'cai'. -->
+          <rect x="-10.5" y="-0.5" width="21" height="20" rx="7.5" fill="#876442"></rect>
+          <rect x="-4.5" y="-13" width="5.4" height="17" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(-24 -2 2)"></rect>
+          <rect x="-1" y="-13.5" width="5.4" height="17" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(20 1.5 2)"></rect>
+          <path d="M -8 10.5 Q -1 12.5 6 9.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".55"></path>
+          <path data-heart="1" d="M 0 -20 C -4 -25 -11 -23 -10 -17.5 C -9 -13 -3 -10 0 -7 C 3 -10 9 -13 10 -17.5 C 11 -23 4 -25 0 -20 Z" fill="#e8425b" stroke="#a5223a" stroke-width="1"></path>
+        </g>
+        <!-- ─Éß╗óT 38 B: M├ëP G─éNG (cß╗ò g─âng cuß╗Ön) ΓÇö apDung dß╗¥i n├│ tß╗½ giß╗»a b├án tay l├¬n cß╗ò tay theo k├¬nh `glove` (─æeo g─âng: thß║Ñy m├⌐p g─âng bß╗ï k├⌐o l├¬n). -->
+        <g data-cuff="" style="display:none" opacity="0"><rect x="-11.5" y="-4.5" width="23" height="7.5" rx="3.4" fill="#6d8ee0" stroke="#4d6cc0" stroke-width="1.2"></rect>
+          <path d="M -9 -1 H 9" stroke="#a9bff2" stroke-width="1.2" stroke-linecap="round" opacity=".8"></path></g>
+      </g><g id="rig1-itemL" opacity="1"></g>
+            <g id="rig1-watchL" style="display:none"><rect x="-10" y="-8" width="20" height="10" rx="3" fill="#3b3f47"></rect><circle cx="0" cy="-3" r="8.4" fill="#f4f1e8" stroke="#3b3f47" stroke-width="1.8"></circle><path d="M 0 -3 V -8.6 M 0 -3 H 4.2" stroke="#3b3f47" stroke-width="1.5" stroke-linecap="round"></path></g>
+            <g id="rig1-toolL" style="display:none"><path d="M 0 10 C 14 0 4 -18 12 -32" fill="none" stroke="#3b3f47" stroke-width="2.6" stroke-linecap="round"></path>
+              <circle cx="0" cy="12" r="7.5" fill="#c7ccd4" stroke="#3b3f47" stroke-width="1.4"></circle><circle cx="0" cy="12" r="3.8" fill="#8a929e"></circle></g>
+            <defs>
+              <linearGradient id="rig1-beamL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe4" stop-opacity=".9"></stop><stop offset=".35" stop-color="#fff6c8" stop-opacity=".42"></stop><stop offset="1" stop-color="#fff2b0" stop-opacity="0"></stop></linearGradient>
+              <radialGradient id="rig1-spotL"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"></stop><stop offset=".45" stop-color="#fff6cc" stop-opacity=".5"></stop><stop offset="1" stop-color="#fff2b0" stop-opacity="0"></stop></radialGradient>
+              <filter id="rig1-softL" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="1.8"></feGaussianBlur></filter>
+            </defs>
+            <g id="rig1-gadgetL" style="display:none">
+              <!-- ─Éß╗óT 39 A ΓÇö KH─éN LAU (20: kh─ân trß║úi phß║│ng d╞░ß╗¢i nß║»m tay / `data-folded` gß║Ñp lß║íi), CON Dß║ñU (21: c├ín gß╗ù trong nß║»m tay, mß║╖t cao su ─æß╗Å ch├║c xuß╗æng),
+                   B├îNH R├ôT (22: b├¼nh thuß╗╖ tinh cß║ºm ß╗ƒ quai, v├▓i quay vß╗ü ph├¡a th├ón; `data-pitcher` nghi├¬ng theo `tip`, `data-stream` l├á d├▓ng n╞░ß╗¢c theo `pour`),
+                   Xß║ñP TIß╗ÇN ─ÉANG ─Éß║╛M (23: `data-n` = tß╗¥ thß╗⌐ n, hiß╗çn theo `fan`). -->
+              <g data-gadget="20" style="display: none;"><g data-spread=""><path d="M -18 14 Q -20 24 -17 33 Q -9 36 0 33 Q 9 36 17 33 Q 20 24 18 14 Q 0 11 -18 14 Z" fill="#f4e3b8" stroke="#9a7634" stroke-width="1.2" stroke-linejoin="round"></path>
+                  <path d="M -9 12.600 Q -10 24 -8.500 34 M 0 12.200 Q 0 24 0 34 M 9 12.600 Q 10 24 8.500 34 M -18 20 Q 0 18 18 20 M -18 27 Q 0 25 18 27" stroke="#5aa6d6" stroke-width="1.700" fill="none" opacity=".75"></path>
+                  <path d="M -13 30 q 4 3 9 1" stroke="#ffffff" stroke-width="1.500" fill="none" opacity=".7"></path></g>
+                <g data-folded="" style="display:none"><rect x="-10" y="17" width="20" height="14" rx="2.500" fill="#f1dca6" stroke="#9a7634" stroke-width="1.300"></rect>
+                  <path d="M -10 21 h 20 M -10 25 h 20 M -3 17 v 14 M 4 17 v 14" stroke="#5aa6d6" stroke-width="1.400" opacity=".7"></path></g></g>
+              <g data-gadget="21" style="display: none;"><rect x="-3.200" y="-3" width="6.400" height="16" rx="2.800" fill="#b27a45" stroke="#6b4223" stroke-width="1.100"></rect>
+                <ellipse cx="0" cy="-3" rx="5.600" ry="3.600" fill="#c8894f" stroke="#6b4223" stroke-width="1.100"></ellipse>
+                <rect x="-11" y="15" width="22" height="5.500" rx="2.200" fill="#8e5a31" stroke="#5b3a1e" stroke-width="1.100"></rect>
+                <rect x="-9.500" y="20.500" width="19" height="4.200" rx="1.200" fill="#d1263b" stroke="#8c1626" stroke-width="1"></rect></g>
+              <g data-gadget="22" style="display: none;"><g data-pitcher=""><path d="M -26.500 3 L -22.500 36 Q -14 39.500 -5.500 36 L -1.500 3 Z" fill="#e6f3f8" fill-opacity=".62" stroke="#5f7f90" stroke-width="1.300" stroke-linejoin="round"></path>
+                  <path d="M -25 14 L -22.500 36 Q -14 39.500 -5.500 36 L -3 14 Z" fill="#8a5432" opacity=".92"></path>
+                  <path d="M -26.500 3 L -32 0 L -29.500 6.500 Z" fill="#e6f3f8" fill-opacity=".85" stroke="#5f7f90" stroke-width="1.300" stroke-linejoin="round"></path>
+                  <path d="M -2 6 Q 8.500 8 7.500 20 Q 6.500 31 -3.500 32" fill="none" stroke="#5f7f90" stroke-width="3.200" stroke-linecap="round"></path>
+                  <path d="M -22 8 L -21 24" stroke="#ffffff" stroke-width="1.800" stroke-linecap="round" opacity=".7"></path></g>
+                <g data-stream="" style="display:none"><path data-flow="" d="M 0 0 L 0 10" stroke="#8a5432" stroke-width="3" fill="none" stroke-linecap="round"></path>
+                  <path data-flowlight="" d="M 0 0 L 0 10" stroke="#c18a5e" stroke-width="1" fill="none" stroke-linecap="round" opacity=".8"></path>
+                  <ellipse data-splash="" cx="0" cy="0" rx="5" ry="1.800" fill="#a4663a" opacity=".85" style="display:none"></ellipse></g></g>
+              <g data-gadget="23" style="display: none;"><g data-n="1" transform="translate(-6.8 17.2) rotate(-18)"><rect x="-15" y="-7" width="30" height="14" rx="1.600" fill="#bfe3c6" stroke="#2f7a4f" stroke-width="1"></rect>
+                  <rect x="-12.600" y="-4.800" width="25.200" height="9.600" rx="1" fill="none" stroke="#2f7a4f" stroke-width=".6" opacity=".7"></rect><circle cx="-5" cy="0" r="3.300" fill="#2f7a4f" opacity=".55"></circle><path d="M 1.500 -2.400 h 8 M 1.500 0.400 h 6 M 1.500 3 h 8" stroke="#2f7a4f" stroke-width="1.100" stroke-linecap="round" opacity=".8"></path></g><g data-n="2" transform="translate(-3.4 18.6) rotate(-9)"><rect x="-15" y="-7" width="30" height="14" rx="1.600" fill="#d8e7c4" stroke="#2f7a4f" stroke-width="1"></rect>
+                  <rect x="-12.600" y="-4.800" width="25.200" height="9.600" rx="1" fill="none" stroke="#2f7a4f" stroke-width=".6" opacity=".7"></rect><circle cx="-5" cy="0" r="3.300" fill="#2f7a4f" opacity=".55"></circle><path d="M 1.500 -2.400 h 8 M 1.500 0.400 h 6 M 1.500 3 h 8" stroke="#2f7a4f" stroke-width="1.100" stroke-linecap="round" opacity=".8"></path></g><g data-n="3" transform="translate(0 20) rotate(0)"><rect x="-15" y="-7" width="30" height="14" rx="1.600" fill="#cfe8d4" stroke="#2f7a4f" stroke-width="1"></rect>
+                  <rect x="-12.600" y="-4.800" width="25.200" height="9.600" rx="1" fill="none" stroke="#2f7a4f" stroke-width=".6" opacity=".7"></rect><circle cx="-5" cy="0" r="3.300" fill="#2f7a4f" opacity=".55"></circle><path d="M 1.500 -2.400 h 8 M 1.500 0.400 h 6 M 1.500 3 h 8" stroke="#2f7a4f" stroke-width="1.100" stroke-linecap="round" opacity=".8"></path></g><g data-n="4" transform="translate(3.4 18.6) rotate(9)"><rect x="-15" y="-7" width="30" height="14" rx="1.600" fill="#c9e0bf" stroke="#2f7a4f" stroke-width="1"></rect>
+                  <rect x="-12.600" y="-4.800" width="25.200" height="9.600" rx="1" fill="none" stroke="#2f7a4f" stroke-width=".6" opacity=".7"></rect><circle cx="-5" cy="0" r="3.300" fill="#2f7a4f" opacity=".55"></circle><path d="M 1.500 -2.400 h 8 M 1.500 0.400 h 6 M 1.500 3 h 8" stroke="#2f7a4f" stroke-width="1.100" stroke-linecap="round" opacity=".8"></path></g><g data-n="5" transform="translate(6.8 17.2) rotate(18)"><rect x="-15" y="-7" width="30" height="14" rx="1.600" fill="#bfe3c6" stroke="#2f7a4f" stroke-width="1"></rect>
+                  <rect x="-12.600" y="-4.800" width="25.200" height="9.600" rx="1" fill="none" stroke="#2f7a4f" stroke-width=".6" opacity=".7"></rect><circle cx="-5" cy="0" r="3.300" fill="#2f7a4f" opacity=".55"></circle><path d="M 1.500 -2.400 h 8 M 1.500 0.400 h 6 M 1.500 3 h 8" stroke="#2f7a4f" stroke-width="1.100" stroke-linecap="round" opacity=".8"></path></g></g>
+              <!-- ─Éß╗óT 38 B ΓÇö Bß╗îT X├Ç PH├ÆNG quanh b├án tay (`washHands`; `data-foam` co gi├ún theo k├¬nh `foam`) v├á CHIß║╛C G─éNG cß║ºm ß╗ƒ cß╗ò
+                   g─âng, r┼⌐ xuß╗æng (`putOnGloves` / `takeOffGloves`), c├╣ng m├áu g─âng tr├¬n tay. -->
+              <g data-gadget="14" style="display: none;"><g data-foam=""><circle cx="-12" cy="3" r="5.5" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="-3" cy="-3" r="4.5" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="7" cy="-1" r="5.5" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="14" cy="7" r="4.8" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="-15" cy="14" r="4.6" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="11" cy="18" r="5.4" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="-6" cy="23" r="5" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="4" cy="28" r="4" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="0" cy="11" r="6.5" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="-9" cy="9" r="3.6" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="16" cy="25" r="3.4" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="-14" cy="26" r="3.2" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="-18" cy="6" r="2.6" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="19" cy="13" r="2.8" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle>
+                <circle cx="-13.9" cy="1.1" r="1.5" fill="#dff1fb"></circle><circle cx="5.1" cy="-2.9" r="1.5" fill="#dff1fb"></circle><circle cx="-16.6" cy="12.4" r="1.3" fill="#dff1fb"></circle><circle cx="-7.8" cy="21.3" r="1.4" fill="#dff1fb"></circle><circle cx="-2.3" cy="8.7" r="1.8" fill="#dff1fb"></circle><circle cx="14.8" cy="23.8" r="1.0" fill="#dff1fb"></circle><circle cx="-18.9" cy="5.1" r="0.7" fill="#dff1fb"></circle></g></g>
+              <g data-gadget="15" style="display: none;"><path d="M -7.5 13 L 7.5 13 L 8.5 20 L -8.5 20 Z" fill="#6d8ee0" stroke="#4d6cc0" stroke-width="1.1" stroke-linejoin="round"></path>
+                <path d="M -8.5 20 Q -11 31 -8.5 42 L 8.5 42 Q 11 31 8.5 20 Z" fill="#7b9be8" stroke="#4d6cc0" stroke-width="1.1"></path>
+                <rect x="-8.4" y="40" width="3.9" height="11" rx="1.95" fill="#7b9be8" stroke="#4d6cc0" stroke-width="1"></rect><rect x="-4.1" y="40" width="3.9" height="13" rx="1.95" fill="#7b9be8" stroke="#4d6cc0" stroke-width="1"></rect><rect x="0.2" y="40" width="3.9" height="12.5" rx="1.95" fill="#7b9be8" stroke="#4d6cc0" stroke-width="1"></rect><rect x="4.5" y="40" width="3.9" height="10.5" rx="1.95" fill="#7b9be8" stroke="#4d6cc0" stroke-width="1"></rect>
+                <rect x="7" y="25" width="4" height="11" rx="2" fill="#7b9be8" stroke="#4d6cc0" stroke-width="1" transform="rotate(-28 9 25)"></rect>
+                <path d="M -5 24 Q -6 32 -4.5 38 M 2 24 Q 3 31 2 38" stroke="#a9bff2" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"></path></g>
+              <!-- LUß╗ÆNG S├üNG c├│ thß║¡t: s├íng ß╗ƒ ─æß║ºu ─æ├¿n, tan dß║ºn ra xa, m├⌐p nho├¿; ─ÉIß╗éM Rß╗îI s├íng trß║»ng ß╗ƒ cuß╗æi luß╗ông (Gemini ─æß╗út 20: luß╗ông
+                   v├áng ─æß║╖c nh╞░ miß║┐ng d├ín). <circle data-tip> l├á chß╗ù ─æiß╗âm rß╗ìi ΓÇö bß╗æi cß║únh 3D ─æß╗ìc n├│ ─æß╗â chiß║┐u s├íng con vß║¡t, v├á vß║╜ lß║íi luß╗ông
+                   s├íng (`data-beam`) th├ánh mß╗Öt lß╗¢p ri├¬ng tr├¬n m├án h├¼nh: trong h├¼nh nh├ón vß║¡t n├│ bß╗ï lß╗¢p tß╗æi cß╗ºa nh├ón vß║¡t phß╗º x├ím. -->
+              <g data-gadget="1" style="display: none;"><path data-beam="" d="M -3.4 27 L -12 52 Q 0 57 12 52 L 3.4 27 Z" fill="url(#rig1-beamL)" filter="url(#rig1-softL)"></path>
+                <ellipse data-beam="" cx="0" cy="49" rx="11" ry="7" fill="url(#rig1-spotL)" filter="url(#rig1-softL)"></ellipse><circle data-tip="" cx="0" cy="49" r="0.6" fill="none"></circle><circle data-lens="" cx="0" cy="27" r="0.6" fill="none"></circle>
+                <rect x="-3" y="2" width="6" height="22" rx="2.5" fill="#3d7fd0" stroke="#24415f" stroke-width="1.1"></rect><rect x="-3.6" y="21" width="7.2" height="6" rx="1.5" fill="#d9dde3" stroke="#24415f" stroke-width="1"></rect>
+                <ellipse cx="0" cy="27.4" rx="3.4" ry="1.6" fill="#fffbe0"></ellipse></g>
+              <!-- ─É├êN PIN (`shine`): th├ón ─æen, ─æß║ºu loe, luß╗ông s├íng d├ái. -->
+              <g data-gadget="5" style="display: none;"><path data-beam="" d="M -6 31 L -40 150 Q 0 166 40 150 L 6 31 Z" fill="url(#rig1-beamL)" filter="url(#rig1-softL)"></path>
+                <ellipse data-beam="" cx="0" cy="148" rx="30" ry="14" fill="url(#rig1-spotL)" filter="url(#rig1-softL)" opacity=".7"></ellipse><circle data-tip="" cx="0" cy="148" r="0.6" fill="none"></circle><circle data-lens="" cx="0" cy="31" r="0.6" fill="none"></circle>
+                <rect x="-4.6" y="-2" width="9.2" height="25" rx="3" fill="#2f3440" stroke="#15181e" stroke-width="1.1"></rect><rect x="-1.6" y="6" width="3.2" height="5" rx="1" fill="#e8553f"></rect>
+                <path d="M -4.6 22 L -7.4 31 H 7.4 L 4.6 22 Z" fill="#555c69" stroke="#15181e" stroke-width="1.1"></path><ellipse cx="0" cy="31" rx="7" ry="2.4" fill="#fffbe0"></ellipse></g>
+              <g data-gadget="2" transform="translate(0 16)" style="display: none;"><path d="M -8 -2.6 H 8 M -8 2.6 H 8" stroke="#a5784a" stroke-width="1"></path><rect x="-8" y="-2.8" width="16" height="5.6" fill="#ecc893"></rect>
+                <circle cx="-9" cy="-2.6" r="3.2" fill="#ecc893" stroke="#a5784a" stroke-width="1"></circle><circle cx="-9" cy="2.6" r="3.2" fill="#ecc893" stroke="#a5784a" stroke-width="1"></circle>
+                <circle cx="9" cy="-2.6" r="3.2" fill="#ecc893" stroke="#a5784a" stroke-width="1"></circle><circle cx="9" cy="2.6" r="3.2" fill="#ecc893" stroke="#a5784a" stroke-width="1"></circle>
+                <rect x="-8" y="-1.6" width="16" height="3.2" fill="#ecc893"></rect></g>
+              <g data-gadget="3" transform="translate(0 19) rotate(30) scale(1.7)" style="display: none;"><rect x="-6.5" y="-3.2" width="13" height="6.4" rx="3.2" fill="#ffffff" stroke="#4a5562" stroke-width="1"></rect>
+                <rect x="0" y="-3.2" width="6.5" height="6.4" rx="3.2" fill="#e8553f" stroke="#4a5562" stroke-width="1"></rect></g>
+              <g data-gadget="4" style="display: none;"><rect x="-3" y="2" width="6" height="18" rx="3" fill="#a0683a" stroke="#6b4223" stroke-width="1"></rect>
+                <rect x="-9" y="19" width="18" height="9" rx="3" fill="#c98a52" stroke="#6b4223" stroke-width="1"></rect>
+                <path d="M -7 28 v 5 M -3.5 28 v 5 M 0 28 v 5 M 3.5 28 v 5 M 7 28 v 5" stroke="#4a3a2c" stroke-width="1.4" stroke-linecap="round"></path></g>
+              <!-- NHIß╗åT Kß║╛ ─ÉIß╗åN Tß╗¼ (`takeTemp`, ─æß╗út 35): th├ón trß║»ng dß║╣t, ├┤ sß╗æ xanh, n├║t xanh, ─æß║ºu ─æo bß║íc thon d├ái ch─⌐a ra nh╞░ ─æ├¿n soi. -->
+              <g data-gadget="6" style="display: none;"><rect x="-4.2" y="-4" width="8.4" height="26" rx="3.6" fill="#f4f7fa" stroke="#3d4b58" stroke-width="1.1"></rect>
+                <rect x="-2.9" y="0" width="5.8" height="9" rx="1" fill="#1d2b33"></rect><path d="M -1.6 2.4 h 3.2 M -1.6 4.6 h 3.2 M -1.6 6.8 h 2" stroke="#7dffb0" stroke-width="1"></path>
+                <circle cx="0" cy="14" r="2" fill="#2f9e8f"></circle><path d="M -2 22 L -1 36 Q 0 38.5 1 36 L 2 22 Z" fill="#c9d1d9" stroke="#3d4b58" stroke-width="1"></path></g>
+              <!-- VI├èN THUß╗ÉC TO (`givePill`, ─æß╗út 35): trß║»ng, viß╗ün ─æß║¡m, kß║╣p giß╗»a ng├│n c├íi v├á ng├│n trß╗Å ß╗ƒ ─æß║ºu b├án tay ΓÇö ─æß╗º to ─æß╗â thß║Ñy ß╗ƒ g├│c trung. -->
+              <g data-gadget="7" transform="translate(0 24) rotate(90)" style="display: none;"><rect data-pill="" x="-8" y="-4.5" width="16" height="9" rx="4.5" fill="#ffffff" stroke="#1f2a33" stroke-width="1.8"></rect>
+                <path d="M -4.5 -1.5 H -1" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round"></path></g>
+              <!-- CUß╗ÿN B─éNG (`bandage`, ─æß╗út 35): cuß╗Ön b─âng th├║ y xanh nhß║ít nh╞░ b─âng tr├¬n ch├ón con vß║¡t, mß╗Öt dß║úi thß║ú ra. -->
+              <g data-gadget="8" style="display: none;"><path d="M 0 16 q 6 8 2 16" stroke="#7cc4e6" stroke-width="4.5" fill="none" stroke-linecap="round"></path>
+                <rect x="-8" y="8" width="16" height="13" rx="4" fill="#7cc4e6" stroke="#3f86a8" stroke-width="1.2"></rect><path d="M -8 12.5 h 16 M -8 16.5 h 16" stroke="#ffffff" stroke-width="1.2" opacity=".8"></path></g>
+              <!-- LOA CHß╗ÉNG LIß║╛M cß║ºm ß╗ƒ m├⌐p (`putCone`, ─æß╗út 35): c├╣ng v├ánh trong mß╗¥ nh╞░ loa tr├¬n ─æß║ºu con vß║¡t, t├óm c├ích l├▓ng b├án tay CONE_GRIP. -->
+              <g data-gadget="9" style="display: none;"><ellipse cx="0" cy="36" rx="26" ry="23.400000000000002" fill="#e6f3fa" fill-opacity=".72" stroke="#8fb8cf" stroke-width="2.4"></ellipse>
+                <ellipse cx="0" cy="36" rx="17.68" ry="16.12" fill="none" stroke="#8fb8cf" stroke-width="1.3" opacity=".6"></ellipse>
+                <path d="M -23.400000000000002 25.6 Q -18.2 12.6 -7.8 11.3" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"></path></g>
+              <!-- ─Éß╗óT 38 A. K├îM Cß║«T M├ôNG (`clipNails`): hai c├ín cam, ─æß║ºu k├¼m th├⌐p ß╗ƒ ─æß║ºu ng├│n; m├í tr├¬n (`data-snip`) xoay quanh chß╗æt, kh├⌐p theo `snip`. -->
+              <g data-gadget="10" style="display: none;"><path d="M -1.5 21 L -8.5 -2" stroke="#d9472f" stroke-width="5" stroke-linecap="round"></path>
+                <path d="M -1.2 20 Q -6 29 -1.6 41 L 1.6 40 Q -1 30 1 21 Z" fill="#c9d1d9" stroke="#2f3a45" stroke-width="1.2" stroke-linejoin="round"></path>
+                <g data-snip="1"><path d="M 1.5 21 L 8.5 -2" stroke="#e8553f" stroke-width="5" stroke-linecap="round"></path>
+                  <path d="M 1.2 20 Q 6 29 1.6 41 L -1.6 40 Q 1 30 -1 21 Z" fill="#e3e8ec" stroke="#2f3a45" stroke-width="1.2" stroke-linejoin="round"></path></g>
+                <circle cx="0" cy="21" r="2.4" fill="#8a929e" stroke="#2f3a45" stroke-width="1"></circle></g>
+              <!-- Lß╗î NHß╗Ä Mß║«T (`eyeDrops`): lß╗ì trß║»ng nh├ún xanh, v├▓i nhß╗Å ch├║c theo h╞░ß╗¢ng b├án tay; GIß╗îT THUß╗ÉC (`data-drop`) r╞íi tß╗½ ─æß║ºu v├▓i theo `drop`. -->
+              <g data-gadget="11" style="display: none;"><rect x="-7" y="-7" width="14" height="22" rx="3.5" fill="#f7fafc" stroke="#2f3a45" stroke-width="1.3"></rect>
+                <rect x="-7" y="-1" width="14" height="9" fill="#2f9e8f"></rect><path d="M -4 2.5 h 8 M -4 5 h 5" stroke="#ffffff" stroke-width="1.2"></path>
+                <path d="M -5 15 L -1.8 28 Q 0 30.5 1.8 28 L 5 15 Z" fill="#ffffff" stroke="#2f3a45" stroke-width="1.3" stroke-linejoin="round"></path>
+                <path data-drop="1" d="M 0 -5.5 Q 5 1.5 0 5 Q -5 1.5 0 -5.5 Z" fill="#4fb3f0" stroke="#17588a" stroke-width="1.3" style="display:none"></path></g>
+              <!-- B├öNG LAU TAI (`cleanEars`): miß║┐ng b├┤ng tr├▓n trß║»ng kß║╣p ß╗ƒ ─æß║ºu ng├│n. -->
+              <g data-gadget="12" style="display: none;"><circle cx="0" cy="25" r="8.5" fill="#ffffff" stroke="#b8c2cc" stroke-width="1.6"></circle>
+                <path d="M -5 22 q 3 -3 6 0 q 3 3 5 0 M -6 27 q 3 -3 6 0 q 3 3 5 0" stroke="#d6dde4" stroke-width="1.3" fill="none" stroke-linecap="round"></path></g>
+              <!-- M├üY QU├ëT CHIP (`scanChip`): c├ín x├ím trong nß║»m tay, ─æß║ºu ─æß╗ìc tr├▓n xanh c├│ m├án h├¼nh; vß║ích "b├¡p" (`data-beep`) bß║¡t khi ─æß╗ìc ─æ╞░ß╗úc. -->
+              <g data-gadget="13" style="display: none;"><rect x="-4.5" y="-6" width="9" height="24" rx="3" fill="#3b414b" stroke="#1d2128" stroke-width="1.1"></rect>
+                <rect x="-12" y="17" width="24" height="26" rx="10" fill="#2f7fd0" stroke="#173f66" stroke-width="1.4"></rect>
+                <rect x="-7.5" y="21" width="15" height="9" rx="2" fill="#16232b"></rect><path d="M -5 25.5 h 10" stroke="#7dffb0" stroke-width="1.6"></path>
+                <circle cx="0" cy="36" r="3.4" fill="#e8f4ff" stroke="#173f66" stroke-width="1"></circle>
+                <g data-beep="1" style="display:none" stroke="#38c172" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M 15 22 q 5 8 0 16 M 20 18 q 8 12 0 24"></path><path d="M -15 22 q -5 8 0 16 M -20 18 q -8 12 0 24"></path></g></g>
+            </g></g>
+        </g>
+      </g></g><g id="rig1-batR" transform="translate(33 -90) rotate(-8) scale(1 1)">
+      <g id="rig1-canhR">
+        <g id="rig1-canhHinhR" transform="scale(0.88 1.02)">
+          <circle cx="0" cy="4" r="9" fill="#876442"></circle>
+          <path d="M -10 0 Q -12.5 27.900000000000002 -8 62 L 8 62 Q 12.5 27.900000000000002 10 0 Z" fill="#876442"></path>
+          <path id="rig1-tayAoR" d="M -12 -5 Q -6 -8 2 -6 Q 10 -4 12 2 L 13.42 26.400000000000002 Q 0 26.400000000000002 -10.67915965441172 23.216941980801277 Q -13.42 22.400000000000002 -13.271979665980371 19.543832991452234 Z" fill="#4a6b78"></path>
+          <path id="rig1-gauTayAoR" d="M 13.42 26.400000000000002 Q 0 26.400000000000002 -10.67915965441172 23.216941980801277" fill="none" stroke="#293b42" stroke-width="0" stroke-linecap="round"></path>
+        </g>
+        <g id="rig1-cangR" transform="translate(0 63.24) rotate(18)">
+          <g id="rig1-cangHinhR" transform="scale(0.88 0.82)">
+            <circle cx="0" cy="0" r="8" fill="#876442"></circle>
+            <path d="M -8 0 Q -9.5 23.200000000000003 -6 58 L 6 58 Q 9.5 23.200000000000003 8 0 Z" fill="#876442"></path>
+            <circle cx="0" cy="58" r="6" fill="#876442"></circle>
+            
+          </g>
+          <g id="rig1-coTayR" transform="translate(0 47.559999999999995) scale(1.05)">
+      <g id="rig1-tayR" transform="scale(1 1) rotate(0) scale(1 1)">
+        <g data-tay="mo" opacity="0">
+          <!-- B├án tay bu├┤ng, nh├¼n tß╗½ cß║ính: Mß╗ÿT khß╗æi thon dß║ºn tß╗¢i c├íc ─æß║ºu ng├│n h╞íi cong v├áo th├ón, ng├│n c├íi nß║▒m ph├¡a tr╞░ß╗¢c. -->
+          <path d="M -6.5 -3 Q -9.5 6 -8.6 15 Q -9.4 23 -7 28.5 Q -4.6 32.5 -1.6 30.6 Q 0.6 33.4 3.2 30.4 Q 5.8 31 6.8 27 Q 9.4 20 8.6 12 Q 9.4 4 6.5 -3 Q 0 -5 -6.5 -3 Z" fill="#876442"></path>
+          <path d="M -1.8 30 Q -1.2 26 -1.6 22 M 3 30 Q 3.4 26.5 3 23" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".45"></path>
+          <path d="M -4.6 3 Q -9.6 8 -7.4 17.5" stroke="#876442" stroke-width="5.6" stroke-linecap="round" fill="none"></path>
+          <path d="M -4.4 12 Q -3.6 15.5 -5.6 18.6" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".4"></path>
+        </g>
+        <g data-tay="xoe" opacity="0">
+          <!-- L├▓ng b├án tay hß║╣p ß╗ƒ cß╗ò tay, rß╗Öng dß║ºn tß╗¢i gß╗æc ng├│n; ng├│n c├íi l├á mß╗Öt khß╗æi RI├èNG ch─⌐a ch├⌐o ra ngo├ái. -->
+          <path d="M -6.5 -3 Q -10.5 3 -9.6 14 L 9.6 13 Q 10.5 3 6.5 -3 Q 0 -5 -6.5 -3 Z" fill="#876442"></path>
+          <rect x="-12.2" y="0" width="6.2" height="16" rx="3.1" fill="#876442" transform="rotate(44 -9 3)"></rect>
+          <rect x="-9.5" y="11" width="4.5" height="18" rx="2.25" fill="#876442" transform="rotate(-7 -7.25 11)"></rect><rect x="-4.7" y="11" width="4.5" height="20.5" rx="2.25" fill="#876442" transform="rotate(-2.2 -2.45 11)"></rect><rect x="0.1" y="11" width="4.5" height="19" rx="2.25" fill="#876442" transform="rotate(2.6 2.35 11)"></rect><rect x="4.9" y="11" width="4.5" height="15" rx="2.25" fill="#876442" transform="rotate(8 7.15 11)"></rect>
+          <path d="M -4.9 16 L -4.9 25" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".45" transform="rotate(-4.5 -4.9 11)"></path><path d="M -0.1 16 L -0.1 25" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".45" transform="rotate(0.2 -0.1 11)"></path><path d="M 4.7 16 L 4.7 25" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".45" transform="rotate(5.2 4.7 11)"></path>
+          <path d="M -8.5 6 Q -3 9.5 3 7" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".35"></path>
+        </g>
+        <g data-tay="nam" opacity="1">
+      <rect x="-10" y="-3" width="20" height="24" rx="8" fill="#876442"></rect>
+      <circle cx="-7" cy="20" r="3.4" fill="#876442"></circle><circle cx="-2.3" cy="21" r="3.4" fill="#876442"></circle>
+      <circle cx="2.3" cy="21" r="3.4" fill="#876442"></circle><circle cx="7" cy="20" r="3.4" fill="#876442"></circle>
+      <path d="M -4.5 21 L -4.5 23 M 0 22 L 0 24 M 4.5 21 L 4.5 23" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".5"></path>
+      <rect x="-11" y="7" width="15" height="7.5" rx="3.7" fill="#876442"></rect>
+      <path d="M -10 14.5 Q -3 15.5 4 13.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".45"></path></g>
+        <!-- ─Éß╗óT 39 B. SUß╗┤T: nß║»m tay nh├¼n nghi├¬ng, NG├ôN TRß╗Ä dß╗▒ng thß║│ng (viß╗ün mß║únh, t├ích khß╗Åi nß║»m tay) ΓÇö vß║╜ ─æß╗⌐ng thß║│ng nh╞░ 'cai'.
+             `data-tip39`: chß╗ù ng├│n trß╗Å ─æß║╖t l├¬n m├┤i (─æo, kh├┤ng vß║╜). -->
+        <g data-tay="suyt" opacity="0" style="display: none;">
+          <rect x="-2.9" y="-23" width="5.8" height="28" rx="2.9" fill="#876442" stroke="#63472e" stroke-width=".9"></rect>
+          <rect x="-8.5" y="-0.5" width="17" height="20" rx="7" fill="#876442"></rect>
+          <path d="M -7.5 5.5 Q 0 7.5 7.5 5 M -7.5 10.5 Q 0 12.5 7.5 10 M -7.5 15 Q 0 16.5 7 14.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".5"></path>
+          <path d="M -8 3 Q -3 2 -1 6" stroke="#876442" stroke-width="5" stroke-linecap="round" fill="none"></path>
+          <circle data-tip39="1" cx="0" cy="-13" r="0.6" fill="none"></circle>
+        </g>
+        <!-- ─Éß╗óT 39 B. RA Dß║ñU OK: ng├│n c├íi v├á ng├│n trß╗Å kh├⌐p th├ánh V├ÆNG TR├ÆN (lß╗ù giß╗»a ─æß╗â trß╗æng), ba ng├│n c├▓n lß║íi gi╞í xo├¿ ΓÇö vß║╜ ─æß╗⌐ng thß║│ng.
+             `data-tip39`: t├óm v├▓ng tr├▓n. -->
+        <g data-tay="ok" opacity="0" style="display: none;">
+          <rect x="-1.1" y="-17" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(2 1.6 7)"></rect><rect x="3.3" y="-15" width="5.4" height="22" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(12 6 7)"></rect><rect x="6.8999999999999995" y="-11.5" width="5.4" height="18.5" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(22 9.6 7)"></rect>
+          <circle cx="-5.5" cy="-4" r="8.6" fill="none" stroke="#63472e" stroke-width=".9"></circle>
+          <rect x="-10.5" y="-0.5" width="21" height="20" rx="7.5" fill="#876442"></rect>
+          <circle cx="-5.5" cy="-4" r="6.3" fill="none" stroke="#876442" stroke-width="4.6"></circle>
+          <circle cx="-5.5" cy="-4" r="4" fill="none" stroke="#63472e" stroke-width=".9"></circle>
+          <path d="M -9 10 Q -1 12.5 7 9" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".5"></path>
+          <circle data-tip39="1" cx="-5.5" cy="-4" r="0.6" fill="none"></circle>
+        </g>
+        <!-- ─Éß╗óT 39 B. B├ÇN TAY DUß╗ûI THß║▓NG, bß╗æn ng├│n kh├⌐p s├ít (ch├áo kiß╗âu qu├ón ─æß╗Öi; che tr├ín): mß╗Öt l╞░ß╗íi d├ái, ng├│n c├íi ├⌐p dß╗ìc m├⌐p trong.
+             ─Éi theo cß║│ng tay nh╞░ 'xoe'. `data-tip39`: ─æß║ºu c├íc ng├│n (chß║ím ch├ón m├áy khi ch├áo). -->
+        <g data-tay="chao" opacity="0" style="display: none;">
+          <path d="M -7 -3 Q -9.8 8 -8.6 19 L -8 31 Q -7.4 36.5 -3 36.5 L 3.6 36.8 Q 8 36.6 8.2 31.5 L 8.6 18 Q 9.8 6 7 -3 Q 0 -5 -7 -3 Z" fill="#876442"></path>
+          <path d="M -3.9 19 V 35 M 0.2 19.5 V 35.8 M 4.3 19 V 35" stroke="#63472e" stroke-width=".9" stroke-linecap="round" opacity=".45"></path>
+          <path d="M -6.2 3 Q -10.6 9 -9.4 18" stroke="#876442" stroke-width="5.4" stroke-linecap="round" fill="none"></path>
+          <path d="M -6.6 10 Q -7.6 14 -6.8 17.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".4"></path>
+          <circle data-tip39="1" cx="0" cy="35" r="0.6" fill="none"></circle>
+        </g>
+        <g data-tay="cai" opacity="0">
+          <!-- Vß║╜ trong hß╗ç ─Éß╗¿NG THß║▓NG quanh l├▓ng b├án tay (0, 9): apDung xoay cß║ú nh├│m cho ng├│n c├íi lu├┤n chß╗ë l├¬n trß╗¥i.
+               Nß║»m tay nh├¼n tß╗½ ph├¡a mu: bß╗æn ng├│n cuß╗Ön l├á bß╗æn dß║úi NGANG, ng├│n c├íi mß╗ìc l├¬n tß╗½ m├⌐p tr├¬n, lß╗çch vß╗ü ph├¡a th├ón. -->
+          <rect x="-4.6" y="-13" width="8.6" height="20" rx="4.3" fill="#876442" transform="rotate(-8 -1 2)"></rect>
+          <rect x="-11" y="-1.5" width="22" height="21" rx="7.5" fill="#876442"></rect>
+          <path d="M -1 4 L 9.5 4 M -2 9 L 10 9 M -1 14 L 9.5 14" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".5"></path>
+          <path d="M -5.2 -1 Q -6 3 -3.4 6" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".45"></path>
+        </g>
+        <g data-tay="chi" opacity="0">
+      <rect x="-10" y="-3" width="20" height="24" rx="8" fill="#876442"></rect>
+      <circle cx="-7" cy="20" r="3.4" fill="#876442"></circle><circle cx="-2.3" cy="21" r="3.4" fill="#876442"></circle>
+      <circle cx="2.3" cy="21" r="3.4" fill="#876442"></circle><circle cx="7" cy="20" r="3.4" fill="#876442"></circle>
+      <path d="M -4.5 21 L -4.5 23 M 0 22 L 0 24 M 4.5 21 L 4.5 23" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".5"></path>
+      <rect x="-11" y="7" width="15" height="7.5" rx="3.7" fill="#876442"></rect>
+      <path d="M -10 14.5 Q -3 15.5 4 13.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".45"></path>
+          <rect x="-3.5" y="15" width="7" height="23" rx="3.5" fill="#876442"></rect>
+        </g>
+        <g data-tay="mot" opacity="0">
+          <!-- ─Éß║╛M NG├ôN: vß║╜ trong hß╗ç ─Éß╗¿NG THß║▓NG nh╞░ 'cai' (apDung xoay cho ng├│n chß╗ë l├¬n trß╗¥i). Mß╗ùi ng├│n c├│ VIß╗ÇN Mß║óNH v├á xo├¿
+               ra quanh gß╗æc b├án tay ΓÇö kh├┤ng viß╗ün th├¼ hai, ba ng├│n d├¡nh th├ánh mß╗Öt khß╗æi. Ng├│n c├íi gß║¡p ngang l├▓ng b├án tay. -->
+          <rect x="-2.7" y="-18" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(0 0 7)"></rect>
+          <rect x="-10.5" y="-0.5" width="21" height="20" rx="7.5" fill="#876442"></rect>
+          <path d="M -9 7 Q -1 9.5 7 5.5" stroke="#876442" stroke-width="5.4" stroke-linecap="round" fill="none"></path>
+          <path d="M -8 10.5 Q -1 12.5 6 9.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".55"></path>
+        </g><g data-tay="hai" opacity="0">
+          <!-- ─Éß║╛M NG├ôN: vß║╜ trong hß╗ç ─Éß╗¿NG THß║▓NG nh╞░ 'cai' (apDung xoay cho ng├│n chß╗ë l├¬n trß╗¥i). Mß╗ùi ng├│n c├│ VIß╗ÇN Mß║óNH v├á xo├¿
+               ra quanh gß╗æc b├án tay ΓÇö kh├┤ng viß╗ün th├¼ hai, ba ng├│n d├¡nh th├ánh mß╗Öt khß╗æi. Ng├│n c├íi gß║¡p ngang l├▓ng b├án tay. -->
+          <rect x="-2.7" y="-18" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(-11 0 7)"></rect><rect x="-2.7" y="-18" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(11 0 7)"></rect>
+          <rect x="-10.5" y="-0.5" width="21" height="20" rx="7.5" fill="#876442"></rect>
+          <path d="M -9 7 Q -1 9.5 7 5.5" stroke="#876442" stroke-width="5.4" stroke-linecap="round" fill="none"></path>
+          <path d="M -8 10.5 Q -1 12.5 6 9.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".55"></path>
+        </g><g data-tay="ba" opacity="0">
+          <!-- ─Éß║╛M NG├ôN: vß║╜ trong hß╗ç ─Éß╗¿NG THß║▓NG nh╞░ 'cai' (apDung xoay cho ng├│n chß╗ë l├¬n trß╗¥i). Mß╗ùi ng├│n c├│ VIß╗ÇN Mß║óNH v├á xo├¿
+               ra quanh gß╗æc b├án tay ΓÇö kh├┤ng viß╗ün th├¼ hai, ba ng├│n d├¡nh th├ánh mß╗Öt khß╗æi. Ng├│n c├íi gß║¡p ngang l├▓ng b├án tay. -->
+          <rect x="-2.7" y="-18" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(-17 0 7)"></rect><rect x="-2.7" y="-19.5" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(0 0 7)"></rect><rect x="-2.7" y="-18" width="5.4" height="24" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(17 0 7)"></rect>
+          <rect x="-10.5" y="-0.5" width="21" height="20" rx="7.5" fill="#876442"></rect>
+          <path d="M -9 7 Q -1 9.5 7 5.5" stroke="#876442" stroke-width="5.4" stroke-linecap="round" fill="none"></path>
+          <path d="M -8 10.5 Q -1 12.5 6 9.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".55"></path>
+        </g>
+        <g data-tay="xuong" opacity="0">
+          <!-- NG├ôN C├üI CH─¿A XUß╗ÉNG: ─æ├║ng h├¼nh 'cai' lß║¡t ng╞░ß╗úc quanh l├▓ng b├án tay (apDung giß╗» n├│ ─æß╗⌐ng thß║│ng nh╞░ 'cai'). -->
+          <g transform="rotate(180 0 9)">
+            <rect x="-4.6" y="-13" width="8.6" height="20" rx="4.3" fill="#876442" transform="rotate(-8 -1 2)"></rect>
+            <rect x="-11" y="-1.5" width="22" height="21" rx="7.5" fill="#876442"></rect>
+            <path d="M -1 4 L 9.5 4 M -2 9 L 10 9 M -1 14 L 9.5 14" stroke="#63472e" stroke-width="1" stroke-linecap="round" opacity=".5"></path>
+          </g>
+        </g>
+        <g data-tay="tim" opacity="0">
+          <!-- Bß║«N TIM: nß║»m tay, ng├│n c├íi v├á ng├│n trß╗Å bß║»t ch├⌐o ß╗ƒ ─æß╗ënh (c├│ viß╗ün mß║únh cho hai ng├│n t├ích nhau), mß╗Öt tr├íi tim
+               ─æß╗Å bß║¡t ra ph├¡a tr├¬n (─æß╗Ö lß╗¢n theo k├¬nh heart). Vß║╜ ─æß╗⌐ng thß║│ng nh╞░ 'cai'. -->
+          <rect x="-10.5" y="-0.5" width="21" height="20" rx="7.5" fill="#876442"></rect>
+          <rect x="-4.5" y="-13" width="5.4" height="17" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(-24 -2 2)"></rect>
+          <rect x="-1" y="-13.5" width="5.4" height="17" rx="2.7" fill="#876442" stroke="#63472e" stroke-width=".9" transform="rotate(20 1.5 2)"></rect>
+          <path d="M -8 10.5 Q -1 12.5 6 9.5" stroke="#63472e" stroke-width="1" stroke-linecap="round" fill="none" opacity=".55"></path>
+          <path data-heart="1" d="M 0 -20 C -4 -25 -11 -23 -10 -17.5 C -9 -13 -3 -10 0 -7 C 3 -10 9 -13 10 -17.5 C 11 -23 4 -25 0 -20 Z" fill="#e8425b" stroke="#a5223a" stroke-width="1"></path>
+        </g>
+        <!-- ─Éß╗óT 38 B: M├ëP G─éNG (cß╗ò g─âng cuß╗Ön) ΓÇö apDung dß╗¥i n├│ tß╗½ giß╗»a b├án tay l├¬n cß╗ò tay theo k├¬nh `glove` (─æeo g─âng: thß║Ñy m├⌐p g─âng bß╗ï k├⌐o l├¬n). -->
+        <g data-cuff="" style="display:none" opacity="0"><rect x="-11.5" y="-4.5" width="23" height="7.5" rx="3.4" fill="#6d8ee0" stroke="#4d6cc0" stroke-width="1.2"></rect>
+          <path d="M -9 -1 H 9" stroke="#a9bff2" stroke-width="1.2" stroke-linecap="round" opacity=".8"></path></g>
+      </g><g id="rig1-itemR" opacity="1"></g>
+            <g id="rig1-watchR" style="display:none"><rect x="-10" y="-8" width="20" height="10" rx="3" fill="#3b3f47"></rect><circle cx="0" cy="-3" r="8.4" fill="#f4f1e8" stroke="#3b3f47" stroke-width="1.8"></circle><path d="M 0 -3 V -8.6 M 0 -3 H 4.2" stroke="#3b3f47" stroke-width="1.5" stroke-linecap="round"></path></g>
+            <g id="rig1-toolR" style="display:none"><path d="M 0 10 C -14 0 -4 -18 -12 -32" fill="none" stroke="#3b3f47" stroke-width="2.6" stroke-linecap="round"></path>
+              <circle cx="0" cy="12" r="7.5" fill="#c7ccd4" stroke="#3b3f47" stroke-width="1.4"></circle><circle cx="0" cy="12" r="3.8" fill="#8a929e"></circle></g>
+            <defs>
+              <linearGradient id="rig1-beamR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe4" stop-opacity=".9"></stop><stop offset=".35" stop-color="#fff6c8" stop-opacity=".42"></stop><stop offset="1" stop-color="#fff2b0" stop-opacity="0"></stop></linearGradient>
+              <radialGradient id="rig1-spotR"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"></stop><stop offset=".45" stop-color="#fff6cc" stop-opacity=".5"></stop><stop offset="1" stop-color="#fff2b0" stop-opacity="0"></stop></radialGradient>
+              <filter id="rig1-softR" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="1.8"></feGaussianBlur></filter>
+            </defs>
+            <g id="rig1-gadgetR" style="display:none">
+              <!-- ─Éß╗óT 39 A ΓÇö KH─éN LAU (20: kh─ân trß║úi phß║│ng d╞░ß╗¢i nß║»m tay / `data-folded` gß║Ñp lß║íi), CON Dß║ñU (21: c├ín gß╗ù trong nß║»m tay, mß║╖t cao su ─æß╗Å ch├║c xuß╗æng),
+                   B├îNH R├ôT (22: b├¼nh thuß╗╖ tinh cß║ºm ß╗ƒ quai, v├▓i quay vß╗ü ph├¡a th├ón; `data-pitcher` nghi├¬ng theo `tip`, `data-stream` l├á d├▓ng n╞░ß╗¢c theo `pour`),
+                   Xß║ñP TIß╗ÇN ─ÉANG ─Éß║╛M (23: `data-n` = tß╗¥ thß╗⌐ n, hiß╗çn theo `fan`). -->
+              <g data-gadget="20" style="display: none;"><g data-spread=""><path d="M -18 14 Q -20 24 -17 33 Q -9 36 0 33 Q 9 36 17 33 Q 20 24 18 14 Q 0 11 -18 14 Z" fill="#f4e3b8" stroke="#9a7634" stroke-width="1.2" stroke-linejoin="round"></path>
+                  <path d="M -9 12.600 Q -10 24 -8.500 34 M 0 12.200 Q 0 24 0 34 M 9 12.600 Q 10 24 8.500 34 M -18 20 Q 0 18 18 20 M -18 27 Q 0 25 18 27" stroke="#5aa6d6" stroke-width="1.700" fill="none" opacity=".75"></path>
+                  <path d="M -13 30 q 4 3 9 1" stroke="#ffffff" stroke-width="1.500" fill="none" opacity=".7"></path></g>
+                <g data-folded="" style="display:none"><rect x="-10" y="17" width="20" height="14" rx="2.500" fill="#f1dca6" stroke="#9a7634" stroke-width="1.300"></rect>
+                  <path d="M -10 21 h 20 M -10 25 h 20 M -3 17 v 14 M 4 17 v 14" stroke="#5aa6d6" stroke-width="1.400" opacity=".7"></path></g></g>
+              <g data-gadget="21" style="display: none;"><rect x="-3.200" y="-3" width="6.400" height="16" rx="2.800" fill="#b27a45" stroke="#6b4223" stroke-width="1.100"></rect>
+                <ellipse cx="0" cy="-3" rx="5.600" ry="3.600" fill="#c8894f" stroke="#6b4223" stroke-width="1.100"></ellipse>
+                <rect x="-11" y="15" width="22" height="5.500" rx="2.200" fill="#8e5a31" stroke="#5b3a1e" stroke-width="1.100"></rect>
+                <rect x="-9.500" y="20.500" width="19" height="4.200" rx="1.200" fill="#d1263b" stroke="#8c1626" stroke-width="1"></rect></g>
+              <g data-gadget="22" style="display: none;"><g data-pitcher=""><path d="M -26.500 3 L -22.500 36 Q -14 39.500 -5.500 36 L -1.500 3 Z" fill="#e6f3f8" fill-opacity=".62" stroke="#5f7f90" stroke-width="1.300" stroke-linejoin="round"></path>
+                  <path d="M -25 14 L -22.500 36 Q -14 39.500 -5.500 36 L -3 14 Z" fill="#8a5432" opacity=".92"></path>
+                  <path d="M -26.500 3 L -32 0 L -29.500 6.500 Z" fill="#e6f3f8" fill-opacity=".85" stroke="#5f7f90" stroke-width="1.300" stroke-linejoin="round"></path>
+                  <path d="M -2 6 Q 8.500 8 7.500 20 Q 6.500 31 -3.500 32" fill="none" stroke="#5f7f90" stroke-width="3.200" stroke-linecap="round"></path>
+                  <path d="M -22 8 L -21 24" stroke="#ffffff" stroke-width="1.800" stroke-linecap="round" opacity=".7"></path></g>
+                <g data-stream="" style="display:none"><path data-flow="" d="M 0 0 L 0 10" stroke="#8a5432" stroke-width="3" fill="none" stroke-linecap="round"></path>
+                  <path data-flowlight="" d="M 0 0 L 0 10" stroke="#c18a5e" stroke-width="1" fill="none" stroke-linecap="round" opacity=".8"></path>
+                  <ellipse data-splash="" cx="0" cy="0" rx="5" ry="1.800" fill="#a4663a" opacity=".85" style="display:none"></ellipse></g></g>
+              <g data-gadget="23" style="display: none;"><g data-n="1" transform="translate(-6.8 17.2) rotate(-18)"><rect x="-15" y="-7" width="30" height="14" rx="1.600" fill="#bfe3c6" stroke="#2f7a4f" stroke-width="1"></rect>
+                  <rect x="-12.600" y="-4.800" width="25.200" height="9.600" rx="1" fill="none" stroke="#2f7a4f" stroke-width=".6" opacity=".7"></rect><circle cx="-5" cy="0" r="3.300" fill="#2f7a4f" opacity=".55"></circle><path d="M 1.500 -2.400 h 8 M 1.500 0.400 h 6 M 1.500 3 h 8" stroke="#2f7a4f" stroke-width="1.100" stroke-linecap="round" opacity=".8"></path></g><g data-n="2" transform="translate(-3.4 18.6) rotate(-9)"><rect x="-15" y="-7" width="30" height="14" rx="1.600" fill="#d8e7c4" stroke="#2f7a4f" stroke-width="1"></rect>
+                  <rect x="-12.600" y="-4.800" width="25.200" height="9.600" rx="1" fill="none" stroke="#2f7a4f" stroke-width=".6" opacity=".7"></rect><circle cx="-5" cy="0" r="3.300" fill="#2f7a4f" opacity=".55"></circle><path d="M 1.500 -2.400 h 8 M 1.500 0.400 h 6 M 1.500 3 h 8" stroke="#2f7a4f" stroke-width="1.100" stroke-linecap="round" opacity=".8"></path></g><g data-n="3" transform="translate(0 20) rotate(0)"><rect x="-15" y="-7" width="30" height="14" rx="1.600" fill="#cfe8d4" stroke="#2f7a4f" stroke-width="1"></rect>
+                  <rect x="-12.600" y="-4.800" width="25.200" height="9.600" rx="1" fill="none" stroke="#2f7a4f" stroke-width=".6" opacity=".7"></rect><circle cx="-5" cy="0" r="3.300" fill="#2f7a4f" opacity=".55"></circle><path d="M 1.500 -2.400 h 8 M 1.500 0.400 h 6 M 1.500 3 h 8" stroke="#2f7a4f" stroke-width="1.100" stroke-linecap="round" opacity=".8"></path></g><g data-n="4" transform="translate(3.4 18.6) rotate(9)"><rect x="-15" y="-7" width="30" height="14" rx="1.600" fill="#c9e0bf" stroke="#2f7a4f" stroke-width="1"></rect>
+                  <rect x="-12.600" y="-4.800" width="25.200" height="9.600" rx="1" fill="none" stroke="#2f7a4f" stroke-width=".6" opacity=".7"></rect><circle cx="-5" cy="0" r="3.300" fill="#2f7a4f" opacity=".55"></circle><path d="M 1.500 -2.400 h 8 M 1.500 0.400 h 6 M 1.500 3 h 8" stroke="#2f7a4f" stroke-width="1.100" stroke-linecap="round" opacity=".8"></path></g><g data-n="5" transform="translate(6.8 17.2) rotate(18)"><rect x="-15" y="-7" width="30" height="14" rx="1.600" fill="#bfe3c6" stroke="#2f7a4f" stroke-width="1"></rect>
+                  <rect x="-12.600" y="-4.800" width="25.200" height="9.600" rx="1" fill="none" stroke="#2f7a4f" stroke-width=".6" opacity=".7"></rect><circle cx="-5" cy="0" r="3.300" fill="#2f7a4f" opacity=".55"></circle><path d="M 1.500 -2.400 h 8 M 1.500 0.400 h 6 M 1.500 3 h 8" stroke="#2f7a4f" stroke-width="1.100" stroke-linecap="round" opacity=".8"></path></g></g>
+              <!-- ─Éß╗óT 38 B ΓÇö Bß╗îT X├Ç PH├ÆNG quanh b├án tay (`washHands`; `data-foam` co gi├ún theo k├¬nh `foam`) v├á CHIß║╛C G─éNG cß║ºm ß╗ƒ cß╗ò
+                   g─âng, r┼⌐ xuß╗æng (`putOnGloves` / `takeOffGloves`), c├╣ng m├áu g─âng tr├¬n tay. -->
+              <g data-gadget="14" style="display: none;"><g data-foam=""><circle cx="-12" cy="3" r="5.5" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="-3" cy="-3" r="4.5" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="7" cy="-1" r="5.5" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="14" cy="7" r="4.8" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="-15" cy="14" r="4.6" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="11" cy="18" r="5.4" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="-6" cy="23" r="5" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="4" cy="28" r="4" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="0" cy="11" r="6.5" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="-9" cy="9" r="3.6" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="16" cy="25" r="3.4" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="-14" cy="26" r="3.2" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="-18" cy="6" r="2.6" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle><circle cx="19" cy="13" r="2.8" fill="#ffffff" fill-opacity=".93" stroke="#a8cbe2" stroke-width="1"></circle>
+                <circle cx="-13.9" cy="1.1" r="1.5" fill="#dff1fb"></circle><circle cx="5.1" cy="-2.9" r="1.5" fill="#dff1fb"></circle><circle cx="-16.6" cy="12.4" r="1.3" fill="#dff1fb"></circle><circle cx="-7.8" cy="21.3" r="1.4" fill="#dff1fb"></circle><circle cx="-2.3" cy="8.7" r="1.8" fill="#dff1fb"></circle><circle cx="14.8" cy="23.8" r="1.0" fill="#dff1fb"></circle><circle cx="-18.9" cy="5.1" r="0.7" fill="#dff1fb"></circle></g></g>
+              <g data-gadget="15" style="display: none;"><path d="M -7.5 13 L 7.5 13 L 8.5 20 L -8.5 20 Z" fill="#6d8ee0" stroke="#4d6cc0" stroke-width="1.1" stroke-linejoin="round"></path>
+                <path d="M -8.5 20 Q -11 31 -8.5 42 L 8.5 42 Q 11 31 8.5 20 Z" fill="#7b9be8" stroke="#4d6cc0" stroke-width="1.1"></path>
+                <rect x="-8.4" y="40" width="3.9" height="11" rx="1.95" fill="#7b9be8" stroke="#4d6cc0" stroke-width="1"></rect><rect x="-4.1" y="40" width="3.9" height="13" rx="1.95" fill="#7b9be8" stroke="#4d6cc0" stroke-width="1"></rect><rect x="0.2" y="40" width="3.9" height="12.5" rx="1.95" fill="#7b9be8" stroke="#4d6cc0" stroke-width="1"></rect><rect x="4.5" y="40" width="3.9" height="10.5" rx="1.95" fill="#7b9be8" stroke="#4d6cc0" stroke-width="1"></rect>
+                <rect x="7" y="25" width="4" height="11" rx="2" fill="#7b9be8" stroke="#4d6cc0" stroke-width="1" transform="rotate(-28 9 25)"></rect>
+                <path d="M -5 24 Q -6 32 -4.5 38 M 2 24 Q 3 31 2 38" stroke="#a9bff2" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"></path></g>
+              <!-- LUß╗ÆNG S├üNG c├│ thß║¡t: s├íng ß╗ƒ ─æß║ºu ─æ├¿n, tan dß║ºn ra xa, m├⌐p nho├¿; ─ÉIß╗éM Rß╗îI s├íng trß║»ng ß╗ƒ cuß╗æi luß╗ông (Gemini ─æß╗út 20: luß╗ông
+                   v├áng ─æß║╖c nh╞░ miß║┐ng d├ín). <circle data-tip> l├á chß╗ù ─æiß╗âm rß╗ìi ΓÇö bß╗æi cß║únh 3D ─æß╗ìc n├│ ─æß╗â chiß║┐u s├íng con vß║¡t, v├á vß║╜ lß║íi luß╗ông
+                   s├íng (`data-beam`) th├ánh mß╗Öt lß╗¢p ri├¬ng tr├¬n m├án h├¼nh: trong h├¼nh nh├ón vß║¡t n├│ bß╗ï lß╗¢p tß╗æi cß╗ºa nh├ón vß║¡t phß╗º x├ím. -->
+              <g data-gadget="1" style="display: none;"><path data-beam="" d="M -3.4 27 L -12 52 Q 0 57 12 52 L 3.4 27 Z" fill="url(#rig1-beamR)" filter="url(#rig1-softR)"></path>
+                <ellipse data-beam="" cx="0" cy="49" rx="11" ry="7" fill="url(#rig1-spotR)" filter="url(#rig1-softR)"></ellipse><circle data-tip="" cx="0" cy="49" r="0.6" fill="none"></circle><circle data-lens="" cx="0" cy="27" r="0.6" fill="none"></circle>
+                <rect x="-3" y="2" width="6" height="22" rx="2.5" fill="#3d7fd0" stroke="#24415f" stroke-width="1.1"></rect><rect x="-3.6" y="21" width="7.2" height="6" rx="1.5" fill="#d9dde3" stroke="#24415f" stroke-width="1"></rect>
+                <ellipse cx="0" cy="27.4" rx="3.4" ry="1.6" fill="#fffbe0"></ellipse></g>
+              <!-- ─É├êN PIN (`shine`): th├ón ─æen, ─æß║ºu loe, luß╗ông s├íng d├ái. -->
+              <g data-gadget="5" style="display: none;"><path data-beam="" d="M -6 31 L -40 150 Q 0 166 40 150 L 6 31 Z" fill="url(#rig1-beamR)" filter="url(#rig1-softR)"></path>
+                <ellipse data-beam="" cx="0" cy="148" rx="30" ry="14" fill="url(#rig1-spotR)" filter="url(#rig1-softR)" opacity=".7"></ellipse><circle data-tip="" cx="0" cy="148" r="0.6" fill="none"></circle><circle data-lens="" cx="0" cy="31" r="0.6" fill="none"></circle>
+                <rect x="-4.6" y="-2" width="9.2" height="25" rx="3" fill="#2f3440" stroke="#15181e" stroke-width="1.1"></rect><rect x="-1.6" y="6" width="3.2" height="5" rx="1" fill="#e8553f"></rect>
+                <path d="M -4.6 22 L -7.4 31 H 7.4 L 4.6 22 Z" fill="#555c69" stroke="#15181e" stroke-width="1.1"></path><ellipse cx="0" cy="31" rx="7" ry="2.4" fill="#fffbe0"></ellipse></g>
+              <g data-gadget="2" transform="translate(0 16)" style="display: none;"><path d="M -8 -2.6 H 8 M -8 2.6 H 8" stroke="#a5784a" stroke-width="1"></path><rect x="-8" y="-2.8" width="16" height="5.6" fill="#ecc893"></rect>
+                <circle cx="-9" cy="-2.6" r="3.2" fill="#ecc893" stroke="#a5784a" stroke-width="1"></circle><circle cx="-9" cy="2.6" r="3.2" fill="#ecc893" stroke="#a5784a" stroke-width="1"></circle>
+                <circle cx="9" cy="-2.6" r="3.2" fill="#ecc893" stroke="#a5784a" stroke-width="1"></circle><circle cx="9" cy="2.6" r="3.2" fill="#ecc893" stroke="#a5784a" stroke-width="1"></circle>
+                <rect x="-8" y="-1.6" width="16" height="3.2" fill="#ecc893"></rect></g>
+              <g data-gadget="3" transform="translate(0 19) rotate(30) scale(1.7)" style="display: none;"><rect x="-6.5" y="-3.2" width="13" height="6.4" rx="3.2" fill="#ffffff" stroke="#4a5562" stroke-width="1"></rect>
+                <rect x="0" y="-3.2" width="6.5" height="6.4" rx="3.2" fill="#e8553f" stroke="#4a5562" stroke-width="1"></rect></g>
+              <g data-gadget="4" style="display: none;"><rect x="-3" y="2" width="6" height="18" rx="3" fill="#a0683a" stroke="#6b4223" stroke-width="1"></rect>
+                <rect x="-9" y="19" width="18" height="9" rx="3" fill="#c98a52" stroke="#6b4223" stroke-width="1"></rect>
+                <path d="M -7 28 v 5 M -3.5 28 v 5 M 0 28 v 5 M 3.5 28 v 5 M 7 28 v 5" stroke="#4a3a2c" stroke-width="1.4" stroke-linecap="round"></path></g>
+              <!-- NHIß╗åT Kß║╛ ─ÉIß╗åN Tß╗¼ (`takeTemp`, ─æß╗út 35): th├ón trß║»ng dß║╣t, ├┤ sß╗æ xanh, n├║t xanh, ─æß║ºu ─æo bß║íc thon d├ái ch─⌐a ra nh╞░ ─æ├¿n soi. -->
+              <g data-gadget="6" style="display: none;"><rect x="-4.2" y="-4" width="8.4" height="26" rx="3.6" fill="#f4f7fa" stroke="#3d4b58" stroke-width="1.1"></rect>
+                <rect x="-2.9" y="0" width="5.8" height="9" rx="1" fill="#1d2b33"></rect><path d="M -1.6 2.4 h 3.2 M -1.6 4.6 h 3.2 M -1.6 6.8 h 2" stroke="#7dffb0" stroke-width="1"></path>
+                <circle cx="0" cy="14" r="2" fill="#2f9e8f"></circle><path d="M -2 22 L -1 36 Q 0 38.5 1 36 L 2 22 Z" fill="#c9d1d9" stroke="#3d4b58" stroke-width="1"></path></g>
+              <!-- VI├èN THUß╗ÉC TO (`givePill`, ─æß╗út 35): trß║»ng, viß╗ün ─æß║¡m, kß║╣p giß╗»a ng├│n c├íi v├á ng├│n trß╗Å ß╗ƒ ─æß║ºu b├án tay ΓÇö ─æß╗º to ─æß╗â thß║Ñy ß╗ƒ g├│c trung. -->
+              <g data-gadget="7" transform="translate(0 24) rotate(90)" style="display: none;"><rect data-pill="" x="-8" y="-4.5" width="16" height="9" rx="4.5" fill="#ffffff" stroke="#1f2a33" stroke-width="1.8"></rect>
+                <path d="M -4.5 -1.5 H -1" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round"></path></g>
+              <!-- CUß╗ÿN B─éNG (`bandage`, ─æß╗út 35): cuß╗Ön b─âng th├║ y xanh nhß║ít nh╞░ b─âng tr├¬n ch├ón con vß║¡t, mß╗Öt dß║úi thß║ú ra. -->
+              <g data-gadget="8" style="display: none;"><path d="M 0 16 q 6 8 2 16" stroke="#7cc4e6" stroke-width="4.5" fill="none" stroke-linecap="round"></path>
+                <rect x="-8" y="8" width="16" height="13" rx="4" fill="#7cc4e6" stroke="#3f86a8" stroke-width="1.2"></rect><path d="M -8 12.5 h 16 M -8 16.5 h 16" stroke="#ffffff" stroke-width="1.2" opacity=".8"></path></g>
+              <!-- LOA CHß╗ÉNG LIß║╛M cß║ºm ß╗ƒ m├⌐p (`putCone`, ─æß╗út 35): c├╣ng v├ánh trong mß╗¥ nh╞░ loa tr├¬n ─æß║ºu con vß║¡t, t├óm c├ích l├▓ng b├án tay CONE_GRIP. -->
+              <g data-gadget="9" style="display: none;"><ellipse cx="0" cy="36" rx="26" ry="23.400000000000002" fill="#e6f3fa" fill-opacity=".72" stroke="#8fb8cf" stroke-width="2.4"></ellipse>
+                <ellipse cx="0" cy="36" rx="17.68" ry="16.12" fill="none" stroke="#8fb8cf" stroke-width="1.3" opacity=".6"></ellipse>
+                <path d="M -23.400000000000002 25.6 Q -18.2 12.6 -7.8 11.3" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"></path></g>
+              <!-- ─Éß╗óT 38 A. K├îM Cß║«T M├ôNG (`clipNails`): hai c├ín cam, ─æß║ºu k├¼m th├⌐p ß╗ƒ ─æß║ºu ng├│n; m├í tr├¬n (`data-snip`) xoay quanh chß╗æt, kh├⌐p theo `snip`. -->
+              <g data-gadget="10" style="display: none;"><path d="M -1.5 21 L -8.5 -2" stroke="#d9472f" stroke-width="5" stroke-linecap="round"></path>
+                <path d="M -1.2 20 Q -6 29 -1.6 41 L 1.6 40 Q -1 30 1 21 Z" fill="#c9d1d9" stroke="#2f3a45" stroke-width="1.2" stroke-linejoin="round"></path>
+                <g data-snip="1"><path d="M 1.5 21 L 8.5 -2" stroke="#e8553f" stroke-width="5" stroke-linecap="round"></path>
+                  <path d="M 1.2 20 Q 6 29 1.6 41 L -1.6 40 Q 1 30 -1 21 Z" fill="#e3e8ec" stroke="#2f3a45" stroke-width="1.2" stroke-linejoin="round"></path></g>
+                <circle cx="0" cy="21" r="2.4" fill="#8a929e" stroke="#2f3a45" stroke-width="1"></circle></g>
+              <!-- Lß╗î NHß╗Ä Mß║«T (`eyeDrops`): lß╗ì trß║»ng nh├ún xanh, v├▓i nhß╗Å ch├║c theo h╞░ß╗¢ng b├án tay; GIß╗îT THUß╗ÉC (`data-drop`) r╞íi tß╗½ ─æß║ºu v├▓i theo `drop`. -->
+              <g data-gadget="11" style="display: none;"><rect x="-7" y="-7" width="14" height="22" rx="3.5" fill="#f7fafc" stroke="#2f3a45" stroke-width="1.3"></rect>
+                <rect x="-7" y="-1" width="14" height="9" fill="#2f9e8f"></rect><path d="M -4 2.5 h 8 M -4 5 h 5" stroke="#ffffff" stroke-width="1.2"></path>
+                <path d="M -5 15 L -1.8 28 Q 0 30.5 1.8 28 L 5 15 Z" fill="#ffffff" stroke="#2f3a45" stroke-width="1.3" stroke-linejoin="round"></path>
+                <path data-drop="1" d="M 0 -5.5 Q 5 1.5 0 5 Q -5 1.5 0 -5.5 Z" fill="#4fb3f0" stroke="#17588a" stroke-width="1.3" style="display:none"></path></g>
+              <!-- B├öNG LAU TAI (`cleanEars`): miß║┐ng b├┤ng tr├▓n trß║»ng kß║╣p ß╗ƒ ─æß║ºu ng├│n. -->
+              <g data-gadget="12" style="display: none;"><circle cx="0" cy="25" r="8.5" fill="#ffffff" stroke="#b8c2cc" stroke-width="1.6"></circle>
+                <path d="M -5 22 q 3 -3 6 0 q 3 3 5 0 M -6 27 q 3 -3 6 0 q 3 3 5 0" stroke="#d6dde4" stroke-width="1.3" fill="none" stroke-linecap="round"></path></g>
+              <!-- M├üY QU├ëT CHIP (`scanChip`): c├ín x├ím trong nß║»m tay, ─æß║ºu ─æß╗ìc tr├▓n xanh c├│ m├án h├¼nh; vß║ích "b├¡p" (`data-beep`) bß║¡t khi ─æß╗ìc ─æ╞░ß╗úc. -->
+              <g data-gadget="13" style="display: none;"><rect x="-4.5" y="-6" width="9" height="24" rx="3" fill="#3b414b" stroke="#1d2128" stroke-width="1.1"></rect>
+                <rect x="-12" y="17" width="24" height="26" rx="10" fill="#2f7fd0" stroke="#173f66" stroke-width="1.4"></rect>
+                <rect x="-7.5" y="21" width="15" height="9" rx="2" fill="#16232b"></rect><path d="M -5 25.5 h 10" stroke="#7dffb0" stroke-width="1.6"></path>
+                <circle cx="0" cy="36" r="3.4" fill="#e8f4ff" stroke="#173f66" stroke-width="1"></circle>
+                <g data-beep="1" style="display:none" stroke="#38c172" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M 15 22 q 5 8 0 16 M 20 18 q 8 12 0 24"></path><path d="M -15 22 q -5 8 0 16 M -20 18 q -8 12 0 24"></path></g></g>
+            </g></g>
+        </g>
+      </g></g><g id="rig1-phuKienTren" clip-path="url(#rig1-vaiCat)" transform="translate(0 0) scale(1 1)"></g></g>
+    </g>
+  </g>
+  <!-- D├éY Dß║«T (leash): ß╗ƒ Gß╗ÉC SVG, ngo├ái mß╗ìi ph├⌐p biß║┐n ─æß╗òi ΓÇö hai ─æß║ºu d├óy ─æo tr├¬n m├án h├¼nh rß╗ôi ─æß╗òi vß╗ü hß╗ç n├áy. -->
+  <path id="rig1-leash" fill="none" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round" style="display:none"></path>
+  <!-- D├éY K├ëO CO (─æß╗út 40 A, `pullToy`): nh╞░ d├óy dß║»t ΓÇö ß╗ƒ gß╗æc SVG, ─æß║ºu tay v├á ─æß║ºu m├╡m ─æo tr├¬n m├án h├¼nh; hai n├⌐t: sß╗úi n├óu, sß╗úi be bß╗çn l├¬n tr├¬n. -->
+  <g id="rig1-rope" style="display:none"><path data-rope="base" fill="none" stroke="#7a4a1c" stroke-linecap="round"></path><path data-rope="top" fill="none" stroke="#e0a85a" stroke-linecap="round"></path>
+    <path data-rope="twist" fill="none" stroke="#8a5a22" stroke-linecap="round"></path><circle data-rope="knot" r="4" fill="#d6453d" stroke="#7a2520" stroke-width="1.200"></circle></g>
+  <g id="rig1-note" style="display:none">
+    <path d="M -86 -46 H 86 Q 96 -46 96 -36 V 6 Q 96 16 86 16 H 10 L 0 28 L -10 16 H -86 Q -96 16 -96 6 V -36 Q -96 -46 -86 -46 Z" fill="#ffffff" stroke="#c8d3da" stroke-width="1.6"></path>
+    <rect x="-86" y="-38" width="22" height="22" rx="6" fill="#2f9e8f"></rect><path d="M -75 -33 q -6 1 -6 8 v 4 h 12 v -4 q 0 -7 -6 -8 z M -77 -19 h 4" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round"></path>
+    <text data-note="1" x="-56" y="-27" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#16303a" data-layout-ignore=""></text>
+    <text data-note="2" x="-56" y="-10" font-family="Arial, sans-serif" font-size="13" fill="#3b5560" data-layout-ignore=""></text>
+  </g>
+  <!-- THß║║ Sß╗É ─ÉO (─æß╗út 35): m├án h├¼nh sß╗æ lß╗¢n bß║¡t l├¬n tr├¬n c├ón (`weigh`) hay tr├¬n nhiß╗çt kß║┐ (`takeTemp`), ─æu├┤i chß╗ë xuß╗æng chß╗ù ─æo. -->
+  <g id="rig1-readout" style="display:none">
+    <path d="M -58 -50 H 58 Q 66 -50 66 -42 V -12 Q 66 -4 58 -4 H 9 L 0 8 L -9 -4 H -58 Q -66 -4 -66 -12 V -42 Q -66 -50 -58 -50 Z" fill="#ffffff" stroke="#9fb0bc" stroke-width="1.6"></path>
+    <rect x="-58" y="-44" width="116" height="34" rx="5" fill="#16232b"></rect>
+    <text data-readout="1" x="0" y="-19" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#7dffb0" text-anchor="middle" data-layout-ignore=""></text>
+  </g>
+  <!-- ΓÇªv├á bß║ún vß║╜ TR╞»ß╗ÜC ng╞░ß╗¥i (`ringFront`): l├║c gi╞í v├▓ng l├¬n tr╞░ß╗¢c bß╗Ñng ΓÇö sau th├ón th├¼ khuß║Ñt; mß╗¥ h╞ín cho thß║Ñy hai b├án tay qua n├│. -->
+  <g id="rig1-ringFront" style="display:none"><ellipse rx="40" ry="36" fill="#e6f3fa" fill-opacity=".38" stroke="#8fb8cf" stroke-width="3"></ellipse>
+    <ellipse rx="28" ry="25" fill="none" stroke="#8fb8cf" stroke-width="1.6" opacity=".6"></ellipse>
+    <path d="M -36 14 Q -32 -14 -12 -30" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"></path></g>
+  <!-- ─Éß╗óT 39 C: Tß║ñM Bß║óNG CHß╗« (`holdSign`) ΓÇö ß╗ƒ Gß╗ÉC SVG, tr├¬n th├ón, ─æß║ºu v├á c├ính tay (c├ính tay kh├┤ng vß║»t ngang chß╗»); hai b├án tay vß║╜ lß║íi
+       tr├¬n n├│ (`use`), ─æ├║ng chß╗ù, ─æ├║ng h├¼nh ΓÇö nß║»m hai m├⌐p bß║úng. -->
+  <g id="rig1-signRef"></g>
+  <g id="rig1-sign" style="display:none"><g data-sign-card=""></g><use data-sign-hand="L" href="#rig1-tayL"></use><use data-sign-hand="R" href="#rig1-tayR"></use></g>
+  <!-- ─Éß╗óT 39 C: CHß╗ÜP S├üNG ß╗ƒ ─æiß╗çn thoß║íi l├║c chß╗Ñp ß║únh tß╗▒ s╞░ß╗¢ng (`takeSelfie`). -->
+  <g id="rig1-flash" style="display:none"><circle r="30" fill="#ffffff" opacity=".55"></circle><circle r="15" fill="#ffffff"></circle>
+    <path d="M 0 -46 L 5 -10 L 46 0 L 5 10 L 0 46 L -5 10 L -46 0 L -5 -10 Z" fill="#fffbe0"></path></g>
+  <g id="rig1-ball" style="display:none"><circle r="11" fill="#d6e84a" stroke="#7d8a1c" stroke-width="1.5"></circle>
+    <path d="M -10 -3 Q 0 5 10 -3 M -10 4 Q 0 -4 10 4" stroke="#ffffff" stroke-width="1.8" fill="none" opacity=".9"></path></g>
+<defs>
+    <filter id="shade2-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"></feColorMatrix></filter>
+    <mask id="shade2-mask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="4400" height="4400"><use href="#rig1-goc" filter="url(#shade2-white)"></use></mask>
+    <linearGradient id="shade2-grad" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.4" stop-color="#000" stop-opacity="0"></stop><stop offset="0.62" stop-color="#000" stop-opacity="0"></stop><stop offset="0.86" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop>
+    </linearGradient>
+    <linearGradient id="shade2-bounce" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.5" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop>
+    </linearGradient></defs><rect x="-2000" y="-2000" width="4400" height="4400" fill="url(#shade2-bounce)" mask="url(#shade2-mask)" pointer-events="none" data-bounce="" id="shade2-up" style="display: none;"></rect><rect x="-2000" y="-2000" width="4400" height="4400" fill="url(#shade2-grad)" mask="url(#shade2-mask)" pointer-events="none" data-shade="" id="shade2-cover"></rect></svg></div></div><pre id="probe">{"action":"march","expression":"","error":"","characterType":"anthropomorphic","rigFamily":"humanoid_compatible","geometryProfile":"capybara","frame":"0 0 400 470","ids":{"khuon":true,"matL":true,"matR":true,"mui":true,"mieng":true,"taiL":true,"taiR":true,"batL":true,"batR":true,"hongL":true,"hongR":true,"ao":true},"mouthOpen":0.12,"sample":{"x":0,"y":-0.000095},"actions":124}</pre>
+<script type="module">
+import { createAnthropomorphic, sequence, assertAnthropomorphicAction, seed } from '../runtime/index.js';
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const action = q.get('action') || 'idle';
+  const expression = q.get('expression') || '';
+  let state = { action, expression, error: '' }, built = null;
+  try {
+    const config = q.get('config') === '0' ? null : await fetch('../configs/qa_anthro_capybara.json').then(r => r.json());
+    built = createAnthropomorphic(document.getElementById('host'), { id: 'qa_anthro_capybara', profile: 'capybara', config });
+    seed('m58-qa');
+    assertAnthropomorphicAction('capybara', action);
+    const tl = sequence(built.rig, [[action, 1.6]], { gap: 0, breathe: false });
+    tl.play(0);
+    if (expression) built.rig.express(expression, 1.6);
+    const rig = built.rig;
+    const ids = ['khuon','matL','matR','mui','mieng','taiL','taiR','batL','batR','hongL','hongR','ao'];
+    state = { action, expression, error: '', characterType: built.characterType, rigFamily: built.rigFamily,
+      geometryProfile: built.geometryProfile, frame: rig.svg.getAttribute('viewBox'),
+      ids: Object.fromEntries(ids.map(k => [k, !!rig.svg.querySelector(`[id$="-${k}"]`)])),
+      mouthOpen: rig.s.mieng, sample: { x: rig.s.x, y: rig.s.y }, actions: rig.actions.length };
+  } catch (e) { state.error = (e.message || String(e)) + ' :: ' + (e.stack || '').split('\n').slice(0, 4).join(' | '); }
+  document.getElementById('probe').textContent = JSON.stringify(state);
+  document.title = state.error ? 'ERROR' : 'DONE';
+})();
+</script>
+</body></html>

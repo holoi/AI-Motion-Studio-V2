@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "scenes[0].actions[0]: 'wave' is catalog-only, not production-ready",
+    "scenes[0].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 1.20s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+    "scenes[0].actions[1]: 'march' is catalog-only, not production-ready",
+    "scenes[0].actions[2]: 'speak' is catalog-only, not production-ready",
+    "scenes[0].actions[2]: M5.1 runtime measured 2.75–2.75s (8 browser runs, median 2.75s); planned 1.20s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+    "scenes[0].actions[3]: visual quality of 'sitDown' is PARTIAL",
+    "scenes[0].actions[3]: M5.1 runtime measured 0.55–2.70s (8 browser runs, median 2.70s); planned 1.20s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+    "scenes[0].actions[4]: visual quality of 'standUp' is PARTIAL",
+    "scenes[0].actions[4]: M5.1 runtime measured 0.55–2.70s (8 browser runs, median 2.70s); planned 1.20s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+  ],
+  "info": {
+    "scenes": 1,
+    "segments": 6,
+    "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600"
+  }
+}

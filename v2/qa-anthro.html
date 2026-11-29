@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>anthro probe</title>
+<style>body{margin:0;background:#f4efe6}#stage{width:760px;height:860px;display:flex;align-items:center;justify-content:center}#probe{font:12px monospace;white-space:pre}</style>
+<script src="../vendor/gsap-3.15.1.min.js"></script></head>
+<body><div id="stage"><div id="host" style="width:640px;height:750px"></div></div><pre id="probe"></pre>
+<script type="module">
+import { createAnthropomorphic, sequence, assertAnthropomorphicAction, seed } from '../runtime/index.js';
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const action = q.get('action') || 'idle';
+  const expression = q.get('expression') || '';
+  let state = { action, expression, error: '' }, built = null;
+  try {
+    const config = q.get('config') === '0' ? null : await fetch('../configs/qa_anthro_capybara.json').then(r => r.json());
+    built = createAnthropomorphic(document.getElementById('host'), { id: 'qa_anthro_capybara', profile: 'capybara', config });
+    seed('m58-qa');
+    assertAnthropomorphicAction('capybara', action);
+    // `speak` is the only verified action whose native signature takes spoken text first.
+    const step = action === 'speak' ? [action, 'Xin chào các bạn', 1.6] : [action, 1.6];
+    const tl = sequence(built.rig, [step], { gap: 0, breathe: false });
+    tl.play(0);
+    if (expression) built.rig.express(expression, 1.6);
+    const rig = built.rig;
+    const ids = ['khuon','matL','matR','mui','mieng','taiL','taiR','batL','batR','hongL','hongR','ao'];
+    state = { action, expression, error: '', characterType: built.characterType, rigFamily: built.rigFamily,
+      geometryProfile: built.geometryProfile, frame: rig.svg.getAttribute('viewBox'),
+      ids: Object.fromEntries(ids.map(k => [k, !!rig.svg.querySelector(`[id$="-${k}"]`)])),
+      mouthOpen: rig.s.mieng, sample: { x: rig.s.x, y: rig.s.y }, actions: rig.actions.length };
+  } catch (e) { state.error = (e.message || String(e)) + ' :: ' + (e.stack || '').split('\n').slice(0, 4).join(' | '); }
+  document.getElementById('probe').textContent = JSON.stringify(state);
+  document.title = state.error ? 'ERROR' : 'DONE';
+})();
+</script></body></html>

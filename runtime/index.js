@@ -12,6 +12,7 @@
 // tệp này là nơi DUY NHẤT gọi nó.
 import { RigSVG } from './rig-svg.js';
 import { RigThu } from './rig-thu.js';
+import { ANTHRO_PROFILES, ANTHROPOMORPHIC_RUNTIME, anthroTemplate, anthroDefinition } from './rig-anthro.js';
 import { dangKyDau, KIT } from './characters.js';
 import { createProp, PROP_KINDS } from './props.js';
 import { child, teen, adult, tall, stocky } from './bodies.js';
@@ -294,6 +295,32 @@ export function createPet(host, { species = 'dog', config, wear = [] } = {}) {
 }
 
 /**
+ * M5.8 — anthropomorphic geometry extension. The factory registers a stable ID
+ * as a RigSVG definition, then reuses createCharacter() so the SAME humanoid
+ * skeleton, native action scheduling, mouth channels, expressions, props and
+ * camera are used. Only the head/face drawing slots are species-specific.
+ */
+export function createAnthropomorphic(host, { id, profile = 'capybara', config, items = null, itemsHidden = false, wear = [], outfit = 'tee' } = {}) {
+  const template = anthroTemplate(profile);                  // rejects unknown profiles
+  if (!/^[a-z][a-z0-9_]{0,63}$/.test(id || '')) throw new Error('[anthro] id must be a lowercase stable ID');
+  const definition = anthroDefinition(profile, kit.outfits[outfit] || kit.outfits.tee, definitionToInternal);
+  RigSVG.dangKy(id, definition);
+  const built = createCharacter(host, { id, config: config === undefined ? bakedConfigs[id] || null : config, items, itemsHidden, wear });
+  built.characterType = 'anthropomorphic';
+  built.rigFamily = 'humanoid_compatible';
+  built.geometryProfile = profile;
+  built.runtimeContract = ANTHROPOMORPHIC_RUNTIME;
+  return built;
+}
+
+/** Reject actions that were never runtime-verified for an anthropomorphic profile. */
+export function assertAnthropomorphicAction(profile, action) {
+  const template = anthroTemplate(profile);
+  if (!template.actions.includes(action)) throw new Error(`[anthro] action "${action}" is not runtime-verified for ${profile}`);
+  return action;
+}
+
+/**
  * Dữ liệu chỉ-đọc cho Universal Builder: bản mẫu gốc của một loài thú đã đăng ký.
  * Không tạo ID mới, không vẽ hình; Builder chỉ đọc bảng màu/khoảng shape/action có thật.
  */
@@ -346,16 +373,17 @@ export function characterCapabilities() {
         configGroups: ['colors', 'shape'], snapshot: 'config', versionedBy: 'configVersion',
       },
       anthropomorphic: {
-        characterType: 'anthropomorphic', rigFamily: 'humanoid_compatible', supported: false,
-        status: 'REQUIRES_RUNTIME_EXTENSION', factory: null,
-        missing: ['animal head/ear/muzzle/tail geometry slots', 'matching expression anchors', 'bipedal topology validation'],
-        note: 'Metadata only. No factory, no geometry and no action set — never sent to a Director plan.',
+        characterType: 'anthropomorphic', rigFamily: 'humanoid_compatible', supported: true,
+        factory: 'createAnthropomorphic', contract: ANTHROPOMORPHIC_RUNTIME,
+        profiles: Object.fromEntries(Object.keys(ANTHRO_PROFILES).map((key) => [key, anthroTemplate(key)])),
+        status: 'RUNTIME_EXTENSION_INSTALLED',
+        note: 'B_geometry_extension on RigSVG. Runtime mechanics are native humanoid; only head/face drawing slots are species-specific.',
       },
     },
     rigFamilies: {
       humanoid: { frame: { ...RigSVG.KHUNG }, supported: true },
       quadruped: { frame: { ...RigThu.KHUNG }, supported: true },
-      humanoid_compatible: { frame: null, supported: false, status: 'REQUIRES_RUNTIME_EXTENSION' },
+      humanoid_compatible: { frame: { ...RigSVG.KHUNG }, supported: true, factory: 'createAnthropomorphic' },
     },
     extensionClasses: {
       A_config_based: 'existing species + config snapshot (variant only, not a new species)',
@@ -389,6 +417,8 @@ export function list() {
     people: Object.fromEntries(Object.entries(RigSVG.NHAN_VAT).map(([k, v]) => [k, displayName(k, v)])),
     pets: Object.fromEntries(Object.entries(RigThu.LOAI).map(([k, v]) => [k, displayName(k, v)])),
     personActions: [...RigSVG.DONG_TAC, ...RigSVG.DI_NGANG, ...RigSVG.STANCE, ...RigSVG.EXCHANGE, ...RigSVG.WITH_ITEM],
+    anthropomorphicProfiles: Object.fromEntries(Object.keys(ANTHRO_PROFILES).map((key) => [key, anthroTemplate(key)])),
+    anthropomorphicActions: [...new Set(Object.values(ANTHRO_PROFILES).flatMap((p) => p.actions))],
     petActions: Object.fromEntries(Object.entries(RigThu.DONG_TAC).map(([kind, names]) => [kind, [...names, ...RigThu.STANCE]])),
     expressions: Object.keys(RigSVG.EXPRESSIONS),
     props: [...PROP_KINDS],
@@ -1065,6 +1095,12 @@ export function conversation(turnList, { gap = 0.25, waiting = true, stepGap = 0
 // Đăng ký nhân vật có sẵn rồi tới nhân vật tuỳ chỉnh. Đặt ở CUỐI module: việc đăng ký dùng
 // các hằng kiểm tra khai báo phía trên, chạy sớm hơn là đụng vào chúng trước khi chúng có giá trị.
 dangKyDau(RigSVG, 'vet');
+// M5.8 — stable QA IDs are registered at module load so the existing Scene
+// compiler can resolve them with createCharacter() without any special case.
+export const ANTHRO_BUILTIN_IDS = Object.fromEntries(Object.keys(ANTHRO_PROFILES).map((profile) => [profile, `qa_anthro_${profile}`]));
+for (const [profile, id] of Object.entries(ANTHRO_BUILTIN_IDS)) {
+  RigSVG.dangKy(id, anthroDefinition(profile, kit.outfits.tee, definitionToInternal));
+}
 for (const character of CUSTOM_CHARACTERS) registerCharacter(character);
 
-export { RigSVG, RigThu, createProp, createSet, OVERVIEW, CAMERA_LIMITS, COMBOS, combo, expandCombo };
+export { RigSVG, RigThu, createProp, createSet, OVERVIEW, CAMERA_LIMITS, COMBOS, combo, expandCombo, anthroTemplate };

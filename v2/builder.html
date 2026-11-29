@@ -26,7 +26,7 @@
 
   <div class="toolbar" style="margin-bottom:14px">
     <div class="field small"><label for="charType">Loại nhân vật</label>
-      <select id="charType"><option value="human">Con người · Human Builder</option><option value="animal">Động vật · Native Pet Runtime</option></select>
+      <select id="charType"><option value="human">Con người · Human Builder</option><option value="animal">Động vật · Native Pet Runtime</option><option value="anthropomorphic">Động vật nhân hóa · Biped geometry</option></select>
     </div>
     <p class="muted" style="margin:0;align-self:end;font-size:12px" id="typeNote">Human Builder giữ nguyên các tính năng M5.2.</p>
   </div>
@@ -126,6 +126,28 @@
           </div>
         </section>
       </div>
+
+      <!-- ───────────── Anthropomorphic (M5.8) ───────────── -->
+      <div id="anthroPanels" hidden>
+        <section class="panel">
+          <div class="panel-head"><h2>Động vật nhân hóa</h2><span class="tag">B_geometry_extension</span></div>
+          <div class="panel-body">
+            <div class="field"><label for="anthroName">Tên nhân vật</label><input type="text" id="anthroName" placeholder="Ví dụ: QA Anthropomorphic Capybara"></div>
+            <div class="field" style="margin-top:10px"><label for="anthroGroup">Nhóm</label><input type="text" id="anthroGroup" value="Động vật nhân hóa"></div>
+            <div class="field" style="margin-top:10px"><label for="anthroProfile">Geometry profile · factory thật</label><select id="anthroProfile"></select></div>
+            <p class="muted" style="font-size:12px;margin:10px 0 0" id="anthroNote"></p>
+          </div>
+        </section>
+        <section class="panel" style="margin-top:16px">
+          <div class="panel-head"><h2>Thuộc tính có mapping thật</h2><span class="tag">config + màu rig</span></div>
+          <div class="panel-body">
+            <div class="controls" id="anthroColors"></div>
+            <div class="controls" id="anthroSliders" style="margin-top:10px"></div>
+            <div class="field" style="margin-top:10px"><label for="anthroOutfit">Trang phục (kit.outfits)</label><select id="anthroOutfit"></select></div>
+            <p class="muted" style="font-size:12px;margin:10px 0 0">Chỉ bật profile có factory và đã runtime-probe. Không có slider nào ngoài config người/lông đã tồn tại.</p>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 </main>
@@ -134,7 +156,7 @@
 import { shell, api, post, put, esc, status, note, mount, mountPet, setView, play, pngOf } from './shared.js';
 import { registerV2 } from '../characters/v2-adapter.js';
 import { CONFIG_GROUPS, PET_SHAPE_KEYS } from '../runtime/schema.js';
-import { petTemplate, registerCharacter } from '../runtime/index.js';
+import { petTemplate, registerCharacter, createAnthropomorphic, anthroTemplate } from '../runtime/index.js';
 import RECORDS from '../characters/v2-records.js';
 
 shell('builder.html');
@@ -188,6 +210,16 @@ function animalBlank(species = 'dog') {
     wear: [], config: { colors: { ...template.colors }, shape: { ...template.shape } } };
 }
 
+const ANTHRO_COLOR_KEYS = [['fur', 'Lông'], ['furLight', 'Lông sáng'], ['furDark', 'Lông tối'], ['top', 'Áo'], ['iris', 'Mắt']];
+const ANTHRO_SLIDERS = [['headSize', 0.9, 1.6, 0.01], ['torsoScale', 0.75, 1.2, 0.01], ['legScale', 0.6, 1.15, 0.01], ['eyeSize', 0.7, 1.4, 0.02]];
+
+function anthroBlank(profile = 'capybara') {
+  const template = anthroTemplate(profile);
+  return { type: 'anthropomorphic', characterType: 'anthropomorphic', rigFamily: 'humanoid_compatible',
+    geometryProfile: profile, version: 1, configVersion: 1, name: '', group: 'Động vật nhân hóa',
+    outfit: 'tee', config: { colors: {}, proportions: {}, features: {} }, template };
+}
+
 function setDirty(value) {
   dirty = value;
   $('dirtyState').innerHTML = value ? '<span class="dirty-dot"></span>Chưa lưu' : '<span class="clean-dot"></span>Đã lưu';
@@ -215,6 +247,14 @@ async function init() {
   options($('hair'), HAIRS.map((x) => [x, x]), 'crop');
   options($('bodyFit'), BODIES.map((x) => [x, x]), '');
   options($('profile'), profiles.map((p) => [p.id, `${p.name} — ${p.description}`]), 'balanced');
+  const anthroProfiles = catalog.anthropomorphicProfiles || {};
+  options($('anthroProfile'), Object.values(anthroProfiles).map((p) => [p.id, `${p.name} · ${p.geometryClass}`]), 'capybara');
+  options($('anthroOutfit'), OUTFITS.map((x) => [x, x || '— không đổi —']), 'tee');
+  $('anthroColors').innerHTML = ANTHRO_COLOR_KEYS.map(([key, label]) => `<div class="field"><label>${label} · ${key}</label><input type="color" data-acolor="${key}" value="#888888"></div>`).join('');
+  $('anthroSliders').innerHTML = ANTHRO_SLIDERS.map(([key, min, max, step]) => `<div class="field"><label>${key}</label>
+    <input type="range" min="${min}" max="${max}" step="${step}" data-aslider="${key}">
+    <span class="control-value"><span class="mono">${min}</span><b class="mono" data-avalue="${key}">—</b><span class="mono">${max}</span></span></div>`).join('');
+  syncAnthroInputs();
 
   $('sliders').innerHTML = SLIDERS.map(([group, key, min, max, step]) => `
     <div class="field"><label>${group}.${key}</label>
@@ -242,6 +282,20 @@ async function init() {
 }
 
 async function loadRecord(source) {
+  if (source.type === 'anthropomorphic') {
+    record = { ...anthroBlank(source.geometryProfile || 'capybara'), ...source, config: { colors: {}, proportions: {}, features: {}, ...(source.config || {}) } };
+    setMode('anthro', true);
+    $('anthroProfile').value = record.geometryProfile;
+    $('anthroProfile').disabled = true;
+    $('anthroName').value = record.name || '';
+    $('anthroGroup').value = record.group || '';
+    $('anthroOutfit').value = record.outfit || 'tee';
+    syncAnthroInputs();
+    $('recordId').textContent = record.id;
+    setDirty(false);
+    await renderPreview();
+    return;
+  }
   const isAnimal = source.type === 'animal' || templates.has(source.id);
   if (isAnimal) {
     const species = source.baseSpecies || source.id;
@@ -284,21 +338,69 @@ async function loadRecord(source) {
 
 function setMode(next, keepRecord = false) {
   mode = next;
-  if (!keepRecord) record = next === 'animal' ? animalBlank($('species').value || 'dog') : blank();
+  if (!keepRecord) record = next === 'animal' ? animalBlank($('species').value || 'dog') : next === 'anthro' ? anthroBlank($('anthroProfile').value || 'capybara') : blank();
   $('charType').value = next;
   $('humanPanels').hidden = next !== 'human';
   $('animalPanels').hidden = next !== 'animal';
+  $('anthroPanels').hidden = next !== 'anthro';
   $('viewTabs').querySelector('[data-view="face"]').disabled = next === 'animal';
   $('typeNote').textContent = next === 'animal'
     ? '12 mẫu native · 3 nhóm hành động · config snapshot lưu vào thư viện hiện có.'
+    : next === 'anthro'
+    ? 'Chỉ profile có factory thật mới hiển thị. Kế thừa humanoid action/mouth/expression; không đổi skeleton.'
     : 'Human Builder giữ nguyên các tính năng M5.2.';
   if (next === 'animal') {
     syncAnimalInputs();
     $('actionNote').textContent = 'Action preview lấy từ RigThu.DONG_TAC[nhóm] + STANCE; không dùng action người cho thú.';
+  } else if (next === 'anthro') {
+    $('anthroProfile').disabled = false;
+    syncAnthroInputs();
+    $('actionNote').textContent = 'Chỉ 6 action đã runtime-probe cho profile này; action khác bị từ chối, không fallback.';
   } else {
     $('actionNote').textContent = 'Bộ động tác rút gọn đã kiểm tra trên mẫu trưởng thành, trẻ em và cao tuổi.';
   }
   if (!keepRecord) setDirty(true);
+}
+
+function syncAnthroInputs() {
+  const profile = $('anthroProfile').value || 'capybara';
+  const template = anthroTemplate(profile);
+  const base = record?.geometryProfile === profile ? record.config : {};
+  const colors = { fur: '#876442', furLight: '#a98258', furDark: '#63472e', top: '#4a6b78', iris: '#241a12', ...(base.colors || {}) };
+  const numbers = { headSize: 1.24, torsoScale: 0.94, legScale: 0.92, eyeSize: 1.05, ...(base.proportions || {}), ...(base.features || {}) };
+  for (const [key] of ANTHRO_COLOR_KEYS) document.querySelector(`[data-acolor="${key}"]`).value = colors[key];
+  for (const [key, min, max] of ANTHRO_SLIDERS) {
+    const input = document.querySelector(`[data-aslider="${key}"]`);
+    input.value = Math.min(max, Math.max(min, numbers[key]));
+    document.querySelector(`[data-avalue="${key}"]`).textContent = Number(input.value).toFixed(2);
+  }
+  $('anthroNote').textContent = `${template.name} · ${template.actions.length} action đã probe · ${template.expressions.length} biểu cảm · ${template.limits.join(' · ')}`;
+  const actions = new Set(template.actions);
+  $('actions').innerHTML = [...actions].map((a) => `<button class="btn small" data-action="${esc(a)}">${esc(a)}</button>`).join('');
+  $('moods').innerHTML = template.expressions.map((m) => `<button class="btn small" data-mood="${esc(m)}">${esc(m)}</button>`).join('');
+}
+
+function currentAnthroRecord() {
+  const profile = $('anthroProfile').value;
+  const template = anthroTemplate(profile);
+  const colors = {};
+  for (const [key] of ANTHRO_COLOR_KEYS) {
+    const value = document.querySelector(`[data-acolor="${key}"]`).value;
+    if (!/^#[0-9a-fA-F]{6}$/.test(value)) throw new Error(`Invalid colour ${key}`);
+    colors[key] = value;
+  }
+  const proportions = {}, features = {};
+  for (const [key, min, max] of ANTHRO_SLIDERS) {
+    const value = Number(document.querySelector(`[data-aslider="${key}"]`).value);
+    if (!Number.isFinite(value) || value < min || value > max) throw new Error(`Invalid ${key}`);
+    if (key === 'eyeSize') features[key] = value; else proportions[key] = value;
+  }
+  return { id: record?.id || 'u_anthro_preview', type: 'anthropomorphic', characterType: 'anthropomorphic',
+    rigFamily: 'humanoid_compatible', geometryProfile: profile, version: Number(record?.version) || 1,
+    configVersion: Number(record?.configVersion) || 1, name: $('anthroName').value.trim() || 'Động vật nhân hóa',
+    group: $('anthroGroup').value.trim() || 'Động vật nhân hóa', outfit: $('anthroOutfit').value || 'tee',
+    runtimeRequirements: { runtime: '0.81.0', rig: 'humanoid', geometryClass: template.geometryClass, contract: 'm5-8-anthro/1' },
+    config: { colors, proportions, features } };
 }
 
 function syncDefinitionInputs() {
@@ -410,6 +512,13 @@ async function renderPreview() {
       const candidate = currentAnimalRecord();
       rig = await mountPet($('preview'), candidate.baseSpecies, candidate.config, candidate.wear);
       setView(rig, 'body');
+    } else if (mode === 'anthro') {
+      const candidate = currentAnthroRecord();
+      const built = createAnthropomorphic($('preview'), {
+        id: 'u_anthro_preview', profile: candidate.geometryProfile, config: candidate.config, outfit: candidate.outfit,
+      });
+      rig = built.rig;
+      setView(rig, view);
     } else {
       const candidate = currentRecord();
       registerV2(candidate, registerCharacter, id);
@@ -485,6 +594,26 @@ $('animalShapes').oninput = (event) => {
   setDirty(true); renderPreview();
 };
 $('animalWear').onchange = () => { setDirty(true); renderPreview(); };
+$('anthroProfile').onchange = () => { record = anthroBlank($('anthroProfile').value); syncAnthroInputs(); setDirty(true); renderPreview(); };
+$('anthroName').oninput = () => setDirty(true);
+$('anthroGroup').oninput = () => setDirty(true);
+$('anthroOutfit').onchange = () => { setDirty(true); renderPreview(); };
+$('anthroColors').oninput = (event) => {
+  const key = event.target.dataset.acolor;
+  if (!key) return;
+  record = record || anthroBlank();
+  record.config.colors[key] = event.target.value;
+  setDirty(true); renderPreview();
+};
+$('anthroSliders').oninput = (event) => {
+  const key = event.target.dataset.aslider;
+  if (!key) return;
+  record = record || anthroBlank();
+  const group = key === 'eyeSize' ? 'features' : 'proportions';
+  record.config[group][key] = Number(event.target.value);
+  document.querySelector(`[data-avalue="${key}"]`).textContent = Number(event.target.value).toFixed(2);
+  setDirty(true); renderPreview();
+};
 $('viewTabs').onclick = (event) => {
   const v = event.target.dataset.view;
   if (!v || mode === 'animal') return;
@@ -506,6 +635,7 @@ $('actions').onclick = (event) => {
   if (a && rig) {
     try {
       if (mode === 'animal' && !templates.get($('species').value).actions.includes(a)) throw new Error('Action không tương thích: ' + a);
+      if (mode === 'anthro' && !anthroTemplate($('anthroProfile').value).actions.includes(a)) throw new Error('Action không tương thích: ' + a);
       play(rig, a);
       status('Đang diễn: ' + a);
     } catch (e) { note(esc(e.message), 'warn'); }
@@ -518,8 +648,9 @@ $('moods').onclick = (event) => {
   catch (e) { note(esc(e.message), 'warn'); }
 };
 $('newBtn').onclick = () => {
-  record = mode === 'animal' ? animalBlank($('species').value || 'dog') : blank();
+  record = mode === 'animal' ? animalBlank($('species').value || 'dog') : mode === 'anthro' ? anthroBlank($('anthroProfile').value || 'capybara') : blank();
   if (mode === 'human') { $('name').value = ''; $('group').value = 'Người dùng'; syncDefinitionInputs(); syncSliders(); }
+  else if (mode === 'anthro') { $('anthroName').value = ''; $('anthroGroup').value = 'Động vật nhân hóa'; syncAnthroInputs(); }
   else { $('animalName').value = ''; $('animalGroup').value = 'Động vật'; syncAnimalInputs(); }
   $('recordId').textContent = 'chưa lưu';
   setDirty(true); renderPreview();
@@ -527,13 +658,15 @@ $('newBtn').onclick = () => {
 
 $('saveBtn').onclick = async () => {
   try {
-    const animal = mode === 'animal';
-    const candidate = animal ? currentAnimalRecord() : currentRecord();
-    if (!animal && !candidate.config || (!animal && !Object.keys(candidate.config).length)) applyProfile($('profile').value, false);
-    if (!animal) candidate.config = record.config;
+    const animal = mode === 'animal', anthro = mode === 'anthro';
+    const candidate = animal ? currentAnimalRecord() : anthro ? currentAnthroRecord() : currentRecord();
+    if (!animal && !anthro && !candidate.config || (!animal && !anthro && !Object.keys(candidate.config).length)) applyProfile($('profile').value, false);
+    if (!animal && !anthro) candidate.config = record.config;
     let result;
-    if (record?.id && !record.id.startsWith('u_character_preview') && !record.id.startsWith('u_animal_preview') && (await api('/characters/' + record.id).catch(() => null))) {
-      result = await put('/characters/' + record.id, animal
+    if (record?.id && !record.id.startsWith('u_character_preview') && !record.id.startsWith('u_animal_preview') && !record.id.startsWith('u_anthro_preview') && (await api('/characters/' + record.id).catch(() => null))) {
+      result = await put('/characters/' + record.id, anthro
+        ? { name: candidate.name, group: candidate.group, type: 'anthropomorphic', characterType: 'anthropomorphic', rigFamily: 'humanoid_compatible', geometryProfile: candidate.geometryProfile, version: candidate.version, configVersion: candidate.configVersion, runtimeRequirements: candidate.runtimeRequirements, config: candidate.config }
+        : animal
         ? { name: candidate.name, group: candidate.group, type: 'animal', characterType: 'animal', rigFamily: 'quadruped', runtimeRequirements: candidate.runtimeRequirements, baseSpecies: candidate.baseSpecies, base: candidate.baseSpecies, configVersion: candidate.configVersion, wear: candidate.wear, config: candidate.config }
         : { name: candidate.name, group: candidate.group, characterType: 'human', rigFamily: 'humanoid', definition: candidate.definition, config: candidate.config, base: candidate.base });
     } else {
