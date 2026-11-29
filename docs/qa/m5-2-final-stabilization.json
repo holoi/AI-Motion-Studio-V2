@@ -6,6 +6,8 @@
   "scope": "Bounded stabilization only; no reimplementation, no rerender, no push",
   "baselineHead": "31f69b450d78f6ee4da936f5a0258cde08dedc72",
   "priorCheckpoint": "f3e28238332ebd93082280677fe89e250429b50e",
+  "localCommit": "e50bc5bceee5d7919d774495cb3a460b5aff52d0",
+  "localCommitNote": "Source, guide, reports and run evidence; final SHA recording follows in the next local docs-only commit",
   "statuses": {
     "VOICE_WORKER_ROOT_CAUSE_STATUS": "UNCONFIRMED",
     "VOICE_WORKER_STABILITY_STATUS": "PASS",

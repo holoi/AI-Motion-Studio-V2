@@ -1,6 +1,6 @@
 # M5.2 — Final stabilization & bounded acceptance (2026-11-29)
 
-Session start `09:46:25`, report written ~`09:55`; deadline `10:06:25`. No reimplementation of M5.2, no new render, no full regression, no background agent, no push. Source changed locally only.
+Session start `09:46:25`, report written ~`09:55`; deadline `10:06:25`. No reimplementation of M5.2, no new render, no full regression, no background agent, no push. Source changed locally only. Local commit: `e50bc5bceee5d7919d774495cb3a460b5aff52d0` (`fix(m5.2): stabilize voice, QA evidence and narration gap contract`); a following docs-only commit records this SHA in the JSON report.
 
 ## 1. Voice Worker
 
