@@ -378,10 +378,44 @@ def known_people():
     return sorted(ids)
 
 
+def narration_gap_contract(narration):
+    """Report gaps from real segment timestamps, not from an optional pauseAfter field.
+
+    Keeps the legacy integer ``gaps`` field while adding explicit lead-in,
+    between-segment and tail padding evidence.  ``actual_start``/``actual_end``
+    aliases are exported without renaming the original ``start``/``end`` keys.
+    """
+    segments = sorted(list(narration.get('segments') or []), key=lambda item: float(item.get('start') or 0))
+    exported, gaps = [], []
+    lead_in = round(float(segments[0]['start']), 6) if segments else 0.0
+    for position, item in enumerate(segments):
+        row = dict(item)
+        row['actual_start'] = item.get('start')
+        row['actual_end'] = item.get('end')
+        exported.append(row)
+        if position + 1 < len(segments):
+            measured = round(float(segments[position + 1]['start']) - float(item['end']), 6)
+            if measured > 0.001:
+                gaps.append({'after': item.get('id'), 'before': segments[position + 1].get('id'),
+                             'seconds': measured})
+    duration = float(narration.get('duration') or 0)
+    tail = round(duration - float(segments[-1]['end']), 6) if segments else 0.0
+    return {
+        'segments': exported,
+        'gaps': len(gaps),
+        'gapDetails': gaps,
+        'leadIn': max(0.0, lead_in),
+        'tailPadding': max(0.0, tail),
+        'gapPolicy': 'Measured from actual_start/actual_end and audio duration; '
+                     'pauseAfter is only a planning hint when present.',
+    }
+
+
 def context_for(project):
     data = load_catalogs()
     library, catalog = data['library'], data['catalog']
     narration = project.get('narration') or {}
+    gap_contract = narration_gap_contract(narration)
     handoff = project.get('m5Handoff') if isinstance(project.get('m5Handoff'), dict) else {}
     narration_import = project.get('narrationImport') if isinstance(project.get('narrationImport'), dict) else {}
     handoff_revision = int(handoff.get('revision') or 0)
@@ -494,8 +528,12 @@ def context_for(project):
             'duration': narration.get('duration'),
             'audio': {k: v for k, v in (narration.get('audio') or {}).items() if k != 'sha256'},
             'audioSha256': (narration.get('audio') or {}).get('sha256'),
-            'segments': narration.get('segments', []),
-            'gaps': narration.get('gapCount', 0),
+            'segments': gap_contract['segments'],
+            'gaps': gap_contract['gaps'],
+            'gapDetails': gap_contract['gapDetails'],
+            'leadIn': gap_contract['leadIn'],
+            'tailPadding': gap_contract['tailPadding'],
+            'gapPolicy': gap_contract['gapPolicy'],
             'subtitleCues': narration.get('subtitleCues', []),
             'timingPolicy': {
                 'authoritativeFields': ['chunks[*].actual_start', 'chunks[*].actual_end'],
@@ -602,6 +640,14 @@ def instructions_for(context):
         '- Dùng đúng 100% narration segment, mỗi segment một lần. Không cắt, kéo, tăng tốc hay chèn silence.',
         '- Giữ gap của TaoGiongDoc. Action phải nằm trong khoảng được phân bổ; nếu không vừa, báo lỗi thay vì tự thay thế.',
         '- `talking: true` mới cho nhân vật mấp máy miệng. Không tự động cho mọi nhân vật nói theo voice-over.',
+        '- Voice-over độc lập với action: dùng `talking:false` cho nhân vật đang diễn trong lúc có narration.',
+        '- Nhiều nhân vật có thể diễn đồng thời nếu action không xung đột; tại một timestamp, '
+        'mỗi instance chỉ được gán một action và phải nằm trọn trong scene được phân bổ.',
+        '- Mọi scene phải được phủ liên tục từ 0 đến `totalDuration`; không được bỏ narration segment, '
+        'không tự cắt action tại ranh giới scene. Scene có phần dư idle được phép kết thúc sớm hơn '
+        'compile thô miễn là timeline cuối khớp audio.',
+        '- `measuredDuration` chỉ áp dụng cho chính action đó; alias/variant/combo không kế thừa tự động. '
+        'Prop và partner phải có trong `casting`/`props` thì mới dùng action yêu cầu chúng.',
         '- Cùng một `instance` ở nhiều scene phải giữ nguyên `characterId` và `snapshotRef`.',
         '- Chỉ `cut` được hỗ trợ. Không dùng fade/dissolve; không đưa HTML/CSS/JS hay đường dẫn file vào plan.',
         '- Phụ đề lấy subtitleCues đã import, không tự sinh từ duration của scene.',

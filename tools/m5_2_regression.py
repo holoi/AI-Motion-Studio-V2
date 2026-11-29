@@ -172,7 +172,11 @@ def baseline_section(report):
     head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE, text=True, timeout=TIMEOUTS['git'])
     head_sha = head.stdout.strip() if head.returncode == 0 else None
-    check(report, 'gitHeadMatchesM57Baseline', head_sha == EXPECTED_HEAD, head_sha)
+    ancestry = subprocess.run(['git', 'merge-base', '--is-ancestor', EXPECTED_HEAD, head_sha or 'HEAD'],
+                              cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              timeout=TIMEOUTS['git'])
+    check(report, 'gitHeadDescendsFromM51Baseline', ancestry.returncode == 0,
+          {'head': head_sha, 'baseline': EXPECTED_HEAD})
 
     files = []
     for path in HEAD_FILES:

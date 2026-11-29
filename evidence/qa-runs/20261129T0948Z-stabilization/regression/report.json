@@ -1,0 +1,5319 @@
+{
+  "schemaVersion": "m5-2-regression/1",
+  "generatedAt": "2026-11-29T02:53:22+00:00",
+  "baseUrl": "http://127.0.0.1:8300",
+  "method": "read-only: git HEAD baseline, files, live GET endpoints, offline headless pages",
+  "checks": [
+    {
+      "name": "gitHeadMatchesM57Baseline",
+      "pass": false,
+      "detail": "f3e28238332ebd93082280677fe89e250429b50e"
+    },
+    {
+      "name": "headTrackedBaselineFilesPreserved",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "m51RevisionScopedMp4Preserved",
+      "pass": true,
+      "detail": "f0101e1a16597b73a0e4c0b4cec615a302c789c085e8ec97a150eed29ee1d092"
+    },
+    {
+      "name": "m51BaselineMp4Preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "intentionalStaleArtifactsPreserved",
+      "pass": true,
+      "detail": {
+        "evidence/m5-1-animation-quality/action-review/bin": true,
+        "evidence/m5-1-animation-quality/action-review/reel-work": true,
+        "evidence/m5-1-animation-quality/action-review/render-log.txt": true,
+        "v2/render/director/m5_p877be90ae19/parts": true,
+        "v2/render/jobs": true,
+        "v2/render/jobs/m4*.json": true
+      }
+    },
+    {
+      "name": "m51HotfixEvidenceIntact",
+      "pass": true,
+      "detail": {
+        "statusTechnicalPass": true,
+        "visualPending": true,
+        "userPending": true,
+        "fingerprint": true,
+        "compileFingerprint": true,
+        "renderFingerprint": true,
+        "renderSha": true,
+        "distinctFromBaseline": true,
+        "zeroVisualApprovals": true
+      }
+    },
+    {
+      "name": "actionAndCatalogEvidenceIntact",
+      "pass": true,
+      "detail": {
+        "actionReviewRuntimeVerified": true,
+        "actionReviewMeasurements": true,
+        "actionReviewNoApproval": true,
+        "catalogSourceDigest": true,
+        "catalogZeroUnsupported": true,
+        "catalogZeroApproved": true,
+        "explicitApprovalsZero": true
+      }
+    },
+    {
+      "name": "qaFixtureEvidencePresent",
+      "pass": false,
+      "detail": [
+        {
+          "fixture": "A",
+          "status": "PASS",
+          "orientation": "vertical",
+          "audioSync": "PASS",
+          "render": "PASS",
+          "actionTiming": "PASS",
+          "interaction": "PASS",
+          "camera": "PASS",
+          "subtitle": "PASS",
+          "technical": "PASS",
+          "mp4Sha256": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055",
+          "renderTimeline": "PASS"
+        },
+        {
+          "fixture": "B",
+          "status": "FAIL",
+          "orientation": "horizontal",
+          "audioSync": "NOT_RUN",
+          "render": "NOT_RUN",
+          "actionTiming": "NOT_RUN",
+          "interaction": "NOT_RUN",
+          "camera": "NOT_RUN",
+          "subtitle": "NOT_RUN",
+          "technical": "NOT_RUN",
+          "mp4Sha256": null,
+          "renderTimeline": null
+        }
+      ]
+    },
+    {
+      "name": "readOnlyEndpointsHealthy",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "voiceStudioReady",
+      "pass": true,
+      "detail": {
+        "ready": true,
+        "ffmpeg": true
+      }
+    },
+    {
+      "name": "characterBuilderDataAvailable",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "assetLibraryScenesAvailable",
+      "pass": true,
+      "detail": 4
+    },
+    {
+      "name": "directorStudioProjectsAvailable",
+      "pass": true,
+      "detail": 27
+    },
+    {
+      "name": "renderManagerJobsAvailable",
+      "pass": true,
+      "detail": 46
+    },
+    {
+      "name": "offlineUiProbes",
+      "pass": true,
+      "detail": "skipped by --skip-browser"
+    }
+  ],
+  "REGRESSION_STATUS": "FAIL",
+  "VISUAL_REVIEW_STATUS": "PENDING_USER",
+  "USER_ACCEPTANCE_STATUS": "PENDING_USER",
+  "intentionalStaleArtifacts": {
+    "evidence/m5-1-animation-quality/action-review/bin": true,
+    "evidence/m5-1-animation-quality/action-review/reel-work": true,
+    "evidence/m5-1-animation-quality/action-review/render-log.txt": true,
+    "v2/render/director/m5_p877be90ae19/parts": true,
+    "v2/render/jobs": true,
+    "v2/render/jobs/m4*.json": true
+  },
+  "m51Hotfix": {
+    "status": "TECHNICAL_PASS",
+    "fingerprint": "eb55b86afd100f62e367e7570a4abd534a4dca58ce7868686ae01ef2be686dc9",
+    "compileVersion": "m4-compile/4",
+    "renderVersion": "m4-render/3",
+    "output": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+    "checks": {
+      "statusTechnicalPass": true,
+      "visualPending": true,
+      "userPending": true,
+      "fingerprint": true,
+      "compileFingerprint": true,
+      "renderFingerprint": true,
+      "renderSha": true,
+      "distinctFromBaseline": true,
+      "zeroVisualApprovals": true
+    }
+  },
+  "evidence": {
+    "actionCatalogChecks": {
+      "actionReviewRuntimeVerified": true,
+      "actionReviewMeasurements": true,
+      "actionReviewNoApproval": true,
+      "catalogSourceDigest": true,
+      "catalogZeroUnsupported": true,
+      "catalogZeroApproved": true,
+      "explicitApprovalsZero": true
+    },
+    "fixtures": [
+      {
+        "fixture": "A",
+        "status": "PASS",
+        "orientation": "vertical",
+        "audioSync": "PASS",
+        "render": "PASS",
+        "actionTiming": "PASS",
+        "interaction": "PASS",
+        "camera": "PASS",
+        "subtitle": "PASS",
+        "technical": "PASS",
+        "mp4Sha256": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055",
+        "renderTimeline": "PASS"
+      },
+      {
+        "fixture": "B",
+        "status": "FAIL",
+        "orientation": "horizontal",
+        "audioSync": "NOT_RUN",
+        "render": "NOT_RUN",
+        "actionTiming": "NOT_RUN",
+        "interaction": "NOT_RUN",
+        "camera": "NOT_RUN",
+        "subtitle": "NOT_RUN",
+        "technical": "NOT_RUN",
+        "mp4Sha256": null,
+        "renderTimeline": null
+      }
+    ]
+  },
+  "endpoints": {
+    "health": {
+      "status": "ok",
+      "characters": 1,
+      "trash": 0,
+      "upstream": "f7f3512"
+    },
+    "preflight": {
+      "status": "PASS",
+      "failed": [],
+      "checks": [
+        {
+          "name": "project_root",
+          "status": "PASS",
+          "detail": "D:\\AI-Motion-Studio-V2"
+        },
+        {
+          "name": "python",
+          "status": "PASS",
+          "detail": "3.12.10 D:\\AI-Motion-Studio-V2\\.venv\\Scripts\\python.exe"
+        },
+        {
+          "name": "voice_venv",
+          "status": "PASS",
+          "detail": "D:\\AI-Motion-Studio-V2\\modules\\voice\\.venv\\Scripts\\python.exe"
+        },
+        {
+          "name": "voice_dependencies",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "name": "model_minhquang",
+          "status": "PASS",
+          "detail": {
+            "path": "modules\\voice\\models\\piper\\minhquang.onnx",
+            "bytes": 63516050
+          }
+        },
+        {
+          "name": "model_config_minhquang",
+          "status": "PASS",
+          "detail": "modules\\voice\\models\\piper\\minhquang.onnx.json"
+        },
+        {
+          "name": "model_ngochuyen",
+          "status": "PASS",
+          "detail": {
+            "path": "modules\\voice\\models\\piper\\ngochuyen.onnx",
+            "bytes": 63516050
+          }
+        },
+        {
+          "name": "model_config_ngochuyen",
+          "status": "PASS",
+          "detail": "modules\\voice\\models\\piper\\ngochuyen.onnx.json"
+        },
+        {
+          "name": "ffmpeg",
+          "status": "PASS",
+          "detail": "C:\\Users\\hophu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE"
+        },
+        {
+          "name": "ffprobe",
+          "status": "PASS",
+          "detail": "C:\\Users\\hophu\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffprobe.EXE"
+        }
+      ]
+    },
+    "systemStatus": {
+      "status": "ok",
+      "source": "docs/qa/milestone-4-verification.json",
+      "statuses": {
+        "NARRATION_IMPORT_STATUS": "PASS",
+        "NARRATION_PERSISTENCE_STATUS": "PASS",
+        "ABSOLUTE_TIMELINE_STATUS": "PASS",
+        "AI_CONTEXT_EXPORT_STATUS": "PASS",
+        "DIRECTOR_SCHEMA_STATUS": "PASS",
+        "DIRECTOR_VALIDATION_STATUS": "PASS",
+        "DIRECTOR_STUDIO_STATUS": "PASS",
+        "MULTI_SCENE_STATUS": "PASS",
+        "CHARACTER_CONTINUITY_STATUS": "PASS",
+        "AUDIO_SYNC_STATUS": "PASS",
+        "SUBTITLE_SYNC_STATUS": "PASS",
+        "PREVIEW_STATUS": "PASS",
+        "RENDER_STATUS": "PASS",
+        "REGRESSION_STATUS": "PARTIAL",
+        "SECURITY_STATUS": "PASS",
+        "OFFLINE_STATUS": "PASS",
+        "VISUAL_REVIEW_STATUS": "PARTIAL",
+        "USER_ACCEPTANCE_STATUS": "PARTIAL",
+        "CHECK_SCENE_STATUS": "PARTIAL",
+        "HOST_NETWORK_ISOLATION_STATUS": "PARTIAL"
+      },
+      "overallStatus": "PARTIAL"
+    },
+    "projects": {
+      "projects": [
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p035ab801dd8",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:24:09+00:00",
+          "updatedAt": "2026-11-28T15:24:14+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "1fa22999ba03",
+            "duration": 21.72,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-render",
+                "reason": "render report does not prove current MP4 bytes"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2185326,
+            "files": 12,
+            "script": 1091,
+            "voice": 1834659,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p092d737a4c0",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:14:58+00:00",
+          "updatedAt": "2026-11-28T15:15:04+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "bytes": 389,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục. Hai nhân vật đứng gần nhau phía trước bối cảnh. Họ trao nhau chiếc cốc rồi cùng ",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "0465c7314756",
+            "duration": 21.15,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-render",
+                "reason": "render report does not prove current MP4 bytes"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2137085,
+            "files": 12,
+            "script": 1073,
+            "voice": 1786455,
+            "context": 349092,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p1e2a22e7e8c",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T14:10:12+00:00",
+          "updatedAt": "2026-11-28T14:10:18+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "62722712203d",
+            "duration": 21.54,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-compile",
+                "reason": "compiled scenes no longer match the Director Plan"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2170293,
+            "files": 12,
+            "script": 1091,
+            "voice": 1819626,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p32552f7cc58",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T14:43:47+00:00",
+          "updatedAt": "2026-11-28T14:43:53+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "bytes": 389,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục. Hai nhân vật đứng gần nhau phía trước bối cảnh. Họ trao nhau chiếc cốc rồi cùng ",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "d9fd81eeacd9",
+            "duration": 21.17,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-compile",
+                "reason": "compiled scenes no longer match the Director Plan"
+              }
+            }
+          },
+          "status": "AI Context Ready",
+          "statusDetail": {
+            "status": "AI Context Ready",
+            "label": "AI Context Ready",
+            "labels": [
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2139142,
+            "files": 12,
+            "script": 1073,
+            "voice": 1788512,
+            "context": 349092,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p3aa17432af5",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T13:47:19+00:00",
+          "updatedAt": "2026-11-28T13:47:24+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "0b924b44f865",
+            "duration": 21.55,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-compile",
+                "reason": "compiled scenes no longer match the Director Plan"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2171860,
+            "files": 12,
+            "script": 1091,
+            "voice": 1821197,
+            "context": 349110,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p3f944574fee",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T13:53:35+00:00",
+          "updatedAt": "2026-11-28T13:53:41+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "a5a063dcbb84",
+            "duration": 21.64,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-compile",
+                "reason": "compiled scenes no longer match the Director Plan"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2178617,
+            "files": 12,
+            "script": 1091,
+            "voice": 1827950,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p420580935c5",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T13:26:56+00:00",
+          "updatedAt": "2026-11-28T13:27:00+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "78cc9477b772",
+            "duration": 21.57,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": true,
+              "output": "v2/output/m5_p420580935c5-director-v2-c03e66d00ca2.mp4",
+              "exists": true,
+              "verify": {
+                "sha256": "160a1f931217fc88f91ce97ed06ece497556d32c37eb4084e99d6a0a51e7112c",
+                "bytes": 2191641,
+                "renderedAt": "2026-11-28T13:31:26+00:00",
+                "status": "current",
+                "reason": null
+              }
+            }
+          },
+          "status": "Render Completed",
+          "statusDetail": {
+            "status": "Render Completed",
+            "label": "Render Completed",
+            "labels": [
+              "Render Completed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": true,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": true,
+              "directorRenderOutput": "v2/output/m5_p420580935c5-director-v2-c03e66d00ca2.mp4"
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": true,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": true,
+            "directorRenderOutput": "v2/output/m5_p420580935c5-director-v2-c03e66d00ca2.mp4"
+          },
+          "bytes": {
+            "total": 2172438,
+            "files": 12,
+            "script": 1091,
+            "voice": 1821771,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p470ff23d9be",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T14:45:00+00:00",
+          "updatedAt": "2026-11-28T14:45:06+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "bytes": 389,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục. Hai nhân vật đứng gần nhau phía trước bối cảnh. Họ trao nhau chiếc cốc rồi cùng ",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "63292979e07c",
+            "duration": 21.07,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-render",
+                "reason": "render report does not prove current MP4 bytes"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2130376,
+            "files": 12,
+            "script": 1073,
+            "voice": 1779746,
+            "context": 349092,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p4958d1de150",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T14:35:54+00:00",
+          "updatedAt": "2026-11-28T14:35:54+00:00",
+          "version": 1,
+          "scriptVersion": "v0001",
+          "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "bytes": 389,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục. Hai nhân vật đứng gần nhau phía trước bối cảnh. Họ trao nhau chiếc cốc rồi cùng ",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": false,
+            "status": "empty",
+            "scriptSha256": null,
+            "scriptVersion": null,
+            "sourceTaskId": null,
+            "duration": null,
+            "segments": 0,
+            "hasWav": false,
+            "hasMp3": false,
+            "hasSrt": false,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "missing",
+                "reason": "project not found"
+              }
+            }
+          },
+          "status": "Script Ready",
+          "statusDetail": {
+            "status": "Script Ready",
+            "label": "Script Ready",
+            "labels": [
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": false,
+              "hasWav": false,
+              "hasMp3": false,
+              "hasSrt": false,
+              "narrationReady": false,
+              "hasContext": false,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": false,
+            "hasWav": false,
+            "hasMp3": false,
+            "hasSrt": false,
+            "narrationReady": false,
+            "hasContext": false,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 1715,
+            "files": 5,
+            "script": 1073,
+            "voice": 177,
+            "context": 0,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p638b7ff7e72",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T14:15:57+00:00",
+          "updatedAt": "2026-11-28T14:16:03+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "48fc09f56653",
+            "duration": 21.68,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-compile",
+                "reason": "compiled scenes no longer match the Director Plan"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2182769,
+            "files": 12,
+            "script": 1091,
+            "voice": 1832108,
+            "context": 349108,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p756aaf753ea",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T14:28:42+00:00",
+          "updatedAt": "2026-11-28T14:28:48+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "032d35e76625",
+            "duration": 21.54,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": true,
+              "output": "v2/output/m5_p756aaf753ea-director-v2-7c1c77ee5520.mp4",
+              "exists": true,
+              "verify": {
+                "sha256": "2d9c338bcee5392072f8c5a972d63c663eef140218700de44a1a4789e0612e06",
+                "bytes": 2245453,
+                "renderedAt": "2026-11-28T14:35:48+00:00",
+                "status": "current",
+                "reason": null
+              }
+            }
+          },
+          "status": "Render Completed",
+          "statusDetail": {
+            "status": "Render Completed",
+            "label": "Render Completed",
+            "labels": [
+              "Render Completed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": true,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": true,
+              "directorRenderOutput": "v2/output/m5_p756aaf753ea-director-v2-7c1c77ee5520.mp4"
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": true,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": true,
+            "directorRenderOutput": "v2/output/m5_p756aaf753ea-director-v2-7c1c77ee5520.mp4"
+          },
+          "bytes": {
+            "total": 2170379,
+            "files": 12,
+            "script": 1091,
+            "voice": 1819712,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p868438c91da",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T13:41:48+00:00",
+          "updatedAt": "2026-11-28T13:41:54+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "c5dd383a3828",
+            "duration": 21.42,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-render",
+                "reason": "render report does not prove current MP4 bytes"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2159503,
+            "files": 12,
+            "script": 1091,
+            "voice": 1808840,
+            "context": 349110,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p877be90ae19",
+          "name": "Cuộc gọi về cho mẹ",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-27T06:52:55+00:00",
+          "updatedAt": "2026-11-27T06:54:19+00:00",
+          "version": 4,
+          "scriptVersion": "v0001",
+          "scriptSha256": "20174eef865fa0f5938df32d8a7a93b4e64578ef95a605eb3f4634666823bde7",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "20174eef865fa0f5938df32d8a7a93b4e64578ef95a605eb3f4634666823bde7",
+            "bytes": 831,
+            "preview": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó. Mỗi sáng, mẹ gọi ta thức dậy. Mỗi chiều, mẹ đứng trước cửa chờ ta trở về. Rồi một ngày, ta lớn lên, rời",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "20174eef865fa0f5938df32d8a7a93b4e64578ef95a605eb3f4634666823bde7",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "206883da9a6a",
+            "duration": 45.98,
+            "segments": 10,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-compile",
+                "reason": "compiled scenes no longer match the Director Plan"
+              }
+            }
+          },
+          "status": "AI Context Ready",
+          "statusDetail": {
+            "status": "AI Context Ready",
+            "label": "AI Context Ready",
+            "labels": [
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 4128815,
+            "files": 12,
+            "script": 1957,
+            "voice": 3878784,
+            "context": 247632,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p898f228f898",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:23:18+00:00",
+          "updatedAt": "2026-11-28T15:23:18+00:00",
+          "version": 2,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": false,
+            "status": "empty",
+            "scriptSha256": null,
+            "scriptVersion": null,
+            "sourceTaskId": null,
+            "duration": null,
+            "segments": 0,
+            "hasWav": false,
+            "hasMp3": false,
+            "hasSrt": false,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "missing",
+                "reason": "project not found"
+              }
+            }
+          },
+          "status": "Script Ready",
+          "statusDetail": {
+            "status": "Script Ready",
+            "label": "Script Ready",
+            "labels": [
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": false,
+              "hasWav": false,
+              "hasMp3": false,
+              "hasSrt": false,
+              "narrationReady": false,
+              "hasContext": false,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": false,
+            "hasWav": false,
+            "hasMp3": false,
+            "hasSrt": false,
+            "narrationReady": false,
+            "hasContext": false,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 1730,
+            "files": 5,
+            "script": 1091,
+            "voice": 177,
+            "context": 0,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p8d00a28f901",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:19:07+00:00",
+          "updatedAt": "2026-11-28T15:19:11+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "b2b454bcaf07",
+            "duration": 21.43,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": true,
+              "output": "v2/output/m5_p8d00a28f901-director-v2-b2a6f7983463.mp4",
+              "exists": true,
+              "verify": {
+                "sha256": "3a07c738189c621f8f88f1eacab3e985af281ff3b9a961bfc0ecd02cd5709d2d",
+                "bytes": 2225906,
+                "renderedAt": "2026-11-28T15:22:33+00:00",
+                "status": "current",
+                "reason": null
+              }
+            }
+          },
+          "status": "Render Completed",
+          "statusDetail": {
+            "status": "Render Completed",
+            "label": "Render Completed",
+            "labels": [
+              "Render Completed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": true,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": true,
+              "directorRenderOutput": "v2/output/m5_p8d00a28f901-director-v2-b2a6f7983463.mp4"
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": true,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": true,
+            "directorRenderOutput": "v2/output/m5_p8d00a28f901-director-v2-b2a6f7983463.mp4"
+          },
+          "bytes": {
+            "total": 2161078,
+            "files": 12,
+            "script": 1091,
+            "voice": 1810415,
+            "context": 349110,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "p96a990dc9ba",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:00:54+00:00",
+          "updatedAt": "2026-11-28T15:00:58+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "bytes": 389,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục. Hai nhân vật đứng gần nhau phía trước bối cảnh. Họ trao nhau chiếc cốc rồi cùng ",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "b03c2a78e7ba",
+            "duration": 21.12,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": true,
+              "output": "v2/output/m5_p96a990dc9ba-director-v2-28b9c8acbdd6.mp4",
+              "exists": true,
+              "verify": {
+                "sha256": "196623a69587d8a98a8e9c8f31bda69a0a15e740eac3a3ed6ae3978547af308e",
+                "bytes": 1941986,
+                "renderedAt": "2026-11-28T15:07:35+00:00",
+                "status": "current",
+                "reason": null
+              }
+            }
+          },
+          "status": "Render Completed",
+          "statusDetail": {
+            "status": "Render Completed",
+            "label": "Render Completed",
+            "labels": [
+              "Render Completed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": true,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": true,
+              "directorRenderOutput": "v2/output/m5_p96a990dc9ba-director-v2-28b9c8acbdd6.mp4"
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": true,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": true,
+            "directorRenderOutput": "v2/output/m5_p96a990dc9ba-director-v2-28b9c8acbdd6.mp4"
+          },
+          "bytes": {
+            "total": 2135024,
+            "files": 12,
+            "script": 1073,
+            "voice": 1784394,
+            "context": 349092,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "pac22cd3a579",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T13:35:31+00:00",
+          "updatedAt": "2026-11-28T13:35:37+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "ed246bd350da",
+            "duration": 21.58,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-compile",
+                "reason": "compiled scenes no longer match the Director Plan"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2173971,
+            "files": 12,
+            "script": 1091,
+            "voice": 1823304,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "pbfd1423419c",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:33:13+00:00",
+          "updatedAt": "2026-11-28T15:33:18+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "bytes": 389,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục. Hai nhân vật đứng gần nhau phía trước bối cảnh. Họ trao nhau chiếc cốc rồi cùng ",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "5a9276e98e81",
+            "duration": 21.23,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-render",
+                "reason": "render report does not prove current MP4 bytes"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2143792,
+            "files": 12,
+            "script": 1073,
+            "voice": 1793162,
+            "context": 349092,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "pcd8398a49e5",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:23:21+00:00",
+          "updatedAt": "2026-11-28T15:23:21+00:00",
+          "version": 2,
+          "scriptVersion": "v0001",
+          "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "bytes": 389,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục. Hai nhân vật đứng gần nhau phía trước bối cảnh. Họ trao nhau chiếc cốc rồi cùng ",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": false,
+            "status": "empty",
+            "scriptSha256": null,
+            "scriptVersion": null,
+            "sourceTaskId": null,
+            "duration": null,
+            "segments": 0,
+            "hasWav": false,
+            "hasMp3": false,
+            "hasSrt": false,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "missing",
+                "reason": "project not found"
+              }
+            }
+          },
+          "status": "Script Ready",
+          "statusDetail": {
+            "status": "Script Ready",
+            "label": "Script Ready",
+            "labels": [
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": false,
+              "hasWav": false,
+              "hasMp3": false,
+              "hasSrt": false,
+              "narrationReady": false,
+              "hasContext": false,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": false,
+            "hasWav": false,
+            "hasMp3": false,
+            "hasSrt": false,
+            "narrationReady": false,
+            "hasContext": false,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 1715,
+            "files": 5,
+            "script": 1073,
+            "voice": 177,
+            "context": 0,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "pd28702ad7b4",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:28:07+00:00",
+          "updatedAt": "2026-11-28T15:28:13+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "3a74909b2513",
+            "duration": 21.53,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": true,
+              "output": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4",
+              "exists": true,
+              "verify": {
+                "sha256": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055",
+                "bytes": 2241637,
+                "renderedAt": "2026-11-28T15:33:07+00:00",
+                "status": "current",
+                "reason": null
+              }
+            }
+          },
+          "status": "Render Completed",
+          "statusDetail": {
+            "status": "Render Completed",
+            "label": "Render Completed",
+            "labels": [
+              "Render Completed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": true,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": true,
+              "directorRenderOutput": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4"
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": true,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": true,
+            "directorRenderOutput": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4"
+          },
+          "bytes": {
+            "total": 2169895,
+            "files": 12,
+            "script": 1091,
+            "voice": 1819228,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "pd377dc38561",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T13:26:24+00:00",
+          "updatedAt": "2026-11-28T13:26:33+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "f530ce268529",
+            "duration": 21.69,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "missing",
+                "reason": "no Director Plan"
+              }
+            }
+          },
+          "status": "AI Context Ready",
+          "statusDetail": {
+            "status": "AI Context Ready",
+            "label": "AI Context Ready",
+            "labels": [
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2183267,
+            "files": 12,
+            "script": 1091,
+            "voice": 1832600,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "pe443b86a8b0",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T14:36:39+00:00",
+          "updatedAt": "2026-11-28T14:36:45+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "865337f3530c",
+            "duration": 21.86,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": true,
+              "output": "v2/output/m5_pe443b86a8b0-director-v2-6d9a5ac36f72.mp4",
+              "exists": true,
+              "verify": {
+                "sha256": "90fba2d96048b7ae69f1b9fcf1eb724e3fdb7c8bb6208f9d5f4029ef1454feaa",
+                "bytes": 2282979,
+                "renderedAt": "2026-11-28T14:43:40+00:00",
+                "status": "current",
+                "reason": null
+              }
+            }
+          },
+          "status": "Render Completed",
+          "statusDetail": {
+            "status": "Render Completed",
+            "label": "Render Completed",
+            "labels": [
+              "Render Completed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": true,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": true,
+              "directorRenderOutput": "v2/output/m5_pe443b86a8b0-director-v2-6d9a5ac36f72.mp4"
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": true,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": true,
+            "directorRenderOutput": "v2/output/m5_pe443b86a8b0-director-v2-6d9a5ac36f72.mp4"
+          },
+          "bytes": {
+            "total": 2196768,
+            "files": 12,
+            "script": 1091,
+            "voice": 1846101,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "peae2295e392",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:08:03+00:00",
+          "updatedAt": "2026-11-28T15:08:09+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "8d335324cdc4",
+            "duration": 21.51,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": true,
+              "output": "v2/output/m5_peae2295e392-director-v2-8695d68db0c5.mp4",
+              "exists": true,
+              "verify": {
+                "sha256": "3f2fd0c9506779de063b1e124d611b7ecafd078d047d4f480092c96f51fde752",
+                "bytes": 2226710,
+                "renderedAt": "2026-11-28T15:14:51+00:00",
+                "status": "current",
+                "reason": null
+              }
+            }
+          },
+          "status": "Render Completed",
+          "statusDetail": {
+            "status": "Render Completed",
+            "label": "Render Completed",
+            "labels": [
+              "Render Completed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": true,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": true,
+              "directorRenderOutput": "v2/output/m5_peae2295e392-director-v2-8695d68db0c5.mp4"
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": true,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": true,
+            "directorRenderOutput": "v2/output/m5_peae2295e392-director-v2-8695d68db0c5.mp4"
+          },
+          "bytes": {
+            "total": 2167792,
+            "files": 12,
+            "script": 1091,
+            "voice": 1817125,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "pf03c2272471",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T14:04:47+00:00",
+          "updatedAt": "2026-11-28T14:04:53+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "f761b59b5643",
+            "duration": 21.44,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-compile",
+                "reason": "compiled scenes no longer match the Director Plan"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2161608,
+            "files": 12,
+            "script": 1091,
+            "voice": 1810943,
+            "context": 349112,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "pf04869e8120",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T14:54:58+00:00",
+          "updatedAt": "2026-11-28T14:55:04+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "bytes": 389,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục. Hai nhân vật đứng gần nhau phía trước bối cảnh. Họ trao nhau chiếc cốc rồi cùng ",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "ea8007e5d350",
+            "duration": 21.04,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-render",
+                "reason": "render report does not prove current MP4 bytes"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2128273,
+            "files": 12,
+            "script": 1073,
+            "voice": 1777643,
+            "context": 349092,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "pf4edc81443b",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T14:50:09+00:00",
+          "updatedAt": "2026-11-28T14:50:15+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "bytes": 389,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu B, dùng khung hình ngang để kiểm tra bố cục. Hai nhân vật đứng gần nhau phía trước bối cảnh. Họ trao nhau chiếc cốc rồi cùng ",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "5d738fff34935ba598453da0aa109b5d32392a6430318ff88426d576134f6aae",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "72404e4e3b94",
+            "duration": 21.12,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-render",
+                "reason": "render report does not prove current MP4 bytes"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2134972,
+            "files": 12,
+            "script": 1073,
+            "voice": 1784346,
+            "context": 349088,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "pf6e616dbbdd",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T13:59:55+00:00",
+          "updatedAt": "2026-11-28T14:00:01+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "4136d54f195b",
+            "duration": 21.57,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "stale-compile",
+                "reason": "compiled scenes no longer match the Director Plan"
+              }
+            }
+          },
+          "status": "Render Failed",
+          "statusDetail": {
+            "status": "Render Failed",
+            "label": "Render Failed",
+            "labels": [
+              "Render Failed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": true,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "render failed"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": true,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2172438,
+            "files": 12,
+            "script": 1091,
+            "voice": 1821771,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        {
+          "schemaVersion": "m5-project/1",
+          "id": "pfff52b12982",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T14:21:55+00:00",
+          "updatedAt": "2026-11-28T14:22:01+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "b1d10e18b4ca",
+            "duration": 21.57,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": true,
+              "output": "v2/output/m5_pfff52b12982-director-v2-e2eea4d99fb2.mp4",
+              "exists": true,
+              "verify": {
+                "sha256": "611ecc4d0187104682b8ede434630346e314bc47dff9c075ec52fc91dde6326f",
+                "bytes": 2267855,
+                "renderedAt": "2026-11-28T14:28:28+00:00",
+                "status": "current",
+                "reason": null
+              }
+            }
+          },
+          "status": "Render Completed",
+          "statusDetail": {
+            "status": "Render Completed",
+            "label": "Render Completed",
+            "labels": [
+              "Render Completed",
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": true,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": true,
+              "directorRenderOutput": "v2/output/m5_pfff52b12982-director-v2-e2eea4d99fb2.mp4"
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": true,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": true,
+            "directorRenderOutput": "v2/output/m5_pfff52b12982-director-v2-e2eea4d99fb2.mp4"
+          },
+          "bytes": {
+            "total": 2172386,
+            "files": 12,
+            "script": 1091,
+            "voice": 1821723,
+            "context": 349110,
+            "production": 0
+          }
+        }
+      ],
+      "root": "D:\\AI-Motion-Studio-V2\\v2\\projects"
+    },
+    "pilotNarration": {
+      "schemaVersion": "m5-narration/1",
+      "narration": {
+        "source": "V2 Voice Studio · Milestone 5.1 real pilot",
+        "taskId": "206883da9a6a",
+        "voiceId": "minhquang",
+        "style": "cham_rai",
+        "duration": 45.98,
+        "originalText": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó. Mỗi sáng, mẹ gọi ta thức dậy. Mỗi chiều, mẹ đứng trước cửa chờ ta trở về. Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình. Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận. Nhưng mẹ chưa bao giờ trách. Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức. Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta. Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi. Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức.",
+        "segments": [
+          {
+            "id": "seg_0",
+            "index": 0,
+            "text": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó.",
+            "start": 0.0,
+            "end": 3.735,
+            "voiceId": "minhquang",
+            "emotion": "cham_rai"
+          },
+          {
+            "id": "seg_1",
+            "index": 1,
+            "text": " Mỗi sáng, mẹ gọi ta thức dậy.",
+            "start": 4.415,
+            "end": 6.954,
+            "voiceId": "minhquang",
+            "emotion": "cham_rai"
+          },
+          {
+            "id": "seg_2",
+            "index": 2,
+            "text": " Mỗi chiều, mẹ đứng trước cửa chờ ta trở về.",
+            "start": 7.634,
+            "end": 10.742,
+            "voiceId": "minhquang",
+            "emotion": "cham_rai"
+          },
+          {
+            "id": "seg_3",
+            "index": 3,
+            "text": " Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình.",
+            "start": 11.422,
+            "end": 16.367,
+            "voiceId": "minhquang",
+            "emotion": "cham_rai"
+          },
+          {
+            "id": "seg_4",
+            "index": 4,
+            "text": " Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận.",
+            "start": 17.047,
+            "end": 20.921,
+            "voiceId": "minhquang",
+            "emotion": "cham_rai"
+          },
+          {
+            "id": "seg_5",
+            "index": 5,
+            "text": " Nhưng mẹ chưa bao giờ trách.",
+            "start": 21.601,
+            "end": 23.441,
+            "voiceId": "minhquang",
+            "emotion": "suy_ngam"
+          },
+          {
+            "id": "seg_6",
+            "index": 6,
+            "text": " Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức.",
+            "start": 24.021,
+            "end": 28.803,
+            "voiceId": "minhquang",
+            "emotion": "cham_rai"
+          },
+          {
+            "id": "seg_7",
+            "index": 7,
+            "text": " Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta.",
+            "start": 29.483,
+            "end": 36.784,
+            "voiceId": "minhquang",
+            "emotion": "suy_ngam"
+          },
+          {
+            "id": "seg_8",
+            "index": 8,
+            "text": " Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi.",
+            "start": 37.364,
+            "end": 41.377,
+            "voiceId": "minhquang",
+            "emotion": "cham_rai"
+          },
+          {
+            "id": "seg_9",
+            "index": 9,
+            "text": " Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức.",
+            "start": 42.057,
+            "end": 45.301,
+            "voiceId": "minhquang",
+            "emotion": "cham_rai"
+          }
+        ],
+        "subtitleCues": [
+          {
+            "index": 1,
+            "start": 0.0,
+            "end": 3.735,
+            "text": "Ngày còn nhỏ, chúng ta thường nghĩ rằng mẹ sẽ luôn ở đó."
+          },
+          {
+            "index": 2,
+            "start": 4.415,
+            "end": 6.954,
+            "text": " Mỗi sáng, mẹ gọi ta thức dậy."
+          },
+          {
+            "index": 3,
+            "start": 7.634,
+            "end": 10.742,
+            "text": " Mỗi chiều, mẹ đứng trước cửa chờ ta trở về."
+          },
+          {
+            "index": 4,
+            "start": 11.422,
+            "end": 16.367,
+            "text": " Rồi một ngày, ta lớn lên, rời xa quê nhà và mải mê với công việc của mình."
+          },
+          {
+            "index": 5,
+            "start": 17.047,
+            "end": 20.921,
+            "text": " Có những cuộc gọi của mẹ, ta vội vàng nói rằng mình đang bận."
+          },
+          {
+            "index": 6,
+            "start": 21.601,
+            "end": 23.441,
+            "text": " Nhưng mẹ chưa bao giờ trách."
+          },
+          {
+            "index": 7,
+            "start": 24.021,
+            "end": 28.803,
+            "text": " Mẹ chỉ nhẹ nhàng nhắc rằng, nhớ ăn uống đầy đủ, đừng làm việc quá sức."
+          },
+          {
+            "index": 8,
+            "start": 29.483,
+            "end": 36.784,
+            "text": " Đến khi trải qua những ngày mệt mỏi nhất, ta mới hiểu rằng, người thực sự mong ta bình an đôi khi chẳng cần bất cứ điều gì từ ta."
+          },
+          {
+            "index": 9,
+            "start": 37.364,
+            "end": 41.377,
+            "text": " Nếu hôm nay bạn vẫn còn có thể gọi về cho mẹ, hãy gọi đi."
+          },
+          {
+            "index": 10,
+            "start": 42.057,
+            "end": 45.301,
+            "text": " Đừng để sự quan tâm trở thành điều chỉ còn trong ký ức."
+          }
+        ],
+        "timingPolicy": {
+          "authoritativeFields": [
+            "chunks[*].actual_start",
+            "chunks[*].actual_end"
+          ],
+          "estimatedFieldsUsed": false
+        },
+        "audio": {
+          "duration": 45.98,
+          "format": "mp3",
+          "codec": "mp3",
+          "size": 1842198,
+          "sha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5"
+        }
+      },
+      "attachedAt": "2026-11-27T06:54:19+00:00",
+      "scriptSha256": "20174eef865fa0f5938df32d8a7a93b4e64578ef95a605eb3f4634666823bde7",
+      "scriptVersion": "v0001",
+      "sourceTaskId": "206883da9a6a",
+      "status": "ready"
+    },
+    "pilotOutputs": {
+      "projectId": "p877be90ae19",
+      "outputs": [
+        {
+          "path": "v2/output/m5_p877be90ae19-director.mp4",
+          "bytes": 6456446,
+          "url": "/v2/output/m5_p877be90ae19-director.mp4",
+          "source": "Baseline (stale)",
+          "label": "Stale baseline MP4 · không phải plan hiện tại",
+          "renderStatus": "stale-baseline"
+        },
+        {
+          "path": "v2/data/director/projects/m5_p877be90ae19/render.json",
+          "bytes": 4183,
+          "url": "/v2/data/director/projects/m5_p877be90ae19/render.json",
+          "source": "Director Report",
+          "label": "render.json"
+        }
+      ]
+    },
+    "characters": {
+      "characters": [
+        {
+          "name": "Gia đình V2 · Nam trưởng thành",
+          "group": "Gia đình",
+          "base": "default",
+          "definition": {
+            "outfit": "shirt",
+            "hair": "sidePart",
+            "colors": {
+              "skin": "#f2cdb0",
+              "hair": "#33261e",
+              "top": "#f6f7f9",
+              "topShadow": "#c9d0d9",
+              "trousers": "#2b3f63",
+              "shoes": "#22262e",
+              "accent": "#2b3f63",
+              "lips": "#a8695d",
+              "iris": "#2e1f14",
+              "brows": "#33261e",
+              "skinShadow": "#888888",
+              "hairHighlight": "#888888"
+            },
+            "restPose": {
+              "smile": 0.6,
+              "mouthOpen": 0.1
+            },
+            "faceExtras": []
+          },
+          "config": {
+            "proportions": {
+              "headSize": 1.37,
+              "neckDrop": 9,
+              "torsoScale": 0.94,
+              "legScale": 0.68
+            },
+            "arms": {
+              "upperArmLength": 1.09,
+              "forearmLength": 0.7,
+              "armThickness": 0.68,
+              "handSize": 0.95,
+              "restUpperArm": 19,
+              "restForearm": -97
+            },
+            "legs": {
+              "thighLength": 1.4,
+              "shinLength": 1.25,
+              "legThickness": 1,
+              "legGap": 14,
+              "footSize": 1
+            }
+          },
+          "id": "u_character_15f55ff6",
+          "reviewStatus": "draft",
+          "source": "V2 Character Builder",
+          "license": "MIT (upstream-derived)",
+          "thumbnail": "/v2/data/characters/thumbs/u_character_15f55ff6.png",
+          "createdAt": "2026-11-26T12:47:46+00:00",
+          "updatedAt": "2026-11-26T12:47:46+00:00",
+          "version": 1,
+          "trashed": false,
+          "liveConfig": {
+            "proportions": {
+              "headSize": 1.37,
+              "neckDrop": 9,
+              "torsoScale": 0.94,
+              "legScale": 0.68
+            },
+            "arms": {
+              "upperArmLength": 1.09,
+              "forearmLength": 0.7,
+              "armThickness": 0.68,
+              "handSize": 0.95,
+              "restUpperArm": 19,
+              "restForearm": -97
+            },
+            "legs": {
+              "thighLength": 1.4,
+              "shinLength": 1.25,
+              "legThickness": 1,
+              "legGap": 14,
+              "footSize": 1
+            }
+          }
+        }
+      ]
+    },
+    "scenes": {
+      "scenes": [
+        {
+          "id": "m3-1-family-story",
+          "name": "Chuyện gia đình · con về nhà (M3.1)",
+          "version": 1,
+          "updatedAt": "2026-11-26T00:00:00Z",
+          "sceneFile": "v2/scenes/m3-1-family-story.json",
+          "built": true,
+          "duration": 29.8,
+          "rendered": true
+        },
+        {
+          "id": "m3-1-vertical-story",
+          "name": "Sân nhà · phiên bản dọc (M3.1)",
+          "version": 1,
+          "updatedAt": "2026-11-26T00:00:00Z",
+          "sceneFile": "v2/scenes/m3-1-vertical-story.json",
+          "built": true,
+          "duration": 14.4,
+          "rendered": true
+        },
+        {
+          "id": "m3-family-story",
+          "name": "Chuyện gia đình · con về nhà",
+          "version": 2,
+          "updatedAt": "2026-11-26T14:02:44+00:00",
+          "sceneFile": "v2/scenes/m3-family-story.json",
+          "built": true,
+          "duration": 27.6,
+          "rendered": true
+        },
+        {
+          "id": "m3-vertical-story",
+          "name": "Sân nhà · phiên bản dọc",
+          "version": 1,
+          "updatedAt": "2026-11-26T00:00:00Z",
+          "sceneFile": "v2/scenes/m3-vertical-story.json",
+          "built": true,
+          "duration": 14.4,
+          "rendered": true
+        }
+      ]
+    },
+    "directorProjects": {
+      "projects": [
+        {
+          "id": "m4-story",
+          "name": "M4 Director Story",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "narrationDuration": 41.312653,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": true,
+          "updatedAt": "2026-11-27T04:30:32+00:00"
+        },
+        {
+          "id": "m5_2_timing_probe",
+          "name": "M5.2 INTERNAL TIMING PROBE — derived from saved M5.1 plan; not a user plan",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 45.98,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T13:08:55+00:00"
+        },
+        {
+          "id": "m5_p035ab801dd8",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.72,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T15:24:14+00:00"
+        },
+        {
+          "id": "m5_p092d737a4c0",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "narrationDuration": 21.15,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T15:15:04+00:00"
+        },
+        {
+          "id": "m5_p1e2a22e7e8c",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.54,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T14:10:18+00:00"
+        },
+        {
+          "id": "m5_p32552f7cc58",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "narrationDuration": 21.17,
+          "contextReady": true,
+          "validation": false,
+          "compiled": false,
+          "rendered": false,
+          "updatedAt": "2026-11-28T14:43:53+00:00"
+        },
+        {
+          "id": "m5_p3aa17432af5",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.55,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T13:47:24+00:00"
+        },
+        {
+          "id": "m5_p3f944574fee",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.64,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T13:53:41+00:00"
+        },
+        {
+          "id": "m5_p420580935c5",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.57,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": true,
+          "updatedAt": "2026-11-28T13:27:00+00:00"
+        },
+        {
+          "id": "m5_p470ff23d9be",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "narrationDuration": 21.07,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T14:45:06+00:00"
+        },
+        {
+          "id": "m5_p638b7ff7e72",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.68,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T14:16:03+00:00"
+        },
+        {
+          "id": "m5_p756aaf753ea",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.54,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": true,
+          "updatedAt": "2026-11-28T14:28:48+00:00"
+        },
+        {
+          "id": "m5_p868438c91da",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.42,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T13:41:54+00:00"
+        },
+        {
+          "id": "m5_p877be90ae19",
+          "name": "Cuộc gọi về cho mẹ",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 45.98,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": true,
+          "updatedAt": "2026-11-27T06:54:19+00:00"
+        },
+        {
+          "id": "m5_p8d00a28f901",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.43,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": true,
+          "updatedAt": "2026-11-28T15:19:12+00:00"
+        },
+        {
+          "id": "m5_p96a990dc9ba",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "narrationDuration": 21.12,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": true,
+          "updatedAt": "2026-11-28T15:00:58+00:00"
+        },
+        {
+          "id": "m5_pac22cd3a579",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.58,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T13:35:37+00:00"
+        },
+        {
+          "id": "m5_pbfd1423419c",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "narrationDuration": 21.23,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T15:33:18+00:00"
+        },
+        {
+          "id": "m5_pd28702ad7b4",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.53,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": true,
+          "updatedAt": "2026-11-28T15:28:13+00:00"
+        },
+        {
+          "id": "m5_pd377dc38561",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.69,
+          "contextReady": true,
+          "validation": null,
+          "compiled": false,
+          "rendered": false,
+          "updatedAt": "2026-11-28T13:26:33+00:00"
+        },
+        {
+          "id": "m5_pe443b86a8b0",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.86,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": true,
+          "updatedAt": "2026-11-28T14:36:45+00:00"
+        },
+        {
+          "id": "m5_peae2295e392",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.51,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": true,
+          "updatedAt": "2026-11-28T15:08:10+00:00"
+        },
+        {
+          "id": "m5_pf03c2272471",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.44,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T14:04:53+00:00"
+        },
+        {
+          "id": "m5_pf04869e8120",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "narrationDuration": 21.04,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T14:55:04+00:00"
+        },
+        {
+          "id": "m5_pf4edc81443b",
+          "name": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+          "orientation": "landscape",
+          "resolution": {
+            "width": 1920,
+            "height": 1080
+          },
+          "fps": 30,
+          "narrationDuration": 21.12,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T14:50:15+00:00"
+        },
+        {
+          "id": "m5_pf6e616dbbdd",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.57,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": false,
+          "updatedAt": "2026-11-28T14:00:01+00:00"
+        },
+        {
+          "id": "m5_pfff52b12982",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "narrationDuration": 21.57,
+          "contextReady": true,
+          "validation": true,
+          "compiled": true,
+          "rendered": true,
+          "updatedAt": "2026-11-28T14:22:01+00:00"
+        }
+      ]
+    },
+    "directorSources": {
+      "sources": [
+        {
+          "id": "157264a9fb76",
+          "duration": 54.225283,
+          "segments": 13,
+          "text": "Có bao giờ bạn tự hỏi, vì sao có người nghèo khó nhưng sống bình an, còn có người giàu sang lại đánh mất tất cả?\n\nNgày xưa, có hai anh em nghèo khổ, ngày ngày xin ăn và ngủ nhờ tro",
+          "lastEnd": 54.106,
+          "sha256": "72402a894f4246621d02207f69f1b0f4177a263c0489835c143c64d3d0069108"
+        },
+        {
+          "id": "1d12a5b78d16",
+          "duration": 193.83195,
+          "segments": 43,
+          "text": "Có những ngày, chúng ta thức dậy và thấy lòng mình nặng như một cơn mưa chưa kịp rơi. Ngoài cửa sổ, thành phố vẫn chuyển động. Mọi thứ dường như bình thường, chỉ có ta biết rằng bê",
+          "lastEnd": 195.932,
+          "sha256": "abf48e19a47e2614c55870874c8f327876e1f6ec370129aa3d1997cf30b2a5b5"
+        },
+        {
+          "id": "24f251c2f5d0",
+          "duration": 92.704104,
+          "segments": 20,
+          "text": "Bạn có tin không? Có một ngày trong quá khứ, bạn đã từng rất hạnh phúc, nhưng chính bạn lúc ấy lại chẳng hề nhận ra.\n\nVà điều đáng buồn là, dù sau này có bao nhiêu tiền, bạn cũng c",
+          "lastEnd": 92.585,
+          "sha256": "9c842a59182469ea605cd37a7eb8c34b97096ba267799838f3ac322448154129"
+        },
+        {
+          "id": "2946e3731602",
+          "duration": 99.777755,
+          "segments": 25,
+          "text": "Có bao giờ bạn cảm thấy tủi thân, khi cả ngày luôn cố gắng quan tâm đến người khác, nhưng đến cuối cùng lại chẳng có ai hỏi rằng bạn có mệt không?\n\nCó những ngày, lòng chẳng vui, n",
+          "lastEnd": 99.659,
+          "sha256": "57f7e7aef04b5cdc80260584f4b634c7a919bca6f13f16dca77dbc908207cda0"
+        },
+        {
+          "id": "37c51199dc8a",
+          "duration": 133.700658,
+          "segments": 30,
+          "text": "Có bao giờ bạn nhìn thấy cuộc gọi của mẹ, nhưng lại tự nhủ rằng, lát nữa gọi lại cũng chưa muộn?\n\nMột lần, hai lần, rồi nhiều lần như thế.\n\nCho đến một ngày, bạn chợt nhận ra có nh",
+          "lastEnd": 133.582,
+          "sha256": "db7d3d5cf4c60c202c6d6e2963d904cf6e029b4f4edbd1d7037272cc5bebcec1"
+        },
+        {
+          "id": "4ae818ae8b4c",
+          "duration": 153.741429,
+          "segments": 33,
+          "text": "Có những ngày, giữa thành phố đông đúc và náo nhiệt, mình bỗng thấy lòng trống trải đến lạ.\n\nNgoài kia, xe cộ vẫn ngược xuôi, những tòa nhà vẫn sáng đèn, mọi người vẫn vội vã với c",
+          "lastEnd": 153.623,
+          "sha256": "bfd0f88a4db89810d2818455ab8c69b64690eb63e4d370035470d9e615aacd01"
+        },
+        {
+          "id": "4f5efb6aa19c",
+          "duration": 11.537937,
+          "segments": 3,
+          "text": "Có những ngày ta đi rất nhanh mà vẫn cảm thấy mình chưa đến đâu. Khi ấy, hãy chậm lại một chút để lắng nghe lòng mình. Bình yên đôi khi bắt đầu từ một hơi thở thật sâu.",
+          "lastEnd": 11.638,
+          "sha256": "ae7e0cb3a93a98eace7fda5139839a0dc9ae04eaf7397b246ccf888b3c0bef69"
+        },
+        {
+          "id": "519a4820d801",
+          "duration": 107.127732,
+          "segments": 26,
+          "text": "Có một điều rất lạ trong cuộc sống.\n\nKhi chưa có gì, chúng ta luôn nghĩ rằng chỉ cần có thêm một chút nữa, mình sẽ hạnh phúc.\n\nThêm một ít tiền, một công việc tốt hơn, một căn nhà ",
+          "lastEnd": 107.009,
+          "sha256": "b78c6f448a174a73f2cb2caf6c3586c7fc76ccb376db7a0c37c935316ff37792"
+        },
+        {
+          "id": "549f938a2d2b",
+          "duration": 85.293855,
+          "segments": 24,
+          "text": "# Chiếc Ghế Trống Bên Hiên Nhà\n\nNgày xưa, ở một ngôi làng nhỏ nằm cạnh khu rừng, có một chàng trai luôn mơ ước được rời khỏi quê hương.\n\nMỗi buổi chiều, cha anh thường ngồi trên ch",
+          "lastEnd": 85.175,
+          "sha256": "f2ae8c5f0ed4b7c4af331561beb9622c3de572eda2124332d07c5cc1e94b9e07"
+        },
+        {
+          "id": "5a4be90757ca",
+          "duration": 194.128957,
+          "segments": 33,
+          "text": "Có những ngày, giữa thành phố đông đúc và náo nhiệt, mình bỗng thấy lòng trống trải đến lạ.\n\nNgoài kia, xe cộ vẫn ngược xuôi, những tòa nhà vẫn sáng đèn, mọi người vẫn vội vã với c",
+          "lastEnd": 195.729,
+          "sha256": "08376d387c9b675c35d561def6574be1acec2fb8679fd60e1bacc0eaa9b60657"
+        },
+        {
+          "id": "5b85a15318ba",
+          "duration": 363.452517,
+          "segments": 80,
+          "text": "Có một điều rất lạ trong cuộc sống.\n\nKhi chưa có gì, chúng ta luôn nghĩ rằng chỉ cần có thêm một chút nữa, mình sẽ hạnh phúc.\n\nThêm một ít tiền, một công việc tốt hơn, một căn nhà ",
+          "lastEnd": 363.332,
+          "sha256": "76bf13fe727f93c2deda064fd506294364247bf9fe37317d0e2fdb2ad0a5755e"
+        },
+        {
+          "id": "69711973e7a3",
+          "duration": 107.199751,
+          "segments": 25,
+          "text": "Có một điều rất buồn, mà có lẽ chỉ khi trưởng thành, chúng ta mới thật sự hiểu.\n\nKhi còn nhỏ, dù vụng về hay yếu đuối đến đâu, chúng ta vẫn luôn có mẹ ở bên.\n\nNhưng khi mẹ già đi, ",
+          "lastEnd": 107.081,
+          "sha256": "db6e780821d132ccc0eb802cd11aa5ab92701a61948e3263fb752361a0f0270c"
+        },
+        {
+          "id": "745251b0b389",
+          "duration": 169.878254,
+          "segments": 38,
+          "text": "Bạn có biết điều gì đáng buồn nhất khi chúng ta trưởng thành không?\n\nĐó là có những ngày, khi đang sống trong đó, ta chỉ mong thời gian trôi thật nhanh. Nhưng nhiều năm sau, lại sẵ",
+          "lastEnd": 169.76,
+          "sha256": "6a68d98cd25873bf0e74f9899fc7500d66a9105db7bf04b36139ab15b786d2c8"
+        },
+        {
+          "id": "7b3090439285",
+          "duration": 209.886916,
+          "segments": 43,
+          "text": "Có những ngày, chúng ta thức dậy và thấy lòng mình nặng như một cơn mưa chưa kịp rơi. Ngoài cửa sổ, thành phố vẫn chuyển động. Mọi thứ dường như bình thường, chỉ có ta biết rằng bê",
+          "lastEnd": 211.987,
+          "sha256": "8775c912702fca26c759dd4926d643d1e315d8c90253546ca1a598503506e516"
+        },
+        {
+          "id": "7c77d0a68757",
+          "duration": 851.091973,
+          "segments": 170,
+          "text": "Có bao giờ bạn tự hỏi, vì sao có những người cả đời nghèo khó, nhưng lại sống bình an đến tận tuổi già? Trong khi có người vừa kiếm được một khoản tiền lớn, cuộc sống tưởng chừng b",
+          "lastEnd": 851.093,
+          "sha256": "32563dee81732d4343bdd73f551d59336438151e04e682a5d936c8ba3e2d1e41"
+        },
+        {
+          "id": "81ff6c13a307",
+          "duration": 52.797528,
+          "segments": 11,
+          "text": "Ngày bé, chúng ta luôn mong lớn thật nhanh, được rời xa quê hương, tự do sống cuộc đời mình muốn.\n\nNhưng khi trưởng thành, giữa thành phố đông đúc, đôi khi lại thấy cô đơn đến lạ.\n",
+          "lastEnd": 52.678,
+          "sha256": "b421d0ce2b5550d9e72691ad826fc6ec01c92f60f529cd8b3a41ddf64039f720"
+        },
+        {
+          "id": "840d2796c5dc",
+          "duration": 92.875125,
+          "segments": 20,
+          "text": "Có một nỗi cô đơn mà có lẽ, chỉ khi trưởng thành chúng ta mới thật sự sợ hãi.\n\nĐó là một ngày, cha mẹ đều không còn, bản thân vẫn lẻ bóng, và trên thế gian này chẳng còn ai đợi mìn",
+          "lastEnd": 92.756,
+          "sha256": "bd218432ca792bd27a77d58855f9b9d6ca28eae6937544dc8e485098205d412e"
+        },
+        {
+          "id": "b1b94ac1d878",
+          "duration": 252.065533,
+          "segments": 55,
+          "text": "Có bao giờ bạn tự hỏi, nếu một ngày cha mẹ đều không còn, bạn cũng chưa lập gia đình, chẳng còn người thân nào bên cạnh, vậy những ngày tháng sau này bạn sẽ sống vì điều gì?\n\nChỉ n",
+          "lastEnd": 251.945,
+          "sha256": "43890348584b9a569ad2b997342113a815656d8b92aeba0702ce45741c5f3c18"
+        },
+        {
+          "id": "ba5cfd0ada7a",
+          "duration": 315.062585,
+          "segments": 51,
+          "text": "Mỗi ngày bình yên là một món quà, chúng ta hãy sống tử tế và biết trân trọng những người bên cạnh. Mỗi ngày bình yên là một món quà, chúng ta hãy sống tử tế và biết trân trọng nhữn",
+          "lastEnd": 315.063,
+          "sha256": "0f63ba0cb5aefaf0dec3b0783010b1038fdf99e1b88c2e7ca5d7047f7e019b9a"
+        },
+        {
+          "id": "bbbf949a6794",
+          "duration": 83.351905,
+          "segments": 23,
+          "text": "Ngày xưa, ở một ngôi làng nhỏ nằm cạnh khu rừng, có một chàng trai luôn mơ ước được rời khỏi quê hương.\n\nMỗi buổi chiều, cha anh thường ngồi trên chiếc ghế gỗ trước hiên nhà, lặng ",
+          "lastEnd": 83.233,
+          "sha256": "b574ede90e2253aba27b82d1b1824b6b41794804c3b416c5299503c5a610c4c2"
+        },
+        {
+          "id": "c22009949d06",
+          "duration": 162.611179,
+          "segments": 38,
+          "text": "Có bao giờ bạn cảm thấy thương chính mình, khi nhận ra đã rất lâu rồi, chẳng có ai hỏi rằng bạn có thật sự ổn không?\n\nCó những ngày, bạn thức dậy với một tâm trạng nặng nề, nhưng v",
+          "lastEnd": 162.493,
+          "sha256": "d9eaf38919de040fedc91eff2b3a92d76d4ac8056c916dfde888d8b5abf695b5"
+        },
+        {
+          "id": "c287b418e782",
+          "duration": 111.51576,
+          "segments": 25,
+          "text": "Bạn có biết, có một số điện thoại mà khi không còn ai bắt máy nữa, dù cả thế giới có gọi đến, cũng chẳng thể khiến bạn vui lòng?\n\nĐó chính là số điện thoại của mẹ.\n\nNgày còn nhỏ, c",
+          "lastEnd": 111.397,
+          "sha256": "bd26f8d1fa4af0ac6598b44d2b315f176ac12830b9cdd8298c2725dee628cd32"
+        },
+        {
+          "id": "c9c556decbe4",
+          "duration": 400.444853,
+          "segments": 96,
+          "text": "Có một điều rất buồn mà có lẽ phải đến khi trưởng thành, chúng ta mới thật sự hiểu được.\n\nNgày còn nhỏ, dù có vụng về, yếu đuối hay làm sai điều gì, chúng ta vẫn luôn có một người ",
+          "lastEnd": 400.324,
+          "sha256": "fe8a480654c9580dec5258a2fd2866d236cbe797278c94ab0a26b4c8ef278cff"
+        },
+        {
+          "id": "d310323a8ea1",
+          "duration": 907.168163,
+          "segments": 170,
+          "text": "Có bao giờ bạn tự hỏi, vì sao có những người cả đời nghèo khó, nhưng lại sống bình an đến tận tuổi già? Trong khi có người vừa kiếm được một khoản tiền lớn, cuộc sống tưởng chừng b",
+          "lastEnd": 907.169,
+          "sha256": "620385e7727fc016d3610e5f9471a79d920aef5a95790b8530270673b87aa781"
+        },
+        {
+          "id": "d386bd49a374",
+          "duration": 11.468912,
+          "segments": 3,
+          "text": "Có những ngày ta đi rất nhanh mà vẫn cảm thấy mình chưa đến đâu. Khi ấy, hãy chậm lại một chút để lắng nghe lòng mình. Bình yên đôi khi bắt đầu từ một hơi thở thật sâu.",
+          "lastEnd": 11.569,
+          "sha256": "ba5ac5958be1cc4a438f718ac420188f18d4b97fe57d09f1e79a923e12442eba"
+        },
+        {
+          "id": "dfe9b7cd87aa",
+          "duration": 194.758934,
+          "segments": 43,
+          "text": "Có những ngày, chúng ta thức dậy và thấy lòng mình nặng như một cơn mưa chưa kịp rơi. Ngoài cửa sổ, thành phố vẫn chuyển động. Mọi thứ dường như bình thường, chỉ có ta biết rằng bê",
+          "lastEnd": 196.859,
+          "sha256": "501100b1e9bf0f8c5c71b324c73200b141b3812f4d8ddeee4e27b3391df28671"
+        },
+        {
+          "id": "fbca07110ccf",
+          "duration": 169.557166,
+          "segments": 38,
+          "text": "Bạn có biết điều gì khiến một người trưởng thành có thể bật khóc như một đứa trẻ, dù trước đó họ đã mạnh mẽ suốt bao nhiêu năm không?\n\nKhông phải vì mất tiền, thất bại trong công v",
+          "lastEnd": 169.439,
+          "sha256": "6be66ac80999e424487b5a8d5c3d75d9d4901d6a26753bc2ea0cf12651b3006c"
+        },
+        {
+          "id": "fd37c220208b",
+          "duration": 11.515941,
+          "segments": 3,
+          "text": "Có những ngày ta đi rất nhanh mà vẫn cảm thấy mình chưa đến đâu. Khi ấy, hãy chậm lại một chút để lắng nghe lòng mình. Bình yên đôi khi bắt đầu từ một hơi thở thật sâu.",
+          "lastEnd": 11.616,
+          "sha256": "46897aa662c99d027338eaac98199ccd1e568cd77e07b1e51571dfd8b8224914"
+        },
+        {
+          "id": "ff20769c9f73",
+          "duration": 18.32873,
+          "segments": 4,
+          "text": "Đêm nay, thành phố bỗng yên tĩnh lạ thường. Tôi dừng lại bên khung cửa và tự hỏi: điều gì khiến một người thật sự bình yên?\n\nCó lẽ bình yên không nằm ở nơi quá xa. Bình yên bắt đầu",
+          "lastEnd": 18.079,
+          "sha256": "53065bc959de108654ab114b7890020eeefd4eb41837676ba668cf8c23128333"
+        }
+      ],
+      "root": "D:\\TaoGiongDoc\\CapCapTTS\\data\\audio"
+    },
+    "renderJobs": {
+      "jobs": [
+        {
+          "id": "0308f217a9f8",
+          "scene": "m3-1-family-story",
+          "status": "cancelled",
+          "progress": 5,
+          "output": "v2/output/m3-1-cancel-check.mp4",
+          "seconds": 1.38,
+          "error": null
+        },
+        {
+          "id": "06aa36edd558",
+          "scene": "m3-1-vertical-story",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m3-1-offline-check.mp4",
+          "seconds": 66.69,
+          "error": null
+        },
+        {
+          "id": "4cc67bcd5e9a",
+          "scene": "m3-1-vertical-story",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m3-1-vertical-story.mp4",
+          "seconds": 71.52,
+          "error": null
+        },
+        {
+          "id": "969d69012a41",
+          "scene": "m3-family-story",
+          "status": "error",
+          "progress": 5,
+          "output": "v2/output/m3-family-story.mp4",
+          "seconds": 0.02,
+          "error": null
+        },
+        {
+          "id": "9adf69518e9b",
+          "scene": "m3-family-story",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m3-family-story.mp4",
+          "seconds": 100.13,
+          "error": null
+        },
+        {
+          "id": "ca434c140b32",
+          "scene": "m3-vertical-story",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m3-vertical-story.mp4",
+          "seconds": 49.99,
+          "error": null
+        },
+        {
+          "id": "f2e3c9dd7074",
+          "scene": "m3-1-family-story",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m3-1-family-story.mp4",
+          "seconds": 182.21,
+          "error": null
+        },
+        {
+          "id": "m40ff9fa4492d1",
+          "scene": "m5_p96a990dc9ba",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p96a990dc9ba-director-v2-28b9c8acbdd6.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4119dfa0035b5",
+          "scene": "m5_pd28702ad7b4",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m41b96b373d460",
+          "scene": "m5_p96a990dc9ba",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p96a990dc9ba-director-v2-28b9c8acbdd6.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m41c3eb85b4576",
+          "scene": "m5_pf4edc81443b",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_pf4edc81443b-director-v2-0205d4533710.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m429f52d33cbf7",
+          "scene": "m5_p877be90ae19",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p877be90ae19-director.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m42e46fd20de4b",
+          "scene": "m5_p756aaf753ea",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p756aaf753ea-director-v2-7c1c77ee5520.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m43879ad43fc62",
+          "scene": "m5_pf6e616dbbdd",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_pf6e616dbbdd-director-v2-8b7714666f62.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4422517683e2e",
+          "scene": "m5_p1e2a22e7e8c",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p1e2a22e7e8c-director-v2-97a4ff013e1b.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m44a42fd5a274f",
+          "scene": "m5_p877be90ae19",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p877be90ae19-director.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4526eec55ccd6",
+          "scene": "m5_pe443b86a8b0",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_pe443b86a8b0-director-v2-6d9a5ac36f72.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m46341e137b2be",
+          "scene": "m5_p756aaf753ea",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p756aaf753ea-director-v2-7c1c77ee5520.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m463bed6e92c51",
+          "scene": "m5_p470ff23d9be",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p470ff23d9be-director-v2-47babf744232.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m47370d392a56e",
+          "scene": "m5_pac22cd3a579",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_pac22cd3a579-director-v2-1b0f05121d97.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m476e2011e39ae",
+          "scene": "m4-story",
+          "status": "done",
+          "progress": 100,
+          "output": "evidence/m4-director-story.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4827a465bd352",
+          "scene": "m5_p3aa17432af5",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p3aa17432af5-director-v2-038e1a045b7d.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m486fc10c911b5",
+          "scene": "m5_p638b7ff7e72",
+          "status": "error",
+          "progress": 0,
+          "output": null,
+          "seconds": null,
+          "error": "compiled scenes are stale — recompile before rendering"
+        },
+        {
+          "id": "m4939729710036",
+          "scene": "m4-story",
+          "status": "done",
+          "progress": 100,
+          "output": "evidence/m4-director-story.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m49709b475908d",
+          "scene": "m5_p8d00a28f901",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p8d00a28f901-director-v2-b2a6f7983463.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4979c273e5792",
+          "scene": "m5_pe443b86a8b0",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_pe443b86a8b0-director-v2-6d9a5ac36f72.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m499f9eddfe4a9",
+          "scene": "m5_pfff52b12982",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_pfff52b12982-director-v2-e2eea4d99fb2.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m49a27d28cd666",
+          "scene": "m5_p035ab801dd8",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p035ab801dd8-director-v2-dcd95fc9e827.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4a053c819fcfa",
+          "scene": "m5_p092d737a4c0",
+          "status": "running",
+          "progress": 66,
+          "output": null,
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4a56fabfce29f",
+          "scene": "m5_peae2295e392",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_peae2295e392-director-v2-8695d68db0c5.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4ab2fc966650f",
+          "scene": "m5_pf03c2272471",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_pf03c2272471-director-v2-37b4cba0369a.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4aed9e526a5d8",
+          "scene": "m5_p868438c91da",
+          "status": "error",
+          "progress": 100,
+          "output": null,
+          "seconds": null,
+          "error": "render failed"
+        },
+        {
+          "id": "m4b7a0d6093d96",
+          "scene": "m5_p3f944574fee",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p3f944574fee-director-v2-573b4a5aa12d.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4c6dfb8777968",
+          "scene": "m5_p638b7ff7e72",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p638b7ff7e72-director-v2-3b3daa7c8a2c.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4d31735239cc7",
+          "scene": "m5_pd28702ad7b4",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4d33dbb516a55",
+          "scene": "m5_p420580935c5",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_p420580935c5-director-v2-c03e66d00ca2.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4d8c257ca8334",
+          "scene": "m5_pbfd1423419c",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_pbfd1423419c-director-v2-09a17f24b775.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4da48f78fd0f3",
+          "scene": "m5_peae2295e392",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_peae2295e392-director-v2-8695d68db0c5.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4dbcb5f215e94",
+          "scene": "m5_pf04869e8120",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_pf04869e8120-director-v2-ea10eedfc723.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4eaba6f9565b9",
+          "scene": "m5_pfff52b12982",
+          "status": "done",
+          "progress": 100,
+          "output": "v2/output/m5_pfff52b12982-director-v2-e2eea4d99fb2.mp4",
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "m4f7729f489d0b",
+          "scene": "m4-story",
+          "status": "error",
+          "progress": 0,
+          "output": null,
+          "seconds": null,
+          "error": "s1: HyperFrames failed (exit 1)"
+        },
+        {
+          "id": "mc59411675c117",
+          "scene": "m5_p877be90ae19",
+          "status": "cancelled",
+          "progress": 66,
+          "output": null,
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "mc84a6a466206e",
+          "scene": "m5_p877be90ae19",
+          "status": "done",
+          "progress": 100,
+          "output": null,
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "mcaf600f50ef5d",
+          "scene": "m5_p877be90ae19",
+          "status": "done",
+          "progress": 100,
+          "output": null,
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "mcb71dd8596e41",
+          "scene": "m5_p877be90ae19",
+          "status": "done",
+          "progress": 100,
+          "output": null,
+          "seconds": null,
+          "error": null
+        },
+        {
+          "id": "mcc4877db6b6db",
+          "scene": "m5_p877be90ae19",
+          "status": "done",
+          "progress": 100,
+          "output": null,
+          "seconds": null,
+          "error": null
+        }
+      ]
+    },
+    "voiceHealth": {
+      "status": "ok",
+      "ready": true,
+      "voices": {
+        "minhquang": {
+          "id": "minhquang",
+          "ready": true,
+          "loaded": true,
+          "model_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx",
+          "config_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx.json",
+          "error": null
+        },
+        "ngochuyen": {
+          "id": "ngochuyen",
+          "ready": true,
+          "loaded": false,
+          "model_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx",
+          "config_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx.json",
+          "error": null
+        }
+      },
+      "ffmpeg": true,
+      "ffprobe": true
+    },
+    "voiceVoices": {
+      "low": [
+        {
+          "id": "minhquang",
+          "label": "Minh Quang",
+          "engine": "piper",
+          "gender": "male",
+          "description": "Giọng nam kể chuyện",
+          "rate": 18
+        },
+        {
+          "id": "ngochuyen",
+          "label": "Ngọc Huyền",
+          "engine": "piper",
+          "gender": "female",
+          "description": "Giọng nữ kể chuyện",
+          "rate": 18
+        }
+      ],
+      "turbo": [],
+      "medium": [],
+      "high": []
+    },
+    "voiceProfiles": {
+      "styles": {
+        "tu_nhien": {
+          "label": "Tự nhiên",
+          "speed": 1.0,
+          "pause": 0.38
+        },
+        "tram_am": {
+          "label": "Trầm ấm",
+          "speed": 0.94,
+          "pause": 0.48
+        },
+        "suy_ngam": {
+          "label": "Suy ngẫm",
+          "speed": 0.9,
+          "pause": 0.58
+        },
+        "truyen_cam": {
+          "label": "Truyền cảm",
+          "speed": 0.96,
+          "pause": 0.48
+        },
+        "buon_nhe": {
+          "label": "Buồn nhẹ",
+          "speed": 0.89,
+          "pause": 0.62
+        },
+        "bi_an": {
+          "label": "Bí ẩn",
+          "speed": 0.91,
+          "pause": 0.56
+        },
+        "nhan_manh": {
+          "label": "Nhấn mạnh",
+          "speed": 0.97,
+          "pause": 0.5
+        },
+        "cham_rai": {
+          "label": "Kể chuyện chậm rãi",
+          "speed": 0.86,
+          "pause": 0.68
+        }
+      },
+      "voices": {
+        "minhquang": {
+          "label": "Minh Quang",
+          "engine": "piper",
+          "sample_rate": 22050
+        },
+        "ngochuyen": {
+          "label": "Ngọc Huyền",
+          "engine": "piper",
+          "sample_rate": 22050
+        }
+      },
+      "native_controls": [
+        "speed/length_scale",
+        "noise_scale",
+        "noise_w_scale"
+      ],
+      "unsupported_native_controls": [
+        "emotion",
+        "prosody",
+        "word emphasis",
+        "pitch contour"
+      ],
+      "speed_presets": {
+        "very_slow": 0.8,
+        "slow": 0.9,
+        "natural": 1.0,
+        "fast": 1.1,
+        "very_fast": 1.2
+      },
+      "pause_presets": {
+        "short": {
+          ",": 0.12,
+          ".": 0.25,
+          "linebreak": 0.4
+        },
+        "normal": {
+          ",": 0.25,
+          ".": 0.5,
+          "linebreak": 0.8
+        },
+        "long": {
+          ",": 0.4,
+          ".": 0.8,
+          "linebreak": 1.3
+        },
+        "very_long": {
+          ",": 0.6,
+          ".": 1.2,
+          "linebreak": 2.0
+        }
+      },
+      "limits": {
+        "single_generate_characters": 5000,
+        "plan_characters": 50000,
+        "plan_segments": 300,
+        "segment_characters": 1000
+      }
+    }
+  }
+}

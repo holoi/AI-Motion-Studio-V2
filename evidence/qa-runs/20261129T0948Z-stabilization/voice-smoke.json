@@ -1,0 +1,26 @@
+{
+  "endpoint": "/v2/api/voice/tts/preview",
+  "voice": "minhquang",
+  "text": "Xin chào. Đây là bài kiểm tra giọng đọc ngắn.",
+  "reportedDuration": 3.15,
+  "file": "evidence/qa-runs/20261129T0948Z-stabilization/voice-smoke-minhquang.wav",
+  "bytes": 138744,
+  "sha256": "d05895e4c714a8f0fd15f8ce00bc1f48d28fdbd85d9a105889c7c2226aed1383",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "22050",
+        "channels": 1
+      }
+    ],
+    "format": {
+      "duration": "3.145125"
+    }
+  },
+  "decodeReturnCode": 0,
+  "decodeError": "",
+  "elapsedSeconds": 0.64
+}

@@ -26,6 +26,7 @@ import math
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -48,7 +49,9 @@ CHROME = os.environ.get('CHROME') or r'C:\Program Files\Google\Chrome\Applicatio
 STYLE = 'cham_rai'
 VOICE_ID = 'minhquang'
 EVIDENCE_ROOT = os.path.join(ROOT, 'evidence', 'qa-fixtures')
+RUNS_ROOT = os.path.join(ROOT, 'evidence', 'qa-runs')
 AGGREGATE = os.path.join(ROOT, 'docs', 'qa', 'm5-2-qa-fixtures.json')
+LATEST_ATTEMPT = os.path.join(ROOT, 'docs', 'qa', 'm5-2-latest-attempt.json')
 
 # Real measured medians from docs/qa/m5-1-action-review.json.  These are timing
 # evidence only; they are not visual approval and never replace defaultDuration
@@ -888,16 +891,27 @@ def mp4_verification(base, did, fixture, outdir, render_status, render_report, r
     }
 
 
-def run_fixture(base, label):
+def run_fixture(base, label, run_id=None, run_dir=None):
     fixture = FIXTURES[label]
-    outdir = os.path.join(EVIDENCE_ROOT, label)
+    outdir = os.path.join(run_dir, label) if run_dir else os.path.join(EVIDENCE_ROOT, label)
     os.makedirs(outdir, exist_ok=True)
+    try:
+        revision = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True,
+                                  text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        revision = 'UNKNOWN'
     report = {
         'schemaVersion': 'm5-2-qa-fixture/1',
         'fixture': label,
         'name': fixture['name'],
+        'runId': run_id,
+        'startedAt': utc(),
+        'sourceRevision': revision,
+        'scope': 'm5.2 integrated fixture, technical checks only; visual/user review stays PENDING_USER',
         'generatedAt': utc(),
         'baseUrl': base,
+        'artifacts': [],
+        'timeoutRecords': [],
         'authoredBy': 'tools/m5_2_qa_fixtures.py',
         'isUserPlan': False,
         'isChatGptWebPlan': False,
@@ -1107,30 +1121,74 @@ def run_fixture(base, label):
     except Exception as error:
         report['status'] = 'FAIL'
         report['error'] = f'{type(error).__name__}: {error}'
+        if isinstance(error, (subprocess.TimeoutExpired, TimeoutError, urllib.error.URLError, socket.timeout)):
+            report['timeoutRecords'].append({
+                'type': 'TIMEOUT' if isinstance(error, subprocess.TimeoutExpired) else 'NETWORK_ERROR',
+                'detail': str(error)[:500], 'at': utc(),
+            })
         for key in list(report['statuses']):
             if report['statuses'][key] == 'PENDING':
                 report['statuses'][key] = 'NOT_RUN'
     finally:
+        report['finishedAt'] = utc()
+        report['artifacts'] = artifact_manifest(outdir)
         write_json(os.path.join(outdir, 'report.json'), report)
     return report
+
+
+def artifact_manifest(outdir):
+    """Path + hash inventory for one run; never mutates the artifacts."""
+    rows = []
+    for name in sorted(os.listdir(outdir)):
+        path = os.path.join(outdir, name)
+        if not os.path.isfile(path):
+            continue
+        digest = hashlib.sha256()
+        size = 0
+        with open(path, 'rb') as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b''):
+                digest.update(chunk)
+                size += len(chunk)
+        rows.append({'path': os.path.join(os.path.relpath(outdir, ROOT), name).replace('\\', '/'),
+                     'bytes': size, 'sha256': digest.hexdigest()})
+    return rows
+
+
+def publish_aggregate(run_dir, aggregate):
+    """Keep the last SUCCESSFUL aggregate; expose the latest attempt separately.
+
+    A failed attempt must not erase earlier PASS evidence, and a stale PASS must
+    not hide the current failure: latest-attempt always reflects this run.
+    """
+    write_json(LATEST_ATTEMPT, aggregate)
+    write_json(os.path.join(run_dir, 'aggregate.json'), aggregate)
+    if aggregate.get('status') == 'PASS':
+        write_json(AGGREGATE, aggregate)
+        return AGGREGATE
+    return LATEST_ATTEMPT
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base', default='http://127.0.0.1:8320')
     parser.add_argument('--only', choices=['A', 'B'], help='run only one fixture')
+    parser.add_argument('--run-id', default=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'),
+                        help='unique run directory under evidence/qa-runs; never overwrites older runs')
     args = parser.parse_args()
     os.makedirs(EVIDENCE_ROOT, exist_ok=True)
+    run_dir = os.path.join(RUNS_ROOT, args.run_id)
+    os.makedirs(run_dir, exist_ok=True)
+    run_started = utc()
     labels = [args.only] if args.only else ['A', 'B']
     reports = []
     for label in labels:
-        print(f'=== M5.2 QA fixture {label} ===', flush=True)
-        report = run_fixture(args.base, label)
+        print(f'=== M5.2 QA fixture {label} (run {args.run_id}) ===', flush=True)
+        report = run_fixture(args.base, label, run_id=args.run_id, run_dir=run_dir)
         reports.append(report)
         print(json.dumps({'fixture': label, 'status': report.get('status'),
                           'error': report.get('error'),
                           'failedChecks': [item['name'] for item in report['checks'] if not item['pass']],
-                          'report': rel(os.path.join(EVIDENCE_ROOT, label, 'report.json'))},
+                          'report': rel(os.path.join(run_dir, label, 'report.json'))},
                          ensure_ascii=False, indent=2), flush=True)
     aggregate = {
         'schemaVersion': 'm5-2-qa-fixtures/1',
@@ -1145,9 +1203,26 @@ def main():
             'USER_ACCEPTANCE_STATUS': 'PENDING_USER',
         },
     }
-    write_json(AGGREGATE, aggregate)
-    print(json.dumps({'status': aggregate['status'],
-                      'evidence': rel(AGGREGATE)},
+    published = publish_aggregate(run_dir, aggregate)
+    metadata = {
+        'schemaVersion': 'm5-2-qa-run/1',
+        'runId': args.run_id,
+        'startedAt': run_started,
+        'finishedAt': utc(),
+        'sourceRevision': reports[0].get('sourceRevision') if reports else 'UNKNOWN',
+        'scope': 'fixtures ' + ','.join(labels) + '; technical only, visual/user PENDING_USER',
+        'baseUrl': args.base.rstrip('/'),
+        'result': aggregate['status'],
+        'failureReason': [item.get('error') for item in reports if item.get('error')],
+        'timeoutRecords': [record for item in reports for record in item.get('timeoutRecords', [])],
+        'latestAttempt': rel(LATEST_ATTEMPT),
+        'lastSuccessfulAggregate': rel(AGGREGATE),
+        'published': rel(published),
+        'artifacts': [row for item in reports for row in item.get('artifacts', [])],
+    }
+    write_json(os.path.join(run_dir, 'run.json'), metadata)
+    print(json.dumps({'status': aggregate['status'], 'runId': args.run_id,
+                      'published': rel(published), 'evidence': rel(os.path.join(run_dir, 'run.json'))},
                      ensure_ascii=False, indent=2), flush=True)
     return 0 if aggregate['status'] == 'PASS' else 1
 

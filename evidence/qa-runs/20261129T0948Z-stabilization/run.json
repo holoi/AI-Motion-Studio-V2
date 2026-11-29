@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "m5-2-stabilization-run/1",
+  "runId": "20261129T0948Z-stabilization",
+  "startedAt": "2026-11-29T09:46:25+07:00",
+  "finishedAt": "2026-11-29T09:55:49+07:00",
+  "sourceRevision": "f3e28238332ebd93082280677fe89e250429b50e",
+  "scope": "voice recovery, QA evidence isolation, context gap contract, targeted checks; no rerender",
+  "result": "PARTIAL",
+  "failureReasons": [
+    "qaFixtureEvidencePresent still FAIL: stale aggregate",
+    "voice worker root cause UNCONFIRMED"
+  ],
+  "timeoutRecords": [],
+  "artifacts": [
+    {
+      "path": "evidence/qa-runs/20261129T0948Z-stabilization\\voice-smoke-minhquang.wav",
+      "bytes": 138744,
+      "sha256": "d05895e4c714a8f0fd15f8ce00bc1f48d28fdbd85d9a105889c7c2226aed1383"
+    },
+    {
+      "path": "evidence/qa-runs/20261129T0948Z-stabilization\\voice-smoke.json",
+      "bytes": 696,
+      "sha256": "8d483784b0987aec0840162c598bfd4849458bfd8d52755aedf4e90db08dfb71"
+    },
+    {
+      "path": "evidence/qa-runs/20261129T0948Z-stabilization\\context-audit\\context.json",
+      "bytes": 346391,
+      "sha256": "c95b6d02c9b23b19a4aa510bf0accca29ca4b547c68d219ff45db8f14d5812aa"
+    },
+    {
+      "path": "evidence/qa-runs/20261129T0948Z-stabilization\\context-audit\\instructions.md",
+      "bytes": 4430,
+      "sha256": "a49fb5a4eaae0401a9416cbe32a258407e703e411a8496a45bf051da9eaa2bb5"
+    },
+    {
+      "path": "evidence/qa-runs/20261129T0948Z-stabilization\\regression\\report-retry.json",
+      "bytes": 181998,
+      "sha256": "a893292dff27bc1b85ffb377cfbd811b3de809a38fd40b20f47d21409c2307e7"
+    },
+    {
+      "path": "evidence/qa-runs/20261129T0948Z-stabilization\\regression\\report.json",
+      "bytes": 181904,
+      "sha256": "64f1a1cf17d40479eccd84853f24180255a7caf7bfe5b779c78ca32c1c601338"
+    }
+  ]
+}

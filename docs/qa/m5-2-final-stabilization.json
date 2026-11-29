@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "m5-2-final-stabilization/1",
+  "generatedAt": "2026-11-29T02:55:00+00:00",
+  "sessionStartLocal": "09:46:25",
+  "deadlineLocal": "10:06:25",
+  "scope": "Bounded stabilization only; no reimplementation, no rerender, no push",
+  "baselineHead": "31f69b450d78f6ee4da936f5a0258cde08dedc72",
+  "priorCheckpoint": "f3e28238332ebd93082280677fe89e250429b50e",
+  "statuses": {
+    "VOICE_WORKER_ROOT_CAUSE_STATUS": "UNCONFIRMED",
+    "VOICE_WORKER_STABILITY_STATUS": "PASS",
+    "VOICE_GENERATION_STATUS": "PASS",
+    "QA_EVIDENCE_PRESERVATION_STATUS": "PASS",
+    "NARRATION_GAP_CONTRACT_STATUS": "PASS",
+    "ACTION_DURATION_CONTRACT_STATUS": "PARTIAL",
+    "SCENE_DURATION_BOUNDARY_STATUS": "PASS",
+    "CONTEXT_EXPORT_STATUS": "PASS",
+    "REGRESSION_STATUS": "FAIL",
+    "BASELINE_PRESERVATION_STATUS": "PASS",
+    "TIMEOUT_POLICY_STATUS": "PASS",
+    "PRODUCTION_USER_GUIDE_STATUS": "PASS",
+    "TECHNICAL_STATUS": "PARTIAL",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+  },
+  "voice": {
+    "oldPid": 26820,
+    "newPid": 3680,
+    "rootCause": "UNCONFIRMED: run/voice.log 0 bytes; no exit code or event record; state file remained, so stop() was not used",
+    "workerHealth": "http://127.0.0.1:8130/tts/health 200",
+    "studioProxyHealth": "http://127.0.0.1:8300/v2/api/voice/tts/health 200",
+    "voices": ["minhquang", "ngochuyen"],
+    "smoke": {
+      "path": "evidence/qa-runs/20261129T0948Z-stabilization/voice-smoke.json",
+      "voice": "minhquang",
+      "reportedDurationSeconds": 3.15,
+      "probeDurationSeconds": 3.145125,
+      "bytes": 138744,
+      "sha256": "d05895e4c714a8f0fd15f8ce00bc1f48d28fdbd85d9a105889c7c2226aed1383",
+      "decodeReturnCode": 0,
+      "workerHealthyAfter": true
+    }
+  },
+  "qaEvidencePreservation": {
+    "runId": "20261129T0948Z-stabilization",
+    "runRoot": "evidence/qa-runs/<runId>/",
+    "lastSuccessfulAggregate": "docs/qa/m5-2-qa-fixtures.json",
+    "latestAttempt": "docs/qa/m5-2-latest-attempt.json",
+    "verified": "FAIL publishes latest-only and preserves old PASS; PASS then replaces aggregate",
+    "fixturesRerun": false,
+    "fixtureBStatus": "PARTIAL"
+  },
+  "context": {
+    "issue": "gapCount from pauseAfter reported 0 despite 4 measured gaps and 0.677s tail",
+    "fix": "v2_director.narration_gap_contract(): measure from actual_start/actual_end and audio duration; keep legacy gaps integer; add gapDetails, leadIn, tailPadding, gapPolicy and actual_* aliases",
+    "qaExport": "evidence/qa-runs/20261129T0948Z-stabilization/context-audit/",
+    "gaps": 4,
+    "tailPadding": 0.677,
+    "segments": 5,
+    "subtitleCues": 5,
+    "productionReady": 0,
+    "userArtifactsOverwritten": false
+  },
+  "representativeActions": [
+    {"id": "people:1", "action": "wave", "method": "wave", "medianSeconds": 2.25, "status": "runtime-verified / visual-pending"},
+    {"id": "people:42", "action": "walk", "method": "walk", "medianSeconds": 2.43, "status": "runtime-verified / visual-pending"},
+    {"id": "people:34", "action": "lookAt", "method": "lookAt", "medianSeconds": 1.9, "status": "runtime-verified / visual-pending; target required"},
+    {"id": "people:37", "action": "sitDown → standUp", "method": "sitDown only", "medianSeconds": 2.7, "status": "PARTIAL: combo measurement incomplete; stool prop required"},
+    {"id": "people:55 / people:56", "action": "handOver / take", "method": "handOver / take", "medianSeconds": 1.33, "status": "cup prop; interactionVerified false"}
+  ],
+  "sceneBoundary": {
+    "status": "PASS",
+    "source": "v2_director.render_project trims every scene to span*30 frames, pads inter-scene gaps, muxes real narration",
+    "evidence": "evidence/qa-fixtures/A/report.json video.timeline.status=PASS; 4 scenes delta 0 frames; gaps 20/16/19 frames; 646 frames / 21.533333s vs narration 21.53s",
+    "newRender": false
+  },
+  "tests": {
+    "run": [
+      {"name": "voiceRestartAndHealth", "status": "PASS", "seconds": 3},
+      {"name": "voiceTtsSmokeAndDecode", "status": "PASS", "seconds": 4},
+      {"name": "pythonSyntax", "status": "PASS", "seconds": 1, "targets": ["tools/v2_director.py", "tools/m5_2_qa_fixtures.py", "tools/m5_2_regression.py"]},
+      {"name": "qaRunIsolationSimulation", "status": "PASS", "seconds": 1},
+      {"name": "narrationGapContractAndQaExport", "status": "PASS", "seconds": 2},
+      {"name": "targetedRegressionNoBrowser", "status": "FAIL", "path": "evidence/qa-runs/20261129T0948Z-stabilization/regression/report-retry.json", "failed": ["qaFixtureEvidencePresent"]}
+    ],
+    "reused": [
+      {"name": "timingProbe10Actions", "status": "PASS"},
+      {"name": "fixtureAFullPipelineAndVideo", "status": "PASS"},
+      {"name": "fixtureAVideoSha256", "status": "PASS", "sha256": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055"},
+      {"name": "fixtureBVideoAndTimings", "status": "PARTIAL"},
+      {"name": "intentionalTimeoutProbes", "status": "PASS"}
+    ],
+    "notRun": ["browser QA batch", "fixture A/B rerender", "full M0-M5.1 regression", "all 157 action retest", "long production video"]
+  },
+  "timeouts": {
+    "gitFileSeconds": 30,
+    "httpHealthSeconds": 10,
+    "voiceStartSeconds": 60,
+    "voiceSmokeSeconds": 90,
+    "syntaxSeconds": 30,
+    "targetedRegressionSeconds": 180,
+    "contextExportSeconds": 30,
+    "ffprobeChecksumSeconds": 30,
+    "observedTimeoutsThisSession": 0,
+    "processTreeCleanupNeeded": false
+  },
+  "sourceChangedLocal": [
+    "tools/v2_director.py",
+    "tools/m5_2_qa_fixtures.py",
+    "tools/m5_2_regression.py",
+    "docs/M5_2_PRODUCTION_USER_GUIDE.md",
+    "docs/M5_2_FINAL_STABILIZATION_REPORT.md",
+    "docs/qa/m5-2-final-stabilization.json"
+  ],
+  "constraints": {
+    "gitPush": false,
+    "milestone6Started": false,
+    "v3Created": false,
+    "backgroundAgentCreated": false,
+    "newRenderStarted": false,
+    "m51EvidenceOverwritten": false
+  },
+  "report": "docs/M5_2_FINAL_STABILIZATION_REPORT.md",
+  "guide": "docs/M5_2_PRODUCTION_USER_GUIDE.md"
+}
