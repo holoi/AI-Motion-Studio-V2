@@ -1,0 +1,167 @@
+{
+  "id": "m4_m5_p6fd18ed3191_m56_dialogue_qa",
+  "seed": 23,
+  "width": 1920,
+  "height": 1080,
+  "background": {
+    "image": "../data/backgrounds/living-room.svg",
+    "wallDark": "#e9e4d8"
+  },
+  "characters": [
+    {
+      "x": 420,
+      "height": 640,
+      "name": "nhan_vat_a",
+      "id": "default"
+    },
+    {
+      "x": 1160,
+      "height": 640,
+      "name": "nhan_vat_b",
+      "id": "vet"
+    }
+  ],
+  "props": [],
+  "script": [
+    {
+      "who": "nhan_vat_a",
+      "do": [
+        [
+          "idle",
+          0.25
+        ]
+      ],
+      "shot": "wide"
+    },
+    {
+      "who": "nhan_vat_a",
+      "do": [
+        [
+          "idle",
+          1.325
+        ]
+      ]
+    },
+    {
+      "together": [
+        {
+          "who": "nhan_vat_a",
+          "say": "Ủa, nay đi đâu sớm vậy?",
+          "audio": "audio/m4_m5_p6fd18ed3191_line_2.mp3",
+          "shot": "wide"
+        },
+        {
+          "who": "nhan_vat_b",
+          "do": [
+            "nod"
+          ],
+          "shot": false
+        }
+      ]
+    },
+    {
+      "who": "nhan_vat_b",
+      "do": [
+        [
+          "idle",
+          0.6
+        ]
+      ]
+    },
+    {
+      "together": [
+        {
+          "who": "nhan_vat_b",
+          "say": "Đi làm chứ đi đâu!",
+          "audio": "audio/m4_m5_p6fd18ed3191_line_3.mp3",
+          "mood": "happy",
+          "shot": "chest"
+        },
+        {
+          "who": "nhan_vat_a",
+          "mood": "happy",
+          "shot": false
+        }
+      ]
+    },
+    {
+      "who": "nhan_vat_a",
+      "do": [
+        [
+          "idle",
+          0.115
+        ]
+      ]
+    },
+    {
+      "who": "nhan_vat_a",
+      "say": "Tưởng nay là Chủ nhật chứ!",
+      "audio": "audio/m4_m5_p6fd18ed3191_line_4.mp3",
+      "shot": "wide"
+    },
+    {
+      "who": "nhan_vat_a",
+      "do": [
+        [
+          "idle",
+          0.8
+        ]
+      ]
+    },
+    {
+      "who": "nhan_vat_a",
+      "do": [
+        [
+          "idle",
+          0.25
+        ]
+      ],
+      "shot": "wide"
+    },
+    {
+      "who": "nhan_vat_b",
+      "do": [
+        [
+          "idle",
+          1.128
+        ]
+      ]
+    },
+    {
+      "who": "nhan_vat_b",
+      "say": "Thế thì đi thôi.",
+      "audio": "audio/m4_m5_p6fd18ed3191_line_6.mp3",
+      "shot": "wide"
+    },
+    {
+      "who": "nhan_vat_a",
+      "do": [
+        [
+          "idle",
+          0.0
+        ]
+      ]
+    }
+  ],
+  "voiceover": [
+    {
+      "id": "line_1",
+      "at": 0.0,
+      "dur": 1.375,
+      "audio": "audio/m4_m5_p6fd18ed3191_line_1.mp3",
+      "text": "Một buổi sáng nọ."
+    },
+    {
+      "id": "line_5",
+      "at": 9.132,
+      "dur": 1.526,
+      "audio": "audio/m4_m5_p6fd18ed3191_line_5.mp3",
+      "text": "Hai người cùng cười."
+    }
+  ],
+  "camera": true,
+  "captions": true,
+  "gap": 0,
+  "leadIn": 0,
+  "stepGap": 0
+}

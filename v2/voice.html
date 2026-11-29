@@ -24,8 +24,8 @@
     <div class="panel-body"><div id="health" class="muted">Đang kiểm tra…</div></div>
   </section>
 
-  <div class="layout-wide" style="margin-top:16px">
-    <section class="panel">
+  <div class="layout-wide" style="margin-top:16px" id="narrationLayout">
+    <section class="panel" id="narrationPanel">
       <div class="panel-head">
         <h2>Kịch bản &amp; nhịp đọc</h2>
         <div class="btn-row">
@@ -183,9 +183,16 @@ function dialogueVoiceOptions(selected) {
   return list.map((item) => `<option value="${esc(item.voiceId)}"${item.voiceId === selected ? ' selected' : ''}>${esc(item.displayName)} · ${esc(item.modelFingerprint || '').slice(0, 8)}</option>`).join('');
 }
 
+function applyVoiceMode(mode) {
+  const dialogue = mode === 'dialogue';
+  $('narrationLayout').hidden = dialogue;
+  $('dialogueStudio').hidden = !dialogue;
+}
+
 function renderDialogueVoice() {
   const doc = dialogueDoc;
   const lines = (doc && doc.lines) || [];
+  applyVoiceMode(doc ? doc.mode : null);
   const enabled = Boolean(pid && lines.length);
   $('dlgGenerate').disabled = !enabled;
   $('dlgRefresh').disabled = !enabled || !doc.taskId;
@@ -198,7 +205,7 @@ function renderDialogueVoice() {
     <div class="action-row" data-dlg-line="${index}">
       <div class="info" style="min-width:300px">
         <strong>#${index + 1} · ${esc(line.speakerLabel)}</strong>
-        ${line.characterId ? `<small>Nhân vật: ${esc(line.characterId)}</small>` : '<small>Narrator / off-screen</small>'}
+        ${line.characterId ? `<small>Nhân vật: ${esc(line.characterId)} · instance: ${esc(line.instanceId || line.speakerId)}</small>` : `<small>Narrator / off-screen · instance: ${esc(line.instanceId || line.speakerId)}</small>`}
         <div>${esc(line.text)}</div>
       </div>
       <select class="dlg-line-voice" aria-label="Giọng câu ${index + 1}">${dialogueVoiceOptions(line.voiceProfileId)}</select>
@@ -251,6 +258,7 @@ function setReady(extra = {}) {
 
 function updateVoiceState(extra = {}) {
   window.__voiceState = {
+    ...(window.__voiceState || {}),
     project: pid || null,
     taskId: task || null,
     status: finalStatus ? finalStatus.status : null,

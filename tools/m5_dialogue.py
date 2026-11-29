@@ -26,6 +26,7 @@ CATALOG = os.path.join(ROOT, 'v2', 'data', 'catalog.json')
 SCHEMA = 'm5-dialogue/1'
 TASK_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$')
 SPEAKER_RE = re.compile(r'^[A-Za-z][A-Za-z0-9_-]{0,47}$')
+INSTANCE_RE = re.compile(r'^[A-Za-z][A-Za-z0-9_-]{0,47}$')
 LABEL_RE = re.compile(r'^\s*([^:\n]{1,60}?)\s*:\s*(.+?)\s*$')
 UNSAFE_RE = re.compile(r'[\\/]|^\.\.|[<>|"\x00-\x1f]')
 _FINGERPRINT_CACHE = {}
@@ -61,6 +62,7 @@ def get(pid):
 
 def save(pid, doc):
     validated = normalize(doc)
+    validated['projectId'] = pid
     directory = m5_projects.project_dir(pid)
     with m5_projects.locked():
         m5_projects._require_active(pid)
@@ -285,7 +287,11 @@ def normalize(doc):
         if voice and voice not in valid_voices:
             raise ValueError('invalid voice id: ' + voice)
         item = dict(item)
+        instance = str(item.get('instanceId') or ident)
+        if not INSTANCE_RE.fullmatch(instance) or UNSAFE_RE.search(instance):
+            raise ValueError('invalid speaking instance id')
         item.update({'id': ident, 'label': label, 'characterId': character or '',
+                     'instanceId': instance,
                      'voiceProfileId': voice, 'defaultSpeed': _number(
                          item.get('defaultSpeed'), 'defaultSpeed', 0.8, 1.2, 1.0),
                      'speechStyle': str(item.get('speechStyle') or '')[:80],
@@ -293,7 +299,8 @@ def normalize(doc):
         speaker_map[ident] = item
     if mode == 'narration' and not speaker_map:
         speaker_map['narrator'] = {'id': 'narrator', 'label': 'Người dẫn chuyện', 'kind': 'narrator',
-                                   'characterId': '', 'voiceProfileId': 'minhquang',
+                                   'characterId': '', 'instanceId': 'narrator_offscreen',
+                                   'voiceProfileId': 'minhquang',
                                    'defaultSpeed': 1.0, 'speechStyle': '', 'version': 1}
     narrator = str(doc.get('narratorSpeakerId') or '') or ('narrator' if 'narrator' in speaker_map else '')
     if narrator and narrator not in speaker_map:
@@ -323,6 +330,7 @@ def normalize(doc):
             'speakerId': speaker_id,
             'speakerLabel': str(item.get('speakerLabel') or binding['label']),
             'characterId': character or '',
+            'instanceId': str(item.get('instanceId') or binding['instanceId']),
             'voiceProfileId': voice,
             'speed': _number(item.get('speed'), 'speed', 0.8, 1.2, binding['defaultSpeed']),
             'pauseAfter': _number(item.get('pauseAfter'), 'pauseAfter', 0.0, 3.0, 0.25),
@@ -342,7 +350,10 @@ def normalize(doc):
         'revision': int(doc.get('revision') or 1),
         'narratorSpeakerId': narrator,
         'speakers': list(speaker_map.values()), 'lines': clean_lines,
-        'bindings': doc.get('bindings') if isinstance(doc.get('bindings'), dict) else {},
+        'bindings': {ident: {'characterId': item['characterId'], 'instanceId': item['instanceId'],
+                             'voiceProfileId': item['voiceProfileId'], 'defaultSpeed': item['defaultSpeed']}
+                     for ident, item in speaker_map.items()},
+        'bindingsSource': 'speakers',
         'taskId': str(doc.get('taskId') or ''),
         'audioRevision': str(doc.get('audioRevision') or ''),
         'mergeFingerprint': str(doc.get('mergeFingerprint') or ''),
@@ -353,8 +364,8 @@ def normalize(doc):
     result['contentFingerprint'] = sha(json.dumps({
         'mode': result['mode'], 'narratorSpeakerId': narrator,
         'speakers': result['speakers'],
-        'lines': [{k: row[k] for k in ('text', 'speakerId', 'characterId', 'voiceProfileId',
-                                       'speed', 'pauseAfter', 'modelFingerprint')} for row in clean_lines],
+        'lines': [{k: row[k] for k in ('text', 'speakerId', 'characterId', 'instanceId',
+                                       'voiceProfileId', 'speed', 'pauseAfter', 'modelFingerprint')} for row in clean_lines],
     }, ensure_ascii=False, sort_keys=True))
     result['audioRevision'] = result['contentFingerprint']
     for row in result['lines']:
@@ -362,6 +373,7 @@ def normalize(doc):
             'text': row['text'], 'voiceProfileId': row['voiceProfileId'],
             'modelFingerprint': row['modelFingerprint'], 'speed': row['speed'],
             'pauseAfter': row['pauseAfter'], 'characterId': row['characterId'],
+            'instanceId': row['instanceId'],
         }, ensure_ascii=False, sort_keys=True))
     return result
 
@@ -392,7 +404,7 @@ def generate(pid):
         doc['audioRevision'] = doc['contentFingerprint']
         doc['audioStale'] = True
         doc['mergeFingerprint'] = ''
-        doc['sourceText'] = source
+        doc['sourceText'] = immutable_script_text(pid)
         doc['status'] = 'generating'
         doc['generatedAt'] = now()
         doc['updatedAt'] = now()
@@ -471,11 +483,12 @@ def regenerate(pid, payload):
             'text': row['text'], 'voiceProfileId': row['voiceProfileId'],
             'modelFingerprint': row['modelFingerprint'], 'speed': row['speed'],
             'pauseAfter': row['pauseAfter'], 'characterId': row['characterId'],
+            'instanceId': row['instanceId'],
         }, ensure_ascii=False, sort_keys=True))
         doc['contentFingerprint'] = sha(json.dumps({
             'mode': doc['mode'], 'narratorSpeakerId': doc['narratorSpeakerId'],
             'speakers': doc['speakers'],
-            'lines': [{key: line[key] for key in ('text', 'speakerId', 'characterId',
+            'lines': [{key: line[key] for key in ('text', 'speakerId', 'characterId', 'instanceId',
                                                   'voiceProfileId', 'speed', 'pauseAfter',
                                                   'modelFingerprint')} for line in doc['lines']],
         }, ensure_ascii=False, sort_keys=True))
@@ -502,7 +515,17 @@ def _download(task_id, filename):
     return value
 
 
-def _narration_from_doc(doc, task_id, duration, srt):
+def immutable_script_text(pid):
+    """Read the selected immutable script version; never derived from dialogue lines."""
+    directory = m5_projects.project_dir(pid)
+    versions_dir = os.path.join(directory, 'script', 'versions')
+    names = sorted(name for name in os.listdir(versions_dir) if name.endswith('.txt')) if os.path.isdir(versions_dir) else []
+    if not names:
+        return ''
+    return m5_projects._read_text(os.path.join(versions_dir, names[0]))
+
+
+def _narration_from_doc(pid, doc, task_id, duration, srt):
     cues = []
     try:
         cues = m5_projects._parse_srt(srt) or []
@@ -519,16 +542,23 @@ def _narration_from_doc(doc, task_id, duration, srt):
             'actual_start': row['actualStart'], 'actual_end': row['actualEnd'],
             'duration': row['duration'], 'pauseAfter': row['pauseAfter'],
             'speakerId': row['speakerId'], 'speakerLabel': row['speakerLabel'],
-            'characterId': row['characterId'], 'voiceProfileId': row['voiceProfileId'],
+            'characterId': row['characterId'], 'instanceId': row['instanceId'],
+            'voiceProfileId': row['voiceProfileId'],
             'modelFingerprint': row['modelFingerprint'], 'audioRevision': doc['audioRevision'],
             'audioFingerprint': row['audioFingerprint'],
             'audioArtifactId': '%s/chunk_%d.wav' % (task_id, index),
             'speakingMode': 'character' if row['characterId'] else 'narrator',
             'lipSyncClaim': 'none — no phoneme-level lip-sync in M5.5',
         })
+    current_text = '\n'.join(row['text'] for row in doc['lines'])
+    original_text = immutable_script_text(pid)
     return {
-        'text': doc.get('sourceText') or ''.join(row['text'] for row in doc['lines']),
-        'originalText': doc.get('sourceText') or ''.join(row['text'] for row in doc['lines']),
+        'text': current_text,
+        'textRole': 'current spoken text; derived from dialogue lines in the merged audio revision',
+        'currentSpokenText': current_text,
+        'originalText': original_text,
+        'originalTextRole': 'immutable source script; never rewritten by dialogue regeneration',
+        'dialogueRevision': int(doc.get('revision') or 1),
         'duration': float(duration or 0), 'taskId': task_id, 'sourceTaskId': task_id,
         'audio': {'duration': float(duration or 0), 'format': 'mp3', 'revision': doc['audioRevision'],
                   'mergeFingerprint': doc['mergeFingerprint']},
@@ -536,11 +566,19 @@ def _narration_from_doc(doc, task_id, duration, srt):
         'dialogue': {
             'schema': SCHEMA, 'mode': doc['mode'], 'speakers': doc['speakers'],
             'narratorSpeakerId': doc['narratorSpeakerId'],
+            'dialogueRevision': int(doc.get('revision') or 1),
             'audioRevision': doc['audioRevision'], 'mergeFingerprint': doc['mergeFingerprint'],
             'modelFingerprints': {row['voiceProfileId']: row['modelFingerprint'] for row in doc['lines']},
+            'instanceBindings': [{
+                'segmentId': row['id'], 'speakerId': row['speakerId'],
+                'characterId': row['characterId'] or None,
+                'instanceId': row['instanceId'], 'voiceProfileId': row['voiceProfileId'],
+                'speaking': bool(row['characterId']),
+            } for row in doc['lines']],
             'lines': segments, 'estimatedFieldsUsed': False,
-            'policy': 'speaker and character instance are distinct; narrator is off-screen; '
-                      'speaking character requires a valid characterId binding; no phoneme lip-sync.',
+            'policy': 'speaker, character asset and speaking instance are distinct; narrator is off-screen; '
+                      'speaking character requires a valid characterId binding; voice ID is never used to infer speaker; '
+                      'no phoneme-level lip-sync.',
         },
     }
 
@@ -548,6 +586,16 @@ def _narration_from_doc(doc, task_id, duration, srt):
 def merge(pid, payload=None):
     payload = payload if isinstance(payload, dict) else {}
     doc = get(pid)
+    doc['projectId'] = pid
+    doc['sourceText'] = immutable_script_text(pid)
+    if not isinstance(doc.get('bindings'), dict) or not doc['bindings']:
+        doc['bindings'] = {
+            item['id']: {'characterId': item.get('characterId') or '',
+                         'instanceId': item.get('instanceId') or item['id'],
+                         'voiceProfileId': item.get('voiceProfileId') or '',
+                         'defaultSpeed': item.get('defaultSpeed', 1.0)}
+            for item in doc.get('speakers') or [] if isinstance(item, dict) and item.get('id')}
+        doc['bindingsSource'] = 'speakers'
     task_id = str(payload.get('taskId') or doc.get('taskId') or '')
     if not TASK_RE.fullmatch(task_id):
         raise ValueError('invalid task id')
@@ -586,7 +634,11 @@ def merge(pid, payload=None):
     for index, row in enumerate(doc['lines']):
         row['audioStatus'] = 'merged'
         row['audioArtifactId'] = '%s/chunk_%d.wav' % (task_id, index)
-    narration = _narration_from_doc(doc, task_id, duration, srt.decode('utf-8', 'replace'))
+    speaker_map = {item.get('id'): item for item in doc.get('speakers') or [] if isinstance(item, dict)}
+    for row in doc['lines']:
+        speaker = speaker_map.get(row.get('speakerId')) or {}
+        row.setdefault('instanceId', speaker.get('instanceId') or row.get('speakerId') or 'narrator_offscreen')
+    narration = _narration_from_doc(pid, doc, task_id, duration, srt.decode('utf-8', 'replace'))
     narration_sha = m5_projects.sha256_bytes(json.dumps(narration, ensure_ascii=False, sort_keys=True).encode('utf-8'))
     with m5_projects.locked():
         m5_projects._atomic_json(dialogue_file(pid), doc)
@@ -602,6 +654,9 @@ def import_to_director(pid):
     doc = get(pid)
     if doc.get('audioStale'):
         raise ValueError('audio is stale; regenerate or merge before Director import')
+    attached = m5_projects.get_narration(pid).get('narration') or {}
+    if (attached.get('audio') or {}).get('revision') != doc.get('audioRevision'):
+        raise ValueError('attached narration is not current; merge this dialogue revision first')
     handoff = m5_projects.handoff_to_director(pid)
     return {'status': 'ok', 'handoff': handoff, 'audioRevision': doc['audioRevision']}
 

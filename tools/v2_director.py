@@ -561,7 +561,11 @@ def context_for(project):
             },
         },
         'narration': {
-            'text': narration.get('originalText') or ' '.join(s['text'] for s in narration.get('segments', [])),
+            'text': narration.get('text') or '\n'.join(s['text'] for s in narration.get('segments', [])),
+            'textRole': narration.get('textRole') or 'current spoken text',
+            'originalText': narration.get('originalText'),
+            'originalTextRole': narration.get('originalTextRole') or 'immutable source script',
+            'dialogueRevision': narration.get('dialogueRevision'),
             'duration': narration.get('duration'),
             'audio': {k: v for k, v in (narration.get('audio') or {}).items() if k != 'sha256'},
             'audioSha256': (narration.get('audio') or {}).get('sha256'),
@@ -583,19 +587,24 @@ def context_for(project):
             'schema': dialogue_source.get('schema'), 'mode': dialogue_source.get('mode') or 'narration',
             'speakers': dialogue_source.get('speakers') or [],
             'narratorSpeakerId': dialogue_source.get('narratorSpeakerId') or '',
+            'dialogueRevision': dialogue_source.get('dialogueRevision'),
             'audioRevision': dialogue_source.get('audioRevision') or None,
             'mergeFingerprint': dialogue_source.get('mergeFingerprint') or None,
             'modelFingerprints': dialogue_source.get('modelFingerprints') or {},
+            'instanceBindings': dialogue_source.get('instanceBindings') or [],
+            'speakingInstancePolicy': 'Plan dialogueSegments[].character must equal this segment instanceId. '
+                                      'instanceId is not the character asset ID and not the voice ID.',
             'segments': [{
                 'id': item.get('id'), 'speakerId': item.get('speakerId'),
                 'speakerLabel': item.get('speakerLabel'), 'characterId': item.get('characterId') or None,
+                'instanceId': item.get('instanceId'),
                 'voiceProfileId': item.get('voiceProfileId'), 'text': item.get('text'),
                 'actual_start': item.get('actual_start'), 'actual_end': item.get('actual_end'),
                 'duration': item.get('duration'), 'pauseAfter': item.get('pauseAfter'),
                 'speakingMode': item.get('speakingMode') or ('character' if item.get('characterId') else 'narrator'),
                 'speakingCharacterId': item.get('characterId') or None,
-                'speaking': bool(item.get('speakerId')),
-                'lipSyncClaim': item.get('lipSyncClaim') or 'none — no phoneme-level lip-sync in M5.5',
+                'speaking': bool(item.get('characterId')),
+                'lipSyncClaim': item.get('lipSyncClaim') or 'none — no phoneme-level lip-sync; native speech animation only',
             } for item in gap_contract['segments']],
             'estimatedFieldsUsed': False,
             'policy': dialogue_source.get('policy') or
@@ -694,6 +703,15 @@ def instructions_for(context):
         '`supported=false` / `REQUIRES_RUNTIME_EXTENSION`: KHÔNG được đưa vào casting hay plan production.',
         '`actionCompatibility` mô tả characterType/rigFamily/species được phép của từng action; '
         'mảng rỗng nghĩa là "chưa khai báo", không phải "đã chứng minh là không có".',
+        '`speakerId`, `voiceProfileId`, `characterId` và `instanceId` là bốn định danh riêng. '
+        'Không suy luận người nói từ voice ID. Với dialogue, `dialogueSegments[].character` PHẢI bằng '
+        '`instanceId` của segment đó; `instanceBindings` là nguồn chuẩn. Cùng asset cho hai instance '
+        'được phép nhưng hai instance vẫn phải khác nhau.',
+        '`narration.text` là current spoken text theo revision hiện hành; `narration.originalText` là '
+        'kịch bản gốc bất biến, không được thay trong Director JSON. Mọi plan/compile/render phải cùng '
+        '`contextRevision`, `dialogueRevision` và `audioRevision` với context hiện hành.',
+        'Narrator ngoài hình nằm trên audio master nhưng KHÔNG kích hoạt miệng nhân vật. Gap/tail vẫn '
+        'phải nằm trong scene phủ timeline. Không tự đổi voice, script hay actual timestamp.',
         '',
         '## Cấu trúc tối thiểu',
         '',
@@ -727,8 +745,13 @@ def instructions_for(context):
         '- Mọi `start`, `end`, `at` là **giây tuyệt đối** tính từ đầu audio. Không cộng dồn duration để dời segment sau.',
         '- Dùng đúng 100% narration segment, mỗi segment một lần. Không cắt, kéo, tăng tốc hay chèn silence.',
         '- Giữ gap của TaoGiongDoc. Action phải nằm trong khoảng được phân bổ; nếu không vừa, báo lỗi thay vì tự thay thế.',
-        '- `talking: true` mới cho nhân vật mấp máy miệng. Không tự động cho mọi nhân vật nói theo voice-over.',
-        '- Voice-over độc lập với action: dùng `talking:false` cho nhân vật đang diễn trong lúc có narration.',
+        '- `talking: true` mới cho native speech animation, chỉ khi `character` khớp instance đang nói; '
+        'không tự động cho mọi nhân vật nói theo voice-over. Đây là nhép miệng theo thời lượng native, '
+        'không phải phoneme-level lip-sync.',
+        '- Voice-over độc lập với action: dùng `talking:false` cho nhân vật đang diễn trong lúc có narration; '
+        'narrator spoken segment luôn giữ `talking:false`.',
+        '- Action người nghe có thể chạy `together` với speech nếu khác instance và không xung đột kênh; '
+        'action cùng instance đang nói chỉ được phép khi channel tương thích đã kiểm chứng, nếu không báo lỗi.',
         '- Nhiều nhân vật có thể diễn đồng thời nếu action không xung đột; tại một timestamp, '
         'mỗi instance chỉ được gán một action và phải nằm trọn trong scene được phân bổ.',
         '- Mọi scene phải được phủ liên tục từ 0 đến `totalDuration`; không được bỏ narration segment, '
@@ -833,6 +856,23 @@ def validate_plan(project, plan):
     shot_values = set(data['library'].get('camera', {}).get('shotValues', []))
     duration = float(narration.get('duration') or 0)
     segments = {item['id']: item for item in narration.get('segments', [])}
+    dialogue_source = narration.get('dialogue') if isinstance(narration.get('dialogue'), dict) else {}
+    instance_bindings = {}
+    for item in dialogue_source.get('instanceBindings') or []:
+        if isinstance(item, dict) and item.get('segmentId') in segments:
+            instance_bindings[item['segmentId']] = item
+    dialogue_revision = narration.get('dialogueRevision') or dialogue_source.get('dialogueRevision')
+    if dialogue_revision is not None and plan.get('dialogueRevision') is not None \
+            and str(plan.get('dialogueRevision')) != str(dialogue_revision):
+        errors.append('dialogueRevision: stale plan does not match the current dialogue revision')
+    if dialogue_revision and 'dialogueRevision' not in plan:
+        warnings.append(f'dialogueRevision {dialogue_revision!r} is missing from the plan; legacy plans are still accepted')
+    plan_audio_revision = plan.get('audioRevision')
+    current_audio_revision = (narration.get('audio') or {}).get('revision')
+    if plan_audio_revision is not None and plan_audio_revision != current_audio_revision:
+        errors.append('audioRevision: stale plan does not match the imported audio revision')
+    if dialogue_source.get('audioRevision') and dialogue_source.get('audioRevision') != current_audio_revision:
+        errors.append('dialogue audioRevision: attached narration is stale; merge the current dialogue revision first')
     casting = {item.get('instance'): item for item in (plan.get('casting') or [])
                if isinstance(item, dict) and isinstance(item.get('instance'), str)}
     asset_kind = {instance: ('animal' if item.get('characterId') in animals else 'human')
@@ -842,6 +882,13 @@ def validate_plan(project, plan):
     for instance, item in casting.items():
         if item.get('characterId') not in people and item.get('characterId') not in animals:
             errors.append(f'casting.{instance}.characterId: unknown character {item.get("characterId")!r}')
+    shared_assets = {}
+    for instance, item in casting.items():
+        shared_assets.setdefault(item.get('characterId'), set()).add(instance)
+    for asset, instances_for_asset in shared_assets.items():
+        if asset and len(instances_for_asset) > 1:
+            warnings.append(f'casting: asset {asset!r} is shared by distinct instances '
+                            f'{", ".join(sorted(instances_for_asset))}; keep speaking instance bindings distinct')
     scenes = plan.get('scenes')
     if not isinstance(scenes, list) or not scenes:
         errors.append('scenes: a non-empty array is required')
@@ -902,13 +949,29 @@ def validate_plan(project, plan):
             if seg_id in used_segments:
                 errors.append(f'{tag}: segment {seg_id!r} referenced more than once')
             used_segments.add(seg_id)
-            if line.get('character') not in instances:
-                errors.append(f'{tag}.character: character is not in this scene')
             talking = line.get('talking', True)
             if not isinstance(talking, bool):
                 errors.append(f'{tag}.talking: must be true (dialogue) or false (voice-over)')
                 talking = True
             segment = segments[seg_id]
+            binding = instance_bindings.get(seg_id)
+            expected_instance = binding.get('instanceId') if binding else None
+            if expected_instance and line.get('character') != expected_instance:
+                errors.append(f'{tag}.character: expected speaking instance {expected_instance!r}; '
+                              f'got {line.get("character")!r} (voice ID or asset ID is not an instance)')
+            if binding and line.get('speakerId') and line['speakerId'] != binding.get('speakerId'):
+                errors.append(f'{tag}.speakerId: wrong speaker binding for this segment')
+            if binding and not binding.get('speaking'):
+                if talking:
+                    errors.append(f'{tag}.talking: narrator/off-screen segment must use talking:false')
+            elif line.get('character') not in instances:
+                errors.append(f'{tag}.character: character is not in this scene')
+            if binding and binding.get('characterId') and expected_instance:
+                bound_asset = next((who for who in (scene.get('characters') or [])
+                                    if isinstance(who, dict) and who.get('instance') == expected_instance), None)
+                if bound_asset and bound_asset.get('assetId') != binding['characterId']:
+                    errors.append(f'{tag}.character: instance {expected_instance!r} must use character asset '
+                                  f'{binding["characterId"]!r}, got {bound_asset.get("assetId")!r}')
             if segment['start'] + FRAME < start or segment['end'] - FRAME > end:
                 errors.append(f'{tag}: segment time {segment["start"]:.3f}–{segment["end"]:.3f}s outside scene')
             # `talking:false` is narration only: no mouth cue, so it must not reserve the
@@ -1091,6 +1154,8 @@ def make_scene_json(project, plan, scene, waits=None):
     wait_map = {}
     voiceovers = []
     events = plan_events(project, plan, scene, float(scene['start']))
+    scene_instances = {item.get('instance') for item in (scene.get('characters') or [])
+                       if isinstance(item, dict)}
     clock = 0.0
     index = 0
     slots = []
@@ -1106,7 +1171,9 @@ def make_scene_json(project, plan, scene, waits=None):
             # đó đứng yên thêm 0,55s "về chỗ" + 0,1s stepGap trước khi nhận idle → không bao giờ
             # kéo được timestamp sớm lại (flooring ở 0.05s trong lần đo trước).
             upcoming = events[index]
-            who = upcoming.get('character') or scene['characters'][0]['instance']
+            who = upcoming.get('character')
+            if who not in scene_instances:
+                who = scene['characters'][0]['instance']
             script.append({'who': who, 'do': [['idle', wait]]})
             slots.append(('wait', slot))
             clock = at
@@ -1120,13 +1187,17 @@ def make_scene_json(project, plan, scene, waits=None):
             if item['kind'] == 'speech' and not item.get('talking'):
                 seg = item['segment']
                 audio_source = seg.get('audioRef') or seg.get('audioName')
-                voiceovers.append({
+                voiceover = {
                     'id': seg['id'], 'at': round(item['at'], 6),
                     'dur': round(item['end'] - item['at'], 6),
                     'audio': os.path.relpath(audio_source, COMPOSITIONS).replace('\\', '/'),
                     'text': str(seg.get('text') or '').strip(),
-                    'character': item.get('character'),
-                })
+                }
+                # Off-screen narrator is not a rig instance: keep it only as a caption/audio
+                # master event, never as a character turn.
+                if item.get('character') in scene_instances:
+                    voiceover['character'] = item['character']
+                voiceovers.append(voiceover)
         actions = [item for item in group if item['kind'] == 'action']
         expressions = [item for item in group if item['kind'] == 'expression']
         cameras = [item for item in group if item['kind'] == 'camera']

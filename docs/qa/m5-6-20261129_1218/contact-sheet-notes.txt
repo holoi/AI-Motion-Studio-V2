@@ -1,0 +1,8 @@
+M5.6 QA contact sheet — 1920x1080 30 FPS H.264/AAC MP4, run 20261129_1218.
+Tile order (left-to-right, top-to-bottom):
+1. Narrator — frame 21 (~0.70s), off-screen narrator segment; no character mouth action.
+2. Character A speaking — frame 84 (~2.80s), instance nhan_vat_a / asset default; native say active.
+3. Character B speaking — frame 156 (~5.20s), instance nhan_vat_b / asset vet; native say active; listener nod was scheduled on A's line.
+4. Gap / reaction window — frame 261 (~8.70s), between character A line 4 and narrator line 5; no speech animation.
+
+These are timing/identity markers only. They are not visual-quality approval.

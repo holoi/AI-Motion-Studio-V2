@@ -1,0 +1,79 @@
+{
+  "wrong_speaker_instance": {
+    "httpStatus": 422,
+    "ok": false,
+    "errors": [
+      "scenes[0].dialogueSegments[1].character: expected speaking instance 'nhan_vat_a'; got 'nhan_vat_b' (voice ID or asset ID is not an instance)",
+      "scenes[0].actions[0]: action at 1.575s overlaps 'nhan_vat_b' speaking — use another character or place it in a gap (actions appended after `say` shift later captions)"
+    ],
+    "warnings": [
+      "scenes[0].actions[0]: 'nod' is catalog-only, not production-ready",
+      "scenes[0].actions[0]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+    ]
+  },
+  "wrong_speaker_id": {
+    "httpStatus": 422,
+    "ok": false,
+    "errors": [
+      "scenes[0].dialogueSegments[1].speakerId: wrong speaker binding for this segment"
+    ],
+    "warnings": [
+      "scenes[0].actions[0]: 'nod' is catalog-only, not production-ready",
+      "scenes[0].actions[0]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+    ]
+  },
+  "stale_dialogue_revision": {
+    "httpStatus": 422,
+    "ok": false,
+    "errors": [
+      "dialogueRevision: stale plan does not match the current dialogue revision"
+    ],
+    "warnings": [
+      "scenes[0].actions[0]: 'nod' is catalog-only, not production-ready",
+      "scenes[0].actions[0]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+    ]
+  },
+  "unknown_action": {
+    "httpStatus": 422,
+    "ok": false,
+    "errors": [
+      "scenes[0].actions[0].action: unknown action 'fake_action'"
+    ],
+    "warnings": [
+      "scenes[0].actions[0]: 'fake_action' is catalog-only, not production-ready"
+    ]
+  },
+  "unsafe_path": {
+    "httpStatus": 422,
+    "ok": false,
+    "errors": [
+      "plan.scenes[0].id: arbitrary code or path traversal is not allowed",
+      "scenes[0].id: invalid scene id",
+      "narration segments not used by any scene: line_1, line_2, line_3, line_4, line_5, line_6"
+    ],
+    "warnings": [
+      "12.53s of narration after the final scene has no scene"
+    ]
+  },
+  "unsupported_anthropomorphic": {
+    "httpStatus": 422,
+    "ok": false,
+    "errors": [
+      "plan.casting[0].characterType: characterType 'anthropomorphic' is REQUIRES_RUNTIME_EXTENSION — not production-ready"
+    ],
+    "warnings": [
+      "scenes[0].actions[0]: 'nod' is catalog-only, not production-ready",
+      "scenes[0].actions[0]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+    ]
+  },
+  "legacy_plan_shape": {
+    "httpStatus": 200,
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "dialogueRevision 1 is missing from the plan; legacy plans are still accepted",
+      "scenes[0].actions[0]: 'nod' is catalog-only, not production-ready",
+      "scenes[0].actions[0]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+    ]
+  }
+}

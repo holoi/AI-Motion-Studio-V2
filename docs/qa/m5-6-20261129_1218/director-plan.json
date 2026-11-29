@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "m4-director/1",
+  "projectId": "m5_p6fd18ed3191",
+  "contextRevision": "2:8e283746971efa6e",
+  "catalogHash": "98a3bfe9de0293aaad308876802e8bc13d21f3b4f171bad7c762ec0f88ad47d2",
+  "dialogueRevision": 1,
+  "audioRevision": "2a39d4d98815f2ed4deede95b4f5f89303ba2847f05c3e48c4c84bf3becf1321",
+  "planSource": "QA-AUTHORED",
+  "narrationRef": {
+    "audioSha256": "20c54c45db6d98d8045e11a6ee1ecd4c09d06dcaade4d292939ad91294051e0d",
+    "duration": 12.53
+  },
+  "totalDuration": 12.53,
+  "orientation": "landscape",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "fps": 30,
+  "casting": [
+    {
+      "instance": "nhan_vat_a",
+      "characterId": "default",
+      "snapshotRef": null
+    },
+    {
+      "instance": "nhan_vat_b",
+      "characterId": "vet",
+      "snapshotRef": null
+    }
+  ],
+  "scenes": [
+    {
+      "id": "m56_dialogue_qa",
+      "start": 0,
+      "end": 12.53,
+      "background": "living-room",
+      "characters": [
+        {
+          "instance": "nhan_vat_a",
+          "assetId": "default",
+          "x": 420,
+          "height": 640,
+          "snapshotRef": null
+        },
+        {
+          "instance": "nhan_vat_b",
+          "assetId": "vet",
+          "x": 1160,
+          "height": 640,
+          "snapshotRef": null
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "line_1",
+          "character": "narrator",
+          "talking": false,
+          "speakerId": "narrator"
+        },
+        {
+          "segmentId": "line_2",
+          "character": "nhan_vat_a",
+          "talking": true,
+          "speakerId": "nhan_vat_a"
+        },
+        {
+          "segmentId": "line_3",
+          "character": "nhan_vat_b",
+          "talking": true,
+          "speakerId": "nhan_vat_b"
+        },
+        {
+          "segmentId": "line_4",
+          "character": "nhan_vat_a",
+          "talking": true,
+          "speakerId": "nhan_vat_a"
+        },
+        {
+          "segmentId": "line_5",
+          "character": "narrator",
+          "talking": false,
+          "speakerId": "narrator"
+        },
+        {
+          "segmentId": "line_6",
+          "character": "nhan_vat_b",
+          "talking": true,
+          "speakerId": "nhan_vat_b"
+        }
+      ],
+      "actions": [
+        {
+          "id": "m56_listen_nod",
+          "at": 1.575,
+          "character": "nhan_vat_b",
+          "action": "nod",
+          "duration": 1.4,
+          "together": true
+        }
+      ],
+      "expressions": [
+        {
+          "at": 4.667,
+          "character": "nhan_vat_a",
+          "expression": "happy"
+        }
+      ],
+      "props": [],
+      "cameraTracks": [
+        {
+          "at": 0,
+          "shot": "wide"
+        },
+        {
+          "at": 4.667,
+          "shot": "chest"
+        },
+        {
+          "at": 9.132,
+          "shot": "wide"
+        }
+      ],
+      "transitions": []
+    }
+  ]
+}

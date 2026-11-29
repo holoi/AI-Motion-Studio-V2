@@ -1,0 +1,56 @@
+﻿{
+    "id":  "m428022333b4ea",
+    "scene":  "m5_p6fd18ed3191",
+    "status":  "done",
+    "progress":  100,
+    "force":  false,
+    "cancelRequested":  false,
+    "logTail":  [
+                    "scene m56_dialogue_qa → rendering 12.530s / 376 frames",
+                    "scene m56_dialogue_qa → ready (1414151 bytes)",
+                    "ghép audio thật và kiểm tra MP4…",
+                    "render complete: v2/output/m5_p6fd18ed3191-director-v2-8c747ab82628.mp4"
+                ],
+    "phase":  "done",
+    "currentScene":  "m56_dialogue_qa",
+    "scenesDone":  1,
+    "startedAt":  1795929533.8419883,
+    "log":  "v2/render/jobs/m428022333b4ea.log",
+    "pid":  11208,
+    "totalScenes":  1,
+    "output":  "v2/output/m5_p6fd18ed3191-director-v2-8c747ab82628.mp4",
+    "verify":  {
+                   "ok":  true,
+                   "duration":  12.533333,
+                   "expected":  12.53,
+                   "videoDuration":  "12.533333",
+                   "videoFrames":  376,
+                   "fps":  "30/1",
+                   "width":  1920,
+                   "height":  1080,
+                   "videoCodec":  "h264",
+                   "audioCodec":  "aac",
+                   "sampleRate":  "44100",
+                   "channels":  1,
+                   "sha256":  "f7a38aaee84f38112ed5842ad335c073b10411557fea438dca8c9550e5bdcdd1",
+                   "bytes":  1554842,
+                   "path":  "v2/output/m5_p6fd18ed3191-director-v2-8c747ab82628.mp4",
+                   "audioSha256":  "20c54c45db6d98d8045e11a6ee1ecd4c09d06dcaade4d292939ad91294051e0d"
+               },
+    "fingerprint":  "8c747ab82628a22c5cf349c25344973c48c2bc47e41f33e3734fcf3f4e8e6fc3",
+    "revision":  {
+                     "name":  "",
+                     "contextRevision":  "2:8e283746971efa6e",
+                     "fingerprint":  "8c747ab82628a22c5cf349c25344973c48c2bc47e41f33e3734fcf3f4e8e6fc3",
+                     "short":  "8c747ab82628"
+                 },
+    "outputSha256":  "f7a38aaee84f38112ed5842ad335c073b10411557fea438dca8c9550e5bdcdd1",
+    "outputBytes":  1554842,
+    "compileFingerprint":  "8c747ab82628a22c5cf349c25344973c48c2bc47e41f33e3734fcf3f4e8e6fc3",
+    "cancelKill":  {
+                       "pid":  11208,
+                       "killed":  true,
+                       "detail":  "ERROR: The process \"11208\" not found."
+                   },
+    "finishedAt":  1795929628.3984046
+}

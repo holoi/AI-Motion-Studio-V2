@@ -1,0 +1,564 @@
+{
+  "ok": true,
+  "scenes": [
+    {
+      "id": "m56_dialogue_qa",
+      "compositionId": "m4_m5_p6fd18ed3191_m56_dialogue_qa",
+      "start": 0,
+      "end": 12.53,
+      "duration": 12.53,
+      "measuredDuration": 15.1,
+      "sceneJsonSha256": "3556a442ba1805f5df3f0a51aff09b6652c07bbae9da8644696805d460d2c5fa",
+      "compositionSha256": "008f81ec49e131f5575c4ca04c3c5dcc2870a23230778244ed2a899d97ab290f",
+      "warnings": [],
+      "ok": true,
+      "build": {
+        "ok": true,
+        "scene": "m4_m5_p6fd18ed3191_m56_dialogue_qa",
+        "output": "v2/scenes/m4_m5_p6fd18ed3191_m56_dialogue_qa",
+        "duration": 15.1,
+        "timelineDuration": 15.1,
+        "durationSource": "timings.json / composition data-duration",
+        "rawTimelineDuration": null,
+        "captionLayout": {
+          "enabled": true,
+          "leftPercent": 50,
+          "widthPercent": 72,
+          "topPercent": null,
+          "bottomPercent": 5,
+          "fontSize": 44,
+          "color": "#f5f8fa",
+          "outline": true,
+          "background": true,
+          "align": "center",
+          "maxChars": 42,
+          "maxLines": 2,
+          "padding": 10,
+          "cameraFill": 0.66,
+          "cameraCenterY": 0.45,
+          "safeMargins": {
+            "top": 60,
+            "right": 80,
+            "bottom": 48,
+            "left": 80
+          },
+          "orientation": "landscape"
+        },
+        "problems": [],
+        "warnings": [],
+        "storyWarnings": [],
+        "snapshots": [],
+        "info": {
+          "customAnimals": {},
+          "orientation": "landscape",
+          "aspectRatio": "16:9",
+          "backgroundImage": "../data/backgrounds/living-room.svg",
+          "characters": 2,
+          "turns": 12,
+          "problems": 0
+        },
+        "log": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\m4_m5_p6fd18ed3191_m56_dialogue_qa\\index.html\n  2 characters · 12 script entries · 4 voice lines · 2 voice-over cues · 15.1 s\n  m4_m5_p6fd18ed3191_line_2.mp3: nhan_vat_a at 1.57 s (2.49 s)\n  m4_m5_p6fd18ed3191_line_3.mp3: nhan_vat_b at 4.67 s (1.43 s)\n  m4_m5_p6fd18ed3191_line_4.mp3: nhan_vat_a at 6.40 s (1.93 s)\n  m4_m5_p6fd18ed3191_line_6.mp3: nhan_vat_b at 11.06 s (1.27 s)\n  voice-over line_1: at 0.00 s (1.38 s)\n  voice-over line_5: at 9.13 s (1.53 s)\nnext: sh tools/peek.sh v2\\scenes\\m4_m5_p6fd18ed3191_m56_dialogue_qa\\index.html      # timings, warnings and a contact sheet\n",
+        "indexSha256": "9688816d820c9c1a9f268704cd6d7c675a4586a59c157d31a77c05f9dd03ed21"
+      },
+      "waits": {
+        "w0": 1.325,
+        "w1": 0.6,
+        "w2": 0.115,
+        "w3": 0.8,
+        "w4": 1.128,
+        "w5": 0.0
+      },
+      "history": [
+        {
+          "attempt": 1,
+          "duration": 15.8,
+          "lines": [
+            {
+              "start": 1.575,
+              "end": 4.065,
+              "text": "Ủa, nay đi đâu sớm vậy?"
+            },
+            {
+              "start": 4.665,
+              "end": 6.095,
+              "text": "Đi làm chứ đi đâu!"
+            },
+            {
+              "start": 6.585,
+              "end": 8.515,
+              "text": "Tưởng nay là Chủ nhật chứ!"
+            },
+            {
+              "start": 11.791,
+              "end": 13.061,
+              "text": "Thế thì đi thôi."
+            },
+            {
+              "start": 0,
+              "end": 1.375,
+              "text": "Một buổi sáng nọ."
+            },
+            {
+              "start": 9.132,
+              "end": 10.658,
+              "text": "Hai người cùng cười."
+            }
+          ],
+          "adjusted": [
+            {
+              "wait": "w2",
+              "delta": -0.185
+            },
+            {
+              "wait": "w4",
+              "delta": -0.733
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "duration": 14.9,
+          "lines": [
+            {
+              "start": 1.575,
+              "end": 4.065,
+              "text": "Ủa, nay đi đâu sớm vậy?"
+            },
+            {
+              "start": 4.665,
+              "end": 6.095,
+              "text": "Đi làm chứ đi đâu!"
+            },
+            {
+              "start": 6.4,
+              "end": 8.33,
+              "text": "Tưởng nay là Chủ nhật chứ!"
+            },
+            {
+              "start": 10.873,
+              "end": 12.142999999999999,
+              "text": "Thế thì đi thôi."
+            },
+            {
+              "start": 0,
+              "end": 1.375,
+              "text": "Một buổi sáng nọ."
+            },
+            {
+              "start": 9.132,
+              "end": 10.658,
+              "text": "Hai người cùng cười."
+            }
+          ],
+          "adjusted": [
+            {
+              "wait": "w4",
+              "delta": 0.185
+            }
+          ]
+        },
+        {
+          "attempt": 3,
+          "duration": 15.1,
+          "lines": [
+            {
+              "start": 1.575,
+              "end": 4.065,
+              "text": "Ủa, nay đi đâu sớm vậy?"
+            },
+            {
+              "start": 4.665,
+              "end": 6.095,
+              "text": "Đi làm chứ đi đâu!"
+            },
+            {
+              "start": 6.4,
+              "end": 8.33,
+              "text": "Tưởng nay là Chủ nhật chứ!"
+            },
+            {
+              "start": 11.058,
+              "end": 12.328,
+              "text": "Thế thì đi thôi."
+            },
+            {
+              "start": 0,
+              "end": 1.375,
+              "text": "Một buổi sáng nọ."
+            },
+            {
+              "start": 9.132,
+              "end": 10.658,
+              "text": "Hai người cùng cười."
+            }
+          ],
+          "adjusted": []
+        }
+      ],
+      "slots": [
+        [
+          "event",
+          "camera:0.0"
+        ],
+        [
+          "wait",
+          "w0"
+        ],
+        [
+          "event",
+          "speech:line_2"
+        ],
+        [
+          "wait",
+          "w1"
+        ],
+        [
+          "event",
+          "speech:line_3"
+        ],
+        [
+          "wait",
+          "w2"
+        ],
+        [
+          "event",
+          "speech:line_4"
+        ],
+        [
+          "wait",
+          "w3"
+        ],
+        [
+          "event",
+          "camera:9.132"
+        ],
+        [
+          "wait",
+          "w4"
+        ],
+        [
+          "event",
+          "speech:line_6"
+        ],
+        [
+          "wait",
+          "w5"
+        ]
+      ],
+      "sceneFile": "v2/scenes/m4_m5_p6fd18ed3191_m56_dialogue_qa.json",
+      "composition": "v2/scenes/m4_m5_p6fd18ed3191_m56_dialogue_qa",
+      "actionTargets": [
+        {
+          "id": "m56_listen_nod",
+          "action": "nod",
+          "character": "nhan_vat_b",
+          "relativeAt": 1.575,
+          "absoluteAt": 1.575,
+          "plannedDuration": 1.4,
+          "steps": [
+            "nod"
+          ]
+        }
+      ],
+      "actionTiming": [
+        {
+          "id": "m56_listen_nod",
+          "character": "nhan_vat_b",
+          "action": "nod",
+          "plannedStart": 1.575,
+          "actualStart": 1.575,
+          "plannedEnd": 2.975,
+          "actualEnd": 2.975,
+          "plannedDuration": 1.4,
+          "actualDuration": 1.4,
+          "durationSource": "plan",
+          "deltaSeconds": 0.0,
+          "deltaFrames": 0.0,
+          "status": "PASS",
+          "reasons": [],
+          "compiledStep": "nod"
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "projectId": "m5_p6fd18ed3191",
+  "revision": {
+    "name": "",
+    "contextRevision": "2:8e283746971efa6e",
+    "fingerprint": "8c747ab82628a22c5cf349c25344973c48c2bc47e41f33e3734fcf3f4e8e6fc3",
+    "short": "8c747ab82628"
+  },
+  "duration": 12.53,
+  "compiledAt": "2026-11-29T05:17:57+00:00",
+  "fingerprint": "8c747ab82628a22c5cf349c25344973c48c2bc47e41f33e3734fcf3f4e8e6fc3",
+  "compileVersion": "m4-compile/5",
+  "plan": {
+    "schemaVersion": "m4-director/1",
+    "projectId": "m5_p6fd18ed3191",
+    "contextRevision": "2:8e283746971efa6e",
+    "catalogHash": "98a3bfe9de0293aaad308876802e8bc13d21f3b4f171bad7c762ec0f88ad47d2",
+    "dialogueRevision": 1,
+    "audioRevision": "2a39d4d98815f2ed4deede95b4f5f89303ba2847f05c3e48c4c84bf3becf1321",
+    "planSource": "QA-AUTHORED",
+    "narrationRef": {
+      "audioSha256": "20c54c45db6d98d8045e11a6ee1ecd4c09d06dcaade4d292939ad91294051e0d",
+      "duration": 12.53
+    },
+    "totalDuration": 12.53,
+    "orientation": "landscape",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "fps": 30,
+    "casting": [
+      {
+        "instance": "nhan_vat_a",
+        "characterId": "default",
+        "snapshotRef": null
+      },
+      {
+        "instance": "nhan_vat_b",
+        "characterId": "vet",
+        "snapshotRef": null
+      }
+    ],
+    "scenes": [
+      {
+        "id": "m56_dialogue_qa",
+        "start": 0,
+        "end": 12.53,
+        "background": "living-room",
+        "characters": [
+          {
+            "instance": "nhan_vat_a",
+            "assetId": "default",
+            "x": 420,
+            "height": 640,
+            "snapshotRef": null
+          },
+          {
+            "instance": "nhan_vat_b",
+            "assetId": "vet",
+            "x": 1160,
+            "height": 640,
+            "snapshotRef": null
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "line_1",
+            "character": "narrator",
+            "talking": false,
+            "speakerId": "narrator"
+          },
+          {
+            "segmentId": "line_2",
+            "character": "nhan_vat_a",
+            "talking": true,
+            "speakerId": "nhan_vat_a"
+          },
+          {
+            "segmentId": "line_3",
+            "character": "nhan_vat_b",
+            "talking": true,
+            "speakerId": "nhan_vat_b"
+          },
+          {
+            "segmentId": "line_4",
+            "character": "nhan_vat_a",
+            "talking": true,
+            "speakerId": "nhan_vat_a"
+          },
+          {
+            "segmentId": "line_5",
+            "character": "narrator",
+            "talking": false,
+            "speakerId": "narrator"
+          },
+          {
+            "segmentId": "line_6",
+            "character": "nhan_vat_b",
+            "talking": true,
+            "speakerId": "nhan_vat_b"
+          }
+        ],
+        "actions": [
+          {
+            "id": "m56_listen_nod",
+            "at": 1.575,
+            "character": "nhan_vat_b",
+            "action": "nod",
+            "duration": 1.4,
+            "together": true
+          }
+        ],
+        "expressions": [
+          {
+            "at": 4.667,
+            "character": "nhan_vat_a",
+            "expression": "happy"
+          }
+        ],
+        "props": [],
+        "cameraTracks": [
+          {
+            "at": 0,
+            "shot": "wide"
+          },
+          {
+            "at": 4.667,
+            "shot": "chest"
+          },
+          {
+            "at": 9.132,
+            "shot": "wide"
+          }
+        ],
+        "transitions": []
+      }
+    ]
+  },
+  "sync": {
+    "status": "PASS",
+    "frameSeconds": 0.03333333333333333,
+    "rounding": " timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ",
+    "segments": [
+      {
+        "segmentId": "line_1",
+        "text": "Một buổi sáng nọ.",
+        "scene": "m56_dialogue_qa",
+        "sourceStart": 0.0,
+        "sourceEnd": 1.375,
+        "compiledStart": 0.0,
+        "compiledEnd": 1.375,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 0,
+        "compiledFrameStart": 0,
+        "pass": true
+      },
+      {
+        "segmentId": "line_2",
+        "text": "Ủa, nay đi đâu sớm vậy?",
+        "scene": "m56_dialogue_qa",
+        "sourceStart": 1.575,
+        "sourceEnd": 4.067,
+        "compiledStart": 1.575,
+        "compiledEnd": 4.065,
+        "deltaStart": 0.0,
+        "deltaEnd": -0.002,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 47,
+        "compiledFrameStart": 47,
+        "pass": true
+      },
+      {
+        "segmentId": "line_3",
+        "text": "Đi làm chứ đi đâu!",
+        "scene": "m56_dialogue_qa",
+        "sourceStart": 4.667,
+        "sourceEnd": 6.1,
+        "compiledStart": 4.665,
+        "compiledEnd": 6.095,
+        "deltaStart": -0.002,
+        "deltaEnd": -0.005,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 140,
+        "compiledFrameStart": 140,
+        "pass": true
+      },
+      {
+        "segmentId": "line_4",
+        "text": "Tưởng nay là Chủ nhật chứ!",
+        "scene": "m56_dialogue_qa",
+        "sourceStart": 6.4,
+        "sourceEnd": 8.332,
+        "compiledStart": 6.4,
+        "compiledEnd": 8.33,
+        "deltaStart": 0.0,
+        "deltaEnd": -0.002,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 192,
+        "compiledFrameStart": 192,
+        "pass": true
+      },
+      {
+        "segmentId": "line_5",
+        "text": "Hai người cùng cười.",
+        "scene": "m56_dialogue_qa",
+        "sourceStart": 9.132,
+        "sourceEnd": 10.658,
+        "compiledStart": 9.132,
+        "compiledEnd": 10.658,
+        "deltaStart": 0.0,
+        "deltaEnd": 0.0,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 274,
+        "compiledFrameStart": 274,
+        "pass": true
+      },
+      {
+        "segmentId": "line_6",
+        "text": "Thế thì đi thôi.",
+        "scene": "m56_dialogue_qa",
+        "sourceStart": 11.058,
+        "sourceEnd": 12.329,
+        "compiledStart": 11.058,
+        "compiledEnd": 12.328,
+        "deltaStart": 0.0,
+        "deltaEnd": -0.001,
+        "framesStart": 0,
+        "framesEnd": 0,
+        "sourceFrameStart": 332,
+        "compiledFrameStart": 332,
+        "pass": true
+      }
+    ],
+    "problems": [],
+    "audio": {
+      "duration": 12.53,
+      "format": "mp3",
+      "revision": "2a39d4d98815f2ed4deede95b4f5f89303ba2847f05c3e48c4c84bf3becf1321",
+      "mergeFingerprint": "40838941a41a3ed24a7595b8a9a1668ee89323b4df36d83c01b69fd0ef79ad11",
+      "codec": "mp3",
+      "size": 503684,
+      "sha256": "20c54c45db6d98d8045e11a6ee1ecd4c09d06dcaade4d292939ad91294051e0d",
+      "integrity": "copied from unified project"
+    },
+    "gaps": [
+      {
+        "after": "line_1",
+        "declared": 0.2,
+        "compiled": 0.2
+      },
+      {
+        "after": "line_2",
+        "declared": 0.6,
+        "compiled": 0.6
+      },
+      {
+        "after": "line_3",
+        "declared": 0.3,
+        "compiled": 0.305
+      },
+      {
+        "after": "line_4",
+        "declared": 0.8,
+        "compiled": 0.802
+      },
+      {
+        "after": "line_5",
+        "declared": 0.4,
+        "compiled": 0.4
+      }
+    ]
+  }
+}

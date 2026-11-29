@@ -19,10 +19,17 @@
       <label for="project">Dự án hiện tại</label>
       <select id="project"><option value="">Chưa có dự án</option></select>
     </div>
+    <div class="field" style="min-width:260px">
+      <label for="uiMode">Chế độ kịch bản</label>
+      <select id="uiMode">
+        <option value="narration">Narration — một người dẫn</option>
+        <option value="dialogue">Dialogue — nhiều người nói</option>
+      </select>
+    </div>
   </div>
   <div id="notice" class="notice" hidden></div>
   <div class="layout-wide">
-    <section class="panel">
+    <section class="panel" id="scriptEditorPanel">
       <div class="panel-head">
         <h2>Kịch bản hiện tại</h2>
         <div class="btn-row">
@@ -46,11 +53,9 @@
     <div class="panel-head">
       <h2>Hội thoại nhiều người nói (M5.5)</h2>
       <div class="btn-row">
-        <select id="dlgMode" class="field" aria-label="Chế độ kịch bản">
-          <option value="narration">Narration Mode — một người dẫn</option>
-          <option value="dialogue">Dialogue Mode — nhiều người nói</option>
-        </select>
+        <span id="dlgMode" class="status-pill" data-mode="narration">Narration Mode</span>
         <button id="parseDlg" class="btn small" type="button" disabled>Phân tách & kiểm tra</button>
+        <button id="addDlgLine" class="btn small" type="button" disabled>Thêm câu</button>
         <button id="saveDlg" class="btn primary small" type="button" disabled>Lưu revision hội thoại</button>
       </div>
     </div>
@@ -81,11 +86,21 @@ function speakerById(id) {
   return (dialogueDoc.speakers || []).find((item) => item.id === id) || {};
 }
 
+function applyMode(mode) {
+  const dialogue = mode === 'dialogue';
+  $('scriptEditorPanel').hidden = dialogue;
+  $('dialoguePanel').hidden = !dialogue;
+  $('dlgMode').dataset.mode = mode;
+  $('dlgMode').textContent = dialogue ? 'Dialogue Mode — nguồn chuẩn' : 'Narration Mode — nguồn chuẩn';
+  if (dialogueDoc) dialogueDoc.mode = mode;
+}
+
 function renderDialogue(doc) {
   dialogueDoc = doc;
-  $('dlgMode').value = doc.mode || 'narration';
+  $('uiMode').value = doc.mode || 'narration';
+  applyMode($('uiMode').value);
   $('dlgText').value = (doc.lines || []).map((line) => `${line.speakerLabel}: ${line.text}`).join('\n');
-  $('dlgMeta').textContent = `${(doc.lines || []).length} câu · revision r${doc.revision || 1} · audio ${doc.audioRevision ? doc.audioRevision.slice(0, 12) : 'chưa tạo'}${doc.audioStale ? ' · CẦN GENERATE LẠI' : ''}`;
+  $('dlgMeta').textContent = `${(doc.lines || []).length} câu · revision r${doc.revision || 1} · audio ${doc.audioRevision ? doc.audioRevision.slice(0, 12) : 'chưa tạo'}${doc.audioStale ? ' · CẦN GENERATE LẠI' : ''} · instance binding: ${(doc.bindingsSource || (doc.bindings && Object.keys(doc.bindings).length ? 'legacy' : 'speakers'))}`;
   const voices = voiceProfiles.length ? voiceProfiles : [{ voiceId: 'minhquang', displayName: 'Minh Quang' }, { voiceId: 'ngochuyen', displayName: 'Ngọc Huyền' }];
   const people = characterOptions.length ? characterOptions : [];
   $('dlgReview').innerHTML = (doc.lines || []).map((line, index) => {
@@ -94,14 +109,18 @@ function renderDialogue(doc) {
       .concat(people.map((item) => `<option value="${esc(item.id)}"${item.id === (line.characterId || speaker.characterId) ? ' selected' : ''}>${esc(item.name || item.id)}</option>`)).join('');
     return `<div class="action-row" data-line="${index}">
       <div class="info" style="min-width:320px">
-        <strong>#${index + 1} · ${esc(line.speakerLabel)}</strong><br>
+        <strong>#${index + 1}</strong><br>
+        <input class="line-label" value="${esc(line.speakerLabel)}" aria-label="Người nói ${index + 1}" style="width:120px">
         <input class="line-text" value="${esc(line.text)}" style="width:100%;min-width:300px" aria-label="Lời thoại ${index + 1}">
       </div>
+      <input class="line-instance" value="${esc(line.instanceId || speaker.instanceId || line.speakerId)}" aria-label="Instance ${index + 1}" style="width:120px" title="instanceId trong scene">
       <select class="line-character" aria-label="Nhân vật ${index + 1}">${characterChoices}</select>
       <select class="line-voice" aria-label="Giọng ${index + 1}">${voices.map((v) => `<option value="${esc(v.voiceId)}"${v.voiceId === line.voiceProfileId ? ' selected' : ''}>${esc(v.displayName)}</option>`).join('')}</select>
       <input class="line-speed" type="number" min="0.8" max="1.2" step="0.05" value="${esc(line.speed)}" aria-label="Tốc độ ${index + 1}" style="width:76px">
       <input class="line-pause" type="number" min="0" max="3" step="0.05" value="${esc(line.pauseAfter)}" aria-label="Nghỉ sau ${index + 1}" style="width:76px">
       <span class="status-pill ${line.audioStatus === 'merged' ? 'good' : 'warn'}">${esc(line.audioStatus || 'missing')}</span>
+      <button class="btn small" type="button" data-up="${index}" aria-label="Đẩy lên">↑</button>
+      <button class="btn small" type="button" data-down="${index}" aria-label="Kéo xuống">↓</button>
       <button class="btn small" type="button" data-del="${index}">Xóa</button>
     </div>`;
   }).join('') || '<div class="m5-empty">Chưa có câu thoại. Nhập kịch bản và bấm “Phân tách & kiểm tra”.</div>';
@@ -110,17 +129,21 @@ function renderDialogue(doc) {
 function collectDialogue() {
   if (!dialogueDoc) return null;
   const doc = JSON.parse(JSON.stringify(dialogueDoc));
-  doc.mode = $('dlgMode').value;
+  doc.mode = $('uiMode').value;
   doc.lines = Array.from(document.querySelectorAll('#dlgReview [data-line]')).map((row) => {
     const index = Number(row.dataset.line);
     const line = doc.lines[index];
+    line.speakerLabel = row.querySelector('.line-label').value.trim() || line.speakerLabel;
     line.text = row.querySelector('.line-text').value.trim();
+    line.instanceId = row.querySelector('.line-instance').value.trim() || line.speakerId;
     line.characterId = row.querySelector('.line-character').value;
     line.voiceProfileId = row.querySelector('.line-voice').value;
     line.speed = Number(row.querySelector('.line-speed').value);
     line.pauseAfter = Number(row.querySelector('.line-pause').value);
     const speaker = speakerById(line.speakerId);
     if (speaker) {
+      speaker.label = line.speakerLabel;
+      speaker.instanceId = line.instanceId;
       speaker.characterId = line.characterId;
       speaker.voiceProfileId = line.voiceProfileId;
       speaker.defaultSpeed = line.speed;
@@ -165,6 +188,7 @@ function empty() {
   $('versions').innerHTML = '<div class="m5-empty">Chưa có dự án. Tạo dự án trong trang Quản lý dự án.</div>';
   $('voiceLink').href = 'voice.html';
   $('parseDlg').disabled = true;
+  $('addDlgLine').disabled = true;
   $('saveDlg').disabled = true;
   $('dlgText').disabled = true;
   dialogueDoc = null;
@@ -201,6 +225,7 @@ async function load(pid) {
     dirty = false;
     $('voiceLink').href = projectLink('voice.html', pid);
     $('parseDlg').disabled = false;
+    $('addDlgLine').disabled = false;
     $('saveDlg').disabled = false;
     $('dlgText').disabled = false;
     let saved = null;
@@ -225,7 +250,9 @@ async function load(pid) {
     busy(false);
     saveState('Đã đồng bộ');
     status('Kịch bản · ' + (project.name || 'dự án'));
-    window.__m5Ready = { page: 'script', project: pid, versions: versions.length };
+    window.__m5Ready = { page: 'script', project: pid, versions: versions.length,
+      mode: $('uiMode').value, dialogueLines: (dialogueDoc.lines || []).length,
+      visibleEditor: $('uiMode').value === 'dialogue' ? 'dialogue' : 'script' };
   } catch (error) {
     const message = error && error.message ? error.message : 'lỗi không xác định';
     busy(true, 'Không tải được kịch bản: ' + message, true);
@@ -277,7 +304,7 @@ $('parseDlg').onclick = async () => {
   try {
     const result = await m5post('/dialogue/parse', { text: $('dlgText').value });
     const doc = result.dialogue;
-    doc.mode = $('dlgMode').value || 'dialogue';
+    doc.mode = $('uiMode').value || 'dialogue';
     doc.narratorSpeakerId = (doc.speakers || []).find((s) => s.id === 'narrator') ? 'narrator' : '';
     for (const speaker of doc.speakers || []) {
       speaker.voiceProfileId = speaker.id === 'narrator' ? 'minhquang' : 'ngochuyen';
@@ -302,11 +329,42 @@ $('saveDlg').onclick = async () => {
   } catch (error) { note(esc(error && error.message), 'err'); }
 };
 
-$('dlgReview').onclick = (event) => {
-  const button = event.target.closest('button[data-del]');
-  if (!button || !dialogueDoc) return;
-  dialogueDoc.lines.splice(Number(button.dataset.del), 1);
+$('uiMode').addEventListener('change', () => {
+  if (!dialogueDoc) { applyMode($('uiMode').value); return; }
+  const doc = collectDialogue() || dialogueDoc;
+  doc.mode = $('uiMode').value;
+  renderDialogue(doc);
+  note($('uiMode').value === 'dialogue'
+    ? 'Dialogue Mode: structured dialogue editor là nguồn chuẩn.'
+    : 'Narration Mode: kịch bản văn bản là nguồn chuẩn.');
+});
+
+$('addDlgLine').onclick = () => {
+  if (!dialogueDoc) return;
+  const speaker = (dialogueDoc.speakers || [])[0] || { id: 'narrator', label: 'Người dẫn chuyện' };
+  dialogueDoc.lines.push({ id: 'line_' + Date.now(), speakerId: speaker.id,
+    speakerLabel: speaker.label || speaker.id, characterId: speaker.characterId || '',
+    instanceId: speaker.instanceId || speaker.id, voiceProfileId: speaker.voiceProfileId || 'minhquang',
+    speed: speaker.defaultSpeed || 1, pauseAfter: 0.25, text: '', audioStatus: 'missing' });
   renderDialogue(dialogueDoc);
+};
+
+$('dlgReview').onclick = (event) => {
+  if (!dialogueDoc) return;
+  const doc = collectDialogue() || dialogueDoc;
+  const del = event.target.closest('button[data-del]');
+  const up = event.target.closest('button[data-up]');
+  const down = event.target.closest('button[data-down]');
+  if (del) doc.lines.splice(Number(del.dataset.del), 1);
+  else if (up) {
+    const i = Number(up.dataset.up);
+    if (i > 0) [doc.lines[i - 1], doc.lines[i]] = [doc.lines[i], doc.lines[i - 1]];
+  } else if (down) {
+    const i = Number(down.dataset.down);
+    if (i < doc.lines.length - 1) [doc.lines[i + 1], doc.lines[i]] = [doc.lines[i], doc.lines[i + 1]];
+  } else return;
+  renderDialogue(doc);
+  note('Thứ tự câu đã cập nhật trong bộ nhớ; bấm “Lưu revision hội thoại” để lưu.');
 };
 
 loadEditorOptions();
