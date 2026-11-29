@@ -1,0 +1,256 @@
+{
+  "runId": "20261129_1248_retry1",
+  "baseline": "12d99b2",
+  "sourceProjectId": "p6fd18ed3191",
+  "qaProjectId": "p26def00b958",
+  "sourceTaskId": "634319544d2c",
+  "isolatedTaskId": "256bdd1f661e",
+  "switchLineIndex": 4,
+  "switchedFromVoice": "minhquang",
+  "switchedToVoice": "ngochuyen",
+  "statuses": {
+    "FINGERPRINT_MIGRATION_STATUS": "PASS",
+    "TARGETED_INVALIDATION_STATUS": "PASS",
+    "AUDIO_STALE_STATE_STATUS": "PASS",
+    "QA_COPY_ISOLATION_STATUS": "PASS",
+    "REAL_VOICE_SWITCH_STATUS": "PASS",
+    "UNCHANGED_CHUNK_HASH_STATUS": "PASS",
+    "ORIGINAL_FIXTURE_PRESERVATION_STATUS": "PASS",
+    "AUDIO_MERGE_STATUS": "PASS",
+    "RUNTIME_TIMING_EVIDENCE_STATUS": "NOT_MEASURED",
+    "COMPOSITION_DURATION_CONTRACT_STATUS": "PASS",
+    "BROWSER_QA_SCRIPT_STATUS": "PASS",
+    "TIMEOUT_POLICY_STATUS": "PASS",
+    "TECHNICAL_STATUS": "PASS"
+  },
+  "details": {
+    "baseline": {
+      "revision": 1,
+      "audioRevision": "2a39d4d98815f2ed4deede95b4f5f89303ba2847f05c3e48c4c84bf3becf1321",
+      "mergeFingerprint": "40838941a41a3ed24a7595b8a9a1668ee89323b4df36d83c01b69fd0ef79ad11",
+      "lines": [
+        {
+          "voiceProfileId": "minhquang",
+          "modelFingerprint": "2481d5fb5a4a0c509fd3b83735e18f73",
+          "synthesisFingerprint": "5ee896bf4ca0183f54236cb3fc5596b63c2e79ca5a9fe60333c8319b2eb41362",
+          "mergedSynthesisFingerprint": "5ee896bf4ca0183f54236cb3fc5596b63c2e79ca5a9fe60333c8319b2eb41362",
+          "audioStatus": "merged",
+          "audioArtifactId": "634319544d2c/chunk_0.wav",
+          "audioSha256": "b46f6a72b45f84d11f34c6e1ff6210b533d82a3259442ecb4d4649d1e49271cd",
+          "actualStart": 0,
+          "actualEnd": 1.375,
+          "duration": 1.375
+        },
+        {
+          "voiceProfileId": "ngochuyen",
+          "modelFingerprint": "f494be65c8b679925960a21dc32e3160",
+          "synthesisFingerprint": "6f9b16036ed3a9fbaeb568d4a16dd2a73485c42cb64f3fdc17de63290bd00852",
+          "mergedSynthesisFingerprint": "6f9b16036ed3a9fbaeb568d4a16dd2a73485c42cb64f3fdc17de63290bd00852",
+          "audioStatus": "merged",
+          "audioArtifactId": "634319544d2c/chunk_1.wav",
+          "audioSha256": "1875398f779fba78c7cd2b1e8876c0e4a8a4024a42c150a451fb96754a8bcdb7",
+          "actualStart": 1.575,
+          "actualEnd": 4.067,
+          "duration": 2.492
+        },
+        {
+          "voiceProfileId": "minhquang",
+          "modelFingerprint": "2481d5fb5a4a0c509fd3b83735e18f73",
+          "synthesisFingerprint": "b4b97bd0c814c603edda6edd723237f7943683cd8cb3f86bc4b8ab09fde7edab",
+          "mergedSynthesisFingerprint": "b4b97bd0c814c603edda6edd723237f7943683cd8cb3f86bc4b8ab09fde7edab",
+          "audioStatus": "merged",
+          "audioArtifactId": "634319544d2c/chunk_2.wav",
+          "audioSha256": "83495dd6eb9c18e61e3e8f039ccae06a8f4b8488a758897ed1db5307bd740d58",
+          "actualStart": 4.667,
+          "actualEnd": 6.1,
+          "duration": 1.433
+        },
+        {
+          "voiceProfileId": "ngochuyen",
+          "modelFingerprint": "f494be65c8b679925960a21dc32e3160",
+          "synthesisFingerprint": "d338449056abafbb5e26ce11b76b376f36f476da3154b1733ac8bd77dedc15a4",
+          "mergedSynthesisFingerprint": "d338449056abafbb5e26ce11b76b376f36f476da3154b1733ac8bd77dedc15a4",
+          "audioStatus": "merged",
+          "audioArtifactId": "634319544d2c/chunk_3.wav",
+          "audioSha256": "cd7313801dc586bc1e5cfefa1167f74c1c6f3576e0a0429a6a486667c81e1bb0",
+          "actualStart": 6.4,
+          "actualEnd": 8.332,
+          "duration": 1.932
+        },
+        {
+          "voiceProfileId": "minhquang",
+          "modelFingerprint": "2481d5fb5a4a0c509fd3b83735e18f73",
+          "synthesisFingerprint": "a4dbe59e8b9f2fe69785189043b106d400b5c2912e3b48be7ed7a07af6bae7fa",
+          "mergedSynthesisFingerprint": "a4dbe59e8b9f2fe69785189043b106d400b5c2912e3b48be7ed7a07af6bae7fa",
+          "audioStatus": "merged",
+          "audioArtifactId": "634319544d2c/chunk_4.wav",
+          "audioSha256": "a9d6c12d6b5836f911d3a27c7df8128ee2911ccc311fb4a100c3f50087d75a95",
+          "actualStart": 9.132,
+          "actualEnd": 10.658,
+          "duration": 1.526
+        },
+        {
+          "voiceProfileId": "minhquang",
+          "modelFingerprint": "2481d5fb5a4a0c509fd3b83735e18f73",
+          "synthesisFingerprint": "6d82550970f060a9d3e0214fe20df67ff92674b8ecb5db2d2ccc81bb03987aa8",
+          "mergedSynthesisFingerprint": "6d82550970f060a9d3e0214fe20df67ff92674b8ecb5db2d2ccc81bb03987aa8",
+          "audioStatus": "merged",
+          "audioArtifactId": "634319544d2c/chunk_5.wav",
+          "audioSha256": "7ffb7d26dc7fc746d975c7ce684d917976813a5bac7a39e22c523c899032b18b",
+          "actualStart": 11.058,
+          "actualEnd": 12.329,
+          "duration": 1.271
+        }
+      ]
+    },
+    "final": {
+      "revision": 3,
+      "audioRevision": "4d7d2b5be4888a0b95684e152b69d6c552fb538c2836767a8c68533cb7b2467b",
+      "acceptedAudioRevision": "4d7d2b5be4888a0b95684e152b69d6c552fb538c2836767a8c68533cb7b2467b",
+      "mergedSynthesisRevision": "4d7d2b5be4888a0b95684e152b69d6c552fb538c2836767a8c68533cb7b2467b",
+      "mergeFingerprint": "9012a5b68a14fcb0eae775cd2c73f1638439d6b448a309ddea63d740f8b7b48b",
+      "audioStale": false,
+      "lines": [
+        {
+          "voiceProfileId": "minhquang",
+          "modelFingerprint": "2481d5fb5a4a0c509fd3b83735e18f73",
+          "synthesisFingerprint": "5ee896bf4ca0183f54236cb3fc5596b63c2e79ca5a9fe60333c8319b2eb41362",
+          "mergedSynthesisFingerprint": "5ee896bf4ca0183f54236cb3fc5596b63c2e79ca5a9fe60333c8319b2eb41362",
+          "audioStatus": "merged",
+          "audioArtifactId": "256bdd1f661e/chunk_0.wav",
+          "audioSha256": "b46f6a72b45f84d11f34c6e1ff6210b533d82a3259442ecb4d4649d1e49271cd",
+          "actualStart": 0,
+          "actualEnd": 1.375,
+          "duration": 1.375
+        },
+        {
+          "voiceProfileId": "ngochuyen",
+          "modelFingerprint": "f494be65c8b679925960a21dc32e3160",
+          "synthesisFingerprint": "6f9b16036ed3a9fbaeb568d4a16dd2a73485c42cb64f3fdc17de63290bd00852",
+          "mergedSynthesisFingerprint": "6f9b16036ed3a9fbaeb568d4a16dd2a73485c42cb64f3fdc17de63290bd00852",
+          "audioStatus": "merged",
+          "audioArtifactId": "256bdd1f661e/chunk_1.wav",
+          "audioSha256": "1875398f779fba78c7cd2b1e8876c0e4a8a4024a42c150a451fb96754a8bcdb7",
+          "actualStart": 1.575,
+          "actualEnd": 4.067,
+          "duration": 2.492
+        },
+        {
+          "voiceProfileId": "minhquang",
+          "modelFingerprint": "2481d5fb5a4a0c509fd3b83735e18f73",
+          "synthesisFingerprint": "b4b97bd0c814c603edda6edd723237f7943683cd8cb3f86bc4b8ab09fde7edab",
+          "mergedSynthesisFingerprint": "b4b97bd0c814c603edda6edd723237f7943683cd8cb3f86bc4b8ab09fde7edab",
+          "audioStatus": "merged",
+          "audioArtifactId": "256bdd1f661e/chunk_2.wav",
+          "audioSha256": "83495dd6eb9c18e61e3e8f039ccae06a8f4b8488a758897ed1db5307bd740d58",
+          "actualStart": 4.667,
+          "actualEnd": 6.1,
+          "duration": 1.433
+        },
+        {
+          "voiceProfileId": "ngochuyen",
+          "modelFingerprint": "f494be65c8b679925960a21dc32e3160",
+          "synthesisFingerprint": "d338449056abafbb5e26ce11b76b376f36f476da3154b1733ac8bd77dedc15a4",
+          "mergedSynthesisFingerprint": "d338449056abafbb5e26ce11b76b376f36f476da3154b1733ac8bd77dedc15a4",
+          "audioStatus": "merged",
+          "audioArtifactId": "256bdd1f661e/chunk_3.wav",
+          "audioSha256": "cd7313801dc586bc1e5cfefa1167f74c1c6f3576e0a0429a6a486667c81e1bb0",
+          "actualStart": 6.4,
+          "actualEnd": 8.332,
+          "duration": 1.932
+        },
+        {
+          "voiceProfileId": "ngochuyen",
+          "modelFingerprint": "f494be65c8b679925960a21dc32e3160",
+          "synthesisFingerprint": "1ef8dca212e6cf9199b8917dc9b694149fc8c3d1b937f50580570bdb3eef6877",
+          "mergedSynthesisFingerprint": "1ef8dca212e6cf9199b8917dc9b694149fc8c3d1b937f50580570bdb3eef6877",
+          "audioStatus": "merged",
+          "audioArtifactId": "256bdd1f661e/chunk_4.wav",
+          "audioSha256": "c44dd19fdaa08af6249d4fb1e96a0b53424ec996b234d161c906fd5486e12b21",
+          "actualStart": 9.132,
+          "actualEnd": 10.681,
+          "duration": 1.549
+        },
+        {
+          "voiceProfileId": "minhquang",
+          "modelFingerprint": "2481d5fb5a4a0c509fd3b83735e18f73",
+          "synthesisFingerprint": "6d82550970f060a9d3e0214fe20df67ff92674b8ecb5db2d2ccc81bb03987aa8",
+          "mergedSynthesisFingerprint": "6d82550970f060a9d3e0214fe20df67ff92674b8ecb5db2d2ccc81bb03987aa8",
+          "audioStatus": "merged",
+          "audioArtifactId": "256bdd1f661e/chunk_5.wav",
+          "audioSha256": "7ffb7d26dc7fc746d975c7ce684d917976813a5bac7a39e22c523c899032b18b",
+          "actualStart": 11.081,
+          "actualEnd": 12.352,
+          "duration": 1.271
+        }
+      ]
+    },
+    "verification": {
+      "unchangedChunkHashes": true,
+      "changedChunkHash": true,
+      "modelFingerprintChanged": true,
+      "audioRevisionChanged": true,
+      "mergeFingerprintChanged": true,
+      "srtAndTimestampsChanged": true,
+      "reloadPersistent": true
+    },
+    "revisions": [
+      {
+        "audioRevision": "2a39d4d98815f2ed4deede95b4f5f89303ba2847f05c3e48c4c84bf3becf1321",
+        "taskId": "634319544d2c",
+        "lineIndex": 3,
+        "lineId": "line_4",
+        "changedAt": "2026-11-29T04:16:55+00:00",
+        "reason": "single-line regenerate",
+        "unchangedLinesKept": true
+      },
+      {
+        "beforeAudioRevision": "4d7d2b5be4888a0b95684e152b69d6c552fb538c2836767a8c68533cb7b2467b",
+        "audioRevision": "4d7d2b5be4888a0b95684e152b69d6c552fb538c2836767a8c68533cb7b2467b",
+        "taskId": "256bdd1f661e",
+        "lineIndex": 4,
+        "lineId": "line_5",
+        "changedAt": "2026-11-29T05:47:55+00:00",
+        "reason": "single-line regenerate",
+        "unchangedLinesKept": true,
+        "regeneratedChunkSha256": "c44dd19fdaa08af6249d4fb1e96a0b53424ec996b234d161c906fd5486e12b21"
+      }
+    ],
+    "originalAudioBefore": {
+      "chunk_0.wav": "b46f6a72b45f84d11f34c6e1ff6210b533d82a3259442ecb4d4649d1e49271cd",
+      "chunk_1.wav": "1875398f779fba78c7cd2b1e8876c0e4a8a4024a42c150a451fb96754a8bcdb7",
+      "chunk_2.wav": "83495dd6eb9c18e61e3e8f039ccae06a8f4b8488a758897ed1db5307bd740d58",
+      "chunk_3.wav": "cd7313801dc586bc1e5cfefa1167f74c1c6f3576e0a0429a6a486667c81e1bb0",
+      "chunk_4.wav": "a9d6c12d6b5836f911d3a27c7df8128ee2911ccc311fb4a100c3f50087d75a95",
+      "chunk_5.wav": "7ffb7d26dc7fc746d975c7ce684d917976813a5bac7a39e22c523c899032b18b",
+      "final.mp3": "20c54c45db6d98d8045e11a6ee1ecd4c09d06dcaade4d292939ad91294051e0d",
+      "final.srt": "75bfe89c3761100914d8b5b90a6d8a8d2203abd4bdad7e1c36f89a66b0192718",
+      "final.wav": "e8faae807cedda12e45d3d8e049440603978fb8a7b8c48f27583cb2919adc635",
+      "segments.json": "0fa72d2dd823e1301a27211e2f441a47648d0e9ce4cb92f5db96cda96c8a2c40",
+      "tts_task_manifest.json": "99e366c36f0949331a7b4b893ac686bc9ce614fe07ee04f987efee8d7d26a626"
+    },
+    "originalAudioAfter": {
+      "chunk_0.wav": "b46f6a72b45f84d11f34c6e1ff6210b533d82a3259442ecb4d4649d1e49271cd",
+      "chunk_1.wav": "1875398f779fba78c7cd2b1e8876c0e4a8a4024a42c150a451fb96754a8bcdb7",
+      "chunk_2.wav": "83495dd6eb9c18e61e3e8f039ccae06a8f4b8488a758897ed1db5307bd740d58",
+      "chunk_3.wav": "cd7313801dc586bc1e5cfefa1167f74c1c6f3576e0a0429a6a486667c81e1bb0",
+      "chunk_4.wav": "a9d6c12d6b5836f911d3a27c7df8128ee2911ccc311fb4a100c3f50087d75a95",
+      "chunk_5.wav": "7ffb7d26dc7fc746d975c7ce684d917976813a5bac7a39e22c523c899032b18b",
+      "final.mp3": "20c54c45db6d98d8045e11a6ee1ecd4c09d06dcaade4d292939ad91294051e0d",
+      "final.srt": "75bfe89c3761100914d8b5b90a6d8a8d2203abd4bdad7e1c36f89a66b0192718",
+      "final.wav": "e8faae807cedda12e45d3d8e049440603978fb8a7b8c48f27583cb2919adc635",
+      "segments.json": "0fa72d2dd823e1301a27211e2f441a47648d0e9ce4cb92f5db96cda96c8a2c40",
+      "tts_task_manifest.json": "99e366c36f0949331a7b4b893ac686bc9ce614fe07ee04f987efee8d7d26a626"
+    },
+    "staleMergeGuard": "merge rejected before regeneration with stale line 5",
+    "runtimeAndCompositionAudit": {
+      "plannedActionDuration": 1.4,
+      "durationSource": "plan",
+      "measuredRuntimeDuration": null,
+      "compositionDuration": 15.1,
+      "sceneSpan": 12.53,
+      "mp4Duration": 12.533333,
+      "explanation": "15.1s composition includes SPEECH_SETTLE=0.55s per speakCues step and a 3s last-caption readability floor; render trims to the 12.53s scene span. No required event was cut; no new render was produced."
+    }
+  }
+}

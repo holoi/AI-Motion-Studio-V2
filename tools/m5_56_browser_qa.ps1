@@ -41,5 +41,5 @@ $timelineEval = @'
 '@
 
 python tools/chrome_run.py ($base + 'script.html?pid=p6fd18ed3191') --chrome $chrome --wait-js "window.__m5Ready && window.__m5Ready.page === 'script'" --eval $scriptEval --screenshot "$out/script-dialogue.png" --size 1440x900 --timeout 35 | Tee-Object -FilePath "$out/script-action.json"
-python tools/chrome_run.py ($base + 'voice.html?pid=p6fd18ed3191') --chrome $chrome --wait-js "window.__voiceState && window.__voiceState.page === 'voice'" --eval $voiceEval --screenshot "$out/voice-dialogue.png" --size 1440x900 --timeout 35 | Tee-Object -FilePath "$out/voice-action.json"
+python tools/chrome_run.py ($base + 'voice.html?pid=p6fd18ed3191') --chrome $chrome --wait-js "window.__voiceState && window.__voiceState.dialogueLines === 6" --eval $voiceEval --screenshot "$out/voice-dialogue.png" --size 1440x900 --timeout 35 | Tee-Object -FilePath "$out/voice-action.json"
 python tools/chrome_run.py ($base + 'timeline.html?pid=p6fd18ed3191') --chrome $chrome --wait-js "window.__m5Ready && window.__m5Ready.page === 'timeline'" --eval $timelineEval --screenshot "$out/timeline.png" --size 1440x900 --timeout 35 | Tee-Object -FilePath "$out/timeline-action.json"

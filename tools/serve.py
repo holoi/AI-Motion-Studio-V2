@@ -1280,7 +1280,7 @@ class H(http.server.SimpleHTTPRequestHandler):
                     payload.get('text', ''), payload.get('bindings') or {})})
             except (ValueError, TypeError) as error:
                 return self._tra(400, {'error': str(error)})
-        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/dialogue/(save|generate|status|regenerate|resume|merge|import)', path)
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/dialogue/(save|generate|status|regenerate|resume|merge|import|isolate)', path)
         if m:
             pid, action = m.group(1), m.group(2)
             try:
@@ -1296,6 +1296,9 @@ class H(http.server.SimpleHTTPRequestHandler):
                     return self._tra(200, m5_dialogue.generate(pid))
                 if action == 'status':
                     return self._tra(200, m5_dialogue.status(pid, payload.get('taskId') or ''))
+                if action == 'isolate':
+                    return self._tra(200, m5_dialogue.isolate_task(
+                        pid, payload.get('sourceTaskId'), payload.get('newTaskId'), payload.get('actor') or 'qa'))
                 if action == 'regenerate':
                     return self._tra(200, m5_dialogue.regenerate(pid, payload))
                 if action == 'resume':

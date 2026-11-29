@@ -9,10 +9,13 @@ voice model fingerprint, speed, pause and exact text so a changed line can be
 invalidated without regenerating unchanged speech.
 """
 
+import copy
 import hashlib
 import json
 import os
 import re
+import secrets
+import shutil
 import time
 import unicodedata
 import urllib.error
@@ -24,6 +27,9 @@ ROOT = m5_projects.ROOT
 VOICE_MODELS = os.path.join(ROOT, 'modules', 'voice', 'models', 'piper')
 CATALOG = os.path.join(ROOT, 'v2', 'data', 'catalog.json')
 SCHEMA = 'm5-dialogue/1'
+FP_SCHEMA = 'm5-dialogue-fp/1'
+LEGACY_FP_SCHEMA = 'm5-dialogue/1'
+AUDIO_ROOT = os.path.join(ROOT, 'modules', 'voice', 'data', 'audio')
 TASK_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$')
 SPEAKER_RE = re.compile(r'^[A-Za-z][A-Za-z0-9_-]{0,47}$')
 INSTANCE_RE = re.compile(r'^[A-Za-z][A-Za-z0-9_-]{0,47}$')
@@ -39,6 +45,101 @@ def now():
 def sha(value):
     raw = value.encode('utf-8') if isinstance(value, str) else value
     return hashlib.sha256(raw).hexdigest()
+
+
+def json_sha(value):
+    return sha(json.dumps(value, ensure_ascii=False, sort_keys=True))
+
+
+def sha_file(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as handle:
+        while True:
+            block = handle.read(1024 * 1024)
+            if not block:
+                break
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def synthesis_fingerprint(row):
+    """Waveform inputs only: pause, bindings and line order are metadata."""
+    return json_sha({
+        'schema': FP_SCHEMA,
+        'text': str(row.get('text') or ''),
+        'voiceProfileId': str(row.get('voiceProfileId') or ''),
+        'modelFingerprint': str(row.get('modelFingerprint') or ''),
+        'speed': float(row.get('speed') or 1.0),
+    })
+
+
+def synthesis_revision(doc):
+    return json_sha({
+        'schema': FP_SCHEMA,
+        'lines': [synthesis_fingerprint(row) for row in (doc.get('lines') or [])],
+    })
+
+
+def content_fingerprint(doc):
+    """Identity of the script/metadata revision; never mistaken for audio bytes."""
+    return json_sha({
+        'schema': FP_SCHEMA,
+        'mode': doc.get('mode') or 'narration',
+        'narratorSpeakerId': doc.get('narratorSpeakerId') or '',
+        'speakers': doc.get('speakers') or [],
+        'lines': [{key: row.get(key) for key in (
+            'text', 'speakerId', 'characterId', 'instanceId', 'voiceProfileId',
+            'speed', 'pauseAfter', 'modelFingerprint')} for row in (doc.get('lines') or [])],
+    })
+
+
+def artifact_path(task_id, artifact):
+    match = re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,47}/(chunk_\d+\.wav|final\.(?:wav|mp3|srt))', str(artifact or ''))
+    if not match or not TASK_RE.fullmatch(str(task_id or '')):
+        raise ValueError('unsafe audio artifact reference')
+    return os.path.join(AUDIO_ROOT, str(task_id), match.group(1))
+
+
+def migrate(doc):
+    """Stable one-time M5.5/M5.6 -> M5.6.1 migration; never re-synthesizes."""
+    if not isinstance(doc, dict):
+        raise ValueError('dialogue must be a JSON object')
+    if doc.get('fingerprintSchema') == FP_SCHEMA:
+        return copy.deepcopy(doc)
+    result = copy.deepcopy(doc)
+    rows = result.get('lines') or []
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            continue
+        row = dict(row)
+        row['legacyAudioFingerprint'] = str(row.get('audioFingerprint') or '')
+        row['synthesisFingerprint'] = synthesis_fingerprint(row)
+        row['mergedSynthesisFingerprint'] = str(row.get('mergedSynthesisFingerprint') or row['synthesisFingerprint'])
+        row['acceptedAudioRevision'] = str(row.get('acceptedAudioRevision') or result.get('audioRevision') or '')
+        row['audioSha256'] = str(row.get('audioSha256') or '')
+        artifact = row.get('audioArtifactId') or ''
+        task_id = str(row.get('taskId') or result.get('taskId') or '')
+        if artifact and not row['audioSha256']:
+            try:
+                path = artifact_path(task_id, artifact)
+                if os.path.isfile(path):
+                    row['audioSha256'] = sha_file(path)
+            except ValueError:
+                pass
+        row['audioFingerprint'] = row['synthesisFingerprint']
+        if (row.get('audioStatus') == 'done' and
+                row.get('synthesisFingerprint') == row.get('mergedSynthesisFingerprint') and
+                row.get('audioSha256')):
+            row['audioStatus'] = 'merged'
+        rows[index] = row
+    result['lines'] = rows
+    result['fingerprintSchema'] = FP_SCHEMA
+    result['legacyFingerprintSchema'] = str(doc.get('fingerprintSchema') or doc.get('schema') or LEGACY_FP_SCHEMA)
+    result['migratedAt'] = now()
+    result['acceptedAudioRevision'] = str(result.get('audioRevision') or '')
+    result['mergedSynthesisRevision'] = str(result.get('audioRevision') or '')
+    result['migrationPolicy'] = 'legacy combined fingerprint treated as merged baseline; no audio re-synthesis'
+    return result
 
 
 def dialogue_file(pid, directory=None):
@@ -57,26 +158,80 @@ def get(pid):
     doc = _read(pid)
     if doc is None:
         raise ValueError('dialogue project not found')
-    return doc
+    return migrate(doc)
 
 
 def save(pid, doc):
-    validated = normalize(doc)
-    validated['projectId'] = pid
-    directory = m5_projects.project_dir(pid)
     with m5_projects.locked():
         m5_projects._require_active(pid)
-        previous = _read(pid)
-        if isinstance(previous, dict):
-            validated['revision'] = int(previous.get('revision') or 0) + 1
-            validated['revisions'] = list(previous.get('revisions') or [])
+        previous_raw = _read(pid)
+        previous = migrate(previous_raw) if isinstance(previous_raw, dict) else None
+        validated = normalize(doc, previous=previous)
+        validated['projectId'] = pid
+        directory = m5_projects.project_dir(pid)
+        if isinstance(previous_raw, dict):
+            validated['revision'] = int(previous_raw.get('revision') or 0) + 1
+            validated['revisions'] = list(previous_raw.get('revisions') or [])
+            validated['metadataRevision'] = int(previous_raw.get('metadataRevision') or 0) + 1
         else:
             validated['revision'] = int(validated.get('revision') or 1)
             validated['revisions'] = []
-        if validated.get('audioRevision') and validated.get('audioRevision') != (previous or {}).get('audioRevision'):
-            validated['audioStale'] = True
+            validated['metadataRevision'] = 1
         m5_projects._atomic_json(dialogue_file(pid, directory), validated)
     return validated
+
+
+def _rewrite_task_text(path, old, new):
+    raw = m5_projects._read_text(path, None)
+    if raw is None:
+        return False
+    updated = raw.replace(old, new)
+    if updated != raw:
+        m5_projects._atomic_text(path, updated)
+    return True
+
+
+def isolate_task(pid, source_task_id=None, new_task_id=None, actor='qa'):
+    """Copy-on-write a worker task so a QA copy can never overwrite a fixture."""
+    with m5_projects.locked():
+        doc = get(pid)
+        source = str(source_task_id or doc.get('taskId') or '')
+        new = str(new_task_id or secrets.token_hex(6))
+        if not TASK_RE.fullmatch(source) or not TASK_RE.fullmatch(new):
+            raise ValueError('invalid task id')
+        source_dir = os.path.join(AUDIO_ROOT, source)
+        target_dir = os.path.join(AUDIO_ROOT, new)
+        if not os.path.isfile(os.path.join(source_dir, 'tts_task_manifest.json')):
+            raise ValueError('source voice task not found')
+        if os.path.exists(target_dir):
+            raise ValueError('isolated task id already exists')
+        before = copy.deepcopy(doc)
+        shutil.copytree(source_dir, target_dir)
+        for name in ('tts_task_manifest.json', 'segments.json'):
+            path = os.path.join(target_dir, name)
+            if os.path.isfile(path):
+                _rewrite_task_text(path, source, new)
+        doc['taskId'] = new
+        doc['sourceFixtureTaskId'] = str(doc.get('sourceFixtureTaskId') or source)
+        doc['taskIsolation'] = {'isolated': True, 'sourceTaskId': source,
+                                'isolatedTaskId': new, 'actor': str(actor), 'at': now()}
+        for row in doc.get('lines') or []:
+            row['taskId'] = new
+            artifact = str(row.get('audioArtifactId') or '')
+            if artifact.startswith(source + '/'):
+                row['audioArtifactId'] = new + '/' + artifact.split('/', 1)[1]
+        validated = normalize(doc, previous=before)
+        validated['projectId'] = pid
+        for row in validated.get('lines') or []:
+            artifact = str(row.get('audioArtifactId') or '')
+            if artifact.startswith(source + '/'):
+                row['audioArtifactId'] = new + '/' + artifact.split('/', 1)[1]
+            if artifact.startswith(new + '/chunk_'):
+                path = artifact_path(new, artifact)
+                row['audioSha256'] = sha_file(path) if os.path.isfile(path) else ''
+        m5_projects._atomic_json(dialogue_file(pid), validated)
+    return {'status': 'ok', 'sourceTaskId': source, 'isolatedTaskId': new,
+            'chunkSha256': {str(i): row.get('audioSha256') for i, row in enumerate(validated['lines'])}}
 
 
 def _port():
@@ -258,9 +413,11 @@ def _number(value, name, low, high, default):
     return round(number, 3)
 
 
-def normalize(doc):
+def normalize(doc, previous=None):
     if not isinstance(doc, dict):
         raise ValueError('dialogue must be a JSON object')
+    doc = migrate(doc)
+    previous = migrate(previous) if isinstance(previous, dict) else None
     mode = doc.get('mode') or 'narration'
     if mode not in ('narration', 'dialogue'):
         raise ValueError('mode must be narration or dialogue')
@@ -305,6 +462,14 @@ def normalize(doc):
     narrator = str(doc.get('narratorSpeakerId') or '') or ('narrator' if 'narrator' in speaker_map else '')
     if narrator and narrator not in speaker_map:
         raise ValueError('unknown narrator speaker')
+    previous_rows = (previous or {}).get('lines') or []
+    previous_by_synthesis = {}
+    for prior in previous_rows:
+        if isinstance(prior, dict):
+            previous_by_synthesis.setdefault(synthesis_fingerprint(prior), []).append(prior)
+    audio_fields = ('audioStatus', 'audioArtifactId', 'audioSha256', 'mergedSynthesisFingerprint',
+                    'acceptedAudioRevision', 'duration', 'actualStart', 'actualEnd',
+                    'taskId', 'regeneratedAt')
     clean_lines = []
     for index, item in enumerate(lines, 1):
         if not isinstance(item, dict):
@@ -325,7 +490,7 @@ def normalize(doc):
         character = str(item.get('characterId') or binding['characterId'] or '') or None
         if character and character not in valid_characters:
             raise ValueError('line %d: invalid character binding' % index)
-        clean_lines.append({
+        clean = {
             'id': str(item.get('id') or ('line_%d' % index)),
             'speakerId': speaker_id,
             'speakerLabel': str(item.get('speakerLabel') or binding['label']),
@@ -336,6 +501,10 @@ def normalize(doc):
             'pauseAfter': _number(item.get('pauseAfter'), 'pauseAfter', 0.0, 3.0, 0.25),
             'text': text,
             'modelFingerprint': model_fingerprint(voice),
+            'synthesisFingerprint': '',
+            'mergedSynthesisFingerprint': '',
+            'audioSha256': '',
+            'historicalAudioArtifactId': '',
             'audioFingerprint': '',
             'audioStatus': str(item.get('audioStatus') or 'missing'),
             'duration': float(item.get('duration') or 0),
@@ -344,9 +513,30 @@ def normalize(doc):
             'taskId': item.get('taskId') or '',
             'audioArtifactId': item.get('audioArtifactId') or '',
             'regeneratedAt': item.get('regeneratedAt') or '',
-        })
+        }
+        clean['synthesisFingerprint'] = synthesis_fingerprint(clean)
+        match = (previous_by_synthesis.get(clean['synthesisFingerprint']) or [None])[0]
+        if match is not None:
+            for key in audio_fields:
+                if key in match:
+                    clean[key] = match.get(key)
+        else:
+            fallback = previous_rows[index - 1] if index - 1 < len(previous_rows) else {}
+            fallback = fallback if isinstance(fallback, dict) else {}
+            clean['historicalAudioArtifactId'] = str(fallback.get('audioArtifactId') or artifact or '')
+            clean['audioArtifactId'] = ''
+            clean['audioSha256'] = ''
+            clean['mergedSynthesisFingerprint'] = ''
+            clean['audioStatus'] = 'stale'
+            clean['duration'] = 0
+            clean['actualStart'] = None
+            clean['actualEnd'] = None
+            clean['taskId'] = clean['taskId'] or str(fallback.get('taskId') or '')
+        clean['audioFingerprint'] = clean['synthesisFingerprint']
+        clean_lines.append(clean)
     result = {
-        'schema': SCHEMA, 'mode': mode, 'projectId': str(doc.get('projectId') or ''),
+        'schema': SCHEMA, 'fingerprintSchema': FP_SCHEMA,
+        'mode': mode, 'projectId': str(doc.get('projectId') or ''),
         'revision': int(doc.get('revision') or 1),
         'narratorSpeakerId': narrator,
         'speakers': list(speaker_map.values()), 'lines': clean_lines,
@@ -355,26 +545,35 @@ def normalize(doc):
                      for ident, item in speaker_map.items()},
         'bindingsSource': 'speakers',
         'taskId': str(doc.get('taskId') or ''),
+        'sourceFixtureTaskId': str(doc.get('sourceFixtureTaskId') or (previous or {}).get('sourceFixtureTaskId') or ''),
+        'taskIsolation': doc.get('taskIsolation') or (previous or {}).get('taskIsolation') or {},
         'audioRevision': str(doc.get('audioRevision') or ''),
+        'acceptedAudioRevision': '', 'mergedSynthesisRevision': '', 'pendingAudioRevision': '',
         'mergeFingerprint': str(doc.get('mergeFingerprint') or ''),
         'audioStale': bool(doc.get('audioStale', True)),
         'updatedAt': now(),
         'revisions': list(doc.get('revisions') or []),
+        'metadataRevision': int(doc.get('metadataRevision') or (previous or {}).get('metadataRevision') or 0),
     }
-    result['contentFingerprint'] = sha(json.dumps({
-        'mode': result['mode'], 'narratorSpeakerId': narrator,
-        'speakers': result['speakers'],
-        'lines': [{k: row[k] for k in ('text', 'speakerId', 'characterId', 'instanceId',
-                                       'voiceProfileId', 'speed', 'pauseAfter', 'modelFingerprint')} for row in clean_lines],
-    }, ensure_ascii=False, sort_keys=True))
-    result['audioRevision'] = result['contentFingerprint']
-    for row in result['lines']:
-        row['audioFingerprint'] = sha(json.dumps({
-            'text': row['text'], 'voiceProfileId': row['voiceProfileId'],
-            'modelFingerprint': row['modelFingerprint'], 'speed': row['speed'],
-            'pauseAfter': row['pauseAfter'], 'characterId': row['characterId'],
-            'instanceId': row['instanceId'],
-        }, ensure_ascii=False, sort_keys=True))
+    result['contentFingerprint'] = content_fingerprint(result)
+    result['synthesisRevision'] = synthesis_revision(result)
+    previous_revision = synthesis_revision(previous) if previous else ''
+    unchanged_synthesis = previous is not None and result['synthesisRevision'] == previous_revision
+    if unchanged_synthesis:
+        result['audioRevision'] = str(previous.get('audioRevision') or result['synthesisRevision'])
+        result['acceptedAudioRevision'] = str(previous.get('acceptedAudioRevision') or result['audioRevision'])
+        result['mergedSynthesisRevision'] = str(previous.get('mergedSynthesisRevision') or result['audioRevision'])
+    else:
+        result['audioRevision'] = result['synthesisRevision']
+        result['acceptedAudioRevision'] = str((previous or {}).get('acceptedAudioRevision') or (previous or {}).get('audioRevision') or '')
+        result['mergedSynthesisRevision'] = str((previous or {}).get('mergedSynthesisRevision') or (previous or {}).get('audioRevision') or '')
+        result['pendingAudioRevision'] = result['synthesisRevision']
+    result['audioStale'] = any(
+        row.get('synthesisFingerprint') != row.get('mergedSynthesisFingerprint') or
+        row.get('audioStatus') in ('stale', 'missing', 'generating', 'pending', 'error')
+        for row in clean_lines)
+    for row in clean_lines:
+        row['audioRevision'] = result['audioRevision']
     return result
 
 
@@ -401,7 +600,11 @@ def generate(pid):
                 'supersededAt': now(), 'reason': 'new dialogue generation',
             })
         doc['taskId'] = task_id
-        doc['audioRevision'] = doc['contentFingerprint']
+        doc['audioRevision'] = synthesis_revision(doc)
+        doc['acceptedAudioRevision'] = str(doc.get('acceptedAudioRevision') or '')
+        doc['mergedSynthesisRevision'] = str(doc.get('mergedSynthesisRevision') or '')
+        doc['pendingAudioRevision'] = doc['audioRevision']
+        doc['fingerprintSchema'] = FP_SCHEMA
         doc['audioStale'] = True
         doc['mergeFingerprint'] = ''
         doc['sourceText'] = immutable_script_text(pid)
@@ -432,7 +635,12 @@ def status(pid, task_id):
             if index >= len(chunks):
                 break
             chunk = chunks[index]
-            row['audioStatus'] = chunk.get('status') or row['audioStatus']
+            state = chunk.get('status') or row['audioStatus']
+            if state == 'done' and row.get('mergedSynthesisFingerprint') != row.get('synthesisFingerprint'):
+                state = 'pending_merge'
+            elif state == 'done' and row.get('mergedSynthesisFingerprint') == row.get('synthesisFingerprint'):
+                state = 'merged'
+            row['audioStatus'] = state
             row['duration'] = float(chunk.get('speech_duration') or chunk.get('duration') or 0)
             if chunk.get('actual_start') is not None:
                 row['actualStart'] = chunk.get('actual_start')
@@ -461,49 +669,62 @@ def regenerate(pid, payload):
         doc = get(pid)
         if not 0 <= index < len(doc['lines']):
             raise ValueError('invalid line index')
+        before = copy.deepcopy(doc)
         row = doc['lines'][index]
         task_id = str(payload.get('taskId') or doc.get('taskId') or '')
-        if not TASK_RE.fullmatch(task_id):
-            raise ValueError('invalid task id')
+        if not TASK_RE.fullmatch(task_id) or task_id != doc.get('taskId'):
+            raise ValueError('task does not belong to this dialogue revision')
         body = {'task_id': task_id, 'chunk_index': index,
                 'text': str(payload.get('text') or row['text']),
                 'voice_id': str(payload.get('voiceProfileId') or row['voiceProfileId']),
                 'speed': _number(payload.get('speed'), 'speed', 0.8, 1.2, row['speed']),
                 'pause_after': _number(payload.get('pauseAfter'), 'pauseAfter', 0.0, 3.0, row['pauseAfter'])}
-        if body['voice_id'] not in {item['voiceId'] for item in profiles()['profiles']}:
-            raise ValueError('invalid voice id')
-        result, _ = call_worker('POST', '/tts/regenerate_chunk', body, timeout=120)
-        row.update({'text': body['text'], 'voiceProfileId': body['voice_id'],
-                    'speed': body['speed'], 'pauseAfter': body['pause_after'],
-                    'modelFingerprint': model_fingerprint(body['voice_id']),
-                    'audioStatus': 'generating', 'duration': 0,
-                    'actualStart': None, 'actualEnd': None,
-                    'regeneratedAt': now()})
-        row['audioFingerprint'] = sha(json.dumps({
-            'text': row['text'], 'voiceProfileId': row['voiceProfileId'],
-            'modelFingerprint': row['modelFingerprint'], 'speed': row['speed'],
-            'pauseAfter': row['pauseAfter'], 'characterId': row['characterId'],
-            'instanceId': row['instanceId'],
-        }, ensure_ascii=False, sort_keys=True))
-        doc['contentFingerprint'] = sha(json.dumps({
-            'mode': doc['mode'], 'narratorSpeakerId': doc['narratorSpeakerId'],
-            'speakers': doc['speakers'],
-            'lines': [{key: line[key] for key in ('text', 'speakerId', 'characterId', 'instanceId',
-                                                  'voiceProfileId', 'speed', 'pauseAfter',
-                                                  'modelFingerprint')} for line in doc['lines']],
-        }, ensure_ascii=False, sort_keys=True))
-        doc['audioRevision'] = doc['contentFingerprint']
-        doc['audioStale'] = True
-        doc['mergeFingerprint'] = ''
-        doc['updatedAt'] = now()
-        doc.setdefault('revisions', []).append({
-            'audioRevision': doc['audioRevision'], 'taskId': task_id,
-            'lineIndex': index, 'lineId': row['id'], 'changedAt': now(),
+        available = {item['voiceId']: item for item in profiles()['profiles']}
+        if body['voice_id'] not in available or available[body['voice_id']]['availability'] != 'ready':
+            raise ValueError('voice model is not ready: ' + body['voice_id'])
+        for other_index, other in enumerate(doc['lines']):
+            if other_index == index:
+                continue
+            if (other.get('synthesisFingerprint') != other.get('mergedSynthesisFingerprint') or
+                    other.get('audioStatus') not in ('merged', 'done', 'pending_merge')):
+                raise ValueError('other dialogue lines are not at a current audio revision')
+        result, _ = call_worker('POST', '/tts/regenerate_chunk', body, timeout=60)
+        new_row = copy.deepcopy(row)
+        new_row.update({'text': body['text'], 'voiceProfileId': body['voice_id'],
+                        'speed': body['speed'], 'pauseAfter': body['pause_after'],
+                        'modelFingerprint': model_fingerprint(body['voice_id']),
+                        'audioStatus': 'pending_merge' if result.get('status') == 'done' else 'error',
+                        'duration': float(result.get('duration') or 0),
+                        'actualStart': None, 'actualEnd': None,
+                        'regeneratedAt': now(),
+                        'historicalAudioArtifactId': row.get('audioArtifactId') or row.get('historicalAudioArtifactId') or '',
+                        'audioArtifactId': '%s/chunk_%d.wav' % (task_id, index)})
+        new_row['synthesisFingerprint'] = synthesis_fingerprint(new_row)
+        doc['lines'][index] = new_row
+        validated = normalize(doc, previous=before)
+        validated['projectId'] = pid
+        updated = validated['lines'][index]
+        updated['audioStatus'] = new_row['audioStatus']
+        updated['audioArtifactId'] = new_row['audioArtifactId']
+        updated['historicalAudioArtifactId'] = new_row['historicalAudioArtifactId']
+        path = artifact_path(task_id, updated['audioArtifactId'])
+        updated['audioSha256'] = sha_file(path) if os.path.isfile(path) else ''
+        validated['audioStale'] = True
+        validated['mergeFingerprint'] = ''
+        validated['pendingAudioRevision'] = validated['audioRevision']
+        validated['updatedAt'] = now()
+        validated.setdefault('revisions', []).append({
+            'beforeAudioRevision': before.get('audioRevision'),
+            'audioRevision': validated['audioRevision'], 'taskId': task_id,
+            'lineIndex': index, 'lineId': updated['id'], 'changedAt': now(),
             'reason': 'single-line regenerate', 'unchangedLinesKept': True,
+            'regeneratedChunkSha256': updated['audioSha256'],
         })
-        m5_projects._atomic_json(dialogue_file(pid), doc)
+        m5_projects._atomic_json(dialogue_file(pid), validated)
     return {'status': 'ok', 'worker': result, 'lineIndex': index,
-            'audioRevision': doc['audioRevision'], 'audioStale': True}
+            'audioRevision': validated['audioRevision'], 'audioStale': True,
+            'synthesisFingerprint': updated['synthesisFingerprint'],
+            'chunkSha256': updated['audioSha256']}
 
 
 def _download(task_id, filename):
@@ -602,13 +823,25 @@ def merge(pid, payload=None):
     fmt = payload.get('outputFormat') or 'mp3'
     if fmt not in ('mp3', 'wav'):
         raise ValueError('outputFormat must be mp3 or wav')
+    for index, row in enumerate(doc.get('lines') or []):
+        state = row.get('audioStatus')
+        if state in ('stale', 'missing', 'generating', 'pending', 'error'):
+            raise ValueError('line %d is %s; do not merge a stale or pending dialogue' % (index + 1, state))
+        if row.get('synthesisFingerprint') != row.get('mergedSynthesisFingerprint') and state != 'pending_merge':
+            raise ValueError('line %d has unmerged synthesis inputs' % (index + 1))
+        artifact = row.get('audioArtifactId')
+        if not artifact or not row.get('audioSha256'):
+            raise ValueError('line %d has no verified audio artifact' % (index + 1))
+        path = artifact_path(task_id, artifact)
+        if not os.path.isfile(path) or sha_file(path) != row['audioSha256']:
+            raise ValueError('line %d audio artifact hash changed' % (index + 1))
     check, _ = call_worker('GET', '/tts/status/' + task_id, timeout=15)
     if check.get('status') == 'processing':
         raise ValueError('dialogue audio is still generating')
     result, _ = call_worker('POST', '/tts/merge', {
         'task_id': task_id, 'output_format': fmt, 'fade_edges': True,
         'volume_match': True, 'crossfade': False, 'compressor': True,
-    }, timeout=60)
+    }, timeout=45)
     measured, _ = call_worker('GET', '/tts/status/' + task_id, timeout=15)
     for index, row in enumerate(doc['lines']):
         chunks = measured.get('chunks') or []
@@ -631,9 +864,18 @@ def merge(pid, payload=None):
     doc['status'] = 'merged'
     doc['mergedAt'] = now()
     doc['updatedAt'] = now()
+    doc['mergedSynthesisRevision'] = doc['audioRevision']
+    doc['acceptedAudioRevision'] = doc['audioRevision']
+    doc['pendingAudioRevision'] = ''
     for index, row in enumerate(doc['lines']):
+        artifact = '%s/chunk_%d.wav' % (task_id, index)
+        path = artifact_path(task_id, artifact)
         row['audioStatus'] = 'merged'
-        row['audioArtifactId'] = '%s/chunk_%d.wav' % (task_id, index)
+        row['audioArtifactId'] = artifact
+        row['historicalAudioArtifactId'] = ''
+        row['mergedSynthesisFingerprint'] = row['synthesisFingerprint']
+        row['acceptedAudioRevision'] = doc['audioRevision']
+        row['audioSha256'] = sha_file(path) if os.path.isfile(path) else row.get('audioSha256', '')
     speaker_map = {item.get('id'): item for item in doc.get('speakers') or [] if isinstance(item, dict)}
     for row in doc['lines']:
         speaker = speaker_map.get(row.get('speakerId')) or {}
@@ -654,6 +896,9 @@ def import_to_director(pid):
     doc = get(pid)
     if doc.get('audioStale'):
         raise ValueError('audio is stale; regenerate or merge before Director import')
+    if any(row.get('synthesisFingerprint') != row.get('mergedSynthesisFingerprint') or
+           row.get('audioStatus') not in ('merged',) for row in doc.get('lines') or []):
+        raise ValueError('one or more dialogue lines are pending; merge before Director import')
     attached = m5_projects.get_narration(pid).get('narration') or {}
     if (attached.get('audio') or {}).get('revision') != doc.get('audioRevision'):
         raise ValueError('attached narration is not current; merge this dialogue revision first')
