@@ -241,16 +241,58 @@ def merge_audio_segments(segments: list[AudioSegment], crossfade_ms: int = CROSS
     return result
 
 
+def _load_piper_registry() -> dict[str, dict]:
+    """M5.7: installed/enabled voices come from the V2 registry, not a hardcode."""
+    root = Path(__file__).resolve().parent.parent
+    path = root / "registry" / "voices.json"
+    result: dict[str, dict] = {}
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return result
+    for item in doc.get("voices", []):
+        voice_id = str(item.get("voiceId") or "")
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,47}", voice_id) or item.get("enabled") is not True:
+            continue
+        result[voice_id] = {
+            "name": item.get("displayName") or voice_id,
+            "gender": (item.get("voiceCharacteristics") or {}).get("gender", ""),
+            "description": (item.get("voiceCharacteristics") or {}).get("description", ""),
+            "region": item.get("region") or "DIALECT_UNVERIFIED",
+            "sampleRate": item.get("sampleRate"),
+            "modelFingerprint": item.get("modelFingerprint", ""),
+            "licenseStatus": item.get("licenseStatus", "UNVERIFIED"),
+            "modelPath": item.get("modelPath") or f"{voice_id}.onnx",
+        }
+    return result
+
+
 class PiperEngine:
-    PREFERRED_VOICES = {
-        "minhquang": {"name": "Minh Quang", "gender": "male", "description": "Giọng nam kể chuyện"},
-        "ngochuyen": {"name": "Ngọc Huyền", "gender": "female", "description": "Giọng nữ kể chuyện"},
-    }
+    REGISTRY = _load_piper_registry()
+    PREFERRED_VOICES = {voice_id: {"name": item["name"], "gender": item["gender"],
+                                   "description": item["description"]}
+                        for voice_id, item in REGISTRY.items()}
 
     def __init__(self):
         self._voices: dict[str, PiperVoice] = {}
         self._models_dir = PIPER_DIR
         self._meta = self._load_meta()
+
+    def _model_file(self, voice_id: str) -> Path:
+        name = os.path.basename(str((self.REGISTRY.get(voice_id) or {}).get("modelPath") or f"{voice_id}.onnx"))
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}", name):
+            raise ValueError("unsafe model path in registry")
+        return self._models_dir / name
+
+    def _config_file(self, voice_id: str, model_path: Path) -> Path | None:
+        configured = (self.REGISTRY.get(voice_id) or {}).get("configPath")
+        if configured:
+            name = os.path.basename(str(configured))
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}", name):
+                raise ValueError("unsafe config path in registry")
+            path = self._models_dir / name
+            return path if path.is_file() else None
+        return self._config_path(model_path)
 
     def _load_meta(self) -> dict:
         meta = {}
@@ -267,45 +309,64 @@ class PiperEngine:
         return meta
 
     def voice_status(self, voice_id: str) -> dict:
-        model_path = self._models_dir / f"{voice_id}.onnx"
-        config_path = self._config_path(model_path)
+        voice_id = str(voice_id or "")
         error = None
+        model_path = None
+        config_path = None
         if voice_id not in self.PREFERRED_VOICES:
-            error = "Giọng đọc không được TaoGiongDoc hỗ trợ"
-        elif not model_path.is_file() or model_path.stat().st_size == 0:
-            error = f"Không tìm thấy model {voice_id}.onnx"
-        elif config_path is None or not config_path.is_file():
-            error = f"Không tìm thấy cấu hình {voice_id}.onnx.json"
+            error = "Giọng đọc không có trong Voice Registry"
         else:
             try:
-                PiperConfig.from_dict(json.loads(config_path.read_text(encoding="utf-8")))
-            except Exception:
-                error = f"Cấu hình giọng {voice_id} không hợp lệ"
+                model_path = self._model_file(voice_id)
+                config_path = self._config_file(voice_id, model_path)
+            except ValueError as exc:
+                error = str(exc)
+            if error is None and (not model_path.is_file() or model_path.stat().st_size == 0):
+                error = f"Không tìm thấy model {model_path.name}"
+            elif error is None and (config_path is None or not config_path.is_file()):
+                error = f"Không tìm thấy cấu hình {model_path.name}.json"
+            elif error is None:
+                try:
+                    PiperConfig.from_dict(json.loads(config_path.read_text(encoding="utf-8")))
+                except Exception:
+                    error = f"Cấu hình giọng {voice_id} không hợp lệ"
+        item = self.REGISTRY.get(voice_id) or {}
         return {
             "id": voice_id,
             "ready": error is None,
             "loaded": voice_id in self._voices,
-            "model_path": str(model_path),
+            "model_path": str(model_path) if model_path else None,
             "config_path": str(config_path) if config_path else None,
             "error": error,
+            "engine": "piper",
+            "sample_rate": item.get("sampleRate"),
+            "region": item.get("region") or "DIALECT_UNVERIFIED",
+            "license_status": item.get("licenseStatus") or "UNVERIFIED",
+            "model_fingerprint": item.get("modelFingerprint") or "",
         }
 
     def _config_path(self, model_path: Path) -> Path | None:
-        """Prefer a shared config, otherwise use the config beside the ONNX."""
-        shared = self._models_dir / "config.json"
-        if shared.exists():
-            return shared
+        """Prefer the per-voice config; only then use any shared config."""
         per_voice = model_path.with_suffix(".onnx.json")
-        return per_voice if per_voice.exists() else None
+        if per_voice.is_file():
+            return per_voice
+        shared = self._models_dir / "config.json"
+        return shared if shared.exists() else None
 
     def list_voices(self, include_rate=False) -> list[dict]:
         voices = []
         for voice_id in self.PREFERRED_VOICES:
-            f = self._models_dir / f"{voice_id}.onnx"
-            if self.voice_status(voice_id)["ready"]:
+            status = self.voice_status(voice_id)
+            if status["ready"]:
                 m = self._meta.get(voice_id, {})
+                reg = self.REGISTRY.get(voice_id, {})
                 label = m.get("name", voice_id.replace("_", " ").title())
-                v = {"id": voice_id, "label": label, "engine": "piper", "gender": m.get("gender", ""), "description": m.get("description", "")}
+                v = {"id": voice_id, "label": label, "engine": "piper",
+                     "gender": m.get("gender", ""), "description": m.get("description", ""),
+                     "region": reg.get("region") or "DIALECT_UNVERIFIED",
+                     "sampleRate": reg.get("sampleRate"),
+                     "licenseStatus": reg.get("licenseStatus") or "UNVERIFIED",
+                     "modelFingerprint": reg.get("modelFingerprint") or ""}
                 if include_rate:
                     v["rate"] = 18
                 voices.append(v)
@@ -317,8 +378,8 @@ class PiperEngine:
         status = self.voice_status(voice_id)
         if not status["ready"]:
             raise ValueError(status["error"] or f"Không thể nạp giọng {voice_id}")
-        onnx_path = self._models_dir / f"{voice_id}.onnx"
-        json_path = self._config_path(onnx_path)
+        onnx_path = self._model_file(voice_id)
+        json_path = self._config_file(voice_id, onnx_path)
         session = onnxruntime.InferenceSession(str(onnx_path))
         with open(json_path, encoding="utf-8") as f:
             piper_cfg = PiperConfig.from_dict(json.load(f))

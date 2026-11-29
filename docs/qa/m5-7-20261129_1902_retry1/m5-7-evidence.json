@@ -1,0 +1,97 @@
+{
+  "schema": "m5-7-evidence/1",
+  "runId": "m5-7-20261129_1902_retry1",
+  "baseline": "1399f8d",
+  "startedAt": "2026-11-29T18:50:40+07:00",
+  "deadlineAt": "2026-11-29T19:15:40+07:00",
+  "evidenceWrittenAt": "2026-11-29T19:05:00+07:00",
+  "timeoutPolicy": {
+    "gitSourceInspectionSeconds": 30,
+    "httpMetadataSeconds": 15,
+    "sourceResearchTotalMinutes": 4,
+    "workerStartupSeconds": 60,
+    "ttsPreviewSeconds": 45,
+    "browserPageGetSeconds": 12,
+    "targetedQABatchSeconds": 60,
+    "retries": 1,
+    "retryRootCause": "Worker import failed: tools/m5_voice_registry.py was on tools/ but worker sys.path contained only modules/voice and workspace root. Added tools/ to sys.path, then one start retry succeeded."
+  },
+  "registry": {
+    "schema": "m5-voice-registry/1",
+    "path": "modules/voice/registry/voices.json",
+    "voices": [
+      {
+        "voiceId": "minhquang",
+        "healthStatus": "READY",
+        "enabled": true,
+        "sampleRate": 22050,
+        "modelFingerprint": "2481d5fb5a4a0c509fd3b83735e18f73",
+        "modelSha256": "0a559df4c4eaab442e0d2007f32888f87567900dfe1a4e9f1632f64070090e17",
+        "configSha256": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+        "region": "DIALECT_UNVERIFIED",
+        "licenseStatus": "UNVERIFIED"
+      },
+      {
+        "voiceId": "ngochuyen",
+        "healthStatus": "READY",
+        "enabled": true,
+        "sampleRate": 22050,
+        "modelFingerprint": "f494be65c8b679925960a21dc32e3160",
+        "modelSha256": "2140977786d76d834736c059dacfa553d4931dac2b2c7aaaea438bb2aa9da697",
+        "configSha256": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+        "region": "DIALECT_UNVERIFIED",
+        "licenseStatus": "UNVERIFIED"
+      }
+    ]
+  },
+  "targetedQA": [
+    {"test": "old_voice_ids_preserved", "result": "PASS", "detail": "minhquang and ngochuyen present with M5.6.1 fingerprints"},
+    {"test": "worker_health_real", "result": "PASS", "detail": "worker /tts/health ready=true, per-voice ready=true, ffmpeg/ffprobe=true"},
+    {"test": "dynamic_registry_reload", "result": "PASS", "detail": "GET /v2/api/voice-library/registry and POST /refresh returned two READY voices after restart"},
+    {"test": "invalid_voice_rejected", "result": "PASS", "detail": "POST /v2/api/voice/tts/preview voice_id=bogus → HTTP 404 'Giọng đọc không có trong Voice Registry'"},
+    {"test": "traversal_rejected", "result": "PASS", "detail": "validate_selection('../minhquang') and D:\\TaoGiongDoc path rejected; registry paths are basename-only"},
+    {"test": "invalid_toggle_rejected", "result": "PASS", "detail": "POST /v2/api/voice-library/toggle voiceId=bogus → HTTP 400"},
+    {"test": "toggle_metadata_only", "result": "PASS", "detail": "ngochuyen toggled OFF (DISABLED) then ON (READY); file checksums/fingerprints unchanged"},
+    {"test": "preview_real_audio", "result": "PASS", "detail": "minhquang 2.434 s and ngochuyen 3.677 s PCM16 mono 22050 Hz WAV, RIFF header verified"},
+    {"test": "narration_dynamic_list", "result": "PASS", "detail": "GET /v2/api/voice/narration/profiles voices map built from registry with ready/license/fingerprint fields"},
+    {"test": "dialogue_dynamic_list", "result": "PASS", "detail": "GET /v2/api/dialogue/profiles returned two profiles with engine/region/license/modelFingerprint"},
+    {"test": "piper_voice_list_dynamic", "result": "PASS", "detail": "GET /v2/api/voice/tts/voices low[] built from registry, not hardcoded UI"},
+    {"test": "cache_fingerprint_contract", "result": "PASS", "detail": "m5_dialogue.model_fingerprint() equals M5.6.1 evidence for both IDs; schema m5-dialogue-fp/1 unchanged"},
+    {"test": "merge_timeline_contract", "result": "PASS", "detail": "No merge/timeline code changed; M5.6.1 evidence and QA copy p26def00b958 retained; fixture p6fd18ed3191 untouched"},
+    {"test": "director_context_contract", "result": "PASS", "detail": "profiles enrich metadata without changing voiceId/modelFingerprint; import_to_director path not modified"},
+    {"test": "page_http_smoke", "result": "PASS", "detail": "voice-library.html, script.html, voice.html all HTTP 200 with shared.js shell; no browser automation available, JS runtime errors not claimed"},
+    {"test": "syntax_compile", "result": "PASS", "detail": "py_compile on m5_voice_registry.py, m5_dialogue.py, serve.py, tts_engine.py, main.py"}
+  ],
+  "samples": "docs/qa/m5-7-20261129_1902_retry1/samples/samples.json",
+  "sourceResearch": {
+    "status": "PASS",
+    "detail": "Official rhasspy/piper-voices cards, HF API metadata for community repos, PiperHub listing and V-TTS space README checked within 4 minutes. No Southern candidate met dialect + Piper + rights requirements.",
+    "rejected": ["vivos (CC BY-NC-SA 4.0, noncommercial)", "25hours_single (dataset license Unknown)", "vais1000 (dialect/dataset rights unverified)", "nmh19xx/mhtools-piper-voices (provenance/voice rights unverified)", "congchualong/piper-voices (provenance/voice rights unverified)", "v-tts/v-tts-onnx (401, non-Piper)"]
+  },
+  "statuses": {
+    "VOICE_ENGINE_AUDIT_STATUS": "PASS",
+    "VOICE_SOURCE_RESEARCH_STATUS": "PASS",
+    "MODEL_LICENSE_VERIFICATION_STATUS": "PARTIAL",
+    "MODEL_REDISTRIBUTION_STATUS": "BLOCKED",
+    "SOUTHERN_VOICE_DISCOVERY_STATUS": "PARTIAL",
+    "SOUTHERN_MALE_VOICE_STATUS": "BLOCKED",
+    "SOUTHERN_FEMALE_VOICE_STATUS": "BLOCKED",
+    "NEW_MODEL_INTEGRATION_STATUS": "BLOCKED",
+    "DYNAMIC_VOICE_REGISTRY_STATUS": "PASS",
+    "VOICE_LIBRARY_UI_STATUS": "PASS",
+    "MODEL_IMPORT_STATUS": "NOT_IMPLEMENTED",
+    "MODEL_PREVIEW_STATUS": "PASS",
+    "NARRATION_COMPATIBILITY_STATUS": "PASS",
+    "DIALOGUE_COMPATIBILITY_STATUS": "PASS",
+    "AUDIO_CACHE_REGRESSION_STATUS": "PASS",
+    "MERGE_TIMELINE_STATUS": "PASS",
+    "DIRECTOR_CONTEXT_STATUS": "PASS",
+    "SECURITY_STATUS": "PASS",
+    "TIMEOUT_POLICY_STATUS": "PASS",
+    "TECHNICAL_STATUS": "PASS",
+    "VOICE_QUALITY_REVIEW_STATUS": "PENDING_HUMAN_REVIEW",
+    "USER_ACCEPTANCE_STATUS": "PENDING",
+    "VOICE_LIBRARY_FOUNDATION_STATUS": "PASS",
+    "VOICE_EXPANSION_STATUS": "BLOCKED"
+  }
+}

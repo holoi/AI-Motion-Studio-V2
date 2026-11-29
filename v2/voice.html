@@ -39,7 +39,7 @@
         <div id="emptyState" class="notice warn" hidden></div>
         <div id="scriptState" class="muted">Đang nạp kịch bản…</div>
         <div class="m5-row" style="margin-top:12px">
-          <div class="field"><label for="voice">Giọng</label><select id="voice"><option value="minhquang">Minh Quang</option><option value="ngochuyen">Ngọc Huyền</option></select></div>
+          <div class="field"><label for="voice">Giọng</label><select id="voice"><option value="">Đang nạp Voice Registry…</option></select></div>
           <div class="field"><label for="style">Phong cách kể</label><select id="style"></select></div>
           <div class="field"><label for="speedPreset">Nhịp có sẵn</label><select id="speedPreset"></select></div>
           <div class="field"><label for="pausePreset">Nghỉ có sẵn</label><select id="pausePreset"></select></div>
@@ -177,10 +177,9 @@ const clamp = (value, min, max, fallback) => {
 const busyStatus = () => Boolean(finalStatus && ['queued', 'processing', 'merging'].includes(finalStatus.status));
 
 function dialogueVoiceOptions(selected) {
-  const list = dialogueProfiles.length ? dialogueProfiles : [
-    { voiceId: 'minhquang', displayName: 'Minh Quang' }, { voiceId: 'ngochuyen', displayName: 'Ngọc Huyền' },
-  ];
-  return list.map((item) => `<option value="${esc(item.voiceId)}"${item.voiceId === selected ? ' selected' : ''}>${esc(item.displayName)} · ${esc(item.modelFingerprint || '').slice(0, 8)}</option>`).join('');
+  const list = dialogueProfiles || [];
+  if (!list.length) return '<option value="">Không có giọng sẵn sàng</option>';
+  return list.map((item) => `<option value="${esc(item.voiceId)}"${item.voiceId === selected ? ' selected' : ''}>${esc(item.displayName || item.voiceId)} · ${esc(item.modelFingerprint || '').slice(0, 8)}</option>`).join('');
 }
 
 function applyVoiceMode(mode) {
@@ -306,13 +305,12 @@ function persistTask(id) {
 }
 
 function voiceOptions(selected) {
-  const labels = { minhquang: 'Minh Quang', ngochuyen: 'Ngọc Huyền' };
   const listed = Array.isArray(voicesData.low) ? voicesData.low : [];
-  const ids = ['minhquang', 'ngochuyen', ...listed.map((item) => item && item.id).filter(Boolean)];
-  return [...new Set(ids)].map((id) => {
+  if (!listed.length) return '<option value="">Không có giọng sẵn sàng</option>';
+  const ids = [...new Set(listed.map((item) => item && item.id).filter(Boolean))];
+  return ids.map((id) => {
     const found = listed.find((item) => item && item.id === id) || {};
-    const label = labels[id] || found.label || id;
-    return `<option value="${esc(id)}"${id === selected ? ' selected' : ''}>${esc(label)}</option>`;
+    return `<option value="${esc(id)}"${id === selected ? ' selected' : ''}>${esc(found.label || id)}</option>`;
   }).join('');
 }
 
@@ -363,9 +361,8 @@ async function loadOptions() {
   if (pauseResult.status === 'fulfilled') pauseConfig = pauseResult.value || {};
   else note(esc('Không nạp được cấu hình nghỉ: ' + errText(pauseResult.reason)), 'warn');
 
-  const keepVoice = $('voice').value || 'minhquang';
+  const keepVoice = $('voice').value || '';
   $('voice').innerHTML = voiceOptions(keepVoice);
-  if (!$('voice').value) $('voice').value = 'minhquang';
 
   if (profileResult.status !== 'fulfilled') {
     profilesReady = false;

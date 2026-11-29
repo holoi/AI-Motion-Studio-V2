@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V2 · Thư viện giọng đọc</title>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<main class="shell-main">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Voice Library · M5.7</span>
+      <h1>Thư viện giọng đọc</h1>
+      <p>Danh sách thật từ Voice Registry trong dự án V2. Mọi trạng thái đều được kiểm tra từ model/config có trong máy; không có giọng giả, không đổi tên model, không tự chuyển sang giọng khác.</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="refreshBtn">Làm mới registry</button>
+      <a class="btn primary" href="voice.html">Mở Voice Studio</a>
+    </div>
+  </div>
+  <div class="notice" id="notice" hidden></div>
+
+  <section class="panel" style="margin-bottom:16px">
+    <div class="m5-row">
+      <div class="field" style="flex:2"><label for="search">Tìm kiếm</label><input type="search" id="search" placeholder="Tên giọng, ID, đặc điểm…"></div>
+      <div class="field"><label for="genderFilter">Giới tính / đặc điểm</label><select id="genderFilter"><option value="">Tất cả</option><option value="male">Nam</option><option value="female">Nữ</option><option value="other">Khác</option></select></div>
+      <div class="field"><label for="regionFilter">Vùng giọng</label><select id="regionFilter"><option value="">Tất cả</option><option value="verified">Đã xác minh</option><option value="DIALECT_UNVERIFIED">Chưa xác minh</option></select></div>
+      <div class="field"><label for="statusFilter">Trạng thái</label><select id="statusFilter"><option value="">Tất cả</option><option value="READY">Ready</option><option value="DISABLED">Disabled</option><option value="MISSING">Missing</option><option value="INVALID_CONFIG">Invalid config</option><option value="INVALID_PATH">Invalid path</option></select></div>
+    </div>
+    <p class="muted" id="importStatus" style="margin-top:10px"></p>
+  </section>
+
+  <div class="grid-cards" id="voiceCards" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))"></div>
+</main>
+<script type="module">
+import { shell, m5api, m5post, voiceApi, esc, status, note } from './shared.js';
+
+shell('voice-library.html');
+const $ = (id) => document.getElementById(id);
+let voices = [];
+let workerHealth = {};
+
+function downloadUrl(reference) {
+  let raw = String(reference || '').trim();
+  if (raw.startsWith('/v2/api/voice/')) return raw;
+  const match = /^\/tts\/download_file\?path=([^&]+)(?:&format=(wav|mp3))?$/.exec(raw);
+  const path = match ? decodeURIComponent(match[1]) : raw;
+  if (!/^(?:[A-Za-z0-9_-]{1,48}\/[^?&]+|_preview\/preview_\d+\.wav)$/.test(path) || path.includes('..')) {
+    throw new Error('Đường dẫn audio không hợp lệ');
+  }
+  return '/v2/api/voice/tts/download_file?path=' + encodeURIComponent(path) + (match && match[2] ? '&format=' + match[2] : '');
+}
+
+function badge(text, kind) {
+  const color = kind === 'ok' ? 'var(--ok)' : kind === 'warn' ? 'var(--warn)' : 'var(--danger)';
+  return `<span style="display:inline-block;padding:2px 8px;border:1px solid ${color};border-radius:999px;color:${color};font-size:12px">${esc(text)}</span>`;
+}
+
+function filtered() {
+  const q = $('search').value.trim().toLowerCase();
+  const gender = $('genderFilter').value;
+  const region = $('regionFilter').value;
+  const health = $('statusFilter').value;
+  return voices.filter((v) => {
+    const hay = [v.displayName, v.voiceId, JSON.stringify(v.voiceCharacteristics || {})].join(' ').toLowerCase();
+    if (q && !hay.includes(q)) return false;
+    if (gender && (v.voiceCharacteristics?.gender || '') !== gender) return false;
+    if (region === 'verified' && v.region === 'DIALECT_UNVERIFIED') return false;
+    if (region && region !== 'verified' && v.region !== region) return false;
+    if (health && v.healthStatus !== health) return false;
+    return true;
+  });
+}
+
+function card(v) {
+  const chars = v.voiceCharacteristics || {};
+  const health = v.healthStatus || 'UNKNOWN';
+  const ready = health === 'READY';
+  const regionVerified = v.region && v.region !== 'DIALECT_UNVERIFIED';
+  const detail = (label, value) => `<div><span class="muted">${esc(label)}:</span> ${esc(value || '—')}</div>`;
+  return `<section class="panel" style="padding:16px" data-voice="${esc(v.voiceId)}">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+      <div><strong style="font-size:16px">${esc(v.displayName || v.voiceId)}</strong><div class="muted">${esc(v.voiceId)} · ${esc(v.engine || 'piper')}</div></div>
+      ${badge(health, ready ? 'ok' : health === 'DISABLED' ? 'warn' : 'bad')}
+    </div>
+    <div style="display:grid;gap:4px;margin:12px 0;font-size:13px">
+      ${detail('Ngôn ngữ', v.language)} ${detail('Giọng', chars.gender)} ${detail('Vùng', regionVerified ? v.region : 'DIALECT_UNVERIFIED')}
+      ${detail('Sample rate', v.sampleRate ? v.sampleRate + ' Hz' : '')} ${detail('Kích thước', v.modelBytes ? (v.modelBytes / 1048576).toFixed(1) + ' MiB' : '')}
+      ${detail('Fingerprint', (v.modelFingerprint || '').slice(0, 12))} ${detail('Giấy phép', v.licenseStatus)}
+      ${detail('Nguồn', v.sourceUrl || 'Không có URL nguồn được xác minh')}
+      ${detail('Thương mại', v.commercialUsageStatus)} ${detail('Phân phối lại', v.redistributionStatus)}
+      ${detail('Đánh giá người nghe', v.userReviewStatus)}
+      ${v.healthError ? `<div style="color:var(--danger)">${esc(v.healthError)}</div>` : ''}
+    </div>
+    <div class="m5-row">
+      <div class="field" style="flex:2"><label>Text nghe thử</label><input class="pv-text" value="Ủa, nay đi đâu mà sớm dữ vậy? Khoan đã, chờ tôi đi chung với!"></div>
+      <div class="field" style="flex:0 0 92px"><label>Tốc độ</label><input class="pv-speed" type="number" min="0.5" max="2" step="0.05" value="1"></div>
+    </div>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn small pv-play"${ready ? '' : ' disabled'}>Nghe thử thật</button>
+      <button class="btn small pv-toggle">${v.enabled ? 'Tắt khỏi production' : 'Bật lại'}</button>
+    </div>
+    <audio class="pv-audio" controls hidden style="width:100%;margin-top:10px"></audio>
+  </section>`;
+}
+
+function render() {
+  const list = filtered();
+  $('voiceCards').innerHTML = list.length ? list.map(card).join('') : '<div class="notice">Không có giọng phù hợp bộ lọc.</div>';
+}
+
+async function load() {
+  try {
+    const [registry, health] = await Promise.allSettled([
+      m5api('/voice-library/registry'), voiceApi('/tts/health'),
+    ]);
+    if (registry.status !== 'fulfilled') throw registry.reason;
+    voices = (registry.value.voices || []).filter((v) => v && v.voiceId);
+    workerHealth = health.status === 'fulfilled' ? (health.value.voices || {}) : {};
+    voices = voices.map((v) => {
+      const wh = workerHealth[v.voiceId] || {};
+      return { ...v, healthStatus: wh.ready === false && v.healthStatus === 'READY' ? 'UNAVAILABLE' : v.healthStatus,
+               healthError: wh.error || v.healthError || '' };
+    });
+    render();
+    status(`Voice Registry · ${voices.length} giọng`);
+  } catch (error) { note(esc(error && error.message || error), 'err'); }
+}
+
+$('refreshBtn').onclick = async () => {
+  try { await m5post('/voice-library/refresh', {}); await load(); note('Registry đã làm mới và kiểm tra lại checksum.'); }
+  catch (error) { note(esc(error && error.message || error), 'err'); }
+};
+
+for (const id of ['search', 'genderFilter', 'regionFilter', 'statusFilter']) $(id).addEventListener('input', render);
+
+$('voiceCards').addEventListener('click', async (event) => {
+  const target = event.target.closest('button');
+  if (!target) return;
+  const root = target.closest('[data-voice]');
+  const id = root.dataset.voice;
+  const row = voices.find((v) => v.voiceId === id);
+  if (!row) return;
+  try {
+    if (target.classList.contains('pv-toggle')) {
+      await m5post('/voice-library/toggle', { voiceId: id, enabled: !row.enabled });
+      await load();
+      note(`${row.displayName || id} đã ${row.enabled ? 'tắt' : 'bật'} khỏi production.`);
+      return;
+    }
+    if (target.classList.contains('pv-play')) {
+      const speed = Number(root.querySelector('.pv-speed').value);
+      const result = await voiceApi('/tts/preview', { text: root.querySelector('.pv-text').value,
+        voice_mode: 'low', voice_id: id, speed, output_format: 'wav' });
+      const player = root.querySelector('.pv-audio');
+      player.src = downloadUrl(result.audio_url);
+      player.hidden = false;
+      await player.play();
+      note(`Audio thật từ ${row.displayName || id} · ${Number(result.duration || 0).toFixed(2)}s`);
+    }
+  } catch (error) { note(esc(error && error.message || error), 'err'); }
+});
+
+$('importStatus').textContent = 'MODEL_IMPORT_STATUS=NOT_IMPLEMENTED — M5.7 không thêm nút nhập model giả. Chỉ các model Piper ONNX + config đã được kiểm tra provenance và quyền phân phối mới được đưa vào registry.';
+await load();
+</script>
+</body>
+</html>

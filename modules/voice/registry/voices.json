@@ -1,0 +1,69 @@
+{
+  "schema": "m5-voice-registry/1",
+  "generatedBy": "M5.7 foundation",
+  "policy": "Paths are project-relative; no external project references; no silent fallback.",
+  "voices": [
+    {
+      "voiceId": "minhquang",
+      "displayName": "Minh Quang",
+      "engine": "piper",
+      "modelPath": "minhquang.onnx",
+      "configPath": "minhquang.onnx.json",
+      "language": "vi",
+      "region": "DIALECT_UNVERIFIED",
+      "voiceCharacteristics": {
+        "gender": "male",
+        "description": "Giọng nam kể chuyện"
+      },
+      "sampleRate": 22050,
+      "modelBytes": 63516050,
+      "modelSha256": "0a559df4c4eaab442e0d2007f32888f87567900dfe1a4e9f1632f64070090e17",
+      "configSha256": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+      "modelFingerprint": "2481d5fb5a4a0c509fd3b83735e18f73",
+      "sourceUrl": "",
+      "sourceVerification": "PROVENANCE_NOT_RECORDED_IN_V2_BASELINE",
+      "licenseStatus": "UNVERIFIED",
+      "licenseUrl": "",
+      "commercialUsageStatus": "UNVERIFIED",
+      "redistributionStatus": "UNVERIFIED",
+      "installed": true,
+      "enabled": true,
+      "runtimeCompatibility": "PIPER_ONNX_CPU",
+      "healthStatus": "UNKNOWN",
+      "previewStatus": "NOT_GENERATED",
+      "userReviewStatus": "PENDING",
+      "fingerprintSchema": "m5-dialogue-fp/1"
+    },
+    {
+      "voiceId": "ngochuyen",
+      "displayName": "Ngọc Huyền",
+      "engine": "piper",
+      "modelPath": "ngochuyen.onnx",
+      "configPath": "ngochuyen.onnx.json",
+      "language": "vi",
+      "region": "DIALECT_UNVERIFIED",
+      "voiceCharacteristics": {
+        "gender": "female",
+        "description": "Giọng nữ kể chuyện"
+      },
+      "sampleRate": 22050,
+      "modelBytes": 63516050,
+      "modelSha256": "2140977786d76d834736c059dacfa553d4931dac2b2c7aaaea438bb2aa9da697",
+      "configSha256": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+      "modelFingerprint": "f494be65c8b679925960a21dc32e3160",
+      "sourceUrl": "",
+      "sourceVerification": "PROVENANCE_NOT_RECORDED_IN_V2_BASELINE",
+      "licenseStatus": "UNVERIFIED",
+      "licenseUrl": "",
+      "commercialUsageStatus": "UNVERIFIED",
+      "redistributionStatus": "UNVERIFIED",
+      "installed": true,
+      "enabled": true,
+      "runtimeCompatibility": "PIPER_ONNX_CPU",
+      "healthStatus": "UNKNOWN",
+      "previewStatus": "NOT_GENERATED",
+      "userReviewStatus": "PENDING",
+      "fingerprintSchema": "m5-dialogue-fp/1"
+    }
+  ]
+}

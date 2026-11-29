@@ -205,6 +205,7 @@ export function shell(active) {
       ['outputs.html', 'Video đã xuất'],
     ] },
     { label: 'Thư viện', links: [
+      ['voice-library.html', 'Giọng đọc'],
       ['library.html', 'Thư viện nhân vật'],
       ['builder.html', 'Character Builder'],
       ['catalog.html', 'Asset Catalog'],

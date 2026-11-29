@@ -22,6 +22,7 @@ import urllib.error
 import urllib.request
 
 import m5_projects
+import m5_voice_registry
 
 ROOT = m5_projects.ROOT
 VOICE_MODELS = os.path.join(ROOT, 'modules', 'voice', 'models', 'piper')
@@ -305,12 +306,17 @@ def _fingerprint_file(path):
 def model_fingerprint(voice_id):
     if not SPEAKER_RE.fullmatch(voice_id or ''):
         raise ValueError('invalid voice id')
+    row = m5_voice_registry.by_id().get(voice_id) or {}
+    model_name = os.path.basename(str(row.get('modelPath') or voice_id + '.onnx'))
+    config_name = os.path.basename(str(row.get('configPath') or voice_id + '.onnx.json'))
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,95}', model_name) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,95}', config_name):
+        raise ValueError('unsafe voice model path in registry')
     parts = []
-    for suffix in ('.onnx', '.onnx.json'):
-        path = os.path.join(VOICE_MODELS, voice_id + suffix)
+    for name in (model_name, config_name):
+        path = os.path.join(VOICE_MODELS, name)
         if not os.path.isfile(path):
             raise ValueError('voice model not found: ' + voice_id)
-        parts.append(voice_id + suffix + ':' + _fingerprint_file(path))
+        parts.append(name + ':' + _fingerprint_file(path))
     return sha('|'.join(parts))[:32]
 
 
@@ -319,23 +325,31 @@ def profiles():
     health, _ = call_worker('GET', '/tts/health', timeout=15)
     voices = registry.get('voices') if isinstance(registry.get('voices'), dict) else {}
     health_voices = health.get('voices') if isinstance(health.get('voices'), dict) else {}
+    registry_rows = {row.get('voiceId'): row for row in m5_voice_registry.profiles()
+                     if isinstance(row, dict) and row.get('voiceId')}
     result = []
     for voice_id, item in voices.items():
-        if not SPEAKER_RE.fullmatch(str(voice_id)):
+        if not SPEAKER_RE.fullmatch(str(voice_id)) or voice_id not in registry_rows:
             continue
         state = health_voices.get(voice_id) or {}
+        row = registry_rows[voice_id]
         result.append({
             'voiceId': voice_id,
-            'displayName': item.get('label') or voice_id,
-            'language': 'vi',
+            'displayName': item.get('label') or row.get('displayName') or voice_id,
+            'language': row.get('language') or 'vi',
             'provider': 'internal-piper-cpu',
+            'engine': row.get('engine') or 'piper',
             'availability': 'ready' if state.get('ready') else 'unavailable',
             'modelFingerprint': model_fingerprint(voice_id),
             'defaultSpeed': 1.0,
             'styleSettings': {'supported': list(registry.get('native_controls') or [])},
             'unsupportedSettings': list(registry.get('unsupported_native_controls') or []),
-            'sampleRate': item.get('sample_rate'),
-            'note': 'Region/dialect is not asserted; identity comes from the local ONNX model.',
+            'sampleRate': item.get('sample_rate') or row.get('sampleRate'),
+            'region': row.get('region') or 'DIALECT_UNVERIFIED',
+            'licenseStatus': row.get('licenseStatus') or 'UNVERIFIED',
+            'commercialUsageStatus': row.get('commercialUsageStatus') or 'UNVERIFIED',
+            'userReviewStatus': row.get('userReviewStatus') or 'PENDING',
+            'note': 'Region/dialect is not asserted unless the registry records verified provenance.',
         })
     return {'schema': SCHEMA, 'profiles': result,
             'speedPresets': registry.get('speed_presets') or {},
@@ -427,7 +441,9 @@ def normalize(doc, previous=None):
         raise ValueError('speakers and lines must be arrays')
     if not 1 <= len(lines) <= 100:
         raise ValueError('dialogue needs 1-100 lines')
-    valid_voices = {item['voiceId'] for item in profiles()['profiles']}
+    profile_rows = profiles()['profiles']
+    valid_voices = {item['voiceId'] for item in profile_rows}
+    first_voice = profile_rows[0]['voiceId'] if profile_rows else ''
     valid_characters = character_ids()
     speaker_map = {}
     for item in speakers:
@@ -457,7 +473,7 @@ def normalize(doc, previous=None):
     if mode == 'narration' and not speaker_map:
         speaker_map['narrator'] = {'id': 'narrator', 'label': 'Người dẫn chuyện', 'kind': 'narrator',
                                    'characterId': '', 'instanceId': 'narrator_offscreen',
-                                   'voiceProfileId': 'minhquang',
+                                   'voiceProfileId': first_voice,
                                    'defaultSpeed': 1.0, 'speechStyle': '', 'version': 1}
     narrator = str(doc.get('narratorSpeakerId') or '') or ('narrator' if 'narrator' in speaker_map else '')
     if narrator and narrator not in speaker_map:

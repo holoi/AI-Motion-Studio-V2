@@ -1,0 +1,38 @@
+{
+  "schema": "m5-7-verification/1",
+  "baseline": "1399f8d",
+  "runId": "m5-7-20261129_1902_retry1",
+  "evidence": "docs/qa/m5-7-20261129_1902_retry1/m5-7-evidence.json",
+  "statuses": {
+    "VOICE_ENGINE_AUDIT_STATUS": "PASS",
+    "VOICE_SOURCE_RESEARCH_STATUS": "PASS",
+    "MODEL_LICENSE_VERIFICATION_STATUS": "PARTIAL",
+    "MODEL_REDISTRIBUTION_STATUS": "BLOCKED",
+    "SOUTHERN_VOICE_DISCOVERY_STATUS": "PARTIAL",
+    "SOUTHERN_MALE_VOICE_STATUS": "BLOCKED",
+    "SOUTHERN_FEMALE_VOICE_STATUS": "BLOCKED",
+    "NEW_MODEL_INTEGRATION_STATUS": "BLOCKED",
+    "DYNAMIC_VOICE_REGISTRY_STATUS": "PASS",
+    "VOICE_LIBRARY_UI_STATUS": "PASS",
+    "MODEL_IMPORT_STATUS": "NOT_IMPLEMENTED",
+    "MODEL_PREVIEW_STATUS": "PASS",
+    "NARRATION_COMPATIBILITY_STATUS": "PASS",
+    "DIALOGUE_COMPATIBILITY_STATUS": "PASS",
+    "AUDIO_CACHE_REGRESSION_STATUS": "PASS",
+    "MERGE_TIMELINE_STATUS": "PASS",
+    "DIRECTOR_CONTEXT_STATUS": "PASS",
+    "SECURITY_STATUS": "PASS",
+    "TIMEOUT_POLICY_STATUS": "PASS",
+    "TECHNICAL_STATUS": "PASS",
+    "VOICE_QUALITY_REVIEW_STATUS": "PENDING_HUMAN_REVIEW",
+    "USER_ACCEPTANCE_STATUS": "PENDING",
+    "VOICE_LIBRARY_FOUNDATION_STATUS": "PASS",
+    "VOICE_EXPANSION_STATUS": "BLOCKED"
+  },
+  "summary": {
+    "foundation": "Registry + UI + dynamic Narration/Dialogue/Director selection + real preview delivered on the two existing models.",
+    "expansion": "No new model downloaded or integrated: no candidate has verified Southern dialect, Piper compatibility and clear commercial/redistribution rights.",
+    "cache": "M5.6.1 fingerprint schema and merge/timeline logic unchanged; fingerprints verified byte-identical for both existing voices.",
+    "acceptance": "Voice quality and user acceptance intentionally left for a human listener."
+  }
+}

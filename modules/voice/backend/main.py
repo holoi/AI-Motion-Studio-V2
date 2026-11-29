@@ -23,8 +23,15 @@ from pydantic import BaseModel
 from pydub import AudioSegment
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+WORKSPACE_ROOT = PROJECT_ROOT.parent.parent
+TOOLS_DIR = WORKSPACE_ROOT / "tools"
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+if str(WORKSPACE_ROOT) not in sys.path:
+    sys.path.insert(0, str(WORKSPACE_ROOT))
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+import m5_voice_registry
 from taogiongdoc import STYLE_PRESETS, analyze_script, validate_timeline
 from taogiongdoc.storage import (
     directory_size, list_tasks, move_task, safe_task_path, task_summary,
@@ -285,7 +292,7 @@ def task_dir(task_id: str) -> Path:
 class TTSRequest(BaseModel):
     text: str
     voice_mode: str = "low"
-    voice_id: str = "banmai"
+    voice_id: str = next(iter(PiperEngine.PREFERRED_VOICES), "")
     output_format: str = "mp3"
     normalize: bool = False
     clean: bool = False
@@ -300,7 +307,7 @@ class TTSPlanRequest(BaseModel):
     source_text: str
     segments: list[dict]
     voice_mode: str = "low"
-    voice_id: str = "minhquang"
+    voice_id: str = next(iter(PiperEngine.PREFERRED_VOICES), "")
     output_format: str = "mp3"
     normalize: bool = False
     clean: bool = False
@@ -321,17 +328,26 @@ class ChunkRegenRequest(BaseModel):
 class NarrationAnalyzeRequest(BaseModel):
     text: str
     style: str = "suy_ngam"
-    voice_id: str = "minhquang"
+    voice_id: str = next(iter(PiperEngine.PREFERRED_VOICES), "")
 
 
 @app.get("/narration/profiles")
 async def narration_profiles():
+    voices = {}
+    for item in m5_voice_registry.profiles():
+        status = piper_engine.voice_status(item.get("voiceId"))
+        voices[item["voiceId"]] = {
+            "label": item.get("displayName") or item["voiceId"],
+            "engine": item.get("engine") or "piper",
+            "sample_rate": item.get("sampleRate"),
+            "region": item.get("region") or "DIALECT_UNVERIFIED",
+            "license_status": item.get("licenseStatus") or "UNVERIFIED",
+            "model_fingerprint": item.get("modelFingerprint") or "",
+            "ready": bool(status.get("ready")),
+        }
     return {
         "styles": STYLE_PRESETS,
-        "voices": {
-            "minhquang": {"label": "Minh Quang", "engine": "piper", "sample_rate": 22050},
-            "ngochuyen": {"label": "Ngọc Huyền", "engine": "piper", "sample_rate": 22050},
-        },
+        "voices": voices,
         "native_controls": ["speed/length_scale", "noise_scale", "noise_w_scale"],
         "unsupported_native_controls": ["emotion", "prosody", "word emphasis", "pitch contour"],
         "speed_presets": SPEED_PRESETS,
@@ -348,6 +364,7 @@ async def narration_profiles():
 @app.post("/narration/analyze")
 async def narration_analyze(req: NarrationAnalyzeRequest):
     try:
+        m5_voice_registry.validate_selection(req.voice_id)
         return analyze_script(req.text, style=req.style, voice_id=req.voice_id)
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
@@ -468,7 +485,7 @@ async def preview_tts(req: TTSRequest):
     sentences = chunk_text_sentences(preview_text)
     preview_text = sentences[0] if sentences else preview_text[:80]
 
-    voice_id = req.voice_id or "banmai"
+    voice_id = req.voice_id or next(iter(PiperEngine.PREFERRED_VOICES), "")
 
     try:
         pause_cfg = _load_pause_config()

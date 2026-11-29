@@ -29,6 +29,12 @@ The import copied the upstream tree except `.git`, `.hyperframes`, `__pycache__/
 
 `references/img/*.jpg` (lighting examples) and the WAV clips under `examples/*/voice/` and `examples/voiceover/` came with upstream. No separate provenance or license file for those individual media assets was found in the upstream commit; they remain under the repository's MIT notice, and their original speaker/recording provenance was not asserted by these handoffs. No new third-party media was added in Milestone 2. Milestone 3 added only project-authored SVG backgrounds (`v2/data/backgrounds/*.svg`, CC0-1.0) and generated prop thumbnails (`v2/data/prop-thumbs/*.svg`); no external image, font, model or audio asset was imported.
 
+### M5.7 voice provenance clarification
+
+Milestone 5.7 did **not** add, rename, clone or redistribute any voice weights. `minhquang.onnx` and `ngochuyen.onnx` remain the two local files already present in V2; their copied source docs identify `Hacht/CapCapResource`, while dataset/voice-speaker rights and commercial redistribution of the weights remain `UNVERIFIED` in `modules/voice/registry/voices.json`. The registry keeps SHA-256/fingerprint values and reports license honestly instead of asserting commercial clearance.
+
+Researched but **not integrated**: `vivos` (dataset CC BY-NC-SA 4.0 — noncommercial), `25hours_single` (dataset license Unknown), `vais1000` (Piper official but dialect/dataset rights unverified), `nmh19xx/mhtools-piper-voices` and `congchualong/piper-voices` (Apache-2.0 repo metadata only; provenance/voice rights unverified), and V-TTS `SM`/`SF` (Southern claim in a Space README, but ONNX repo returned 401 and the engine is not Piper). No third-party weight was downloaded or committed. Full URLs and revision IDs are in `docs/M5_7_VIETNAMESE_VOICE_RESEARCH.md`.
+
 ## Evidence
 
 The following evidence files were generated **from V2**, not copied from V1 or upstream.

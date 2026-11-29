@@ -1,0 +1,33 @@
+{
+  "schema": "m5-7-voice-samples/1",
+  "samples": [
+    {
+      "file": "minhquang_dialogue.wav",
+      "voiceId": "minhquang",
+      "modelFingerprint": "2481d5fb5a4a0c509fd3b83735e18f73",
+      "sha256": "70836b950fda31e384dae282e6b2ed4b320398de3c5af5df6ac34101b5a05f1a",
+      "sampleRate": 22050,
+      "channels": 1,
+      "sampleWidth": 2,
+      "frames": 53676,
+      "durationSeconds": 2.434,
+      "text": "Ủa, nay đi đâu mà sớm dữ vậy?",
+      "speed": 1.0,
+      "decode": "PASS"
+    },
+    {
+      "file": "ngochuyen_narration.wav",
+      "voiceId": "ngochuyen",
+      "modelFingerprint": "f494be65c8b679925960a21dc32e3160",
+      "sha256": "7c3fffe2cecffd27ceb3d7c7ffe971ae854035db2a6187d6a36b235ae3996e8d",
+      "sampleRate": 22050,
+      "channels": 1,
+      "sampleWidth": 2,
+      "frames": 81068,
+      "durationSeconds": 3.677,
+      "text": "Có những ngày đi xa, người ta chỉ mong được trở về nhà.",
+      "speed": 1.0,
+      "decode": "PASS"
+    }
+  ]
+}

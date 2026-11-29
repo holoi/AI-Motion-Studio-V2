@@ -82,6 +82,10 @@ let dialogueDoc = null;
 let voiceProfiles = [];
 let characterOptions = [];
 
+const voiceIds = () => (voiceProfiles || []).map((item) => item.voiceId).filter(Boolean);
+const narratorVoice = () => voiceIds()[0] || '';
+const characterVoice = () => voiceIds()[1] || voiceIds()[0] || '';
+
 function speakerById(id) {
   return (dialogueDoc.speakers || []).find((item) => item.id === id) || {};
 }
@@ -101,7 +105,7 @@ function renderDialogue(doc) {
   applyMode($('uiMode').value);
   $('dlgText').value = (doc.lines || []).map((line) => `${line.speakerLabel}: ${line.text}`).join('\n');
   $('dlgMeta').textContent = `${(doc.lines || []).length} câu · revision r${doc.revision || 1} · audio ${doc.audioRevision ? doc.audioRevision.slice(0, 12) : 'chưa tạo'}${doc.audioStale ? ' · CẦN GENERATE LẠI' : ''} · instance binding: ${(doc.bindingsSource || (doc.bindings && Object.keys(doc.bindings).length ? 'legacy' : 'speakers'))}`;
-  const voices = voiceProfiles.length ? voiceProfiles : [{ voiceId: 'minhquang', displayName: 'Minh Quang' }, { voiceId: 'ngochuyen', displayName: 'Ngọc Huyền' }];
+  const voices = voiceProfiles;
   const people = characterOptions.length ? characterOptions : [];
   $('dlgReview').innerHTML = (doc.lines || []).map((line, index) => {
     const speaker = speakerById(line.speakerId);
@@ -157,7 +161,7 @@ async function loadEditorOptions() {
   try {
     const result = await m5api('/dialogue/profiles');
     voiceProfiles = result.profiles || [];
-  } catch { /* Voice Studio shows the same warning; keep hardcoded defaults. */ }
+  } catch { /* No fake voices: empty selection is surfaced to the user. */ }
   try {
     const response = await fetch('/v2/data/catalog.json');
     const catalog = await response.json();
@@ -233,7 +237,7 @@ async function load(pid) {
     renderDialogue(saved && saved.dialogue ? saved.dialogue : {
       schema: 'm5-dialogue/1', mode: 'narration', narratorSpeakerId: 'narrator',
       speakers: [{ id: 'narrator', label: 'Người dẫn chuyện', kind: 'narrator', characterId: '',
-                   voiceProfileId: 'minhquang', defaultSpeed: 1.0, speechStyle: '', version: 1 }],
+                   voiceProfileId: narratorVoice(), defaultSpeed: 1.0, speechStyle: '', version: 1 }],
       lines: [], bindings: {}, taskId: '', audioRevision: '', audioStale: true, revision: 1,
     });
     const sha = (project.script || {}).sha256 || '';
@@ -307,11 +311,11 @@ $('parseDlg').onclick = async () => {
     doc.mode = $('uiMode').value || 'dialogue';
     doc.narratorSpeakerId = (doc.speakers || []).find((s) => s.id === 'narrator') ? 'narrator' : '';
     for (const speaker of doc.speakers || []) {
-      speaker.voiceProfileId = speaker.id === 'narrator' ? 'minhquang' : 'ngochuyen';
+      speaker.voiceProfileId = speaker.id === 'narrator' ? narratorVoice() : characterVoice();
     }
     for (const line of doc.lines || []) {
       const speaker = doc.speakers.find((s) => s.id === line.speakerId);
-      line.voiceProfileId = speaker ? speaker.voiceProfileId : 'minhquang';
+      line.voiceProfileId = speaker ? speaker.voiceProfileId : narratorVoice();
     }
     renderDialogue(doc);
     note(`Đã phân tách <b>${doc.lines.length}</b> câu. Kiểm tra người nói, nhân vật, giọng và nghỉ trước khi lưu/generate.`);
@@ -344,7 +348,7 @@ $('addDlgLine').onclick = () => {
   const speaker = (dialogueDoc.speakers || [])[0] || { id: 'narrator', label: 'Người dẫn chuyện' };
   dialogueDoc.lines.push({ id: 'line_' + Date.now(), speakerId: speaker.id,
     speakerLabel: speaker.label || speaker.id, characterId: speaker.characterId || '',
-    instanceId: speaker.instanceId || speaker.id, voiceProfileId: speaker.voiceProfileId || 'minhquang',
+    instanceId: speaker.instanceId || speaker.id, voiceProfileId: speaker.voiceProfileId || narratorVoice(),
     speed: speaker.defaultSpeed || 1, pauseAfter: 0.25, text: '', audioStatus: 'missing' });
   renderDialogue(dialogueDoc);
 };

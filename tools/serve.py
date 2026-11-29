@@ -19,6 +19,7 @@ import base64, functools, glob, http.server, json, os, re, shutil, subprocess, s
 import m5_voice_proxy
 import m5_projects
 import m5_dialogue
+import m5_voice_registry
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -836,6 +837,8 @@ class H(http.server.SimpleHTTPRequestHandler):
         path = split.path
         if path.startswith('/v2/api/voice/'):
             return m5_voice_proxy.handle(self, path, split.query, 'GET')
+        if path == '/v2/api/voice-library/registry':
+            return self._tra(200, m5_voice_registry.registry())
         # ── Milestone 5.5 · Dialogue / multi-voice ──
         if path == '/v2/api/dialogue/profiles':
             try:
@@ -1267,6 +1270,19 @@ class H(http.server.SimpleHTTPRequestHandler):
         path = split.path
         if path.startswith('/v2/api/voice/'):
             return m5_voice_proxy.handle(self, path, split.query, 'POST')
+        if path in ('/v2/api/voice-library/refresh', '/v2/api/voice-library/toggle'):
+            try:
+                payload = self._body()
+            except (ValueError, UnicodeDecodeError) as error:
+                return self._tra(400, {'error': str(error)})
+            try:
+                if path.endswith('/refresh'):
+                    return self._tra(200, m5_voice_registry.refresh())
+                payload = payload if isinstance(payload, dict) else {}
+                return self._tra(200, {'voice': m5_voice_registry.toggle(
+                    payload.get('voiceId'), payload.get('enabled'))})
+            except (ValueError, TypeError, OSError) as error:
+                return self._tra(400, {'error': str(error)})
         # ── Milestone 5.5 · Dialogue / multi-voice ──
         if path == '/v2/api/dialogue/parse':
             try:
