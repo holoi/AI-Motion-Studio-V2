@@ -437,6 +437,7 @@ def context_for(project):
     library, catalog = data['library'], data['catalog']
     narration = project.get('narration') or {}
     gap_contract = narration_gap_contract(narration)
+    dialogue_source = narration.get('dialogue') if isinstance(narration.get('dialogue'), dict) else {}
     handoff = project.get('m5Handoff') if isinstance(project.get('m5Handoff'), dict) else {}
     narration_import = project.get('narrationImport') if isinstance(project.get('narrationImport'), dict) else {}
     handoff_revision = int(handoff.get('revision') or 0)
@@ -577,6 +578,29 @@ def context_for(project):
             },
             'sourceTaskId': narration.get('taskId') or narration.get('sourceTaskId'),
             'handoffRevision': handoff_revision or None,
+        },
+        'dialogue': {
+            'schema': dialogue_source.get('schema'), 'mode': dialogue_source.get('mode') or 'narration',
+            'speakers': dialogue_source.get('speakers') or [],
+            'narratorSpeakerId': dialogue_source.get('narratorSpeakerId') or '',
+            'audioRevision': dialogue_source.get('audioRevision') or None,
+            'mergeFingerprint': dialogue_source.get('mergeFingerprint') or None,
+            'modelFingerprints': dialogue_source.get('modelFingerprints') or {},
+            'segments': [{
+                'id': item.get('id'), 'speakerId': item.get('speakerId'),
+                'speakerLabel': item.get('speakerLabel'), 'characterId': item.get('characterId') or None,
+                'voiceProfileId': item.get('voiceProfileId'), 'text': item.get('text'),
+                'actual_start': item.get('actual_start'), 'actual_end': item.get('actual_end'),
+                'duration': item.get('duration'), 'pauseAfter': item.get('pauseAfter'),
+                'speakingMode': item.get('speakingMode') or ('character' if item.get('characterId') else 'narrator'),
+                'speakingCharacterId': item.get('characterId') or None,
+                'speaking': bool(item.get('speakerId')),
+                'lipSyncClaim': item.get('lipSyncClaim') or 'none — no phoneme-level lip-sync in M5.5',
+            } for item in gap_contract['segments']],
+            'estimatedFieldsUsed': False,
+            'policy': dialogue_source.get('policy') or
+                      'speaker and character instance are distinct; narrator is off-screen; '
+                      'speaking character requires a valid characterId binding; no phoneme lip-sync.',
         },
         'characters': {
             'count': len(people), 'items': people,

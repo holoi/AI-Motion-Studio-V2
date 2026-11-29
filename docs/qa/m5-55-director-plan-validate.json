@@ -1,0 +1,105 @@
+{
+  "projectId": "p6fd18ed3191",
+  "directorId": "m5_p6fd18ed3191",
+  "httpStatus": 200,
+  "verdict": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "info": {
+      "scenes": 1,
+      "segments": 6,
+      "catalogHash": "98a3bfe9de0293aaad308876802e8bc13d21f3b4f171bad7c762ec0f88ad47d2"
+    }
+  },
+  "plan": {
+    "schemaVersion": "m4-director/1",
+    "projectId": "m5_p6fd18ed3191",
+    "contextRevision": "1:0736f2a139ce3404",
+    "catalogHash": "98a3bfe9de0293aaad308876802e8bc13d21f3b4f171bad7c762ec0f88ad47d2",
+    "narrationRef": {
+      "audioSha256": "20c54c45db6d98d8045e11a6ee1ecd4c09d06dcaade4d292939ad91294051e0d",
+      "duration": 12.53
+    },
+    "totalDuration": 12.53,
+    "orientation": "landscape",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "fps": 30,
+    "casting": [
+      {
+        "instance": "a",
+        "characterId": "default",
+        "snapshotRef": null
+      },
+      {
+        "instance": "b",
+        "characterId": "vet",
+        "snapshotRef": null
+      }
+    ],
+    "scenes": [
+      {
+        "id": "m55_qa_scene",
+        "start": 0,
+        "end": 12.53,
+        "background": "living-room",
+        "characters": [
+          {
+            "instance": "a",
+            "assetId": "default",
+            "x": 150,
+            "height": 260,
+            "snapshotRef": null
+          },
+          {
+            "instance": "b",
+            "assetId": "vet",
+            "x": 640,
+            "height": 260,
+            "snapshotRef": null
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "line_1",
+            "character": "a",
+            "talking": false
+          },
+          {
+            "segmentId": "line_2",
+            "character": "a",
+            "talking": true
+          },
+          {
+            "segmentId": "line_3",
+            "character": "b",
+            "talking": true
+          },
+          {
+            "segmentId": "line_4",
+            "character": "a",
+            "talking": true
+          },
+          {
+            "segmentId": "line_5",
+            "character": "a",
+            "talking": false
+          },
+          {
+            "segmentId": "line_6",
+            "character": "b",
+            "talking": true
+          }
+        ],
+        "actions": [],
+        "expressions": [],
+        "props": [],
+        "cameraTracks": [],
+        "transitions": []
+      }
+    ]
+  }
+}

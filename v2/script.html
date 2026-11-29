@@ -42,6 +42,25 @@
       <div class="panel-body"><div id="versions" class="action-list"><div class="m5-empty">Chưa có dự án.</div></div></div>
     </aside>
   </div>
+  <section class="panel" id="dialoguePanel" style="margin-top:16px">
+    <div class="panel-head">
+      <h2>Hội thoại nhiều người nói (M5.5)</h2>
+      <div class="btn-row">
+        <select id="dlgMode" class="field" aria-label="Chế độ kịch bản">
+          <option value="narration">Narration Mode — một người dẫn</option>
+          <option value="dialogue">Dialogue Mode — nhiều người nói</option>
+        </select>
+        <button id="parseDlg" class="btn small" type="button" disabled>Phân tách & kiểm tra</button>
+        <button id="saveDlg" class="btn primary small" type="button" disabled>Lưu revision hội thoại</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <p class="muted">Nhập <code>Người nói: lời thoại</code> mỗi dòng. Dấu hai chấm bên trong lời thoại không tạo người nói mới. Người nói chỉ là metadata; phần đọc là nội dung sau dấu hai chấm. Kiểm tra/sửa trước khi generate.</p>
+      <textarea id="dlgText" class="script-editor full-width" spellcheck="false" placeholder="Người dẫn chuyện: Một buổi sáng nọ.&#10;Nhân vật A: Ủa, nay đi đâu sớm vậy?" disabled style="min-height:120px"></textarea>
+      <div id="dlgMeta" class="muted" style="margin:8px 0"></div>
+      <div id="dlgReview" class="action-list"></div>
+    </div>
+  </section>
 </main>
 <script type="module">
 import {
@@ -54,6 +73,74 @@ const $ = (id) => document.getElementById(id);
 let current = '';
 let dirty = false;
 let loading = false;
+let dialogueDoc = null;
+let voiceProfiles = [];
+let characterOptions = [];
+
+function speakerById(id) {
+  return (dialogueDoc.speakers || []).find((item) => item.id === id) || {};
+}
+
+function renderDialogue(doc) {
+  dialogueDoc = doc;
+  $('dlgMode').value = doc.mode || 'narration';
+  $('dlgText').value = (doc.lines || []).map((line) => `${line.speakerLabel}: ${line.text}`).join('\n');
+  $('dlgMeta').textContent = `${(doc.lines || []).length} câu · revision r${doc.revision || 1} · audio ${doc.audioRevision ? doc.audioRevision.slice(0, 12) : 'chưa tạo'}${doc.audioStale ? ' · CẦN GENERATE LẠI' : ''}`;
+  const voices = voiceProfiles.length ? voiceProfiles : [{ voiceId: 'minhquang', displayName: 'Minh Quang' }, { voiceId: 'ngochuyen', displayName: 'Ngọc Huyền' }];
+  const people = characterOptions.length ? characterOptions : [];
+  $('dlgReview').innerHTML = (doc.lines || []).map((line, index) => {
+    const speaker = speakerById(line.speakerId);
+    const characterChoices = ['<option value="">Không có nhân vật (off-screen narrator)</option>']
+      .concat(people.map((item) => `<option value="${esc(item.id)}"${item.id === (line.characterId || speaker.characterId) ? ' selected' : ''}>${esc(item.name || item.id)}</option>`)).join('');
+    return `<div class="action-row" data-line="${index}">
+      <div class="info" style="min-width:320px">
+        <strong>#${index + 1} · ${esc(line.speakerLabel)}</strong><br>
+        <input class="line-text" value="${esc(line.text)}" style="width:100%;min-width:300px" aria-label="Lời thoại ${index + 1}">
+      </div>
+      <select class="line-character" aria-label="Nhân vật ${index + 1}">${characterChoices}</select>
+      <select class="line-voice" aria-label="Giọng ${index + 1}">${voices.map((v) => `<option value="${esc(v.voiceId)}"${v.voiceId === line.voiceProfileId ? ' selected' : ''}>${esc(v.displayName)}</option>`).join('')}</select>
+      <input class="line-speed" type="number" min="0.8" max="1.2" step="0.05" value="${esc(line.speed)}" aria-label="Tốc độ ${index + 1}" style="width:76px">
+      <input class="line-pause" type="number" min="0" max="3" step="0.05" value="${esc(line.pauseAfter)}" aria-label="Nghỉ sau ${index + 1}" style="width:76px">
+      <span class="status-pill ${line.audioStatus === 'merged' ? 'good' : 'warn'}">${esc(line.audioStatus || 'missing')}</span>
+      <button class="btn small" type="button" data-del="${index}">Xóa</button>
+    </div>`;
+  }).join('') || '<div class="m5-empty">Chưa có câu thoại. Nhập kịch bản và bấm “Phân tách & kiểm tra”.</div>';
+}
+
+function collectDialogue() {
+  if (!dialogueDoc) return null;
+  const doc = JSON.parse(JSON.stringify(dialogueDoc));
+  doc.mode = $('dlgMode').value;
+  doc.lines = Array.from(document.querySelectorAll('#dlgReview [data-line]')).map((row) => {
+    const index = Number(row.dataset.line);
+    const line = doc.lines[index];
+    line.text = row.querySelector('.line-text').value.trim();
+    line.characterId = row.querySelector('.line-character').value;
+    line.voiceProfileId = row.querySelector('.line-voice').value;
+    line.speed = Number(row.querySelector('.line-speed').value);
+    line.pauseAfter = Number(row.querySelector('.line-pause').value);
+    const speaker = speakerById(line.speakerId);
+    if (speaker) {
+      speaker.characterId = line.characterId;
+      speaker.voiceProfileId = line.voiceProfileId;
+      speaker.defaultSpeed = line.speed;
+    }
+    return line;
+  });
+  return doc;
+}
+
+async function loadEditorOptions() {
+  try {
+    const result = await m5api('/dialogue/profiles');
+    voiceProfiles = result.profiles || [];
+  } catch { /* Voice Studio shows the same warning; keep hardcoded defaults. */ }
+  try {
+    const response = await fetch('/v2/data/catalog.json');
+    const catalog = await response.json();
+    characterOptions = (catalog.people || []).map((item) => ({ id: item.id, name: item.name || item.id }));
+  } catch { characterOptions = []; }
+}
 
 function saveState(text, kind = '') {
   $('saveState').className = 'status-pill ' + kind;
@@ -77,6 +164,12 @@ function empty() {
   $('versionCount').textContent = '—';
   $('versions').innerHTML = '<div class="m5-empty">Chưa có dự án. Tạo dự án trong trang Quản lý dự án.</div>';
   $('voiceLink').href = 'voice.html';
+  $('parseDlg').disabled = true;
+  $('saveDlg').disabled = true;
+  $('dlgText').disabled = true;
+  dialogueDoc = null;
+  $('dlgReview').innerHTML = '<div class="m5-empty">Chưa có dự án.</div>';
+  $('dlgMeta').textContent = '';
   saveState('Chưa có dự án');
   busy(false);
   $('text').disabled = true;
@@ -107,6 +200,17 @@ async function load(pid) {
     $('text').value = script.text || '';
     dirty = false;
     $('voiceLink').href = projectLink('voice.html', pid);
+    $('parseDlg').disabled = false;
+    $('saveDlg').disabled = false;
+    $('dlgText').disabled = false;
+    let saved = null;
+    try { saved = await m5api(`/projects/${encodeURIComponent(pid)}/dialogue`); } catch { saved = null; }
+    renderDialogue(saved && saved.dialogue ? saved.dialogue : {
+      schema: 'm5-dialogue/1', mode: 'narration', narratorSpeakerId: 'narrator',
+      speakers: [{ id: 'narrator', label: 'Người dẫn chuyện', kind: 'narrator', characterId: '',
+                   voiceProfileId: 'minhquang', defaultSpeed: 1.0, speechStyle: '', version: 1 }],
+      lines: [], bindings: {}, taskId: '', audioRevision: '', audioStale: true, revision: 1,
+    });
     const sha = (project.script || {}).sha256 || '';
     $('meta').innerHTML = `v${esc(script.selected || '—')} · ${esc((script.text || '').length)} ký tự · SHA256 <code>${esc(sha.slice(0, 16))}${sha ? '…' : ''}</code>`
       + (project.flags && project.flags.stale ? ' · <b style="color:var(--warn)">giọng đọc cũ hơn kịch bản</b>' : '');
@@ -168,6 +272,44 @@ $('versions').onclick = async (event) => {
   } catch (error) { note(esc(error && error.message), 'err'); }
 };
 
+$('parseDlg').onclick = async () => {
+  if (!current || !$('dlgText').value.trim()) { note('Chọn dự án và nhập kịch bản.', 'warn'); return; }
+  try {
+    const result = await m5post('/dialogue/parse', { text: $('dlgText').value });
+    const doc = result.dialogue;
+    doc.mode = $('dlgMode').value || 'dialogue';
+    doc.narratorSpeakerId = (doc.speakers || []).find((s) => s.id === 'narrator') ? 'narrator' : '';
+    for (const speaker of doc.speakers || []) {
+      speaker.voiceProfileId = speaker.id === 'narrator' ? 'minhquang' : 'ngochuyen';
+    }
+    for (const line of doc.lines || []) {
+      const speaker = doc.speakers.find((s) => s.id === line.speakerId);
+      line.voiceProfileId = speaker ? speaker.voiceProfileId : 'minhquang';
+    }
+    renderDialogue(doc);
+    note(`Đã phân tách <b>${doc.lines.length}</b> câu. Kiểm tra người nói, nhân vật, giọng và nghỉ trước khi lưu/generate.`);
+  } catch (error) { note(esc(error && error.message), 'err'); }
+};
+
+$('saveDlg').onclick = async () => {
+  if (!current) { note('Chọn dự án trước.', 'warn'); return; }
+  const doc = collectDialogue();
+  if (!doc || !(doc.lines || []).length) { note('Không có câu thoại để lưu.', 'warn'); return; }
+  try {
+    const result = await m5post(`/projects/${encodeURIComponent(current)}/dialogue/save`, { dialogue: doc });
+    renderDialogue(result.dialogue);
+    note(`Đã lưu revision <b>r${result.dialogue.revision}</b> · audio revision <code>${esc(result.dialogue.audioRevision.slice(0, 12))}</code>`);
+  } catch (error) { note(esc(error && error.message), 'err'); }
+};
+
+$('dlgReview').onclick = (event) => {
+  const button = event.target.closest('button[data-del]');
+  if (!button || !dialogueDoc) return;
+  dialogueDoc.lines.splice(Number(button.dataset.del), 1);
+  renderDialogue(dialogueDoc);
+};
+
+loadEditorOptions();
 bindActiveProject($('project'), load).catch((error) => note(esc(error && error.message), 'err'));
 </script>
 </body>

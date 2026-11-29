@@ -99,6 +99,28 @@
       </div>
     </aside>
   </div>
+
+  <section class="panel" id="dialogueStudio" style="margin-top:16px">
+    <div class="panel-head">
+      <h2>Hội thoại nhiều người nói · Voice Engine thật</h2>
+      <div class="btn-row">
+        <button id="dlgGenerate" class="btn primary small" disabled>Tạo audio tất cả câu</button>
+        <button id="dlgRefresh" class="btn small" disabled>Làm mới trạng thái</button>
+        <button id="dlgMerge" class="btn small" disabled>Ghép audio & đính kèm</button>
+        <button id="dlgDirector" class="btn small" disabled>Đẩy sang Director</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div id="dlgMeta" class="muted">Chưa có dialogue revision. Soạn ở Kịch bản → Dialogue Mode.</div>
+      <div id="dlgRows" class="action-list log-box" style="max-height:380px;margin-top:10px"><div class="m5-empty">Chưa có câu thoại.</div></div>
+      <div id="dlgAudioBox" hidden style="margin-top:12px">
+        <audio id="dlgPlayer" controls style="width:100%"></audio>
+        <a id="dlgMp3" class="btn small" href="#" download="dialogue.mp3" style="margin-top:8px">Tải MP3 hội thoại</a>
+        <a id="dlgWav" class="btn small" href="#" download="dialogue.wav" style="margin-top:8px">Tải WAV hội thoại</a>
+        <a id="dlgSrt" class="btn small" href="#" download="dialogue.srt" style="margin-top:8px">Tải SRT</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <script type="module">
@@ -143,6 +165,8 @@ let activation = Promise.resolve();
 let didActivate = false;
 let activationTarget = null;
 let activationFlight = null;
+let dialogueDoc = null;
+let dialogueProfiles = [];
 
 const errText = (error) => String(error && error.message ? error.message : error || 'Lỗi không xác định');
 const fmt = (value) => Number.isFinite(Number(value)) ? Number(value).toFixed(3) : '0.000';
@@ -151,6 +175,75 @@ const clamp = (value, min, max, fallback) => {
   return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : fallback;
 };
 const busyStatus = () => Boolean(finalStatus && ['queued', 'processing', 'merging'].includes(finalStatus.status));
+
+function dialogueVoiceOptions(selected) {
+  const list = dialogueProfiles.length ? dialogueProfiles : [
+    { voiceId: 'minhquang', displayName: 'Minh Quang' }, { voiceId: 'ngochuyen', displayName: 'Ngọc Huyền' },
+  ];
+  return list.map((item) => `<option value="${esc(item.voiceId)}"${item.voiceId === selected ? ' selected' : ''}>${esc(item.displayName)} · ${esc(item.modelFingerprint || '').slice(0, 8)}</option>`).join('');
+}
+
+function renderDialogueVoice() {
+  const doc = dialogueDoc;
+  const lines = (doc && doc.lines) || [];
+  const enabled = Boolean(pid && lines.length);
+  $('dlgGenerate').disabled = !enabled;
+  $('dlgRefresh').disabled = !enabled || !doc.taskId;
+  $('dlgMerge').disabled = !enabled || !doc.taskId;
+  $('dlgDirector').disabled = !enabled || doc.audioStale !== false;
+  $('dlgMeta').innerHTML = lines.length
+    ? `${lines.length} câu · mode <b>${esc(doc.mode)}</b> · revision r${esc(doc.revision || 1)} · task <code>${esc(doc.taskId || '—')}</code> · audio <code>${esc((doc.audioRevision || '').slice(0, 12))}</code> · ${doc.audioStale ? '<b style="color:var(--warn)">audio cũ/chưa hợp lệ</b>' : '<b style="color:var(--good)">đã ghép</b>'}`
+    : 'Chưa có dialogue revision. Soạn ở Kịch bản → Dialogue Mode.';
+  $('dlgRows').innerHTML = lines.map((line, index) => `
+    <div class="action-row" data-dlg-line="${index}">
+      <div class="info" style="min-width:300px">
+        <strong>#${index + 1} · ${esc(line.speakerLabel)}</strong>
+        ${line.characterId ? `<small>Nhân vật: ${esc(line.characterId)}</small>` : '<small>Narrator / off-screen</small>'}
+        <div>${esc(line.text)}</div>
+      </div>
+      <select class="dlg-line-voice" aria-label="Giọng câu ${index + 1}">${dialogueVoiceOptions(line.voiceProfileId)}</select>
+      <input class="dlg-line-speed" type="number" min="0.8" max="1.2" step="0.05" value="${esc(line.speed)}" aria-label="Tốc độ câu ${index + 1}" style="width:74px">
+      <input class="dlg-line-pause" type="number" min="0" max="3" step="0.05" value="${esc(line.pauseAfter)}" aria-label="Nghỉ câu ${index + 1}" style="width:74px">
+      <span class="status-pill ${line.audioStatus === 'merged' ? 'good' : 'warn'}">${esc(line.audioStatus || 'missing')}</span>
+      <span class="muted">${line.actualStart !== null && line.actualStart !== undefined ? `${fmt(line.actualStart)}–${fmt(line.actualEnd)}s` : 'chưa có actual'}</span>
+      <button class="btn small" type="button" data-preview="${index}">Nghe</button>
+      <button class="btn small" type="button" data-regen="${index}">Tạo lại</button>
+    </div>`).join('') || '<div class="m5-empty">Chưa có câu thoại.</div>';
+  if (doc && doc.status === 'merged') {
+    const base = `/v2/projects/${encodeURIComponent(pid)}/voice/`;
+    $('dlgPlayer').src = base + 'final.mp3';
+    $('dlgMp3').href = base + 'final.mp3';
+    $('dlgWav').href = base + 'final.wav';
+    $('dlgSrt').href = base + 'final.srt';
+    $('dlgAudioBox').hidden = false;
+  } else {
+    $('dlgAudioBox').hidden = true;
+  }
+  updateVoiceState({ dialogueRevision: doc ? doc.audioRevision || null : null,
+                     dialogueMode: doc ? doc.mode || null : null,
+                     dialogueLines: lines.length, dialogueMerged: Boolean(doc && doc.status === 'merged') });
+}
+
+async function loadDialogueVoice() {
+  if (!pid) { dialogueDoc = null; renderDialogueVoice(); return; }
+  try {
+    const result = await m5api(`/projects/${encodeURIComponent(pid)}/dialogue`);
+    dialogueDoc = result.dialogue;
+  } catch { dialogueDoc = null; }
+  renderDialogueVoice();
+}
+
+function readDialogueLine(index) {
+  const row = document.querySelector(`[data-dlg-line="${index}"]`);
+  if (!row || !dialogueDoc) return null;
+  const line = dialogueDoc.lines[index];
+  return {
+    lineIndex: index, taskId: dialogueDoc.taskId, text: row.querySelector('.dlg-line-voice') ? line.text : line.text,
+    voiceProfileId: row.querySelector('.dlg-line-voice').value,
+    speed: Number(row.querySelector('.dlg-line-speed').value),
+    pauseAfter: Number(row.querySelector('.dlg-line-pause').value),
+  };
+}
 
 function setReady(extra = {}) {
   window.__m5Ready = { ...extra, page: 'voice', project: pid || null, taskId: task || null };
@@ -904,6 +997,7 @@ async function activate(nextPid) {
       ? 'Có tác vụ đã lưu cho dự án này. Chọn rồi nhấn Kiểm tra & tiếp tục để nạp lại trạng thái thật.'
       : 'Chưa có tác vụ đã lưu cho dự án này.';
     await loadScript();
+    await loadDialogueVoice();
     validatePlan();
     updateControls();
   })();
@@ -1042,10 +1136,78 @@ $('clearRecovery').addEventListener('click', () => {
   $('recoveryInfo').textContent = 'Đã bỏ qua các tác vụ đã lưu cho dự án này.';
 });
 
+$('dlgGenerate').addEventListener('click', async () => {
+  if (!pid || !dialogueDoc) return;
+  $('dlgGenerate').disabled = true;
+  note('Đang tạo audio hội thoại bằng Piper CPU nội bộ…');
+  try {
+    const result = await m5post(`/projects/${encodeURIComponent(pid)}/dialogue/generate`, {});
+    note(`Đã tạo tác vụ <b>${esc(result.taskId)}</b> cho ${esc(result.lines)} câu. Bấm “Làm mới trạng thái” khi hoàn tất.`);
+    await loadDialogueVoice();
+  } catch (error) { note(esc(errText(error)), 'err'); }
+  $('dlgGenerate').disabled = false;
+});
+
+$('dlgRefresh').addEventListener('click', async () => {
+  if (!dialogueDoc || !dialogueDoc.taskId) return;
+  try {
+    const result = await m5post(`/projects/${encodeURIComponent(pid)}/dialogue/status`, { taskId: dialogueDoc.taskId });
+    note(`Trạng thái: ${esc(result.status)} · ${esc(JSON.stringify(result.summary || {}))}`);
+    await loadDialogueVoice();
+  } catch (error) { note(esc(errText(error)), 'err'); }
+});
+
+$('dlgRows').addEventListener('click', async (event) => {
+  const preview = event.target.closest('button[data-preview]');
+  const regen = event.target.closest('button[data-regen]');
+  if (!preview && !regen) return;
+  const index = Number(preview ? preview.dataset.preview : regen.dataset.regen);
+  const body = readDialogueLine(index);
+  if (!body) return;
+  try {
+    if (preview) {
+      const result = await voiceApi('/tts/preview', { text: body.text, voice_mode: 'low',
+                                                      voice_id: body.voiceProfileId, speed: body.speed,
+                                                      output_format: 'wav' });
+      const url = voiceDownloadUrl(result.audio_url);
+      const player = new Audio(url);
+      await player.play();
+      note(`Nghe thử câu #${index + 1} · ${esc(body.voiceProfileId)} · ${esc(fmt(result.duration))}s`);
+    } else {
+      note(`Đang tạo lại câu #${index + 1}…`);
+      await m5post(`/projects/${encodeURIComponent(pid)}/dialogue/regenerate`, body);
+      await loadDialogueVoice();
+      note(`Đã tạo lại câu #${index + 1}; các câu khác giữ nguyên hash.`);
+    }
+  } catch (error) { note(esc(errText(error)), 'err'); }
+});
+
+$('dlgMerge').addEventListener('click', async () => {
+  if (!pid || !dialogueDoc) return;
+  $('dlgMerge').disabled = true;
+  try {
+    const result = await m5post(`/projects/${encodeURIComponent(pid)}/dialogue/merge`, { outputFormat: 'mp3' });
+    note(`Đã ghép audio thật · ${esc(fmt(result.duration))}s · merge <code>${esc(result.mergeFingerprint.slice(0, 12))}</code>`);
+    await loadDialogueVoice();
+  } catch (error) { note(esc(errText(error)), 'err'); }
+  $('dlgMerge').disabled = false;
+});
+
+$('dlgDirector').addEventListener('click', async () => {
+  if (!pid) return;
+  try {
+    const result = await m5post(`/projects/${encodeURIComponent(pid)}/dialogue/import`, {});
+    note(`Đã đẩy sang Director · revision ${esc(result.handoff.revision)}`);
+    $('directorLink').href = '/director.html?project=' + encodeURIComponent(result.handoff.id || '');
+    $('directorLink').hidden = false;
+  } catch (error) { note(esc(errText(error)), 'err'); }
+});
+
 async function boot() {
   try {
     await loadHealth();
     await loadOptions();
+    try { dialogueProfiles = (await m5api('/dialogue/profiles')).profiles || []; } catch { dialogueProfiles = []; }
     onActiveProject((next) => {
       if (didActivate && next && next !== pid) activation = activate(next);
     });

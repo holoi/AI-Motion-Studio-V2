@@ -1,0 +1,157 @@
+{
+  "schema": "m5-55-verification/1",
+  "milestone": "M5.5 multi-character voice/dialogue studio",
+  "generatedAt": "2026-11-29T04:21:00Z",
+  "scope": {
+    "baselineCommit": "b322eb2",
+    "deliveryMode": "local commit only; no push; repository remains unpublished",
+    "engine": "existing internal Piper CPU Voice Engine; no backend rewrite, no new model, no cloud/paid API, no voice clone",
+    "qaProjectId": "p6fd18ed3191",
+    "qaTaskId": "634319544d2c",
+    "directorId": "m5_p6fd18ed3191",
+    "render": "optional and intentionally not run inside the time budget"
+  },
+  "statuses": {
+    "NARRATION_REGRESSION_STATUS": "PASS",
+    "DIALOGUE_SCRIPT_STATUS": "PASS",
+    "VOICE_PROFILE_STATUS": "PASS",
+    "CHARACTER_VOICE_BINDING_STATUS": "PASS",
+    "MULTI_VOICE_GENERATION_STATUS": "PASS",
+    "SEGMENT_REGENERATION_STATUS": "PASS",
+    "AUDIO_MERGE_STATUS": "PASS",
+    "ACTUAL_DIALOGUE_TIMELINE_STATUS": "PASS",
+    "SUBTITLE_SYNC_STATUS": "PASS",
+    "DIRECTOR_CONTEXT_STATUS": "PASS",
+    "DIRECTOR_COMPATIBILITY_STATUS": "PASS",
+    "REVISION_INVALIDATION_STATUS": "PASS",
+    "BROWSER_QA_STATUS": "PASS",
+    "RENDER_STATUS": "NOT_RUN",
+    "SECURITY_STATUS": "PASS",
+    "TIMEOUT_POLICY_STATUS": "PASS",
+    "TECHNICAL_STATUS": "PASS",
+    "VOICE_QUALITY_REVIEW_STATUS": "PENDING_USER",
+    "VISUAL_REVIEW_STATUS": "PENDING_USER",
+    "USER_ACCEPTANCE_STATUS": "PENDING_USER"
+  },
+  "evidence": {
+    "NARRATION_REGRESSION_STATUS": {
+      "projectId": "p756aaf753ea",
+      "result": "narration.ready, 5 segments, narration not regenerated",
+      "source": "docs/qa/m5-55-targeted.json :: checks.A_NARRATION_REGRESSION"
+    },
+    "DIALOGUE_SCRIPT_STATUS": {
+      "result": "6-line dialogue fixture saved as a project script version; labels parsed as metadata and stripped from spoken text",
+      "source": "docs/qa/m5-55-targeted.json :: checks.SCRIPT_SAVED, checks.B_DIALOGUE_PARSE, checks.DIALOGUE_SAVE"
+    },
+    "VOICE_PROFILE_STATUS": {
+      "result": "GET /v2/api/dialogue/profiles returned the two existing local Piper voices with SHA-256 model fingerprints",
+      "fingerprints": {
+        "minhquang": "2481d5fb5a4a0c509fd3b83735e18f73",
+        "ngochuyen": "f494be65c8b679925960a21dc32e3160"
+      },
+      "source": "docs/qa/m5-5-evidence/dialogue-manifest.json"
+    },
+    "CHARACTER_VOICE_BINDING_STATUS": {
+      "result": "speaker ID, character instance ID and voice profile ID remain distinct; narrator is off-screen",
+      "bindings": [
+        "narrator -> no character -> minhquang",
+        "nhan_vat_a -> default -> ngochuyen",
+        "nhan_vat_b -> vet -> minhquang"
+      ],
+      "source": "docs/qa/m5-55-targeted.json :: checks.D_SPEAKER_MAPPING"
+    },
+    "MULTI_VOICE_GENERATION_STATUS": {
+      "result": "one /tts/generate-plan task produced 6 chunks across both models (6/6 done, 0 failed)",
+      "source": "docs/qa/m5-55-targeted.json :: checks.B_MULTI_VOICE_GENERATE, checks.B_GENERATION_DONE, checks.D_DUAL_MODEL"
+    },
+    "SEGMENT_REGENERATION_STATUS": {
+      "result": "line index 3 was regenerated alone with changed text/voice; other chunk SHA-256 values stayed identical",
+      "source": "docs/qa/m5-55-targeted.json :: checks.C_SINGLE_LINE_REGENERATE, checks.C_UNCHANGED_HASHES"
+    },
+    "AUDIO_MERGE_STATUS": {
+      "result": "actual merge produced WAV/MP3/SRT and attached narration to the project; final duration 12.53 s after regeneration",
+      "source": "docs/qa/m5-5-evidence/dialogue-final.wav, dialogue-final.mp3, docs/qa/m5-55-targeted.json :: checks.D_AUDIO_MERGE, checks.C_MERGE_AFTER_REGEN"
+    },
+    "ACTUAL_DIALOGUE_TIMELINE_STATUS": {
+      "result": "all 6 lines carry measured actual_start/actual_end; timeline UI displays speaker, character, voice and measured timing",
+      "timingsSeconds": [
+        {"id": "line_1", "start": 0.0, "end": 1.375},
+        {"id": "line_2", "start": 1.575, "end": 4.067},
+        {"id": "line_3", "start": 4.667, "end": 6.1},
+        {"id": "line_4", "start": 6.4, "end": 8.228},
+        {"id": "line_5", "start": 9.028, "end": 10.554},
+        {"id": "line_6", "start": 10.954, "end": 12.225}
+      ],
+      "source": "docs/qa/m5-55-targeted.json :: checks.D_ACTUAL_TIMING"
+    },
+    "SUBTITLE_SYNC_STATUS": {
+      "result": "6 SRT cues aligned to measured segment start/end times",
+      "source": "docs/qa/m5-5-evidence/dialogue-final.srt, docs/qa/m5-55-targeted.json :: checks.D_SRT"
+    },
+    "DIRECTOR_CONTEXT_STATUS": {
+      "result": "Director context contains 6 dialogue segments with speaker/character/voice and estimatedFieldsUsed=false",
+      "source": "docs/qa/m5-5-evidence/ai-context.json, docs/qa/m5-55-targeted.json :: checks.E_DIRECTOR_CONTEXT"
+    },
+    "DIRECTOR_COMPATIBILITY_STATUS": {
+      "result": "Director Plan validation returned HTTP 200, ok=true, errors=[], warnings=[]",
+      "source": "docs/qa/m5-55-director-plan-validate.json, docs/qa/m5-5-evidence/director-validation.json"
+    },
+    "REVISION_INVALIDATION_STATUS": {
+      "result": "content fingerprint includes text, speaker, character binding, voice ID, model fingerprint, speed and pause; only the regenerated line changed fingerprint and audioRevision advanced",
+      "source": "docs/qa/m5-55-targeted.json :: checks.C_TARGETED_INVALIDATION"
+    },
+    "BROWSER_QA_STATUS": {
+      "result": "exactly three pages loaded headlessly with zero error logs: script, voice, timeline",
+      "screenshots": [
+        "docs/qa/screenshots/m5-5/script-dialogue.png",
+        "docs/qa/screenshots/m5-5/voice-multi.png",
+        "docs/qa/screenshots/m5-5/timeline-dialogue.png"
+      ],
+      "logs": [
+        "docs/qa/screenshots/m5-5/script.log (empty)",
+        "docs/qa/screenshots/m5-5/voice.log (empty)",
+        "docs/qa/screenshots/m5-5/timeline.log (empty)"
+      ]
+    },
+    "RENDER_STATUS": {
+      "result": "NOT_RUN by explicit scope decision; no render evidence is claimed",
+      "source": "docs/MILESTONE_5_5_FINAL_REPORT.md"
+    },
+    "SECURITY_STATUS": {
+      "result": "invalid voice, unknown speaker, invalid character ID, invalid speed and unsafe audioArtifactId were all rejected with HTTP 400; worker suffix allowlist blocks arbitrary worker paths",
+      "source": "docs/qa/m5-55-targeted.json :: checks.SECURITY_VALIDATION"
+    },
+    "TIMEOUT_POLICY_STATUS": {
+      "result": "all source/git/syntax/HTTP/startup/TTS/merge/browser/Director checks ran with the prescribed bounded timeouts; no unbounded polling or background agent",
+      "source": "docs/MILESTONE_5_5_FINAL_REPORT.md"
+    },
+    "TECHNICAL_STATUS": {
+      "result": "PASS for implemented code paths and automated/browser evidence only; no user perception gate is implied",
+      "source": "docs/qa/m5-55-targeted.json, docs/qa/m5-55-director-plan-validate.json, docs/MILESTONE_5_5_FINAL_REPORT.md"
+    },
+    "VOICE_QUALITY_REVIEW_STATUS": {
+      "result": "PENDING_USER; assistant did not self-approve voice naturalness, identity or emotional fit",
+      "source": "docs/qa/m5-5-evidence/dialogue-final.mp3"
+    },
+    "VISUAL_REVIEW_STATUS": {
+      "result": "PENDING_USER; screenshots are evidence of page load only, not visual acceptance",
+      "source": "docs/qa/screenshots/m5-5/"
+    },
+    "USER_ACCEPTANCE_STATUS": {
+      "result": "PENDING_USER; no user approval recorded",
+      "source": "docs/MILESTONE_5_5_FINAL_REPORT.md"
+    }
+  },
+  "qaRunPolicy": {
+    "mainRun": "tools/m5_55_qa.py; PASSed narration regression, script save, parse, dialogue save and security; failed at B_GENERATION_DONE with {\"error\":\"worker route is not allowed\"}",
+    "rootCauseFix": "tools/m5_dialogue.py::call_worker now accepts only the fixed /tts/status/<task> and /tts/resume/<task> dynamic suffixes",
+    "retry": "tools/m5_55_qa_resume.py; reused p6fd18ed3191 and reran only the failed status branch and its downstream checks; no unchanged PASS check was rerun"
+  },
+  "knownLimits": [
+    "No phoneme-level lip-sync is claimed.",
+    "Region/dialect is not asserted; voice identity comes from the local ONNX model fingerprint.",
+    "Plain Speaker: line import requires review/edit before generation.",
+    "Repository visibility and ONNX redistribution license remain unresolved.",
+    "Render, voice-quality approval, visual approval and user acceptance are intentionally not self-elevated."
+  ]
+}

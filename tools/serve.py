@@ -18,6 +18,7 @@ Chỉ nghe trên 127.0.0.1.
 import base64, functools, glob, http.server, json, os, re, shutil, subprocess, sys, threading, time, urllib.parse
 import m5_voice_proxy
 import m5_projects
+import m5_dialogue
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -835,6 +836,18 @@ class H(http.server.SimpleHTTPRequestHandler):
         path = split.path
         if path.startswith('/v2/api/voice/'):
             return m5_voice_proxy.handle(self, path, split.query, 'GET')
+        # ── Milestone 5.5 · Dialogue / multi-voice ──
+        if path == '/v2/api/dialogue/profiles':
+            try:
+                return self._tra(200, m5_dialogue.profiles())
+            except (ValueError, TypeError, OSError) as error:
+                return self._tra(400, {'error': str(error)})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/dialogue', path)
+        if m:
+            try:
+                return self._tra(200, m5_dialogue.project_manifest(m.group(1)))
+            except ValueError as error:
+                return self._tra(404, {'error': str(error)})
         # ── Milestone 5 · Unified projects ──
         if path == '/v2/api/catalog/qualification':
             try:
@@ -1254,6 +1267,44 @@ class H(http.server.SimpleHTTPRequestHandler):
         path = split.path
         if path.startswith('/v2/api/voice/'):
             return m5_voice_proxy.handle(self, path, split.query, 'POST')
+        # ── Milestone 5.5 · Dialogue / multi-voice ──
+        if path == '/v2/api/dialogue/parse':
+            try:
+                payload = self._body()
+            except (ValueError, UnicodeDecodeError) as error:
+                return self._tra(400, {'error': str(error)})
+            if not isinstance(payload, dict):
+                return self._tra(400, {'error': 'JSON object required'})
+            try:
+                return self._tra(200, {'status': 'ok', 'dialogue': m5_dialogue.parse_dialogue(
+                    payload.get('text', ''), payload.get('bindings') or {})})
+            except (ValueError, TypeError) as error:
+                return self._tra(400, {'error': str(error)})
+        m = re.fullmatch(r'/v2/api/projects/([a-z][a-z0-9_-]{0,47})/dialogue/(save|generate|status|regenerate|resume|merge|import)', path)
+        if m:
+            pid, action = m.group(1), m.group(2)
+            try:
+                payload = self._body(120_000_000)
+            except (ValueError, UnicodeDecodeError) as error:
+                return self._tra(400, {'error': str(error)})
+            if not isinstance(payload, dict):
+                return self._tra(400, {'error': 'JSON object required'})
+            try:
+                if action == 'save':
+                    return self._tra(200, {'status': 'ok', 'dialogue': m5_dialogue.save(pid, payload.get('dialogue') or payload)})
+                if action == 'generate':
+                    return self._tra(200, m5_dialogue.generate(pid))
+                if action == 'status':
+                    return self._tra(200, m5_dialogue.status(pid, payload.get('taskId') or ''))
+                if action == 'regenerate':
+                    return self._tra(200, m5_dialogue.regenerate(pid, payload))
+                if action == 'resume':
+                    return self._tra(200, m5_dialogue.resume(pid, payload.get('taskId') or ''))
+                if action == 'merge':
+                    return self._tra(200, m5_dialogue.merge(pid, payload))
+                return self._tra(200, m5_dialogue.import_to_director(pid))
+            except (ValueError, TypeError, OSError) as error:
+                return self._tra(400, {'error': str(error)})
         # ── Milestone 5 · Unified projects ──
         if path == '/v2/api/projects/package/import':
             try:

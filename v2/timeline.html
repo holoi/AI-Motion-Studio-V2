@@ -45,7 +45,7 @@
     <div class="panel-body">
       <div id="narrationInfo" class="muted">Chưa có dự án.</div>
       <table class="m5-table" id="segmentTable" hidden style="margin-top:10px">
-        <thead><tr><th>#</th><th>Văn bản thật</th><th>Bắt đầu</th><th>Kết thúc</th><th>Nghỉ sau</th><th>Giọng</th></tr></thead>
+        <thead><tr><th>#</th><th>Người nói / Nhân vật</th><th>Văn bản thật</th><th>Bắt đầu</th><th>Kết thúc</th><th>Nghỉ sau</th><th>Giọng</th><th>Nguồn thời gian</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -198,14 +198,20 @@ function renderNarration() {
     $('segmentTable').hidden = true;
     return;
   }
+  const dialogue = state.narration && state.narration.dialogue;
   $('narrationInfo').innerHTML = `<b>${segments.length} đoạn</b> · thời lượng thật ${clock(state.duration)} · ` +
-    `task ${esc((state.narration && state.narration.taskId) || '—')} · timing actual_start/actual_end`;
+    `task ${esc((state.narration && state.narration.taskId) || '—')} · timing actual_start/actual_end` +
+    (dialogue ? ` · <b>Dialogue Mode ${esc(dialogue.mode || 'dialogue')}</b> · audio ${esc(String(dialogue.audioRevision || '').slice(0, 12))}` : '');
   $('segmentTable').querySelector('tbody').innerHTML = segments.map((seg, index) => {
     const next = segments[index + 1];
     const gap = next && Number(next.start) > Number(seg.end) ? clock(Number(next.start) - Number(seg.end)) : '—';
-    return `<tr><td>${index + 1}</td><td>${esc(String(seg.text || '').slice(0, 180))}</td>` +
+    const speaker = seg.speakerLabel || seg.speakerId || 'Người dẫn chuyện';
+    const binding = seg.characterId ? `<small> · nhân vật ${esc(seg.characterId)}</small>` : '<small> · off-screen</small>';
+    const timing = seg.actual_start !== undefined || seg.actual_end !== undefined ? 'actual' : 'measured start/end';
+    return `<tr><td>${index + 1}</td><td>${esc(speaker)}${binding}</td><td>${esc(String(seg.text || '').slice(0, 180))}</td>` +
       `<td>${clock(seg.start)}</td><td>${clock(seg.end)}</td><td>${gap}</td>` +
-      `<td>${esc(seg.voiceId || (state.narration && state.narration.voiceId) || '—')}</td></tr>`;
+      `<td>${esc(seg.voiceProfileId || seg.voiceId || (state.narration && state.narration.voiceId) || '—')}</td>` +
+      `<td>${esc(timing)}</td></tr>`;
   }).join('');
   $('segmentTable').hidden = false;
 }
