@@ -20,3 +20,18 @@ run/
 modules/voice/data/audio/
 modules/voice/data/custom_dict/_history.json
 !docs/qa/m5-1-compile-hotfix/*.log
+
+# GitHub backup hygiene: generated / local-only artifacts.
+# Already-tracked evidence and source files are unaffected; nothing is deleted locally.
+.env
+.env.*
+!.env.example
+*.pid
+*.tmp
+v2/render/cache/
+v2/render/tmp/
+evidence/**/bin/
+evidence/**/reel-work/
+*.mp4
+*.wav
+*.mp3
