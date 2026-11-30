@@ -20,6 +20,7 @@ Lớp Scene & Action Studio thực dụng trên nền `character-skill-build@0.8
 - M5 catalog: 243 dòng, 86 `runtime-verified`, 157 `visual-pending`, 0 `visual-approved`; `defaultDuration=1.38` chỉ là gợi ý bước, không phải thời lượng đo
 - M5 evidence: project 35/35, routes 30/30, endpoints 20/20, browser 9/9, director qualification 14/14, voice 20/20, security 34/34 technical, launcher 12/12, manifest 55 preserved + 13 M5
 - Trạng thái M5: kỹ thuật PASS; `VISUAL_REVIEW_STATUS` / `USER_ACCEPTANCE_STATUS` / host firewall / `check_scene.py` PARTIAL; `CHATGPT_WEB_PILOT_STATUS=USER_INPUT_REQUIRED`; video ngắn/dài chờ người dùng
+- Maintenance 03: scratch QA run-owned ngoài workspace; Storage Manager read-only tại `Hệ thống → Quản lý lưu trữ`; browser smoke `BLOCKED/NOT_RUN` trong phiên này
 - Chưa push; chỉ có Git local
 
 ## Yêu cầu
@@ -52,6 +53,7 @@ Mặc định cổng `8300`; có thể chọn cổng khác: `call start-studio.b
 | URL | Nội dung |
 | --- | --- |
 | `http://127.0.0.1:8300/v2/` | Trang chủ V2 |
+| `http://127.0.0.1:8300/v2/storage.html` | Quản lý lưu trữ: số liệu thật, candidate read-only, archive/lịch sử Maintenance |
 | `http://127.0.0.1:8300/v2/library.html` | Character Library: tìm kiếm, lọc nhóm, thumbnail, preview, action |
 | `http://127.0.0.1:8300/v2/builder.html` | Builder: chỉnh definition/config runtime thật, lưu vào thư viện |
 | `http://127.0.0.1:8300/v2/catalog.html` | Asset Catalog: người/thú/action/combo/gia đình/body/contact sheet |

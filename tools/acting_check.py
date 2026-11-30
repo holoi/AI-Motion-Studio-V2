@@ -43,9 +43,35 @@ các mục `check` (đợt 28): động tác chạm (vuốt ve, khám, cho ăn, 
     người cùng cầm túi, túi sang tay mà không nhảy (mỗi 1/30 s). `pairLook`: người kia quay đầu nhìn lại (tia nhìn, như `lookAt`).
 """
 import argparse, json, os, re, socket, subprocess, sys, time
+import qa_scratch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KEEP = None            # --keep: giữ ảnh chụp của phép đo con vật thấy được
+
+
+def _scratch_dir(tool, keep):
+    """Return (output dir, run). Default is run-owned scratch outside workspace."""
+    if keep:
+        path = os.path.abspath(keep)
+        os.makedirs(path, exist_ok=True)
+        return path, None
+    run = qa_scratch.start_run(tool, retention_policy='DELETE_AFTER_RUN')
+    return run.path, run
+
+
+def _write_keep_manifest(path, reason):
+    size = files = 0
+    for base, dirs, names in os.walk(path):
+        for name in names:
+            try:
+                size += os.path.getsize(os.path.join(base, name)); files += 1
+            except OSError:
+                pass
+    data = {'status': 'RETAINED', 'tool': 'acting_check', 'reason': reason,
+            'path': path, 'sizeBytes': size, 'files': files,
+            'createdAt': time.strftime('%Y-%m-%d %H:%M:%S')}
+    with open(os.path.join(path, 'qa-retention.json'), 'w', encoding='utf-8') as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=2)
 REACH = 0.06            # tay cách đích ≤ 6 % chiều cao người
 FEET = 0.03             # chân lệch sàn ≤ 3 % chiều cao người
 
@@ -177,7 +203,6 @@ def pet_pixels(folder, jobs, keep=None, scale=None):
         from PIL import Image
     except ImportError:
         return None
-    import tempfile
     html = open(os.path.join(folder, 'index.html'), encoding='utf-8').read()
     comp = re.search(r'data-composition-id="([^"]+)"', html).group(1)
     size = re.search(r'data-width="(\d+)" data-height="(\d+)"', html)
@@ -185,8 +210,7 @@ def pet_pixels(folder, jobs, keep=None, scale=None):
     with socket.socket() as probe_socket:
         probe_socket.bind(('127.0.0.1', 0)); port = probe_socket.getsockname()[1]
     server = subprocess.Popen([sys.executable, os.path.join(HERE, 'serve.py'), str(port), f'--mount={os.path.abspath(folder)}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    out = keep or tempfile.mkdtemp(prefix='pet-seen-')
-    os.makedirs(out, exist_ok=True)
+    out, scratch = _scratch_dir('acting_check', keep)
     try:
         url = f'http://127.0.0.1:{port}/__project/index.html'
         for _ in range(50):
@@ -289,9 +313,12 @@ def pet_pixels(folder, jobs, keep=None, scale=None):
         return result
     finally:
         server.terminate()
-        if not keep:
-            for item in os.listdir(out): os.remove(os.path.join(out, item))
-            os.rmdir(out)
+        if scratch is not None:
+            cleanup = scratch.cleanup()
+            if not cleanup.get('ok'):
+                print('ACTING_CHECK CLEANUP_FAILED run=%s errors=%s' % (scratch.run_id, cleanup.get('errors')), file=sys.stderr)
+        else:
+            _write_keep_manifest(out, 'explicit --keep evidence retention')
 
 
 HAZE = 30             # đợt 35: một lớp mờ của bối cảnh đổi màu bàn tay ≤ 30 — vẫn là thấy được (xem pet_pixels)

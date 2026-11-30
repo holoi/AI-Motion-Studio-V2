@@ -1,0 +1,423 @@
+{
+  "type": "MAINTENANCE_03_VERIFICATION",
+  "start": "2026-11-30 09:52:19",
+  "deadline": "2026-11-30 10:12:19",
+  "generatedAt": "2026-11-30 10:06:20",
+  "elapsedSeconds": 0.92,
+  "baseline": {
+    "head": "7523271361e507bde09243391819be8178292f66",
+    "m02WorkspaceBytes": 1683336046,
+    "m02Files": 12524,
+    "m02Directories": 2131
+  },
+  "measurement": {
+    "workspace": {
+      "bytes": 1683776793,
+      "files": 12535,
+      "directories": 2132,
+      "exists": true
+    },
+    "workspaceDeltaFromM02Bytes": 440747,
+    "defaultQaScratchRoot": {
+      "bytes": 0,
+      "files": 0,
+      "directories": 0,
+      "exists": false
+    },
+    "testScratchRoot": {
+      "bytes": 5507,
+      "files": 8,
+      "directories": 1,
+      "exists": true
+    },
+    "retainedScratchReason": "TEST_FIXTURE sentinel and persistent records only; no browser profile retained.",
+    "evidenceBytes": 0,
+    "remainingQaProjectCount": 11,
+    "newMp4Generated": false,
+    "newAudioGenerated": false,
+    "newProductionQaProjectCreated": false
+  },
+  "protection": {
+    "threeProtectedFiles": [
+      {
+        "path": "characters/v2-records.js",
+        "exists": true,
+        "sha256": "d97e76cdea29123f4f3ea64e786f27ee8be9cf29a3c3a22d09558e0be5c3075c"
+      },
+      {
+        "path": "dist/character.iife.js",
+        "exists": true,
+        "sha256": "421e8e396a8bdbaa76e31eeb26a913a10e6c836373ce6d623f9742b69f5046d7"
+      },
+      {
+        "path": "dist/character.slim.js",
+        "exists": true,
+        "sha256": "e504fa09543f06cdd2ecef242518e8123f5da1f3dfbc09651528ee1c86fee05e"
+      }
+    ],
+    "protectedHashesUnchanged": true,
+    "m582Mp4s": [
+      {
+        "path": "v2/output/m5-8-2-anthropomorphic-dialogue.mp4",
+        "exists": true,
+        "sha256": "bba041e80fd394da5c485dd128a77d97976a095f5cd120400180824c2d78906e"
+      },
+      {
+        "path": "v2/output/m582_anthro_dialogue-director-v2-9b3b8d71af71.mp4",
+        "exists": true,
+        "sha256": "bba041e80fd394da5c485dd128a77d97976a095f5cd120400180824c2d78906e"
+      }
+    ],
+    "m582Mp4HashesUnchanged": true,
+    "voiceModelsAndDependencies": [
+      {
+        "path": "modules/voice/models/piper/minhquang.onnx",
+        "exists": true
+      },
+      {
+        "path": "modules/voice/models/piper/ngochuyen.onnx",
+        "exists": true
+      },
+      {
+        "path": ".venv",
+        "exists": true
+      },
+      {
+        "path": "modules/voice/.venv",
+        "exists": true
+      },
+      {
+        "path": "modules/voice/registry",
+        "exists": true
+      }
+    ],
+    "archiveManifestProjectCount": 21,
+    "archiveRootManifestPresent": true
+  },
+  "scratchVerification": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "success_cleanup",
+        "status": "PASS",
+        "evidence": {
+          "result": {
+            "status": "CLEANED",
+            "ok": true,
+            "attempts": 1,
+            "errors": [],
+            "bytes": 4573,
+            "files": 2,
+            "completedAt": "2026-11-30 10:02:19"
+          },
+          "recordExists": true
+        }
+      },
+      {
+        "name": "exception_cleanup",
+        "status": "PASS",
+        "evidence": {
+          "result": {
+            "status": "CLEANED",
+            "ok": true,
+            "attempts": 1,
+            "errors": [],
+            "bytes": 4573,
+            "files": 2,
+            "completedAt": "2026-11-30 10:02:19"
+          }
+        }
+      },
+      {
+        "name": "timeout_cleanup",
+        "status": "PASS",
+        "evidence": {
+          "result": {
+            "status": "CLEANED",
+            "ok": true,
+            "attempts": 1,
+            "errors": [],
+            "bytes": 4573,
+            "files": 2,
+            "completedAt": "2026-11-30 10:02:19"
+          },
+          "finalStatus": "CLEANED"
+        }
+      },
+      {
+        "name": "keep_policy",
+        "status": "PASS",
+        "evidence": {
+          "result": {
+            "status": "RETAINED",
+            "retainedPath": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode\\m03-scratch-test\\20261130T100219-fd74f979"
+          },
+          "retention": {
+            "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode\\m03-scratch-test\\20261130T100219-fd74f979",
+            "reason": "TEST_FIXTURE evidence",
+            "sizeBytes": 4573,
+            "files": 2
+          }
+        }
+      },
+      {
+        "name": "cleanup_failure_reporting",
+        "status": "PASS",
+        "evidence": {
+          "result": {
+            "status": "CLEANUP_FAILED",
+            "ok": false,
+            "attempts": 2,
+            "errors": [
+              {
+                "attempt": 1,
+                "error": "OSError: synthetic lock"
+              },
+              {
+                "attempt": 2,
+                "error": "OSError: synthetic lock"
+              }
+            ],
+            "bytes": 4573,
+            "files": 2,
+            "completedAt": "2026-11-30 10:02:19",
+            "retainedPath": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode\\m03-scratch-test\\20261130T100219-1fcc4bd2"
+          },
+          "recordExists": true
+        }
+      },
+      {
+        "name": "invalid_ownership_rejected",
+        "status": "PASS",
+        "evidence": {
+          "result": {
+            "status": "CLEANUP_FAILED",
+            "ok": false,
+            "attempts": 1,
+            "errors": [
+              {
+                "attempt": 0,
+                "error": "path safety gate rejected cleanup"
+              }
+            ],
+            "bytes": 4573,
+            "files": 2,
+            "completedAt": "2026-11-30 10:02:19",
+            "retainedPath": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode\\m03-scratch-test\\20261130T100219-ecacd3f5"
+          }
+        }
+      },
+      {
+        "name": "outside_root_rejected",
+        "status": "PASS",
+        "evidence": {
+          "testPath": "D:\\AI-Motion-Studio-V2\\tmp",
+          "scratchRoot": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode\\m03-scratch-test"
+        }
+      },
+      {
+        "name": "orphan_detection_readonly",
+        "status": "PASS",
+        "evidence": {
+          "foundCount": 4,
+          "targetFound": true
+        }
+      },
+      {
+        "name": "outside_scope_not_deleted",
+        "status": "PASS",
+        "evidence": {
+          "sentinel": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode\\m03-scratch-test\\sentinel.txt"
+        }
+      }
+    ]
+  },
+  "storageVerification": {
+    "status": "PASS_WITH_LIMITATIONS",
+    "checks": [
+      {
+        "name": "summary_api_real_data",
+        "status": "PASS",
+        "evidence": {
+          "status": 200,
+          "scanStatus": "OK",
+          "workspaceBytes": 1683753102,
+          "scratchBytes": 0,
+          "duration": 2.031,
+          "warnings": []
+        }
+      },
+      {
+        "name": "candidate_api_readonly",
+        "status": "PASS",
+        "evidence": {
+          "status": 200,
+          "count": 1,
+          "kinds": [
+            "UNKNOWN_DEPENDENCY"
+          ],
+          "policy": "Read-only. No arbitrary path is accepted and no permanent delete endpoint exists."
+        }
+      },
+      {
+        "name": "archive_manifest_loading",
+        "status": "PASS",
+        "evidence": {
+          "status": 200,
+          "manifestStatus": "OK",
+          "projectCount": 21,
+          "integrities": [
+            "PASS"
+          ]
+        }
+      },
+      {
+        "name": "history_loading",
+        "status": "PASS",
+        "evidence": {
+          "status": 200,
+          "present": [
+            "PROJECT_STORAGE_AUDIT.md",
+            "cleanup-verification.json",
+            "CLEANUP_EXECUTION_REPORT.md",
+            "storage-before-after.json",
+            "archive-manifest.json"
+          ]
+        }
+      },
+      {
+        "name": "manual_refresh",
+        "status": "PASS",
+        "evidence": {
+          "status": 200,
+          "scannedAt": "2026-11-30 10:02:52",
+          "scanStatus": "OK"
+        }
+      },
+      {
+        "name": "error_response",
+        "status": "PASS",
+        "evidence": {
+          "status": 404,
+          "body": {
+            "error": "unknown storage action"
+          }
+        }
+      },
+      {
+        "name": "ui_served",
+        "status": "PASS",
+        "evidence": {
+          "status": 200,
+          "bytes": 1000,
+          "browserAcceptance": false
+        }
+      },
+      {
+        "name": "browser_smoke",
+        "status": "BLOCKED/NOT_RUN",
+        "evidence": {
+          "reason": "sh/chrome launcher unavailable in this Windows session; HTTP check is not browser acceptance."
+        }
+      },
+      {
+        "name": "partial_scan_response",
+        "status": "NOT_RUN",
+        "evidence": {
+          "reason": "No timeout injected; summary reported actual scanStatus without forcing a fault."
+        }
+      }
+    ]
+  },
+  "existingJobAudit": {
+    "jobId": "m4a053c819fcfa",
+    "source": "v2/render/jobs/m4a053c819fcfa.json",
+    "status": "running",
+    "scene": "m5_p092d737a4c0",
+    "output": null,
+    "updatedAt": null,
+    "jobFileMtime": "2026-11-28 22:17:24",
+    "studioProcesses": [
+      {
+        "pid": 13724,
+        "parent": 21532,
+        "name": "powershell.exe",
+        "commandLine": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE -NoLogo -NoProfile -NonInteractive -Command \"& 'C:\\Users\\hophu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe' tools\\serve.py 8312\""
+      },
+      {
+        "pid": 2396,
+        "parent": 13724,
+        "name": "python.exe",
+        "commandLine": "\"C:\\Users\\hophu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" tools\\serve.py 8312"
+      },
+      {
+        "pid": 20316,
+        "parent": 1456,
+        "name": "powershell.exe",
+        "commandLine": "powershell -NoProfile -Command \"Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*serve.py 8312*' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine | ConvertTo-Json -Compress -Depth 2\""
+      }
+    ],
+    "actionsTaken": [
+      "READ_ONLY_AUDIT"
+    ],
+    "jobCancelled": false,
+    "statusChanged": false,
+    "skippedProjects": [
+      "m4-story",
+      "m5_p092d737a4c0"
+    ]
+  },
+  "notMigrated": [
+    {
+      "tool": "tools/chrome.sh / browser launchers",
+      "status": "UNKNOWN_GENERATOR",
+      "note": "No scoped_dir/Puppeteer generator found in repo; not auto-cleaned."
+    },
+    {
+      "tool": "render job pipeline",
+      "status": "NOT_MIGRATED",
+      "note": "Only read-only candidate detection added; no automatic frame cleanup without dependency proof."
+    },
+    {
+      "tool": "voice preview cache",
+      "status": "NOT_MIGRATED",
+      "note": "No limit applied because preview/project ownership was not proven."
+    }
+  ],
+  "cleanupSafety": {
+    "wildcardDelete": false,
+    "globalTempCleanup": false,
+    "old279MiBTmpTouched": false,
+    "maintenance02ArchiveModified": false,
+    "symlinkOrJunctionCreated": false,
+    "globalTempEnvChanged": false,
+    "childEnvOnly": true,
+    "cleanupRetryMax": 1
+  },
+  "statuses": {
+    "SCRATCH_ROOT_ISOLATION_STATUS": "PASS",
+    "SCRATCH_OWNERSHIP_STATUS": "PASS",
+    "BROWSER_PROCESS_CLEANUP_STATUS": "IMPLEMENTED_BROWSER_SMOKE_BLOCKED",
+    "SUCCESS_CLEANUP_STATUS": "PASS",
+    "EXCEPTION_CLEANUP_STATUS": "PASS",
+    "TIMEOUT_CLEANUP_STATUS": "PASS",
+    "ORPHAN_DETECTION_STATUS": "PASS",
+    "CLEANUP_FAILURE_REPORTING_STATUS": "PASS",
+    "RETENTION_MANIFEST_STATUS": "PASS",
+    "ACTING_CHECK_LIFECYCLE_STATUS": "IMPLEMENTED_NOT_BROWSER_VERIFIED",
+    "RENDER_INTERMEDIATE_LIFECYCLE_STATUS": "PARTIAL_READ_ONLY_DETECTION",
+    "PREVIEW_CACHE_POLICY_STATUS": "PARTIAL_READ_ONLY_DETECTION",
+    "TTS_ORPHAN_DETECTION_STATUS": "PARTIAL_READ_ONLY_DETECTION",
+    "STORAGE_SUMMARY_API_STATUS": "PASS",
+    "STORAGE_MANAGER_UI_STATUS": "PARTIAL_HTTP_ONLY",
+    "ARCHIVE_VISIBILITY_STATUS": "PASS",
+    "DRY_RUN_STATUS": "PASS",
+    "EXISTING_JOB_AUDIT_STATUS": "PASS_READ_ONLY",
+    "USER_DATA_PROTECTION_STATUS": "PASS",
+    "AUDIO_CACHE_REGRESSION_STATUS": "PASS_NO_GENERATION",
+    "OFFLINE_DEPENDENCY_PROTECTION_STATUS": "PASS",
+    "TARGETED_QA_STATUS": "PARTIAL_BROWSER_BLOCKED",
+    "TIMEOUT_POLICY_STATUS": "PASS",
+    "TECHNICAL_STATUS": "COMPLETED_PARTIAL"
+  }
+}

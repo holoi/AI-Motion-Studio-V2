@@ -1,0 +1,102 @@
+{
+  "type": "STORAGE_MANAGER_VERIFICATION",
+  "generatedAt": "2026-11-30 10:02:52",
+  "baseUrl": "http://127.0.0.1:8313",
+  "httpTimeoutSeconds": 15,
+  "browserSmokeTimeoutSeconds": 60,
+  "status": "PASS_WITH_LIMITATIONS",
+  "checks": [
+    {
+      "name": "summary_api_real_data",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "scanStatus": "OK",
+        "workspaceBytes": 1683753102,
+        "scratchBytes": 0,
+        "duration": 2.031,
+        "warnings": []
+      }
+    },
+    {
+      "name": "candidate_api_readonly",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "count": 1,
+        "kinds": [
+          "UNKNOWN_DEPENDENCY"
+        ],
+        "policy": "Read-only. No arbitrary path is accepted and no permanent delete endpoint exists."
+      }
+    },
+    {
+      "name": "archive_manifest_loading",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "manifestStatus": "OK",
+        "projectCount": 21,
+        "integrities": [
+          "PASS"
+        ]
+      }
+    },
+    {
+      "name": "history_loading",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "present": [
+          "PROJECT_STORAGE_AUDIT.md",
+          "cleanup-verification.json",
+          "CLEANUP_EXECUTION_REPORT.md",
+          "storage-before-after.json",
+          "archive-manifest.json"
+        ]
+      }
+    },
+    {
+      "name": "manual_refresh",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "scannedAt": "2026-11-30 10:02:52",
+        "scanStatus": "OK"
+      }
+    },
+    {
+      "name": "error_response",
+      "status": "PASS",
+      "evidence": {
+        "status": 404,
+        "body": {
+          "error": "unknown storage action"
+        }
+      }
+    },
+    {
+      "name": "ui_served",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "bytes": 1000,
+        "browserAcceptance": false
+      }
+    },
+    {
+      "name": "browser_smoke",
+      "status": "BLOCKED/NOT_RUN",
+      "evidence": {
+        "reason": "sh/chrome launcher unavailable in this Windows session; HTTP check is not browser acceptance."
+      }
+    },
+    {
+      "name": "partial_scan_response",
+      "status": "NOT_RUN",
+      "evidence": {
+        "reason": "No timeout injected; summary reported actual scanStatus without forcing a fault."
+      }
+    }
+  ]
+}

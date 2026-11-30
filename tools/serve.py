@@ -17,6 +17,7 @@ Chỉ nghe trên 127.0.0.1.
 """
 import base64, functools, glob, http.server, json, os, re, shutil, subprocess, sys, threading, time, urllib.parse
 import m5_voice_proxy
+import m5_storage_manager
 import m5_projects
 import m5_dialogue
 import m5_voice_registry
@@ -846,6 +847,23 @@ class H(http.server.SimpleHTTPRequestHandler):
         path = split.path
         if path.startswith('/v2/api/voice/'):
             return m5_voice_proxy.handle(self, path, split.query, 'GET')
+        if path.startswith('/v2/api/storage/'):
+            try:
+                action = path.rsplit('/', 1)[-1]
+                refresh = urllib.parse.parse_qs(split.query).get('refresh', [''])[0] == '1'
+                if action == 'summary':
+                    body = m5_storage_manager.scan(force=refresh)
+                elif action == 'candidates':
+                    body = m5_storage_manager.candidates(force=refresh)
+                elif action == 'archives':
+                    body = m5_storage_manager.archives()
+                elif action == 'history':
+                    body = m5_storage_manager.history()
+                else:
+                    return self._tra(404, {'error': 'unknown storage action'})
+                return self._tra(200, body)
+            except Exception as error:
+                return self._tra(500, {'error': type(error).__name__ + ': ' + str(error)[:300]})
         if path == '/v2/api/voice-library/registry':
             return self._tra(200, m5_voice_registry.registry())
         # ── Milestone 5.5 · Dialogue / multi-voice ──

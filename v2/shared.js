@@ -216,6 +216,7 @@ export function shell(active) {
     { label: 'Hệ thống', links: [
       ['settings.html', 'Cài đặt'],
       ['settings.html?tab=qa', 'Kiểm tra hệ thống'],
+      ['storage.html', 'Quản lý lưu trữ'],
     ] },
   ];
   const current = typeof active === 'string' && active

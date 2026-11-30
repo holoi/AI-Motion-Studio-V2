@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Motion-Studio V2 · Quản lý lưu trữ</title>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="m5.css">
+</head>
+<body>
+<main class="shell-main">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Hệ thống</span>
+      <h1>Quản lý lưu trữ</h1>
+      <p>Số liệu đọc trực tiếp từ API nội bộ và báo cáo Maintenance trên đĩa. Trang không tự quét liên tục, không xóa dữ liệu và không hiển thị số liệu mẫu.</p>
+    </div>
+    <div class="btn-row"><button id="refresh" class="btn primary" type="button">Quét lại dung lượng</button></div>
+  </div>
+  <div id="notice" class="notice" hidden></div>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Tổng quan dung lượng</h2><span class="muted" id="scanStatus">Chưa quét</span></div>
+    <div class="panel-body"><div id="summary" class="m5-loading">Đang đọc dữ liệu thật…</div></div>
+  </section>
+
+  <section class="m5-section">
+    <div class="panel-head" style="padding:0 0 12px"><h2>Dữ liệu tạm thuộc run QA</h2><span class="muted" id="candidateStatus">Chưa tải</span></div>
+    <div id="candidates" class="m5-loading">Đang tải danh sách candidate…</div>
+  </section>
+
+  <section class="m5-section">
+    <div class="panel-head" style="padding:0 0 12px"><h2>Kho lưu trữ QA · Maintenance 02</h2><span class="muted" id="archiveStatus">Chưa tải</span></div>
+    <div id="archives" class="m5-loading">Đang đọc archive manifest…</div>
+    <div class="notice" style="margin-top:12px">Các project trong kho lưu trữ chỉ để đọc và khôi phục thủ công theo manifest; V2 không mở chúng như project sản xuất và không phụ thuộc vào kho này.</div>
+  </section>
+
+  <section class="m5-section">
+    <div class="panel-head" style="padding:0 0 12px"><h2>Lịch sử dọn dẹp</h2><span class="muted" id="historyStatus">Chưa tải</span></div>
+    <div id="history" class="m5-loading">Đang tải lịch sử…</div>
+  </section>
+
+  <section class="m5-section">
+    <div class="panel-head" style="padding:0 0 12px"><h2>Thao tác an toàn</h2><span class="muted">Chỉ xem</span></div>
+    <div class="btn-row">
+      <a class="btn small" href="/docs/maintenance/maintenance-02/CLEANUP_EXECUTION_REPORT.md" target="_blank" rel="noopener">Báo cáo dọn dẹp 02</a>
+      <a class="btn small" href="/docs/maintenance/maintenance-02/archive-manifest.json" target="_blank" rel="noopener">Archive manifest</a>
+      <a class="btn small" href="/docs/maintenance/maintenance-03/STORAGE_LIFECYCLE_REPORT.md" target="_blank" rel="noopener">Báo cáo vòng đời 03</a>
+    </div>
+    <div class="notice warn" style="margin-top:12px">Không có nút xóa vĩnh viễn hoặc restore tự động: backend Maintenance 03 chỉ cung cấp dữ liệu read-only và các candidate cần duyệt tay.</div>
+  </section>
+</main>
+<script type="module">
+import { shell, note, esc } from './shared.js';
+shell('storage.html');
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => typeof n === 'number' ? n.toLocaleString('vi-VN') : '—';
+const rows = (items) => `<div class="timeline-row"><span>${esc(items[0])}</span><span>${esc(items[1])}</span><span>${esc(items[2] || '')}</span></div>`;
+async function get(path) {
+  const response = await fetch(path, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+  const text = await response.text();
+  let body;
+  try { body = JSON.parse(text); } catch { body = { error: text.slice(0, 300) }; }
+  if (!response.ok) throw new Error(body.error || `HTTP ${response.status}`);
+  return body;
+}
+function setNotice(text, kind = '') {
+  const el = $('notice');
+  el.textContent = text;
+  el.className = 'notice ' + kind;
+  el.hidden = false;
+}
+function renderSummary(data) {
+  $('scanStatus').textContent = `${data.scanStatus || 'UNKNOWN'} · ${data.scannedAt || '—'} · ${data.scanDurationSeconds ?? '—'}s`;
+  if (data.scanStatus === 'PARTIAL') setNotice(`Quét một phần: ${(data.warnings || []).join('; ')}`, 'warn');
+  const pairs = [
+    ['Workspace', fmt(data.workspace?.bytes), `${fmt(data.workspace?.files)} file · ${fmt(data.workspace?.directories)} thư mục`],
+    ['Thư mục tạm QA', fmt(data.scratch?.bytes), data.roots?.scratch || '—'],
+    ['Dự án', fmt(data.projectData?.bytes), `${fmt(data.projectData?.files)} file`],
+    ['Render / video', fmt(data.renderOutput?.bytes), `jobs ${fmt(data.renderJobs?.bytes)}`],
+    ['Voice Engine', fmt(data.voiceModels?.bytes), `audio ${fmt(data.voiceAudio?.bytes)}`],
+    ['Dependencies', fmt(data.dependencies?.bytes), data.dependencies?.partial ? 'PARTIAL' : 'OK'],
+    ['Git', fmt(data.git?.bytes), 'read-only'],
+    ['Evidence', fmt(data.evidence?.bytes), `${fmt(data.evidence?.files)} file`],
+    ['Archive QA', fmt(data.archives?.bytes), data.archiveRoot || '—'],
+    ['tmp tồn đọng', fmt(data.residualTmp?.bytes), 'không tự xóa'],
+  ];
+  $('summary').className = '';
+  $('summary').innerHTML = `<div class="m5-stats">${pairs.map((p) => `<div class="m5-stat"><b>${esc(p[1])}</b><span>${esc(p[0])} · ${esc(p[2])}</span></div>`).join('')}</div><div class="notice" style="margin-top:12px">${esc(data.note || '')}</div>`;
+}
+function renderCandidates(data) {
+  $('candidateStatus').textContent = `${data.scanStatus || '—'} · ${data.candidateCount ?? 0} candidate`;
+  $('candidates').className = '';
+  $('candidates').innerHTML = data.items?.length
+    ? data.items.map((it) => rows([it.kind, `${it.tool || '—'} · ${fmt(it.sizeBytes)} bytes`, `${it.cleanupStatus || '—'} · duyệt tay`])).join('')
+    : '<div class="notice">Không có candidate run-owned nào được phát hiện.</div>';
+}
+function renderArchives(data) {
+  $('archiveStatus').textContent = `${data.status || '—'} · ${data.projectCount ?? 0} project`;
+  $('archives').className = '';
+  $('archives').innerHTML = data.projects?.length
+    ? data.projects.map((p) => rows([p.projectId, `${fmt(p.byteCount)} bytes · ${fmt(p.fileCount)} file`, p.integrityStatus])).join('')
+      + `<div class="notice" style="margin-top:12px">${esc(data.restoreContract || '')}</div>`
+    : `<div class="notice warn">${esc(data.error || 'Không đọc được manifest archive.')}</div>`;
+}
+function renderHistory(data) {
+  $('historyStatus').textContent = `${data.items?.filter((i) => i.present).length || 0}/${data.items?.length || 0} báo cáo hiện diện`;
+  $('history').className = '';
+  $('history').innerHTML = data.items.map((i) => rows([i.milestone, i.reportPath, i.present ? `${fmt(i.bytes)} bytes · ${esc(i.modifiedAt)}` : 'THIẾU'])).join('');
+}
+async function loadAll(refresh = false) {
+  const suffix = refresh ? '?refresh=1' : '';
+  const [summary, candidates, archives, history] = await Promise.all([
+    get('/v2/api/storage/summary' + suffix),
+    get('/v2/api/storage/candidates' + suffix),
+    get('/v2/api/storage/archives'),
+    get('/v2/api/storage/history'),
+  ]);
+  renderSummary(summary); renderCandidates(candidates); renderArchives(archives); renderHistory(history);
+}
+$('refresh').onclick = () => loadAll(true).catch((error) => setNotice(error.message, 'err'));
+loadAll().catch((error) => {
+  ['summary', 'candidates', 'archives', 'history'].forEach((id) => { $(id).className = ''; $(id).textContent = `Lỗi tải dữ liệu thật: ${error.message}`; });
+  setNotice(error.message, 'err');
+});
+</script>
+</body>
+</html>
