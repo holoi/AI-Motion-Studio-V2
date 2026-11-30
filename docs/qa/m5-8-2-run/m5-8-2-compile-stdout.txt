@@ -1,0 +1,226 @@
+﻿{
+ "projectId": "m582_anthro_dialogue",
+ "planName": "QA-AUTHORED ┬╖ M5.8.2 corrected dialogue-only plan",
+ "elapsedSeconds": 5.326,
+ "error": null,
+ "ok": true,
+ "sync": {
+  "status": "PASS",
+  "frameSeconds": 0.03333333333333333,
+  "rounding": " timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ",
+  "segments": [
+   {
+    "segmentId": "line_1",
+    "text": "Mß╗Öt buß╗òi s├íng nß╗ì.",
+    "scene": "s1",
+    "sourceStart": 0.0,
+    "sourceEnd": 1.375,
+    "compiledStart": 0.0,
+    "compiledEnd": 1.375,
+    "deltaStart": 0.0,
+    "deltaEnd": 0.0,
+    "framesStart": 0,
+    "framesEnd": 0,
+    "sourceFrameStart": 0,
+    "compiledFrameStart": 0,
+    "pass": true
+   },
+   {
+    "segmentId": "line_2",
+    "text": "ß╗ªa, nay ─æi ─æ├óu sß╗¢m vß║¡y?",
+    "scene": "s1",
+    "sourceStart": 1.575,
+    "sourceEnd": 4.067,
+    "compiledStart": 1.575,
+    "compiledEnd": 4.065,
+    "deltaStart": 0.0,
+    "deltaEnd": -0.002,
+    "framesStart": 0,
+    "framesEnd": 0,
+    "sourceFrameStart": 47,
+    "compiledFrameStart": 47,
+    "pass": true
+   },
+   {
+    "segmentId": "line_3",
+    "text": "─Éi l├ám chß╗⌐ ─æi ─æ├óu!",
+    "scene": "s1",
+    "sourceStart": 4.667,
+    "sourceEnd": 6.1,
+    "compiledStart": 4.667,
+    "compiledEnd": 6.097,
+    "deltaStart": 0.0,
+    "deltaEnd": -0.003,
+    "framesStart": 0,
+    "framesEnd": 0,
+    "sourceFrameStart": 140,
+    "compiledFrameStart": 140,
+    "pass": true
+   },
+   {
+    "segmentId": "line_4",
+    "text": "T╞░ß╗ƒng nay l├á Chß╗º nhß║¡t chß╗⌐!",
+    "scene": "s1",
+    "sourceStart": 6.4,
+    "sourceEnd": 8.332,
+    "compiledStart": 6.4,
+    "compiledEnd": 8.33,
+    "deltaStart": 0.0,
+    "deltaEnd": -0.002,
+    "framesStart": 0,
+    "framesEnd": 0,
+    "sourceFrameStart": 192,
+    "compiledFrameStart": 192,
+    "pass": true
+   },
+   {
+    "segmentId": "line_5",
+    "text": "Hai ng╞░ß╗¥i c├╣ng c╞░ß╗¥i.",
+    "scene": "s1",
+    "sourceStart": 9.132,
+    "sourceEnd": 10.681,
+    "compiledStart": 9.132,
+    "compiledEnd": 10.681,
+    "deltaStart": 0.0,
+    "deltaEnd": 0.0,
+    "framesStart": 0,
+    "framesEnd": 0,
+    "sourceFrameStart": 274,
+    "compiledFrameStart": 274,
+    "pass": true
+   },
+   {
+    "segmentId": "line_6",
+    "text": "Thß║┐ th├¼ ─æi th├┤i.",
+    "scene": "s1",
+    "sourceStart": 11.081,
+    "sourceEnd": 12.352,
+    "compiledStart": 11.081,
+    "compiledEnd": 12.351,
+    "deltaStart": 0.0,
+    "deltaEnd": -0.001,
+    "framesStart": 0,
+    "framesEnd": 0,
+    "sourceFrameStart": 332,
+    "compiledFrameStart": 332,
+    "pass": true
+   }
+  ],
+  "problems": [],
+  "audio": {
+   "duration": 12.55,
+   "format": "mp3",
+   "revision": "4d7d2b5be4888a0b95684e152b69d6c552fb538c2836767a8c68533cb7b2467b",
+   "mergeFingerprint": "9012a5b68a14fcb0eae775cd2c73f1638439d6b448a309ddea63d740f8b7b48b",
+   "codec": "mp3",
+   "size": 504728,
+   "sha256": "9e900da7680a91b87130375ef215488a4800c73e695a4a22f5a21469d7bad4d9",
+   "integrity": "copied from unified project"
+  },
+  "gaps": [
+   {
+    "after": "line_1",
+    "declared": 0.2,
+    "compiled": 0.2
+   },
+   {
+    "after": "line_2",
+    "declared": 0.6,
+    "compiled": 0.602
+   },
+   {
+    "after": "line_3",
+    "declared": 0.3,
+    "compiled": 0.303
+   },
+   {
+    "after": "line_4",
+    "declared": 0.8,
+    "compiled": 0.802
+   },
+   {
+    "after": "line_5",
+    "declared": 0.4,
+    "compiled": 0.4
+   }
+  ]
+ },
+ "fingerprint": "9b3b8d71af711506bb35eb2afb2add6e973ffbd362031139f9cb29573de57625",
+ "revision": {
+  "name": "QA-AUTHORED ┬╖ M5.8.2 corrected dialogue-only plan",
+  "contextRevision": "1:29ac7891aab35ae0",
+  "fingerprint": "9b3b8d71af711506bb35eb2afb2add6e973ffbd362031139f9cb29573de57625",
+  "short": "9b3b8d71af71"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "duration": 12.55,
+   "measuredDuration": 12.55,
+   "boundary": {
+    "declaredSpan": 12.55,
+    "rawTimelineDuration": 13,
+    "speechSettleTailSeconds": 0.351,
+    "status": "SAFE_TAIL"
+   },
+   "actionTiming": [
+    {
+     "id": "m581_wave",
+     "character": "nhan_vat_b",
+     "action": "wave",
+     "plannedStart": 0.0,
+     "actualStart": 0.0,
+     "plannedEnd": 2.25,
+     "actualEnd": 2.25,
+     "plannedDuration": 2.25,
+     "actualDuration": 2.25,
+     "durationSource": "plan",
+     "deltaSeconds": 0.0,
+     "deltaFrames": 0.0,
+     "endDeltaSeconds": 0.0,
+     "endDeltaFrames": 0.0,
+     "durationDeltaSeconds": 0.0,
+     "durationDeltaFrames": 0.0,
+     "status": "PASS",
+     "reasons": [],
+     "compiledStep": "wave"
+    },
+    {
+     "id": "m581_march",
+     "character": "nhan_vat_b",
+     "action": "march",
+     "plannedStart": 6.7,
+     "actualStart": 6.7,
+     "plannedEnd": 9.38,
+     "actualEnd": 9.38,
+     "plannedDuration": 2.68,
+     "actualDuration": 2.68,
+     "durationSource": "plan",
+     "deltaSeconds": 0.0,
+     "deltaFrames": 0.0,
+     "endDeltaSeconds": 0.0,
+     "endDeltaFrames": 0.0,
+     "durationDeltaSeconds": 0.0,
+     "durationDeltaFrames": 0.0,
+     "status": "PASS",
+     "reasons": [],
+     "compiledStep": "march"
+    }
+   ],
+   "warnings": []
+  }
+ ],
+ "logs": [
+  "force rebuild ΓÇö compiling every scene again",
+  "line_1: cß║»t audio thß║¡t 1.375s tß╗½ actual_start/actual_end",
+  "line_2: cß║»t audio thß║¡t 2.492s tß╗½ actual_start/actual_end",
+  "line_3: cß║»t audio thß║¡t 1.433s tß╗½ actual_start/actual_end",
+  "line_4: cß║»t audio thß║¡t 1.932s tß╗½ actual_start/actual_end",
+  "line_5: cß║»t audio thß║¡t 1.549s tß╗½ actual_start/actual_end",
+  "line_6: cß║»t audio thß║¡t 1.271s tß╗½ actual_start/actual_end",
+  "scene s1: bß║»t ─æß║ºu (1/1)",
+  "s1: dß╗▒ng composition absolute timeline",
+  "scene s1: xong (1/1)",
+  "compile xong 1 scene ┬╖ audio sync PASS"
+ ]
+}

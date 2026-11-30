@@ -1018,6 +1018,7 @@ def validate_plan(project, plan):
             # rig.  This is what lets the same character act during its own narration.
             if talking and line.get('character') in instances:
                 speaking.setdefault(line['character'], []).append((segment['start'], segment['end']))
+        speech_intervals = [(who, a, b) for who, spans in speaking.items() for a, b in spans]
         for n, item in enumerate(scene.get('actions') or []):
             tag = f'{where}.actions[{n}]'
             if not isinstance(item, dict):
@@ -1055,6 +1056,8 @@ def validate_plan(project, plan):
                     a - FRAME <= at <= b + FRAME for a, b in speaking.get(item.get('character'), [])):
                 errors.append(f'{tag}: action at {at:.3f}s overlaps {item.get("character")!r} speaking — '
                               'use another character or place it in a gap (actions appended after `say` shift later captions)')
+            if action in ('speak', 'explain', 'call'):
+                errors.append(f'{tag}: explicit {action!r} action is not allowed — speech animation comes only from a talking dialogue segment')
             hint = float(meta.get('durationHint') or 1.4)
             finish = at + float(item.get('duration') or hint)
             if finish > end + 0.25:
@@ -1438,7 +1441,7 @@ def _action_timing_rows(targets, measurements, scene):
                 'plannedStart': round(target['absoluteAt'], 6), 'actualStart': None,
                 'plannedEnd': round(planned_end, 6), 'actualEnd': None,
                 'deltaSeconds': None, 'deltaFrames': None,
-                'status': 'MISSING', 'reasons': ['compiled action step not found'],
+                'status': 'FAIL', 'reasons': ['compiled action step not found'],
             })
             continue
         actual_start = scene_start + measured['start']
@@ -1447,8 +1450,16 @@ def _action_timing_rows(targets, measurements, scene):
         delta_frames = delta_seconds / FRAME
         beyond = actual_end > scene_end + FRAME + 1e-6
         reasons = []
+        end_delta_seconds = measured['end'] - (planned_end - scene_start)
+        end_delta_frames = end_delta_seconds / FRAME
+        duration_delta = measured['duration'] - target['plannedDuration']
+        duration_delta_frames = duration_delta / FRAME
         if abs(delta_frames) > 1.0 + 1e-9:
             reasons.append(f'start drift {delta_frames:.2f} frames')
+        if abs(end_delta_frames) > 1.0 + 1e-9:
+            reasons.append(f'end drift {end_delta_frames:.2f} frames')
+        if abs(duration_delta_frames) > 1.0 + 1e-9:
+            reasons.append(f'duration drift {duration_delta_frames:.2f} frames')
         if beyond:
             reasons.append(f'action tail exceeds scene end by {actual_end - scene_end:.3f}s')
         rows.append({
@@ -1459,7 +1470,9 @@ def _action_timing_rows(targets, measurements, scene):
             'actualDuration': measured['duration'],
             'durationSource': 'plan' if target['item'].get('duration') else 'scene library hint (not measured)',
             'deltaSeconds': round(delta_seconds, 6), 'deltaFrames': round(delta_frames, 3),
-            'status': 'PASS' if not reasons else 'PARTIAL', 'reasons': reasons,
+            'endDeltaSeconds': round(end_delta_seconds, 6), 'endDeltaFrames': round(end_delta_frames, 3),
+            'durationDeltaSeconds': round(duration_delta, 6), 'durationDeltaFrames': round(duration_delta_frames, 3),
+            'status': 'PASS' if not reasons else 'FAIL', 'reasons': reasons,
             'compiledStep': measured['step'],
         })
     return rows
@@ -1538,7 +1551,7 @@ def retime_scene(project, plan, scene, out_dir, scene_json, wait_map, slots, rou
             'composition': os.path.relpath(out_dir, GOC).replace('\\', '/'),
             'actionTargets': [{key: value for key, value in target.items() if key != 'item'}
                               for target in action_targets],
-            'actionTiming': action_timing}
+            'actionTiming': action_timing, 'boundary': result.get('boundary') or {}}
 
 
 def compile_plan(project, plan, validate=True, progress=None, log=None, cancelled=None, deadline=None, mark=None):
@@ -1628,13 +1641,13 @@ def compile_plan(project, plan, validate=True, progress=None, log=None, cancelle
                                 for row in unresolved[:6])
             errors.append(f'{scene["id"]}: invalid action timing — {details}')
         span = round(float(scene['end']) - float(scene['start']), 6)
-        measured = float((result.get('build') or {}).get('duration') or 0)
+        build = result.get('build') or {}
+        measured = float(build.get('duration') or 0)
         if abs(measured - span) > FRAME + 1e-6:
-            # Native speech settle may extend the raw GSAP timeline past the
-            # narration span.  Render trims to the declared span only after every
-            # action start/end is proven inside it; keep the raw value visible.
-            scene_warnings.append(f'{scene["id"]}: raw timeline {measured:.3f}s exceeds declared span '
-                                  f'{span:.3f}s; render will trim only proven-safe tails')
+            errors.append(f'{scene["id"]}: composition {measured:.3f}s differs from scene span {span:.3f}s')
+        boundary = build.get('boundary') or {}
+        if boundary.get('status') not in ('PASS', 'SAFE_TAIL'):
+            errors.append(f'{scene["id"]}: unsafe composition boundary — {boundary}')
         warnings.extend(scene_warnings)
         artifacts = composition_artifact_hashes(ident)
         composition_digest = hashlib.sha256(json.dumps(
@@ -1642,6 +1655,7 @@ def compile_plan(project, plan, validate=True, progress=None, log=None, cancelle
             sort_keys=True).encode('utf-8')).hexdigest()
         compiled.append({'id': scene['id'], 'compositionId': ident, 'start': scene['start'], 'end': scene['end'],
                          'duration': span, 'measuredDuration': (result.get('build') or {}).get('duration'),
+                         'boundary': (result.get('build') or {}).get('boundary') or {},
                          'sceneJsonSha256': artifacts['sceneJson'],
                          'compositionSha256': composition_digest,
                          'warnings': scene_warnings,
@@ -2230,6 +2244,10 @@ def render_project(ident, plan=None, job_id=None, progress=None, log=None, regis
         span = float(scene.get('end') or 0) - float(scene.get('start') or 0)
         if span <= 0:
             return None, f'{scene.get("id")}: invalid composition span — rendering refused'
+        if abs(float(scene.get('measuredDuration') or 0) - span) > FRAME + 1e-6:
+            return None, f'{scene.get("id")}: composition duration mismatch — rendering refused'
+        if (scene.get('boundary') or {}).get('status') not in ('PASS', 'SAFE_TAIL'):
+            return None, f'{scene.get("id")}: unsafe composition boundary — rendering refused'
     if not scenes:
         return None, 'no compiled scenes'
     narration = project['narration']

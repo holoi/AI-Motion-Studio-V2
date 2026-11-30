@@ -543,6 +543,7 @@ def build(scene_file, out_dir, snapshots=None, ui=None, force=True):
         'duration': timings.get('duration'),
         'timelineDuration': timings.get('duration'), 'durationSource': 'timings.json / composition data-duration',
         'rawTimelineDuration': float(raw_duration.group(1)) if raw_duration else None,
+        'boundary': timings.get('boundary') or None,
         'captionLayout': layout,
         'problems': [],
         'warnings': [l for l in log.splitlines() if l.startswith('  !')] + technical,

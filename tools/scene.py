@@ -3335,6 +3335,7 @@ def main():
             ".sort((a, b) => a.start - b.start);\n"
             f"    const captionTimeline = VGCharacter.captions(captionSource, $('caption'), {{ maxChars: {caption_chars}, "
             f"avoid: false, fade: {fade:g}, hold: {hold:g}, readable: {str(not pure_vo).lower()}, "
+            f"limit: {float(scene.get('minDuration') or 0):g}, "
             "cuts: (typeof CUTS === 'undefined' ? [] : CUTS.map((time) => time - T0)) });\n"
             "    tl.add(captionTimeline.paused(false), T0);   // voices are on the master track; rigs only act\n"
         )
@@ -3505,6 +3506,8 @@ def main():
 {depth_code}{view_code}{settle_code}{caption_code}{card_code}{drive_code}
 {framing_code}    window.__timelines = window.__timelines || {{}};
     window.__timelines[{js(scene_id)}] = tl;
+    window.__rigs = window.__rigs || {{}};
+    Object.assign(window.__rigs, {{ {cast_list} }});
     // Read by tools/scene.py to fill in the audio clips' data-start; harmless in a render.
     window.__sceneTimings = {{ duration: {js(min_duration)}, rawTimelineDuration: tl.duration(), outro: T1, turns: talk.turns.map((turn) => [T0 + turn.start, T0 + turn.end]), speech: talk.turns.flatMap((turn) => turn.steps.filter((step) => step.name === 'speakCues').map((step) => ({{ start: T0 + step.start, sound: step.sound, length: step.speech }}))),
       lines: [...talk.turns.flatMap((turn) => turn.steps.filter((step) => step.text).map((step) => ({{ start: T0 + step.start, end: T0 + step.start + (step.speech || step.duration), text: step.text }}))),
@@ -3524,7 +3527,24 @@ def main():
     open(target, 'w', encoding='utf-8').write(html.replace('__TOTAL__', '60'))
 
     timings = read_timings(out, target)
-    total = max(1.0, round(timings['duration'] + 0.6, 1))
+    declared_span = float(scene.get('minDuration') or 0)
+    if declared_span > 0:
+        # M5.8.2: the declared narration span IS the composition duration.  The old
+        # +0.6 safety pad made 12.55s narration render as 13.20s.  Semantic events
+        # are checked separately; only proven speech-settle tails may remain raw.
+        total = round(declared_span, 6)
+        speech_tail = [row for row in timings.get('actionSteps', []) if row.get('name') == 'speakCues' and float(row.get('end') or 0) > declared_span + 1 / 30]
+        unsafe = [row for row in timings.get('actionSteps', []) if row.get('name') != 'speakCues' and float(row.get('end') or 0) > declared_span + 1 / 30]
+        if unsafe:
+            fail('unsafe composition overflow: ' + ', '.join(f"{row.get('name')} ends {float(row.get('end') or 0):.3f}s" for row in unsafe[:5]))
+        timings['boundary'] = {
+            'declaredSpan': declared_span,
+            'rawTimelineDuration': timings.get('rawTimelineDuration'),
+            'speechSettleTailSeconds': round(max([float(row.get('end') or 0) - declared_span for row in speech_tail] or [0]), 6),
+            'status': 'SAFE_TAIL' if speech_tail else 'PASS',
+        }
+    else:
+        total = max(1.0, round(timings['duration'] + 0.6, 1))
     final = html.replace('__TOTAL__', f'{total:g}')
     if len(timings['speech']) != len(voices): fail(f'expected {len(voices)} lip-synced lines but the composition has {len(timings["speech"])}')
     for voice, line in zip(voices, timings['speech']):
@@ -3538,7 +3558,8 @@ def main():
     # Thời gian của cảnh cho tools/film.py (phụ đề .srt của cả phim): tổng độ dài và từng câu thoại.
     json.dump({'duration': total, 'lines': timings.get('lines', []),
                'voiceover': timings.get('voiceover', []), 'captionLines': timings.get('captionLines', []),
-               'actionSteps': timings.get('actionSteps', [])},
+               'actionSteps': timings.get('actionSteps', []),
+               'boundary': timings.get('boundary')},
               open(os.path.join(out, 'timings.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if stage_set is not None:
         json.dump(light_moments(timings, stage_set, power_ops, sky_ops, lamp_ops, gear_ops, names), open(os.path.join(out, 'moments.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

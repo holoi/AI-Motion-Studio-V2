@@ -337,22 +337,23 @@ async function loadRecord(source) {
 }
 
 function setMode(next, keepRecord = false) {
-  mode = next;
-  if (!keepRecord) record = next === 'animal' ? animalBlank($('species').value || 'dog') : next === 'anthro' ? anthroBlank($('anthroProfile').value || 'capybara') : blank();
+  const kind = next === 'anthropomorphic' ? 'anthro' : next;
+  mode = kind;
+  if (!keepRecord) record = kind === 'animal' ? animalBlank($('species').value || 'dog') : kind === 'anthro' ? anthroBlank($('anthroProfile').value || 'capybara') : blank();
   $('charType').value = next;
-  $('humanPanels').hidden = next !== 'human';
-  $('animalPanels').hidden = next !== 'animal';
-  $('anthroPanels').hidden = next !== 'anthro';
-  $('viewTabs').querySelector('[data-view="face"]').disabled = next === 'animal';
-  $('typeNote').textContent = next === 'animal'
+  $('humanPanels').hidden = kind !== 'human';
+  $('animalPanels').hidden = kind !== 'animal';
+  $('anthroPanels').hidden = kind !== 'anthro';
+  $('viewTabs').querySelector('[data-view="face"]').disabled = kind === 'animal';
+  $('typeNote').textContent = kind === 'animal'
     ? '12 mẫu native · 3 nhóm hành động · config snapshot lưu vào thư viện hiện có.'
-    : next === 'anthro'
+    : kind === 'anthro'
     ? 'Chỉ profile có factory thật mới hiển thị. Kế thừa humanoid action/mouth/expression; không đổi skeleton.'
     : 'Human Builder giữ nguyên các tính năng M5.2.';
-  if (next === 'animal') {
+  if (kind === 'animal') {
     syncAnimalInputs();
     $('actionNote').textContent = 'Action preview lấy từ RigThu.DONG_TAC[nhóm] + STANCE; không dùng action người cho thú.';
-  } else if (next === 'anthro') {
+  } else if (kind === 'anthro') {
     $('anthroProfile').disabled = false;
     syncAnthroInputs();
     $('actionNote').textContent = 'Chỉ 6 action đã runtime-probe cho profile này; action khác bị từ chối, không fallback.';

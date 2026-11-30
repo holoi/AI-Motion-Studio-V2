@@ -1,0 +1,144 @@
+{
+  "sourcePlan": "v2/data/director/projects/m5_pm581_stabilize/plan.json",
+  "projectId": "m582_anthro_dialogue",
+  "removedExplicitSpeechActions": [
+    {
+      "id": "m581_speak",
+      "at": 9.05,
+      "character": "nhan_vat_a",
+      "action": "speak",
+      "duration": 2.75
+    }
+  ],
+  "plan": {
+    "schemaVersion": "m4-director/1",
+    "projectId": "m582_anthro_dialogue",
+    "name": "QA-AUTHORED · M5.8.2 corrected dialogue-only plan",
+    "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600",
+    "contextRevision": "1:29ac7891aab35ae0",
+    "narrationRef": {
+      "audioSha256": "9e900da7680a91b87130375ef215488a4800c73e695a4a22f5a21469d7bad4d9",
+      "duration": 12.55
+    },
+    "totalDuration": 12.55,
+    "dialogueRevision": 3,
+    "audioRevision": "4d7d2b5be4888a0b95684e152b69d6c552fb538c2836767a8c68533cb7b2467b",
+    "orientation": "landscape",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "fps": 30,
+    "captions": true,
+    "casting": [
+      {
+        "instance": "nhan_vat_a",
+        "characterId": "u_anthro_m581_a",
+        "snapshotRef": "live",
+        "characterType": "anthropomorphic",
+        "rigFamily": "humanoid_compatible",
+        "geometryProfile": "capybara"
+      },
+      {
+        "instance": "nhan_vat_b",
+        "characterId": "u_anthro_m581_b",
+        "snapshotRef": "live",
+        "characterType": "anthropomorphic",
+        "rigFamily": "humanoid_compatible",
+        "geometryProfile": "capybara"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "s1",
+        "start": 0,
+        "end": 12.55,
+        "background": "living-room",
+        "characters": [
+          {
+            "instance": "nhan_vat_a",
+            "assetId": "u_anthro_m581_a",
+            "snapshotRef": "live",
+            "x": 620,
+            "height": 720
+          },
+          {
+            "instance": "nhan_vat_b",
+            "assetId": "u_anthro_m581_b",
+            "snapshotRef": "live",
+            "x": 1240,
+            "height": 720
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "line_1",
+            "character": "narrator",
+            "talking": false
+          },
+          {
+            "segmentId": "line_2",
+            "character": "nhan_vat_a",
+            "talking": true
+          },
+          {
+            "segmentId": "line_3",
+            "character": "nhan_vat_b",
+            "talking": true
+          },
+          {
+            "segmentId": "line_4",
+            "character": "nhan_vat_a",
+            "talking": true
+          },
+          {
+            "segmentId": "line_5",
+            "character": "narrator",
+            "talking": false
+          },
+          {
+            "segmentId": "line_6",
+            "character": "nhan_vat_b",
+            "talking": true
+          }
+        ],
+        "actions": [
+          {
+            "id": "m581_wave",
+            "at": 0.0,
+            "character": "nhan_vat_b",
+            "action": "wave",
+            "duration": 2.25
+          },
+          {
+            "id": "m581_march",
+            "at": 6.7,
+            "character": "nhan_vat_b",
+            "action": "march",
+            "duration": 2.68
+          }
+        ],
+        "expressions": [
+          {
+            "at": 2.6,
+            "character": "nhan_vat_b",
+            "expression": "happy"
+          }
+        ],
+        "cameraTracks": [
+          {
+            "at": 0,
+            "shot": "wide"
+          }
+        ],
+        "transitions": [
+          {
+            "at": 0,
+            "type": "cut"
+          }
+        ]
+      }
+    ],
+    "qaLabel": "QA-AUTHORED"
+  }
+}

@@ -1,0 +1,125 @@
+{
+ "milestone": "M5.8.2",
+ "baseline": "ff96495",
+ "runId": "m5-8-2-run",
+ "startedAt": "2026-11-30 08:48:12",
+ "deadlineAt": "2026-11-30 09:08:12",
+ "evidenceCompletedAt": "2026-11-30 09:06:28",
+ "statuses": {
+  "COMPOSITION_DURATION_STATUS": "PASS",
+  "ACTION_START_TIMING_STATUS": "PASS",
+  "ACTION_END_TIMING_STATUS": "PASS",
+  "ACTION_DURATION_CONTRACT_STATUS": "PASS",
+  "SPEAKER_MOUTH_BINDING_STATUS": "PARTIAL_STRUCTURAL — dialogue talking=true binding and explicit-speak rejection proven in plan/compile; compiled mouth-channel sampling not completed before deadline",
+  "LISTENER_ANIMATION_STATUS": "PARTIAL — listener actions present with no speech channel; compiled listener sampling not completed",
+  "CUSTOM_CHARACTER_INDEPENDENCE_STATUS": "PASS",
+  "BUILDER_UI_STATUS": "PASS — anthropomorphic panel visible after patch (panelsHidden=false, capybara profile, SVG preview)",
+  "CHARACTER_PERSISTENCE_STATUS": "UNVERIFIED — save/reload/Library flow not completed before deadline",
+  "DIRECTOR_UI_STATUS": "UNVERIFIED_TIMEOUT — M5.8.1 browser probe timed out; M5.8.2 used bounded direct API validate/compile/render",
+  "AUDIO_SYNC_STATUS": "PASS",
+  "SUBTITLE_SYNC_STATUS": "PASS_STRUCTURAL — captions clamped to 12.55s boundary; visual subtitle review pending",
+  "RENDER_GUARD_STATUS": "PASS",
+  "RENDER_STATUS": "PASS",
+  "MP4_DECODE_STATUS": "PASS",
+  "TARGETED_REGRESSION_STATUS": "PARTIAL — affected compile/action duration/builder checks passed; negative drift and invalid-speak fixtures not all executed",
+  "TIMEOUT_POLICY_STATUS": "PASS — bounded commands, one render, no retry after render, no background QA wait",
+  "TECHNICAL_STATUS": "PARTIAL_BLOCKED — one working MP4 delivered; required browser/Director/speaker sampling gaps remain, so no TECHNICAL_PASS",
+  "VISUAL_REVIEW_STATUS": "PENDING_USER",
+  "USER_ACCEPTANCE_STATUS": "PENDING"
+ },
+ "compile": {
+  "projectId": "m582_anthro_dialogue",
+  "fingerprint": "9b3b8d71af711506bb35eb2afb2add6e973ffbd362031139f9cb29573de57625",
+  "syncStatus": "PASS",
+  "sceneDuration": 12.55,
+  "measuredDuration": 12.55,
+  "boundary": {
+   "declaredSpan": 12.55,
+   "rawTimelineDuration": 13,
+   "speechSettleTailSeconds": 0.351,
+   "status": "SAFE_TAIL"
+  },
+  "actions": [
+   {
+    "id": "m581_wave",
+    "character": "nhan_vat_b",
+    "action": "wave",
+    "plannedStart": 0.0,
+    "actualStart": 0.0,
+    "plannedEnd": 2.25,
+    "actualEnd": 2.25,
+    "plannedDuration": 2.25,
+    "actualDuration": 2.25,
+    "durationSource": "plan",
+    "deltaSeconds": 0.0,
+    "deltaFrames": 0.0,
+    "endDeltaSeconds": 0.0,
+    "endDeltaFrames": 0.0,
+    "durationDeltaSeconds": 0.0,
+    "durationDeltaFrames": 0.0,
+    "status": "PASS",
+    "reasons": [],
+    "compiledStep": "wave"
+   },
+   {
+    "id": "m581_march",
+    "character": "nhan_vat_b",
+    "action": "march",
+    "plannedStart": 6.7,
+    "actualStart": 6.7,
+    "plannedEnd": 9.38,
+    "actualEnd": 9.38,
+    "plannedDuration": 2.68,
+    "actualDuration": 2.68,
+    "durationSource": "plan",
+    "deltaSeconds": 0.0,
+    "deltaFrames": 0.0,
+    "endDeltaSeconds": 0.0,
+    "endDeltaFrames": 0.0,
+    "durationDeltaSeconds": 0.0,
+    "durationDeltaFrames": 0.0,
+    "status": "PASS",
+    "reasons": [],
+    "compiledStep": "march"
+   }
+  ]
+ },
+ "render": {
+  "output": "v2/output/m5-8-2-anthropomorphic-dialogue.mp4",
+  "sha256": "bba041e80fd394da5c485dd128a77d97976a095f5cd120400180824c2d78906e",
+  "bytes": 1126198,
+  "video": {
+   "width": 1920,
+   "height": 1080,
+   "fps": "30/1",
+   "frames": "376",
+   "codec": "h264",
+   "duration": "12.533333"
+  },
+  "audio": {
+   "codec": "aac",
+   "duration": "12.550000",
+   "sampleRate": "44100",
+   "channels": 1
+  },
+  "decodePass": true,
+  "contactSheet": "docs/qa/m5-8-2-run/m5-8-2-contact-sheet.png"
+ },
+ "customCharacterConfigHashes": {
+  "u_anthro_m581_a": {
+   "fileSha256": "d6c15463afd066d934e40575cd4f3e93c71f379194fec08bee443ee581c5e2f7",
+   "configSha256": "17f9eb07119c0638bfdfd9703e1321511647a9727356e5c06d73357603f4f48f"
+  },
+  "u_anthro_m581_b": {
+   "fileSha256": "21e3a3c1cc4d93754fc7930581378eed519de0c13bfdac3977246c1e2ccec810",
+   "configSha256": "ece31d24da99cd53ae5a50d69b6c91f48b717bec04f5e56e7786c63e311cd0a5"
+  }
+ },
+ "remainingBlockers": [
+  "Compiled-composition speaker/listener mouth sampling not executed",
+  "Builder save/reload/Library persistence flow not executed",
+  "Director Studio browser UI not re-probed after root-cause fixes",
+  "Negative regression fixtures for end drift/invalid action not all executed",
+  "Visual review and user acceptance remain pending"
+ ]
+}
