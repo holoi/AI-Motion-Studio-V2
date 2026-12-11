@@ -1,0 +1,109 @@
+{
+  "task_id": "450606945d3d",
+  "import": {
+    "sourceId": "450606945d3d",
+    "importedAt": "2026-12-10T12:50:05+00:00",
+    "maxSegments": null,
+    "truncated": false,
+    "trimEnd": 11.311,
+    "originalDuration": 11.310635,
+    "finalAudio": "../AMS_QA_STAGE1B/20261209-201437/v2/data/director/projects/stage1b_qa_20261209/audio/final.mp3",
+    "subtitleFile": "../AMS_QA_STAGE1B/20261209-201437/v2/data/director/projects/stage1b_qa_20261209/subtitles.srt"
+  },
+  "narration_duration": 11.310635,
+  "audio": {
+    "duration": 11.310635,
+    "codec": "mp3",
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitRate": 320000,
+    "format": "mp3",
+    "size": 454573,
+    "sha256": "a531b1619efd592311d28a032911eb334c4f0a69e104ded1d06abc0bd6afe82e",
+    "integrity": "PASS (ffprobe + full decode)",
+    "originalDuration": 11.310635,
+    "trimmedFrom": null
+  },
+  "segments": [
+    {
+      "id": "seg_0",
+      "index": 0,
+      "text": "Chào bạn, đây là buổi kiểm thử.",
+      "start": 0.0,
+      "end": 2.307,
+      "duration": 2.307,
+      "pauseAfter": 0.7,
+      "audioName": "chunk_0.wav",
+      "audioRef": "D:\\AMS_QA_STAGE1B\\20261209-201437\\v2\\data\\director\\projects\\stage1b_qa_20261209\\audio\\stage1b_qa_20261209_chunk_0.wav",
+      "estimatedStart": null,
+      "estimatedEnd": null
+    },
+    {
+      "id": "seg_1",
+      "index": 1,
+      "text": "Âm thanh và hình ảnh đã sẵn sàng.",
+      "start": 3.007,
+      "end": 5.183,
+      "duration": 2.176,
+      "pauseAfter": 0.7,
+      "audioName": "chunk_1.wav",
+      "audioRef": "D:\\AMS_QA_STAGE1B\\20261209-201437\\v2\\data\\director\\projects\\stage1b_qa_20261209\\audio\\stage1b_qa_20261209_chunk_1.wav",
+      "estimatedStart": null,
+      "estimatedEnd": null
+    },
+    {
+      "id": "seg_2",
+      "index": 2,
+      "text": "Chúng ta bắt đầu ngay nhé.",
+      "start": 5.883,
+      "end": 7.537,
+      "duration": 1.654,
+      "pauseAfter": 0.7,
+      "audioName": "chunk_2.wav",
+      "audioRef": "D:\\AMS_QA_STAGE1B\\20261209-201437\\v2\\data\\director\\projects\\stage1b_qa_20261209\\audio\\stage1b_qa_20261209_chunk_2.wav",
+      "estimatedStart": null,
+      "estimatedEnd": null
+    },
+    {
+      "id": "seg_3",
+      "index": 3,
+      "text": "Sau đó cùng xem lại kết quả cuối.",
+      "start": 8.237,
+      "end": 10.611,
+      "duration": 2.374,
+      "pauseAfter": 0.7,
+      "audioName": "chunk_3.wav",
+      "audioRef": "D:\\AMS_QA_STAGE1B\\20261209-201437\\v2\\data\\director\\projects\\stage1b_qa_20261209\\audio\\stage1b_qa_20261209_chunk_3.wav",
+      "estimatedStart": null,
+      "estimatedEnd": null
+    }
+  ],
+  "subtitleCues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 2.307,
+      "text": "Chào bạn, đây là buổi kiểm thử."
+    },
+    {
+      "index": 2,
+      "start": 3.006,
+      "end": 5.183,
+      "text": "Âm thanh và hình ảnh đã sẵn sàng."
+    },
+    {
+      "index": 3,
+      "start": 5.883,
+      "end": 7.537,
+      "text": "Chúng ta bắt đầu ngay nhé."
+    },
+    {
+      "index": 4,
+      "start": 8.237,
+      "end": 10.611,
+      "text": "Sau đó cùng xem lại kết quả cuối."
+    }
+  ],
+  "tailPadding": 0.699635,
+  "gapCount": 4
+}

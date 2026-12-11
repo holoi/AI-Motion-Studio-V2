@@ -1,0 +1,40 @@
+{
+  "rc": 0,
+  "stdout": "{\"status\": \"stopped\", \"pid\": 4560, \"taskkill\": 0, \"mode\": \"qa\"}\n",
+  "stderr": "",
+  "command": [
+    "D:\\AI-Motion-Studio-V2\\modules\\voice\\.venv\\Scripts\\python.exe",
+    "D:\\AI-Motion-Studio-V2\\tools\\m5_voice_service.py",
+    "stop"
+  ],
+  "json": {
+    "status": "stopped",
+    "pid": 4560,
+    "taskkill": 0,
+    "mode": "qa"
+  },
+  "post_stop": {
+    "pid_alive": false,
+    "port_open": false,
+    "port_8130_open": false,
+    "status_after": {
+      "rc": 0,
+      "stdout": "{\"mode\": \"qa\", \"state\": null, \"owned\": false, \"port\": 18131, \"healthHttp\": null, \"health\": {\"error\": \"<urlopen error timed out>\"}, \"blocked\": true, \"code\": \"QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION\", \"stateFile\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\\\\voice-service.json\", \"logFile\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\\\\voice.log\", \"runRoot\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\"}\n",
+      "json": {
+        "mode": "qa",
+        "state": null,
+        "owned": false,
+        "port": 18131,
+        "healthHttp": null,
+        "health": {
+          "error": "<urlopen error timed out>"
+        },
+        "blocked": true,
+        "code": "QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION",
+        "stateFile": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice-service.json",
+        "logFile": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice.log",
+        "runRoot": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run"
+      }
+    }
+  }
+}

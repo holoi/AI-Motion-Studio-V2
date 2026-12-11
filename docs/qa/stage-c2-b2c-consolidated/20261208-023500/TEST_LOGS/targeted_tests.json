@@ -1,0 +1,26 @@
+[
+  {
+    "name": "config_import_no_side_effect_qa",
+    "returncode": 0,
+    "stdout": "\nTraceback (most recent call last):\n  File \"<string>\", line 21, in <module>\nNameError: name 'json' is not defined. Did you forget to import 'json'?\n\nRC=1\n",
+    "stderr": ""
+  },
+  {
+    "name": "ensure_runtime_paths_qa_creates_inside_qa",
+    "returncode": 0,
+    "stdout": "CHECKS={\"custom_dict\": true, \"output\": true, \"cache\": true, \"hf\": true, \"logs\": true, \"trash\": true, \"settings_parent\": true}\n",
+    "stderr": ""
+  },
+  {
+    "name": "registry_qa_routing_no_prod_touch",
+    "returncode": 0,
+    "stdout": "RESULT={\"registry\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\tmp6tk35_5e\\\\run1\\\\modules\\\\voice\\\\registry\\\\voices.json\", \"in_qa\": true, \"qa_exists\": true, \"prod_unchanged\": true, \"prod_before\": \"1f9c12e7fb9e85e88efafbe4d2f789a649fd93a09bc5f2ffd86bac66e3cc4254\", \"prod_after\": \"1f9c12e7fb9e85e88efafbe4d2f789a649fd93a09bc5f2ffd86bac66e3cc4254\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "config_invalid_qa_fails_closed",
+    "returncode": 0,
+    "stdout": "RESULT={\"raised\": true, \"type\": \"VoiceBackendPathError\", \"msg\": \"AMS_PATH_MODE=qa requires AMS_QA_ROOT and AMS_QA_RUN_ID\"}\n",
+    "stderr": ""
+  }
+]

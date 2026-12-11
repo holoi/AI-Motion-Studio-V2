@@ -1,0 +1,47 @@
+{
+  "run": "20261208-010500",
+  "delete_move_regression": [
+    {
+      "name": "permanent_delete_junction_sibling_requested_as_A",
+      "result": "PASS",
+      "assertion": "safe_task_path rejected A; rmtree spy shows B never received delete when A requested."
+    },
+    {
+      "name": "restore_junction_sibling_requested_as_A",
+      "result": "PASS",
+      "assertion": "move_task rejected A; shutil.move spy shows B never moved; B sentinel intact; dst/A absent."
+    },
+    {
+      "name": "cleanup_selected_junction_A",
+      "result": "PASS",
+      "assertion": "A rejected by safe_task_path; B not deleted."
+    },
+    {
+      "name": "cleanup_all_with_junction_A_and_real_B",
+      "result": "PASS",
+      "assertion": "A skipped as invalid; B targeted once; no duplicate target from junction resolution."
+    }
+  ],
+  "targeted_regressions": [
+    {
+      "name": "tools.tests.test_c2b2b_reparse_guard",
+      "result": "PASS",
+      "details": "7 tests, 0 failures, 0 errors, 1 skipped (symlink privilege)"
+    },
+    {
+      "name": "tools.tests.test_c2b2a2_trash_validation_order",
+      "result": "PASS",
+      "details": "2 tests"
+    },
+    {
+      "name": "tools.tests.test_c2b2b_qa_root_routing",
+      "result": "PASS",
+      "details": "4 tests"
+    },
+    {
+      "name": "tools.tests.test_c2b2b_qa_root_routing_ops",
+      "result": "PASS",
+      "details": "1 test"
+    }
+  ]
+}

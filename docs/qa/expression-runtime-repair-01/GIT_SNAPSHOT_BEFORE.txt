@@ -1,0 +1,292 @@
+BRANCH
+master
+HEAD
+a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d
+STAGED
+TRACKED
+warning: in the working copy of 'characters/v2-records.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'modules/voice/backend/config.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'modules/voice/backend/main.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'runtime/index.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/serve.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v2/builder.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v2/library.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v2/scene.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v2/shared.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v2/shell.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v2/storage.html', LF will be replaced by CRLF the next time Git touches it
+ characters/v2-records.js        |  61 ++++++++++
+ dist/character.iife.js          |   7 +-
+ dist/character.slim.js          |   7 +-
+ docs/M5_CHATGPT_WEB_HANDOFF.md  |  71 ++++++++++++
+ modules/voice/backend/config.py |   4 +
+ modules/voice/backend/main.py   |  16 ++-
+ runtime/index.js                |   2 +-
+ runtime/rig-svg.js              | 116 +++++++++++++++++--
+ tools/serve.py                  |  27 +++++
+ v2/builder.html                 |  23 ++--
+ v2/library.html                 |   5 +-
+ v2/scene.html                   | 245 ++++++++++++++++++++++++++++++++++++----
+ v2/shared.js                    |  34 +++++-
+ v2/shell.css                    |  10 +-
+ v2/storage.html                 | 114 +++++++++++++++++--
+ 15 files changed, 680 insertions(+), 62 deletions(-)
+UNTRACKED_COUNT
+1826
+UNTRACKED_TOP
+FINAL_HOTFIX_AR_01_SUMMARY.md
+FINAL_SUMMARY.md
+configs/u_animal_m54_qa1.json
+configs/u_human_m54_qa1.json
+docs/M5_10_CURRENT_STATE.md
+docs/M5_10_MOTION_QUALITY_REPORT.md
+docs/M5_11_CURRENT_STATE.md
+docs/M5_11_MOTION_QUALITY_REPORT.md
+docs/M5_12_CURRENT_STATE.md
+docs/M5_12_MOTION_PROBE_VALIDATION.md
+docs/M5_13_CONTACT_SIGNAL_VALIDATION.md
+docs/M5_13_CURRENT_STATE.md
+docs/M5_14_CONTACT_SIGNAL_VALIDATION.md
+docs/M5_14_CURRENT_STATE.md
+docs/M5_9_CURRENT_STATE.md
+docs/M5_9_MOTION_QUALITY_REPORT.md
+docs/PROJECT_STATUS.md
+docs/maintenance/maintenance-01/PROJECT_STORAGE_AUDIT.md
+docs/maintenance/maintenance-01/character-library-audit.json
+docs/maintenance/maintenance-01/cleanup-candidates.csv
+docs/maintenance/maintenance-01/cleanup-plan.json
+docs/maintenance/maintenance-01/cleanup-verification.json
+docs/maintenance/maintenance-01/duplicate-groups.json
+docs/maintenance/maintenance-01/git-storage-audit.json
+docs/maintenance/maintenance-01/qa-project-inventory.json
+docs/maintenance/maintenance-01/storage-inventory.json
+docs/maintenance/maintenance-02/CLEANUP_EXECUTION_REPORT.md
+docs/maintenance/maintenance-02/STORAGE_RETENTION_PROPOSAL.md
+docs/maintenance/maintenance-02/archive-manifest.json
+docs/maintenance/maintenance-02/cleanup-execution.json
+docs/maintenance/maintenance-02/deleted-scratch-manifest.json
+docs/maintenance/maintenance-02/execution-plan.json
+docs/maintenance/maintenance-02/post-cleanup-smoke.json
+docs/maintenance/maintenance-02/storage-before-after.json
+docs/maintenance/maintenance-04-1-1/MAINTENANCE_04_1_1_REPORT.md
+docs/maintenance/maintenance-04-1-1/baseline.html
+docs/maintenance/maintenance-04-1-1/browser-qa.json
+docs/maintenance/maintenance-04-1-1/diagnostic-desktop.json
+docs/maintenance/maintenance-04-1-1/diagnostic-mobile.json
+docs/maintenance/maintenance-04-1-1/diagnostic-tablet.json
+SCENES
+?? v2/scenes/m4_m582_anthro_dialogue_s1.json
+?? v2/scenes/m4_m582_anthro_dialogue_s1/
+?? v2/scenes/m4_m5_2_timing_probe_s1.json
+?? v2/scenes/m4_m5_2_timing_probe_s1/
+?? v2/scenes/m4_m5_2_timing_probe_s2.json
+?? v2/scenes/m4_m5_2_timing_probe_s2/
+?? v2/scenes/m4_m5_2_timing_probe_s3.json
+?? v2/scenes/m4_m5_2_timing_probe_s3/
+?? v2/scenes/m4_m5_2_timing_probe_s4.json
+?? v2/scenes/m4_m5_2_timing_probe_s4/
+?? v2/scenes/m4_m5_2_timing_probe_s5.json
+?? v2/scenes/m4_m5_2_timing_probe_s5/
+?? v2/scenes/m4_m5_2_timing_probe_s6.json
+?? v2/scenes/m4_m5_2_timing_probe_s6/
+?? v2/scenes/m4_m5_2_timing_probe_s7.json
+?? v2/scenes/m4_m5_2_timing_probe_s7/
+?? v2/scenes/m4_m5_2_timing_probe_s8.json
+?? v2/scenes/m4_m5_2_timing_probe_s8/
+?? v2/scenes/m4_m5_p035ab801dd8_s1.json
+?? v2/scenes/m4_m5_p035ab801dd8_s1/
+?? v2/scenes/m4_m5_p035ab801dd8_s2.json
+?? v2/scenes/m4_m5_p035ab801dd8_s2/
+?? v2/scenes/m4_m5_p035ab801dd8_s3.json
+?? v2/scenes/m4_m5_p035ab801dd8_s3/
+?? v2/scenes/m4_m5_p035ab801dd8_s4.json
+?? v2/scenes/m4_m5_p035ab801dd8_s4/
+?? v2/scenes/m4_m5_p092d737a4c0_s1.json
+?? v2/scenes/m4_m5_p092d737a4c0_s1/
+?? v2/scenes/m4_m5_p092d737a4c0_s2.json
+?? v2/scenes/m4_m5_p092d737a4c0_s2/
+?? v2/scenes/m4_m5_p092d737a4c0_s3.json
+?? v2/scenes/m4_m5_p092d737a4c0_s3/
+?? v2/scenes/m4_m5_p092d737a4c0_s4.json
+?? v2/scenes/m4_m5_p092d737a4c0_s4/
+?? v2/scenes/m4_m5_p1e2a22e7e8c_s1.json
+?? v2/scenes/m4_m5_p1e2a22e7e8c_s1/
+?? v2/scenes/m4_m5_p1e2a22e7e8c_s2.json
+?? v2/scenes/m4_m5_p1e2a22e7e8c_s2/
+?? v2/scenes/m4_m5_p1e2a22e7e8c_s3.json
+?? v2/scenes/m4_m5_p1e2a22e7e8c_s3/
+?? v2/scenes/m4_m5_p1e2a22e7e8c_s4.json
+?? v2/scenes/m4_m5_p1e2a22e7e8c_s4/
+?? v2/scenes/m4_m5_p3aa17432af5_s1.json
+?? v2/scenes/m4_m5_p3aa17432af5_s1/
+?? v2/scenes/m4_m5_p3aa17432af5_s2.json
+?? v2/scenes/m4_m5_p3aa17432af5_s2/
+?? v2/scenes/m4_m5_p3aa17432af5_s3.json
+?? v2/scenes/m4_m5_p3aa17432af5_s3/
+?? v2/scenes/m4_m5_p3aa17432af5_s4.json
+?? v2/scenes/m4_m5_p3aa17432af5_s4/
+?? v2/scenes/m4_m5_p3f944574fee_s1.json
+?? v2/scenes/m4_m5_p3f944574fee_s1/
+?? v2/scenes/m4_m5_p3f944574fee_s2.json
+?? v2/scenes/m4_m5_p3f944574fee_s2/
+?? v2/scenes/m4_m5_p3f944574fee_s3.json
+?? v2/scenes/m4_m5_p3f944574fee_s3/
+?? v2/scenes/m4_m5_p3f944574fee_s4.json
+?? v2/scenes/m4_m5_p3f944574fee_s4/
+?? v2/scenes/m4_m5_p420580935c5_s1.json
+?? v2/scenes/m4_m5_p420580935c5_s1/
+?? v2/scenes/m4_m5_p420580935c5_s2.json
+?? v2/scenes/m4_m5_p420580935c5_s2/
+?? v2/scenes/m4_m5_p420580935c5_s3.json
+?? v2/scenes/m4_m5_p420580935c5_s3/
+?? v2/scenes/m4_m5_p420580935c5_s4.json
+?? v2/scenes/m4_m5_p420580935c5_s4/
+?? v2/scenes/m4_m5_p470ff23d9be_s1.json
+?? v2/scenes/m4_m5_p470ff23d9be_s1/
+?? v2/scenes/m4_m5_p470ff23d9be_s2.json
+?? v2/scenes/m4_m5_p470ff23d9be_s2/
+?? v2/scenes/m4_m5_p470ff23d9be_s3.json
+?? v2/scenes/m4_m5_p470ff23d9be_s3/
+?? v2/scenes/m4_m5_p470ff23d9be_s4.json
+?? v2/scenes/m4_m5_p470ff23d9be_s4/
+?? v2/scenes/m4_m5_p638b7ff7e72_s1.json
+?? v2/scenes/m4_m5_p638b7ff7e72_s1/
+?? v2/scenes/m4_m5_p638b7ff7e72_s2.json
+?? v2/scenes/m4_m5_p638b7ff7e72_s2/
+?? v2/scenes/m4_m5_p638b7ff7e72_s3.json
+?? v2/scenes/m4_m5_p638b7ff7e72_s3/
+?? v2/scenes/m4_m5_p638b7ff7e72_s4.json
+?? v2/scenes/m4_m5_p638b7ff7e72_s4/
+?? v2/scenes/m4_m5_p6fd18ed3191_m56_dialogue_qa.json
+?? v2/scenes/m4_m5_p6fd18ed3191_m56_dialogue_qa/
+?? v2/scenes/m4_m5_p756aaf753ea_s1.json
+?? v2/scenes/m4_m5_p756aaf753ea_s1/
+?? v2/scenes/m4_m5_p756aaf753ea_s2.json
+?? v2/scenes/m4_m5_p756aaf753ea_s2/
+?? v2/scenes/m4_m5_p756aaf753ea_s3.json
+?? v2/scenes/m4_m5_p756aaf753ea_s3/
+?? v2/scenes/m4_m5_p756aaf753ea_s4.json
+?? v2/scenes/m4_m5_p756aaf753ea_s4/
+?? v2/scenes/m4_m5_p868438c91da_s1.json
+?? v2/scenes/m4_m5_p868438c91da_s1/
+?? v2/scenes/m4_m5_p868438c91da_s2.json
+?? v2/scenes/m4_m5_p868438c91da_s2/
+?? v2/scenes/m4_m5_p868438c91da_s3.json
+?? v2/scenes/m4_m5_p868438c91da_s3/
+?? v2/scenes/m4_m5_p868438c91da_s4.json
+?? v2/scenes/m4_m5_p868438c91da_s4/
+?? v2/scenes/m4_m5_p877be90ae19_vo_s1.json
+?? v2/scenes/m4_m5_p877be90ae19_vo_s1/
+?? v2/scenes/m4_m5_p877be90ae19_vo_s2.json
+?? v2/scenes/m4_m5_p877be90ae19_vo_s2/
+?? v2/scenes/m4_m5_p877be90ae19_vo_s3.json
+?? v2/scenes/m4_m5_p877be90ae19_vo_s3/
+?? v2/scenes/m4_m5_p877be90ae19_vo_s4.json
+?? v2/scenes/m4_m5_p877be90ae19_vo_s4/
+?? v2/scenes/m4_m5_p877be90ae19_vo_s5.json
+?? v2/scenes/m4_m5_p877be90ae19_vo_s5/
+?? v2/scenes/m4_m5_p877be90ae19_vo_s6.json
+?? v2/scenes/m4_m5_p877be90ae19_vo_s6/
+?? v2/scenes/m4_m5_p877be90ae19_vo_s7.json
+?? v2/scenes/m4_m5_p877be90ae19_vo_s7/
+?? v2/scenes/m4_m5_p877be90ae19_vo_s8.json
+?? v2/scenes/m4_m5_p877be90ae19_vo_s8/
+?? v2/scenes/m4_m5_p8d00a28f901_s1.json
+?? v2/scenes/m4_m5_p8d00a28f901_s1/
+?? v2/scenes/m4_m5_p8d00a28f901_s2.json
+?? v2/scenes/m4_m5_p8d00a28f901_s2/
+?? v2/scenes/m4_m5_p8d00a28f901_s3.json
+?? v2/scenes/m4_m5_p8d00a28f901_s3/
+?? v2/scenes/m4_m5_p8d00a28f901_s4.json
+?? v2/scenes/m4_m5_p8d00a28f901_s4/
+?? v2/scenes/m4_m5_p96a990dc9ba_s1.json
+?? v2/scenes/m4_m5_p96a990dc9ba_s1/
+?? v2/scenes/m4_m5_p96a990dc9ba_s2.json
+?? v2/scenes/m4_m5_p96a990dc9ba_s2/
+?? v2/scenes/m4_m5_p96a990dc9ba_s3.json
+?? v2/scenes/m4_m5_p96a990dc9ba_s3/
+?? v2/scenes/m4_m5_p96a990dc9ba_s4.json
+?? v2/scenes/m4_m5_p96a990dc9ba_s4/
+?? v2/scenes/m4_m5_pac22cd3a579_s1.json
+?? v2/scenes/m4_m5_pac22cd3a579_s1/
+?? v2/scenes/m4_m5_pac22cd3a579_s2.json
+?? v2/scenes/m4_m5_pac22cd3a579_s2/
+?? v2/scenes/m4_m5_pac22cd3a579_s3.json
+?? v2/scenes/m4_m5_pac22cd3a579_s3/
+?? v2/scenes/m4_m5_pac22cd3a579_s4.json
+?? v2/scenes/m4_m5_pac22cd3a579_s4/
+?? v2/scenes/m4_m5_pbfd1423419c_s1.json
+?? v2/scenes/m4_m5_pbfd1423419c_s1/
+?? v2/scenes/m4_m5_pbfd1423419c_s2.json
+?? v2/scenes/m4_m5_pbfd1423419c_s2/
+?? v2/scenes/m4_m5_pbfd1423419c_s3.json
+?? v2/scenes/m4_m5_pbfd1423419c_s3/
+?? v2/scenes/m4_m5_pbfd1423419c_s4.json
+?? v2/scenes/m4_m5_pbfd1423419c_s4/
+?? v2/scenes/m4_m5_pd28702ad7b4_s1.json
+?? v2/scenes/m4_m5_pd28702ad7b4_s1/
+?? v2/scenes/m4_m5_pd28702ad7b4_s2.json
+?? v2/scenes/m4_m5_pd28702ad7b4_s2/
+?? v2/scenes/m4_m5_pd28702ad7b4_s3.json
+?? v2/scenes/m4_m5_pd28702ad7b4_s3/
+?? v2/scenes/m4_m5_pd28702ad7b4_s4.json
+?? v2/scenes/m4_m5_pd28702ad7b4_s4/
+?? v2/scenes/m4_m5_pe443b86a8b0_s1.json
+?? v2/scenes/m4_m5_pe443b86a8b0_s1/
+?? v2/scenes/m4_m5_pe443b86a8b0_s2.json
+?? v2/scenes/m4_m5_pe443b86a8b0_s2/
+?? v2/scenes/m4_m5_pe443b86a8b0_s3.json
+?? v2/scenes/m4_m5_pe443b86a8b0_s3/
+?? v2/scenes/m4_m5_pe443b86a8b0_s4.json
+?? v2/scenes/m4_m5_pe443b86a8b0_s4/
+?? v2/scenes/m4_m5_peae2295e392_s1.json
+?? v2/scenes/m4_m5_peae2295e392_s1/
+?? v2/scenes/m4_m5_peae2295e392_s2.json
+?? v2/scenes/m4_m5_peae2295e392_s2/
+?? v2/scenes/m4_m5_peae2295e392_s3.json
+?? v2/scenes/m4_m5_peae2295e392_s3/
+?? v2/scenes/m4_m5_peae2295e392_s4.json
+?? v2/scenes/m4_m5_peae2295e392_s4/
+?? v2/scenes/m4_m5_pf03c2272471_s1.json
+?? v2/scenes/m4_m5_pf03c2272471_s1/
+?? v2/scenes/m4_m5_pf03c2272471_s2.json
+?? v2/scenes/m4_m5_pf03c2272471_s2/
+?? v2/scenes/m4_m5_pf03c2272471_s3.json
+?? v2/scenes/m4_m5_pf03c2272471_s3/
+?? v2/scenes/m4_m5_pf03c2272471_s4.json
+?? v2/scenes/m4_m5_pf03c2272471_s4/
+?? v2/scenes/m4_m5_pf04869e8120_s1.json
+?? v2/scenes/m4_m5_pf04869e8120_s1/
+?? v2/scenes/m4_m5_pf04869e8120_s2.json
+?? v2/scenes/m4_m5_pf04869e8120_s2/
+?? v2/scenes/m4_m5_pf04869e8120_s3.json
+?? v2/scenes/m4_m5_pf04869e8120_s3/
+?? v2/scenes/m4_m5_pf04869e8120_s4.json
+?? v2/scenes/m4_m5_pf04869e8120_s4/
+?? v2/scenes/m4_m5_pf4edc81443b_s1.json
+?? v2/scenes/m4_m5_pf4edc81443b_s1/
+?? v2/scenes/m4_m5_pf4edc81443b_s2.json
+?? v2/scenes/m4_m5_pf4edc81443b_s2/
+?? v2/scenes/m4_m5_pf4edc81443b_s3.json
+?? v2/scenes/m4_m5_pf4edc81443b_s3/
+?? v2/scenes/m4_m5_pf4edc81443b_s4.json
+?? v2/scenes/m4_m5_pf4edc81443b_s4/
+?? v2/scenes/m4_m5_pf6e616dbbdd_s1.json
+?? v2/scenes/m4_m5_pf6e616dbbdd_s1/
+?? v2/scenes/m4_m5_pf6e616dbbdd_s2.json
+?? v2/scenes/m4_m5_pf6e616dbbdd_s2/
+?? v2/scenes/m4_m5_pf6e616dbbdd_s3.json
+?? v2/scenes/m4_m5_pf6e616dbbdd_s3/
+?? v2/scenes/m4_m5_pf6e616dbbdd_s4.json
+?? v2/scenes/m4_m5_pf6e616dbbdd_s4/
+?? v2/scenes/m4_m5_pfff52b12982_s1.json
+?? v2/scenes/m4_m5_pfff52b12982_s1/
+?? v2/scenes/m4_m5_pfff52b12982_s2.json
+?? v2/scenes/m4_m5_pfff52b12982_s2/
+?? v2/scenes/m4_m5_pfff52b12982_s3.json
+?? v2/scenes/m4_m5_pfff52b12982_s3/
+?? v2/scenes/m4_m5_pfff52b12982_s4.json
+?? v2/scenes/m4_m5_pfff52b12982_s4/
+?? v2/scenes/m4_m5_pm58anthroqa_s1/
+?? v2/scenes/m5-3-animal-qa.json
+?? v2/scenes/m5-3-animal-qa/

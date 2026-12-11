@@ -505,6 +505,39 @@ export default [
     "version": 4
   },
   {
+    "id": "u_animal_m54_qa1",
+    "type": "animal",
+    "name": "QA thú M5.4",
+    "group": "Động vật",
+    "characterType": "animal",
+    "rigFamily": "quadruped",
+    "baseSpecies": "cat",
+    "base": "cat",
+    "configVersion": 1,
+    "wear": [
+      "cone"
+    ],
+    "config": {
+      "colors": {
+        "fur": "#778899"
+      },
+      "shape": {
+        "headSize": 1.1
+      }
+    },
+    "runtimeRequirements": {
+      "runtime": "0.81.0",
+      "rig": "quadruped"
+    },
+    "source": "V2 Universal Character Builder · native pet runtime",
+    "reviewStatus": "draft",
+    "license": "MIT (upstream-derived)",
+    "thumbnail": "/v2/data/characters/thumbs/u_animal_m54_qa1.png",
+    "createdAt": "2026-11-29T03:47:24+00:00",
+    "updatedAt": "2026-11-29T03:47:24+00:00",
+    "version": 1
+  },
+  {
     "name": "Gia đình V2 · Nam trưởng thành",
     "group": "Gia đình",
     "base": "default",
@@ -561,6 +594,34 @@ export default [
     "thumbnail": "/v2/data/characters/thumbs/u_character_15f55ff6.png",
     "createdAt": "2026-11-26T12:47:46+00:00",
     "updatedAt": "2026-11-26T12:47:46+00:00",
+    "version": 1
+  },
+  {
+    "id": "u_human_m54_qa1",
+    "type": "human",
+    "name": "QA người M5.4",
+    "group": "Người dùng",
+    "definition": {
+      "outfit": "tee",
+      "hair": "crop",
+      "colors": {
+        "skin": "#f2cdb0"
+      }
+    },
+    "config": {},
+    "characterType": "human",
+    "rigFamily": "humanoid",
+    "runtimeRequirements": {
+      "runtime": "0.81.0",
+      "rig": "humanoid"
+    },
+    "base": "default",
+    "reviewStatus": "draft",
+    "source": "V2 Character Builder",
+    "license": "MIT (upstream-derived)",
+    "thumbnail": "/v2/data/characters/thumbs/u_human_m54_qa1.png",
+    "createdAt": "2026-11-29T03:47:24+00:00",
+    "updatedAt": "2026-11-29T03:47:24+00:00",
     "version": 1
   }
 ];

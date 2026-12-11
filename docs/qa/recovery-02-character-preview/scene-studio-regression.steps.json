@@ -1,0 +1,56 @@
+[
+  {
+    "wait": 1500
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('#leftTabs [data-tab=\"actions\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 1200
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-action\"][data-id=\"wave\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 900
+  },
+  {
+    "eval": "JSON.stringify({id:window.__scene.state.actionPreviewId,hasTl:!!window.__scene.state.actionPreviewTl,paused:(()=>{try{return window.__scene.state.actionPreviewTl.paused()}catch(e){return String(e)}})(),time:(()=>{try{return window.__scene.state.actionPreviewTl.time()}catch(e){return -1}})()})"
+  },
+  {
+    "screenshot": "docs/qa/recovery-02-character-preview/screenshots/scene-regression-wave.png"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-action\"][data-id=\"nod\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 900
+  },
+  {
+    "eval": "JSON.stringify({id:window.__scene.state.actionPreviewId,hasTl:!!window.__scene.state.actionPreviewTl,paused:(()=>{try{return window.__scene.state.actionPreviewTl.paused()}catch(e){return String(e)}})(),time:(()=>{try{return window.__scene.state.actionPreviewTl.time()}catch(e){return -1}})()})"
+  },
+  {
+    "screenshot": "docs/qa/recovery-02-character-preview/screenshots/scene-regression-nod.png"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-action\"][data-id=\"thumbsUp\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 900
+  },
+  {
+    "eval": "JSON.stringify({id:window.__scene.state.actionPreviewId,hasTl:!!window.__scene.state.actionPreviewTl,paused:(()=>{try{return window.__scene.state.actionPreviewTl.paused()}catch(e){return String(e)}})(),time:(()=>{try{return window.__scene.state.actionPreviewTl.time()}catch(e){return -1}})()})"
+  },
+  {
+    "screenshot": "docs/qa/recovery-02-character-preview/screenshots/scene-regression-thumbsUp.png"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"action-pause\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 300
+  },
+  {
+    "eval": "JSON.stringify({paused:(()=>{try{return window.__scene.state.actionPreviewTl.paused()}catch(e){return String(e)}})(),time:(()=>{try{return window.__scene.state.actionPreviewTl.time()}catch(e){return -1}})()})"
+  }
+]

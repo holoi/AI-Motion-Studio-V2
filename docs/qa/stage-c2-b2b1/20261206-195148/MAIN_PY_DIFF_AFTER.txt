@@ -1,0 +1,72 @@
+diff --git a/modules/voice/backend/main.py b/modules/voice/backend/main.py
+index 868fa15..dd5b3d9 100644
+--- a/modules/voice/backend/main.py
++++ b/modules/voice/backend/main.py
+@@ -10,7 +10,6 @@ import json
+ import hashlib
+ import logging
+ import subprocess
+-from logging.handlers import RotatingFileHandler
+ from concurrent.futures import ThreadPoolExecutor
+ from pathlib import Path
+ from contextlib import asynccontextmanager
+@@ -32,6 +31,7 @@ if str(WORKSPACE_ROOT) not in sys.path:
+ if str(TOOLS_DIR) not in sys.path:
+     sys.path.insert(0, str(TOOLS_DIR))
+ import m5_voice_registry
++import m4_storage_lifecycle
+ from taogiongdoc import STYLE_PRESETS, analyze_script, validate_timeline
+ from taogiongdoc.storage import (
+     directory_size, list_tasks, move_task, safe_task_path, task_summary,
+@@ -45,11 +45,13 @@ from huggingface_hub import HfApi
+ 
+ from config import (
+     OUTPUT_DIR, CUSTOM_DICT_DIR, PIPER_DIR, FFMPEG_DIR, FFMPEG_EXECUTABLE,
+-    FFPROBE_EXECUTABLE, MAX_TEXT_LENGTH,
++    FFPROBE_EXECUTABLE, PREVIEW_CACHE_MAX_BYTES, PREVIEW_CACHE_MAX_AGE_SECONDS,
++    PREVIEW_CACHE_MAX_FILES, MAX_TEXT_LENGTH,
+     MAX_PLAN_TEXT_LENGTH, MAX_PLAN_SEGMENTS, MAX_SEGMENT_LENGTH,
+     get_resource_dir, set_resource_dir, get_default_resource_dir, get_voices_dir,
+-    get_use_mirror, set_use_mirror, setup_hf_env,
++    get_use_mirror, set_use_mirror, setup_hf_env, VOICE_PATHS,
+ )
++from backend_paths import LazyRotatingFileHandler, resolve_backend_write_paths
+ from tts_quality_checker import evaluate_segment_quality
+ from tts_engine import (
+     PiperEngine, VieneuEngine, TaskManager,
+@@ -58,12 +60,13 @@ from tts_engine import (
+     _chunk_hybrid, get_chunk_config,
+ )
+ 
+-LOG_DIR = PROJECT_ROOT / "logs"
+-LOG_DIR.mkdir(parents=True, exist_ok=True)
++_BACKEND_WRITE_PATHS = resolve_backend_write_paths(VOICE_PATHS)
++LOG_DIR = Path(_BACKEND_WRITE_PATHS["log_dir"])
++PREVIEW_CLEANUP_RECORD = Path(_BACKEND_WRITE_PATHS["preview_cleanup_record_file"])
+ logger = logging.getLogger("taogiongdoc")
+ if not logger.handlers:
+     logger.setLevel(logging.INFO)
+-    handler = RotatingFileHandler(LOG_DIR / "backend.log", maxBytes=5_000_000, backupCount=3, encoding="utf-8")
++    handler = LazyRotatingFileHandler(LOG_DIR / "backend.log", maxBytes=5_000_000, backupCount=3, encoding="utf-8")
+     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+     logger.addHandler(handler)
+ 
+@@ -501,6 +504,18 @@ async def preview_tts(req: TTSRequest):
+     preview_filename = f"preview_{time.time_ns()}.wav"
+     preview_path = preview_dir / preview_filename
+     audio.export(str(preview_path), format="wav")
++    # Maintenance 04 — bounded LRU retention. The file just written is protected;
++    # lock/reparse checks and a bounded record keep this safe to run on every preview.
++    try:
++        plan = m4_storage_lifecycle.preview_plan(
++            preview_dir, PREVIEW_CACHE_MAX_BYTES, PREVIEW_CACHE_MAX_AGE_SECONDS,
++            protected=[preview_filename], max_files=PREVIEW_CACHE_MAX_FILES)
++        if plan['selected']:
++            m4_storage_lifecycle.preview_apply(
++                preview_dir, plan, PREVIEW_CLEANUP_RECORD,
++                max_files=PREVIEW_CACHE_MAX_FILES)
++    except Exception as exc:
++        logger.warning("preview retention skipped: %s: %s", type(exc).__name__, exc)
+     return {
+         "audio_url": f"/tts/download_file?path=_preview/{preview_filename}",
+         "duration": round(len(audio) / 1000, 2),

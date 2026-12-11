@@ -1,0 +1,13 @@
+[
+  { "wait": 1200 },
+  { "eval": "JSON.stringify({frames:document.querySelectorAll('.frame').length,rows:document.querySelectorAll('.review-row').length,imgs:document.images.length,status:document.getElementById('form-status').textContent,progress:document.getElementById('progress').textContent})" },
+  { "eval": "(()=>{window.scrollTo(0,document.body.scrollHeight); return 'bottom';})()" },
+  { "wait": 1500 },
+  { "eval": "JSON.stringify({status:document.getElementById('form-status').textContent,progress:document.getElementById('progress').textContent,sections:document.querySelectorAll('.wrap > .section h2').length})" },
+  { "eval": "(()=>{window.scrollTo(0,0); return 'top';})()" },
+  { "wait": 500 },
+  { "screenshot": "docs/qa/visual-review-01/screenshots/review-console-top.png" },
+  { "eval": "(()=>{const row=document.querySelector('.review-row[data-id=\"speak\"]'); const r=row.querySelector('input[value=\"ACCEPTED\"]'); r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true})); document.getElementById('btn-generate').click(); const o=JSON.parse(document.getElementById('result-json').value); return JSON.stringify({status:o.status,selected:o.summary.selected,first:o.items[0].verdict,rows:o.items.length});})()" },
+  { "eval": "(()=>{document.querySelectorAll('.review-row').forEach(row=>{const r=row.querySelector('input[value=\"NEEDS_REVIEW\"]'); r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true}));}); document.getElementById('btn-generate').click(); const o=JSON.parse(document.getElementById('result-json').value); return JSON.stringify({status:o.status,selected:o.summary.selected,total:o.summary.total,missingDefect:o.summary.missing_defect,allNeed:o.items.every(i=>i.verdict==='NEEDS_REVIEW')});})()" },
+  { "eval": "(()=>{document.getElementById('btn-reset').click(); return document.getElementById('form-status').textContent;})()" }
+]

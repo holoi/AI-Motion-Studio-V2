@@ -1,0 +1,9 @@
+{
+  "model": "minhquang",
+  "onnx_exists": true,
+  "config_exists": true,
+  "sha256_onnx": "0a559df4c4eaab442e0d2007f32888f87567900dfe1a4e9f1632f64070090e17",
+  "sha256_config": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+  "runtimeReady_from_health": true,
+  "note": "Registry entry IDs are null in current voices.json but Piper engine loaded by voice_id path; health reported ready."
+}

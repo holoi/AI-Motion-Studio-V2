@@ -1,0 +1,30 @@
+{
+  "run": "20261208-023500",
+  "tests": [
+    {
+      "name": "config_import_no_side_effect_qa",
+      "result": "PASS",
+      "asserts": "import config in QA mode creates no QA dirs/files"
+    },
+    {
+      "name": "ensure_runtime_paths_qa_creates_inside_qa",
+      "result": "PASS",
+      "asserts": "explicit startup creates only QA run-root dirs"
+    },
+    {
+      "name": "registry_qa_routing_no_prod_touch",
+      "result": "PASS",
+      "asserts": "registry resolves to QA root; prod voices.json hash unchanged"
+    },
+    {
+      "name": "config_invalid_qa_fails_closed",
+      "result": "PASS",
+      "asserts": "missing QA root/run fails closed"
+    },
+    {
+      "name": "no_hardcoded_dict_mkdir_in_main",
+      "result": "PASS",
+      "asserts": "import-time CUSTOM_DICT_DIR.mkdir removed; ensure_runtime_paths used"
+    }
+  ]
+}

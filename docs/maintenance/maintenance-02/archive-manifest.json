@@ -1,0 +1,1855 @@
+{
+ "archiveRoot": "D:\\AI-Motion-Studio-V2-QA-Archive\\maintenance-02",
+ "createdAt": "2026-11-30 09:37:52",
+ "sourceWorkspace": "D:\\AI-Motion-Studio-V2",
+ "projectCount": 21,
+ "projects": [
+  {
+   "projectId": "m5_p035ab801dd8",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_p035ab801dd8.json",
+    "v2/data/director/projects/m5_p035ab801dd8"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_p035ab801dd8.json",
+    "v2/data/director/projects/m5_p035ab801dd8"
+   ],
+   "fileCount": 12,
+   "byteCount": 1274481,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_p035ab801dd8.json",
+     "size": 5019,
+     "sha256": "855b0152a01d1348d3b9b155433d60a01b0147c2d44b8cc58044c4d6a4fc75da"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p035ab801dd8/compile.json",
+     "size": 30417,
+     "sha256": "044529b1c233afad43ea9916529c61bd6c55ffd8a5078d1dec05cf99db25fa7c"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p035ab801dd8/context.json",
+     "size": 345514,
+     "sha256": "5e0a5970a32c9724ae291ff6614d2a1bb1b31603dce261071481f127d64b162a"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p035ab801dd8/instructions.md",
+     "size": 3601,
+     "sha256": "aa3d2451ae2441a315e35bc41fcab74258d43557d5fc570542af4811a74c96ae"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p035ab801dd8/narration.json",
+     "size": 4255,
+     "sha256": "a41b1c5ae4723a8512666c6265b6c33c0a4a608307ef4b908bdbd7ecbab97af5"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p035ab801dd8/plan.json",
+     "size": 6567,
+     "sha256": "1896bc418d900d30a5d284352f12dbf15c270a40693979e1c55f07491af4dd08"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p035ab801dd8/render.json",
+     "size": 256,
+     "sha256": "19c69be965b5fb2f0a9985904d74b10358f779e64a0bb816f522ed683987e98c"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p035ab801dd8/subtitles.srt",
+     "size": 563,
+     "sha256": "8da3a64af8576db66bcf25f99816212e78d247af13074eb5e6786ab05212e569"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p035ab801dd8/sync.json",
+     "size": 3103,
+     "sha256": "99d6a79f40e8d8d0fe67bd293ab754eae6c895e808686c167099a8e5c8afbd16"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p035ab801dd8/validation.json",
+     "size": 3135,
+     "sha256": "33cd518d4ccad19815e21a43909341b5b4cf19cb02a4b10f219fea5056a65337"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p035ab801dd8/audio/final.mp3",
+     "size": 871488,
+     "sha256": "992c22998ab09df7211aeb5ced2ca2d878ad39584687b2a934a6e5b0230d23de"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p035ab801dd8/audio/final.srt",
+     "size": 563,
+     "sha256": "8da3a64af8576db66bcf25f99816212e78d247af13074eb5e6786ab05212e569"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_p035ab801dd8.json",
+    "v2/data/director/projects/m5_p035ab801dd8/compile.json",
+    "v2/data/director/projects/m5_p035ab801dd8/context.json",
+    "v2/data/director/projects/m5_p035ab801dd8/instructions.md",
+    "v2/data/director/projects/m5_p035ab801dd8/narration.json",
+    "v2/data/director/projects/m5_p035ab801dd8/plan.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_p1e2a22e7e8c",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_p1e2a22e7e8c.json",
+    "v2/data/director/projects/m5_p1e2a22e7e8c"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_p1e2a22e7e8c.json",
+    "v2/data/director/projects/m5_p1e2a22e7e8c"
+   ],
+   "fileCount": 12,
+   "byteCount": 1268465,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_p1e2a22e7e8c.json",
+     "size": 5019,
+     "sha256": "6f1b056354274a4ae741c5e9d2b7b78d39f6265a9830eb1b82d2750b5e1c7c16"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p1e2a22e7e8c/compile.json",
+     "size": 31351,
+     "sha256": "fdb9518a8b1e35369234def83de726396baa698b26114329084b3e234bdfc01f"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p1e2a22e7e8c/context.json",
+     "size": 345514,
+     "sha256": "ed4b70fb7e3ce2c9d5b2acd109c13df70e37b3e3df9c6737deca03e071497ee2"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p1e2a22e7e8c/instructions.md",
+     "size": 3601,
+     "sha256": "684cc8bb9985e79df3c321bc3449b364194d02519f219bebd1c2674eb6bc61ad"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p1e2a22e7e8c/narration.json",
+     "size": 4255,
+     "sha256": "9eafa12355567a473d73248aa2e8033e0deeab5191a21db8f65e3832f9d67ed1"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p1e2a22e7e8c/plan.json",
+     "size": 6686,
+     "sha256": "e1f171a73e8ecc7f96d96ce557f02f2478eb39ea9f1448e4031ea98a22a1f375"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p1e2a22e7e8c/render.json",
+     "size": 256,
+     "sha256": "5a7b99c428e1f63df9be968146d1f60850dd42ce3b3eff9a15ef950989132ad8"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p1e2a22e7e8c/subtitles.srt",
+     "size": 563,
+     "sha256": "86242e940d87e9f14f30aa458aac5be666424addb2a537d1bcd9ba0f6d98783e"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p1e2a22e7e8c/sync.json",
+     "size": 3071,
+     "sha256": "1b9501cbf06d621c6065a1bc651ad774c3371dbbd48ebfc026baec2b91a2cfbe"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p1e2a22e7e8c/validation.json",
+     "size": 3413,
+     "sha256": "bf6d2b824200bb2a7d8b6f56c87d3321098eabfd4ac106a80b45e1fb4af3506d"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p1e2a22e7e8c/audio/final.mp3",
+     "size": 864173,
+     "sha256": "7dfa9b6efd256dba380d6df3951ebc0cb3cf5bdc82d4cd243ec1c2dbe3b58df1"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p1e2a22e7e8c/audio/final.srt",
+     "size": 563,
+     "sha256": "86242e940d87e9f14f30aa458aac5be666424addb2a537d1bcd9ba0f6d98783e"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_p1e2a22e7e8c.json",
+    "v2/data/director/projects/m5_p1e2a22e7e8c/compile.json",
+    "v2/data/director/projects/m5_p1e2a22e7e8c/context.json",
+    "v2/data/director/projects/m5_p1e2a22e7e8c/instructions.md",
+    "v2/data/director/projects/m5_p1e2a22e7e8c/narration.json",
+    "v2/data/director/projects/m5_p1e2a22e7e8c/plan.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_p32552f7cc58",
+   "projectName": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_p32552f7cc58.json",
+    "v2/data/director/projects/m5_p32552f7cc58"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_p32552f7cc58.json",
+    "v2/data/director/projects/m5_p32552f7cc58"
+   ],
+   "fileCount": 9,
+   "byteCount": 1219248,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_p32552f7cc58.json",
+     "size": 4995,
+     "sha256": "355d154ebe4cff1ef93cfbea63407512ae8c52b24cb91cbb96353a107974de98"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p32552f7cc58/context.json",
+     "size": 345490,
+     "sha256": "1c4339a81ef2b44c20c8b10d5910e24abdd1a09d75da3de20c2cf10fd19c4821"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p32552f7cc58/instructions.md",
+     "size": 3603,
+     "sha256": "5e0e1924d63d797d548a50c86a4594f5ff9ee73bf8d64ccb502f4c644b6e645d"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p32552f7cc58/narration.json",
+     "size": 4228,
+     "sha256": "0419a84e4947bbf360166a729c73847c8b27861e2586504e8dc3caefe2fb9c9c"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p32552f7cc58/plan.json",
+     "size": 6751,
+     "sha256": "9ffc6a89c1f910ea0c40d294acd7753b60c39dc4dcd824c4313a6828f8c6d87d"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p32552f7cc58/subtitles.srt",
+     "size": 554,
+     "sha256": "7840e7e3e407b7bd76d149ee12d82932d49766b65ad02786fd529076143778bc"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p32552f7cc58/validation.json",
+     "size": 3528,
+     "sha256": "f426b615afde9e88acf5b857a42b2c6bb977c1475827a1c88b10c6ad540936e8"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p32552f7cc58/audio/final.mp3",
+     "size": 849545,
+     "sha256": "ee22f969956680cff31449b81beabadb7cf380b19093597597587698c41536aa"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p32552f7cc58/audio/final.srt",
+     "size": 554,
+     "sha256": "7840e7e3e407b7bd76d149ee12d82932d49766b65ad02786fd529076143778bc"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_p32552f7cc58.json",
+    "v2/data/director/projects/m5_p32552f7cc58/context.json",
+    "v2/data/director/projects/m5_p32552f7cc58/instructions.md",
+    "v2/data/director/projects/m5_p32552f7cc58/narration.json",
+    "v2/data/director/projects/m5_p32552f7cc58/plan.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_p3aa17432af5",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_p3aa17432af5.json",
+    "v2/data/director/projects/m5_p3aa17432af5"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_p3aa17432af5.json",
+    "v2/data/director/projects/m5_p3aa17432af5"
+   ],
+   "fileCount": 12,
+   "byteCount": 1271241,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_p3aa17432af5.json",
+     "size": 5015,
+     "sha256": "00454c958f5c30ac3d78af7834360a4cbffd38e73cdb9acc3af9aeeb81030889"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3aa17432af5/compile.json",
+     "size": 32468,
+     "sha256": "a59d1b2ab67ff46918fc1418ee2ddd0895bf1d4c1f2e9d66e3cf6bc6e5e84bdf"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3aa17432af5/context.json",
+     "size": 345510,
+     "sha256": "2398b4128d909097456eaaf422f5c23ba6deac70557cf275043b84590a71c112"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3aa17432af5/instructions.md",
+     "size": 3601,
+     "sha256": "dbe97f8dd4b461028ca026c4c90d82b600d790d48ca1babb7d068eb66bc32d05"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3aa17432af5/narration.json",
+     "size": 4251,
+     "sha256": "19fee8d7b11e42d0f170602d2172a37fdb911b3c7688b8ca4367476433953025"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3aa17432af5/plan.json",
+     "size": 7014,
+     "sha256": "f1623b1333280b67d76b29b5d202aabc90f3f1e6c05514f245c90eb0c7cd495d"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3aa17432af5/render.json",
+     "size": 256,
+     "sha256": "a1519f38bb061c95a582d716156e2c6c1c2a03392b5cc406c2929e397c0455ad"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3aa17432af5/subtitles.srt",
+     "size": 563,
+     "sha256": "d450321124ca3390a23312afbeef629361d40f303a4b5c8867f8a068a563635e"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3aa17432af5/sync.json",
+     "size": 3088,
+     "sha256": "bc5e24350f5a69fbccdff2a8c4724cf9e3f9df7bd8ba2de3d40bbeedda501eeb"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3aa17432af5/validation.json",
+     "size": 3694,
+     "sha256": "56c9dcab5a3432206f4597b6533ded9d3905735cb4da14462e286414a18897e0"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3aa17432af5/audio/final.mp3",
+     "size": 865218,
+     "sha256": "45e4405ea7d0ea2708b0fd45fcafdf1664a294ed07c2af13c3910bd19bca0e73"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3aa17432af5/audio/final.srt",
+     "size": 563,
+     "sha256": "d450321124ca3390a23312afbeef629361d40f303a4b5c8867f8a068a563635e"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_p3aa17432af5.json",
+    "v2/data/director/projects/m5_p3aa17432af5/compile.json",
+    "v2/data/director/projects/m5_p3aa17432af5/context.json",
+    "v2/data/director/projects/m5_p3aa17432af5/instructions.md",
+    "v2/data/director/projects/m5_p3aa17432af5/narration.json",
+    "v2/data/director/projects/m5_p3aa17432af5/plan.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_p3f944574fee",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_p3f944574fee.json",
+    "v2/data/director/projects/m5_p3f944574fee"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_p3f944574fee.json",
+    "v2/data/director/projects/m5_p3f944574fee"
+   ],
+   "fileCount": 12,
+   "byteCount": 1272867,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_p3f944574fee.json",
+     "size": 5019,
+     "sha256": "6d66a11567561fdebabcf4b3030076a367ebde87e0fbcc9b8b0c01ee3d6e358c"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3f944574fee/compile.json",
+     "size": 31501,
+     "sha256": "1e0d56ad4f87554748a22dade453d7bd52bcb1740e4be0aa5742fde60e251416"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3f944574fee/context.json",
+     "size": 345514,
+     "sha256": "1af830d7c15ea93557f2c9f4b56ca2587149e4982b28d6a818055cabaa8377c7"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3f944574fee/instructions.md",
+     "size": 3601,
+     "sha256": "c40fd570572d9b9f0858257f8a63e254d3543eedf62745ade80e15725204ee14"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3f944574fee/narration.json",
+     "size": 4255,
+     "sha256": "1d51966408501aa0ac0ab1ce623f7f059b237996eba916f530b3912165cf5735"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3f944574fee/plan.json",
+     "size": 6726,
+     "sha256": "1672d5afa5aa2b8a5b6964449166bcd16d9e1e5161d85a9a33b0cdc0a42df4ef"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3f944574fee/render.json",
+     "size": 256,
+     "sha256": "e1f7bb4bf9ce813e7725210433bc0a63e39a1574af45dfe88c6af46ce237364a"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3f944574fee/subtitles.srt",
+     "size": 563,
+     "sha256": "d55f97bfa7eb8d75135e0d90c2f6d548df5ecbb6efcc392d470f206690bb1c42"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3f944574fee/sync.json",
+     "size": 3103,
+     "sha256": "61d68d506d2eca65ea7ccfd38dbdca291e49131c82f48ff742fdc87e152f35d9"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3f944574fee/validation.json",
+     "size": 3413,
+     "sha256": "feee1a9c5eb992bddb3684cdde0e72560b894c0a9d7dcc2444ab2f74dd270a7f"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3f944574fee/audio/final.mp3",
+     "size": 868353,
+     "sha256": "78c4641c31581ee1466a3c4d945baff085bced5530b4a2bcf585a6911fd6e310"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p3f944574fee/audio/final.srt",
+     "size": 563,
+     "sha256": "d55f97bfa7eb8d75135e0d90c2f6d548df5ecbb6efcc392d470f206690bb1c42"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_p3f944574fee.json",
+    "v2/data/director/projects/m5_p3f944574fee/compile.json",
+    "v2/data/director/projects/m5_p3f944574fee/context.json",
+    "v2/data/director/projects/m5_p3f944574fee/instructions.md",
+    "v2/data/director/projects/m5_p3f944574fee/narration.json",
+    "v2/data/director/projects/m5_p3f944574fee/plan.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_p420580935c5",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_p420580935c5.json",
+    "v2/data/director/projects/m5_p420580935c5"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_p420580935c5.json",
+    "v2/data/director/projects/m5_p420580935c5"
+   ],
+   "fileCount": 12,
+   "byteCount": 1274708,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_p420580935c5.json",
+     "size": 5019,
+     "sha256": "d0ff94e7de6408e5bf260e3c498c2ebedca5024c6188156df8a8f6947add6232"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p420580935c5/compile.json",
+     "size": 32692,
+     "sha256": "f94850120ccdbb01e4d071a4c2b97b02944836a622e2b0f35afc5fbd0e3b7711"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p420580935c5/context.json",
+     "size": 345514,
+     "sha256": "5900a983e8e11a5954286f3051312418cd9b73e1907b8f7ed99ae17a44ec3fe3"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p420580935c5/instructions.md",
+     "size": 3601,
+     "sha256": "2c945b7ae0853bebeed0dd576adcce199e4a50209e9abc0fdae0075573d68727"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p420580935c5/narration.json",
+     "size": 4255,
+     "sha256": "c5dfd286296c787e94250a8fe1417070bbf3719426c0385ef61696a4050b6d06"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p420580935c5/plan.json",
+     "size": 6992,
+     "sha256": "b324fd53ba75b68cd145bcbdfff721be5c75193bc4f8b74b4c0e575bce751e2d"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p420580935c5/render.json",
+     "size": 3562,
+     "sha256": "d094d6705c913bc9459836140bf4ed7a3dafb3ef95657cc7d7ea065d7cea3c42"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p420580935c5/subtitles.srt",
+     "size": 563,
+     "sha256": "195fbde3f2b81ec7a3ab2861301f8fbc42b50f4c0ee9334bc8b67cff2356844e"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p420580935c5/sync.json",
+     "size": 3035,
+     "sha256": "661a2ab2fa77eca6e3499f4d0a0d9f33657f84dbe8330d1cd42c5525b405a3d7"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p420580935c5/validation.json",
+     "size": 3694,
+     "sha256": "02cafa1b43f5d92ddb2cce67883272f075ef9189e5eea9c123feee04d748ac0f"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p420580935c5/audio/final.mp3",
+     "size": 865218,
+     "sha256": "5aa17be6702e69e7e312716974f2c0d232f156ef14a9368e4f769b8894832141"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p420580935c5/audio/final.srt",
+     "size": 563,
+     "sha256": "195fbde3f2b81ec7a3ab2861301f8fbc42b50f4c0ee9334bc8b67cff2356844e"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_p420580935c5.json",
+    "v2/data/director/projects/m5_p420580935c5/compile.json",
+    "v2/data/director/projects/m5_p420580935c5/context.json",
+    "v2/data/director/projects/m5_p420580935c5/instructions.md",
+    "v2/data/director/projects/m5_p420580935c5/narration.json",
+    "v2/data/director/projects/m5_p420580935c5/plan.json",
+    "v2/data/director/projects/m5_p420580935c5/render.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_p470ff23d9be",
+   "projectName": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_p470ff23d9be.json",
+    "v2/data/director/projects/m5_p470ff23d9be"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_p470ff23d9be.json",
+    "v2/data/director/projects/m5_p470ff23d9be"
+   ],
+   "fileCount": 12,
+   "byteCount": 1248397,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_p470ff23d9be.json",
+     "size": 4995,
+     "sha256": "1e90a4f593583563977eb9fb7bf931f8441da0685f81e91827265b26471d7147"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p470ff23d9be/compile.json",
+     "size": 30579,
+     "sha256": "bbf80045eca2108a0a521d82f1baa0b0f461797b8f9d59b0527b7a2f4ad9b67c"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p470ff23d9be/context.json",
+     "size": 345490,
+     "sha256": "1185c3b7057e60c12102987d709e54c82b24d190d769d963f6bcd3321410a59e"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p470ff23d9be/instructions.md",
+     "size": 3603,
+     "sha256": "2cd6c0b52d14e5e7581e35177db2ea39d4c910211280ad300c964bc489f5c147"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p470ff23d9be/narration.json",
+     "size": 4228,
+     "sha256": "7fe3570e4c6c3be9cf512ef5ff4f180e6771d296d49993e2c437c098a5d06b78"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p470ff23d9be/plan.json",
+     "size": 6572,
+     "sha256": "dec7b84f14fdeb0d7320436e63a0f99567868758189adb0af5410b6233c8fbf4"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p470ff23d9be/render.json",
+     "size": 256,
+     "sha256": "e5e27a3efa2d940980053bd9953cc092c5a4cce755d35dbdd0454af572a0c7d4"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p470ff23d9be/subtitles.srt",
+     "size": 554,
+     "sha256": "33b4418570132f07e23bb28140702502e3abe1b5a092aed364935dfb94d361c5"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p470ff23d9be/sync.json",
+     "size": 3066,
+     "sha256": "e6befd91375de0302a127819d2a4947e55d470903ab356c97772ba6d7a74a605"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p470ff23d9be/validation.json",
+     "size": 3135,
+     "sha256": "ec4635655224e66edc1a9040477c22dd05d31e00a4e4117a8536081caa876a7b"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p470ff23d9be/audio/final.mp3",
+     "size": 845365,
+     "sha256": "8bd13d871a40fd35a464ada9eaba1560dceda8803c147f0b556a6d6e0fe6538a"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p470ff23d9be/audio/final.srt",
+     "size": 554,
+     "sha256": "33b4418570132f07e23bb28140702502e3abe1b5a092aed364935dfb94d361c5"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_p470ff23d9be.json",
+    "v2/data/director/projects/m5_p470ff23d9be/compile.json",
+    "v2/data/director/projects/m5_p470ff23d9be/context.json",
+    "v2/data/director/projects/m5_p470ff23d9be/instructions.md",
+    "v2/data/director/projects/m5_p470ff23d9be/narration.json",
+    "v2/data/director/projects/m5_p470ff23d9be/plan.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_p638b7ff7e72",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_p638b7ff7e72.json",
+    "v2/data/director/projects/m5_p638b7ff7e72"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_p638b7ff7e72.json",
+    "v2/data/director/projects/m5_p638b7ff7e72"
+   ],
+   "fileCount": 12,
+   "byteCount": 1274818,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_p638b7ff7e72.json",
+     "size": 5013,
+     "sha256": "04396975588677d5e399299f06d6a05ecdd96e22844be801dbb1a0cfa896d66a"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p638b7ff7e72/compile.json",
+     "size": 31416,
+     "sha256": "c658f9d4bb7a10e75cbc2f22c044734c12b6a2c48bf1dccf255c5fb0a5d01d11"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p638b7ff7e72/context.json",
+     "size": 345508,
+     "sha256": "f2a31b88b352635ea6a3b41680e381da67226379cf9c237f4b49f33bbd25e8ae"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p638b7ff7e72/instructions.md",
+     "size": 3601,
+     "sha256": "1662f55f92f30534bee5f8dbd0893d827afb4701c296e0781f8e2ae9eb1b7504"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p638b7ff7e72/narration.json",
+     "size": 4249,
+     "sha256": "d88ca51e00ff0c99335eecedbf94ecc1bc8117fbd9481f7af7298ff7e9bc1f56"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p638b7ff7e72/plan.json",
+     "size": 6706,
+     "sha256": "1dbc9bf22bd3e3328bd40c644617d1221f6c650a407b2ef3ca5caf49932d8bf4"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p638b7ff7e72/render.json",
+     "size": 256,
+     "sha256": "01da5dddb03192627046c7cb0437aab2068751787ecbbe0397f983ac9f60f4e7"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p638b7ff7e72/subtitles.srt",
+     "size": 563,
+     "sha256": "add6843aacab006acf8d8fdf70d128345fd210c0948d61f2e87105396c22c08c"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p638b7ff7e72/sync.json",
+     "size": 3087,
+     "sha256": "5472fc3f6d894a62ee1848eba655c106a473a5e1192fbebbf477d73927a08d31"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p638b7ff7e72/validation.json",
+     "size": 3413,
+     "sha256": "8b2ed7b617b8b6ef0f4ffa77caf150ba7bed9d77dedb31e689e33ad91541a2a1"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p638b7ff7e72/audio/final.mp3",
+     "size": 870443,
+     "sha256": "6b6ec5b515aee21ec5aa1d29f5aa5ffb9ec5d67d0a2532895ca0bd387e88d621"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p638b7ff7e72/audio/final.srt",
+     "size": 563,
+     "sha256": "add6843aacab006acf8d8fdf70d128345fd210c0948d61f2e87105396c22c08c"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_p638b7ff7e72.json",
+    "v2/data/director/projects/m5_p638b7ff7e72/compile.json",
+    "v2/data/director/projects/m5_p638b7ff7e72/context.json",
+    "v2/data/director/projects/m5_p638b7ff7e72/instructions.md",
+    "v2/data/director/projects/m5_p638b7ff7e72/narration.json",
+    "v2/data/director/projects/m5_p638b7ff7e72/plan.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_p756aaf753ea",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_p756aaf753ea.json",
+    "v2/data/director/projects/m5_p756aaf753ea"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_p756aaf753ea.json",
+    "v2/data/director/projects/m5_p756aaf753ea"
+   ],
+   "fileCount": 12,
+   "byteCount": 1271950,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_p756aaf753ea.json",
+     "size": 5019,
+     "sha256": "ac0e39b9272dccad88b56ebe5c0c4f632c92f297ac9890d05b7c97e2a1e59078"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p756aaf753ea/compile.json",
+     "size": 31475,
+     "sha256": "c3325db0d2c0a30ad21909e229efff5f46b7e9839d0285943ebdb5758ed54727"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p756aaf753ea/context.json",
+     "size": 345514,
+     "sha256": "9cb5c5c6956511f23bb0463acdda6175d7acadefa6f45c210f49e574751ef5b0"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p756aaf753ea/instructions.md",
+     "size": 3601,
+     "sha256": "8fc28263cda457bcecb506298a37107916eaae0ccc124fdcdce6a1a9dc5accab"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p756aaf753ea/narration.json",
+     "size": 4255,
+     "sha256": "b1d4e21d2eafe00ca54d887c9f2873a75a068ab679f625ff03809824a307ff5c"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p756aaf753ea/plan.json",
+     "size": 6716,
+     "sha256": "0fcfa45cb85e0ca621333c115b8d671defb41950bfc2083949185bc7d6868391"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p756aaf753ea/render.json",
+     "size": 3553,
+     "sha256": "99f4c8d60d65c20cfc2abe6a940a45befa5ba75ab300f8b49b4b0f1f7eaaf0a5"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p756aaf753ea/subtitles.srt",
+     "size": 563,
+     "sha256": "ff29c26f3e9b19e9c5efa891abd4262589286d050fc4eeb51ebd3f493a299d5f"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p756aaf753ea/sync.json",
+     "size": 3105,
+     "sha256": "724a8414f779a448c653d3960ec98ee8ccbe739c952828baa2aac0e7ccd19c5b"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p756aaf753ea/validation.json",
+     "size": 3413,
+     "sha256": "836a7731e4e27b9b51396a5274223a16d7d42ca8eacca94a76845826cb95363c"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p756aaf753ea/audio/final.mp3",
+     "size": 864173,
+     "sha256": "1421e67a6158485d59393c6db50bd9c08d3e82964b07335e6f9bd8991c234b7c"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p756aaf753ea/audio/final.srt",
+     "size": 563,
+     "sha256": "ff29c26f3e9b19e9c5efa891abd4262589286d050fc4eeb51ebd3f493a299d5f"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_p756aaf753ea.json",
+    "v2/data/director/projects/m5_p756aaf753ea/compile.json",
+    "v2/data/director/projects/m5_p756aaf753ea/context.json",
+    "v2/data/director/projects/m5_p756aaf753ea/instructions.md",
+    "v2/data/director/projects/m5_p756aaf753ea/narration.json",
+    "v2/data/director/projects/m5_p756aaf753ea/plan.json",
+    "v2/data/director/projects/m5_p756aaf753ea/render.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_p868438c91da",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_p868438c91da.json",
+    "v2/data/director/projects/m5_p868438c91da"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_p868438c91da.json",
+    "v2/data/director/projects/m5_p868438c91da"
+   ],
+   "fileCount": 12,
+   "byteCount": 1268134,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_p868438c91da.json",
+     "size": 5015,
+     "sha256": "02f6f366dc8a127db16a30960beca89e6086e1850a039c7d685c5ade822b2f1c"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p868438c91da/compile.json",
+     "size": 32388,
+     "sha256": "348c6a76b5212e51d413180420063ae56c5e60023299bbc8427ad576896ed7a3"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p868438c91da/context.json",
+     "size": 345510,
+     "sha256": "14e36a28e7565db12d44528e0f35c2391be4717db133156af753be156dea91e3"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p868438c91da/instructions.md",
+     "size": 3601,
+     "sha256": "4ea1f454f45a8cec685603a1fb7ebddd26cc15754f197784179a25234f7c4e18"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p868438c91da/narration.json",
+     "size": 4251,
+     "sha256": "92e4006240537b4cf84032e9e253f2415f6f48a84597168521e6146a1d2673d1"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p868438c91da/plan.json",
+     "size": 6992,
+     "sha256": "5d45f08331c76c3a1503f44135f80e883247716ddbd9b5cfb6113cc06e7f0ddb"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p868438c91da/render.json",
+     "size": 3577,
+     "sha256": "3b53ed3a319efd430f92572706a1aaad04672890a4986308c8603089eff80217"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p868438c91da/subtitles.srt",
+     "size": 563,
+     "sha256": "ebcded8b3570ac3bd91322b34fc67acab69b86770cc729b601efd88e1e83ea82"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p868438c91da/sync.json",
+     "size": 3031,
+     "sha256": "8274fa03a3e13fc859c180b33ac2c75606888736054825150da56c2a4bac96db"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p868438c91da/validation.json",
+     "size": 3694,
+     "sha256": "c76f9ba89b17a2957942e812ed60e885421f0852f55fee7cabd4a273f3467711"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p868438c91da/audio/final.mp3",
+     "size": 858949,
+     "sha256": "ceb5c219f4082dbcaa73a9e8bbec910a45633e625f38f0fbe7e6311a57ed628a"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p868438c91da/audio/final.srt",
+     "size": 563,
+     "sha256": "ebcded8b3570ac3bd91322b34fc67acab69b86770cc729b601efd88e1e83ea82"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_p868438c91da.json",
+    "v2/data/director/projects/m5_p868438c91da/compile.json",
+    "v2/data/director/projects/m5_p868438c91da/context.json",
+    "v2/data/director/projects/m5_p868438c91da/instructions.md",
+    "v2/data/director/projects/m5_p868438c91da/narration.json",
+    "v2/data/director/projects/m5_p868438c91da/plan.json",
+    "v2/data/director/projects/m5_p868438c91da/render.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_p8d00a28f901",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_p8d00a28f901.json",
+    "v2/data/director/projects/m5_p8d00a28f901"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_p8d00a28f901.json",
+    "v2/data/director/projects/m5_p8d00a28f901"
+   ],
+   "fileCount": 12,
+   "byteCount": 1266123,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_p8d00a28f901.json",
+     "size": 5015,
+     "sha256": "072b273ecc0dfa3872d2f821e7bc159b909c803d80440f03263ff8ed1478a812"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p8d00a28f901/compile.json",
+     "size": 30314,
+     "sha256": "18c4ef43819fd523fb0ab7053f6ca601292ac220193be1eb02ad9a40ec579493"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p8d00a28f901/context.json",
+     "size": 345510,
+     "sha256": "d54831f6fe89bddcf9687d75187eb76d5fb7040ea0b6e713e5e931ecf5d9ecd6"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p8d00a28f901/instructions.md",
+     "size": 3601,
+     "sha256": "bd24d754ad23484484716cf25ae695a28a0ea75571fd1b7d5ed978371f59f108"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p8d00a28f901/narration.json",
+     "size": 4251,
+     "sha256": "3f955b1eb83bf67f0dfc47af02bb6c97f844319fa731113a82a7e052b5d91b28"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p8d00a28f901/plan.json",
+     "size": 6552,
+     "sha256": "aaf79562662fd4b958c8f17c00b1aaf33fe85c66c78f951597acf2253f0c7414"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p8d00a28f901/render.json",
+     "size": 3553,
+     "sha256": "590bc17ad9b5fa4695a94db13f04aa4a39514c0a6e6520b7cd3725acdc0678b6"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p8d00a28f901/subtitles.srt",
+     "size": 563,
+     "sha256": "77c0841488ce4436d41f91d97e94dcc7377a6fd5b289d96b039e68a0b66ebee5"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p8d00a28f901/sync.json",
+     "size": 3072,
+     "sha256": "c0d4306abd748241ddab5aa92e944dcc5364a172f56976250379987eeeb1db29"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p8d00a28f901/validation.json",
+     "size": 3135,
+     "sha256": "5d4e7dfa081976fc9eda94672ba645235d4c8d04e77a08f513e2793e6669dd43"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p8d00a28f901/audio/final.mp3",
+     "size": 859994,
+     "sha256": "887b4e870eac402b7b61d64b64603c14fef35b20bf02c9d5bcc19dca8086e4c7"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p8d00a28f901/audio/final.srt",
+     "size": 563,
+     "sha256": "77c0841488ce4436d41f91d97e94dcc7377a6fd5b289d96b039e68a0b66ebee5"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_p8d00a28f901.json",
+    "v2/data/director/projects/m5_p8d00a28f901/compile.json",
+    "v2/data/director/projects/m5_p8d00a28f901/context.json",
+    "v2/data/director/projects/m5_p8d00a28f901/instructions.md",
+    "v2/data/director/projects/m5_p8d00a28f901/narration.json",
+    "v2/data/director/projects/m5_p8d00a28f901/plan.json",
+    "v2/data/director/projects/m5_p8d00a28f901/render.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_p96a990dc9ba",
+   "projectName": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_p96a990dc9ba.json",
+    "v2/data/director/projects/m5_p96a990dc9ba"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_p96a990dc9ba.json",
+    "v2/data/director/projects/m5_p96a990dc9ba"
+   ],
+   "fileCount": 12,
+   "byteCount": 1253636,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_p96a990dc9ba.json",
+     "size": 4995,
+     "sha256": "df6737f2860ac2f5edc8342d9f23d8f936a1fd4e5acd9ff3860cdfd0719a9ba2"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p96a990dc9ba/compile.json",
+     "size": 30421,
+     "sha256": "88e8887a6c87fa86c6946e39b9f4eca5c4602dd82f58b9bf3596c6dd84b3d647"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p96a990dc9ba/context.json",
+     "size": 345490,
+     "sha256": "a472224ae9499cefedcd4fddadac0ddc14362e68279ecf8678bd7e58a1a67fea"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p96a990dc9ba/instructions.md",
+     "size": 3603,
+     "sha256": "cc073718dc87d3464982b436f73605a9997bb1c2edc9b0bef73d21fec6513864"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p96a990dc9ba/narration.json",
+     "size": 4228,
+     "sha256": "189801537167329ad6a8318d9bbdeb3c23b600d8a393d835cb4642efff43b8ff"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p96a990dc9ba/plan.json",
+     "size": 6607,
+     "sha256": "541747ec7f29d65f2c595f90b869d35b164598100b7a786b881ec8f660a3d262"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p96a990dc9ba/render.json",
+     "size": 3553,
+     "sha256": "12aafa006b6dd1ca2a9a9738655ed3ccb8f506af0088f7e5698ea61d7b794ce4"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p96a990dc9ba/subtitles.srt",
+     "size": 554,
+     "sha256": "46b36f128eed336a4ad6537997fce6e752a54b77dcb7b0651a4062ce796b0acb"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p96a990dc9ba/sync.json",
+     "size": 3096,
+     "sha256": "900cad7a658148a4036e034cbfc86a2ef76450cc8986e6b0a991ef5748893c9d"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p96a990dc9ba/validation.json",
+     "size": 3080,
+     "sha256": "d36a184c24d8baf5481c95dde8b8bbc02a2781afcd1cb3a16771a8e273a1f8bb"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p96a990dc9ba/audio/final.mp3",
+     "size": 847455,
+     "sha256": "5f073252dacabce74cee8e8ff25e26985c262d259941f7f99dad439fedd276c5"
+    },
+    {
+     "path": "v2/data/director/projects/m5_p96a990dc9ba/audio/final.srt",
+     "size": 554,
+     "sha256": "46b36f128eed336a4ad6537997fce6e752a54b77dcb7b0651a4062ce796b0acb"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_p96a990dc9ba.json",
+    "v2/data/director/projects/m5_p96a990dc9ba/compile.json",
+    "v2/data/director/projects/m5_p96a990dc9ba/context.json",
+    "v2/data/director/projects/m5_p96a990dc9ba/instructions.md",
+    "v2/data/director/projects/m5_p96a990dc9ba/narration.json",
+    "v2/data/director/projects/m5_p96a990dc9ba/plan.json",
+    "v2/data/director/projects/m5_p96a990dc9ba/render.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_pac22cd3a579",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_pac22cd3a579.json",
+    "v2/data/director/projects/m5_pac22cd3a579"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_pac22cd3a579.json",
+    "v2/data/director/projects/m5_pac22cd3a579"
+   ],
+   "fileCount": 12,
+   "byteCount": 1272412,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_pac22cd3a579.json",
+     "size": 5019,
+     "sha256": "0edb0f666602ee2e98699ea41b1fc6d61a4b50f293835039ff74428162b6ff7f"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pac22cd3a579/compile.json",
+     "size": 32655,
+     "sha256": "4936988826978bb7ac235a0238acd98f03fd2a0f8ce327a0ab147c49e234c961"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pac22cd3a579/context.json",
+     "size": 345514,
+     "sha256": "b46a352546e1df891e476dbe1574601f13dbcdc84c99d776ba54c0f26deb493f"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pac22cd3a579/instructions.md",
+     "size": 3601,
+     "sha256": "e7c76fd834097dad04ad92f84809175c26077d45fefad368ada3fa793351bf5e"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pac22cd3a579/narration.json",
+     "size": 4255,
+     "sha256": "bb7c1632f9d64c8309d7b92a77a68872b176d48ff09a0e3205b192c369ea0d79"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pac22cd3a579/plan.json",
+     "size": 6992,
+     "sha256": "07f1d186adfbb8571a2930ee857e64de5a11e09bb7e57ddd0bcd4bb9408db610"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pac22cd3a579/render.json",
+     "size": 256,
+     "sha256": "6930b038e880ddceeba02968f91f289f214cae9aa7e5469f9203cd8538c16112"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pac22cd3a579/subtitles.srt",
+     "size": 563,
+     "sha256": "be8fa34684ec3ff762096105f28d288f51c0c016bb1c113bd61d5a76323be5e8"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pac22cd3a579/sync.json",
+     "size": 3037,
+     "sha256": "ecb008e5b017ae0d751366d0d9cbff26597e597ea9da85a74c026eeaa5549b7a"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pac22cd3a579/validation.json",
+     "size": 3694,
+     "sha256": "80516d35eb8d88b51312a5315420616c83a194855f93ca19d5dfb113f5a8aa5a"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pac22cd3a579/audio/final.mp3",
+     "size": 866263,
+     "sha256": "31d3a01f57503af997bb40b22e5d18223eeb5eed3d983e4c55f339b2197146d8"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pac22cd3a579/audio/final.srt",
+     "size": 563,
+     "sha256": "be8fa34684ec3ff762096105f28d288f51c0c016bb1c113bd61d5a76323be5e8"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_pac22cd3a579.json",
+    "v2/data/director/projects/m5_pac22cd3a579/compile.json",
+    "v2/data/director/projects/m5_pac22cd3a579/context.json",
+    "v2/data/director/projects/m5_pac22cd3a579/instructions.md",
+    "v2/data/director/projects/m5_pac22cd3a579/narration.json",
+    "v2/data/director/projects/m5_pac22cd3a579/plan.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_pd377dc38561",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_pd377dc38561.json",
+    "v2/data/director/projects/m5_pd377dc38561"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_pd377dc38561.json",
+    "v2/data/director/projects/m5_pd377dc38561"
+   ],
+   "fileCount": 7,
+   "byteCount": 1229958,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_pd377dc38561.json",
+     "size": 5019,
+     "sha256": "836f0aea25fede3b80e79dd4cae13530e592d11dc81fe8f07896fc45631939ad"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pd377dc38561/context.json",
+     "size": 345514,
+     "sha256": "909fa2ac8cf5f059d3f24e4d9531151dfa35e94916ccd6ba42fc8734dfaaa8da"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pd377dc38561/instructions.md",
+     "size": 3601,
+     "sha256": "3905356b0d00db5854eba21bfd8c942491257f6f81c933725e1fd9369a1b307b"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pd377dc38561/narration.json",
+     "size": 4255,
+     "sha256": "3542491e05b0ff4fa8b378cd1bf6d868a67505e539c534ec0adaa3f0cd4176eb"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pd377dc38561/subtitles.srt",
+     "size": 563,
+     "sha256": "0ed1a7ef181e06ad6cd1e5f16806e702220abbf76ff9c4750548dce01e1bb69f"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pd377dc38561/audio/final.mp3",
+     "size": 870443,
+     "sha256": "7e2477bc7f7d6428a81c8210e3879c53b96b2d651480144b60dd0517a571e937"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pd377dc38561/audio/final.srt",
+     "size": 563,
+     "sha256": "0ed1a7ef181e06ad6cd1e5f16806e702220abbf76ff9c4750548dce01e1bb69f"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_pd377dc38561.json",
+    "v2/data/director/projects/m5_pd377dc38561/context.json",
+    "v2/data/director/projects/m5_pd377dc38561/instructions.md",
+    "v2/data/director/projects/m5_pd377dc38561/narration.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_pe443b86a8b0",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_pe443b86a8b0.json",
+    "v2/data/director/projects/m5_pe443b86a8b0"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_pe443b86a8b0.json",
+    "v2/data/director/projects/m5_pe443b86a8b0"
+   ],
+   "fileCount": 12,
+   "byteCount": 1284219,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_pe443b86a8b0.json",
+     "size": 5019,
+     "sha256": "0a74dd5b7dad5b0cb8f9519ab2a2b5a6fe2cdf00c0eef33e3c44be2515404ace"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pe443b86a8b0/compile.json",
+     "size": 31288,
+     "sha256": "c43a010569a0fc25f1096697b048cd18ede481c2563a69204847c4c2e54537b1"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pe443b86a8b0/context.json",
+     "size": 345514,
+     "sha256": "93c9adf348ee8d0755f4d1074bedfc76ee7c88ef3117adcc2b37c6acee596b92"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pe443b86a8b0/instructions.md",
+     "size": 3601,
+     "sha256": "b0105408a301bd9378b24a46b890bc2935f28542d369b41ff20dedcdc8156440"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pe443b86a8b0/narration.json",
+     "size": 4255,
+     "sha256": "6eefa1e9d792d5d7748f95d8fa505fedd89968e2c8dcf8fedfb6fe7f126337bd"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pe443b86a8b0/plan.json",
+     "size": 6681,
+     "sha256": "f1fb3da73941f726b294e7c4fce0a4156c5071bca08c704cb4434587b17a46cb"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pe443b86a8b0/render.json",
+     "size": 3539,
+     "sha256": "3a25ba3b246b00d22854e7c681f48a8e44413eed0bc5c2785d931d84f56e48ce"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pe443b86a8b0/subtitles.srt",
+     "size": 563,
+     "sha256": "89ff02e618e3abe9b1965b5e65e358dfb4a94130c897247ff02c65c48d84fc40"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pe443b86a8b0/sync.json",
+     "size": 3071,
+     "sha256": "e24f2ee9af9a5b6f503bac5f4b97ea91f78a5522b7f2b76e5273bc6f84d491c6"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pe443b86a8b0/validation.json",
+     "size": 3413,
+     "sha256": "f08b0d4740c746af921f8e580abe9fd5c5feccd9e4fc2ef96cf9f61ee3ab9365"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pe443b86a8b0/audio/final.mp3",
+     "size": 876712,
+     "sha256": "6c8b2bfa5dff2ed1dcd05dddb80382f965ea8c0c6f8d91e3797690867b23508b"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pe443b86a8b0/audio/final.srt",
+     "size": 563,
+     "sha256": "89ff02e618e3abe9b1965b5e65e358dfb4a94130c897247ff02c65c48d84fc40"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_pe443b86a8b0.json",
+    "v2/data/director/projects/m5_pe443b86a8b0/compile.json",
+    "v2/data/director/projects/m5_pe443b86a8b0/context.json",
+    "v2/data/director/projects/m5_pe443b86a8b0/instructions.md",
+    "v2/data/director/projects/m5_pe443b86a8b0/narration.json",
+    "v2/data/director/projects/m5_pe443b86a8b0/plan.json",
+    "v2/data/director/projects/m5_pe443b86a8b0/render.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_peae2295e392",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_peae2295e392.json",
+    "v2/data/director/projects/m5_peae2295e392"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_peae2295e392.json",
+    "v2/data/director/projects/m5_peae2295e392"
+   ],
+   "fileCount": 12,
+   "byteCount": 1269237,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_peae2295e392.json",
+     "size": 5019,
+     "sha256": "7f872fbd92ae3159a57b9862802a8afac86533a1901b05b9fdd3a47c4b938c3b"
+    },
+    {
+     "path": "v2/data/director/projects/m5_peae2295e392/compile.json",
+     "size": 30315,
+     "sha256": "391c9fe86144338732b8c1c888bb7086cd36888f5b9c2d187ba154c5ecc0a038"
+    },
+    {
+     "path": "v2/data/director/projects/m5_peae2295e392/context.json",
+     "size": 345514,
+     "sha256": "bcd2025be9c2dde89d4e2cdbc53d1bfae8a0a126ad8287f43de3ddb9071c4b07"
+    },
+    {
+     "path": "v2/data/director/projects/m5_peae2295e392/instructions.md",
+     "size": 3601,
+     "sha256": "ca9a7eca6f0230e2b3367052c0b558cff19c312122e5bd93dbedd9a06bf82bff"
+    },
+    {
+     "path": "v2/data/director/projects/m5_peae2295e392/narration.json",
+     "size": 4255,
+     "sha256": "e1b8a74065fc3d5d61a40d8845ade9cfa47033ee17731d263d5c24f8a94d1223"
+    },
+    {
+     "path": "v2/data/director/projects/m5_peae2295e392/plan.json",
+     "size": 6542,
+     "sha256": "7100df523425fc268d78311c095b7d2415c74f85161138ee8cf090db09b80aca"
+    },
+    {
+     "path": "v2/data/director/projects/m5_peae2295e392/render.json",
+     "size": 3533,
+     "sha256": "cc68176dad75a26103db2ae1b00bc63f3b5d92d3005e3a0f55b9c58d582cc3dc"
+    },
+    {
+     "path": "v2/data/director/projects/m5_peae2295e392/subtitles.srt",
+     "size": 563,
+     "sha256": "aa7e8b4e1fc75335b012ded1c787fa23050bf6ffa30dcf9a52a4981db9723dc5"
+    },
+    {
+     "path": "v2/data/director/projects/m5_peae2295e392/sync.json",
+     "size": 3069,
+     "sha256": "d84a4649148346e72d976023a91b1635c8c8439710311466596f75725878f4e3"
+    },
+    {
+     "path": "v2/data/director/projects/m5_peae2295e392/validation.json",
+     "size": 3135,
+     "sha256": "f0f2afc878ccd70de1c861d85bab950ba8ec25a807c95e1caa2ad42549f9f9bb"
+    },
+    {
+     "path": "v2/data/director/projects/m5_peae2295e392/audio/final.mp3",
+     "size": 863128,
+     "sha256": "1401e3d47029cbe27aa3a5a739131111831a9bdb86ac123257da4b247232fc89"
+    },
+    {
+     "path": "v2/data/director/projects/m5_peae2295e392/audio/final.srt",
+     "size": 563,
+     "sha256": "aa7e8b4e1fc75335b012ded1c787fa23050bf6ffa30dcf9a52a4981db9723dc5"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_peae2295e392.json",
+    "v2/data/director/projects/m5_peae2295e392/compile.json",
+    "v2/data/director/projects/m5_peae2295e392/context.json",
+    "v2/data/director/projects/m5_peae2295e392/instructions.md",
+    "v2/data/director/projects/m5_peae2295e392/narration.json",
+    "v2/data/director/projects/m5_peae2295e392/plan.json",
+    "v2/data/director/projects/m5_peae2295e392/render.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_pf03c2272471",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_pf03c2272471.json",
+    "v2/data/director/projects/m5_pf03c2272471"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_pf03c2272471.json",
+    "v2/data/director/projects/m5_pf03c2272471"
+   ],
+   "fileCount": 12,
+   "byteCount": 1264282,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_pf03c2272471.json",
+     "size": 5017,
+     "sha256": "83ed03c027ecc02dfdf7cf804894d7ff19a27331875547afdb7034379ac30d41"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf03c2272471/compile.json",
+     "size": 31349,
+     "sha256": "07366e77f14ba091fd442514b9a4cedbe18d573036613802dc9a4b6b3aa399a6"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf03c2272471/context.json",
+     "size": 345512,
+     "sha256": "8458684cc4b9508f12ce976d61bbf308db0dfa5aa47308f960f170d26ead0a83"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf03c2272471/instructions.md",
+     "size": 3601,
+     "sha256": "bc34e0a136fd82642dfe893321ba6d607ce1b168ada129afca112d9ca710fc5b"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf03c2272471/narration.json",
+     "size": 4253,
+     "sha256": "c0f871ce36eae56c9472ad0a000c0a1f44af86c5bc38df0854b2f938e8a42a05"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf03c2272471/plan.json",
+     "size": 6691,
+     "sha256": "8ddc5e762b890cd0fa31d74c2d4c8547e4f0852927e3b092a4195fd6380ed80a"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf03c2272471/render.json",
+     "size": 256,
+     "sha256": "c2859dbbc50109901a5e93d5a2ad0d14970f1c4865956327de26d9399bb16afb"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf03c2272471/subtitles.srt",
+     "size": 563,
+     "sha256": "eb6748dc1b1706fb95fcaec5ecb13e2b5cbafe4267cea322e25549e1e2d38bf4"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf03c2272471/sync.json",
+     "size": 3070,
+     "sha256": "fc4ef848d919baac38580cbcfcf3b191c1f72dccaea5de7d13481fead288c5ee"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf03c2272471/validation.json",
+     "size": 3413,
+     "sha256": "16c7efd5197b2181cae6ce0d3a77eb123b49cb7e0cbc11f2cb251441fe948d74"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf03c2272471/audio/final.mp3",
+     "size": 859994,
+     "sha256": "47a0464fee83c1d3054391642f6d38fb5eb568498538dac05c6740ed06d68bf0"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf03c2272471/audio/final.srt",
+     "size": 563,
+     "sha256": "eb6748dc1b1706fb95fcaec5ecb13e2b5cbafe4267cea322e25549e1e2d38bf4"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_pf03c2272471.json",
+    "v2/data/director/projects/m5_pf03c2272471/compile.json",
+    "v2/data/director/projects/m5_pf03c2272471/context.json",
+    "v2/data/director/projects/m5_pf03c2272471/instructions.md",
+    "v2/data/director/projects/m5_pf03c2272471/narration.json",
+    "v2/data/director/projects/m5_pf03c2272471/plan.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_pf04869e8120",
+   "projectName": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_pf04869e8120.json",
+    "v2/data/director/projects/m5_pf04869e8120"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_pf04869e8120.json",
+    "v2/data/director/projects/m5_pf04869e8120"
+   ],
+   "fileCount": 12,
+   "byteCount": 1247147,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_pf04869e8120.json",
+     "size": 4995,
+     "sha256": "43463842d01326270fe120140e6c6b8d1bea6bdf6c115e6ca92cbb0e57a3a0c9"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf04869e8120/compile.json",
+     "size": 30400,
+     "sha256": "10ee90983bc8611a25ce1b99625757427cd50ed5273b61577635a59c51d70b11"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf04869e8120/context.json",
+     "size": 345490,
+     "sha256": "693eee43cc92dd46117ef95d96e38affc909c621e6c4284def523bdb0746e0e3"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf04869e8120/instructions.md",
+     "size": 3603,
+     "sha256": "eeb9acddf2be907c2a44b928e1f79b8293e42613afb8df70d3cc1038f7244384"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf04869e8120/narration.json",
+     "size": 4228,
+     "sha256": "62e8a71a3a577dd57fcf7c096780d294ea1ad3d0bc3345cf5f46b2b23f4e3263"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf04869e8120/plan.json",
+     "size": 6592,
+     "sha256": "2c78f2f778ba7adc54ce2caec3d564ea7f3cf68b4b0de213e1e37cedb8754a1b"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf04869e8120/render.json",
+     "size": 256,
+     "sha256": "35913dc1beb7d5b2e28a52ba2d373b3dca5f5b6b457167907adca1ddd0ce39cf"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf04869e8120/subtitles.srt",
+     "size": 554,
+     "sha256": "b83567c7af7dede12d01f27bc1cc0d2c16ef19f0f6c22809a2e2b4df9bcb6b18"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf04869e8120/sync.json",
+     "size": 3075,
+     "sha256": "a8b9928a39f483bab6d483ad8e5dd469ff84d0d45a8b4fce25222c35c4362e17"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf04869e8120/validation.json",
+     "size": 3080,
+     "sha256": "b4261d41704216863267533264e3e992a4fc6e0d8de7c4be981fa8357f494af0"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf04869e8120/audio/final.mp3",
+     "size": 844320,
+     "sha256": "4b0b3998f174ee1b6968cd85089358ade6fcdf820696e6f37b13362d6dae13a0"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf04869e8120/audio/final.srt",
+     "size": 554,
+     "sha256": "b83567c7af7dede12d01f27bc1cc0d2c16ef19f0f6c22809a2e2b4df9bcb6b18"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_pf04869e8120.json",
+    "v2/data/director/projects/m5_pf04869e8120/compile.json",
+    "v2/data/director/projects/m5_pf04869e8120/context.json",
+    "v2/data/director/projects/m5_pf04869e8120/instructions.md",
+    "v2/data/director/projects/m5_pf04869e8120/narration.json",
+    "v2/data/director/projects/m5_pf04869e8120/plan.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_pf4edc81443b",
+   "projectName": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_pf4edc81443b.json",
+    "v2/data/director/projects/m5_pf4edc81443b"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_pf4edc81443b.json",
+    "v2/data/director/projects/m5_pf4edc81443b"
+   ],
+   "fileCount": 12,
+   "byteCount": 1250666,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_pf4edc81443b.json",
+     "size": 4991,
+     "sha256": "7d3d006bcf0c9698c7e6f76206db084bd7ab7855919649bf040d1415396eef3a"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf4edc81443b/compile.json",
+     "size": 30721,
+     "sha256": "771dfd7720a8b5d5f00d235ba05520a1d00fb18b14f209673cf0b443882e5c76"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf4edc81443b/context.json",
+     "size": 345486,
+     "sha256": "04d6eac5abfe329e00bac5de803a34c786ac3dd2ffb11a059a2a8930e164a41b"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf4edc81443b/instructions.md",
+     "size": 3603,
+     "sha256": "8d783901bea1c32e65c87e4f7e8aceba9c2293fc197d932c43309651852d264d"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf4edc81443b/narration.json",
+     "size": 4224,
+     "sha256": "e3353ad3e33d79ef54daa976e24a38044d2634dbc8301ee71a5815fafbfad639"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf4edc81443b/plan.json",
+     "size": 6597,
+     "sha256": "3fd8df3210fae7c0beae7c471fbfcd2ec66e5285567731d444c1800ef585e0ec"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf4edc81443b/render.json",
+     "size": 256,
+     "sha256": "69770918c9f3394a730852053ef235afedfc8198d6f72ccf2f83ec5d5533033f"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf4edc81443b/subtitles.srt",
+     "size": 554,
+     "sha256": "bd41c15180cb3f4f6d98a2b4044475ed488a3c0ea0de30365e04c3ed4fc28c40"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf4edc81443b/sync.json",
+     "size": 3090,
+     "sha256": "ef82b6c6fc3d14bdf4da1317d85bc7e29159ec567d02caf2b1517caea6c3f37f"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf4edc81443b/validation.json",
+     "size": 3135,
+     "sha256": "601245b34543ab137fc2bb100e5367cae203c97931aadf41560653e24ad70811"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf4edc81443b/audio/final.mp3",
+     "size": 847455,
+     "sha256": "d98393c80142fa3c2490f70e3e263bd18e517748661fd08fdb4453716f288bad"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf4edc81443b/audio/final.srt",
+     "size": 554,
+     "sha256": "bd41c15180cb3f4f6d98a2b4044475ed488a3c0ea0de30365e04c3ed4fc28c40"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_pf4edc81443b.json",
+    "v2/data/director/projects/m5_pf4edc81443b/compile.json",
+    "v2/data/director/projects/m5_pf4edc81443b/context.json",
+    "v2/data/director/projects/m5_pf4edc81443b/instructions.md",
+    "v2/data/director/projects/m5_pf4edc81443b/narration.json",
+    "v2/data/director/projects/m5_pf4edc81443b/plan.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_pf6e616dbbdd",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_pf6e616dbbdd.json",
+    "v2/data/director/projects/m5_pf6e616dbbdd"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_pf6e616dbbdd.json",
+    "v2/data/director/projects/m5_pf6e616dbbdd"
+   ],
+   "fileCount": 12,
+   "byteCount": 1269461,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_pf6e616dbbdd.json",
+     "size": 5019,
+     "sha256": "d8325c0731844a0ae9f912b0cddc86159e9b96eb4f3dd2a03f3600e54a97ed01"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf6e616dbbdd/compile.json",
+     "size": 31306,
+     "sha256": "7a8ac0ce88b6a54eae9d9d44f47454face2a867e8c7b7fb516cb76aaccf4036a"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf6e616dbbdd/context.json",
+     "size": 345514,
+     "sha256": "046537e0c4b09db740d4af4ec1e583c7444c974db1cc9182125a2e60bb99698d"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf6e616dbbdd/instructions.md",
+     "size": 3601,
+     "sha256": "6bd8128134e3c93cbee76b3b5180b6c8465926f211f15535be942640d72e24fa"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf6e616dbbdd/narration.json",
+     "size": 4255,
+     "sha256": "c1474737b5c09fc76ac8ce409e9d31704a97e1ff99d4330bacbc4d0aee8305f3"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf6e616dbbdd/plan.json",
+     "size": 6681,
+     "sha256": "685520db8feabb0f1a213581b26c831e8ac6303f1af25817f4b6545418110462"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf6e616dbbdd/render.json",
+     "size": 256,
+     "sha256": "d71bd6ea083bdef6d4ccde5a9943cc1833633bee8eb8a595357f8213bfd0303d"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf6e616dbbdd/subtitles.srt",
+     "size": 563,
+     "sha256": "032c11266e409daa477b7a07cbe7c3ba07f6cb443379082476987272bd313d8a"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf6e616dbbdd/sync.json",
+     "size": 3072,
+     "sha256": "243c3cc0ffb92406bc6227b55f8971998c5b9875183cda0b49f28b7d7b2e0261"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf6e616dbbdd/validation.json",
+     "size": 3413,
+     "sha256": "6c6c27bcdb52dd6c04b398f3fafe3fb6f2584f8864b81c7ec3f9f3a328608031"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf6e616dbbdd/audio/final.mp3",
+     "size": 865218,
+     "sha256": "009f4076da600fecdc51b7a12c0836a80e02f4b88b8b468f6d4b25fe166fcc2f"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pf6e616dbbdd/audio/final.srt",
+     "size": 563,
+     "sha256": "032c11266e409daa477b7a07cbe7c3ba07f6cb443379082476987272bd313d8a"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_pf6e616dbbdd.json",
+    "v2/data/director/projects/m5_pf6e616dbbdd/compile.json",
+    "v2/data/director/projects/m5_pf6e616dbbdd/context.json",
+    "v2/data/director/projects/m5_pf6e616dbbdd/instructions.md",
+    "v2/data/director/projects/m5_pf6e616dbbdd/narration.json",
+    "v2/data/director/projects/m5_pf6e616dbbdd/plan.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  },
+  {
+   "projectId": "m5_pfff52b12982",
+   "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+   "sourceMilestone": "M5.x",
+   "originalPaths": [
+    "v2/data/director/projects/m5_pfff52b12982.json",
+    "v2/data/director/projects/m5_pfff52b12982"
+   ],
+   "archivePaths": [
+    "v2/data/director/projects/m5_pfff52b12982.json",
+    "v2/data/director/projects/m5_pfff52b12982"
+   ],
+   "fileCount": 12,
+   "byteCount": 1272999,
+   "sha256Files": [
+    {
+     "path": "v2/data/director/projects/m5_pfff52b12982.json",
+     "size": 5015,
+     "sha256": "65ac756877a00e77b22ea58775bdf30e71127627d6ea6d2f58811d0f7ac614a9"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pfff52b12982/compile.json",
+     "size": 31481,
+     "sha256": "758350457e664aeeaa0ebfb022395e3c267d577ac997cf14c582e2bac4a251bd"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pfff52b12982/context.json",
+     "size": 345510,
+     "sha256": "30d1d43212333e1828e7ac152384b66219c8acbbc80c320b7b57000e4d391e8b"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pfff52b12982/instructions.md",
+     "size": 3601,
+     "sha256": "02bd98b41e8ed152bbb6780bbfab517ed4cc57b1ffee123a3310ebfb07999df3"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pfff52b12982/narration.json",
+     "size": 4251,
+     "sha256": "204051d2f149678040a78c07660c195460f17d0522551556a54f017348dfa98b"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pfff52b12982/plan.json",
+     "size": 6721,
+     "sha256": "f2a432ffb8d758a9ac42fa4bfdd64d003d49b400a60878e94caa4c2270aa8238"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pfff52b12982/render.json",
+     "size": 3563,
+     "sha256": "0b4290126e1cfec0610e3e1a041ffa08a2518a9697eaae286cdb8c18eea86e6a"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pfff52b12982/subtitles.srt",
+     "size": 563,
+     "sha256": "4c132ada0ec094a54a43667763a2d7e0caea70dcf1b45224be5e6906e8df1b0d"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pfff52b12982/sync.json",
+     "size": 3100,
+     "sha256": "d2e79498347e7de9a8c2632a70015d928d6a2e030074dcb22b59935ee202c83c"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pfff52b12982/validation.json",
+     "size": 3413,
+     "sha256": "c125e0996514a2c36ca6ee1fb5d84fe95f9565e13f44f2dec44f2d7959789b00"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pfff52b12982/audio/final.mp3",
+     "size": 865218,
+     "sha256": "fbb5b3127c509da7fd63bbd7ce01051a1e0285e8214049685982232bf8ea08b9"
+    },
+    {
+     "path": "v2/data/director/projects/m5_pfff52b12982/audio/final.srt",
+     "size": 563,
+     "sha256": "4c132ada0ec094a54a43667763a2d7e0caea70dcf1b45224be5e6906e8df1b0d"
+    }
+   ],
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "referenceSample": [
+    "v2/data/director/projects/m5_pfff52b12982.json",
+    "v2/data/director/projects/m5_pfff52b12982/compile.json",
+    "v2/data/director/projects/m5_pfff52b12982/context.json",
+    "v2/data/director/projects/m5_pfff52b12982/instructions.md",
+    "v2/data/director/projects/m5_pfff52b12982/narration.json",
+    "v2/data/director/projects/m5_pfff52b12982/plan.json",
+    "v2/data/director/projects/m5_pfff52b12982/render.json"
+   ],
+   "restoreInstructions": "Copy the two archived paths back to D:\\AI-Motion-Studio-V2 preserving relative paths; verify SHA-256 from this manifest; do not overwrite a newer project with the same ID.",
+   "movedAt": "2026-11-30 09:37:52",
+   "integrityVerified": true
+  }
+ ],
+ "skipped": [
+  {
+   "projectId": "m4-story",
+   "result": "SKIPPED_SAFETY_CHECK",
+   "reason": "Revalidation failed: TRACKED_FILES,ACTIVE_TOOL_REFERENCE"
+  },
+  {
+   "projectId": "m5_p092d737a4c0",
+   "result": "SKIPPED_SAFETY_CHECK",
+   "reason": "Revalidation failed: ACTIVE_JOB_SCENE"
+  }
+ ],
+ "restoreContract": "Use this manifest, verify SHA-256, restore exact relative paths, never overwrite a newer same-ID project, no Git reset or model/runtime download required."
+}

@@ -1,0 +1,104 @@
+{
+  "run_id": "20261206-195148",
+  "source_files": [
+    {
+      "path": "modules/voice/backend/main.py",
+      "bytes": 82721,
+      "sha256": "934290139684ee2fef9e633a96374a690237a469e0de8b9a533577b038607fe1"
+    },
+    {
+      "path": "modules/voice/backend/backend_paths.py",
+      "bytes": 4207,
+      "sha256": "4283ca76fe73c49e2ff6b81519182f788e3c448be8132b1d010d25fa69163cce"
+    },
+    {
+      "path": "tools/tests/test_c2b2b1_voice_backend_write_paths.py",
+      "bytes": 10147,
+      "sha256": "a42bd1e1947ef27e2e4eeb803a972ce31c51865376d7a33577de436633a4236d"
+    }
+  ],
+  "import_time_module_level": {
+    "mkdir_calls": [
+      {
+        "line": 1605,
+        "call": "CUSTOM_DICT_DIR.mkdir"
+      }
+    ],
+    "FileHandler_constructor_calls": [
+      {
+        "line": 69,
+        "call": "LazyRotatingFileHandler"
+      }
+    ],
+    "LazyRotatingFileHandler_calls": [
+      {
+        "line": 69,
+        "call": "LazyRotatingFileHandler"
+      }
+    ],
+    "resolver_calls": [
+      {
+        "line": 63,
+        "call": "resolve_backend_write_paths"
+      }
+    ],
+    "LOG_DIR_assignment_lines": [
+      64
+    ],
+    "PREVIEW_CLEANUP_RECORD_assignment_lines": [
+      65
+    ],
+    "LOG_DIR_load_lines": [
+      69
+    ],
+    "PREVIEW_CLEANUP_RECORD_load_lines": [
+      515
+    ]
+  },
+  "helper_safety": {
+    "mkdir_calls": [
+      {
+        "line": 109,
+        "call": "parent.mkdir",
+        "function": "emit"
+      }
+    ],
+    "resolver_has_mkdir": [],
+    "handler_init_has_mkdir": [],
+    "handler_emit_has_mkdir": [
+      {
+        "line": 109,
+        "call": "parent.mkdir",
+        "function": "emit"
+      }
+    ],
+    "lazy_handler_delay_forced": true
+  },
+  "probes": {
+    "backend_paths_import_prod_logs_and_cache_unchanged": "PASS",
+    "t03_static_no_LOG_DIR_mkdir": true,
+    "t03_no_base_RotatingFileHandler_import": true,
+    "t04_lazy_dir_created_on_first_emit": "PASS"
+  },
+  "known_out_of_scope_import_effects": [
+    {
+      "file": "modules/voice/backend/config.py",
+      "lines": "177-203",
+      "effect": "_ensure_config_side_effects creates config-owned directories after successful validation; QA mode creates them inside the QA run root. main.py imports config, so this C2-B1 effect still runs on main import."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "lines": "1605",
+      "effect": "CUSTOM_DICT_DIR.mkdir(parents=True, exist_ok=True) remains a module-level import-time side effect for the dictionary root. It is outside the LOG_DIR / preview-record scope and was not changed."
+    },
+    {
+      "file": "modules/voice/backend/config.py",
+      "lines": "323-325",
+      "effect": "_ensure_config_side_effects(_VOICE_PATHS) and setup_hf_env() run at config import; HF env vars are set."
+    },
+    {
+      "note": "No main.py import was executed in this audit. B2B1 proves its own module-level LOG_DIR/record code is side-effect free; global import side effects from imported modules remain outside this slice."
+    }
+  ],
+  "result": "PASS_SCOPED_WITH_DOCUMENTED_OUT_OF_SCOPE_IMPORT_EFFECTS"
+}

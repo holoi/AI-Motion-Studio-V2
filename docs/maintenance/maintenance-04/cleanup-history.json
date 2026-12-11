@@ -1,0 +1,64 @@
+{
+  "type": "CLEANUP_HISTORY",
+  "generatedAt": "2026-11-30 10:33:49",
+  "fixtureOperations": [
+    {
+      "name": "render_success_dry_run_separates_status",
+      "status": "PASS",
+      "evidence": {
+        "RENDER_STATUS": "success",
+        "CLEANUP_STATUS": "DRY_RUN",
+        "manifest": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\render\\demo\\abc123456789\\m4-cleanup-manifest.json",
+        "outcomes": [],
+        "files": 2,
+        "elapsedSeconds": 0.003,
+        "reason": ""
+      }
+    },
+    {
+      "name": "render_success_intermediate_cleanup",
+      "status": "PASS",
+      "evidence": {
+        "RENDER_STATUS": "success",
+        "CLEANUP_STATUS": "CLEANED",
+        "manifest": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\render\\demo\\abc123456789\\m4-cleanup-manifest.json",
+        "outcomes": [
+          {
+            "path": "joined.mp4",
+            "result": "REMOVED"
+          },
+          {
+            "path": "concat.txt",
+            "result": "REMOVED"
+          }
+        ],
+        "files": 2,
+        "elapsedSeconds": 0.005,
+        "reason": ""
+      }
+    },
+    {
+      "name": "render_success_keeps_parts_and_final",
+      "status": "PASS",
+      "evidence": {
+        "parts": 400,
+        "final": 1000
+      }
+    },
+    {
+      "name": "preview_cleanup_keeps_protected_and_record",
+      "status": "PASS",
+      "evidence": {
+        "removed": [
+          "preview_1700000000000000004.wav",
+          "preview_1700000000000000003.wav",
+          "preview_1700000000000000002.wav"
+        ],
+        "status": "CLEANED"
+      }
+    }
+  ],
+  "productionBytesDeleted": 0,
+  "productionFilesDeleted": 0,
+  "policy": "Maintenance 04 cleanup was exercised only on TEST_FIXTURE outside the workspace."
+}

@@ -1,0 +1,12 @@
+{
+  "run": "20261208-023500",
+  "registry": {
+    "test": "registry_qa_routing_no_prod_touch",
+    "result": "PASS",
+    "detail": "QA uses PathManager voice_registry_file under QA run root; prod voices.json unchanged; atomic write creates QA file."
+  },
+  "model_download": {
+    "result": "PARTIAL/BLOCKED_IN_QA",
+    "detail": "/tts/start_download returns 403 in QA mode; resource dirs treated as shared read-only source and not mkdir in QA. No real download/network executed. Full download destination isolation for mutable model installs not implemented because instruction forbids model mutation and real downloads."
+  }
+}

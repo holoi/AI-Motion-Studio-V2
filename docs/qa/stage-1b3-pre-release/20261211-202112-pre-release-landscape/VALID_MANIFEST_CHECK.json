@@ -1,0 +1,43 @@
+{
+  "task_id": "d49943a8d71b",
+  "chunks": [
+    {
+      "index": 0,
+      "audio_path": "/tts/download_file?path=d49943a8d71b/chunk_0.wav",
+      "resolved": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\modules\\voice\\data\\audio\\d49943a8d71b\\chunk_0.wav",
+      "exists": true
+    },
+    {
+      "index": 1,
+      "audio_path": "/tts/download_file?path=d49943a8d71b/chunk_1.wav",
+      "resolved": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\modules\\voice\\data\\audio\\d49943a8d71b\\chunk_1.wav",
+      "exists": true
+    },
+    {
+      "index": 2,
+      "audio_path": "/tts/download_file?path=d49943a8d71b/chunk_2.wav",
+      "resolved": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\modules\\voice\\data\\audio\\d49943a8d71b\\chunk_2.wav",
+      "exists": true
+    },
+    {
+      "index": 3,
+      "audio_path": "/tts/download_file?path=d49943a8d71b/chunk_3.wav",
+      "resolved": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\modules\\voice\\data\\audio\\d49943a8d71b\\chunk_3.wav",
+      "exists": true
+    },
+    {
+      "index": 4,
+      "audio_path": "/tts/download_file?path=d49943a8d71b/chunk_4.wav",
+      "resolved": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\modules\\voice\\data\\audio\\d49943a8d71b\\chunk_4.wav",
+      "exists": true
+    },
+    {
+      "index": 5,
+      "audio_path": "/tts/download_file?path=d49943a8d71b/chunk_5.wav",
+      "resolved": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\modules\\voice\\data\\audio\\d49943a8d71b\\chunk_5.wav",
+      "exists": true
+    }
+  ],
+  "all_accepted": true,
+  "count": 6
+}

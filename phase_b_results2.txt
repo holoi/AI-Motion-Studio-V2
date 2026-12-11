@@ -1,0 +1,36 @@
+===== CMD: git ls-files -- docs/qa/m5-13/ docs/M5_13_CURRENT_STATE.md docs/M5_13_CONTACT_SIGNAL_VALIDATION.md tools/m513_*.py =====
+RETURNCODE: 0
+--- STDOUT ---
+--- STDERR ---
+
+
+===== CMD: git ls-files -- docs/qa/m5-14/ docs/M5_14_CURRENT_STATE.md docs/M5_14_CONTACT_SIGNAL_VALIDATION.md tools/m514_*.py =====
+RETURNCODE: 0
+--- STDOUT ---
+--- STDERR ---
+
+
+===== CMD: git ls-files -- docs/qa/action-review-hotfix-01/ docs/PROJECT_STATUS.md docs/qa/m5-14/contact-validator-correction.json tools/m514_validate_contact.py =====
+RETURNCODE: 0
+--- STDOUT ---
+--- STDERR ---
+
+
+===== CMD: git log --oneline -5 =====
+RETURNCODE: 0
+--- STDOUT ---
+a0592ed Maintenance 03: run-owned QA scratch and read-only Storage Manager
+7523271 M5.8.2: hotfix composition/action contracts and render QA dialogue
+ff96495 M5.8.1: stabilize anthropomorphic timing and registration
+8be19c1 M5.8: native anthropomorphic humanoid runtime and QA evidence
+079793d M5.7: extensible voice registry and library foundation
+--- STDERR ---
+
+
+===== CMD: git rev-parse HEAD =====
+RETURNCODE: 0
+--- STDOUT ---
+a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d
+--- STDERR ---
+
+

@@ -1,0 +1,97 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>M5.9 motion probe</title>
+<style>
+  body { margin: 0; background: #101820; color: #e8f2f6; font: 12px system-ui, sans-serif; }
+  .stage { position: relative; width: 900px; height: 520px; }
+  .host { position: absolute; top: 20px; width: 300px; height: 300px; }
+  #human { left: 20px; } #anthro { left: 340px; }
+  pre { position: absolute; left: 660px; top: 20px; width: 220px; white-space: pre-wrap; }
+</style>
+<div class="stage">
+  <div class="host" id="human"></div>
+  <div class="host" id="anthro"></div>
+  <div class="host" id="animal" style="left: 660px; top: 20px;"></div>
+  <pre id="result">PENDING</pre>
+</div>
+<script src="/v2/scenes/m4_m5_pm58anthroqa_s1/gsap.min.js"></script>
+<script type="module">
+const result = document.getElementById('result');
+const round = (n) => Number.isFinite(n) ? Math.round(n * 100) / 100 : null;
+const rect = (el) => { const r = el.getBoundingClientRect(); return { l: round(r.left), t: round(r.top), r: round(r.right), b: round(r.bottom), w: round(r.width), h: round(r.height) }; };
+const sole = (group, path) => {
+  if (!group || !path) return null;
+  const m = group.getScreenCTM();
+  if (!m) return null;
+  const pts = [], n = 96, len = path.getTotalLength();
+  for (let i = 0; i <= n; i++) {
+    const p = path.getPointAtLength(len * i / n), q = new DOMPoint(p.x, p.y).matrixTransform(m);
+    pts.push({ x: q.x, y: q.y });
+  }
+  const best = Math.max(...pts.map((p) => p.y));
+  const patch = pts.filter((p) => p.y >= best - 0.5);
+  return { x: round(patch.reduce((a, p) => a + p.x, 0) / patch.length), y: round(best), patch: patch.length };
+};
+const sampleRig = (rig, timeline, name, times) => {
+  const frames = [];
+  for (const time of times) {
+    timeline.totalTime(time, false);
+    const g = rig.el;
+    const left = g.banChanGL ? rect(g.banChanGL) : null;
+    const right = g.banChanGR ? rect(g.banChanGR) : null;
+    const head = g.dau ? rect(g.dau) : null;
+    const hip = g.hongL ? rect(g.hongL) : null;
+    const soleL = sole(g.banChanGL, g.banNgL && g.banNgL.querySelector('path'));
+    const soleR = sole(g.banChanGR, g.banNgR && g.banNgR.querySelector('path'));
+    frames.push({ time, x: round(rig.s.x), y: round(rig.s.y), huong: round(rig.s.huong),
+      left, right, head, hip, soleL, soleR,
+      legs: { duiL: round(rig.s.duiL), ongL: round(rig.s.ongL), duiR: round(rig.s.duiR), ongR: round(rig.s.ongR) },
+      face: { cuoi: round(rig.s.cuoi), mieng: round(rig.s.mieng), matY: round(rig.s.matY), dau: round(rig.s.dau) } });
+  }
+  return { name, frames };
+};
+const times = (duration, step = 1 / 30) => { const out = []; for (let t = 0; t <= duration + 1e-6; t += step) out.push(round(t)); return out; };
+const sampleState = (rig, timeline, times) => {
+  const out = [];
+  for (const time of times) {
+    timeline.totalTime(time, false);
+    out.push({ time, x: round(rig.s.x), y: round(rig.s.y), huong: round(rig.s.huong),
+      head: rig.el.dau ? rect(rig.el.dau) : null,
+      pose: { duiL: round(rig.s.duiL), duiR: round(rig.s.duiR), ongL: round(rig.s.ongL), ongR: round(rig.s.ongR),
+        than: round(rig.s.than), dau: round(rig.s.dau), cuoi: round(rig.s.cuoi), mieng: round(rig.s.mieng) } });
+  }
+  return out;
+};
+try {
+  const { createCharacter, createAnthropomorphic, createPet, sequence } = await import('/runtime/index.js');
+  const human = createCharacter(document.getElementById('human'), { id: 'vet', config: null });
+  const anthro = createAnthropomorphic(document.getElementById('anthro'), { id: 'qa_anthro_capybara' });
+  const animal = createPet(document.getElementById('animal'), { species: 'dog', config: null });
+
+  const humanSeq = sequence(human.rig, [['walk', 4, 140]], { gap: 0, breathe: false });
+  const hFrames = sampleRig(human.rig, humanSeq, 'human', times(humanSeq.duration())).frames;
+
+  const anthroSeq = sequence(anthro.rig, [['march', 6]], { gap: 0, breathe: false });
+  const aFrames = sampleRig(anthro.rig, anthroSeq, 'anthro', times(anthroSeq.duration())).frames;
+
+  const humanExpr = sequence(human.rig, [['idle', 1], ['express', 'happy', 1.2], ['express', 'sad', 1.2], ['idle', 1]], { gap: 0, breathe: false });
+  const eFrames = sampleRig(human.rig, humanExpr, 'expression', times(humanExpr.duration())).frames;
+
+  const transitionSeq = sequence(human.rig, [['idle', 1], ['walk', 4, 120], ['turn', 'right', 0.5, 0.6], ['idle', 1]], { gap: 0.1, breathe: false });
+  const tFrames = sampleState(human.rig, transitionSeq, times(transitionSeq.duration(), 1 / 20));
+
+  const animalSeq = sequence(animal.rig, [['walk', 4, 120]], { gap: 0, breathe: false });
+  const pFrames = sampleState(animal.rig, animalSeq, times(animalSeq.duration(), 1 / 20));
+
+  const errs = [];
+  for (const f of hFrames) for (const [k, r] of [['left', f.left], ['right', f.right], ['head', f.head]]) if (!r || !r.w || !r.h) errs.push(`human ${f.time}s ${k} empty`);
+  for (const f of aFrames) for (const [k, r] of [['left', f.left], ['right', f.right], ['head', f.head]]) if (!r || !r.w || !r.h) errs.push(`anthro ${f.time}s ${k} empty`);
+  for (const f of tFrames) if (!f.head || !f.head.w) errs.push(`transition ${f.time}s head empty`);
+  result.textContent = JSON.stringify({ ok: !errs.length, errors: errs.slice(0, 10),
+    human: hFrames, anthro: aFrames, expression: eFrames, transition: tFrames, animal: pFrames });
+} catch (error) {
+  result.textContent = JSON.stringify({ ok: false, error: String(error && error.stack || error) });
+}
+</script>
+</body>
+</html>

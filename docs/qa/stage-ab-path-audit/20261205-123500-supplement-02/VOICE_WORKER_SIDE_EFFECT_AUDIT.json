@@ -1,0 +1,103 @@
+{
+  "audit": "supplement-02 / Task E - voice worker side-effect audit",
+  "date": "2026-12-05",
+  "status": "SOURCE_AUDITED",
+  "method": "Static read of tools/m5_voice_service.py, tools/m5_voice_proxy.py, tools/m5_dialogue.py, tools/m5_voice_registry.py, modules/voice/backend/config.py, modules/voice/backend/main.py, modules/voice/backend/tts_engine.py, modules/voice/taogiongdoc/storage.py. No worker started or stopped, no TTS run.",
+  "components": {
+    "tools/m5_voice_service.py": "Lifecycle manager; the ONLY component allowed to start/stop the internal worker.",
+    "tools/m5_voice_proxy.py": "Browser-only safe forwarding surface at /v2/api/voice/*.",
+    "tools/m5_dialogue.py": "Multi-character dialogue orchestration; stores dialogue revisions beside the M5 project and calls fixed worker routes.",
+    "tools/m5_voice_registry.py": "Reads/writes modules/voice/registry/voices.json; largely read-only health/profiles.",
+    "modules/voice/backend/main.py": "Copied FastAPI worker; the process that actually writes audio/task data.",
+    "modules/voice/backend/config.py": "V2-local root/config resolution.",
+    "modules/voice/backend/tts_engine.py": "Piper/VieNeu synthesis and task manifest writes."
+  },
+  "processLaunch": {
+    "launcher": "tools/m5_voice_service.py",
+    "command": "[modules/voice/.venv/Scripts/python.exe, -m, uvicorn, main:app, --app-dir, modules/voice/backend, --host, 127.0.0.1, --port, <V2_VOICE_PORT|8130>, --log-level, warning]",
+    "cwd": "modules/voice",
+    "bind": "127.0.0.1 only (no external interface)",
+    "detached": "Windows CREATE_NEW_PROCESS_GROUP | DETACHED_PROCESS; stdin=DEVNULL",
+    "stdoutStderr": "appended to run/voice.log",
+    "stateFile": "run/voice-service.json (pid, port, signature, startedAt, root, voiceRoot)",
+    "stopSafety": "owned() verifies PID alive + signature hash + command line contains 'uvicorn', 'main:app', 'modules\\voice\\backend'; otherwise refuses. Uses taskkill /PID <pid> /T /F only for the owned PID and then removes the state file.",
+    "duplicateProtection": "refuses to start if the port is foreign-owned; returns already-running if owned+healthy",
+    "preflight": "requires .venv python, piper minhquang/ngochuyen .onnx + .onnx.json, and ffmpeg on PATH or V2_FFMPEG_DIR"
+  },
+  "environmentVariables": {
+    "V2_VOICE_PORT": { "default": "8130", "usedBy": "m5_voice_service, m5_voice_proxy" },
+    "V2_ROOT": { "default": "<repo>", "injectedBy": "m5_voice_service.start()", "usedBy": "worker" },
+    "V2_FFMPEG_DIR": { "default": "", "usedBy": "m5_voice_service.preflight, backend/config._resolve_tool" },
+    "V2_FFMPEG": { "default": "", "usedBy": "backend/config._resolve_tool" },
+    "V2_FFPROBE": { "default": "", "usedBy": "backend/config._resolve_tool" },
+    "V2_PREVIEW_CACHE_MAX_BYTES": { "default": "33554432 (32 MiB)", "usedBy": "backend/config.py" },
+    "V2_PREVIEW_CACHE_MAX_AGE_SECONDS": { "default": "86400 (24h)", "usedBy": "backend/config.py" },
+    "V2_PREVIEW_CACHE_MAX_FILES": { "default": "50", "usedBy": "backend/config.py" },
+    "AUDIO_IO_WORKERS": { "default": "2", "usedBy": "backend/main.py thread pool" },
+    "PYTHONUTF8": { "injected": "1" },
+    "PYTHONIOENCODING": { "injected": "utf-8" },
+    "PYTHONPATH": { "injected": "backend + voice root + existing" },
+    "HF_HOME": { "setBy": "backend/config.setup_hf_env", "value": "modules/voice/data/huggingface" },
+    "HUGGINGFACE_HUB_CACHE": { "setBy": "backend/config.setup_hf_env", "value": "modules/voice/data/huggingface/hub" },
+    "HF_ENDPOINT": { "setBy": "config.set_use_mirror when enabled", "value": "https://hf-mirror.com" }
+  },
+  "pathsWritten": {
+    "run/voice-service.json": "worker pid/port/signature state (m5_voice_service)",
+    "run/voice.log": "worker stdout/stderr (m5_voice_service)",
+    "modules/voice/logs/backend.log": "rotating 5 MB x 3 (backend/main.py LOG_DIR)",
+    "modules/voice/data/settings.json": "resource dir / use_mirror settings (config.py)",
+    "modules/voice/data/custom_dict/_pause.json": "pause config (backend/main.py PAUSE_FILE)",
+    "modules/voice/data/custom_dict/_history.json": "generation history (backend/main.py HISTORY_FILE)",
+    "modules/voice/data/custom_dict/*.csv": "custom dictionary writes via dict endpoints",
+    "modules/voice/data/audio/<taskId>/": "task dir: tts_task_manifest.json, chunk_*.wav, segments.json, final.wav, final.mp3, final.srt (task_dir/_run_generation/merge)",
+    "modules/voice/data/audio/_preview/preview_*.wav": "preview TTS cache",
+    "modules/voice/data/trash/tasks/<taskId>/": "library trash destination (move_task)",
+    "modules/voice/data/cache/m4-preview-cleanup-record.json": "preview cleanup record",
+    "modules/voice/data/huggingface/": "HF model cache and downloads",
+    "modules/voice/models/": "piper/f5 model files (read; download endpoint can write)",
+    "modules/voice/registry/voices.json": "voice registry toggle/refresh writes (m5_voice_registry._atomic)",
+    "v2/projects/<pid>/dialogue/dialogue.json": "m5_dialogue revision file (via m5_projects._atomic_json)",
+    "modules/voice/data/audio/<newTaskId>/": "m5_dialogue.isolate_task copies source task with shutil.copytree (refuses existing target)"
+  },
+  "readsOnly": {
+    "v2/data/catalog.json": "m5_dialogue voice/speaker resolution",
+    "modules/voice/models/piper/*": "registry/model fingerprint + health",
+    "modules/voice/registry/voices.json": "registry read path",
+    "v2/projects/<pid>/dialogue/dialogue.json": "m5_dialogue.get"
+  },
+  "browserSurface": {
+    "proxyPrefix": "/v2/api/voice/",
+    "allowedGET": ["/tts/health", "/tts/voices", "/tts/model_status", "/tts/download_progress", "/tts/pause_config", "/narration/profiles", "/tts/status/<task>", "/tts/download_file"],
+    "allowedPOST": ["/tts/preview", "/tts/generate", "/tts/generate-plan", "/narration/analyze", "/tts/regenerate_chunk", "/tts/merge", "/tts/srt/preview", "/tts/srt/export", "/tts/resume/<task>"],
+    "allowedPATCH": ["/tts/tasks/<task>/segments/settings"],
+    "NOT_forwarded": ["/tts/settings", "/tts/dict/*", "/tts/history*", "/tts/library/*", "/tts/library/cleanup", "/tts/reset/*", "/tts/open_folder", "/tts/open_resource_folder", "/tts/start_download", "/tts/library/*/permanent"],
+    "downloadPathAllowlist": "task files (manifest/segments/final.wav|mp3|srt/chunk_<n>.wav) and _preview/preview_<n>.wav only; encoded separators and duplicate query keys rejected",
+    "writesExposedThroughProxy": "/tts/preview (writes _preview wav), /tts/generate, /tts/generate-plan, /tts/regenerate_chunk, /tts/merge (writes final.*), /tts/srt/export (writes final.srt); all inside modules/voice/data/audio and project voice/",
+    "note": "The proxy does NOT expose permanent delete, cleanup, library trash/restore, settings or dictionary mutation. Those exist on the internal worker but are not reachable from the V2 origin."
+  },
+  "additionalWriteRoutesOnV2Server": {
+    "POST /v2/api/voice-library/refresh": "writes modules/voice/registry/voices.json (m5_voice_registry.refresh)",
+    "POST /v2/api/voice-library/toggle": "writes modules/voice/registry/voices.json (m5_voice_registry.toggle; voiceId regex + bool required)",
+    "POST /v2/api/projects/<pid>/dialogue/(save|generate|regenerate|resume|merge|import|isolate)": "writes dialogue.json and worker audio; isolate_task copies audio into modules/voice/data/audio/<newid>",
+    "note": "These are V2-origin routes, not the internal worker; they are still same-machine writes into the shared checkout roots."
+  },
+  "externalDirectories": {
+    "insideWorkspaceOnly": true,
+    "dirs": ["modules/voice", "run", "v2/projects", "docs/qa"],
+    "outsideWorkspace": "none observed",
+    "fixedDrive": "none",
+    "workerCwd": "modules/voice",
+    "llmNetwork": "HF download when user starts a model download (not triggered by this audit)"
+  },
+  "qaIsolationAssessment": {
+    "workerPortIsolatable": "YES via V2_VOICE_PORT (launcher reads it); state file is still run/voice-service.json (fixed), so two workers cannot both claim the same state file.",
+    "workerDataIsolatable": "NO - OUTPUT_DIR/TRASH_DIR/DATA_DIR are fixed to modules/voice/data; no env override.",
+    "dialogueAudioRoot": "NO - m5_dialogue.AUDIO_ROOT is fixed to modules/voice/data/audio.",
+    "dialogueJsonRoot": "NO - stored inside the real v2/projects/<pid>/dialogue.",
+    "result": "Voice Studio cannot be fully isolated from production by configuration alone. Safe QA requires copying the whole checkout/worktree or a Path Manager-level root redirect."
+  },
+  "safetyConclusion": "The worker is local-only, owner-verified, and the browser proxy hides destructive/library/settings routes. However, running generation or the dialogue/isolate endpoints does write real audio under modules/voice/data/audio and real dialogue JSON under v2/projects; therefore those actions must stay blocked in this audit and must be redirected before any QA execution.",
+  "notPerformed": ["start worker", "stop worker", "TTS preview", "TTS generate", "merge", "dialogue generate", "dialogue isolate", "registry refresh/toggle", "model download"],
+  "noSourceChanges": true,
+  "noDataChanges": true
+}

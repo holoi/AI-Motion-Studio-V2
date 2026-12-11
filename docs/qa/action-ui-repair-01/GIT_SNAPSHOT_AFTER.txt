@@ -1,0 +1,35 @@
+# Git snapshot after ACTION & UI REPAIR 01
+2026-12-04T15:17:18+07:00
+
+Branch: master
+HEAD: a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d
+Staged: 0
+Tracked modified:
+  - characters/v2-records.js
+  - dist/character.iife.js
+  - dist/character.slim.js
+  - docs/M5_CHATGPT_WEB_HANDOFF.md
+  - modules/voice/backend/config.py
+  - modules/voice/backend/main.py
+  - runtime/index.js
+  - runtime/rig-svg.js
+  - tools/serve.py
+  - v2/builder.html
+  - v2/library.html
+  - v2/scene.html
+  - v2/shared.js
+  - v2/shell.css
+  - v2/storage.html
+Untracked count: 449
+
+Action/UI task files touched:
+  - runtime/index.js
+  - v2/builder.html
+  - v2/library.html
+  - v2/scene.html
+  - v2/shared.js
+  - v2/shell.css
+
+QA-generated scene build artifacts restored to HEAD; directory clean:
+0
+No reset/clean/restore/checkout/commit/push run.

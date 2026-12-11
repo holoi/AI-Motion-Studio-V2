@@ -356,13 +356,62 @@ export async function configFor(record) {
   } catch { return null; }
 }
 
+/** Dừng timeline preview còn sống của một rig trước khi thay rig/host. */
+export function stopRigTimeline(rig) {
+  if (!rig) return;
+  if (rig._previewTl && typeof rig._previewTl.kill === 'function') {
+    try { rig._previewTl.pause(0); rig._previewTl.kill(); } catch {}
+  }
+  rig._previewTl = null;
+}
+
+export const UI_EXPRESSIONS = ['neutral', 'happy', 'sad', 'angry', 'surprised'];
+export const EXPRESSION_LABELS = {
+  neutral: 'Bình thường',
+  happy: 'Vui',
+  sad: 'Buồn',
+  angry: 'Tức giận',
+  surprised: 'Ngạc nhiên',
+};
+
+function stopExpressionTimeline(rig) {
+  if (rig && rig._expressionTl && typeof rig._expressionTl.kill === 'function') {
+    try { rig._expressionTl.pause(0); rig._expressionTl.kill(); } catch {}
+  }
+  if (rig) rig._expressionTl = null;
+}
+
+/**
+ * Giữ biểu cảm khuôn mặt trên rig hiện tại. Đây là trạng thái bền vững, khác action
+ * `express` tạm thời. Nếu một action preview đang chạy, action ấy bị dừng trước để
+ * timeline cũ không ghi đè khuôn mặt; sau đó chạy action mới sẽ khép về biểu cảm này.
+ */
+export function applyExpression(rig, expressionId) {
+  if (!rig) throw new Error('Chưa có nhân vật để áp dụng biểu cảm.');
+  if (typeof rig.setExpression !== 'function') throw new Error('Rig này không hỗ trợ biểu cảm bền vững.');
+  if (typeof rig.supportsExpression === 'function' && !rig.supportsExpression(expressionId)) {
+    throw new Error(`Rig không hỗ trợ biểu cảm "${expressionId}".`);
+  }
+  stopExpressionTimeline(rig);
+  if (rig._previewTl) {
+    stopRigTimeline(rig);
+    if (typeof rig.datNghi === 'function') rig.datNghi();
+  }
+  const tl = rig.setExpression(expressionId);
+  rig._expressionId = expressionId;
+  rig._expressionTl = tl;
+  if (tl && typeof tl.play === 'function') tl.play();
+  return tl;
+}
+
 /** Dựng một rig đứng yên. `record` có thể là record V2 (preset/user) hoặc null cho upstream. */
-export async function mount(host, record, { config = undefined, view = FULL_VIEW, skipRegister = false } = {}) {
+export async function mount(host, record, { config = undefined, view = FULL_VIEW, skipRegister = false, items = null, itemsHidden = false } = {}) {
+  stopRigTimeline(host && host._rig);
   host.innerHTML = '';
   const id = record ? record.id : 'default';
   if (record && !skipRegister) ensureRegistered(record);
   const cfg = config === undefined ? await configFor(record) : config;
-  const built = createCharacter(host, { id, config: null });
+  const built = createCharacter(host, { id, config: null, items, itemsHidden });
   const rig = built.rig;                      // API công khai trả { rig, id } (xem runtime/index.js:276)
   if (cfg && Object.keys(cfg).length) applyConfig(rig, cfg);
   rig.render();
@@ -374,6 +423,7 @@ export async function mount(host, record, { config = undefined, view = FULL_VIEW
 /** Dựng một động vật nhân hóa qua factory chung; mọi record hợp lệ đều resolve được. */
 export async function mountAnthropomorphicRecord(host, record, { config = undefined, view = FULL_VIEW } = {}) {
   if (!record || record.type !== 'anthropomorphic') throw new Error('mountAnthropomorphicRecord: not an anthropomorphic record');
+  stopRigTimeline(host && host._rig);
   host.innerHTML = '';
   const built = createAnthropomorphic(host, {
     id: record.id, profile: record.geometryProfile || record.profile || 'capybara',
@@ -388,6 +438,7 @@ export async function mountAnthropomorphicRecord(host, record, { config = undefi
 
 /** Dựng một thú bằng createPet(); config là snapshot runtime thật, không phải CSS scale/SVG mới. */
 export async function mountPet(host, species, config = null, wear = []) {
+  stopRigTimeline(host && host._rig);
   host.innerHTML = '';
   const built = createPet(host, { species, config: config || null, wear: Array.isArray(wear) ? wear : [] });
   built.rig.svg.setAttribute('viewBox', PET_VIEW);
@@ -412,7 +463,23 @@ export function play(rig, actionId) {
   if (!rig) return null;
   setView(rig, 'body');
   rig.datNghi();
-  return sequence(rig, [[actionId, 1.6]], { gap: 0 });
+  stopRigTimeline(rig);
+  // 1.6 là thời lượng hợp lệ cho phần lớn action, nhưng là đối số SAI cho action nhận
+  // văn bản/đích/danh sách tham số. Mỗi trường hợp dưới đây dùng đúng chữ ký runtime.
+  const PREVIEW_STEPS = {
+    face: [['face', 'left']],
+    speak: [['speak', 'Xin chào, đây là bản xem trước.']],
+    point: [['point']],
+    express: [['express', 'happy']],
+    hide: [['hide']],
+    leanOnLeg: [['leanOnLeg']],
+    tugOfWar: [['tugOfWar']],
+  };
+  const steps = PREVIEW_STEPS[actionId] || [[actionId, 1.6]];
+  const tl = sequence(rig, steps, { gap: 0 });
+  rig._previewTl = tl;
+  if (tl && typeof tl.play === 'function') tl.play();
+  return tl;
 }
 
 /** Ảnh thumbnail PNG từ chính SVG của rig — không chụp màn hình, không phụ thuộc CSS ngoài. */

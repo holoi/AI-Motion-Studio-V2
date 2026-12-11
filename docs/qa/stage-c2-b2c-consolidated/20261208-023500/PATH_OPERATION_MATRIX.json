@@ -1,0 +1,137 @@
+[
+  {
+    "module": "modules/voice/backend/config.py",
+    "operation": "resolve_voice_backend_paths",
+    "kind": "READ/RESOLVE",
+    "dev_path": "modules/voice/data/* (unchanged)",
+    "qa_path": "<QA_ROOT>/<run_id>/modules/voice/data/*",
+    "status": "PASS",
+    "evidence": "test_c2b2c_consolidated_path_isolation; code inspection"
+  },
+  {
+    "module": "modules/voice/backend/config.py",
+    "operation": "import side effects (mkdir/hf env)",
+    "kind": "IMPORT-TIME SIDE EFFECT",
+    "dev_path": "(was: mkdir custom_dict/output + setup_hf_env)",
+    "qa_path": "NONE on import; explicit ensure_runtime_paths() only",
+    "status": "PASS (scoped)",
+    "evidence": "test_import_config_no_side_effect_in_qa; no mkdir on import"
+  },
+  {
+    "module": "modules/voice/backend/config.py",
+    "operation": "ensure_runtime_paths()",
+    "kind": "WRITE/MKDIR/ENV",
+    "dev_path": "creates custom_dict/output; sets HF env",
+    "qa_path": "creates only QA run-root dirs after containment check",
+    "status": "PASS (scoped)",
+    "evidence": "test_ensure_runtime_paths_creates_only_inside_qa"
+  },
+  {
+    "module": "modules/voice/backend/config.py",
+    "operation": "get_resource_dir/set_resource_dir/get_voices_dir/setup_hf_env",
+    "kind": "READ/WRITE guard",
+    "dev_path": "modules/voice/models (unchanged)",
+    "qa_path": "read-only shared model source; no mkdir in QA; settings write to QA settings file only",
+    "status": "PARTIAL",
+    "evidence": "code change; no real model download test"
+  },
+  {
+    "module": "modules/voice/backend/main.py",
+    "operation": "CUSTOM_DICT_DIR import-time mkdir (removed)",
+    "kind": "IMPORT-TIME SIDE EFFECT",
+    "dev_path": "none now",
+    "qa_path": "none",
+    "status": "PASS",
+    "evidence": "static test + code"
+  },
+  {
+    "module": "modules/voice/backend/main.py",
+    "operation": "pause/history/dict read/write",
+    "kind": "READ/WRITE",
+    "dev_path": "modules/voice/data/custom_dict/*",
+    "qa_path": "<QA_ROOT>/<run_id>/modules/voice/data/custom_dict/* via CUSTOM_DICT_DIR from config",
+    "status": "PASS (path-routed)",
+    "evidence": "config QA routing + import/startup isolation tests"
+  },
+  {
+    "module": "modules/voice/backend/main.py",
+    "operation": "/tts/open_folder",
+    "kind": "SUBPROCESS/OPEN",
+    "dev_path": "opens resource_dir (mkdir allowed)",
+    "qa_path": "no mkdir, no prod fallback; 404 if unavailable; opens only resolved existing dir",
+    "status": "PASS (scoped)",
+    "evidence": "code inspection"
+  },
+  {
+    "module": "modules/voice/backend/main.py",
+    "operation": "/tts/open_resource_folder",
+    "kind": "SUBPROCESS/OPEN",
+    "dev_path": "opens resource subdir (mkdir allowed)",
+    "qa_path": "no mkdir/create; 404 if unavailable; no fallback",
+    "status": "PASS (scoped)",
+    "evidence": "code inspection"
+  },
+  {
+    "module": "modules/voice/backend/main.py",
+    "operation": "/tts/start_download",
+    "kind": "WRITE/DOWNLOAD/NETWORK (blocked)",
+    "dev_path": "allowed (existing behavior)",
+    "qa_path": "blocked 403 in QA mode",
+    "status": "PASS (block)",
+    "evidence": "code inspection; no network test"
+  },
+  {
+    "module": "modules/voice/backend/main.py",
+    "operation": "_build_catalog/_download_resource local dirs",
+    "kind": "READ/WRITE",
+    "dev_path": "resource/hf cache dirs as before",
+    "qa_path": "resource_dir resolves to shared read-only source; download blocked; hf cache env QA-routed",
+    "status": "PARTIAL",
+    "evidence": "not fully runtime-proven; download blocked in QA"
+  },
+  {
+    "module": "tools/m5_voice_registry.py",
+    "operation": "registry read/write (voices.json)",
+    "kind": "READ/WRITE/MOVE",
+    "dev_path": "modules/voice/registry/voices.json",
+    "qa_path": "<QA_ROOT>/<run_id>/modules/voice/registry/voices.json (PathManager)",
+    "status": "PASS (scoped)",
+    "evidence": "test_registry_qa_routing_no_prod_touch"
+  },
+  {
+    "module": "tools/m5_voice_service.py",
+    "operation": "worker start subprocess/cwd/log",
+    "kind": "SUBPROCESS/WRITE",
+    "dev_path": "existing paths",
+    "qa_path": "already guarded by C2-A/C2-B2A checks; not re-audited",
+    "status": "NOT_REAUDITED",
+    "evidence": "prior C2-A evidence"
+  },
+  {
+    "module": "tools/m5_voice_proxy.py",
+    "operation": "proxy start/health",
+    "kind": "SUBPROCESS/READ",
+    "dev_path": "existing",
+    "qa_path": "blocked by C2-A guards",
+    "status": "NOT_REAUDITED",
+    "evidence": "prior C2-A evidence"
+  },
+  {
+    "module": "tools/serve.py",
+    "operation": "static server paths",
+    "kind": "READ/SUBPROCESS",
+    "dev_path": "project root",
+    "qa_path": "no voice mutable routing change in this pass",
+    "status": "NOT_IN_SCOPE",
+    "evidence": "no voice mutable write found by targeted scan"
+  },
+  {
+    "module": "tools/v2_director.py",
+    "operation": "director data paths",
+    "kind": "READ/WRITE",
+    "dev_path": "existing",
+    "qa_path": "not modified",
+    "status": "NOT_IN_SCOPE",
+    "evidence": "targeted scan only"
+  }
+]

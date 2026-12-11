@@ -1,0 +1,134 @@
+{
+  "service_status": {
+    "rc": 0,
+    "stdout": "{\"mode\": \"qa\", \"state\": {\"schema\": \"v2-voice-service/1\", \"manager\": \"tools/m5_voice_service.py\", \"root\": \"D:\\\\AI-Motion-Studio-V2\", \"backend\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\backend\", \"python\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\.venv\\\\Scripts\\\\python.exe\", \"host\": \"127.0.0.1\", \"port\": 18131, \"pid\": 4560, \"signature\": \"ae4cdb5d345303cd5cadaf2b0cd507f9b79f113f85c0ef815d6a0ec57a4fdce4\", \"startedAt\": \"2026-12-11T04:44:51+00:00\", \"health\": \"/tts/health\", \"pathMode\": \"qa\", \"qaRoot\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\", \"runId\": \"20261211-081500-gate-b\", \"stateFile\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\\\\voice-service.json\", \"logFile\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\\\\voice.log\"}, \"owned\": true, \"port\": 18131, \"healthHttp\": 200, \"health\": {\"status\": \"ok\", \"ready\": true, \"voices\": {\"minhquang\": {\"id\": \"minhquang\", \"ready\": true, \"loaded\": false, \"model_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx\", \"config_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx.json\", \"error\": null, \"engine\": \"piper\", \"sample_rate\": 22050, \"region\": \"DIALECT_UNVERIFIED\", \"license_status\": \"UNVERIFIED\", \"model_fingerprint\": \"2481d5fb5a4a0c509fd3b83735e18f73\"}, \"ngochuyen\": {\"id\": \"ngochuyen\", \"ready\": true, \"loaded\": false, \"model_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx\", \"config_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx.json\", \"error\": null, \"engine\": \"piper\", \"sample_rate\": 22050, \"region\": \"DIALECT_UNVERIFIED\", \"license_status\": \"UNVERIFIED\", \"model_fingerprint\": \"f494be65c8b679925960a21dc32e3160\"}}, \"ffmpeg\": true, \"ffprobe\": true}, \"blocked\": false, \"code\": null, \"stateFile\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\\\\voice-service.json\", \"logFile\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\\\\voice.log\", \"runRoot\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\"}\n",
+    "stderr": "",
+    "json": {
+      "mode": "qa",
+      "state": {
+        "schema": "v2-voice-service/1",
+        "manager": "tools/m5_voice_service.py",
+        "root": "D:\\AI-Motion-Studio-V2",
+        "backend": "D:\\AI-Motion-Studio-V2\\modules\\voice\\backend",
+        "python": "D:\\AI-Motion-Studio-V2\\modules\\voice\\.venv\\Scripts\\python.exe",
+        "host": "127.0.0.1",
+        "port": 18131,
+        "pid": 4560,
+        "signature": "ae4cdb5d345303cd5cadaf2b0cd507f9b79f113f85c0ef815d6a0ec57a4fdce4",
+        "startedAt": "2026-12-11T04:44:51+00:00",
+        "health": "/tts/health",
+        "pathMode": "qa",
+        "qaRoot": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b",
+        "runId": "20261211-081500-gate-b",
+        "stateFile": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice-service.json",
+        "logFile": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice.log"
+      },
+      "owned": true,
+      "port": 18131,
+      "healthHttp": 200,
+      "health": {
+        "status": "ok",
+        "ready": true,
+        "voices": {
+          "minhquang": {
+            "id": "minhquang",
+            "ready": true,
+            "loaded": false,
+            "model_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx",
+            "config_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx.json",
+            "error": null,
+            "engine": "piper",
+            "sample_rate": 22050,
+            "region": "DIALECT_UNVERIFIED",
+            "license_status": "UNVERIFIED",
+            "model_fingerprint": "2481d5fb5a4a0c509fd3b83735e18f73"
+          },
+          "ngochuyen": {
+            "id": "ngochuyen",
+            "ready": true,
+            "loaded": false,
+            "model_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx",
+            "config_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx.json",
+            "error": null,
+            "engine": "piper",
+            "sample_rate": 22050,
+            "region": "DIALECT_UNVERIFIED",
+            "license_status": "UNVERIFIED",
+            "model_fingerprint": "f494be65c8b679925960a21dc32e3160"
+          }
+        },
+        "ffmpeg": true,
+        "ffprobe": true
+      },
+      "blocked": false,
+      "code": null,
+      "stateFile": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice-service.json",
+      "logFile": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice.log",
+      "runRoot": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run"
+    }
+  },
+  "service_health_command": {
+    "rc": 0,
+    "stdout": "{\"mode\": \"qa\", \"http\": null, \"health\": null, \"blocked\": true, \"code\": \"QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION\"}\n",
+    "stderr": "",
+    "json": {
+      "mode": "qa",
+      "http": null,
+      "health": null,
+      "blocked": true,
+      "code": "QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION"
+    }
+  },
+  "http_health": {
+    "status": 200,
+    "body": "{\"status\":\"ok\",\"ready\":true,\"voices\":{\"minhquang\":{\"id\":\"minhquang\",\"ready\":true,\"loaded\":false,\"model_path\":\"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx\",\"config_path\":\"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx.json\",\"error\":null,\"engine\":\"piper\",\"sample_rate\":22050,\"region\":\"DIALECT_UNVERIFIED\",\"license_status\":\"UNVERIFIED\",\"model_fingerprint\":\"2481d5fb5a4a0c509fd3b83735e18f73\"},\"ngochuyen\":{\"id\":\"ngochuyen\",\"ready\":true,\"loaded\":false,\"model_path\":\"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx\",\"config_path\":\"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx.json\",\"error\":null,\"engine\":\"piper\",\"sample_rate\":22050,\"region\":\"DIALECT_UNVERIFIED\",\"license_status\":\"UNVERIFIED\",\"model_fingerprint\":\"f494be65c8b679925960a21dc32e3160\"}},\"ffmpeg\":true,\"ffprobe\":true}",
+    "json": {
+      "status": "ok",
+      "ready": true,
+      "voices": {
+        "minhquang": {
+          "id": "minhquang",
+          "ready": true,
+          "loaded": false,
+          "model_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx",
+          "config_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx.json",
+          "error": null,
+          "engine": "piper",
+          "sample_rate": 22050,
+          "region": "DIALECT_UNVERIFIED",
+          "license_status": "UNVERIFIED",
+          "model_fingerprint": "2481d5fb5a4a0c509fd3b83735e18f73"
+        },
+        "ngochuyen": {
+          "id": "ngochuyen",
+          "ready": true,
+          "loaded": false,
+          "model_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx",
+          "config_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx.json",
+          "error": null,
+          "engine": "piper",
+          "sample_rate": 22050,
+          "region": "DIALECT_UNVERIFIED",
+          "license_status": "UNVERIFIED",
+          "model_fingerprint": "f494be65c8b679925960a21dc32e3160"
+        }
+      },
+      "ffmpeg": true,
+      "ffprobe": true
+    }
+  },
+  "worker_process": {
+    "rc": 0,
+    "stdout": "{\n    \"ProcessId\":  4560,\n    \"ParentProcessId\":  13144,\n    \"Name\":  \"python.exe\",\n    \"CommandLine\":  \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\.venv\\\\Scripts\\\\python.exe -m uvicorn main:app --host 127.0.0.1 --port 18131 --app-dir D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\backend\"\n}\n",
+    "stderr": ""
+  },
+  "port_open": true,
+  "qa_root": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b",
+  "qa_state_file_exists": false,
+  "qa_log_file_exists": false,
+  "qa_files": [
+    "20261211-081500-gate-b\\run\\voice-service.json",
+    "20261211-081500-gate-b\\run\\voice.log"
+  ],
+  "production_snapshot_changed_keys": []
+}

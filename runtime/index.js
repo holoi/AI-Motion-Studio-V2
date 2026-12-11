@@ -1126,4 +1126,4 @@ for (const record of V2_ANTHRO_RECORDS) {
 }
 for (const character of CUSTOM_CHARACTERS) registerCharacter(character);
 
-export { RigSVG, RigThu, createProp, createSet, OVERVIEW, CAMERA_LIMITS, COMBOS, combo, expandCombo, anthroTemplate };
+export { RigSVG, RigThu, createProp, createSet, OVERVIEW, CAMERA_LIMITS, COMBOS, combo, isCombo, expandCombo, anthroTemplate };

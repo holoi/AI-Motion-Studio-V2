@@ -1,0 +1,29 @@
+[
+ {
+  "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));const rig=()=>document.querySelector('#preview')._rig;for(let i=0;i<100;i++){if(document.querySelector('#expressions button[data-expression=\"happy\"]'))break;await sleep(100);}await sleep(600);\nconst F=['matY','nhinX','nhinY','mayL','mayR','mieng','chum','cuoi','taiL','taiR','dongTu','dau','dauY'];const face=()=>Object.fromEntries(F.map(k=>[k,+(rig().s[k]??0).toFixed(3)]));const before=face();document.querySelector('#expressions button[data-expression=\"happy\"]').click();window.__t0=performance.now();return {before,rig:rig().id,active:[...document.querySelectorAll('#expressions button.active')].map(b=>b.dataset.expression)};})()"
+ },
+ {
+  "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));await sleep(0);const r=document.querySelector(\"#preview\")._rig;const F=[\"matY\",\"nhinX\",\"nhinY\",\"mayL\",\"mayR\",\"mieng\",\"chum\",\"cuoi\",\"taiL\",\"taiR\",\"dongTu\",\"dau\",\"dauY\"];return {elapsed_ms:Math.round(performance.now()-window.__t0),face:Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)])),active:[...document.querySelectorAll(\"#expressions button.active\")].map(b=>b.dataset.expression)};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/builder/builder-human-happy-playback-frame1.png"
+ },
+ {
+  "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));await sleep(100);const r=document.querySelector(\"#preview\")._rig;const F=[\"matY\",\"nhinX\",\"nhinY\",\"mayL\",\"mayR\",\"mieng\",\"chum\",\"cuoi\",\"taiL\",\"taiR\",\"dongTu\",\"dau\",\"dauY\"];return {elapsed_ms:Math.round(performance.now()-window.__t0),face:Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)])),active:[...document.querySelectorAll(\"#expressions button.active\")].map(b=>b.dataset.expression)};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/builder/builder-human-happy-playback-frame2.png"
+ },
+ {
+  "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));await sleep(150);const r=document.querySelector(\"#preview\")._rig;const F=[\"matY\",\"nhinX\",\"nhinY\",\"mayL\",\"mayR\",\"mieng\",\"chum\",\"cuoi\",\"taiL\",\"taiR\",\"dongTu\",\"dau\",\"dauY\"];return {elapsed_ms:Math.round(performance.now()-window.__t0),face:Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)])),active:[...document.querySelectorAll(\"#expressions button.active\")].map(b=>b.dataset.expression)};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/builder/builder-human-happy-playback-frame3.png"
+ },
+ {
+  "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));await sleep(250);const r=document.querySelector(\"#preview\")._rig;const F=[\"matY\",\"nhinX\",\"nhinY\",\"mayL\",\"mayR\",\"mieng\",\"chum\",\"cuoi\",\"taiL\",\"taiR\",\"dongTu\",\"dau\",\"dauY\"];return {elapsed_ms:Math.round(performance.now()-window.__t0),face:Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)])),active:[...document.querySelectorAll(\"#expressions button.active\")].map(b=>b.dataset.expression)};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/builder/builder-human-happy-playback-frame4.png"
+ }
+]

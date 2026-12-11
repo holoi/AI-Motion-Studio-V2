@@ -1,0 +1,21 @@
+{
+  "run": "20261208-001500",
+  "tests": [
+    {
+      "name": "cleanup_trash_junction_sibling",
+      "result": "FAIL",
+      "risk": "SIBLING_JUNCTION_DELETE_RISK",
+      "detail": "Loop enumerated junction A and real B; safe_task_path resolved both to B real path. targets list had B twice. rmtree deleted B; second rmtree hit ENOENT. B sentinel lost. Wrong-task deletion occurred."
+    },
+    {
+      "name": "cleanup_trash_symlink_sibling",
+      "result": "NOT_VERIFIED",
+      "reason": "WinError 1314"
+    },
+    {
+      "name": "cleanup_uses_same_safe_task_path",
+      "result": "SOURCE_VERIFIED",
+      "evidence": "main.py:1944-1952 validates each task_id via safe_task_path(TRASH_DIR, task_id) before append; line 1964 shutil.rmtree(item). Same helper, same resolve+parent logic."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "runId": "20261211-full-project-release",
+  "verifiedAt": "2026-12-11",
+  "method": "Static import search across production source plus full pytest import/execution. No file was modified merely to make an import resolve.",
+  "dependencies": [
+    {
+      "file": "modules/voice/backend/backend_paths.py",
+      "included": true,
+      "importedBy": [
+        "modules/voice/backend/main.py",
+        "modules/voice/backend/tts_engine.py",
+        "tools/tests/test_c2b2a1_voice_task_audio_paths.py",
+        "tools/tests/test_c2b2a2_trash_validation_order.py",
+        "tools/tests/test_c2b2b1_voice_backend_write_paths.py",
+        "tools/tests/test_pre_release_merge_path_containment.py"
+      ],
+      "alsoImports": [
+        "m4_storage_lifecycle",
+        "path_manager"
+      ]
+    },
+    {
+      "file": "tools/path_manager.py",
+      "included": true,
+      "importedBy": [
+        "modules/voice/backend/config.py",
+        "modules/voice/backend/backend_paths.py",
+        "tools/m5_voice_service.py",
+        "tools/m5_voice_registry.py",
+        "tools/tests/test_path_manager.py"
+      ]
+    },
+    {
+      "file": "tools/m4_storage_lifecycle.py",
+      "included": true,
+      "importedBy": [
+        "modules/voice/backend/main.py",
+        "modules/voice/backend/backend_paths.py",
+        "tools/serve.py",
+        "tools/m41_write_reports.py",
+        "tools/m4_targeted_qa.py",
+        "tools/m4_write_reports.py"
+      ]
+    }
+  ],
+  "otherResolvedUntrackedGroups": [
+    "tools/tests/ (all 17 files)",
+    "evidence/qa-fixtures/ (fixture data referenced by tests and docs)"
+  ],
+  "result": "RESOLVED",
+  "fullSuite": {
+    "command": "python -m pytest -q tools/tests",
+    "exitCode": 0,
+    "passed": 115,
+    "failed": 0,
+    "skipped": 3,
+    "subtestsPassed": 94
+  }
+}

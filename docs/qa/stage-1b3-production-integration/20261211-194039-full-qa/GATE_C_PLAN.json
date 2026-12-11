@@ -1,0 +1,146 @@
+{
+  "characters": [
+    {
+      "instance": "binh",
+      "name": "Bình",
+      "assetId": "young_woman",
+      "voiceId": "ngochuyen"
+    },
+    {
+      "instance": "an",
+      "name": "An",
+      "assetId": "young_man",
+      "voiceId": "minhquang"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene1",
+      "background": "living-room",
+      "lineIndexes": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "scene2",
+      "background": "kitchen",
+      "lineIndexes": [
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "index": 0,
+      "speaker": "binh",
+      "voiceId": "ngochuyen",
+      "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé.",
+      "pauseAfter": 0.35,
+      "scene": "scene1",
+      "length": 57
+    },
+    {
+      "index": 1,
+      "speaker": "an",
+      "voiceId": "minhquang",
+      "text": "Ừ, đi thôi!",
+      "pauseAfter": 0.5,
+      "scene": "scene1",
+      "length": 11
+    },
+    {
+      "index": 2,
+      "speaker": "binh",
+      "voiceId": "ngochuyen",
+      "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa?",
+      "pauseAfter": 0.35,
+      "scene": "scene1",
+      "length": 66
+    },
+    {
+      "index": 3,
+      "speaker": "an",
+      "voiceId": "minhquang",
+      "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi.",
+      "pauseAfter": 0.5,
+      "scene": "scene2",
+      "length": 66
+    },
+    {
+      "index": 4,
+      "speaker": "binh",
+      "voiceId": "ngochuyen",
+      "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ.",
+      "pauseAfter": 0.4,
+      "scene": "scene2",
+      "length": 69
+    },
+    {
+      "index": 5,
+      "speaker": "an",
+      "voiceId": "minhquang",
+      "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!",
+      "pauseAfter": 1.0,
+      "scene": "scene2",
+      "length": 65
+    }
+  ],
+  "plan": {
+    "source_text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé. Ừ, đi thôi! Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa? Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi. Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ. Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!",
+    "voice_mode": "low",
+    "voice_id": "ngochuyen",
+    "output_format": "mp3",
+    "normalize": false,
+    "clean": false,
+    "normalize_audio": true,
+    "speed": 1.0,
+    "segments": [
+      {
+        "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé. ",
+        "voice_id": "ngochuyen",
+        "speed": 1.0,
+        "pause_after": 0.35,
+        "emotion": "tu_nhien"
+      },
+      {
+        "text": "Ừ, đi thôi! ",
+        "voice_id": "minhquang",
+        "speed": 1.0,
+        "pause_after": 0.5,
+        "emotion": "tu_nhien"
+      },
+      {
+        "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa? ",
+        "voice_id": "ngochuyen",
+        "speed": 1.0,
+        "pause_after": 0.35,
+        "emotion": "tu_nhien"
+      },
+      {
+        "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi. ",
+        "voice_id": "minhquang",
+        "speed": 1.0,
+        "pause_after": 0.5,
+        "emotion": "tu_nhien"
+      },
+      {
+        "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ. ",
+        "voice_id": "ngochuyen",
+        "speed": 1.0,
+        "pause_after": 0.4,
+        "emotion": "tu_nhien"
+      },
+      {
+        "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!",
+        "voice_id": "minhquang",
+        "speed": 1.0,
+        "pause_after": 1.0,
+        "emotion": "tu_nhien"
+      }
+    ]
+  }
+}

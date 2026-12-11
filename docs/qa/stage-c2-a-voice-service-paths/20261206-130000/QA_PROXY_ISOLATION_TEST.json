@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "T08",
+      "name": "QA proxy isolation",
+      "status": "OK"
+    },
+    {
+      "id": "T09",
+      "name": "Development proxy compatibility",
+      "status": "OK"
+    }
+  ],
+  "notes": [
+    "QA proxy returns 503 QA_VOICE_PROXY_BLOCKED_UNTIL_BACKEND_ISOLATION and does not call urlopen; dev proxy still forwards to 127.0.0.1:8130 when mocked"
+  ]
+}

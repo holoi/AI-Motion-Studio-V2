@@ -1,0 +1,5 @@
+[
+  {"eval":"(()=>{const b=document.querySelector('#leftTabs [data-tab=\"expressions\"]'); b&&b.click(); return JSON.stringify({tab:!!b});})()"},
+  {"eval":"(async()=>{const b=document.querySelector('[data-act=\"preview-expr\"][data-id=\"happy\"]'); if(!b)return JSON.stringify({error:'no-button'}); b.click(); await new Promise(r=>setTimeout(r,2500)); const st=window.__scene&&window.__scene.state; const tl=st&&st.exprPreviewTl; if(tl){tl.pause();tl.progress(0.5);} await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); const host=document.getElementById('exprPreview'); const svg=host&&host.querySelector('svg'); const hr=host.getBoundingClientRect(); const sr=svg.getBoundingClientRect(); return JSON.stringify({id:'happy',hasTl:!!tl,time:tl?tl.time():null,duration:tl?tl.duration():null,paused:tl?tl.paused():null,host_rect:{x:hr.x,y:hr.y,w:hr.width,h:hr.height},svg_rect:{x:sr.x,y:sr.y,w:sr.width,h:sr.height},lower_face_clipped:sr.bottom>hr.bottom,viewBox:svg.getAttribute('viewBox')});})()"},
+  {"screenshot":"docs/qa/visual-review-01-preflight-correction/evidence/expressions/ui-crop-happy.png"}
+]

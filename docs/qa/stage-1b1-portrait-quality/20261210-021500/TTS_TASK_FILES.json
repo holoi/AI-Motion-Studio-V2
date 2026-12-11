@@ -1,0 +1,50 @@
+{
+  "task_root": "D:\\AMS_QA_STAGE1B1\\20261210-021500\\modules\\voice\\data\\audio\\1999ddf23b6b",
+  "files": [
+    {
+      "name": "chunk_0.wav",
+      "bytes": 82820,
+      "sha256": "a4aff1cdc09ab693eabfdd06d566625881473843ddbec2dbe569ad99073ad5e7"
+    },
+    {
+      "name": "chunk_1.wav",
+      "bytes": 180330,
+      "sha256": "81067c6ead0279897b91cf4a100168cc4b9c50e20bf19e7d02a6139ffa8406cf"
+    },
+    {
+      "name": "chunk_2.wav",
+      "bytes": 71442,
+      "sha256": "fc7cd96866b85ea61a5024da3aeb422d435a23910c5aebf6bba5235c84775826"
+    },
+    {
+      "name": "chunk_3.wav",
+      "bytes": 102276,
+      "sha256": "9ccb0f2473bc2c3b2184dca4ae92583f2de35980f750c7f44047aca97b125bbd"
+    },
+    {
+      "name": "final.mp3",
+      "bytes": 470247,
+      "sha256": "9ef7a0166422e1649e8aac6d842b80306ebac5b375b4b47b812e0c2db2bf63bc"
+    },
+    {
+      "name": "final.srt",
+      "bytes": 302,
+      "sha256": "4656da729b1b0929575ab60fec4b131971eb880f2059f25c88342c5a270a0cdd"
+    },
+    {
+      "name": "final.wav",
+      "bytes": 516090,
+      "sha256": "005903d48c64353558f291c03329cab47d113b92d5c601ba95632c02c19c79f2"
+    },
+    {
+      "name": "segments.json",
+      "bytes": 528,
+      "sha256": "b642fccfa57e0aa7c8bfe83e3657b04720d6abd60f8aed473f248e2ff319b453"
+    },
+    {
+      "name": "tts_task_manifest.json",
+      "bytes": 7135,
+      "sha256": "c3c4bba573a31afc97311cd341c31159ec1bb38b249df1cce635458ea7603ddb"
+    }
+  ]
+}

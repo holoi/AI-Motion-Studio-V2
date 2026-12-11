@@ -1,0 +1,17 @@
+test_T01_development_log_dir_compatibility (tools.tests.test_c2b2b1_voice_backend_write_paths.C2B2B1VoiceBackendWritePathTests.test_T01_development_log_dir_compatibility) ... ok
+test_T02_qa_log_dir_inside_run_root (tools.tests.test_c2b2b1_voice_backend_write_paths.C2B2B1VoiceBackendWritePathTests.test_T02_qa_log_dir_inside_run_root) ... ok
+test_T03_import_time_no_log_mutation (tools.tests.test_c2b2b1_voice_backend_write_paths.C2B2B1VoiceBackendWritePathTests.test_T03_import_time_no_log_mutation) ... ok
+test_T04_lazy_log_directory_created_on_first_emit (tools.tests.test_c2b2b1_voice_backend_write_paths.C2B2B1VoiceBackendWritePathTests.test_T04_lazy_log_directory_created_on_first_emit) ... ok
+test_T05_qa_invalid_config_fail_closed (tools.tests.test_c2b2b1_voice_backend_write_paths.C2B2B1VoiceBackendWritePathTests.test_T05_qa_invalid_config_fail_closed) ... ok
+test_T06_qa_traversal_rejected (tools.tests.test_c2b2b1_voice_backend_write_paths.C2B2B1VoiceBackendWritePathTests.test_T06_qa_traversal_rejected) ... ok
+test_T07_preview_cleanup_dev_path_compatibility (tools.tests.test_c2b2b1_voice_backend_write_paths.C2B2B1VoiceBackendWritePathTests.test_T07_preview_cleanup_dev_path_compatibility) ... ok
+test_T08_preview_cleanup_qa_path_inside_run_root (tools.tests.test_c2b2b1_voice_backend_write_paths.C2B2B1VoiceBackendWritePathTests.test_T08_preview_cleanup_qa_path_inside_run_root) ... ok
+test_T09_preview_record_uses_one_resolver (tools.tests.test_c2b2b1_voice_backend_write_paths.C2B2B1VoiceBackendWritePathTests.test_T09_preview_record_uses_one_resolver) ... ok
+test_T10_qa_has_no_production_fallback (tools.tests.test_c2b2b1_voice_backend_write_paths.C2B2B1VoiceBackendWritePathTests.test_T10_qa_has_no_production_fallback) ... ok
+test_T11_existing_preview_lifecycle_preserved (tools.tests.test_c2b2b1_voice_backend_write_paths.C2B2B1VoiceBackendWritePathTests.test_T11_existing_preview_lifecycle_preserved) ... ok
+test_T12_existing_path_manager_tests (tools.tests.test_c2b2b1_voice_backend_write_paths.C2B2B1VoiceBackendWritePathTests.test_T12_existing_path_manager_tests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.047s
+
+OK

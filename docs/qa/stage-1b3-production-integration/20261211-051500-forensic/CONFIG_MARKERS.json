@@ -1,0 +1,72 @@
+[
+  {
+    "marker": "TTS_TRAILING_SILENCE_TRIM_ENABLED",
+    "head": false,
+    "cur": true,
+    "head_count": 0,
+    "cur_count": 1
+  },
+  {
+    "marker": "TTS_TRAILING_SILENCE_TRIM_DB",
+    "head": false,
+    "cur": true,
+    "head_count": 0,
+    "cur_count": 1
+  },
+  {
+    "marker": "TTS_TRAILING_SILENCE_MIN_MS",
+    "head": false,
+    "cur": true,
+    "head_count": 0,
+    "cur_count": 1
+  },
+  {
+    "marker": "TTS_TRAILING_SILENCE_PAD_MS",
+    "head": false,
+    "cur": true,
+    "head_count": 0,
+    "cur_count": 1
+  },
+  {
+    "marker": "TTS_TRAILING_SILENCE_MIN_SPEECH_MS",
+    "head": false,
+    "cur": true,
+    "head_count": 0,
+    "cur_count": 1
+  },
+  {
+    "marker": "TTS_TRIM_VERSION",
+    "head": false,
+    "cur": true,
+    "head_count": 0,
+    "cur_count": 1
+  },
+  {
+    "marker": "QA_WORKER_START_BLOCKED",
+    "head": false,
+    "cur": true,
+    "head_count": 0,
+    "cur_count": 2
+  },
+  {
+    "marker": "resolve_backend_write_paths",
+    "head": false,
+    "cur": false,
+    "head_count": 0,
+    "cur_count": 0
+  },
+  {
+    "marker": "VOICE_PATHS",
+    "head": false,
+    "cur": true,
+    "head_count": 0,
+    "cur_count": 26
+  },
+  {
+    "marker": "ensure_runtime_paths",
+    "head": false,
+    "cur": true,
+    "head_count": 0,
+    "cur_count": 2
+  }
+]

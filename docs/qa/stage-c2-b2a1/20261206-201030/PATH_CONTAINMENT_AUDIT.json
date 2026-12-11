@@ -1,0 +1,259 @@
+{
+  "stage": "C2-B2A1",
+  "run_id": "20261206-201030",
+  "captured_at": "2026-12-06T20:18:31+07:00",
+  "audit_method": "source inspection + AST static checks + targeted unit tests",
+  "runtime_endpoint_verification": "NOT RUN",
+  "contracts": {
+    "task_id_regex": "^[0-9a-f]{12}$",
+    "task_id_source": "modules/voice/taogiongdoc/storage.py:12",
+    "task_id_generation": "modules/voice/backend/tts_engine.py:696 uses uuid.uuid4().hex[:12]",
+    "backend_mirror": "modules/voice/backend/backend_paths.py:44 keeps the same 12 lowercase hex contract",
+    "filename_rule": "exactly one relative path segment; NUL, empty segments, '.', '..', absolute, drive-qualified, and UNC forms rejected",
+    "audio_path_rule": "relative path only; canonical containment after Path.resolve and os.path.realpath/commonpath"
+  },
+  "roots": {
+    "development": {
+      "resolver": "PathManager.for_development(project_root)",
+      "task_audio_root": "modules/voice/data/audio",
+      "result": "PASS",
+      "evidence": "T01 and T03"
+    },
+    "qa": {
+      "resolver": "PathManager.for_qa(project_root, qa_root, run_id)",
+      "task_audio_root": "<qa_root>/<run_id>/modules/voice/data/audio",
+      "result": "PASS",
+      "evidence": "T02 and T04"
+    }
+  },
+  "containment": {
+    "is_within": "modules/voice/backend/backend_paths.py:47-54 uses normcase(realpath(commonpath))",
+    "validate_task_id": "modules/voice/backend/backend_paths.py:56-59",
+    "validate_relative_path": "modules/voice/backend/backend_paths.py:62-75",
+    "contained_path": "modules/voice/backend/backend_paths.py:78-83 resolves root and target then proves containment",
+    "resolve_task_dir": "modules/voice/backend/backend_paths.py:86-89",
+    "resolve_task_file": "modules/voice/backend/backend_paths.py:92-98",
+    "resolve_audio_path": "modules/voice/backend/backend_paths.py:101-104",
+    "resolution_side_effects": "none; helpers do not mkdir, open, or write"
+  },
+  "qa_resolver": {
+    "function": "modules/voice/backend/backend_paths.py:107-165",
+    "task_audio_root_key": "modules/voice/backend/backend_paths.py:144",
+    "qa_containment_check": "modules/voice/backend/backend_paths.py:146-155",
+    "fail_closed": "invalid mode, missing/invalid qa_root or run_id, non-directory qa_root, traversal run_id, and production fallback all raise BackendWritePathError"
+  },
+  "main_callsites": [
+    {
+      "line": 67,
+      "symbol": "TASK_AUDIO_ROOT",
+      "result": "PASS",
+      "note": "sourced from resolve_backend_write_paths(VOICE_PATHS)"
+    },
+    {
+      "line": 293,
+      "symbol": "_task_id_or_400",
+      "result": "PASS",
+      "note": "maps invalid task IDs to HTTP 400"
+    },
+    {
+      "line": 300,
+      "symbol": "task_path",
+      "result": "PASS",
+      "note": "resolve_task_dir(TASK_AUDIO_ROOT, task_id); pure"
+    },
+    {
+      "line": 304,
+      "symbol": "task_dir",
+      "result": "PASS",
+      "note": "validates via task_path; mkdir only on write callers"
+    },
+    {
+      "line": 791,
+      "symbol": "resume_task",
+      "result": "PASS",
+      "note": "validates before task_manager.get"
+    },
+    {
+      "line": 803,
+      "symbol": "get_status",
+      "result": "PASS",
+      "note": "validates before task_manager.get"
+    },
+    {
+      "line": 854,
+      "symbol": "regenerate_chunk",
+      "result": "PASS",
+      "note": "validates request task_id before task_manager.get"
+    },
+    {
+      "line": 936,
+      "symbol": "update_segment_settings",
+      "result": "PASS",
+      "note": "validates before task_manager.get"
+    },
+    {
+      "line": 989,
+      "symbol": "merge_chunks",
+      "result": "PASS",
+      "note": "validates request task_id before task_manager.get"
+    },
+    {
+      "line": 1025,
+      "symbol": "merge_chunks chunk audio",
+      "result": "PASS",
+      "note": "resolve_audio_path(TASK_AUDIO_ROOT, path); chunk_path_obj.is_relative_to(td) rejects cross-task and escaping paths"
+    },
+    {
+      "line": 1183,
+      "symbol": "_load_segments_meta",
+      "result": "PASS",
+      "note": "read-only task_path; no mkdir"
+    },
+    {
+      "line": 1195,
+      "symbol": "download_file",
+      "result": "PASS",
+      "note": "resolve_audio_path(TASK_AUDIO_ROOT, path)"
+    },
+    {
+      "line": 1205,
+      "symbol": "download_file SRT",
+      "result": "PASS",
+      "note": "resolve_task_file(TASK_AUDIO_ROOT, task_id, 'final.srt')"
+    },
+    {
+      "line": 1260,
+      "symbol": "_srt_result",
+      "result": "PASS",
+      "note": "valid_task_id before task_manager.get"
+    },
+    {
+      "line": 1313,
+      "symbol": "reset_task",
+      "result": "PASS",
+      "note": "validates; uses task_path for existence check and task_dir only for later writes"
+    },
+    {
+      "line": 1854,
+      "symbol": "rename_library_task",
+      "result": "PASS",
+      "note": "safe_task_path(OUTPUT_DIR, task_id) rejects invalid IDs"
+    },
+    {
+      "line": 1887,
+      "symbol": "open_library_task_folder",
+      "result": "PASS",
+      "note": "safe_task_path(OUTPUT_DIR, task_id)"
+    }
+  ],
+  "write_only_callsites": [
+    {
+      "line": 722,
+      "symbol": "_run_generation existing chunk",
+      "note": "task_dir write path"
+    },
+    {
+      "line": 736,
+      "symbol": "_run_generation export chunk",
+      "note": "task_dir write path"
+    },
+    {
+      "line": 880,
+      "symbol": "regenerate_chunk export",
+      "note": "task_dir write path"
+    },
+    {
+      "line": 918,
+      "symbol": "regenerate_chunk replace",
+      "note": "task_dir write path"
+    },
+    {
+      "line": 1011,
+      "symbol": "merge_chunks merge output",
+      "note": "task_dir write path"
+    },
+    {
+      "line": 1169,
+      "symbol": "_save_segments_meta",
+      "note": "task_dir write path"
+    },
+    {
+      "line": 1298,
+      "symbol": "export_srt",
+      "note": "task_dir write path"
+    }
+  ],
+  "symlink_junction_probe": {
+    "result": "PASS",
+    "method": "os.symlink was denied by Windows privilege; cmd /c mklink /J created a junction in a temporary directory",
+    "observation": "Path.resolve() on the junction resolved to the outside directory; resolve_task_dir(audio_root, task_id) raised TaskPathError",
+    "outside_directory_mutation": "none"
+  },
+  "negative_checks": {
+    "task_id": [
+      "..",
+      "../escape",
+      "..\\escape",
+      "/abs",
+      "C:/abs",
+      "C:\\abs",
+      "\\\\server\\share",
+      "0123456789ab/../escape",
+      "0123456789AB",
+      "0123456789a",
+      "0123456789abc",
+      "",
+      "0123456789ab "
+    ],
+    "filename": [
+      "..",
+      "../escape",
+      "a/b",
+      "a\\b",
+      "/abs",
+      "C:/abs",
+      "C:\\abs",
+      "\\\\server\\share",
+      ".",
+      "",
+      "foo\\x00bar",
+      "foo/../bar"
+    ],
+    "audio_path": [
+      "/etc/passwd",
+      "C:/Windows/win.ini",
+      "C:\\Windows\\win.ini",
+      "\\\\server\\share\\file.wav",
+      "//server/share/file.wav",
+      "../outside.wav",
+      "task/../../outside.wav",
+      "task//file.wav",
+      "task/./file.wav"
+    ],
+    "result": "PASS",
+    "merge_chunk_paths": "raw manifest audio_path validated against TASK_AUDIO_ROOT, then required to be relative to the current task directory"
+  },
+  "no_production_fallback": {
+    "result": "PASS",
+    "evidence": "T08 and T09; invalid QA config raises; an extra task_audio_root key is ignored and the QA root remains authoritative"
+  },
+  "path_resolution_side_effects": {
+    "result": "PASS",
+    "evidence": "T10 hashes/snapshots the temporary QA root before and after resolution; QA run root is not created"
+  },
+  "preserved_behavior": {
+    "development_task_audio_root": "modules/voice/data/audio",
+    "development_log_dir": "modules/voice/logs",
+    "development_preview_cleanup_record": "modules/voice/data/cache/m4-preview-cleanup-record.json",
+    "path_manager_sha256": "d887e8a87a78b2363f72c02849ded77f8dd5648c63a50f9ff3c920a39c005abe",
+    "path_manager_modified": false
+  },
+  "known_limitations": [
+    "Runtime endpoint behavior is NOT PROVEN; main.py was compiled but not imported or served.",
+    "TaskManager._manifest_path at modules/voice/backend/tts_engine.py:651 remains internally unguarded; endpoint validation is the current boundary.",
+    "trash_library_task calls task_manager.get before move_task validation; trash is outside B2A1 scope and remains a known blocker.",
+    "TRASH_DIR, HISTORY_FILE, voice sample endpoints, storage snapshot paths, custom dictionary, and permanent delete are outside B2A1 scope.",
+    "CUSTOM_DICT_DIR.mkdir and C2-B1 import side effects remain unresolved blockers.",
+    "Static line numbers reflect the source at capture time and may drift."
+  ]
+}

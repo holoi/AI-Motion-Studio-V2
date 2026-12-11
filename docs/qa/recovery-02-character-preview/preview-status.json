@@ -1,0 +1,81 @@
+{
+  "character_library": {
+    "route": "/v2/library.html",
+    "status": "PARTIAL",
+    "characters_tested": [
+      "default (initial)",
+      "surgeon (switch test)"
+    ],
+    "actions_tested": [
+      "wave",
+      "nod",
+      "thumbsUp? not run in library; wave/nod verified",
+      "action switch wave->nod",
+      "character switch then wave"
+    ],
+    "visual_motion_confirmed": true,
+    "evidence": [
+      "screenshots/library-wave-0.png",
+      "screenshots/library-wave-25.png",
+      "screenshots/library-wave-50.png",
+      "screenshots/library-wave-75.png",
+      "screenshots/library-wave-100.png",
+      "screenshots/library-nod-0.png",
+      "screenshots/library-nod-25.png",
+      "screenshots/library-nod-50.png",
+      "screenshots/library-nod-75.png",
+      "screenshots/library-nod-100.png",
+      "library-wave.steps.json",
+      "library-nod.steps.json",
+      "character-library.steps.json",
+      "library-switch.errors.txt",
+      "lib-switch-debug.steps.json"
+    ]
+  },
+  "character_builder": {
+    "route": "/v2/builder.html",
+    "status": "PARTIAL",
+    "characters_tested": [
+      "default builder character (initial)"
+    ],
+    "actions_tested": [
+      "wave",
+      "nod",
+      "action switch wave->nod",
+      "type switch attempt (UI id not found by script; preview still worked)"
+    ],
+    "visual_motion_confirmed": true,
+    "evidence": [
+      "screenshots/builder-wave-0.png",
+      "screenshots/builder-wave-25.png",
+      "screenshots/builder-wave-50.png",
+      "screenshots/builder-wave-75.png",
+      "screenshots/builder-wave-100.png",
+      "screenshots/builder-nod-0.png",
+      "screenshots/builder-nod-25.png",
+      "screenshots/builder-nod-50.png",
+      "screenshots/builder-nod-75.png",
+      "screenshots/builder-nod-100.png",
+      "builder-wave.steps.json",
+      "builder-nod.steps.json",
+      "character-builder.steps.json",
+      "builder-switch.errors.txt"
+    ]
+  },
+  "scene_studio_regression": {
+    "status": "PASS",
+    "actions_tested": [
+      "wave",
+      "nod",
+      "thumbsUp",
+      "pause"
+    ],
+    "evidence": [
+      "scene-studio-regression.steps.json",
+      "scene-regression.errors.txt",
+      "screenshots/scene-regression-wave.png",
+      "screenshots/scene-regression-nod.png",
+      "screenshots/scene-regression-thumbsUp.png"
+    ]
+  }
+}

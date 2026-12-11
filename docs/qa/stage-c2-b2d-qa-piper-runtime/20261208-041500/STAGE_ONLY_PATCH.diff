@@ -1,0 +1,300 @@
+--- BASELINE/modules/voice/backend/main.py
++++ AFTER/modules/voice/backend/main.py
+@@ -301,6 +301,9 @@
+ @app.post("/tts/load_model")
+ async def load_model(req: LoadModelRequest):
+     if req.model in ("turbo", "vieneu", "medium"):
++        # QA: do not load VieNeu from implicit/home cache paths; Piper smoke only.
++        if str(VOICE_PATHS.get("mode") or "").strip().lower() == "qa":
++            raise HTTPException(403, "QA mode: VieNeu load blocked (use existing Piper model only)")
+         if vieneu_engine._model is not None:
+             _load_state["turbo"] = {"loaded": True, "loading": False, "progress": 100, "message": "Already loaded", "error": False}
+             return {"status": "already_loaded"}
+@@ -1446,11 +1449,44 @@
+     return rdir / rid
+ 
+ def _is_vieneu_downloaded() -> bool:
+-    candidates = [
++    """Check if VieNeu-TTS model weights are present in allowed sources.
++
++    QA mode: never inspect user-home HF cache; only inspect QA-allowed/read-only
++    resource roots resolved by config. Dev keeps existing behavior.
++    """
++    mode = str(VOICE_PATHS.get("mode") or "").strip().lower()
++    if mode == "qa":
++        # QA: read-only allowed sources only (no Path.home, no network/download).
++        candidates = [get_resource_dir() / "huggingface" / "hub"]
++        for c in candidates:
++            try:
++                if not c.exists():
++                    continue
++                v3_dir = c / "models--pnnbao-ump--VieNeu-TTS-v3-Turbo"
++                moss_dir = c / "models--OpenMOSS-Team--MOSS-Audio-Tokenizer-Nano-ONNX"
++                if v3_dir.exists() and any(v3_dir.rglob("*.onnx")) and moss_dir.exists() and any(moss_dir.rglob("*.onnx")):
++                    return True
++            except Exception:
++                # fail-closed/unknown -> treat as not downloaded
++                continue
++        return False
++
++    cache = Path.home() / ".cache" / "huggingface" / "hub"
++    for sub in cache.glob("models--pnnbao-ump--VieNeu-TTS-v3-Turbo*"):
++        # ONNX weights are in a sub-directory, e.g. onnx_update/
++        if any(sub.rglob("*.onnx")):
++            return True
++    # Also accept the new MOSS tokenizer cache as the 'downloaded' signal
++    # (the tokenizer is the primary download target of the pre-download button)
++    for sub in cache.glob("models--OpenMOSS-Team--MOSS-Audio-Tokenizer-Nano-ONNX*"):
++        if any(sub.rglob("*.onnx")):
++            return True
++    # Fallback: check legacy known local paths
++    local_candidates = [
++        Path.home() / ".vieneu" / "weights" / "vieneu-turbo-cpu-latest",
+         get_resource_dir() / "huggingface" / "hub",
+-        Path.home() / ".cache" / "huggingface" / "hub"
+     ]
+-    for c in candidates:
++    for c in local_candidates:
+         v3_dir = c / "models--pnnbao-ump--VieNeu-TTS-v3-Turbo"
+         moss_dir = c / "models--OpenMOSS-Team--MOSS-Audio-Tokenizer-Nano-ONNX"
+         if v3_dir.exists() and any(v3_dir.rglob("*.onnx")) and moss_dir.exists() and any(moss_dir.rglob("*.onnx")):
+@@ -1459,18 +1495,21 @@
+ 
+ async def _build_catalog():
+     result = []
++    mode = str(VOICE_PATHS.get("mode") or "").strip().lower()
+     for rdef in _RESOURCE_DEFS:
+         rid = rdef["id"]
+         if rid == "vieneu":
+             downloaded = _is_vieneu_downloaded()
+             async with _dl_lock:
+                 dl_info = _dl_state.get(rid, {"status": "done" if downloaded else "none", "progress": 100 if downloaded else 0, "current_file": "", "error": ""})
++            qa_note = "QA: local-only status; no home-cache/network check" if mode == "qa" else ""
++            target_dir = str(_get_rdef_local_dir("vieneu")) if mode != "qa" else "QA_READ_ONLY_NOT_VERIFIED"
+             result.append({
+                 "id": rid,
+                 "label": rdef["label"],
+-                "desc": rdef["desc"],
++                "desc": (rdef["desc"] + (f" [{qa_note}]" if qa_note else "")),
+                 "repo_url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+-                "target_dir": str(_get_rdef_local_dir("vieneu")),
++                "target_dir": target_dir,
+                 "total_files": 2,
+                 "existing_files": 2 if downloaded else 0,
+                 "total_size_mb": 330.0,
+@@ -1481,6 +1520,32 @@
+                 "error": dl_info.get("error", ""),
+             })
+             continue
++
++        # QA: offline/local-only catalog. No HfApi/network metadata calls.
++        if mode == "qa":
++            local_dir = _get_rdef_local_dir(rid)
++            existing = 0
++            for fp in rdef["files"]:
++                try:
++                    if _local_path(local_dir, fp).exists():
++                        existing += 1
++                except Exception:
++                    pass
++            async with _dl_lock:
++                dl_info = _dl_state.get(rid, {"status":"none","progress":0,"current_file":"","error":""})
++            result.append({
++                "id": rid, "label": rdef["label"], "desc": rdef.get("desc", ""),
++                "repo_url": rdef.get("repo_url", f"https://huggingface.co/{rdef['repo_id']}"),
++                "target_dir": str(local_dir),
++                "total_files": len(rdef["files"]), "existing_files": existing,
++                "total_size_mb": None,
++                "size_unverified": True,
++                "downloaded": existing == len(rdef["files"]),
++                "status": dl_info["status"], "progress": dl_info["progress"],
++                "current_file": dl_info["current_file"], "error": dl_info.get("error",""),
++            })
++            continue
++
+         sizes = await _get_file_sizes(rdef["repo_id"], rdef["files"])
+         total_size = sum(sizes.values())
+         size_mb = total_size / (1024 * 1024)
+
+--- BASELINE/tools/m5_voice_service.py
++++ AFTER/tools/m5_voice_service.py
+@@ -230,18 +230,60 @@
+     return problems
+ 
+ 
++def _qa_start_allowed(paths, port):
++    # Narrow QA-only startup path. Guard remains active by default.
++    if paths["mode"] != "qa":
++        return False, "not_qa"
++    if (os.environ.get("AMS_QA_ALLOW_WORKER_START") or "").strip() != "1":
++        return False, QA_WORKER_START_BLOCKED
++    if port == DEFAULT_PORT:
++        return False, "QA_PORT_MUST_NOT_USE_DEFAULT_8130"
++    # ensure backend config resolves under same QA env (fail-closed)
++    try:
++        code = r"""
++import os, json, sys
++from pathlib import Path
++root=Path(sys.argv[1]); qa_root=os.environ.get('AMS_QA_ROOT'); run_id=os.environ.get('AMS_QA_RUN_ID')
++sys.path.insert(0, str(root/'modules'/'voice'/'backend'))
++sys.path.insert(0, str(root/'tools'))
++import config
++p=config._VOICE_PATHS
++qr=str(Path(qa_root)/run_id)
++keys=['custom_dict_dir','output_dir','cache_dir','hf_cache_dir','logs_dir','trash_dir','settings_file']
++bad=[k for k in keys if qr.lower().replace('/','\\') not in str(p.get(k,'')).lower().replace('/','\\')]
++print(json.dumps({'ok':len(bad)==0,'bad':bad,'mode':p.get('mode'),'p':{k:p.get(k) for k in keys}}))
++"""
++        r = subprocess.run([PYTHON, '-c', code, ROOT], capture_output=True, text=True, env=os.environ.copy(), timeout=30)
++        if r.returncode != 0:
++            return False, f"QA_BACKEND_CONFIG_CHECK_FAILED:{(r.stderr or r.stdout)[-300:]}"
++        payload = json.loads(r.stdout.strip().splitlines()[-1])
++        if not payload.get('ok') or payload.get('mode') != 'qa':
++            return False, f"QA_BACKEND_PATHS_NOT_CONTAINED:{payload.get('bad')}"
++    except Exception as e:
++        return False, f"QA_BACKEND_CONFIG_CHECK_ERROR:{e}"
++    # model source read-only presence check (Piper only)
++    for name in ("minhquang", "ngochuyen"):
++        if not os.path.isfile(os.path.join(VOICE_ROOT, "models", "piper", name + ".onnx")):
++            return False, f"MISSING_PIPER_MODEL:{name}"
++        if not os.path.isfile(os.path.join(VOICE_ROOT, "models", "piper", name + ".onnx.json")):
++            return False, f"MISSING_PIPER_CONFIG:{name}"
++    return True, "ok"
++
++
+ def start():
+     try:
+         paths = _paths_or_raise()
+     except VoiceServicePathError as e:
+         out({"status": "error", "error": str(e), "code": "INVALID_PATH_CONFIG"})
+         return 2
++    port = int(os.environ.get("V2_VOICE_PORT", str(DEFAULT_PORT)))
+     if paths["mode"] == "qa":
+-        out({"status": "blocked", "code": QA_WORKER_START_BLOCKED, "mode": "qa",
+-             "reason": "QA mode does not start the voice worker until backend data isolation is implemented",
+-             "runRoot": paths["run_dir"], "stateFile": paths["state_file"], "logFile": paths["log_file"]})
+-        return 0
+-    port = int(os.environ.get("V2_VOICE_PORT", str(DEFAULT_PORT)))
++        allowed, reason = _qa_start_allowed(paths, port)
++        if not allowed:
++            out({"status": "blocked", "code": reason, "mode": "qa",
++                 "reason": "QA worker start blocked by guard/condition",
++                 "runRoot": paths["run_dir"], "stateFile": paths["state_file"], "logFile": paths["log_file"], "port": port})
++            return 0
+     state = read_state(paths["state_file"])
+     if owned(state):
+         status_code, payload = health(port)
+@@ -256,31 +298,39 @@
+     env = os.environ.copy()
+     env.update({"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8", "V2_ROOT": ROOT, "V2_VOICE_PORT": str(port),
+                 "PYTHONPATH": os.pathsep.join([BACKEND, VOICE_ROOT, env.get("PYTHONPATH", "")])})
++    # preserve explicit QA/path env for child
++    for k in ("AMS_PATH_MODE","AMS_QA_ROOT","AMS_QA_RUN_ID","AMS_QA_ALLOW_WORKER_START","HF_HUB_OFFLINE","TRANSFORMERS_OFFLINE"):
++        v = os.environ.get(k)
++        if v is not None:
++            env[k] = v
+     flags = 0
+     if os.name == "nt":
+-        flags = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) | 0x00000008
+-    with open(paths["log_file"], "ab") as sink:
++        flags = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
++    with open(paths["log_file"], "a", encoding="utf-8", errors="replace") as handle:
++        handle.write(f"\n=== start {now()} pid=manager port={port} mode={paths['mode']} ===\n")
+         process = subprocess.Popen(
+-            [PYTHON, "-m", "uvicorn", "main:app", "--app-dir", BACKEND,
+-             "--host", "127.0.0.1", "--port", str(port), "--log-level", "warning"],
+-            cwd=VOICE_ROOT, env=env, stdout=sink, stderr=subprocess.STDOUT,
+-            stdin=subprocess.DEVNULL, creationflags=flags)
+-    record = {"pid": process.pid, "port": port, "signature": signature(port),
+-              "startedAt": now(), "root": ROOT, "voiceRoot": VOICE_ROOT}
+-    write_state(record, state_file=paths["state_file"], env=os.environ)
+-    for _ in range(120):
++            [PYTHON, "-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", str(port)],
++            cwd=BACKEND, env=env, stdin=subprocess.DEVNULL, stdout=handle, stderr=subprocess.STDOUT,
++            creationflags=flags,
++        )
++    deadline = time.time() + 120
++    last = None
++    while time.time() < deadline:
+         status_code, payload = health(port)
+         if status_code == 200:
++            state = {"schema": "v2-voice-service/1", "manager": "tools/m5_voice_service.py", "root": ROOT,
++                     "backend": BACKEND, "python": PYTHON, "host": "127.0.0.1", "port": port, "pid": process.pid,
++                     "signature": signature(port), "startedAt": now(), "health": HEALTH,
++                     "pathMode": paths["mode"], "qaRoot": paths["qa_root"], "runId": paths["run_id"],
++                     "stateFile": paths["state_file"], "logFile": paths["log_file"]}
++            write_state(state, paths["state_file"])
+             out({"status": "started", "pid": process.pid, "port": port, "health": payload})
+             return 0
+-        if not alive(process.pid):
++        last = payload
++        if process.poll() is not None:
+             break
+-        time.sleep(0.25)
+-    tail = ""
+-    if os.path.isfile(paths["log_file"]):
+-        with open(paths["log_file"], encoding="utf-8", errors="replace") as handle:
+-            tail = handle.read()[-1200:]
+-    out({"status": "error", "problems": ["worker did not become healthy", tail]})
++        time.sleep(1)
++    out({"status": "error", "error": "worker did not become healthy", "pid": process.pid, "port": port, "lastHealth": last, "log": paths["log_file"]})
+     return 3
+ 
+ 
+@@ -290,25 +340,26 @@
+     except VoiceServicePathError as e:
+         out({"status": "error", "error": str(e), "code": "INVALID_PATH_CONFIG"})
+         return 2
+-    if paths["mode"] == "qa":
+-        out({"status": "blocked", "code": QA_WORKER_STOP_BLOCKED, "mode": "qa",
+-             "reason": "QA mode does not stop or signal production/real voice workers",
+-             "stateFile": paths["state_file"]})
+-        return 0
+     state = read_state(paths["state_file"])
+     if not state:
+-        out({"status": "nothing-to-stop"})
++        out({"status": "nothing-to-stop", "mode": paths["mode"]})
+         return 0
++    # QA: allow stopping only an owned QA worker started by this manager for this QA state.
+     if not owned(state):
+-        out({"status": "refused", "reason": "state does not match a V2-owned voice worker", "pid": state.get("pid")})
++        out({"status": "refused", "reason": "state does not match a V2-owned voice worker", "pid": state.get("pid"), "mode": paths["mode"]})
+         return 4
++    if paths["mode"] == "qa":
++        # extra guard: only stop if state itself is QA-marked for same run root/file
++        if state.get("pathMode") != "qa" or state.get("stateFile") != paths["state_file"]:
++            out({"status": "refused", "reason": "QA stop refused: state does not match current QA run", "pid": state.get("pid")})
++            return 4
+     pid = int(state["pid"])
+     result = subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True, text=True)
+     try:
+         os.remove(paths["state_file"])
+     except FileNotFoundError:
+         pass
+-    out({"status": "stopped", "pid": pid, "taskkill": result.returncode})
++    out({"status": "stopped", "pid": pid, "taskkill": result.returncode, "mode": paths["mode"]})
+     return 0 if result.returncode == 0 else 5
+ 
+ 
+@@ -318,13 +369,16 @@
+     except VoiceServicePathError as e:
+         out({"status": "error", "error": str(e), "code": "INVALID_PATH_CONFIG"})
+         return 2
++    state = read_state(paths["state_file"])
+     if paths["mode"] == "qa":
+-        state = read_state(paths["state_file"])
+-        out({"mode": "qa", "state": state, "owned": False, "port": None, "healthHttp": None, "health": None,
+-             "blocked": True, "code": QA_WORKER_START_BLOCKED, "stateFile": paths["state_file"],
+-             "logFile": paths["log_file"], "runRoot": paths["run_dir"]})
++        port = int((state or {}).get("port") or os.environ.get("V2_VOICE_PORT", "0") or 0)
++        status_code, payload = (None, None)
++        if port:
++            status_code, payload = health(port)
++        out({"mode": "qa", "state": state, "owned": owned(state), "port": port or None, "healthHttp": status_code, "health": payload,
++             "blocked": not bool(state), "code": QA_WORKER_START_BLOCKED if not state else None,
++             "stateFile": paths["state_file"], "logFile": paths["log_file"], "runRoot": paths["run_dir"]})
+         return 0
+-    state = read_state(paths["state_file"])
+     port = int((state or {}).get("port") or os.environ.get("V2_VOICE_PORT", str(DEFAULT_PORT)))
+     status_code, payload = health(port)
+     out({"state": state, "owned": owned(state), "port": port, "healthHttp": status_code, "health": payload,

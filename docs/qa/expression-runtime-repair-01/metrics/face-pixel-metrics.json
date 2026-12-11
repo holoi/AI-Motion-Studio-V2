@@ -1,0 +1,340 @@
+{
+  "viewport": "1440x1000",
+  "face_regions": {
+    "library": [
+      1120,
+      380,
+      1290,
+      570
+    ],
+    "builder": [
+      500,
+      420,
+      720,
+      630
+    ]
+  },
+  "note": "Pixel metrics are supporting evidence for the sampled rigs only; they are not used alone. Neutral is compared between neutral.png and neutral-after.png. Expression distinctness is pairwise inside the face crop.",
+  "pages": {
+    "library": {
+      "face_region": [
+        1120,
+        380,
+        1290,
+        570
+      ],
+      "rigs": {
+        "human": {
+          "neutral_face_diff_pixels": 0,
+          "neutral_face_max_channel_delta": 0,
+          "expression_pairs": {
+            "happy/sad": {
+              "diff_pixels": 549,
+              "max_channel_delta": 229
+            },
+            "happy/angry": {
+              "diff_pixels": 582,
+              "max_channel_delta": 197
+            },
+            "happy/surprised": {
+              "diff_pixels": 668,
+              "max_channel_delta": 218
+            },
+            "sad/angry": {
+              "diff_pixels": 514,
+              "max_channel_delta": 229
+            },
+            "sad/surprised": {
+              "diff_pixels": 617,
+              "max_channel_delta": 229
+            },
+            "angry/surprised": {
+              "diff_pixels": 686,
+              "max_channel_delta": 218
+            }
+          }
+        },
+        "anthro-capybara": {
+          "neutral_face_diff_pixels": 0,
+          "neutral_face_max_channel_delta": 0,
+          "expression_pairs": {
+            "happy/sad": {
+              "diff_pixels": 869,
+              "max_channel_delta": 237
+            },
+            "happy/angry": {
+              "diff_pixels": 896,
+              "max_channel_delta": 167
+            },
+            "happy/surprised": {
+              "diff_pixels": 1097,
+              "max_channel_delta": 237
+            },
+            "sad/angry": {
+              "diff_pixels": 710,
+              "max_channel_delta": 237
+            },
+            "sad/surprised": {
+              "diff_pixels": 1012,
+              "max_channel_delta": 237
+            },
+            "angry/surprised": {
+              "diff_pixels": 1071,
+              "max_channel_delta": 237
+            }
+          }
+        },
+        "dog": {
+          "neutral_face_diff_pixels": 0,
+          "neutral_face_max_channel_delta": 0,
+          "expression_pairs": {
+            "happy/sad": {
+              "diff_pixels": 4356,
+              "max_channel_delta": 235
+            },
+            "happy/angry": {
+              "diff_pixels": 3650,
+              "max_channel_delta": 235
+            },
+            "happy/surprised": {
+              "diff_pixels": 2496,
+              "max_channel_delta": 233
+            },
+            "sad/angry": {
+              "diff_pixels": 3763,
+              "max_channel_delta": 235
+            },
+            "sad/surprised": {
+              "diff_pixels": 4562,
+              "max_channel_delta": 235
+            },
+            "angry/surprised": {
+              "diff_pixels": 4072,
+              "max_channel_delta": 235
+            }
+          }
+        },
+        "cat": {
+          "neutral_face_diff_pixels": 0,
+          "neutral_face_max_channel_delta": 0,
+          "expression_pairs": {
+            "happy/sad": {
+              "diff_pixels": 5161,
+              "max_channel_delta": 229
+            },
+            "happy/angry": {
+              "diff_pixels": 3631,
+              "max_channel_delta": 233
+            },
+            "happy/surprised": {
+              "diff_pixels": 3436,
+              "max_channel_delta": 241
+            },
+            "sad/angry": {
+              "diff_pixels": 4777,
+              "max_channel_delta": 207
+            },
+            "sad/surprised": {
+              "diff_pixels": 5470,
+              "max_channel_delta": 242
+            },
+            "angry/surprised": {
+              "diff_pixels": 4028,
+              "max_channel_delta": 240
+            }
+          }
+        },
+        "rabbit": {
+          "neutral_face_diff_pixels": 0,
+          "neutral_face_max_channel_delta": 0,
+          "expression_pairs": {
+            "happy/sad": {
+              "diff_pixels": 6338,
+              "max_channel_delta": 227
+            },
+            "happy/angry": {
+              "diff_pixels": 5574,
+              "max_channel_delta": 227
+            },
+            "happy/surprised": {
+              "diff_pixels": 3731,
+              "max_channel_delta": 227
+            },
+            "sad/angry": {
+              "diff_pixels": 5463,
+              "max_channel_delta": 227
+            },
+            "sad/surprised": {
+              "diff_pixels": 6587,
+              "max_channel_delta": 237
+            },
+            "angry/surprised": {
+              "diff_pixels": 6067,
+              "max_channel_delta": 226
+            }
+          }
+        }
+      }
+    },
+    "builder": {
+      "face_region": [
+        500,
+        420,
+        720,
+        630
+      ],
+      "rigs": {
+        "human": {
+          "neutral_face_diff_pixels": 0,
+          "neutral_face_max_channel_delta": 0,
+          "expression_pairs": {
+            "happy/sad": {
+              "diff_pixels": 1509,
+              "max_channel_delta": 235
+            },
+            "happy/angry": {
+              "diff_pixels": 1749,
+              "max_channel_delta": 191
+            },
+            "happy/surprised": {
+              "diff_pixels": 1903,
+              "max_channel_delta": 235
+            },
+            "sad/angry": {
+              "diff_pixels": 1390,
+              "max_channel_delta": 235
+            },
+            "sad/surprised": {
+              "diff_pixels": 1687,
+              "max_channel_delta": 235
+            },
+            "angry/surprised": {
+              "diff_pixels": 1982,
+              "max_channel_delta": 235
+            }
+          }
+        },
+        "anthro-capybara": {
+          "neutral_face_diff_pixels": 0,
+          "neutral_face_max_channel_delta": 0,
+          "expression_pairs": {
+            "happy/sad": {
+              "diff_pixels": 2527,
+              "max_channel_delta": 237
+            },
+            "happy/angry": {
+              "diff_pixels": 2625,
+              "max_channel_delta": 160
+            },
+            "happy/surprised": {
+              "diff_pixels": 3273,
+              "max_channel_delta": 237
+            },
+            "sad/angry": {
+              "diff_pixels": 1916,
+              "max_channel_delta": 237
+            },
+            "sad/surprised": {
+              "diff_pixels": 3077,
+              "max_channel_delta": 237
+            },
+            "angry/surprised": {
+              "diff_pixels": 3151,
+              "max_channel_delta": 237
+            }
+          }
+        },
+        "dog": {
+          "neutral_face_diff_pixels": 0,
+          "neutral_face_max_channel_delta": 0,
+          "expression_pairs": {
+            "happy/sad": {
+              "diff_pixels": 4051,
+              "max_channel_delta": 234
+            },
+            "happy/angry": {
+              "diff_pixels": 2896,
+              "max_channel_delta": 234
+            },
+            "happy/surprised": {
+              "diff_pixels": 2281,
+              "max_channel_delta": 233
+            },
+            "sad/angry": {
+              "diff_pixels": 2782,
+              "max_channel_delta": 235
+            },
+            "sad/surprised": {
+              "diff_pixels": 4643,
+              "max_channel_delta": 234
+            },
+            "angry/surprised": {
+              "diff_pixels": 3614,
+              "max_channel_delta": 234
+            }
+          }
+        },
+        "cat": {
+          "neutral_face_diff_pixels": 0,
+          "neutral_face_max_channel_delta": 0,
+          "expression_pairs": {
+            "happy/sad": {
+              "diff_pixels": 5128,
+              "max_channel_delta": 223
+            },
+            "happy/angry": {
+              "diff_pixels": 4166,
+              "max_channel_delta": 208
+            },
+            "happy/surprised": {
+              "diff_pixels": 3843,
+              "max_channel_delta": 242
+            },
+            "sad/angry": {
+              "diff_pixels": 4447,
+              "max_channel_delta": 211
+            },
+            "sad/surprised": {
+              "diff_pixels": 6043,
+              "max_channel_delta": 225
+            },
+            "angry/surprised": {
+              "diff_pixels": 5210,
+              "max_channel_delta": 223
+            }
+          }
+        },
+        "rabbit": {
+          "neutral_face_diff_pixels": 0,
+          "neutral_face_max_channel_delta": 0,
+          "expression_pairs": {
+            "happy/sad": {
+              "diff_pixels": 11214,
+              "max_channel_delta": 227
+            },
+            "happy/angry": {
+              "diff_pixels": 11879,
+              "max_channel_delta": 227
+            },
+            "happy/surprised": {
+              "diff_pixels": 5473,
+              "max_channel_delta": 202
+            },
+            "sad/angry": {
+              "diff_pixels": 8782,
+              "max_channel_delta": 226
+            },
+            "sad/surprised": {
+              "diff_pixels": 11411,
+              "max_channel_delta": 225
+            },
+            "angry/surprised": {
+              "diff_pixels": 12409,
+              "max_channel_delta": 226
+            }
+          }
+        }
+      }
+    }
+  }
+}

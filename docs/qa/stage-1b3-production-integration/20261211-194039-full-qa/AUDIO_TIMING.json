@@ -1,0 +1,688 @@
+{
+  "stage": "1B.3",
+  "task_id": "d49943a8d71b",
+  "gate_c": {
+    "checks": {
+      "chunk_count": true,
+      "both_voices_used": true,
+      "two_characters": true,
+      "two_scenes": true,
+      "four_or_more_dialogues": true,
+      "diacritics_present": true,
+      "punctuation_present": true,
+      "short_and_long_sentences": true,
+      "all_raw_processed_pairs": true,
+      "at_least_four_trimmed": true,
+      "all_trimmed_reduce_trailing": true,
+      "pad_policy_120ms_samples": true,
+      "independent_trailing_reduced": true,
+      "speech_preserved": true,
+      "manifest_trim_matches_wav": true,
+      "no_pause_baked_in": true
+    },
+    "trimmed_chunks": 6,
+    "chunks": [
+      {
+        "index": 0,
+        "voice_id": "ngochuyen",
+        "speaker": "binh",
+        "raw": {
+          "sample_rate": 22050,
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "duration": 4.665986,
+          "file_size": 205814,
+          "sha256": "c4939b7c71fa276738e83e9d0089d583d864b0ba67127e19156b678b021eb051",
+          "leading_silence": 0.132,
+          "trailing_silence": 0.612,
+          "speech_duration_measured": 3.922,
+          "silence_starts": [
+            0.0,
+            0.57356,
+            1.932472,
+            2.23873,
+            3.151882,
+            4.053696
+          ],
+          "silence_ends": [
+            0.132154,
+            1.19424,
+            2.003628,
+            2.813515,
+            3.213878,
+            4.665986
+          ]
+        },
+        "processed": {
+          "sample_rate": 22050,
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "duration": 4.16,
+          "file_size": 183500,
+          "sha256": "861968bd33ebe88e0cede5348b149bf82d831ea6e28a47eb31fb8960f153837b",
+          "leading_silence": 0.132,
+          "trailing_silence": 0.106,
+          "speech_duration_measured": 3.922,
+          "silence_starts": [
+            0.0,
+            0.57356,
+            1.932472,
+            2.23873,
+            3.151882,
+            4.053696
+          ],
+          "silence_ends": [
+            0.132154,
+            1.19424,
+            2.003628,
+            2.813515,
+            3.213878,
+            4.16
+          ]
+        },
+        "trim_info": {
+          "enabled": true,
+          "version": "trim-v1",
+          "threshold_db": -35.0,
+          "min_silence_ms": 120,
+          "pad_ms": 120,
+          "min_speech_ms": 200,
+          "original_duration_ms": 4666,
+          "trimmed": true,
+          "trimmed_ms": 506,
+          "reason": "trimmed_trailing_silence",
+          "detected_trailing_ms": 626,
+          "speech_end_ms": 4040,
+          "processed_duration_ms": 4160
+        },
+        "comparison": {
+          "raw_minus_processed_duration": 0.506,
+          "trim_info_trimmed_ms": 506,
+          "processed_trailing_silence": 0.106,
+          "raw_trailing_silence": 0.612,
+          "trailing_reduction": 0.506,
+          "pad_samples_ms": 120,
+          "pad_policy_ms": 120
+        }
+      },
+      {
+        "index": 1,
+        "voice_id": "minhquang",
+        "speaker": "an",
+        "raw": {
+          "sample_rate": 22050,
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "duration": 1.366168,
+          "file_size": 60292,
+          "sha256": "9cb9931c8a3bdcd3d3ae51c3de2776a0612529d1906461a658621ff946fead89",
+          "leading_silence": 0.0,
+          "trailing_silence": 0.682,
+          "speech_duration_measured": 0.684,
+          "silence_starts": [
+            0.108617,
+            0.684399
+          ],
+          "silence_ends": [
+            0.429887,
+            1.366168
+          ]
+        },
+        "processed": {
+          "sample_rate": 22050,
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "duration": 0.789977,
+          "file_size": 34882,
+          "sha256": "d53d67ac27074533fde1a0dbc7a2c36d36a30e61a1c42158f616a7af53378cc9",
+          "leading_silence": 0.0,
+          "trailing_silence": 0.106,
+          "speech_duration_measured": 0.684,
+          "silence_starts": [
+            0.108617,
+            0.684399
+          ],
+          "silence_ends": [
+            0.429887,
+            0.789977
+          ]
+        },
+        "trim_info": {
+          "enabled": true,
+          "version": "trim-v1",
+          "threshold_db": -35.0,
+          "min_silence_ms": 120,
+          "pad_ms": 120,
+          "min_speech_ms": 200,
+          "original_duration_ms": 1366,
+          "trimmed": true,
+          "trimmed_ms": 576,
+          "reason": "trimmed_trailing_silence",
+          "detected_trailing_ms": 696,
+          "speech_end_ms": 670,
+          "processed_duration_ms": 790
+        },
+        "comparison": {
+          "raw_minus_processed_duration": 0.576,
+          "trim_info_trimmed_ms": 576,
+          "processed_trailing_silence": 0.106,
+          "raw_trailing_silence": 0.682,
+          "trailing_reduction": 0.576,
+          "pad_samples_ms": 120,
+          "pad_policy_ms": 120
+        }
+      },
+      {
+        "index": 2,
+        "voice_id": "ngochuyen",
+        "speaker": "binh",
+        "raw": {
+          "sample_rate": 22050,
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "duration": 3.801678,
+          "file_size": 167698,
+          "sha256": "150936b0854f313825950c2f79f0d110b08b1db25a1e40c42139df6a16f786fe",
+          "leading_silence": 0.087,
+          "trailing_silence": 0.541,
+          "speech_duration_measured": 3.173,
+          "silence_starts": [
+            0.0,
+            2.090385,
+            3.26068
+          ],
+          "silence_ends": [
+            0.0872109,
+            2.177234,
+            3.801678
+          ]
+        },
+        "processed": {
+          "sample_rate": 22050,
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "duration": 3.369977,
+          "file_size": 148660,
+          "sha256": "e3461e2a0821f74fc9280ba58251de236f0c14be7f8a8ab4555a2beb626de363",
+          "leading_silence": 0.087,
+          "trailing_silence": 0.109,
+          "speech_duration_measured": 3.173,
+          "silence_starts": [
+            0.0,
+            2.090385,
+            3.26068
+          ],
+          "silence_ends": [
+            0.0872109,
+            2.177234,
+            3.369977
+          ]
+        },
+        "trim_info": {
+          "enabled": true,
+          "version": "trim-v1",
+          "threshold_db": -35.0,
+          "min_silence_ms": 120,
+          "pad_ms": 120,
+          "min_speech_ms": 200,
+          "original_duration_ms": 3802,
+          "trimmed": true,
+          "trimmed_ms": 432,
+          "reason": "trimmed_trailing_silence",
+          "detected_trailing_ms": 552,
+          "speech_end_ms": 3250,
+          "processed_duration_ms": 3370
+        },
+        "comparison": {
+          "raw_minus_processed_duration": 0.432,
+          "trim_info_trimmed_ms": 432,
+          "processed_trailing_silence": 0.109,
+          "raw_trailing_silence": 0.541,
+          "trailing_reduction": 0.432,
+          "pad_samples_ms": 120,
+          "pad_policy_ms": 120
+        }
+      },
+      {
+        "index": 3,
+        "voice_id": "minhquang",
+        "speaker": "an",
+        "raw": {
+          "sample_rate": 22050,
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "duration": 3.781043,
+          "file_size": 166788,
+          "sha256": "3a24e51c34ad8ab9e8c43a81e5cfe07132f8c3c099e925dddad4fe40ab0aff5c",
+          "leading_silence": 0.0,
+          "trailing_silence": 0.627,
+          "speech_duration_measured": 3.154,
+          "silence_starts": [
+            0.73102,
+            3.15356
+          ],
+          "silence_ends": [
+            1.277279,
+            3.781043
+          ]
+        },
+        "processed": {
+          "sample_rate": 22050,
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "duration": 3.24,
+          "file_size": 142928,
+          "sha256": "e46de4f7996c7560c455e858409be1c6d7622d2053f16e6b7d09415240afa7bd",
+          "leading_silence": 0.0,
+          "trailing_silence": 0.086,
+          "speech_duration_measured": 3.154,
+          "silence_starts": [
+            0.73102,
+            3.15356
+          ],
+          "silence_ends": [
+            1.277279,
+            3.24
+          ]
+        },
+        "trim_info": {
+          "enabled": true,
+          "version": "trim-v1",
+          "threshold_db": -35.0,
+          "min_silence_ms": 120,
+          "pad_ms": 120,
+          "min_speech_ms": 200,
+          "original_duration_ms": 3781,
+          "trimmed": true,
+          "trimmed_ms": 541,
+          "reason": "trimmed_trailing_silence",
+          "detected_trailing_ms": 661,
+          "speech_end_ms": 3120,
+          "processed_duration_ms": 3240
+        },
+        "comparison": {
+          "raw_minus_processed_duration": 0.541,
+          "trim_info_trimmed_ms": 541,
+          "processed_trailing_silence": 0.086,
+          "raw_trailing_silence": 0.627,
+          "trailing_reduction": 0.541,
+          "pad_samples_ms": 120,
+          "pad_policy_ms": 120
+        }
+      },
+      {
+        "index": 4,
+        "voice_id": "ngochuyen",
+        "speaker": "binh",
+        "raw": {
+          "sample_rate": 22050,
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "duration": 4.640181,
+          "file_size": 204676,
+          "sha256": "e7bc8508539fdfa99377dae383423455b73c4e772cddca05cdadd67414dd0f8b",
+          "leading_silence": 0.096,
+          "trailing_silence": 0.679,
+          "speech_duration_measured": 3.866,
+          "silence_starts": [
+            0.0,
+            0.478367,
+            0.650612,
+            1.004626,
+            2.592608,
+            3.961633
+          ],
+          "silence_ends": [
+            0.0956009,
+            0.553741,
+            0.747392,
+            1.559048,
+            2.665533,
+            4.640181
+          ]
+        },
+        "processed": {
+          "sample_rate": 22050,
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "duration": 4.049977,
+          "file_size": 178648,
+          "sha256": "b59b807e88a6ba658aa681553cd54c893afbfa273f6b2c6ae72499971e01bc2b",
+          "leading_silence": 0.096,
+          "trailing_silence": 0.088,
+          "speech_duration_measured": 3.866,
+          "silence_starts": [
+            0.0,
+            0.478367,
+            0.650612,
+            1.004626,
+            2.592608,
+            3.961633
+          ],
+          "silence_ends": [
+            0.0956009,
+            0.553741,
+            0.747392,
+            1.559048,
+            2.665533,
+            4.049977
+          ]
+        },
+        "trim_info": {
+          "enabled": true,
+          "version": "trim-v1",
+          "threshold_db": -35.0,
+          "min_silence_ms": 120,
+          "pad_ms": 120,
+          "min_speech_ms": 200,
+          "original_duration_ms": 4640,
+          "trimmed": true,
+          "trimmed_ms": 590,
+          "reason": "trimmed_trailing_silence",
+          "detected_trailing_ms": 710,
+          "speech_end_ms": 3930,
+          "processed_duration_ms": 4050
+        },
+        "comparison": {
+          "raw_minus_processed_duration": 0.59,
+          "trim_info_trimmed_ms": 590,
+          "processed_trailing_silence": 0.088,
+          "raw_trailing_silence": 0.679,
+          "trailing_reduction": 0.591,
+          "pad_samples_ms": 120,
+          "pad_policy_ms": 120
+        }
+      },
+      {
+        "index": 5,
+        "voice_id": "minhquang",
+        "speaker": "an",
+        "raw": {
+          "sample_rate": 22050,
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "duration": 4.097098,
+          "file_size": 180726,
+          "sha256": "caaea3a6d7bd5defa883a592262c00bfc0eec3af4f06f3b4739280090623ad81",
+          "leading_silence": 0.0,
+          "trailing_silence": 0.624,
+          "speech_duration_measured": 3.473,
+          "silence_starts": [
+            0.136054,
+            1.367075,
+            2.7078,
+            3.473469
+          ],
+          "silence_ends": [
+            0.500771,
+            1.829025,
+            2.843175,
+            4.097098
+          ]
+        },
+        "processed": {
+          "sample_rate": 22050,
+          "channels": 1,
+          "codec": "pcm_s16le",
+          "duration": 3.569977,
+          "file_size": 157480,
+          "sha256": "dca71f52d2786bd9ea1b011025b0956a737306a848b6d008d528de8ca2ec5c63",
+          "leading_silence": 0.0,
+          "trailing_silence": 0.097,
+          "speech_duration_measured": 3.473,
+          "silence_starts": [
+            0.136054,
+            1.367075,
+            2.7078,
+            3.473469
+          ],
+          "silence_ends": [
+            0.500771,
+            1.829025,
+            2.843175,
+            3.569977
+          ]
+        },
+        "trim_info": {
+          "enabled": true,
+          "version": "trim-v1",
+          "threshold_db": -35.0,
+          "min_silence_ms": 120,
+          "pad_ms": 120,
+          "min_speech_ms": 200,
+          "original_duration_ms": 4097,
+          "trimmed": true,
+          "trimmed_ms": 527,
+          "reason": "trimmed_trailing_silence",
+          "detected_trailing_ms": 647,
+          "speech_end_ms": 3450,
+          "processed_duration_ms": 3570
+        },
+        "comparison": {
+          "raw_minus_processed_duration": 0.527,
+          "trim_info_trimmed_ms": 527,
+          "processed_trailing_silence": 0.097,
+          "raw_trailing_silence": 0.624,
+          "trailing_reduction": 0.527,
+          "pad_samples_ms": 120,
+          "pad_policy_ms": 120
+        }
+      }
+    ]
+  },
+  "gate_d": {
+    "checks": {
+      "six_chunks_in_order": true,
+      "speaker_order_preserved": true,
+      "text_order_preserved": true,
+      "timeline_starts_at_zero": true,
+      "speech_span_matches_all": true,
+      "gaps_match_pause_all": true,
+      "no_overlap": true,
+      "no_double_pause": true,
+      "pause_windows_silent": true,
+      "speech_windows_present": true,
+      "final_wav_duration_matches_timeline": true,
+      "final_tail_matches_last_pause": true,
+      "final_tail_silent": true,
+      "srt_has_six_cues": true,
+      "srt_times_match_chunks": true,
+      "srt_text_matches_chunks": true,
+      "final_wav_rate_channels": true,
+      "final_mp3_present": true,
+      "srt_present": true
+    },
+    "chunks": [
+      {
+        "index": 0,
+        "voice_id": "ngochuyen",
+        "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé. ",
+        "actual_start": 0.0,
+        "actual_end": 4.16,
+        "speech_duration": 4.16,
+        "pause_after": 0.35,
+        "next_start": 4.51,
+        "gap_to_next": 0.35,
+        "gap_matches_pause": true,
+        "speech_span_matches": true,
+        "pause_baked_in": false,
+        "speech_rms_db": -20.46,
+        "tail_pad_rms_db": -57.3
+      },
+      {
+        "index": 1,
+        "voice_id": "minhquang",
+        "text": "Ừ, đi thôi! ",
+        "actual_start": 4.51,
+        "actual_end": 5.3,
+        "speech_duration": 0.79,
+        "pause_after": 0.5,
+        "next_start": 5.8,
+        "gap_to_next": 0.5,
+        "gap_matches_pause": true,
+        "speech_span_matches": true,
+        "pause_baked_in": false,
+        "speech_rms_db": -19.21,
+        "tail_pad_rms_db": -50.57
+      },
+      {
+        "index": 2,
+        "voice_id": "ngochuyen",
+        "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa? ",
+        "actual_start": 5.8,
+        "actual_end": 9.17,
+        "speech_duration": 3.37,
+        "pause_after": 0.35,
+        "next_start": 9.52,
+        "gap_to_next": 0.35,
+        "gap_matches_pause": true,
+        "speech_span_matches": true,
+        "pause_baked_in": false,
+        "speech_rms_db": -20.34,
+        "tail_pad_rms_db": -54.05
+      },
+      {
+        "index": 3,
+        "voice_id": "minhquang",
+        "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi. ",
+        "actual_start": 9.52,
+        "actual_end": 12.76,
+        "speech_duration": 3.24,
+        "pause_after": 0.5,
+        "next_start": 13.26,
+        "gap_to_next": 0.5,
+        "gap_matches_pause": true,
+        "speech_span_matches": true,
+        "pause_baked_in": false,
+        "speech_rms_db": -20.23,
+        "tail_pad_rms_db": -44.14
+      },
+      {
+        "index": 4,
+        "voice_id": "ngochuyen",
+        "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ. ",
+        "actual_start": 13.26,
+        "actual_end": 17.31,
+        "speech_duration": 4.05,
+        "pause_after": 0.4,
+        "next_start": 17.71,
+        "gap_to_next": 0.4,
+        "gap_matches_pause": true,
+        "speech_span_matches": true,
+        "pause_baked_in": false,
+        "speech_rms_db": -20.39,
+        "tail_pad_rms_db": -45.12
+      },
+      {
+        "index": 5,
+        "voice_id": "minhquang",
+        "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!",
+        "actual_start": 17.71,
+        "actual_end": 21.28,
+        "speech_duration": 3.57,
+        "pause_after": 1.0,
+        "next_start": null,
+        "gap_to_next": null,
+        "gap_matches_pause": true,
+        "speech_span_matches": true,
+        "pause_baked_in": false,
+        "speech_rms_db": -20.02,
+        "tail_pad_rms_db": -49.93
+      }
+    ],
+    "gaps": [
+      {
+        "after_chunk": 0,
+        "gap_start": 4.16,
+        "gap_end": 4.51,
+        "gap_duration": 0.35,
+        "expected_pause": 0.35,
+        "rms_db": -240.0
+      },
+      {
+        "after_chunk": 1,
+        "gap_start": 5.3,
+        "gap_end": 5.8,
+        "gap_duration": 0.5,
+        "expected_pause": 0.5,
+        "rms_db": -240.0
+      },
+      {
+        "after_chunk": 2,
+        "gap_start": 9.17,
+        "gap_end": 9.52,
+        "gap_duration": 0.35,
+        "expected_pause": 0.35,
+        "rms_db": -240.0
+      },
+      {
+        "after_chunk": 3,
+        "gap_start": 12.76,
+        "gap_end": 13.26,
+        "gap_duration": 0.5,
+        "expected_pause": 0.5,
+        "rms_db": -240.0
+      },
+      {
+        "after_chunk": 4,
+        "gap_start": 17.31,
+        "gap_end": 17.71,
+        "gap_duration": 0.4,
+        "expected_pause": 0.4,
+        "rms_db": -240.0
+      }
+    ],
+    "final_wav": {
+      "channels": 1,
+      "sample_width": 2,
+      "frame_rate": 22050,
+      "frames": 491265,
+      "duration": 22.279592,
+      "codec": "pcm_s16le",
+      "sample_rate": 22050,
+      "bit_rate": 352815,
+      "file_size": 982574,
+      "sha256": "0dc25533853ddedb6e55f8059802390b35c2a350a48e7d192544f0874cb2fa64"
+    },
+    "final_tail_seconds": 1.0,
+    "final_tail_rms_db": -240.0,
+    "srt_cues": [
+      {
+        "index": 1,
+        "start": 0.0,
+        "end": 4.16,
+        "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé."
+      },
+      {
+        "index": 2,
+        "start": 4.51,
+        "end": 5.3,
+        "text": "Ừ, đi thôi!"
+      },
+      {
+        "index": 3,
+        "start": 5.8,
+        "end": 9.17,
+        "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa?"
+      },
+      {
+        "index": 4,
+        "start": 9.52,
+        "end": 12.76,
+        "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi."
+      },
+      {
+        "index": 5,
+        "start": 13.26,
+        "end": 17.31,
+        "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ."
+      },
+      {
+        "index": 6,
+        "start": 17.71,
+        "end": 21.28,
+        "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!"
+      }
+    ]
+  }
+}

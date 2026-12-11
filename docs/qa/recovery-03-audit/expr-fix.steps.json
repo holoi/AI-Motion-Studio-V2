@@ -1,0 +1,104 @@
+[
+  {
+    "wait": 1500
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('#leftTabs [data-tab=\"expressions\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 1200
+  },
+  {
+    "eval": "JSON.stringify({exprBtns:[...document.querySelectorAll('[data-act=\"preview-expr\"]')].map(b=>b.dataset.id)})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-expr\"][data-id=\"neutral\"]'); if(b){b.click(); return 'clicked';} return 'not-found';})()"
+  },
+  {
+    "wait": 400
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-neutral-afterfix-400.png"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-neutral-afterfix-1200.png"
+  },
+  {
+    "eval": "JSON.stringify({expr:'neutral',hasTl:!!window.__scene.state.exprPreviewTl,paused:(()=>{try{return window.__scene.state.exprPreviewTl.paused()}catch(e){return String(e)}})(),time:(()=>{try{return window.__scene.state.exprPreviewTl.time()}catch(e){return -1}})(),id:window.__scene.state.exprPreviewId})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-expr\"][data-id=\"happy\"]'); if(b){b.click(); return 'clicked';} return 'not-found';})()"
+  },
+  {
+    "wait": 400
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-happy-afterfix-400.png"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-happy-afterfix-1200.png"
+  },
+  {
+    "eval": "JSON.stringify({expr:'happy',hasTl:!!window.__scene.state.exprPreviewTl,paused:(()=>{try{return window.__scene.state.exprPreviewTl.paused()}catch(e){return String(e)}})(),time:(()=>{try{return window.__scene.state.exprPreviewTl.time()}catch(e){return -1}})(),id:window.__scene.state.exprPreviewId})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-expr\"][data-id=\"sad\"]'); if(b){b.click(); return 'clicked';} return 'not-found';})()"
+  },
+  {
+    "wait": 400
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-sad-afterfix-400.png"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-sad-afterfix-1200.png"
+  },
+  {
+    "eval": "JSON.stringify({expr:'sad',hasTl:!!window.__scene.state.exprPreviewTl,paused:(()=>{try{return window.__scene.state.exprPreviewTl.paused()}catch(e){return String(e)}})(),time:(()=>{try{return window.__scene.state.exprPreviewTl.time()}catch(e){return -1}})(),id:window.__scene.state.exprPreviewId})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-expr\"][data-id=\"angry\"]'); if(b){b.click(); return 'clicked';} return 'not-found';})()"
+  },
+  {
+    "wait": 400
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-angry-afterfix-400.png"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-angry-afterfix-1200.png"
+  },
+  {
+    "eval": "JSON.stringify({expr:'angry',hasTl:!!window.__scene.state.exprPreviewTl,paused:(()=>{try{return window.__scene.state.exprPreviewTl.paused()}catch(e){return String(e)}})(),time:(()=>{try{return window.__scene.state.exprPreviewTl.time()}catch(e){return -1}})(),id:window.__scene.state.exprPreviewId})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-expr\"][data-id=\"surprised\"]'); if(b){b.click(); return 'clicked';} return 'not-found';})()"
+  },
+  {
+    "wait": 400
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-surprised-afterfix-400.png"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-surprised-afterfix-1200.png"
+  },
+  {
+    "eval": "JSON.stringify({expr:'surprised',hasTl:!!window.__scene.state.exprPreviewTl,paused:(()=>{try{return window.__scene.state.exprPreviewTl.paused()}catch(e){return String(e)}})(),time:(()=>{try{return window.__scene.state.exprPreviewTl.time()}catch(e){return -1}})(),id:window.__scene.state.exprPreviewId})"
+  }
+]

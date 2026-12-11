@@ -1,0 +1,23 @@
+{
+  "qa_run": "D:\\AMS_QA_STAGE1B2\\20261210-031500",
+  "patched_paths": {
+    "PROJECTS": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\data\\director\\projects",
+    "DIRECTOR_ROOT": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\data\\director",
+    "COMPOSITIONS": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\scenes",
+    "SCENE_AUDIO": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\scenes\\audio",
+    "RENDER_DIR": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\render\\director",
+    "OUTPUT": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\output",
+    "TAO_ROOT": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\modules\\voice\\data\\audio"
+  },
+  "render_output_rel_sample": "../AMS_QA_STAGE1B2/20261210-031500/output/s-director-v2-aaaaaaaaaaaa.mp4",
+  "hyperframes": "C:\\Users\\hophu\\AppData\\Local\\npm-cache\\_npx\\56d07fea2d9f6f1f\\node_modules\\hyperframes\\bin\\hyperframes.mjs",
+  "hyperframes_exists": true,
+  "caption_layout_patch": {
+    "orientation": "vertical",
+    "topPercent": 83,
+    "fontSize": 46,
+    "padding": 8,
+    "widthPercent": 86,
+    "reason": "avoid calf overlap seen in Stage 1B.1 (band y~1402-1493); keep above 180px safe bottom"
+  }
+}

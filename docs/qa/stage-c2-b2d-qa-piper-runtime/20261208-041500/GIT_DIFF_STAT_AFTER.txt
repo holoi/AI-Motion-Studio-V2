@@ -1,0 +1,22 @@
+ characters/v2-records.js             |  61 +++++++
+ dist/character.iife.js               |   7 +-
+ dist/character.slim.js               |   7 +-
+ docs/M5_CHATGPT_WEB_HANDOFF.md       |  71 +++++++++
+ modules/voice/backend/config.py      | 250 ++++++++++++++++++++++++++---
+ modules/voice/backend/main.py        | 282 ++++++++++++++++++++++++++++-----
+ modules/voice/backend/tts_engine.py  |  86 +++++++++-
+ modules/voice/taogiongdoc/storage.py |  91 ++++++++++-
+ runtime/index.js                     |   2 +-
+ runtime/rig-svg.js                   | 155 ++++++++++++++++--
+ runtime/rig-thu.js                   |   9 ++
+ tools/m5_voice_proxy.py              |  36 ++++-
+ tools/m5_voice_registry.py           |  42 +++++
+ tools/m5_voice_service.py            | 298 +++++++++++++++++++++++++++++------
+ tools/serve.py                       |  27 ++++
+ v2/builder.html                      |  69 +++++---
+ v2/library.html                      |  45 +++++-
+ v2/scene.html                        | 245 +++++++++++++++++++++++++---
+ v2/shared.js                         |  73 ++++++++-
+ v2/shell.css                         |  11 +-
+ v2/storage.html                      | 114 ++++++++++++--
+ 21 files changed, 1784 insertions(+), 197 deletions(-)

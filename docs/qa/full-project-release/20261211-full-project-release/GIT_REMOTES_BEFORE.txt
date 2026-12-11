@@ -1,0 +1,2 @@
+origin	https://github.com/holoi/AI-Motion-Studio-V2.git (fetch)
+origin	https://github.com/holoi/AI-Motion-Studio-V2.git (push)

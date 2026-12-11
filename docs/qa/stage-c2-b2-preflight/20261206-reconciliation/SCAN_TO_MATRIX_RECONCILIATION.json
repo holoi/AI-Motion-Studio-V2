@@ -1,0 +1,1881 @@
+{
+  "stage": "C2-B2-PREFLIGHT-RECONCILIATION",
+  "source_scan": "docs/qa/stage-c2-b2-preflight/20261206-185105/_scan.json",
+  "source_matrix": "docs/qa/stage-c2-b2-preflight/20261206-185105/FILESYSTEM_OPERATION_MATRIX.json",
+  "summary": {
+    "total_scan_findings": 70,
+    "total_matrix_operations": 52,
+    "mapped_direct": 44,
+    "mapped_nearby": 18,
+    "duplicate_or_combined": 8,
+    "excluded_non_mutating": 0,
+    "not_reconciled": 0
+  },
+  "matrix_operations_with_ids": [
+    {
+      "function": "<module>",
+      "endpoint": null,
+      "line": 64,
+      "operation": "mkdir LOG_DIR (modules/voice/logs)",
+      "current_path": "LOG_DIR = PROJECT_ROOT / 'modules' / 'voice' / 'logs'",
+      "read_write_type": "CREATE",
+      "config_source": "hardcoded from PROJECT_ROOT/__file__",
+      "path_manager_key": "voice_logs_root",
+      "qa_target": "<QA_ROOT>/<run_id>/modules/voice/logs",
+      "risk": "HIGH",
+      "status": "UNMAPPED_IN_MAIN_HARDCODED",
+      "notes": "Module import side effect; QA mode would create logs in production path.",
+      "operation_id": "OP_001"
+    },
+    {
+      "function": "<module>",
+      "endpoint": null,
+      "line": 113,
+      "operation": "PAUSE_FILE constant from CUSTOM_DICT_DIR",
+      "current_path": "CUSTOM_DICT_DIR / '_pause.json'",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.CUSTOM_DICT_DIR (C2-B1 isolated)",
+      "path_manager_key": "voice_custom_dict_root (via config)",
+      "qa_target": "<QA_ROOT>/<run_id>/modules/voice/data/custom_dict/_pause.json",
+      "risk": "MEDIUM",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "Depends on C2-B1 config import; safe only if config side effects/import were QA-contained.",
+      "operation_id": "OP_002"
+    },
+    {
+      "function": "<module>",
+      "endpoint": null,
+      "line": 121,
+      "operation": "HISTORY_FILE constant",
+      "current_path": "OUTPUT_DIR / 'generation_history.json'",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.OUTPUT_DIR (C2-B1 isolated)",
+      "path_manager_key": "voice_audio_root (via config)",
+      "qa_target": "<QA_ROOT>/<run_id>/modules/voice/data/audio/generation_history.json",
+      "risk": "MEDIUM",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "History stored under audio/output root; filename hardcoded.",
+      "operation_id": "OP_003"
+    },
+    {
+      "function": "<module>",
+      "endpoint": null,
+      "line": 123,
+      "operation": "PREVIEW_DIR constant (PRE-EXISTING dirty change)",
+      "current_path": "OUTPUT_DIR / '_preview'",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.OUTPUT_DIR (C2-B1 isolated)",
+      "path_manager_key": "voice_preview_cache_root (exists)",
+      "qa_target": "<QA_ROOT>/<run_id>/modules/voice/data/audio/_preview",
+      "risk": "HIGH",
+      "status": "PRE_EXISTING_DIRTY_PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "Pre-existing unstaged diff added this. PathManager has voice_preview_cache_root; main.py derives from OUTPUT_DIR instead of explicit key/helper.",
+      "operation_id": "OP_004"
+    },
+    {
+      "function": "<module>",
+      "endpoint": null,
+      "line": 124,
+      "operation": "PREVIEW_FILE_RE constant (PRE-EXISTING dirty change)",
+      "current_path": "regex only",
+      "read_write_type": "READ_ONLY",
+      "config_source": "n/a",
+      "path_manager_key": "n/a",
+      "qa_target": "n/a",
+      "risk": "LOW",
+      "status": "N/A",
+      "notes": "Validation helper; not a path.",
+      "operation_id": "OP_005"
+    },
+    {
+      "function": "_load_pause_config",
+      "endpoint": null,
+      "line": 137,
+      "operation": "read pause config JSON if exists",
+      "current_path": "PAUSE_FILE (CUSTOM_DICT_DIR/_pause.json)",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.CUSTOM_DICT_DIR",
+      "path_manager_key": "voice_custom_dict_root",
+      "qa_target": "QA custom_dict/_pause.json",
+      "risk": "MEDIUM",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_006"
+    },
+    {
+      "function": "_load_pause_config",
+      "endpoint": null,
+      "line": 140,
+      "operation": "PAUSE_FILE.read_text()",
+      "current_path": "PAUSE_FILE",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.CUSTOM_DICT_DIR",
+      "path_manager_key": "voice_custom_dict_root",
+      "qa_target": "QA custom_dict/_pause.json",
+      "risk": "MEDIUM",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_007"
+    },
+    {
+      "function": "_save_pause_config",
+      "endpoint": "POST /api/config/pause",
+      "line": 153,
+      "operation": "mkdir parent for pause config",
+      "current_path": "PAUSE_FILE.parent",
+      "read_write_type": "CREATE",
+      "config_source": "config.CUSTOM_DICT_DIR",
+      "path_manager_key": "voice_custom_dict_root",
+      "qa_target": "QA custom_dict",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "Writes directory/file; dev touches production custom_dict. QA-safe only if config resolved to QA and no fallback.",
+      "operation_id": "OP_008"
+    },
+    {
+      "function": "_save_pause_config",
+      "endpoint": "POST /api/config/pause",
+      "line": 155,
+      "operation": "write pause config JSON",
+      "current_path": "PAUSE_FILE",
+      "read_write_type": "WRITE",
+      "config_source": "config.CUSTOM_DICT_DIR",
+      "path_manager_key": "voice_custom_dict_root",
+      "qa_target": "QA custom_dict/_pause.json",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_009"
+    },
+    {
+      "function": "task_dir",
+      "endpoint": "multiple (/api/tasks/*, generate, export, merge)",
+      "line": 290,
+      "operation": "mkdir task output dir",
+      "current_path": "OUTPUT_DIR / task_id",
+      "read_write_type": "CREATE",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "<QA_ROOT>/<run_id>/modules/voice/data/audio/<task_id>",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "No task_id path-boundary guard visible in helper; task_id comes from request/path params.",
+      "operation_id": "OP_010"
+    },
+    {
+      "function": "voice_audio",
+      "endpoint": "GET /api/audio/voice/{filename:path}",
+      "line": 468,
+      "operation": "serve audio file",
+      "current_path": "OUTPUT_DIR / filename",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio root",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG_WITH_TRAVERSAL_RISK",
+      "notes": "filename:path allows nested path; no explicit containment check against OUTPUT_DIR before FileResponse.",
+      "operation_id": "OP_011"
+    },
+    {
+      "function": "download_file",
+      "endpoint": "GET /api/download/{task_id}",
+      "line": 1173,
+      "operation": "check task output exists",
+      "current_path": "task_dir(task_id)/final.(wav|mp3)",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio task dir",
+      "risk": "MEDIUM",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_012"
+    },
+    {
+      "function": "download_file",
+      "endpoint": "GET /api/download/{task_id}",
+      "line": 1180,
+      "operation": "check/serve srt sidecar",
+      "current_path": "task_dir(task_id)/final.srt",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio task dir",
+      "risk": "MEDIUM",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_013"
+    },
+    {
+      "function": "download_file",
+      "endpoint": "GET /api/download/{task_id}",
+      "line": 1208,
+      "operation": "FileResponse audio output",
+      "current_path": "task_dir(task_id)/final.*",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio task dir",
+      "risk": "MEDIUM",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_014"
+    },
+    {
+      "function": "reset_task",
+      "endpoint": "POST /api/tasks/{task_id}/reset",
+      "line": 1289,
+      "operation": "delete task output contents",
+      "current_path": "task_dir(task_id)/*",
+      "read_write_type": "DELETE",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio task dir",
+      "risk": "CRITICAL",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "Deletes files under task dir; must never resolve to production in QA. No explicit containment check shown beyond task_dir join.",
+      "operation_id": "OP_015"
+    },
+    {
+      "function": "export_srt",
+      "endpoint": "POST /api/export-srt",
+      "line": 1270,
+      "operation": "write final.srt",
+      "current_path": "task_dir(req.task_id)/final.srt",
+      "read_write_type": "WRITE",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio task dir",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_016"
+    },
+    {
+      "function": "merge_chunks",
+      "endpoint": "internal generate/merge flow",
+      "line": 1060,
+      "operation": "write ffmpeg concat list",
+      "current_path": "temp work dir / concat.txt",
+      "read_write_type": "WRITE",
+      "config_source": "tempfile/runtime temp",
+      "path_manager_key": "(none - temp)",
+      "qa_target": "OS temp (acceptable if outputs contained)",
+      "risk": "LOW",
+      "status": "TEMP_PATH_NEEDS_POLICY",
+      "notes": "",
+      "operation_id": "OP_017"
+    },
+    {
+      "function": "merge_chunks",
+      "endpoint": "internal generate/merge flow",
+      "line": 1069,
+      "operation": "run ffmpeg wav merge (subprocess)",
+      "current_path": "temp/output paths",
+      "read_write_type": "SUBPROCESS_OUTPUT",
+      "config_source": "FFMPEG_EXECUTABLE from config/env",
+      "path_manager_key": "n/a",
+      "qa_target": "same tool, QA-contained outputs only",
+      "risk": "MEDIUM",
+      "status": "REVIEW_NEEDED",
+      "notes": "Subprocess reads/writes files; output target must remain QA-contained.",
+      "operation_id": "OP_018"
+    },
+    {
+      "function": "merge_chunks",
+      "endpoint": "internal generate/merge flow",
+      "line": 1076,
+      "operation": "run ffmpeg mp3 merge (subprocess)",
+      "current_path": "temp/output paths",
+      "read_write_type": "SUBPROCESS_OUTPUT",
+      "config_source": "FFMPEG_EXECUTABLE",
+      "path_manager_key": "n/a",
+      "qa_target": "QA-contained output",
+      "risk": "MEDIUM",
+      "status": "REVIEW_NEEDED",
+      "notes": "",
+      "operation_id": "OP_019"
+    },
+    {
+      "function": "_save_segments_meta",
+      "endpoint": "internal",
+      "line": 1153,
+      "operation": "write segments.json",
+      "current_path": "task_dir(task_id)/segments.json",
+      "read_write_type": "WRITE",
+      "config_source": "config.OUTPUT_DIR via task_dir",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio task dir",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_020"
+    },
+    {
+      "function": "_load_segments_meta",
+      "endpoint": "internal",
+      "line": 1158,
+      "operation": "read segments.json",
+      "current_path": "task_dir(task_id)/segments.json",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.OUTPUT_DIR via task_dir",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio task dir",
+      "risk": "MEDIUM",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_021"
+    },
+    {
+      "function": "cleanup_preview_cache",
+      "endpoint": "POST /api/preview/cleanup (pre-existing dirty)",
+      "line": 495,
+      "operation": "prune preview cache files",
+      "current_path": "PREVIEW_DIR (OUTPUT_DIR/_preview)",
+      "read_write_type": "DELETE",
+      "config_source": "config.OUTPUT_DIR derived",
+      "path_manager_key": "voice_preview_cache_root (preferred)",
+      "qa_target": "QA preview cache root",
+      "risk": "HIGH",
+      "status": "PRE_EXISTING_DIRTY_PARTIALLY_MAPPED",
+      "notes": "Also writes cleanup record to hardcoded PROJECT_ROOT/data/cache path (CRITICAL).",
+      "operation_id": "OP_022"
+    },
+    {
+      "function": "cleanup_preview_cache",
+      "endpoint": "POST /api/preview/cleanup (pre-existing dirty)",
+      "line": 515,
+      "operation": "write preview cleanup record JSON",
+      "current_path": "PROJECT_ROOT / 'data' / 'cache' / 'm4-preview-cleanup-record.json'",
+      "read_write_type": "WRITE",
+      "config_source": "hardcoded PROJECT_ROOT",
+      "path_manager_key": "UNMAPPED",
+      "qa_target": "QA-contained cache record path (new key/policy needed)",
+      "risk": "CRITICAL",
+      "status": "UNMAPPED_HARDCODED_PROD_FALLBACK",
+      "notes": "Escapes voice data root and writes project-level data/cache. QA mode would write production.",
+      "operation_id": "OP_023"
+    },
+    {
+      "function": "preview_tts",
+      "endpoint": "POST /api/preview (pre-existing dirty)",
+      "line": 501,
+      "operation": "mkdir preview dir",
+      "current_path": "PREVIEW_DIR (OUTPUT_DIR/_preview)",
+      "read_write_type": "CREATE",
+      "config_source": "config.OUTPUT_DIR derived",
+      "path_manager_key": "voice_preview_cache_root",
+      "qa_target": "QA preview cache root",
+      "risk": "HIGH",
+      "status": "PRE_EXISTING_DIRTY_PARTIALLY_MAPPED",
+      "notes": "",
+      "operation_id": "OP_024"
+    },
+    {
+      "function": "preview_tts",
+      "endpoint": "POST /api/preview (pre-existing dirty)",
+      "line": 510,
+      "operation": "enforce preview cache limit",
+      "current_path": "PREVIEW_DIR",
+      "read_write_type": "DELETE",
+      "config_source": "config.OUTPUT_DIR derived + m4_preview_cache helper",
+      "path_manager_key": "voice_preview_cache_root",
+      "qa_target": "QA preview cache root",
+      "risk": "HIGH",
+      "status": "PRE_EXISTING_DIRTY_PARTIALLY_MAPPED",
+      "notes": "",
+      "operation_id": "OP_025"
+    },
+    {
+      "function": "preview_tts",
+      "endpoint": "POST /api/preview (pre-existing dirty)",
+      "line": 514,
+      "operation": "write preview cleanup record JSON",
+      "current_path": "PROJECT_ROOT / 'data' / 'cache' / 'm4-preview-cleanup-record.json'",
+      "read_write_type": "WRITE",
+      "config_source": "hardcoded PROJECT_ROOT",
+      "path_manager_key": "UNMAPPED",
+      "qa_target": "QA-contained cache record path",
+      "risk": "CRITICAL",
+      "status": "UNMAPPED_HARDCODED_PROD_FALLBACK",
+      "notes": "Pre-existing unstaged code; production project cache write.",
+      "operation_id": "OP_026"
+    },
+    {
+      "function": "preview_file",
+      "endpoint": "GET /api/preview/{filename} (pre-existing dirty)",
+      "line": 532,
+      "operation": "validate/serve preview file",
+      "current_path": "PREVIEW_DIR/filename",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.OUTPUT_DIR derived",
+      "path_manager_key": "voice_preview_cache_root",
+      "qa_target": "QA preview cache root",
+      "risk": "MEDIUM",
+      "status": "PRE_EXISTING_DIRTY_PARTIALLY_MAPPED",
+      "notes": "Has filename regex guard in dirty diff; containment improved but key still derived.",
+      "operation_id": "OP_027"
+    },
+    {
+      "function": "open_resource_folder",
+      "endpoint": "POST /api/resources/open-folder",
+      "line": 1552,
+      "operation": "mkdir local_dir",
+      "current_path": "get_resource_dir()/resolved local dir",
+      "read_write_type": "CREATE",
+      "config_source": "config.get_resource_dir() / config.RESOURCE_DIR",
+      "path_manager_key": "source_voice_models_dir (immutable source)",
+      "qa_target": "must remain source/immutable or fail-closed",
+      "risk": "HIGH",
+      "status": "HELPER_SIDE_EFFECT_RISK",
+      "notes": "Creates dirs under models root (source/immutable).",
+      "operation_id": "OP_028"
+    },
+    {
+      "function": "open_resource_folder",
+      "endpoint": "POST /api/resources/open-folder",
+      "line": 1557,
+      "operation": "subprocess open folder (mac)",
+      "current_path": "local_dir",
+      "read_write_type": "SUBPROCESS_OUTPUT",
+      "config_source": "OS command",
+      "path_manager_key": "n/a",
+      "qa_target": "n/a",
+      "risk": "LOW",
+      "status": "REVIEW_NEEDED",
+      "notes": "No file mutation besides OS open.",
+      "operation_id": "OP_029"
+    },
+    {
+      "function": "open_folder",
+      "endpoint": "POST /api/open-folder",
+      "line": 1565,
+      "operation": "mkdir requested path",
+      "current_path": "user-provided path param",
+      "read_write_type": "CREATE",
+      "config_source": "request path",
+      "path_manager_key": "UNMAPPED",
+      "qa_target": "must be constrained/fail-closed",
+      "risk": "CRITICAL",
+      "status": "UNSAFE_CANDIDATE",
+      "notes": "Potential arbitrary path mkdir/open. Needs strict containment/allowlist or disable in QA.",
+      "operation_id": "OP_030"
+    },
+    {
+      "function": "open_folder",
+      "endpoint": "POST /api/open-folder",
+      "line": 1570,
+      "operation": "subprocess open folder",
+      "current_path": "user-provided path param",
+      "read_write_type": "EXTERNAL",
+      "config_source": "request path",
+      "path_manager_key": "UNMAPPED",
+      "qa_target": "fail-closed or constrained allowlist",
+      "risk": "HIGH",
+      "status": "UNSAFE_CANDIDATE",
+      "notes": "",
+      "operation_id": "OP_031"
+    },
+    {
+      "function": "_is_vieneu_downloaded",
+      "endpoint": "internal/models status",
+      "line": 1395,
+      "operation": "exists/rglob under models root",
+      "current_path": "get_resource_dir()/vieneu/...",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.get_resource_dir()",
+      "path_manager_key": "source_voice_models_dir",
+      "qa_target": "source models dir (immutable)",
+      "risk": "MEDIUM",
+      "status": "MAPPED_TO_SOURCE_MODELS",
+      "notes": "Read-only checks on source models root.",
+      "operation_id": "OP_032"
+    },
+    {
+      "function": "_get_rdef_local_dir",
+      "endpoint": "internal/models",
+      "line": 1376,
+      "operation": "exists/glob model files",
+      "current_path": "get_resource_dir()/...",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.get_resource_dir()",
+      "path_manager_key": "source_voice_models_dir",
+      "qa_target": "source models dir",
+      "risk": "MEDIUM",
+      "status": "MAPPED_TO_SOURCE_MODELS",
+      "notes": "",
+      "operation_id": "OP_033"
+    },
+    {
+      "function": "_download_resource",
+      "endpoint": "POST /api/resources/download (model/resource download)",
+      "line": 1484,
+      "operation": "exists/size checks for downloaded files",
+      "current_path": "local_dir under get_resource_dir()",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.get_resource_dir()",
+      "path_manager_key": "source_voice_models_dir",
+      "qa_target": "BLOCK in QA (no model download)",
+      "risk": "CRITICAL",
+      "status": "BLOCKER_FOR_QA",
+      "notes": "QA mode must not download models or mutate source models dir.",
+      "operation_id": "OP_034"
+    },
+    {
+      "function": "_download_resource",
+      "endpoint": "POST /api/resources/download",
+      "line": 1492,
+      "operation": "mkdir target parent for download",
+      "current_path": "local_dir/...",
+      "read_write_type": "CREATE",
+      "config_source": "config.get_resource_dir()",
+      "path_manager_key": "source_voice_models_dir",
+      "qa_target": "BLOCK",
+      "risk": "CRITICAL",
+      "status": "BLOCKER_FOR_QA",
+      "notes": "Mutates source model storage.",
+      "operation_id": "OP_035"
+    },
+    {
+      "function": "_download_resource",
+      "endpoint": "POST /api/resources/download",
+      "line": 1499,
+      "operation": "write downloaded bytes to file",
+      "current_path": "local_dir/...",
+      "read_write_type": "DOWNLOAD",
+      "config_source": "config.get_resource_dir()",
+      "path_manager_key": "source_voice_models_dir",
+      "qa_target": "BLOCK",
+      "risk": "CRITICAL",
+      "status": "BLOCKER_FOR_QA",
+      "notes": "Network+disk mutation; forbidden in QA.",
+      "operation_id": "OP_036"
+    },
+    {
+      "function": "_save_history",
+      "endpoint": "internal after generation",
+      "line": 1740,
+      "operation": "mkdir history parent",
+      "current_path": "HISTORY_FILE.parent (OUTPUT_DIR)",
+      "read_write_type": "CREATE",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio root",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_037"
+    },
+    {
+      "function": "_save_history",
+      "endpoint": "internal after generation",
+      "line": 1744,
+      "operation": "read existing history JSON",
+      "current_path": "HISTORY_FILE",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio root",
+      "risk": "MEDIUM",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_038"
+    },
+    {
+      "function": "_save_history",
+      "endpoint": "internal after generation",
+      "line": 1750,
+      "operation": "write history JSON",
+      "current_path": "HISTORY_FILE",
+      "read_write_type": "WRITE",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio root",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_039"
+    },
+    {
+      "function": "get_history",
+      "endpoint": "GET /api/history",
+      "line": 1755,
+      "operation": "read history JSON",
+      "current_path": "HISTORY_FILE",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio root",
+      "risk": "MEDIUM",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_040"
+    },
+    {
+      "function": "delete_history",
+      "endpoint": "DELETE /api/history/{task_id}",
+      "line": 1768,
+      "operation": "read/write history JSON",
+      "current_path": "HISTORY_FILE",
+      "read_write_type": "WRITE",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio root",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_041"
+    },
+    {
+      "function": "clear_history",
+      "endpoint": "POST/DELETE history clear",
+      "line": 1778,
+      "operation": "overwrite history JSON",
+      "current_path": "HISTORY_FILE",
+      "read_write_type": "WRITE",
+      "config_source": "config.OUTPUT_DIR",
+      "path_manager_key": "voice_audio_root",
+      "qa_target": "QA audio root",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_042"
+    },
+    {
+      "function": "cleanup_storage",
+      "endpoint": "POST /api/storage/cleanup",
+      "line": 1904,
+      "operation": "iterate preview files for cleanup",
+      "current_path": "PREVIEW_DIR (OUTPUT_DIR/_preview)",
+      "read_write_type": "DELETE",
+      "config_source": "config.OUTPUT_DIR derived",
+      "path_manager_key": "voice_preview_cache_root",
+      "qa_target": "QA preview cache root",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_043"
+    },
+    {
+      "function": "cleanup_storage",
+      "endpoint": "POST /api/storage/cleanup",
+      "line": 1907,
+      "operation": "rglob cache audio files",
+      "current_path": "cache_audio (exact source needs confirmation)",
+      "read_write_type": "DELETE",
+      "config_source": "local variable (needs confirmation)",
+      "path_manager_key": "voice_cache_root or voice_audio_root (NEEDS CONFIRM)",
+      "qa_target": "QA cache root",
+      "risk": "HIGH",
+      "status": "NEEDS_CONFIRMATION",
+      "notes": "Static scan saw rglob/exists; exact variable source must be confirmed before implementation.",
+      "operation_id": "OP_044"
+    },
+    {
+      "function": "cleanup_storage",
+      "endpoint": "POST /api/storage/cleanup",
+      "line": 1911,
+      "operation": "iterate trash dirs",
+      "current_path": "TRASH_DIR (definition needs confirmation)",
+      "read_write_type": "READ_ONLY",
+      "config_source": "local constant/derived (needs confirmation)",
+      "path_manager_key": "voice_trash_root (expected)",
+      "qa_target": "QA trash root",
+      "risk": "CRITICAL",
+      "status": "NEEDS_CONFIRMATION",
+      "notes": "TRASH_DIR definition not seen in scanned constants; locate exact definition before C2-B2C.",
+      "operation_id": "OP_045"
+    },
+    {
+      "function": "cleanup_storage",
+      "endpoint": "POST /api/storage/cleanup",
+      "line": 1928,
+      "operation": "unlink file",
+      "current_path": "candidate file under preview/cache/trash",
+      "read_write_type": "DELETE",
+      "config_source": "mixed",
+      "path_manager_key": "voice_preview_cache_root/voice_cache_root/voice_trash_root",
+      "qa_target": "QA-contained only",
+      "risk": "CRITICAL",
+      "status": "NEEDS_CONFIRMATION",
+      "notes": "Containment guard required.",
+      "operation_id": "OP_046"
+    },
+    {
+      "function": "cleanup_storage",
+      "endpoint": "POST /api/storage/cleanup",
+      "line": 1930,
+      "operation": "rmtree dir",
+      "current_path": "candidate dir (trash task dirs)",
+      "read_write_type": "DELETE",
+      "config_source": "mixed",
+      "path_manager_key": "voice_trash_root",
+      "qa_target": "QA trash root",
+      "risk": "CRITICAL",
+      "status": "NEEDS_CONFIRMATION",
+      "notes": "Recursive delete; must enforce containment.",
+      "operation_id": "OP_047"
+    },
+    {
+      "function": "cleanup_storage",
+      "endpoint": "POST /api/storage/cleanup",
+      "line": 1949,
+      "operation": "truncate worker-error.log",
+      "current_path": "DATA_DIR / 'worker-error.log'",
+      "read_write_type": "WRITE",
+      "config_source": "config.DATA_DIR (C2-B1 isolated)",
+      "path_manager_key": "voice_data_root / voice_logs_root (design choice)",
+      "qa_target": "QA voice data/log root",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG_BUT_KEY_AMBIGUOUS",
+      "notes": "Uses DATA_DIR not voice_logs_root; mapping decision needed.",
+      "operation_id": "OP_048"
+    },
+    {
+      "function": "permanently_delete_library_task",
+      "endpoint": "library trash permanent delete",
+      "line": 1895,
+      "operation": "shutil.rmtree(target)",
+      "current_path": "target under trash/library (needs exact confirmation)",
+      "read_write_type": "DELETE",
+      "config_source": "local resolved path",
+      "path_manager_key": "voice_trash_root / voice_audio_root (confirm)",
+      "qa_target": "QA-contained trash/audio only",
+      "risk": "CRITICAL",
+      "status": "NEEDS_CONFIRMATION",
+      "notes": "Recursive delete; exact root boundary must be proven before implementation.",
+      "operation_id": "OP_049"
+    },
+    {
+      "function": "_read_csv",
+      "endpoint": "custom dict endpoints",
+      "line": 1609,
+      "operation": "read CSV if exists",
+      "current_path": "CUSTOM_DICT_DIR/*.csv",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.CUSTOM_DICT_DIR",
+      "path_manager_key": "voice_custom_dict_root",
+      "qa_target": "QA custom_dict",
+      "risk": "MEDIUM",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_050"
+    },
+    {
+      "function": "_read_csv",
+      "endpoint": "custom dict endpoints",
+      "line": 1611,
+      "operation": "open CSV for read",
+      "current_path": "CUSTOM_DICT_DIR/*.csv",
+      "read_write_type": "READ_ONLY",
+      "config_source": "config.CUSTOM_DICT_DIR",
+      "path_manager_key": "voice_custom_dict_root",
+      "qa_target": "QA custom_dict",
+      "risk": "MEDIUM",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "",
+      "operation_id": "OP_051"
+    },
+    {
+      "function": "_write_csv",
+      "endpoint": "custom dict endpoints",
+      "line": 1617,
+      "operation": "open CSV for write",
+      "current_path": "CUSTOM_DICT_DIR/*.csv",
+      "read_write_type": "WRITE",
+      "config_source": "config.CUSTOM_DICT_DIR",
+      "path_manager_key": "voice_custom_dict_root",
+      "qa_target": "QA custom_dict",
+      "risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "notes": "Mutable dict data.",
+      "operation_id": "OP_052"
+    }
+  ],
+  "rows": [
+    {
+      "scan_finding_index": 1,
+      "source_line": 64,
+      "function": "<module>",
+      "kind": "mkdir",
+      "text": "LOG_DIR.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        0
+      ],
+      "matrix_operation_ids": [
+        "OP_001"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 2,
+      "source_line": 138,
+      "function": "_load_pause_config",
+      "kind": "exists",
+      "text": "if PAUSE_FILE.exists():",
+      "matrix_operation_indexes": [
+        5,
+        6
+      ],
+      "matrix_operation_ids": [
+        "OP_006",
+        "OP_007"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 3,
+      "source_line": 140,
+      "function": "_load_pause_config",
+      "kind": "read_text",
+      "text": "cfg = json.loads(PAUSE_FILE.read_text(encoding=\"utf-8\"))",
+      "matrix_operation_indexes": [
+        6
+      ],
+      "matrix_operation_ids": [
+        "OP_007"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 4,
+      "source_line": 153,
+      "function": "_save_pause_config",
+      "kind": "mkdir",
+      "text": "PAUSE_FILE.parent.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        7
+      ],
+      "matrix_operation_ids": [
+        "OP_008"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 5,
+      "source_line": 155,
+      "function": "_save_pause_config",
+      "kind": "write_text",
+      "text": "PAUSE_FILE.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        8
+      ],
+      "matrix_operation_ids": [
+        "OP_009"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 6,
+      "source_line": 290,
+      "function": "task_dir",
+      "kind": "mkdir",
+      "text": "d.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        9
+      ],
+      "matrix_operation_ids": [
+        "OP_010"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 7,
+      "source_line": 468,
+      "function": "voice_audio",
+      "kind": "exists",
+      "text": "if p.exists():",
+      "matrix_operation_indexes": [
+        10
+      ],
+      "matrix_operation_ids": [
+        "OP_011"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 8,
+      "source_line": 469,
+      "function": "voice_audio",
+      "kind": "FileResponse",
+      "text": "return FileResponse(str(p), media_type=\"audio/mpeg\" if p.suffix == \".mp3\" else \"audio/wav\")",
+      "matrix_operation_indexes": [
+        10
+      ],
+      "matrix_operation_ids": [
+        "OP_011"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 9,
+      "source_line": 502,
+      "function": "preview_tts",
+      "kind": "mkdir",
+      "text": "preview_dir.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        23
+      ],
+      "matrix_operation_ids": [
+        "OP_024"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 10,
+      "source_line": 709,
+      "function": "_run_generation",
+      "kind": "exists",
+      "text": "if resume and chunk.get(\"status\") == \"done\" and compatible_cache and existing.exists() and existing.stat().st_size > 0:",
+      "matrix_operation_indexes": [],
+      "matrix_operation_ids": [],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "Exists/stat check inside _run_generation generation flow; scan finding is real but no dedicated matrix row (matrix focused on path-mutating outputs/guards). Not a production-write path by itself; retained as reconciled context."
+    },
+    {
+      "scan_finding_index": 11,
+      "source_line": 1024,
+      "function": "merge_chunks",
+      "kind": "move",
+      "text": "txt = c[\"text\"].strip().replace(\"\\n\", \" \")",
+      "matrix_operation_indexes": [
+        16,
+        17,
+        18
+      ],
+      "matrix_operation_ids": [
+        "OP_017",
+        "OP_018",
+        "OP_019"
+      ],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "Mutating/subprocess/temp move finding in same function as matrix operation(s); matrix condensed multiple lines into representative operation(s)."
+    },
+    {
+      "scan_finding_index": 12,
+      "source_line": 1048,
+      "function": "merge_chunks",
+      "kind": "move",
+      "text": "escaped = Path(path).resolve().as_posix().replace(\"'\", \"'\\\\''\")",
+      "matrix_operation_indexes": [
+        16,
+        17,
+        18
+      ],
+      "matrix_operation_ids": [
+        "OP_017",
+        "OP_018",
+        "OP_019"
+      ],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "Mutating/subprocess/temp move finding in same function as matrix operation(s); matrix condensed multiple lines into representative operation(s)."
+    },
+    {
+      "scan_finding_index": 13,
+      "source_line": 1055,
+      "function": "merge_chunks",
+      "kind": "exists",
+      "text": "if not silence_path.exists():",
+      "matrix_operation_indexes": [
+        16
+      ],
+      "matrix_operation_ids": [
+        "OP_017"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 14,
+      "source_line": 1058,
+      "function": "merge_chunks",
+      "kind": "move",
+      "text": "silence_escaped = silence_path.resolve().as_posix().replace(\"'\", \"'\\\\''\")",
+      "matrix_operation_indexes": [
+        16
+      ],
+      "matrix_operation_ids": [
+        "OP_017"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 15,
+      "source_line": 1060,
+      "function": "merge_chunks",
+      "kind": "write_text",
+      "text": "concat_file.write_text(\"\\n\".join(concat_lines), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        16
+      ],
+      "matrix_operation_ids": [
+        "OP_017"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 16,
+      "source_line": 1069,
+      "function": "merge_chunks",
+      "kind": "subprocess",
+      "text": "wav_result = subprocess.run(wav_cmd, capture_output=True, text=True, encoding=\"utf-8\", errors=\"replace\")",
+      "matrix_operation_indexes": [
+        17
+      ],
+      "matrix_operation_ids": [
+        "OP_018"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 17,
+      "source_line": 1076,
+      "function": "merge_chunks",
+      "kind": "subprocess",
+      "text": "mp3_result = subprocess.run(mp3_cmd, capture_output=True, text=True, encoding=\"utf-8\", errors=\"replace\")",
+      "matrix_operation_indexes": [
+        18
+      ],
+      "matrix_operation_ids": [
+        "OP_019"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 18,
+      "source_line": 1079,
+      "function": "merge_chunks",
+      "kind": "write_text",
+      "text": "(td / \"final.srt\").write_text(\"\\n\".join(srt_lines), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        18
+      ],
+      "matrix_operation_ids": [
+        "OP_019"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 19,
+      "source_line": 1116,
+      "function": "merge_chunks",
+      "kind": "write_text",
+      "text": "(td / \"final.srt\").write_text(\"\\n\".join(srt_lines), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        16,
+        17,
+        18
+      ],
+      "matrix_operation_ids": [
+        "OP_017",
+        "OP_018",
+        "OP_019"
+      ],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "Mutating/subprocess/temp write_text finding in same function as matrix operation(s); matrix condensed multiple lines into representative operation(s)."
+    },
+    {
+      "scan_finding_index": 20,
+      "source_line": 1153,
+      "function": "_save_segments_meta",
+      "kind": "write_text",
+      "text": "(td / \"segments.json\").write_text(json.dumps(segments, ensure_ascii=False), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        19
+      ],
+      "matrix_operation_ids": [
+        "OP_020"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 21,
+      "source_line": 1158,
+      "function": "_load_segments_meta",
+      "kind": "exists",
+      "text": "if not meta_path.exists():",
+      "matrix_operation_indexes": [
+        20
+      ],
+      "matrix_operation_ids": [
+        "OP_021"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 22,
+      "source_line": 1161,
+      "function": "_load_segments_meta",
+      "kind": "read_text",
+      "text": "return json.loads(meta_path.read_text(encoding=\"utf-8\"))",
+      "matrix_operation_indexes": [
+        20
+      ],
+      "matrix_operation_ids": [
+        "OP_021"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 23,
+      "source_line": 1173,
+      "function": "download_file",
+      "kind": "exists",
+      "text": "if not file_path.exists():",
+      "matrix_operation_indexes": [
+        11
+      ],
+      "matrix_operation_ids": [
+        "OP_012"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 24,
+      "source_line": 1180,
+      "function": "download_file",
+      "kind": "exists",
+      "text": "if srt_path.exists():",
+      "matrix_operation_indexes": [
+        12
+      ],
+      "matrix_operation_ids": [
+        "OP_013"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 25,
+      "source_line": 1181,
+      "function": "download_file",
+      "kind": "FileResponse",
+      "text": "return FileResponse(str(srt_path), media_type=\"text/plain\", headers={\"Content-Disposition\": 'attachment; filename=\"subtitles.srt\"'})",
+      "matrix_operation_indexes": [
+        12
+      ],
+      "matrix_operation_ids": [
+        "OP_013"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 26,
+      "source_line": 1208,
+      "function": "download_file",
+      "kind": "FileResponse",
+      "text": "return FileResponse(str(file_path), media_type=media_type)",
+      "matrix_operation_indexes": [
+        13
+      ],
+      "matrix_operation_ids": [
+        "OP_014"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 27,
+      "source_line": 1270,
+      "function": "export_srt",
+      "kind": "write_text",
+      "text": "(task_dir(req.task_id) / \"final.srt\").write_text(result.content, encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        15
+      ],
+      "matrix_operation_ids": [
+        "OP_016"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 28,
+      "source_line": 1289,
+      "function": "reset_task",
+      "kind": "exists",
+      "text": "if td.exists():",
+      "matrix_operation_indexes": [
+        14
+      ],
+      "matrix_operation_ids": [
+        "OP_015"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 29,
+      "source_line": 1293,
+      "function": "reset_task",
+      "kind": "exists",
+      "text": "if fp.exists():",
+      "matrix_operation_indexes": [
+        14
+      ],
+      "matrix_operation_ids": [
+        "OP_015"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 30,
+      "source_line": 1295,
+      "function": "reset_task",
+      "kind": "iterdir",
+      "text": "for f in td.iterdir():",
+      "matrix_operation_indexes": [
+        14
+      ],
+      "matrix_operation_ids": [
+        "OP_015"
+      ],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "Non-primary/repeated iterdir finding in function already represented by matrix operation(s); combined for audit readability."
+    },
+    {
+      "scan_finding_index": 31,
+      "source_line": 1297,
+      "function": "reset_task",
+      "kind": "unlink",
+      "text": "f.unlink()",
+      "matrix_operation_indexes": [
+        14
+      ],
+      "matrix_operation_ids": [
+        "OP_015"
+      ],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "Mutating/subprocess/temp unlink finding in same function as matrix operation(s); matrix condensed multiple lines into representative operation(s)."
+    },
+    {
+      "scan_finding_index": 32,
+      "source_line": 1376,
+      "function": "_get_rdef_local_dir",
+      "kind": "glob",
+      "text": "if p_new.exists() and any(p_new.glob(\"*.onnx\")):",
+      "matrix_operation_indexes": [
+        32
+      ],
+      "matrix_operation_ids": [
+        "OP_033"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 33,
+      "source_line": 1376,
+      "function": "_get_rdef_local_dir",
+      "kind": "exists",
+      "text": "if p_new.exists() and any(p_new.glob(\"*.onnx\")):",
+      "matrix_operation_indexes": [
+        32
+      ],
+      "matrix_operation_ids": [
+        "OP_033"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 34,
+      "source_line": 1395,
+      "function": "_is_vieneu_downloaded",
+      "kind": "rglob",
+      "text": "if v3_dir.exists() and any(v3_dir.rglob(\"*.onnx\")) and moss_dir.exists() and any(moss_dir.rglob(\"*.onnx\")):",
+      "matrix_operation_indexes": [
+        31
+      ],
+      "matrix_operation_ids": [
+        "OP_032"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 35,
+      "source_line": 1395,
+      "function": "_is_vieneu_downloaded",
+      "kind": "exists",
+      "text": "if v3_dir.exists() and any(v3_dir.rglob(\"*.onnx\")) and moss_dir.exists() and any(moss_dir.rglob(\"*.onnx\")):",
+      "matrix_operation_indexes": [
+        31
+      ],
+      "matrix_operation_ids": [
+        "OP_032"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 36,
+      "source_line": 1427,
+      "function": "_build_catalog",
+      "kind": "exists",
+      "text": "existing = sum(1 for fp in rdef[\"files\"] if _local_path(local_dir, fp).exists())",
+      "matrix_operation_indexes": [],
+      "matrix_operation_ids": [],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "Read-only exists/count check in model catalog build; related to mapped source-model status operations (_get_rdef_local_dir/_is_vieneu_downloaded) but distinct line. No mutation."
+    },
+    {
+      "scan_finding_index": 37,
+      "source_line": 1484,
+      "function": "_download_resource",
+      "kind": "exists",
+      "text": "downloaded_bytes = sum(sizes.get(fp,0) for fp in files if _local_path(local_dir, fp).exists())",
+      "matrix_operation_indexes": [
+        33
+      ],
+      "matrix_operation_ids": [
+        "OP_034"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 38,
+      "source_line": 1490,
+      "function": "_download_resource",
+      "kind": "exists",
+      "text": "if target.exists():",
+      "matrix_operation_indexes": [
+        34
+      ],
+      "matrix_operation_ids": [
+        "OP_035"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 39,
+      "source_line": 1492,
+      "function": "_download_resource",
+      "kind": "mkdir",
+      "text": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        34
+      ],
+      "matrix_operation_ids": [
+        "OP_035"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 40,
+      "source_line": 1499,
+      "function": "_download_resource",
+      "kind": "open",
+      "text": "async with aiofiles.open(str(target), \"wb\") as f:",
+      "matrix_operation_indexes": [
+        35
+      ],
+      "matrix_operation_ids": [
+        "OP_036"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 41,
+      "source_line": 1552,
+      "function": "open_resource_folder",
+      "kind": "mkdir",
+      "text": "local_dir.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        27
+      ],
+      "matrix_operation_ids": [
+        "OP_028"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 42,
+      "source_line": 1557,
+      "function": "open_resource_folder",
+      "kind": "subprocess",
+      "text": "subprocess.Popen([\"open\", str(local_dir)])",
+      "matrix_operation_indexes": [
+        28
+      ],
+      "matrix_operation_ids": [
+        "OP_029"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 43,
+      "source_line": 1559,
+      "function": "open_resource_folder",
+      "kind": "subprocess",
+      "text": "subprocess.Popen([\"xdg-open\", str(local_dir)])",
+      "matrix_operation_indexes": [
+        28
+      ],
+      "matrix_operation_ids": [
+        "OP_029"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 44,
+      "source_line": 1565,
+      "function": "open_folder",
+      "kind": "mkdir",
+      "text": "p.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        29
+      ],
+      "matrix_operation_ids": [
+        "OP_030"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 45,
+      "source_line": 1570,
+      "function": "open_folder",
+      "kind": "subprocess",
+      "text": "subprocess.Popen([\"open\", str(p)])",
+      "matrix_operation_indexes": [
+        30
+      ],
+      "matrix_operation_ids": [
+        "OP_031"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 46,
+      "source_line": 1572,
+      "function": "open_folder",
+      "kind": "subprocess",
+      "text": "subprocess.Popen([\"xdg-open\", str(p)])",
+      "matrix_operation_indexes": [
+        30
+      ],
+      "matrix_operation_ids": [
+        "OP_031"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 47,
+      "source_line": 1604,
+      "function": "download_progress",
+      "kind": "mkdir",
+      "text": "CUSTOM_DICT_DIR.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        49,
+        50,
+        51
+      ],
+      "matrix_operation_ids": [
+        "OP_002",
+        "OP_006",
+        "OP_007",
+        "OP_008",
+        "OP_009",
+        "OP_050",
+        "OP_051",
+        "OP_052"
+      ],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "mkdir CUSTOM_DICT_DIR finding; scan attributed function name may be heuristic (line is within module/custom-dict area) but operation is represented by custom-dict/config mapping rows. Mutating create; covered by custom_dict containment analysis."
+    },
+    {
+      "scan_finding_index": 48,
+      "source_line": 1609,
+      "function": "_read_csv",
+      "kind": "exists",
+      "text": "if not path.exists():",
+      "matrix_operation_indexes": [
+        49
+      ],
+      "matrix_operation_ids": [
+        "OP_050"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 49,
+      "source_line": 1611,
+      "function": "_read_csv",
+      "kind": "open",
+      "text": "with open(path, encoding=\"utf-8\", newline=\"\") as f:",
+      "matrix_operation_indexes": [
+        50
+      ],
+      "matrix_operation_ids": [
+        "OP_051"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 50,
+      "source_line": 1617,
+      "function": "_write_csv",
+      "kind": "open",
+      "text": "with open(path, \"w\", encoding=\"utf-8\", newline=\"\") as f:",
+      "matrix_operation_indexes": [
+        51
+      ],
+      "matrix_operation_ids": [
+        "OP_052"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 51,
+      "source_line": 1740,
+      "function": "_save_history",
+      "kind": "mkdir",
+      "text": "HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        36
+      ],
+      "matrix_operation_ids": [
+        "OP_037"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 52,
+      "source_line": 1742,
+      "function": "_save_history",
+      "kind": "exists",
+      "text": "if HISTORY_FILE.exists():",
+      "matrix_operation_indexes": [
+        36,
+        37
+      ],
+      "matrix_operation_ids": [
+        "OP_037",
+        "OP_038"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 53,
+      "source_line": 1744,
+      "function": "_save_history",
+      "kind": "read_text",
+      "text": "history = json.loads(HISTORY_FILE.read_text(encoding=\"utf-8\"))",
+      "matrix_operation_indexes": [
+        37
+      ],
+      "matrix_operation_ids": [
+        "OP_038"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 54,
+      "source_line": 1750,
+      "function": "_save_history",
+      "kind": "write_text",
+      "text": "HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        38
+      ],
+      "matrix_operation_ids": [
+        "OP_039"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 55,
+      "source_line": 1755,
+      "function": "get_history",
+      "kind": "exists",
+      "text": "if HISTORY_FILE.exists():",
+      "matrix_operation_indexes": [
+        39
+      ],
+      "matrix_operation_ids": [
+        "OP_040"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 56,
+      "source_line": 1757,
+      "function": "get_history",
+      "kind": "read_text",
+      "text": "return json.loads(HISTORY_FILE.read_text(encoding=\"utf-8\"))",
+      "matrix_operation_indexes": [
+        39
+      ],
+      "matrix_operation_ids": [
+        "OP_040"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 57,
+      "source_line": 1766,
+      "function": "delete_history",
+      "kind": "exists",
+      "text": "if HISTORY_FILE.exists():",
+      "matrix_operation_indexes": [
+        40
+      ],
+      "matrix_operation_ids": [
+        "OP_041"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 58,
+      "source_line": 1768,
+      "function": "delete_history",
+      "kind": "read_text",
+      "text": "history = json.loads(HISTORY_FILE.read_text(encoding=\"utf-8\"))",
+      "matrix_operation_indexes": [
+        40
+      ],
+      "matrix_operation_ids": [
+        "OP_041"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 59,
+      "source_line": 1772,
+      "function": "delete_history",
+      "kind": "write_text",
+      "text": "HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        40
+      ],
+      "matrix_operation_ids": [
+        "OP_041"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 60,
+      "source_line": 1778,
+      "function": "clear_history",
+      "kind": "write_text",
+      "text": "HISTORY_FILE.write_text(\"[]\", encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        41
+      ],
+      "matrix_operation_ids": [
+        "OP_042"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 61,
+      "source_line": 1895,
+      "function": "permanently_delete_library_task",
+      "kind": "rmtree",
+      "text": "shutil.rmtree(target)",
+      "matrix_operation_indexes": [
+        48
+      ],
+      "matrix_operation_ids": [
+        "OP_049"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 62,
+      "source_line": 1904,
+      "function": "cleanup_storage",
+      "kind": "exists",
+      "text": "if \"previews\" in categories and PREVIEW_DIR.exists():",
+      "matrix_operation_indexes": [
+        42
+      ],
+      "matrix_operation_ids": [
+        "OP_043"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 63,
+      "source_line": 1905,
+      "function": "cleanup_storage",
+      "kind": "iterdir",
+      "text": "candidates.extend(item for item in PREVIEW_DIR.iterdir() if item.is_file())",
+      "matrix_operation_indexes": [
+        42,
+        43
+      ],
+      "matrix_operation_ids": [
+        "OP_043",
+        "OP_044"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 64,
+      "source_line": 1907,
+      "function": "cleanup_storage",
+      "kind": "exists",
+      "text": "if \"audio_cache\" in categories and cache_audio.exists():",
+      "matrix_operation_indexes": [
+        43
+      ],
+      "matrix_operation_ids": [
+        "OP_044"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 65,
+      "source_line": 1908,
+      "function": "cleanup_storage",
+      "kind": "rglob",
+      "text": "candidates.extend(item for item in cache_audio.rglob(\"*\") if item.is_file())",
+      "matrix_operation_indexes": [
+        42,
+        43,
+        44
+      ],
+      "matrix_operation_ids": [
+        "OP_043",
+        "OP_044",
+        "OP_045"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 66,
+      "source_line": 1911,
+      "function": "cleanup_storage",
+      "kind": "exists",
+      "text": "ids = req.task_ids or [item.name for item in TRASH_DIR.iterdir() if item.is_dir()] if TRASH_DIR.exists() else []",
+      "matrix_operation_indexes": [
+        44
+      ],
+      "matrix_operation_ids": [
+        "OP_045"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 67,
+      "source_line": 1911,
+      "function": "cleanup_storage",
+      "kind": "iterdir",
+      "text": "ids = req.task_ids or [item.name for item in TRASH_DIR.iterdir() if item.is_dir()] if TRASH_DIR.exists() else []",
+      "matrix_operation_indexes": [
+        44
+      ],
+      "matrix_operation_ids": [
+        "OP_045"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 68,
+      "source_line": 1928,
+      "function": "cleanup_storage",
+      "kind": "unlink",
+      "text": "item.unlink()",
+      "matrix_operation_indexes": [
+        45
+      ],
+      "matrix_operation_ids": [
+        "OP_046"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 69,
+      "source_line": 1930,
+      "function": "cleanup_storage",
+      "kind": "rmtree",
+      "text": "shutil.rmtree(item)",
+      "matrix_operation_indexes": [
+        46
+      ],
+      "matrix_operation_ids": [
+        "OP_047"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 70,
+      "source_line": 1949,
+      "function": "cleanup_storage",
+      "kind": "open",
+      "text": "with open(DATA_DIR / \"worker-error.log\", \"w\", encoding=\"utf-8\") as f:",
+      "matrix_operation_indexes": [
+        47
+      ],
+      "matrix_operation_ids": [
+        "OP_048"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    }
+  ],
+  "notes": [
+    "No scan/matrix source JSON was modified.",
+    "Matrix is a condensed risk-oriented operation view; scan is raw regex finding list.",
+    "NOT_RECONCILED means no confident mapping was made."
+  ]
+}

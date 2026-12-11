@@ -19,6 +19,9 @@ from config import (
     PIPER_DIR, OUTPUT_DIR, PIPER_SAMPLE_RATE, CROSS_FADE_MS, CUSTOM_DICT_DIR,
     FFMPEG_EXECUTABLE, FFPROBE_EXECUTABLE, setup_hf_env,
 )
+from backend_paths import TaskPathError, resolve_task_dir, resolve_task_file
+from urllib.parse import parse_qs, urlsplit
+
 
 AudioSegment.converter = str(FFMPEG_EXECUTABLE)
 AudioSegment.ffprobe = str(FFPROBE_EXECUTABLE)
@@ -648,10 +651,78 @@ class TaskManager:
         self._tasks: dict[str, dict] = {}
         self._lock = asyncio.Lock()
 
+    def _validate_task_id(self, task_id: str) -> str:
+        # Reuse backend_paths contract (^[0-9a-f]{12}$ + canonical containment).
+        # Resolve is pure (no mkdir/write); only proves task dir is inside OUTPUT_DIR.
+        resolve_task_dir(OUTPUT_DIR, task_id)
+        return task_id
+
     def _manifest_path(self, task_id: str) -> Path:
-        return OUTPUT_DIR / task_id / "tts_task_manifest.json"
+        task_id = self._validate_task_id(task_id)
+        return resolve_task_file(OUTPUT_DIR, task_id, "tts_task_manifest.json")
+
+    def _task_dir_path(self, task_id: str) -> Path:
+        return resolve_task_dir(OUTPUT_DIR, self._validate_task_id(task_id))
+
+    def _resolve_restored_chunk_wav(self, task_id: str, audio_path: object) -> Optional[Path]:
+        """Resolve a persisted chunk audio reference for restore.
+
+        Contract (source-verified producer format): "/tts/download_file?path=<task_id>/<filename>".
+        The reference is validated before any basename extraction or filesystem stat.
+        Invalid/foreign/ambiguous references fail closed as missing (return None).
+        """
+        if not isinstance(audio_path, str) or not audio_path:
+            return None
+        ref = audio_path.strip()
+        if not ref or "\x00" in ref:
+            return None
+        # Reject UNC/drive paths up front (no exists/stat).
+        if ref.startswith(("\\\\", "//")):
+            return None
+        if len(ref) >= 2 and ref[1] == ":" and ref[0].isalpha():
+            return None
+
+        # Only accept the known producer format. Plain basename is NOT accepted because
+        # no current producer was verified to persist it (would weaken path-integrity checks).
+        # Leading "/" is allowed only for this exact URL endpoint shape.
+        if not ref.startswith("/tts/download_file?"):
+            return None
+        try:
+            parts = urlsplit(ref)
+        except ValueError:
+            return None
+        if parts.scheme or parts.netloc:
+            return None
+        if parts.path != "/tts/download_file":
+            return None
+        qs = parse_qs(parts.query, keep_blank_values=True)
+        values = qs.get("path")
+        if not values or len(values) != 1:
+            return None
+        rel = values[0]
+        if not isinstance(rel, str) or not rel or "\x00" in rel:
+            return None
+        # Validate the full relative path before extracting filename.
+        if os.path.isabs(rel) or rel.startswith(("\\\\", "//")):
+            return None
+        if len(rel) >= 2 and rel[1] == ":" and rel[0].isalpha():
+            return None
+        normalized = rel.replace("\\", "/")
+        segments = normalized.split("/")
+        # Expected exact shape: <task_id>/<filename>
+        if len(segments) != 2:
+            return None
+        ref_task_id, filename = segments
+        if ref_task_id != task_id:
+            return None
+        try:
+            # resolve_task_file re-validates task_id + filename and proves canonical containment.
+            return resolve_task_file(OUTPUT_DIR, task_id, filename)
+        except TaskPathError:
+            return None
 
     def _persist_unlocked(self, task_id: str) -> None:
+        task_id = self._validate_task_id(task_id)
         task = self._tasks.get(task_id)
         if not task:
             return
@@ -662,6 +733,7 @@ class TaskManager:
         os.replace(temp, path)
 
     def _restore_unlocked(self, task_id: str) -> Optional[dict]:
+        task_id = self._validate_task_id(task_id)
         path = self._manifest_path(task_id)
         if not path.exists():
             return None
@@ -682,8 +754,7 @@ class TaskManager:
             if chunk.get("status") in ("processing", "generating"):
                 chunk["status"] = "pending"
             audio_path = chunk.get("audio_path") or ""
-            filename = audio_path.split("?path=")[-1].split("/")[-1] if audio_path else ""
-            wav = path.parent / filename if filename else None
+            wav = self._resolve_restored_chunk_wav(task_id, audio_path)
             if chunk.get("status") == "done" and (not wav or not wav.exists() or wav.stat().st_size == 0):
                 chunk.update(status="pending", audio_path=None, duration=0, error="File WAV bị thiếu; cần Resume")
         if task.get("status") in ("processing", "pending"):
@@ -712,17 +783,20 @@ class TaskManager:
         return task_id
 
     async def update(self, task_id: str, **kwargs):
+        task_id = self._validate_task_id(task_id)
         async with self._lock:
             if task_id in self._tasks:
                 self._tasks[task_id].update(kwargs)
                 self._persist_unlocked(task_id)
 
     async def get(self, task_id: str) -> Optional[dict]:
+        task_id = self._validate_task_id(task_id)
         async with self._lock:
             task = self._tasks.get(task_id)
             return task if task is not None else self._restore_unlocked(task_id)
 
     async def update_chunk(self, task_id: str, chunk_index: int, **kwargs):
+        task_id = self._validate_task_id(task_id)
         async with self._lock:
             task = self._tasks.get(task_id)
             if task and chunk_index < len(task["chunks"]):
@@ -730,6 +804,7 @@ class TaskManager:
                 self._persist_unlocked(task_id)
 
     async def set_chunk_audio(self, task_id: str, chunk_index: int, audio_path: str, duration: float = 0):
+        task_id = self._validate_task_id(task_id)
         async with self._lock:
             task = self._tasks.get(task_id)
             if task and chunk_index < len(task["chunks"]):
@@ -739,6 +814,7 @@ class TaskManager:
                 self._persist_unlocked(task_id)
 
     async def set_chunk_audio_with_quality(self, task_id: str, chunk_index: int, audio_path: str, duration: float, quality: dict):
+        task_id = self._validate_task_id(task_id)
         async with self._lock:
             task = self._tasks.get(task_id)
             if task and chunk_index < len(task["chunks"]):
@@ -762,6 +838,7 @@ class TaskManager:
                 self._persist_unlocked(task_id)
 
     async def set_chunk_error(self, task_id: str, chunk_index: int, error: str):
+        task_id = self._validate_task_id(task_id)
         async with self._lock:
             task = self._tasks.get(task_id)
             if task and chunk_index < len(task["chunks"]):
@@ -770,6 +847,7 @@ class TaskManager:
                 self._persist_unlocked(task_id)
 
     async def recalc_progress(self, task_id: str, extra_pct: int = 0):
+        task_id = self._validate_task_id(task_id)
         async with self._lock:
             task = self._tasks.get(task_id)
             if not task or not task["chunks"]:
@@ -781,10 +859,12 @@ class TaskManager:
             self._persist_unlocked(task_id)
 
     async def reset(self, task_id: str) -> bool:
+        task_id = self._validate_task_id(task_id)
         async with self._lock:
             return self._tasks.pop(task_id, None) is not None
 
     async def set_chunks(self, task_id: str, chunks: list[dict]) -> bool:
+        task_id = self._validate_task_id(task_id)
         async with self._lock:
             task = self._tasks.get(task_id)
             if task:

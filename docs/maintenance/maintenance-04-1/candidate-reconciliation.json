@@ -1,0 +1,50 @@
+{
+  "type": "CANDIDATE_RECONCILIATION",
+  "generatedAt": "2026-11-30 10:45:32",
+  "values": {
+    "report_547064": {
+      "bytes": 547064,
+      "source": "docs/maintenance/maintenance-04/storage-before-after.json :: candidateBytes",
+      "scope": "Maintenance 04 lifecycle proposal only: preview LRU selection + TTS read-only candidates; render safe candidate = 0.",
+      "breakdown": {
+        "renderIntermediateBytes": 239382747,
+        "renderCandidateBytes": 0,
+        "previewTotalBytes": 138744,
+        "previewCandidateBytes": 138744,
+        "ttsReadOnlyCandidateBytes": 408320,
+        "ttsAuditedFiles": 190
+      },
+      "executedCleanupBytes": 0,
+      "safeToCleanBytes": 0
+    },
+    "ui_292941742": {
+      "bytes": 292941742,
+      "source": "/v2/api/storage/candidates :: kind=UNKNOWN_DEPENDENCY, tool=UNKNOWN_GENERATOR",
+      "path": "D:\\AI-Motion-Studio-V2\\tmp",
+      "files": 667,
+      "cleanupStatus": "NOT_EVALUATED",
+      "action": "MANUAL_REVIEW",
+      "scope": "Raw directory scan of workspace/tmp; unknown ownership/generator, not evaluated as cleanup.",
+      "matchesSummaryResidualTmpBytes": true,
+      "isSubsetOfWorkspaceBytes": true
+    }
+  },
+  "conclusion": "DIFFERENT_SCOPE_NOT_SAME_DATA",
+  "sameData": false,
+  "summable": false,
+  "explanation": [
+    "547,064 bytes is a lifecycle-derived proposal from two different sources and is not a directory total.",
+    "292,941,742 bytes is the whole workspace/tmp directory (667 files), classified UNKNOWN_DEPENDENCY / UNKNOWN_GENERATOR with cleanupStatus NOT_EVALUATED.",
+    "The tmp figure equals summary.residualTmp.bytes and is already included in the Workspace total; adding it to candidate figures double-counts.",
+    "Neither figure means SAFE_TO_CLEAN. 0 production bytes were deleted in Maintenance 04.",
+    "The candidates API checks audio/preview while the preview lifecycle uses audio/_preview, so no PREVIEW_CACHE item appears; this remains UNKNOWN in the UI and was not changed."
+  ],
+  "snapshot": {
+    "candidatesGeneratedAt": "2026-11-30 10:45:31",
+    "summaryScannedAt": "2026-11-30 10:45:32",
+    "workspaceBytes": 1684691818,
+    "residualTmpBytes": 292941742,
+    "scanStatus": "OK"
+  },
+  "dataUntouched": true
+}

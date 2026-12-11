@@ -1,0 +1,20 @@
+{
+  "cmd": [
+    "C:\\Users\\hophu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "D:\\AI-Motion-Studio-V2\\tools\\m5_voice_service.py",
+    "start"
+  ],
+  "rc": 0,
+  "stdout": "{\"status\": \"started\", \"pid\": 6076, \"port\": 18130, \"health\": {\"status\": \"ok\", \"ready\": true, \"voices\": {\"minhquang\": {\"id\": \"minhquang\", \"ready\": true, \"loaded\": false, \"model_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx\", \"config_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx.json\", \"error\": null, \"engine\": \"piper\", \"sample_rate\": 22050, \"region\": \"DIALECT_UNVERIFIED\", \"license_status\": \"UNVERIFIED\", \"model_fingerprint\": \"2481d5fb5a4a0c509fd3b83735e18f73\"}, \"ngochuyen\": {\"id\": \"ngochuyen\", \"ready\": true, \"loaded\": false, \"model_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx\", \"config_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx.json\", \"error\": null, \"engine\": \"piper\", \"sample_rate\": 22050, \"region\": \"DIALECT_UNVERIFIED\", \"license_status\": \"UNVERIFIED\", \"model_fingerprint\": \"f494be65c8b679925960a21dc32e3160\"}}, \"ffmpeg\": true, \"ffprobe\": true}}\n",
+  "stderr": "",
+  "env": {
+    "AMS_PATH_MODE": "qa",
+    "AMS_QA_ROOT": "C:\\Users\\hophu\\AppData\\Local\\Temp\\AMS_QA_RUNTIME_20261208_041500",
+    "AMS_QA_RUN_ID": "run_piper_smoke_01",
+    "V2_VOICE_PORT": "18130",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "AMS_QA_ALLOW_WORKER_START": "1"
+  },
+  "note": "Real startup via tools/m5_voice_service.py start on QA port 18130. Guard remained; QA start allowed only with AMS_QA_ALLOW_WORKER_START=1 + QA containment checks + non-8130 port."
+}

@@ -1,0 +1,230 @@
+{
+  "run": "20261208-001500",
+  "platform": "win32",
+  "notes": "Real temp filesystem tests only. No production paths touched. Symlink creation blocked by privilege (WinError 1314) so symlink cases NOT_VERIFIED.",
+  "cases": [
+    {
+      "case": "normal_directory",
+      "result": "PASS",
+      "evidence": {
+        "test": "A_normal_dir",
+        "task_id": "aaaa1111bbbb",
+        "accepted": true,
+        "resolved": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\trash_root\\aaaa1111bbbb",
+        "parent_equals_root": true,
+        "is_dir": true,
+        "is_symlink": false,
+        "is_junction": false,
+        "sentinel_before": true
+      },
+      "detail": "Real dir accepted; parent==root true; no symlink/junction."
+    },
+    {
+      "case": "directory_symlink_to_sibling_inside_trash",
+      "result": "NOT_VERIFIED",
+      "evidence": {
+        "test": "B_dir_symlink_sibling",
+        "symlink_created": false,
+        "error": {
+          "type": "OSError",
+          "msg": "[WinError 1314] A required privilege is not held by the client: 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\opencode_c2b2b_symlink_audit\\\\trash_root\\\\bbbb2222cccc' -> 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\opencode_c2b2b_symlink_audit\\\\trash_root\\\\aaaa2222bbbb'"
+        }
+      },
+      "detail": "Symlink creation failed with WinError 1314 (privilege not held). No mutation performed."
+    },
+    {
+      "case": "windows_junction_to_sibling_inside_trash",
+      "result": "FAIL",
+      "risk": "SIBLING_JUNCTION_DELETE_RISK",
+      "evidence": {
+        "test": "C_junction_sibling",
+        "junction_created": true,
+        "mklink": {
+          "cmd": "cmd.exe /c mklink /J C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\trash_root\\cccc3333dddd C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\trash_root\\dddd3333eeee",
+          "returncode": 0,
+          "stdout": "Junction created for C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\trash_root\\cccc3333dddd <<===>> C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\trash_root\\dddd3333eeee",
+          "stderr": ""
+        },
+        "pre": {
+          "a_exists": true,
+          "a_is_symlink": false,
+          "a_is_junction": true,
+          "b_sentinel_before": true,
+          "a_resolve": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\trash_root\\dddd3333eeee",
+          "b_resolve": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\trash_root\\dddd3333eeee"
+        },
+        "accepted": true,
+        "helper": {
+          "resolved": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\trash_root\\dddd3333eeee",
+          "parent_equals_root": true,
+          "returned_is_a_or_b": "A"
+        },
+        "rmtree_sim": {
+          "resolved_target": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\trash_root\\dddd3333eeee",
+          "exists": true,
+          "is_dir": true,
+          "is_symlink": false,
+          "is_junction": false,
+          "action": "rmtree_called",
+          "target_exists_after": false
+        },
+        "post": {
+          "a_exists": false,
+          "a_is_symlink": false,
+          "a_is_junction": true,
+          "b_exists": false,
+          "b_sentinel_after": false,
+          "external_sentinel": true
+        }
+      },
+      "detail": "safe_task_path resolved junction A to sibling B path and accepted (parent==root after resolve). permanent-delete simulation rmtree(target) deleted B (sentinel lost). A/junction removed as side effect of target path; wrong task B deleted."
+    },
+    {
+      "case": "directory_symlink_outside_trash_root",
+      "result": "NOT_VERIFIED",
+      "evidence": {
+        "test": "D_symlink_outside_root",
+        "symlink_created": false,
+        "error": {
+          "type": "OSError",
+          "msg": "[WinError 1314] A required privilege is not held by the client: 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\opencode_c2b2b_symlink_audit\\\\external_root\\\\outside_target' -> 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\opencode_c2b2b_symlink_audit\\\\trash_root\\\\eeee4444ffff'"
+        }
+      },
+      "detail": "Symlink creation failed with WinError 1314."
+    },
+    {
+      "case": "windows_junction_outside_trash_root",
+      "result": "PASS",
+      "evidence": {
+        "test": "D_junction_outside_root",
+        "junction_created": true,
+        "mklink": {
+          "cmd": "cmd.exe /c mklink /J C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\trash_root\\ffff5555aaaa C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\external_root\\outside_target",
+          "returncode": 0,
+          "stdout": "Junction created for C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\trash_root\\ffff5555aaaa <<===>> C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\external_root\\outside_target",
+          "stderr": ""
+        },
+        "accepted": false,
+        "helper": {
+          "error": "ValueError",
+          "msg": "Duong dan task khong an toan"
+        },
+        "outside_sentinel_after": true,
+        "external_sentinel": true
+      },
+      "detail": "Junction created; safe_task_path rejected with ValueError \"Duong dan task khong an toan\"; external sentinel unchanged."
+    },
+    {
+      "case": "restore_normal_directory",
+      "result": "PASS",
+      "evidence": {
+        "test": "E_restore_normal",
+        "accepted": true,
+        "moved_to": "(WindowsPath('C:/Users/hophu/AppData/Local/Temp/opencode_c2b2b_symlink_audit/restore_src/aabb0011ccdd'), WindowsPath('C:/Users/hophu/AppData/Local/Temp/opencode_c2b2b_symlink_audit/restore_dst/aabb0011ccdd'))",
+        "dst_exists": true,
+        "src_exists": false
+      }
+    },
+    {
+      "case": "restore_symlink_to_sibling_source",
+      "result": "NOT_VERIFIED",
+      "evidence": {
+        "test": "E_restore_symlink_sibling_source",
+        "symlink_created": false,
+        "error": {
+          "type": "OSError",
+          "msg": "[WinError 1314] A required privilege is not held by the client: 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\opencode_c2b2b_symlink_audit\\\\restore_src2\\\\ccdd2233eeff' -> 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\opencode_c2b2b_symlink_audit\\\\restore_src2\\\\bbcc1122ddee'"
+        }
+      },
+      "detail": "Symlink creation failed with WinError 1314."
+    },
+    {
+      "case": "restore_junction_to_sibling_source",
+      "result": "FAIL",
+      "risk": "SIBLING_JUNCTION_MOVE_RISK",
+      "evidence": {
+        "test": "E_restore_junction_sibling_source",
+        "junction_created": true,
+        "pre": {
+          "a_resolve": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\restore_src3\\eeff44550011",
+          "a_is_junction": true,
+          "b_sentinel": true
+        },
+        "accepted": true,
+        "post": {
+          "moved_to": "(WindowsPath('C:/Users/hophu/AppData/Local/Temp/opencode_c2b2b_symlink_audit/restore_src3/eeff44550011'), WindowsPath('C:/Users/hophu/AppData/Local/Temp/opencode_c2b2b_symlink_audit/restore_dst3/ddee3344ff00'))",
+          "dst_exists": true,
+          "dst_is_junction": false,
+          "dst_is_symlink": false,
+          "b_exists": false,
+          "b_sentinel": false
+        }
+      },
+      "detail": "move_task resolved source junction A to sibling B real path, then shutil.move moved B to dst/A. Result: sibling B removed/renamed as A; B sentinel lost. Wrong object moved/corrupted."
+    },
+    {
+      "case": "restore_symlink_outside_source",
+      "result": "NOT_VERIFIED",
+      "evidence": {
+        "test": "E_restore_symlink_outside_source",
+        "symlink_created": false,
+        "error": {
+          "type": "OSError",
+          "msg": "[WinError 1314] A required privilege is not held by the client: 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\opencode_c2b2b_symlink_audit\\\\external_root\\\\outside_target' -> 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\opencode_c2b2b_symlink_audit\\\\restore_src4\\\\ff0011223344'"
+        }
+      },
+      "detail": "Symlink creation failed with WinError 1314."
+    },
+    {
+      "case": "cleanup_trash_junction_sibling",
+      "result": "FAIL",
+      "risk": "SIBLING_JUNCTION_DELETE_RISK",
+      "evidence": {
+        "test": "F_cleanup_trash_junction_sibling",
+        "junction_created": true,
+        "mklink": {
+          "returncode": 0,
+          "stdout": "Junction created for C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\cleanup_trash\\112233445566 <<===>> C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\cleanup_trash\\223344556677",
+          "stderr": ""
+        },
+        "pre": {
+          "a_is_junction": true,
+          "a_resolve": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\cleanup_trash\\223344556677",
+          "b_sentinel": false
+        },
+        "targets": [
+          "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\cleanup_trash\\223344556677",
+          "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\cleanup_trash\\223344556677"
+        ],
+        "post": {
+          "b_exists": false,
+          "b_sentinel": false,
+          "a_exists": false,
+          "deleted": [
+            "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\cleanup_trash\\223344556677"
+          ],
+          "errors": [
+            {
+              "item": "C:\\Users\\hophu\\AppData\\Local\\Temp\\opencode_c2b2b_symlink_audit\\cleanup_trash\\223344556677",
+              "error": "[WinError 3] The system cannot find the path specified: 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\opencode_c2b2b_symlink_audit\\\\cleanup_trash\\\\223344556677'"
+            }
+          ]
+        }
+      },
+      "detail": "Cleanup loop resolved both junction A and real B to same B path (targets contained B twice). rmtree deleted B; second attempt errored ENOENT. B sentinel lost."
+    },
+    {
+      "case": "cleanup_trash_symlink_sibling",
+      "result": "NOT_VERIFIED",
+      "evidence": {
+        "test": "F_cleanup_trash_symlink_sibling",
+        "symlink_created": false,
+        "error": {
+          "type": "OSError",
+          "msg": "[WinError 1314] A required privilege is not held by the client: 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\opencode_c2b2b_symlink_audit\\\\cleanup_trash2\\\\445566778899' -> 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\opencode_c2b2b_symlink_audit\\\\cleanup_trash2\\\\334455667788'"
+        }
+      },
+      "detail": "Symlink creation failed with WinError 1314."
+    }
+  ]
+}

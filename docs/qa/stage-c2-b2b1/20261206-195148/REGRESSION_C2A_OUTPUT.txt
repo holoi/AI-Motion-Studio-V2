@@ -1,0 +1,17 @@
+test_T01_development_compatibility (tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T01_development_compatibility) ... ok
+test_T02_qa_path_resolution_no_create (tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T02_qa_path_resolution_no_create) ... ok
+test_T03_qa_state_write_read (tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T03_qa_state_write_read) ... ok
+test_T04_qa_log_append (tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T04_qa_log_append) ... ok
+test_T05_invalid_qa_config_fail_closed (tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T05_invalid_qa_config_fail_closed) ... ok
+test_T06_qa_start_blocked (tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T06_qa_start_blocked) ... ok
+test_T07_qa_stop_blocked (tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T07_qa_stop_blocked) ... ok
+test_T08_qa_proxy_isolation (tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T08_qa_proxy_isolation) ... ok
+test_T09_development_proxy_compatibility (tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T09_development_proxy_compatibility) ... ok
+test_T10_import_safety (tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T10_import_safety) ... ok
+test_T11_production_snapshot_unchanged (tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T11_production_snapshot_unchanged) ... ok
+test_T12_qa_run_separation (tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T12_qa_run_separation) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.562s
+
+OK

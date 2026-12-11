@@ -1,5 +1,6 @@
 import os
 import re
+import stat
 import sys
 import csv
 import asyncio
@@ -10,10 +11,10 @@ import json
 import hashlib
 import logging
 import subprocess
-from logging.handlers import RotatingFileHandler
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from contextlib import asynccontextmanager
+from urllib.parse import parse_qs, urlsplit
 
 from fastapi import FastAPI, HTTPException, Query, Form, File, UploadFile
 from fastapi.responses import FileResponse, Response
@@ -21,6 +22,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from pydub import AudioSegment
+from pydub.silence import detect_silence
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE_ROOT = PROJECT_ROOT.parent.parent
@@ -32,6 +34,7 @@ if str(WORKSPACE_ROOT) not in sys.path:
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 import m5_voice_registry
+import m4_storage_lifecycle
 from taogiongdoc import STYLE_PRESETS, analyze_script, validate_timeline
 from taogiongdoc.storage import (
     directory_size, list_tasks, move_task, safe_task_path, task_summary,
@@ -45,10 +48,15 @@ from huggingface_hub import HfApi
 
 from config import (
     OUTPUT_DIR, CUSTOM_DICT_DIR, PIPER_DIR, FFMPEG_DIR, FFMPEG_EXECUTABLE,
-    FFPROBE_EXECUTABLE, MAX_TEXT_LENGTH,
+    FFPROBE_EXECUTABLE, PREVIEW_CACHE_MAX_BYTES, PREVIEW_CACHE_MAX_AGE_SECONDS,
+    PREVIEW_CACHE_MAX_FILES, MAX_TEXT_LENGTH,
     MAX_PLAN_TEXT_LENGTH, MAX_PLAN_SEGMENTS, MAX_SEGMENT_LENGTH,
     get_resource_dir, set_resource_dir, get_default_resource_dir, get_voices_dir,
-    get_use_mirror, set_use_mirror, setup_hf_env,
+    get_use_mirror, set_use_mirror, setup_hf_env, ensure_runtime_paths, VOICE_PATHS,
+)
+from backend_paths import (
+    LazyRotatingFileHandler, TaskPathError, resolve_audio_path,
+    resolve_backend_write_paths, resolve_task_dir, resolve_task_file,
 )
 from tts_quality_checker import evaluate_segment_quality
 from tts_engine import (
@@ -58,12 +66,14 @@ from tts_engine import (
     _chunk_hybrid, get_chunk_config,
 )
 
-LOG_DIR = PROJECT_ROOT / "logs"
-LOG_DIR.mkdir(parents=True, exist_ok=True)
+_BACKEND_WRITE_PATHS = resolve_backend_write_paths(VOICE_PATHS)
+TASK_AUDIO_ROOT = Path(_BACKEND_WRITE_PATHS["task_audio_root"])
+LOG_DIR = Path(_BACKEND_WRITE_PATHS["log_dir"])
+PREVIEW_CLEANUP_RECORD = Path(_BACKEND_WRITE_PATHS["preview_cleanup_record_file"])
 logger = logging.getLogger("taogiongdoc")
 if not logger.handlers:
     logger.setLevel(logging.INFO)
-    handler = RotatingFileHandler(LOG_DIR / "backend.log", maxBytes=5_000_000, backupCount=3, encoding="utf-8")
+    handler = LazyRotatingFileHandler(LOG_DIR / "backend.log", maxBytes=5_000_000, backupCount=3, encoding="utf-8")
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
     logger.addHandler(handler)
 
@@ -117,7 +127,36 @@ PAUSE_PRESETS = {
     "long": {",": 0.40, ".": 0.80, "linebreak": 1.30},
     "very_long": {",": 0.60, ".": 1.20, "linebreak": 2.00},
 }
-TRASH_DIR = PROJECT_ROOT / "data" / "trash" / "tasks"
+def _resolve_voice_runtime_dir(key: str, legacy: Path, *, qa_suffix: str = "") -> Path:
+    # Development keeps the exact legacy path. QA uses config-resolved PathManager root.
+    # Fail closed on missing/invalid QA config; never fall back to production.
+    mode = str(VOICE_PATHS.get("mode") or "").strip().lower()
+    if mode == "qa":
+        raw = VOICE_PATHS.get(key)
+        if not isinstance(raw, str) or not raw.strip():
+            raise RuntimeError(f"Missing QA voice path config: {key}")
+        base = Path(raw)
+        if not base.is_absolute():
+            raise RuntimeError(f"QA voice path must be absolute: {key}")
+        resolved = (base / qa_suffix) if qa_suffix else base
+        # Canonical containment under QA run root when available.
+        qa_root = VOICE_PATHS.get("qa_root")
+        run_id = VOICE_PATHS.get("run_id")
+        if qa_root and run_id:
+            qa_run = (Path(str(qa_root)) / str(run_id)).resolve()
+            rr = resolved.resolve()
+            if os.path.commonpath([str(rr), str(qa_run)]) != str(qa_run):
+                raise RuntimeError(f"QA voice path escapes QA run root: {key}")
+        return resolved
+    if mode in ("development", "dev", ""):
+        return legacy
+    raise RuntimeError(f"Invalid voice path mode: {mode}")
+
+# Trash: QA -> <voice_trash_root>/tasks (inside QA run root). Dev keeps legacy production path.
+TRASH_DIR = _resolve_voice_runtime_dir("trash_dir", PROJECT_ROOT / "data" / "trash" / "tasks", qa_suffix="tasks")
+# Cache: QA -> voice_cache_root (for snapshot) and voice_cache_root/audio (for audio-cache cleanup). Dev keeps legacy.
+CACHE_DIR = _resolve_voice_runtime_dir("cache_dir", PROJECT_ROOT / "data" / "cache")
+AUDIO_CACHE_DIR = _resolve_voice_runtime_dir("cache_dir", PROJECT_ROOT / "data" / "cache" / "audio", qa_suffix="audio")
 PREVIEW_DIR = OUTPUT_DIR / "_preview"
 TASK_MUTATION_LOCK = asyncio.Lock()
 BUSY_TASKS: set[str] = set()
@@ -237,6 +276,8 @@ class LoadModelRequest(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # C2-B2C: apply config side effects at runtime startup only (never at import).
+    ensure_runtime_paths()
     yield
 
 
@@ -262,6 +303,9 @@ async def add_no_cache_header(request, call_next):
 @app.post("/tts/load_model")
 async def load_model(req: LoadModelRequest):
     if req.model in ("turbo", "vieneu", "medium"):
+        # QA: do not load VieNeu from implicit/home cache paths; Piper smoke only.
+        if str(VOICE_PATHS.get("mode") or "").strip().lower() == "qa":
+            raise HTTPException(403, "QA mode: VieNeu load blocked (use existing Piper model only)")
         if vieneu_engine._model is not None:
             _load_state["turbo"] = {"loaded": True, "loading": False, "progress": 100, "message": "Already loaded", "error": False}
             return {"status": "already_loaded"}
@@ -283,10 +327,52 @@ async def load_model(req: LoadModelRequest):
     raise HTTPException(400, "Model must be 'turbo'")
 
 
+def _task_id_or_400(task_id: str) -> str:
+    try:
+        return valid_task_id(task_id)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+def task_path(task_id: str) -> Path:
+    return resolve_task_dir(TASK_AUDIO_ROOT, task_id)
+
+
 def task_dir(task_id: str) -> Path:
-    d = OUTPUT_DIR / task_id
+    d = task_path(task_id)
     d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+def _chunk_audio_path(task_id: str, audio_path: str) -> Path:
+    """Resolve a manifest chunk path inside its own task directory only."""
+    raw = str(audio_path or "").strip()
+    if not raw:
+        raise HTTPException(400, "Chunk audio path is missing")
+    if "?" in raw:
+        values = parse_qs(urlsplit(raw).query, keep_blank_values=True).get("path") or []
+        if len(values) != 1:
+            raise HTTPException(400, "Duong dan chunk khong hop le")
+        raw = values[0]
+    try:
+        chunk_path_obj = resolve_audio_path(TASK_AUDIO_ROOT, raw)
+    except TaskPathError as exc:
+        raise HTTPException(400, "Duong dan chunk khong hop le") from exc
+    try:
+        td = task_path(task_id)
+    except TaskPathError as exc:
+        raise HTTPException(400, "Duong dan task khong hop le") from exc
+    if not chunk_path_obj.is_relative_to(td):
+        raise HTTPException(400, "Duong dan chunk nam ngoai task")
+    try:
+        rel = chunk_path_obj.relative_to(TASK_AUDIO_ROOT.resolve())
+    except ValueError as exc:
+        raise HTTPException(400, "Duong dan chunk nam ngoai vung audio") from exc
+    if not rel.parts or rel.parts[0] != task_id:
+        raise HTTPException(400, "Duong dan chunk khong thuoc task")
+    if not chunk_path_obj.is_file():
+        raise HTTPException(400, "Khong tim thay file audio cua chunk")
+    return chunk_path_obj
 
 
 class TTSRequest(BaseModel):
@@ -501,6 +587,18 @@ async def preview_tts(req: TTSRequest):
     preview_filename = f"preview_{time.time_ns()}.wav"
     preview_path = preview_dir / preview_filename
     audio.export(str(preview_path), format="wav")
+    # Maintenance 04 — bounded LRU retention. The file just written is protected;
+    # lock/reparse checks and a bounded record keep this safe to run on every preview.
+    try:
+        plan = m4_storage_lifecycle.preview_plan(
+            preview_dir, PREVIEW_CACHE_MAX_BYTES, PREVIEW_CACHE_MAX_AGE_SECONDS,
+            protected=[preview_filename], max_files=PREVIEW_CACHE_MAX_FILES)
+        if plan['selected']:
+            m4_storage_lifecycle.preview_apply(
+                preview_dir, plan, PREVIEW_CLEANUP_RECORD,
+                max_files=PREVIEW_CACHE_MAX_FILES)
+    except Exception as exc:
+        logger.warning("preview retention skipped: %s: %s", type(exc).__name__, exc)
     return {
         "audio_url": f"/tts/download_file?path=_preview/{preview_filename}",
         "duration": round(len(audio) / 1000, 2),
@@ -629,8 +727,110 @@ def _pause_config_hash() -> str:
 def _segment_audio_key(text: str, voice_id: str, speed: float) -> str:
     # pause_after is intentionally excluded. Segment WAVs contain speech only;
     # inter-segment silence is applied when merging.
-    payload = json.dumps({"schema": 2, "text": text, "voice_id": voice_id, "speed": speed, "punctuation_pause": _pause_config_hash()}, ensure_ascii=False, sort_keys=True)
+    from config import (
+        TTS_TRAILING_SILENCE_TRIM_ENABLED, TTS_TRAILING_SILENCE_TRIM_DB,
+        TTS_TRAILING_SILENCE_MIN_MS, TTS_TRAILING_SILENCE_PAD_MS,
+        TTS_TRAILING_SILENCE_MIN_SPEECH_MS, TTS_TRIM_VERSION,
+    )
+    pause_hash = _pause_config_hash() if '_pause_config_hash' in globals() else hashlib.sha256(json.dumps(_load_pause_config(), sort_keys=True, ensure_ascii=True).encode('utf-8')).hexdigest()[:16]
+    payload = json.dumps({
+        "schema": 3, "text": text, "voice_id": voice_id, "speed": speed,
+        "punctuation_pause": pause_hash,
+        "trim": {
+            "v": TTS_TRIM_VERSION,
+            "enabled": bool(TTS_TRAILING_SILENCE_TRIM_ENABLED),
+            "db": float(TTS_TRAILING_SILENCE_TRIM_DB),
+            "min_ms": int(TTS_TRAILING_SILENCE_MIN_MS),
+            "pad_ms": int(TTS_TRAILING_SILENCE_PAD_MS),
+            "min_speech_ms": int(TTS_TRAILING_SILENCE_MIN_SPEECH_MS),
+        },
+    }, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _trim_trailing_silence(audio):
+    # Return (processed_audio, info). Conservative trailing-silence trim with safety pad.
+    # Original audio is not modified by caller. Falls back to original on ambiguity/error.
+    from config import (
+        TTS_TRAILING_SILENCE_TRIM_ENABLED, TTS_TRAILING_SILENCE_TRIM_DB,
+        TTS_TRAILING_SILENCE_MIN_MS, TTS_TRAILING_SILENCE_PAD_MS,
+        TTS_TRAILING_SILENCE_MIN_SPEECH_MS, TTS_TRIM_VERSION,
+    )
+    info = {
+        "enabled": bool(TTS_TRAILING_SILENCE_TRIM_ENABLED),
+        "version": TTS_TRIM_VERSION,
+        "threshold_db": float(TTS_TRAILING_SILENCE_TRIM_DB),
+        "min_silence_ms": int(TTS_TRAILING_SILENCE_MIN_MS),
+        "pad_ms": int(TTS_TRAILING_SILENCE_PAD_MS),
+        "min_speech_ms": int(TTS_TRAILING_SILENCE_MIN_SPEECH_MS),
+        "original_duration_ms": len(audio),
+        "trimmed": False,
+        "trimmed_ms": 0,
+        "reason": "disabled" if not TTS_TRAILING_SILENCE_TRIM_ENABLED else "no_trailing_silence",
+    }
+    if not TTS_TRAILING_SILENCE_TRIM_ENABLED:
+        return audio, info
+    try:
+        if len(audio) <= 0:
+            info["reason"] = "empty_audio"
+            return audio, info
+        if audio.dBFS == float('-inf'):
+            info["reason"] = "all_silence"
+            return audio, info
+        silences = detect_silence(audio, min_silence_len=max(50, int(TTS_TRAILING_SILENCE_MIN_MS)), silence_thresh=float(TTS_TRAILING_SILENCE_TRIM_DB), seek_step=10)
+        if not silences:
+            return audio, info
+        last_start, last_end = silences[-1]
+        if last_end < len(audio) - 30:
+            info["reason"] = "no_trailing_silence_at_end"
+            return audio, info
+        trailing_ms = len(audio) - last_start
+        pad_ms = max(0, int(TTS_TRAILING_SILENCE_PAD_MS))
+        min_silence_ms = max(0, int(TTS_TRAILING_SILENCE_MIN_MS))
+        if trailing_ms < (pad_ms + min_silence_ms):
+            info["reason"] = "trailing_silence_below_threshold"
+            info["detected_trailing_ms"] = int(trailing_ms)
+            return audio, info
+        cut_ms = last_start + pad_ms
+        min_speech_ms = max(1, int(TTS_TRAILING_SILENCE_MIN_SPEECH_MS))
+        if cut_ms < min_speech_ms:
+            info["reason"] = "would_overtrim"
+            info["detected_trailing_ms"] = int(trailing_ms)
+            return audio, info
+        if cut_ms >= len(audio):
+            info["reason"] = "pad_covers_end"
+            info["detected_trailing_ms"] = int(trailing_ms)
+            return audio, info
+        trimmed = audio[:cut_ms]
+        if len(trimmed) <= 0 or trimmed.dBFS == float('-inf'):
+            info["reason"] = "trim_result_invalid"
+            return audio, info
+        info.update({
+            "trimmed": True,
+            "trimmed_ms": int(len(audio) - len(trimmed)),
+            "detected_trailing_ms": int(trailing_ms),
+            "speech_end_ms": int(last_start),
+            "processed_duration_ms": len(trimmed),
+            "reason": "trimmed_trailing_silence",
+        })
+        return trimmed, info
+    except Exception as e:
+        info["reason"] = "error_fallback_original"
+        info["error"] = str(e)
+        return audio, info
+
+
+def _export_chunk_audio(spoken, td: Path, chunk_index: int):
+    # Export original WAV + processed (possibly trimmed) WAV.
+    # Returns (processed_audio, merge_filename, raw_filename, trim_info).
+    raw_filename = f"chunk_{chunk_index}.raw.wav"
+    merge_filename = f"chunk_{chunk_index}.wav"
+    raw_path = td / raw_filename
+    merge_path = td / merge_filename
+    spoken.export(str(raw_path), format="wav")
+    processed, trim_info = _trim_trailing_silence(spoken)
+    processed.export(str(merge_path), format="wav")
+    return processed, merge_filename, raw_filename, trim_info
 
 
 async def _run_generation(task_id: str, resume: bool = False):
@@ -702,10 +902,10 @@ async def _run_generation(task_id: str, resume: bool = False):
                 def _synth_one(c=chunk, index=i):
                     spoken = synthesize_with_pauses(piper_engine, vieneu_engine, vmode, c["gen_text"], c.get("voice_id", voice_id), pause_cfg, speed=float(c.get("speed", 1.0)), normalize_audio=norm_audio)
                     quality = evaluate_segment_quality(c["text"], None, None, spoken)
-                    filename = f"chunk_{index}.wav"
-                    spoken.export(str(task_dir(task_id) / filename), format="wav")
-                    return index, filename, round(len(spoken) / 1000, 3), quality
-                completed_index, chunk_filename, chunk_dur, quality = await loop.run_in_executor(PIPER_EXECUTOR, _synth_one)
+                    processed, filename, raw_filename, trim_info = _export_chunk_audio(spoken, task_dir(task_id), index)
+                    chunk_dur = round(len(processed) / 1000, 3)
+                    return index, filename, raw_filename, chunk_dur, quality, trim_info
+                completed_index, chunk_filename, raw_filename, chunk_dur, quality, trim_info = await loop.run_in_executor(PIPER_EXECUTOR, _synth_one)
                 await task_manager.set_chunk_audio_with_quality(
                     task_id,
                     completed_index,
@@ -713,7 +913,13 @@ async def _run_generation(task_id: str, resume: bool = False):
                     duration=chunk_dur,
                     quality=quality,
                 )
-                await task_manager.update_chunk(task_id, completed_index, speech_duration=chunk_dur, pause_baked_in=False)
+                await task_manager.update_chunk(
+                    task_id, completed_index,
+                    speech_duration=chunk_dur,
+                    pause_baked_in=False,
+                    raw_audio_path=f"/tts/download_file?path={task_id}/{raw_filename}",
+                    trim_info=trim_info,
+                )
                 if quality.get("status") == "failed":
                     failed_indices.append(completed_index)
             except Exception as chunk_exc:
@@ -758,6 +964,7 @@ async def _run_generation(task_id: str, resume: bool = False):
 
 @app.post("/tts/resume/{task_id}")
 async def resume_task(task_id: str):
+    task_id = _task_id_or_400(task_id)
     task = await task_manager.get(task_id)
     if not task:
         raise HTTPException(404, "Task not found")
@@ -769,6 +976,7 @@ async def resume_task(task_id: str):
 
 @app.get("/tts/status/{task_id}")
 async def get_status(task_id: str):
+    task_id = _task_id_or_400(task_id)
     task = await task_manager.get(task_id)
     if not task:
         raise HTTPException(404, "Task not found")
@@ -819,6 +1027,7 @@ async def get_status(task_id: str):
 
 @app.post("/tts/regenerate_chunk")
 async def regenerate_chunk(req: ChunkRegenRequest):
+    req.task_id = _task_id_or_400(req.task_id)
     task = await task_manager.get(req.task_id)
     if not task:
         raise HTTPException(404, "Task not found")
@@ -881,12 +1090,11 @@ async def regenerate_chunk(req: ChunkRegenRequest):
             return spoken, quality
         seg, quality = await loop.run_in_executor(PIPER_EXECUTOR, _do)
 
-        chunk_filename = f"chunk_{req.chunk_index}.wav"
-        chunk_path = task_dir(req.task_id) / chunk_filename
-        seg.export(str(chunk_path), format="wav")
-        chunk_dur = round(len(seg) / 1000, 3)
+        td = task_dir(req.task_id)
+        processed, chunk_filename, raw_filename, trim_info = _export_chunk_audio(seg, td, req.chunk_index)
+        chunk_dur = round(len(processed) / 1000, 3)
         await task_manager.set_chunk_audio_with_quality(req.task_id, req.chunk_index, f"/tts/download_file?path={req.task_id}/{chunk_filename}", duration=chunk_dur, quality=quality)
-        await task_manager.update_chunk(req.task_id, req.chunk_index, speech_duration=chunk_dur, pause_baked_in=False)
+        await task_manager.update_chunk(req.task_id, req.chunk_index, speech_duration=chunk_dur, pause_baked_in=False, raw_audio_path=f"/tts/download_file?path={req.task_id}/{raw_filename}", trim_info=trim_info)
         await task_manager.recalc_progress(req.task_id)
 
         qs = quality["status"]
@@ -900,6 +1108,7 @@ async def regenerate_chunk(req: ChunkRegenRequest):
 
 @app.patch("/tts/tasks/{task_id}/segments/settings")
 async def update_segment_settings(task_id: str, req: SegmentSettingsRequest):
+    task_id = _task_id_or_400(task_id)
     task = await task_manager.get(task_id)
     if not task:
         raise HTTPException(404, "Khong tim thay task")
@@ -952,6 +1161,7 @@ async def update_segment_settings(task_id: str, req: SegmentSettingsRequest):
 
 @app.post("/tts/merge")
 async def merge_chunks(req: MergeRequest):
+    req.task_id = _task_id_or_400(req.task_id)
     task = await task_manager.get(req.task_id)
     if not task:
         raise HTTPException(404, "Task not found")
@@ -984,12 +1194,17 @@ async def merge_chunks(req: MergeRequest):
 
     chunk_paths = []
     merge_inputs: list[tuple[str, float]] = []
-    for c in chunks:
-        path = c["audio_path"].split("?path=")[-1]
-        chunk_rel = path.split("/", 1)[-1] if "/" in path else path
-        chunk_path = str(td / chunk_rel)
-        chunk_paths.append(chunk_path)
-        merge_inputs.append((chunk_path, 0.0 if c.get("pause_baked_in") else max(0.0, min(3.0, float(c.get("pause_after", 0) or 0)))))
+    try:
+        for c in chunks:
+            chunk_path_obj = _chunk_audio_path(req.task_id, c.get("audio_path"))
+            chunk_path = str(chunk_path_obj)
+            chunk_paths.append(chunk_path)
+            merge_inputs.append((chunk_path, 0.0 if c.get("pause_baked_in") else max(0.0, min(3.0, float(c.get("pause_after", 0) or 0)))))
+    except HTTPException:
+        await task_manager.update(req.task_id, status="chunks_done", stage="merge_failed",
+                                  error="Duong dan audio cua chunk khong hop le")
+        BUSY_TASKS.discard(req.task_id)
+        raise
 
     srt_lines = []
     for idx, c in enumerate(chunks):
@@ -1140,7 +1355,7 @@ async def _save_segments_meta(task_id: str):
 
 def _load_segments_meta(task_id: str) -> list[dict]:
     import json
-    meta_path = task_dir(task_id) / "segments.json"
+    meta_path = task_path(task_id) / "segments.json"
     if not meta_path.exists():
         return []
     try:
@@ -1151,21 +1366,23 @@ def _load_segments_meta(task_id: str) -> list[dict]:
 
 @app.get("/tts/download_file")
 async def download_file(path: str = Query(...), format: str = Query("")):
-    file_path = (OUTPUT_DIR / path).resolve()
     try:
-        file_path.relative_to(OUTPUT_DIR.resolve())
-    except ValueError as exc:
+        file_path = resolve_audio_path(TASK_AUDIO_ROOT, path)
+    except TaskPathError as exc:
         raise HTTPException(400, "Duong dan file khong hop le") from exc
     if not file_path.exists():
         raise HTTPException(404, "File not found")
 
     target_fmt = format.lower() if format else ""
     if target_fmt == "srt":
-        task_id = path.split("/")[0]
-        srt_path = OUTPUT_DIR / task_id / "final.srt"
+        task_id = path.replace("\\", "/").split("/", 1)[0]
+        try:
+            srt_path = resolve_task_file(TASK_AUDIO_ROOT, task_id, "final.srt")
+            segs = _load_segments_meta(task_id)
+        except TaskPathError as exc:
+            raise HTTPException(404, "SRT file not found") from exc
         if srt_path.exists():
             return FileResponse(str(srt_path), media_type="text/plain", headers={"Content-Disposition": 'attachment; filename="subtitles.srt"'})
-        segs = _load_segments_meta(task_id)
         if segs:
             srt_lines = []
             cum_ms = 0
@@ -1268,12 +1485,13 @@ async def export_srt(req: SrtExportRequest):
 
 @app.post("/tts/reset/{task_id}")
 async def reset_task(task_id: str):
+    task_id = _task_id_or_400(task_id)
     task = await task_manager.get(task_id)
     if not task:
         raise HTTPException(404, "Task not found")
-    td = task_dir(task_id)
+    td = task_path(task_id)
+    preserved = {}
     if td.exists():
-        preserved = {}
         for name in ("final.mp3", "final.wav", "final.srt"):
             fp = td / name
             if fp.exists():
@@ -1287,7 +1505,19 @@ async def reset_task(task_id: str):
 
 # ─── Resource Download ───
 
-_hf_api = HfApi()
+_hf_api = None
+
+def _get_hf_api():
+    """Lazily initialize Hugging Face API client.
+
+    Must not run at import/catalog/health/readiness time. Created only when a
+    real HF metadata/download operation is requested.
+    """
+    global _hf_api
+    if _hf_api is None:
+        _hf_api = HfApi()
+    return _hf_api
+
 _dl_state = {}
 _dl_lock = asyncio.Lock()
 def get_hf_url(path: str, repo: str) -> str:
@@ -1304,38 +1534,54 @@ _PIPER_VOICES = [
     "tranthanh3870", "vi_VN-vais1000-medium", "vietthao3886", "yannew",
 ]
 
-_RESOURCE_DEFS = [
-    {
-        "id": "vieneu",
-        "label": "VieNeu-TTS Model (Medium-Low · 48kHz ONNX)",
-        "desc": "VieNeu v3 Turbo weights + MOSS Audio Tokenizer (~330MB)",
-        "repo_id": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
-        "files": ["vieneu_models"],
-        "local_dir": str(Path.home() / ".cache" / "huggingface" / "hub"),
-    },
-    {
-        "id": "piper",
-        "label": "Piper Voices (Low · CPU)",
-        "repo_url": "https://huggingface.co/Hacht/CapCapResource/tree/main/piper-new",
-        "repo_id": "Hacht/CapCapResource",
-        "files": ["piper-new/voices.json", "piper-new/config.json"] + [f"piper-new/{v}.onnx" for v in _PIPER_VOICES],
-        "local_dir": str(PIPER_DIR),
-    },
-    {
-        "id": "f5_voices",
-        "label": "Voice References",
-        "desc": "Sample audio references for voice cloning (VieNeu, F5, OmniVoice)",
-        "repo_url": "https://huggingface.co/Hacht/CapCapResource/tree/main/f5_voice",
-        "repo_id": "Hacht/CapCapResource",
-        "files": [f"f5_voice/{f}" for f in [
-            "ai_hanh.mp3", "foxy.mp3", "lan.wav", "liam.mp3", "mai.mp3",
-            "ngan_le.mp3", "ngan_nguyen.mp3", "nhat.mp3", "nhu.mp3",
-            "nhung.mp3", "ninh_don.mp3", "phuong.mp3", "quynh_anh.mp3",
-            "tham.mp3", "trieu_duong.mp3", "trung_caha.mp3", "tung.mp3",
-        ]] + ["f5_voice/voices.json"],
-        "local_dir": str(get_voices_dir()),
-    },
-]
+def _resource_defs():
+    """Build resource defs lazily/mode-aware.
+
+    QA: never touch Path.home() or user-home HF cache; use QA-resolved paths only.
+    Dev: preserve existing defaults.
+    """
+    mode = str(VOICE_PATHS.get("mode") or "").strip().lower()
+    if mode == "qa":
+        vieneu_local = str(get_resource_dir() / "huggingface" / "hub")
+        f5_local = str(get_voices_dir())
+    else:
+        vieneu_local = str(Path.home() / ".cache" / "huggingface" / "hub")
+        # dev keeps existing get_voices_dir() side effect/behavior
+        f5_local = str(get_voices_dir())
+    return [
+        {
+            "id": "vieneu",
+            "label": "VieNeu-TTS Model (Medium-Low · 48kHz ONNX)",
+            "desc": "VieNeu v3 Turbo weights + MOSS Audio Tokenizer (~330MB)",
+            "repo_id": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+            "files": ["vieneu_models"],
+            "local_dir": vieneu_local,
+        },
+        {
+            "id": "piper",
+            "label": "Piper Voices (Low · CPU)",
+            "repo_url": "https://huggingface.co/Hacht/CapCapResource/tree/main/piper-new",
+            "repo_id": "Hacht/CapCapResource",
+            "files": ["piper-new/voices.json", "piper-new/config.json"] + [f"piper-new/{v}.onnx" for v in _PIPER_VOICES],
+            "local_dir": str(PIPER_DIR),
+        },
+        {
+            "id": "f5_voices",
+            "label": "Voice References",
+            "desc": "Sample audio references for voice cloning (VieNeu, F5, OmniVoice)",
+            "repo_url": "https://huggingface.co/Hacht/CapCapResource/tree/main/f5_voice",
+            "repo_id": "Hacht/CapCapResource",
+            "files": [f"f5_voice/{f}" for f in [
+                "ai_hanh.mp3", "foxy.mp3", "lan.wav", "liam.mp3", "mai.mp3",
+                "ngan_le.mp3", "ngan_nguyen.mp3", "nhat.mp3", "nhu.mp3",
+                "nhung.mp3", "ninh_don.mp3", "phuong.mp3", "quynh_anh.mp3",
+                "tham.mp3", "trieu_duong.mp3", "trung_caha.mp3", "tung.mp3",
+            ]] + ["f5_voice/voices.json"],
+            "local_dir": f5_local,
+        },
+    ]
+
+_RESOURCE_DEFS = _resource_defs()
 
 def _local_path(local_dir: Path, repo_path: str) -> Path:
     parts = Path(repo_path).parts
@@ -1347,7 +1593,59 @@ async def _get_file_sizes(repo_id, paths):
     loop = asyncio.get_running_loop()
     def _fetch():
         try:
-            infos = _hf_api.get_paths_info(repo_id, paths)
+            infos = _get_hf_api().get_paths_info(repo_id, paths)
+            return {i.path: i.size for i in infos if i}
+        except Exception:
+            return {}
+    return await loop.run_in_executor(None, _fetch)
+
+
+
+def _get_rdef_local_dir(rid: str) -> Path:
+    """Get the target local directory for a resource definition."""
+    mode = str(VOICE_PATHS.get("mode") or "").strip().lower()
+    rdef = next((r for r in _RESOURCE_DEFS if r["id"] == rid), None)
+    if not rdef:
+        return get_resource_dir()
+    if rid == "vieneu":
+        # Resolve through config/resource dir (QA never uses home cache).
+        return get_resource_dir() / "huggingface" / "hub"
+    if rid == "f5_voices":
+        return get_voices_dir()
+    local = Path(rdef["local_dir"])
+    if mode == "qa":
+        # Never return a user-home/external path in QA; confine to QA run root or shared read-only resource root.
+        qa_root = VOICE_PATHS.get("qa_root")
+        run_id = VOICE_PATHS.get("run_id")
+        if qa_root and run_id:
+            qrun = (Path(str(qa_root)) / str(run_id)).resolve()
+            try:
+                lp = local.resolve()
+                if os.path.commonpath([str(lp), str(qrun)]) == str(qrun):
+                    return local
+            except Exception:
+                pass
+        resource_root = Path(get_resource_dir()).resolve()
+        try:
+            lp = local.resolve()
+            if os.path.commonpath([str(lp), str(resource_root)]) == str(resource_root):
+                return local
+        except Exception:
+            pass
+        return get_resource_dir()
+    return local
+
+def _local_path(local_dir: Path, repo_path: str) -> Path:
+    parts = Path(repo_path).parts
+    if parts[0] in ("piper", "piper-new", "f5_voice"):
+        return local_dir / Path(*parts[1:])
+    return local_dir / Path(repo_path)
+
+async def _get_file_sizes(repo_id, paths):
+    loop = asyncio.get_running_loop()
+    def _fetch():
+        try:
+            infos = _get_hf_api().get_paths_info(repo_id, paths)
             return {i.path: i.size for i in infos if i}
         except Exception:
             return {}
@@ -1371,11 +1669,44 @@ def _get_rdef_local_dir(rid: str) -> Path:
     return rdir / rid
 
 def _is_vieneu_downloaded() -> bool:
-    candidates = [
+    """Check if VieNeu-TTS model weights are present in allowed sources.
+
+    QA mode: never inspect user-home HF cache; only inspect QA-allowed/read-only
+    resource roots resolved by config. Dev keeps existing behavior.
+    """
+    mode = str(VOICE_PATHS.get("mode") or "").strip().lower()
+    if mode == "qa":
+        # QA: read-only allowed sources only (no Path.home, no network/download).
+        candidates = [get_resource_dir() / "huggingface" / "hub"]
+        for c in candidates:
+            try:
+                if not c.exists():
+                    continue
+                v3_dir = c / "models--pnnbao-ump--VieNeu-TTS-v3-Turbo"
+                moss_dir = c / "models--OpenMOSS-Team--MOSS-Audio-Tokenizer-Nano-ONNX"
+                if v3_dir.exists() and any(v3_dir.rglob("*.onnx")) and moss_dir.exists() and any(moss_dir.rglob("*.onnx")):
+                    return True
+            except Exception:
+                # fail-closed/unknown -> treat as not downloaded
+                continue
+        return False
+
+    cache = Path.home() / ".cache" / "huggingface" / "hub"
+    for sub in cache.glob("models--pnnbao-ump--VieNeu-TTS-v3-Turbo*"):
+        # ONNX weights are in a sub-directory, e.g. onnx_update/
+        if any(sub.rglob("*.onnx")):
+            return True
+    # Also accept the new MOSS tokenizer cache as the 'downloaded' signal
+    # (the tokenizer is the primary download target of the pre-download button)
+    for sub in cache.glob("models--OpenMOSS-Team--MOSS-Audio-Tokenizer-Nano-ONNX*"):
+        if any(sub.rglob("*.onnx")):
+            return True
+    # Fallback: check legacy known local paths
+    local_candidates = [
+        Path.home() / ".vieneu" / "weights" / "vieneu-turbo-cpu-latest",
         get_resource_dir() / "huggingface" / "hub",
-        Path.home() / ".cache" / "huggingface" / "hub"
     ]
-    for c in candidates:
+    for c in local_candidates:
         v3_dir = c / "models--pnnbao-ump--VieNeu-TTS-v3-Turbo"
         moss_dir = c / "models--OpenMOSS-Team--MOSS-Audio-Tokenizer-Nano-ONNX"
         if v3_dir.exists() and any(v3_dir.rglob("*.onnx")) and moss_dir.exists() and any(moss_dir.rglob("*.onnx")):
@@ -1384,18 +1715,21 @@ def _is_vieneu_downloaded() -> bool:
 
 async def _build_catalog():
     result = []
+    mode = str(VOICE_PATHS.get("mode") or "").strip().lower()
     for rdef in _RESOURCE_DEFS:
         rid = rdef["id"]
         if rid == "vieneu":
             downloaded = _is_vieneu_downloaded()
             async with _dl_lock:
                 dl_info = _dl_state.get(rid, {"status": "done" if downloaded else "none", "progress": 100 if downloaded else 0, "current_file": "", "error": ""})
+            qa_note = "QA: local-only status; no home-cache/network check" if mode == "qa" else ""
+            target_dir = str(_get_rdef_local_dir("vieneu")) if mode != "qa" else "QA_READ_ONLY_NOT_VERIFIED"
             result.append({
                 "id": rid,
                 "label": rdef["label"],
-                "desc": rdef["desc"],
+                "desc": (rdef["desc"] + (f" [{qa_note}]" if qa_note else "")),
                 "repo_url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
-                "target_dir": str(_get_rdef_local_dir("vieneu")),
+                "target_dir": target_dir,
                 "total_files": 2,
                 "existing_files": 2 if downloaded else 0,
                 "total_size_mb": 330.0,
@@ -1406,6 +1740,32 @@ async def _build_catalog():
                 "error": dl_info.get("error", ""),
             })
             continue
+
+        # QA: offline/local-only catalog. No HfApi/network metadata calls.
+        if mode == "qa":
+            local_dir = _get_rdef_local_dir(rid)
+            existing = 0
+            for fp in rdef["files"]:
+                try:
+                    if _local_path(local_dir, fp).exists():
+                        existing += 1
+                except Exception:
+                    pass
+            async with _dl_lock:
+                dl_info = _dl_state.get(rid, {"status":"none","progress":0,"current_file":"","error":""})
+            result.append({
+                "id": rid, "label": rdef["label"], "desc": rdef.get("desc", ""),
+                "repo_url": rdef.get("repo_url", f"https://huggingface.co/{rdef['repo_id']}"),
+                "target_dir": str(local_dir),
+                "total_files": len(rdef["files"]), "existing_files": existing,
+                "total_size_mb": None,
+                "size_unverified": True,
+                "downloaded": existing == len(rdef["files"]),
+                "status": dl_info["status"], "progress": dl_info["progress"],
+                "current_file": dl_info["current_file"], "error": dl_info.get("error",""),
+            })
+            continue
+
         sizes = await _get_file_sizes(rdef["repo_id"], rdef["files"])
         total_size = sum(sizes.values())
         size_mb = total_size / (1024 * 1024)
@@ -1534,8 +1894,21 @@ async def update_settings(req: SettingsRequest):
 @app.post("/tts/open_resource_folder")
 async def open_resource_folder(req: dict):
     rid = req.get("resource_id", "")
-    local_dir = _get_rdef_local_dir(rid)
-    local_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        local_dir = _get_rdef_local_dir(rid)
+    except Exception as exc:
+        if str(VOICE_PATHS.get("mode") or "").strip().lower() == "qa":
+            raise HTTPException(404, "QA resource folder is unavailable") from exc
+        raise
+    mode = str(VOICE_PATHS.get("mode") or "").strip().lower()
+    if mode == "qa":
+        # QA: never create production/resource dirs; never fallback.
+        if not local_dir.exists() or not local_dir.is_dir():
+            raise HTTPException(404, "QA resource folder is unavailable")
+    else:
+        local_dir.mkdir(parents=True, exist_ok=True)
+    if not local_dir.exists() or not local_dir.is_dir():
+        raise HTTPException(404, "Khong tim thay thu muc")
     import sys, subprocess
     if sys.platform == "win32":
         os.startfile(str(local_dir))
@@ -1547,8 +1920,22 @@ async def open_resource_folder(req: dict):
 
 @app.post("/tts/open_folder")
 async def open_folder(req: dict = None):
+    # C2-B2E: never mkdir/open an arbitrary/prod path in QA. Open only resolved resource dir.
     p = get_resource_dir()
-    p.mkdir(parents=True, exist_ok=True)
+    mode = str(VOICE_PATHS.get("mode") or "").strip().lower()
+    if mode == "qa":
+        qa_root = VOICE_PATHS.get("qa_root")
+        run_id = VOICE_PATHS.get("run_id")
+        if not qa_root or not run_id:
+            raise HTTPException(400, "QA voice config invalid; open_folder blocked")
+        # In QA, resource dir is shared read-only model source; allow opening only if it exists.
+        # Never create it and never fallback to production.
+        if not p.exists() or not p.is_dir():
+            raise HTTPException(404, "QA resource folder is unavailable")
+    else:
+        p.mkdir(parents=True, exist_ok=True)
+    if not p.exists() or not p.is_dir():
+        raise HTTPException(404, "Khong tim thay thu muc")
     import sys, subprocess
     if sys.platform == "win32":
         os.startfile(str(p))
@@ -1567,6 +1954,10 @@ class StartDownloadRequest(BaseModel):
 
 @app.post("/tts/start_download")
 async def start_download(req: StartDownloadRequest):
+    # C2-B2D: QA must not download/mutate shared model source or production cache.
+    mode = str(VOICE_PATHS.get("mode") or "").strip().lower()
+    if mode == "qa":
+        raise HTTPException(403, "QA mode: model download is blocked (read-only shared model source)")
     rid = req.resource_id
     rdef = next((r for r in _RESOURCE_DEFS if r["id"] == rid), None)
     if not rdef:
@@ -1586,8 +1977,7 @@ async def download_progress():
 
 
 
-# Dictionary endpoints
-CUSTOM_DICT_DIR.mkdir(parents=True, exist_ok=True)
+# Dictionary endpoints (no import-time mkdir; paths resolved by config/PathManager).
 
 
 def _read_csv(filename: str) -> list[dict]:
@@ -1779,9 +2169,10 @@ def _storage_snapshot() -> dict:
     active_bytes = directory_size(OUTPUT_DIR)
     preview_bytes = directory_size(PREVIEW_DIR)
     trash_bytes = directory_size(TRASH_DIR)
-    cache_bytes = directory_size(PROJECT_ROOT / "data" / "cache")
+    cache_bytes = directory_size(CACHE_DIR)
+    # Shared immutable model source root (not a QA cleanup target).
     model_bytes = directory_size(PROJECT_ROOT / "TTS_Resource")
-    safe_cleanup = preview_bytes + directory_size(PROJECT_ROOT / "data" / "cache" / "audio") + trash_bytes
+    safe_cleanup = preview_bytes + directory_size(AUDIO_CACHE_DIR) + trash_bytes
     return {
         "audio_bytes": max(0, active_bytes - preview_bytes),
         "preview_bytes": preview_bytes,
@@ -1822,6 +2213,16 @@ async def rename_library_task(task_id: str, req: RenameTaskRequest):
 
 @app.post("/tts/library/{task_id}/trash")
 async def trash_library_task(task_id: str):
+    # Validate/contain task_id before any TaskManager manifest read/restore side effect.
+    try:
+        task_id = _task_id_or_400(task_id)
+    except HTTPException:
+        raise
+    # Preflight real directory entry (reject symlink/junction/reparse) before task_manager.get().
+    try:
+        safe_task_path(OUTPUT_DIR, task_id)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
     task = await task_manager.get(task_id)
     if _task_is_busy(task):
         raise HTTPException(409, "Khong the xoa task dang Generate, ghep hoac regenerate")
@@ -1889,19 +2290,48 @@ async def cleanup_storage(req: CleanupRequest):
     candidates: list[Path] = []
     if "previews" in categories and PREVIEW_DIR.exists():
         candidates.extend(item for item in PREVIEW_DIR.iterdir() if item.is_file())
-    cache_audio = PROJECT_ROOT / "data" / "cache" / "audio"
+    cache_audio = AUDIO_CACHE_DIR
     if "audio_cache" in categories and cache_audio.exists():
         candidates.extend(item for item in cache_audio.rglob("*") if item.is_file())
     trash_targets: list[Path] = []
     if "trash" in categories:
-        ids = req.task_ids or [item.name for item in TRASH_DIR.iterdir() if item.is_dir()] if TRASH_DIR.exists() else []
+        # When task_ids explicitly provided: validate each (fail-closed) and reject unsafe entries.
+        # When cleaning all: enumerate names but skip unsafe/non-canonical entries (never resolve/delete target).
+        if req.task_ids:
+            ids = req.task_ids
+            strict = True
+        else:
+            ids = [item.name for item in TRASH_DIR.iterdir()] if TRASH_DIR.exists() else []
+            strict = False
         for task_id in ids:
+            try:
+                valid_task_id(task_id)
+            except ValueError as exc:
+                if strict:
+                    raise HTTPException(400, str(exc)) from exc
+                continue
             try:
                 path = safe_task_path(TRASH_DIR, task_id)
             except ValueError as exc:
-                raise HTTPException(400, str(exc)) from exc
-            if path.is_dir():
-                trash_targets.append(path)
+                if strict:
+                    raise HTTPException(400, str(exc)) from exc
+                continue
+            # Only real existing directories; safe_task_path already rejects reparse/symlink/junction.
+            try:
+                st = os.lstat(path)
+            except OSError:
+                continue
+            if not path.is_dir() or path.is_symlink():
+                if strict:
+                    raise HTTPException(400, "Duong dan task khong an toan")
+                continue
+            # Extra guard: reject reparse-point attribute even if surfaced oddly.
+            attrs = getattr(st, "st_file_attributes", 0)
+            if attrs & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0):
+                if strict:
+                    raise HTTPException(400, "Duong dan task khong an toan")
+                continue
+            trash_targets.append(path)
     reclaimable = sum(item.stat().st_size for item in candidates if item.is_file()) + sum(directory_size(item) for item in trash_targets)
     if req.action != "execute":
         return {"action": "preflight", "reclaimable_bytes": reclaimable, "files": len(candidates), "tasks": len(trash_targets)}

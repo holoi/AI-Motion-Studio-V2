@@ -1,0 +1,74 @@
+[
+  {
+    "wait": 1500
+  },
+  {
+    "eval": "JSON.stringify({chars:(window.__scene.state.project.scene.characters||[]).map(c=>({id:c.id,name:c.name,instance:c.instance})),selected:window.__scene.state.selected})"
+  },
+  {
+    "eval": "(()=>{try{window.__scene.state.tab='characters'; window.__scene.renderLeft(); return 'ok'}catch(e){return String(e)}})()"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "eval": "(()=>{const btns=[...document.querySelectorAll('[data-act=\"add-character\"]')]; return JSON.stringify(btns.slice(0,5).map(b=>({id:b.dataset.id,text:(b.textContent||'').trim().slice(0,30)})));})()"
+  },
+  {
+    "eval": "(()=>{const btn=document.querySelector('[data-act=\"add-character\"]'); if(btn){btn.click(); return btn.dataset.id;} return 'none';})()"
+  },
+  {
+    "wait": 1000
+  },
+  {
+    "eval": "JSON.stringify({chars:(window.__scene.state.project.scene.characters||[]).map(c=>({id:c.id,name:c.name,instance:c.instance}))})"
+  },
+  {
+    "eval": "(()=>{const chars=[...document.querySelectorAll('[data-act=\"select-instance\"]')]; if(chars.length>=2){chars[1].click(); return 'clicked1';} return chars.length;})()"
+  },
+  {
+    "wait": 500
+  },
+  {
+    "eval": "(()=>{window.__scene.state.tab='actions'; window.__scene.renderLeft(); return 'ok';})()"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-action\"][data-id=\"nod\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 900
+  },
+  {
+    "eval": "JSON.stringify({id:window.__scene.state.actionPreviewId,time:(()=>{try{return window.__scene.state.actionPreviewTl.time()}catch(e){return -1}})(),paused:(()=>{try{return window.__scene.state.actionPreviewTl.paused()}catch(e){return String(e)}})(),sel:window.__scene.state.selected,charCount:(window.__scene.state.project.scene.characters||[]).length})"
+  },
+  {
+    "screenshot": "docs/qa/recovery-01/action-after-char-add-switch.png"
+  },
+  {
+    "eval": "(()=>{const chars=[...document.querySelectorAll('[data-act=\"select-instance\"]')]; if(chars.length>=2){chars[0].click(); return 'clicked0';} return chars.length;})()"
+  },
+  {
+    "wait": 500
+  },
+  {
+    "eval": "(()=>{window.__scene.state.tab='actions'; window.__scene.renderLeft(); return 'ok';})()"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-action\"][data-id=\"thumbsUp\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 900
+  },
+  {
+    "eval": "JSON.stringify({id:window.__scene.state.actionPreviewId,time:(()=>{try{return window.__scene.state.actionPreviewTl.time()}catch(e){return -1}})(),paused:(()=>{try{return window.__scene.state.actionPreviewTl.paused()}catch(e){return String(e)}})(),sel:window.__scene.state.selected,charCount:(window.__scene.state.project.scene.characters||[]).length})"
+  },
+  {
+    "screenshot": "docs/qa/recovery-01/action-after-char-switch-back.png"
+  }
+]

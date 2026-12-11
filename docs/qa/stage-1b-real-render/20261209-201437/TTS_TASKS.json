@@ -1,0 +1,198 @@
+{
+  "ok": true,
+  "task_id": "450606945d3d",
+  "created": {
+    "task_id": "450606945d3d",
+    "pipeline": "timeline_plan",
+    "characters": 123,
+    "segments": 4
+  },
+  "request": {
+    "source_text": "Chào bạn, đây là buổi kiểm thử.Âm thanh và hình ảnh đã sẵn sàng.Chúng ta bắt đầu ngay nhé.Sau đó cùng xem lại kết quả cuối.",
+    "segments": [
+      {
+        "text": "Chào bạn, đây là buổi kiểm thử.",
+        "voice_id": "minhquang",
+        "speed": 1.0,
+        "pause_after": 0.7
+      },
+      {
+        "text": "Âm thanh và hình ảnh đã sẵn sàng.",
+        "voice_id": "ngochuyen",
+        "speed": 1.0,
+        "pause_after": 0.7
+      },
+      {
+        "text": "Chúng ta bắt đầu ngay nhé.",
+        "voice_id": "minhquang",
+        "speed": 1.0,
+        "pause_after": 0.7
+      },
+      {
+        "text": "Sau đó cùng xem lại kết quả cuối.",
+        "voice_id": "ngochuyen",
+        "speed": 1.0,
+        "pause_after": 0.7
+      }
+    ],
+    "voice_mode": "low",
+    "voice_id": "minhquang",
+    "output_format": "mp3",
+    "normalize": false,
+    "clean": false,
+    "normalize_audio": true,
+    "speed": 1.0
+  },
+  "poll_history": [
+    {
+      "at": "2026-12-09T20:29:40",
+      "http": 200,
+      "status": "processing",
+      "progress": 5,
+      "stage": "generating"
+    },
+    {
+      "at": "2026-12-09T20:29:42",
+      "http": 200,
+      "status": "processing",
+      "progress": 25,
+      "stage": "generating"
+    },
+    {
+      "at": "2026-12-09T20:29:44",
+      "http": 200,
+      "status": "chunks_done",
+      "progress": 85,
+      "stage": "chunks_done"
+    }
+  ],
+  "status_at_chunks_done": {
+    "task_id": "450606945d3d",
+    "status": "chunks_done",
+    "text": "Chào bạn, đây là buổi kiểm thử.Âm thanh và hình ảnh đã sẵn sàng.Chúng ta bắt đầu ngay nhé.Sau đó cùng xem lại kết quả cuối.",
+    "voice_id": "minhquang",
+    "voice_mode": "low",
+    "progress": 85,
+    "stage": "chunks_done",
+    "audio_url": null,
+    "duration": null,
+    "error": null,
+    "pipeline": "timeline_plan",
+    "summary": {
+      "total": 4,
+      "done": 4,
+      "generating": 0,
+      "pending": 0,
+      "failed": 0,
+      "cache_skipped": 0,
+      "remaining": 0
+    },
+    "can_resume": false,
+    "chunks": [
+      {
+        "index": 0,
+        "text": "Chào bạn, đây là buổi kiểm thử.",
+        "gen_text": "Chào bạn, đây là buổi kiểm thử.",
+        "status": "done",
+        "audio_url": "/tts/download_file?path=450606945d3d/chunk_0.wav",
+        "duration": 2.307,
+        "error": null,
+        "speech_duration": 2.307,
+        "pause_baked_in": false,
+        "warning": true,
+        "issues": [
+          {
+            "code": "EXCESSIVE_SILENCE",
+            "severity": "warning",
+            "message": "Silence detected",
+            "details": {
+              "silence_ratio": 0.5436
+            }
+          }
+        ],
+        "can_export": true,
+        "should_recommend_retry": true,
+        "voice_id": "minhquang",
+        "emotion": "tu_nhien",
+        "speed": 1.0,
+        "pause_after": 0.7,
+        "estimated_start": null,
+        "estimated_end": null,
+        "actual_start": null,
+        "actual_end": null
+      },
+      {
+        "index": 1,
+        "text": "Âm thanh và hình ảnh đã sẵn sàng.",
+        "gen_text": "Âm thanh và hình ảnh đã sẵn sàng.",
+        "status": "done",
+        "audio_url": "/tts/download_file?path=450606945d3d/chunk_1.wav",
+        "duration": 2.176,
+        "error": null,
+        "speech_duration": 2.176,
+        "pause_baked_in": false,
+        "warning": false,
+        "issues": [],
+        "can_export": true,
+        "should_recommend_retry": false,
+        "voice_id": "ngochuyen",
+        "emotion": "tu_nhien",
+        "speed": 1.0,
+        "pause_after": 0.7,
+        "estimated_start": null,
+        "estimated_end": null,
+        "actual_start": null,
+        "actual_end": null
+      },
+      {
+        "index": 2,
+        "text": "Chúng ta bắt đầu ngay nhé.",
+        "gen_text": "Chúng ta bắt đầu ngay nhé.",
+        "status": "done",
+        "audio_url": "/tts/download_file?path=450606945d3d/chunk_2.wav",
+        "duration": 1.654,
+        "error": null,
+        "speech_duration": 1.654,
+        "pause_baked_in": false,
+        "warning": false,
+        "issues": [],
+        "can_export": true,
+        "should_recommend_retry": false,
+        "voice_id": "minhquang",
+        "emotion": "tu_nhien",
+        "speed": 1.0,
+        "pause_after": 0.7,
+        "estimated_start": null,
+        "estimated_end": null,
+        "actual_start": null,
+        "actual_end": null
+      },
+      {
+        "index": 3,
+        "text": "Sau đó cùng xem lại kết quả cuối.",
+        "gen_text": "Sau đó cùng xem lại kết quả cuối.",
+        "status": "done",
+        "audio_url": "/tts/download_file?path=450606945d3d/chunk_3.wav",
+        "duration": 2.374,
+        "error": null,
+        "speech_duration": 2.374,
+        "pause_baked_in": false,
+        "warning": false,
+        "issues": [],
+        "can_export": true,
+        "should_recommend_retry": false,
+        "voice_id": "ngochuyen",
+        "emotion": "tu_nhien",
+        "speed": 1.0,
+        "pause_after": 0.7,
+        "estimated_start": null,
+        "estimated_end": null,
+        "actual_start": null,
+        "actual_end": null
+      }
+    ]
+  },
+  "chunks_done_is_interim_by_design": true,
+  "finalize_endpoint": "POST /tts/merge",
+  "finalize_required": true
+}

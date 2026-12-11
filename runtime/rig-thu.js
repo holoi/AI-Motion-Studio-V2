@@ -2815,12 +2815,21 @@ export class RigThu {
     excited: { taiL: 1, taiR: 1, matY: 0.1, cuoi: 1, mieng: 0.6, luoi: 0.9, dau: -8, dauY: -3, dongTu: 1.35 },
     sad:     { taiL: -1.1, taiR: -1.1, matY: 0.12, nhinY: -1.3, dongTu: 1.45, lanh: 1, cuoi: -1, mieng: 0, dau: 7, dauY: 9 },
     scared:  { taiL: -1.6, taiR: -1.6, matY: -0.1, dongTu: 1.8, nhinY: -0.6, cuoi: -0.6, mieng: 0, dau: 6, dauY: 8, dauX: -4 },
+    // Ngạc nhiên của thú: tai vểnh, mắt mở lớn, miệng há; khác happy (mắt híp, lưỡi) và scared (tai cụp).
+    surprised: { taiL: 1.15, taiR: 1.15, matY: -0.14, dongTu: 1.9, cuoi: -0.15, mieng: 0.34, dau: -6, dauY: -3 },
     angry:   { taiL: -0.5, taiR: -0.5, matY: 0.35, dongTu: 0.5, cuoi: -0.9, mieng: 0.32, nanh: 1, dau: -4, dauY: 4 },
     curious: { taiL: 1, taiR: 0.25, matY: -0.08, dongTu: 1.55, nhinY: -0.5, cuoi: 0.25, mieng: 0, dau: 18, dauX: 4 },
     guilty:  { taiL: -1.3, taiR: -1.3, matY: 0.1, nhinY: -1.9, nhinX: 1.4, dongTu: 1.4, lanh: 0.7, cuoi: -0.6, mieng: 0, dau: 9, dauY: 12 },
     pain:    { taiL: -1.3, taiR: -1.3, matY: 1, nhan: 1, cuoi: -0.8, mieng: 0.18, dau: 5, dauY: 7 },
     sleepy:  { taiL: -0.5, taiR: -0.5, matY: 0.78, nhinY: 1, cuoi: 0, mieng: 0, dau: 5, dauY: 9 },
   };
+  static UI_EXPRESSIONS = ['neutral', 'happy', 'sad', 'angry', 'surprised'];
+  supportsExpression(name) { return name === 'neutral' || !!RigThu.EXPRESSIONS[name]; }
+  /** Giữ biểu cảm bền vững: neutral = mood(null), còn lại dùng mood(name). */
+  setExpression(name = 'neutral') {
+    if (!this.supportsExpression(name)) throw new Error(`[character] no pet expression "${name}" (available: ${RigThu.UI_EXPRESSIONS.join(', ')})`);
+    return this.mood(name === 'neutral' ? null : name);
+  }
   // Đuôi theo loài: chó đuôi ngắn cong, mèo đuôi dài — cùng một "rủ" thì góc khác nhau (xem `tremble`). Thỏ đuôi bông: bỏ.
   #duoiCua(name) {
     const dog = this.nv.loai === 'dog', N = this.NGHI;

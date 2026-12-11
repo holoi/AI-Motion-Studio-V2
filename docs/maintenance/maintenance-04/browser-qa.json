@@ -1,0 +1,149 @@
+{
+  "type": "BROWSER_QA",
+  "status": "PASS",
+  "generatedAt": "2026-11-30 10:34:04",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "baseUrl": "http://127.0.0.1:8314",
+  "headed": false,
+  "realBrowser": true,
+  "httpStatusIsNotAcceptance": true,
+  "ownedProfile": "C:\\Users\\hophu\\AppData\\Local\\Temp\\m04-browser-pjjbpbfi",
+  "profileCleaned": true,
+  "checks": [
+    {
+      "name": "http_v2_storage.html",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200,
+        "bytes": 9586
+      }
+    },
+    {
+      "name": "http_v2_api_storage_summary",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200,
+        "bytes": 2726
+      }
+    },
+    {
+      "name": "http_v2_api_storage_lifecycle",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200,
+        "bytes": 23333
+      }
+    },
+    {
+      "name": "http_v2_api_storage_summary?refresh=1",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200,
+        "bytes": 2726
+      }
+    },
+    {
+      "name": "http_v2_api_storage_lifecycle?refresh=1",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200,
+        "bytes": 23333
+      }
+    },
+    {
+      "name": "render_storage_summary",
+      "status": "PASS",
+      "evidence": {
+        "token": "Tổng quan dung lượng",
+        "domBytes": 19622
+      }
+    },
+    {
+      "name": "render_candidate_list",
+      "status": "PASS",
+      "evidence": {
+        "token": "candidate",
+        "domBytes": 19622
+      }
+    },
+    {
+      "name": "render_archive_list",
+      "status": "PASS",
+      "evidence": {
+        "token": "archive",
+        "domBytes": 19622
+      }
+    },
+    {
+      "name": "render_history",
+      "status": "PASS",
+      "evidence": {
+        "token": "Lịch sử",
+        "domBytes": 19622
+      }
+    },
+    {
+      "name": "render_refresh_button",
+      "status": "PASS",
+      "evidence": {
+        "token": "Quét lại",
+        "domBytes": 19622
+      }
+    },
+    {
+      "name": "render_lifecycle_section",
+      "status": "PASS",
+      "evidence": {
+        "token": "Vòng đời sản xuất",
+        "domBytes": 19622
+      }
+    },
+    {
+      "name": "render_stuck_job_status",
+      "status": "PASS",
+      "evidence": {
+        "token": "Job cần xem xét",
+        "domBytes": 19622
+      }
+    },
+    {
+      "name": "render_preview_retention",
+      "status": "PASS",
+      "evidence": {
+        "token": "Preview cache",
+        "domBytes": 19622
+      }
+    },
+    {
+      "name": "render_restore_section",
+      "status": "PASS",
+      "evidence": {
+        "token": "Recovery",
+        "domBytes": 19622
+      }
+    },
+    {
+      "name": "console_no_fatal_errors",
+      "status": "PASS",
+      "evidence": {
+        "fatal": [],
+        "stderrBytes": 439
+      }
+    },
+    {
+      "name": "screenshot_saved",
+      "status": "PASS",
+      "evidence": {
+        "path": "D:\\AI-Motion-Studio-V2\\docs\\maintenance\\maintenance-04\\browser-qa-storage.png",
+        "bytes": 110143
+      }
+    },
+    {
+      "name": "no_delete_api_in_dom",
+      "status": "PASS",
+      "evidence": {
+        "note": "DOM contains no delete endpoint or bulk delete control"
+      }
+    }
+  ]
+}

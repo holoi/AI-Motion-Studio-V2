@@ -1,0 +1,43 @@
+{
+  "stage": "C2-B2B-QA-ROOT-FIX",
+  "paths": {
+    "TRASH_DIR": {
+      "dev_legacy": "PROJECT_ROOT/data/trash/tasks (exact preserved)",
+      "qa": "VOICE_PATHS[\"trash_dir\"] (PathManager voice_trash_root = <qa_run>/modules/voice/data/trash) + \"/tasks\" suffix; canonical containment under QA run root",
+      "config_source": "config.py VOICE_PATHS[\"trash_dir\"] (dev: data_dir/\"trash\"; qa: pm.get(\"voice_trash_root\"))",
+      "fallback_to_prod": "NO (fail-closed)"
+    },
+    "CACHE_DIR": {
+      "dev_legacy": "PROJECT_ROOT/data/cache (exact preserved)",
+      "qa": "VOICE_PATHS[\"cache_dir\"] (PathManager voice_cache_root = <qa_run>/modules/voice/data/cache); canonical containment under QA run root",
+      "fallback_to_prod": "NO"
+    },
+    "AUDIO_CACHE_DIR": {
+      "dev_legacy": "PROJECT_ROOT/data/cache/audio (exact preserved)",
+      "qa": "VOICE_PATHS[\"cache_dir\"] + \"/audio\" suffix; canonical containment under QA run root",
+      "cleanup_scope": "audio cache subdir only (not whole cache root)",
+      "fallback_to_prod": "NO"
+    },
+    "PREVIEW_DIR": {
+      "dev_legacy": "OUTPUT_DIR/_preview (unchanged)",
+      "qa": "OUTPUT_DIR/_preview (OUTPUT_DIR already QA-routed)",
+      "fallback_to_prod": "NO"
+    },
+    "MODEL_BYTES_SOURCE": {
+      "path": "PROJECT_ROOT/\"TTS_Resource\" (unchanged)",
+      "note": "Shared immutable model source root; not a QA cleanup target. Not treated as mutable QA/prod cache/trash data."
+    }
+  },
+  "flows_using_same_TRASH_DIR": [
+    "audio_library",
+    "_storage_snapshot",
+    "trash_library_task",
+    "restore_library_task",
+    "permanently_delete_library_task",
+    "cleanup_storage (trash branch)"
+  ],
+  "flows_using_QA_cache": [
+    "_storage_snapshot (cache_bytes via CACHE_DIR, safe_cleanup via AUDIO_CACHE_DIR)",
+    "cleanup_storage audio_cache via AUDIO_CACHE_DIR"
+  ]
+}

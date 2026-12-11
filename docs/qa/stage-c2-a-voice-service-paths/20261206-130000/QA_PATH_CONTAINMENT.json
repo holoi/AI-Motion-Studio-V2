@@ -1,0 +1,31 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "T02",
+      "name": "QA path resolution / no auto-create",
+      "status": "OK"
+    },
+    {
+      "id": "T03",
+      "name": "QA state write/read",
+      "status": "OK"
+    },
+    {
+      "id": "T04",
+      "name": "QA log append",
+      "status": ""
+    },
+    {
+      "id": "T11",
+      "name": "Production run snapshot unchanged",
+      "status": "OK"
+    },
+    {
+      "id": "T12",
+      "name": "QA run separation",
+      "status": "OK"
+    }
+  ],
+  "productionRunUnchanged": true
+}

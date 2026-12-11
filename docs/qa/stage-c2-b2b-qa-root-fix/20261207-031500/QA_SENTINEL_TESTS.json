@@ -1,0 +1,24 @@
+{
+  "stage": "C2-B2B-QA-ROOT-FIX",
+  "tests": [
+    {
+      "name": "tools.tests.test_c2b2b_qa_root_routing",
+      "result": "PASS",
+      "ran": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "static_no_hardcoded_trash_cache_in_ops PASS",
+        "qa_routing_and_no_prod_fallback PASS (temp QA root; temp prod sentinel untouched)",
+        "dev_legacy_paths_preserved_static PASS",
+        "missing_qa_config_fails_closed PASS"
+      ]
+    }
+  ],
+  "notes": [
+    "QA import test used stubs for heavy deps and temp QA root; config side effects confined to temp QA root.",
+    "No production data touched. No API trash/restore/delete called on real data.",
+    "Functional move/delete operations on trash tasks were not re-executed end-to-end via FastAPI; containment/ID checks remain from existing storage.safe_task_path + prior audit. QA routing is proven by resolved path values and static flow wiring."
+  ]
+}

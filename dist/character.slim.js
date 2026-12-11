@@ -12487,7 +12487,7 @@ function shot(scene, subject, kind = 'face', { duration = 0.6, ease = 'power2.in
   timeline.data = { type: 'character-shot', kind, target, subjects };
   return timeline;
 }
-function captions(source, element, { fade = 0.15, hold = 0.3, speaker = false, follow = false, offsetY = 12, readable = true, maxChars = 0, avoid = true, cuts = [] } = {}) {
+function captions(source, element, { fade = 0.15, hold = 0.3, speaker = false, follow = false, offsetY = 12, readable = true, maxChars = 0, avoid = true, cuts = [], limit = 0 } = {}) {
   if (!element || element.nodeType !== 1) throw new Error('[character] captions(source, element): element must be the DOM element that shows the text');
   const fromSteps = (steps, rig, shift = 0) => steps.filter((step) => step.text).map((step) => ({ start: step.start + shift, end: step.start + shift + (step.speech ?? step.duration), text: step.text, rig }));
   let lines;
@@ -12527,6 +12527,9 @@ function captions(source, element, { fade = 0.15, hold = 0.3, speaker = false, f
     const cut = cuts.filter((time) => time > spoken - 0.05 && time < line.end).sort((a, b) => a - b)[0];
     if (cut !== undefined) line.end = Math.max(spoken, cut - fade);
   });
+  if (limit > 0) {
+    lines = lines.filter((line) => line.start < limit).map((line) => ({ ...line, end: Math.min(line.end, limit) })).filter((line) => line.end > line.start);
+  }
   if (!lines.length) throw new Error('[character] captions: no spoken text found — speak / explain take the text as their first argument; for speakCues pass { text } as the fourth item of the step');
   const label = (line) => ((speaker && line.rig ? `${list().people[line.rig.publicId] || line.rig.publicId || ''}: ` : '') + line.text).replace(/-/g, '\u2011');
   const slot = element.querySelector('[data-caption-text]') || element;
@@ -12731,7 +12734,7 @@ function conversation(turnList, { gap = 0.25, waiting = true, stepGap = 0.1, cam
     if (wide && aimed && aimed !== 'wide') cameraTimeline.add(shot(scene, null, 'wide', { duration: move }).paused(false), lastWords + 0.3);
   }
   return {
-    sequences, turns, duration, camera: cameraTimeline,
+    sequences, turns, duration, camera: cameraTimeline, rigs,
     of: (rig) => sequences[rigs.indexOf(rig)] || null,
     addTo(timeline, at = 0) {
       for (const item of sequences) timeline.add(item.paused(false), at);

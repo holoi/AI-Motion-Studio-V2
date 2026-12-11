@@ -1,0 +1,8 @@
+[
+  {
+    "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<100&&!document.title.includes('DONE');i++)await sleep(100);const cards=[...document.querySelectorAll('.char-card')];const card=cards.find(c=>/father|vet|default/i.test(c.textContent))||cards[0];card.click();for(let i=0;i<100&&!document.querySelector('#preview svg');i++)await sleep(100);await sleep(400);return {title:document.title, cards:cards.length, selected:document.querySelector('#previewId')?.textContent, hasExpressionSection:!!document.querySelector('#expressions'), hasMoodSection:!!document.querySelector('#moods'), actionButtons:[...document.querySelectorAll('#actions button')].map(b=>b.textContent)};})()"
+  },
+  {
+    "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/before/library-human-no-expression.png"
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "stage": "C2-B2A2-PREFLIGHT",
+  "run": "20261207-000500",
+  "evidence_dir": "docs/qa/stage-c2-b2a2-preflight/20261207-000500",
+  "files": [
+    {
+      "file": "C2_B2A2_PREFLIGHT_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-b2a2-preflight/20261207-000500/C2_B2A2_PREFLIGHT_REPORT.md",
+      "bytes": 9499,
+      "sha256": "6928adcd14c58663a117850996db757355a7fc805599f6e2b9da3e60146ee4b8"
+    },
+    {
+      "file": "GIT_AFTER.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-preflight/20261207-000500/GIT_AFTER.txt",
+      "bytes": 36504,
+      "sha256": "73c0deaa8aa6a7808d1cbafcf7769ca7251a5d5bc26200a56f528e82722e15dd"
+    },
+    {
+      "file": "GIT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-preflight/20261207-000500/GIT_BEFORE.txt",
+      "bytes": 36504,
+      "sha256": "73c0deaa8aa6a7808d1cbafcf7769ca7251a5d5bc26200a56f528e82722e15dd"
+    },
+    {
+      "file": "GIT_DIFF_STAT.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-preflight/20261207-000500/GIT_DIFF_STAT.txt",
+      "bytes": 2074,
+      "sha256": "a6419c5d7ade4f27d7e2e520f013786730bb86098fd4fb22236fd95fb74d877d"
+    },
+    {
+      "file": "GIT_DIFF_STAT_AFTER.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-preflight/20261207-000500/GIT_DIFF_STAT_AFTER.txt",
+      "bytes": 2074,
+      "sha256": "a6419c5d7ade4f27d7e2e520f013786730bb86098fd4fb22236fd95fb74d877d"
+    },
+    {
+      "file": "OUTPUT_DIR_RESOLUTION_AUDIT.json",
+      "relative_path": "docs/qa/stage-c2-b2a2-preflight/20261207-000500/OUTPUT_DIR_RESOLUTION_AUDIT.json",
+      "bytes": 5693,
+      "sha256": "51196399868002c249a1d45cde1935a30b73b645d542b9f24d1362d4bc7642fc"
+    },
+    {
+      "file": "QA_MANIFEST_CONTAINMENT_AUDIT.json",
+      "relative_path": "docs/qa/stage-c2-b2a2-preflight/20261207-000500/QA_MANIFEST_CONTAINMENT_AUDIT.json",
+      "bytes": 3887,
+      "sha256": "1b9215f570620c5bef80da2741d583e2999de92de53f3970f69ef694c0cbca0d"
+    },
+    {
+      "file": "SOURCE_EXCERPTS.md",
+      "relative_path": "docs/qa/stage-c2-b2a2-preflight/20261207-000500/SOURCE_EXCERPTS.md",
+      "bytes": 35353,
+      "sha256": "732889ef520f1cd1a9c0af47330cab8b04501dc5096af2e1c96e8e917c780beb"
+    },
+    {
+      "file": "TASK_MANAGER_CALLSITE_MATRIX.json",
+      "relative_path": "docs/qa/stage-c2-b2a2-preflight/20261207-000500/TASK_MANAGER_CALLSITE_MATRIX.json",
+      "bytes": 15626,
+      "sha256": "4d752d372d564f2c7971aa7764c516098ff403f11ab2e3bf5e967a4cc173008e"
+    },
+    {
+      "file": "TRASH_CALL_SEQUENCE_AUDIT.json",
+      "relative_path": "docs/qa/stage-c2-b2a2-preflight/20261207-000500/TRASH_CALL_SEQUENCE_AUDIT.json",
+      "bytes": 3089,
+      "sha256": "5b1612c40048a4b721b21f7b7aed5ac6a87609f4bd3646760e2acdefcdd900c6"
+    },
+    {
+      "file": "modules/voice/backend/tts_engine.py",
+      "relative_path": "modules/voice/backend/tts_engine.py",
+      "bytes": 31859,
+      "sha256": "a5466eef2dc79f8fa1a3b093f72c11e3f4c69b7b8c9ed4007f668e9d4ed31acc",
+      "note": "source reference hash (unchanged)"
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "relative_path": "modules/voice/backend/main.py",
+      "bytes": 83745,
+      "sha256": "8870745a0f93dbd972b008c6b1e6c95cd8d0929f9826287b61465eecbfecc764",
+      "note": "source reference hash (unchanged)"
+    },
+    {
+      "file": "modules/voice/backend/backend_paths.py",
+      "relative_path": "modules/voice/backend/backend_paths.py",
+      "bytes": 6846,
+      "sha256": "a83b5a210ba8e3a139462b53f507a0cbf9c01104f5e762dbf015b93495395366",
+      "note": "source reference hash (unchanged)"
+    },
+    {
+      "file": "modules/voice/backend/config.py",
+      "relative_path": "modules/voice/backend/config.py",
+      "bytes": 12651,
+      "sha256": "0a85d04fecfdaa3513243ea0ae454a4eae6e8ded1c19eb6f121f343fa583b29a",
+      "note": "source reference hash (unchanged)"
+    },
+    {
+      "file": "modules/voice/taogiongdoc/storage.py",
+      "relative_path": "modules/voice/taogiongdoc/storage.py",
+      "bytes": 3578,
+      "sha256": "4d933b1acadd5b8cf3eddaa0a80c9b76de162a1dd955660fe98f890da649f58e",
+      "note": "source reference hash (unchanged)"
+    },
+    {
+      "file": "tools/path_manager.py",
+      "relative_path": "tools/path_manager.py",
+      "bytes": 18427,
+      "sha256": "d887e8a87a78b2363f72c02849ded77f8dd5648c63a50f9ff3c920a39c005abe",
+      "note": "source reference hash (unchanged)"
+    }
+  ],
+  "notes": [
+    "Read-only preflight. No runtime code changed.",
+    "No backend import/run, no endpoint calls, no TTS."
+  ]
+}

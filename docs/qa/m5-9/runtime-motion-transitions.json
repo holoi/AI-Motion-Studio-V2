@@ -1,0 +1,22 @@
+{
+  "source": "docs/qa/m5-9/runtime-motion-probe.json",
+  "ok": true,
+  "human_transition_idle_walk_turn_idle": {
+    "frames": 112,
+    "duration": 5.55,
+    "root_total": 120,
+    "root_step_max_abs": 16.28,
+    "head_step_max_abs_px": 10.755,
+    "pose_step_max": 13.63,
+    "empty_head_frames": []
+  },
+  "animal_walk": {
+    "frames": 39,
+    "duration": 1.9,
+    "root_total": 120,
+    "root_step_max_abs": 4.8,
+    "head_step_max_abs_px": 3.6,
+    "pose_step_max": null,
+    "empty_head_frames": []
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "stage": "C2-B2-PREFLIGHT",
+  "evidence_dir": "docs/qa/stage-c2-b2-preflight/20261206-185105",
+  "files": [
+    {
+      "file": "_scan.json",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/_scan.json",
+      "bytes": 27375,
+      "sha256": "333eb26ce28dec231f39b0d69807963e17387b19c943c947949a83473d8143cb"
+    },
+    {
+      "file": "C2_B2_PREFLIGHT_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/C2_B2_PREFLIGHT_REPORT.md",
+      "bytes": 10242,
+      "sha256": "21797a626e90f4a4e72082431c6edd36a7ab48a35cd4eced76f3017fe0f12691"
+    },
+    {
+      "file": "CONFIG_HELPER_SIDE_EFFECT_AUDIT.json",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/CONFIG_HELPER_SIDE_EFFECT_AUDIT.json",
+      "bytes": 3299,
+      "sha256": "ab842dea5904977127cd5256106a5c7523a08cc397e8a8feab8690c1bbd7fe44"
+    },
+    {
+      "file": "FILESYSTEM_OPERATION_MATRIX.json",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/FILESYSTEM_OPERATION_MATRIX.json",
+      "bytes": 28241,
+      "sha256": "23e2a377f8eb3e99fbec6685c893038013751a3bc4418b9a99dc42929d175b43"
+    },
+    {
+      "file": "GIT_AFTER.txt",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/GIT_AFTER.txt",
+      "bytes": 36236,
+      "sha256": "91bec7bc96da55cbbb9bf12dda351fd025cac84c27b933461fd0c86ce63194a5"
+    },
+    {
+      "file": "GIT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/GIT_BEFORE.txt",
+      "bytes": 36236,
+      "sha256": "91bec7bc96da55cbbb9bf12dda351fd025cac84c27b933461fd0c86ce63194a5"
+    },
+    {
+      "file": "GIT_DIFF_STAT.txt",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/GIT_DIFF_STAT.txt",
+      "bytes": 2054,
+      "sha256": "fa2535f864a1799528f392ca412671b9a74dba79a423e3176b08661686e4402e"
+    },
+    {
+      "file": "GIT_DIFF_STAT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/GIT_DIFF_STAT_BEFORE.txt",
+      "bytes": 2054,
+      "sha256": "fa2535f864a1799528f392ca412671b9a74dba79a423e3176b08661686e4402e"
+    },
+    {
+      "file": "MAIN_PY_EXISTING_DIFF.txt",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/MAIN_PY_EXISTING_DIFF.txt",
+      "bytes": 4438,
+      "sha256": "9994a7a13a2d9e6b50c4ec93df0147363b780f2c4d54429ead1e09ec2ac8c119"
+    },
+    {
+      "file": "MAIN_PY_EXISTING_DIFF_AUDIT.md",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/MAIN_PY_EXISTING_DIFF_AUDIT.md",
+      "bytes": 1826,
+      "sha256": "592615945ed0a8eda6c5139c2091632164ecf276b1750058e38e96e98053bdb3"
+    },
+    {
+      "file": "MAIN_PY_EXISTING_DIFF_CACHED.txt",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/MAIN_PY_EXISTING_DIFF_CACHED.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "MAIN_PY_FUNCTION_INVENTORY.json",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/MAIN_PY_FUNCTION_INVENTORY.json",
+      "bytes": 34853,
+      "sha256": "d430d0c4807d609c8b3790cc492ff6f56c5a7f7bd91865a8d0b146d40cdffc52"
+    },
+    {
+      "file": "PATH_MANAGER_MAPPING.json",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/PATH_MANAGER_MAPPING.json",
+      "bytes": 2965,
+      "sha256": "8969365616161a548e2c084c25a41848b8324b42b064e40afd076987e6afe39a"
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "relative_path": "modules/voice/backend/main.py",
+      "bytes": 82598,
+      "sha256": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+      "note": "reference file hash (not modified by preflight)"
+    },
+    {
+      "file": "modules/voice/backend/config.py",
+      "relative_path": "modules/voice/backend/config.py",
+      "bytes": 12651,
+      "sha256": "0a85d04fecfdaa3513243ea0ae454a4eae6e8ded1c19eb6f121f343fa583b29a",
+      "note": "reference file hash (not modified by preflight)"
+    },
+    {
+      "file": "tools/path_manager.py",
+      "relative_path": "tools/path_manager.py",
+      "bytes": 18427,
+      "sha256": "d887e8a87a78b2363f72c02849ded77f8dd5648c63a50f9ff3c920a39c005abe",
+      "note": "reference file hash (not modified by preflight)"
+    },
+    {
+      "file": "tools/m5_voice_service.py",
+      "relative_path": "tools/m5_voice_service.py",
+      "bytes": 14755,
+      "sha256": "879ad40c8d204b994ed7556522a5a9f89e756849c52bf44696b28646c6b1f17d",
+      "note": "reference file hash (not modified by preflight)"
+    },
+    {
+      "file": "tools/m5_voice_proxy.py",
+      "relative_path": "tools/m5_voice_proxy.py",
+      "bytes": 7075,
+      "sha256": "1b7f613464263254035963cc6b827a457a0cae306ac81ce8292e425253aba875",
+      "note": "reference file hash (not modified by preflight)"
+    }
+  ],
+  "notes": [
+    "PREFLIGHT ONLY. No runtime code changed.",
+    "main.py was pre-existing dirty and preserved.",
+    "No voice backend import/execution, no tests run, no worker/server/TTS/model download/render."
+  ]
+}

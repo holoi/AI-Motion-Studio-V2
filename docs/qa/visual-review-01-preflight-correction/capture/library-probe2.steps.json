@@ -1,0 +1,4 @@
+[
+  {"eval":"(()=>{const c=[...document.querySelectorAll('.char-card')].find(x=>x.textContent.includes('Default (plain adult)'))||document.querySelector('.char-card'); if(c)c.click(); return JSON.stringify({clicked:!!c});})()"},
+  {"eval":"(async()=>{await new Promise(r=>setTimeout(r,2500)); const h=document.getElementById('preview'); const rig=h&&h._rig; return JSON.stringify({hostRig:!!rig,hasDatNghi:!!(rig&&rig.datNghi),hasRender:!!(rig&&rig.render),hasTl:!!(rig&&rig._previewTl),publicId:rig?rig.publicId:null,previewId:(document.getElementById('previewId')||{}).textContent||'',status:(document.getElementById('shellStatus')||{}).textContent||'',buttons:[...document.querySelectorAll('#actions [data-action]')].map(b=>b.dataset.action)});})()"}
+]

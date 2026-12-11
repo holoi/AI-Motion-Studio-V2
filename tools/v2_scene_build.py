@@ -57,12 +57,22 @@ CAPTION_DEFAULTS = {
         'safeMargins': {'top': 60, 'right': 80, 'bottom': 48, 'left': 80},
     },
     'vertical': {
-        'enabled': True, 'leftPercent': 50, 'widthPercent': 88, 'topPercent': 73,
-        'bottomPercent': None, 'fontSize': 54, 'color': '#f5f8fa', 'outline': True,
+        # Stage 1B.3: moved below leg area for 1080x1920 portrait (QA 1B.2 evidence:
+        # top 73% => y~1402-1493 overlapped calves; top 83% => y~1594-1667, above 180px safe bottom).
+        # Portrait-only; landscape defaults unchanged.
+        'enabled': True, 'leftPercent': 50, 'widthPercent': 86, 'topPercent': 83,
+        'bottomPercent': None, 'fontSize': 46, 'color': '#f5f8fa', 'outline': True,
         'background': True, 'align': 'center', 'maxChars': 24, 'maxLines': 2,
-        'padding': 12, 'cameraFill': 0.58, 'cameraCenterY': 0.38,
+        'padding': 8, 'cameraFill': 0.58, 'cameraCenterY': 0.38,
         'safeMargins': {'top': 96, 'right': 48, 'bottom': 180, 'left': 48},
     },
+}
+
+# 1280x720 leaves only ~63px between the floor line and the frame edge, so a
+# full-width bottom caption covers feet. Keep this size in the centre gap between
+# the two standard landscape marks and let it wrap to three lines instead.
+COMPACT_LANDSCAPE_CAPTION = {
+    'widthPercent': 24, 'fontSize': 30, 'padding': 8, 'maxLines': 3,
 }
 
 
@@ -177,9 +187,12 @@ def validate_snapshot(config):
 
 def caption_layout(scene, ui=None):
     """Trả layout phụ đề theo output canvas; project.ui.captionLayout được phép override."""
-    vertical = int(scene.get('height', 1080) or 1080) > int(scene.get('width', 1920) or 1920) * 1.2
+    height = int(scene.get('height', 1080) or 1080)
+    vertical = height > int(scene.get('width', 1920) or 1920) * 1.2
     kind = 'vertical' if vertical else 'landscape'
     layout = copy.deepcopy(CAPTION_DEFAULTS[kind])
+    if kind == 'landscape' and height <= 720:
+        layout.update(COMPACT_LANDSCAPE_CAPTION)
     override = ((ui or {}).get('captionLayout') or {}) if isinstance(ui, dict) else {}
     if override and not isinstance(override, dict):
         override = {}
@@ -272,8 +285,14 @@ def apply_caption_layout(index_html, layout, width, height):
         position = f'left: 50%; top: {top}px; bottom: auto; transform: translateX(-50%);'
     else:
         bottom = round(height * float(layout.get('bottomPercent', 4)) / 100)
+        margins = layout.get('safeMargins') if isinstance(layout.get('safeMargins'), dict) else {}
+        try:
+            safe_bottom = float(margins.get('bottom') or 0)
+        except (TypeError, ValueError):
+            safe_bottom = 0
+        bottom = max(bottom, round(safe_bottom))
         position = f'left: 50%; bottom: {bottom}px; top: auto; transform: translateX(-50%);'
-    width_pct = max(30, min(98, float(layout.get('widthPercent', 88 if vertical else 72))))
+    width_pct = max(20, min(98, float(layout.get('widthPercent', 88 if vertical else 72))))
     background = 'rgba(8, 12, 16, 0.78)' if layout.get('background') else 'transparent'
     outline = ('text-shadow: 0 2px 3px rgba(0,0,0,.95), 0 0 12px rgba(0,0,0,.85);'
                if layout.get('outline') else 'text-shadow: none;')

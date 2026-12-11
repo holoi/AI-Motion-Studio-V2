@@ -1,0 +1,664 @@
+{
+  "url": "http://127.0.0.1:8392/v2/scene.html",
+  "pageInfo": {
+    "title": "DONE",
+    "scenePicker": "m3-family-story",
+    "previewSrc": "/v2/scenes/m3-family-story/index.html",
+    "timelineKeys": [
+      "m3-family-story"
+    ],
+    "playBtn": true,
+    "pauseBtn": true,
+    "stopBtn": true,
+    "playText": "▶ Phát",
+    "duration": {
+      "duration": 27.6,
+      "source": "composition data-duration",
+      "rawTimelineDuration": 26.96,
+      "previewSize": {
+        "width": 1920,
+        "height": 1080,
+        "scale": 0.111,
+        "mode": "fit"
+      }
+    },
+    "hasM3": true
+  },
+  "clickedPlay": {
+    "clicked": true
+  },
+  "screenshots": {
+    "before": {
+      "file": "scene_play_before.png",
+      "sha256": "851ff5aa5099a07349db199be5581349c5516e169a63463c1545acfdf2480b5e",
+      "size": 130794
+    },
+    "during_0500ms": {
+      "file": "scene_play_during_0500ms.png",
+      "sha256": "59e69affdad05f527d9062378730242b83bf582ed4aaea3e24b6964e18574836",
+      "size": 133847
+    },
+    "during_1200ms": {
+      "file": "scene_play_during_1200ms.png",
+      "sha256": "242ee77b7a7a459f3f126fdd0909908c63be7f2ac6f95d039226cd0c2b783bf0",
+      "size": 135094
+    },
+    "after": {
+      "file": "scene_play_after.png",
+      "sha256": "0711086876937017a18149401882ca44ae8eddbd1a4077d2da7c86798e622b69",
+      "size": 138017
+    },
+    "stopped": {
+      "file": "scene_play_stopped.png",
+      "sha256": "851ff5aa5099a07349db199be5581349c5516e169a63463c1545acfdf2480b5e",
+      "size": 130794
+    }
+  },
+  "timeline": {
+    "before": {
+      "playhead": 0,
+      "tlTime": 0,
+      "tlDuration": 26.96,
+      "playing": false,
+      "seek": "0"
+    },
+    "during_0500ms": {
+      "playhead": 0.794,
+      "tlTime": 0.811,
+      "playing": true,
+      "seek": "0.79"
+    },
+    "during_1200ms": {
+      "playhead": 1.812,
+      "tlTime": 1.827,
+      "playing": true,
+      "seek": "1.81"
+    },
+    "after": {
+      "playhead": 3.927,
+      "tlTime": 3.943,
+      "playing": true,
+      "seek": "3.93"
+    },
+    "stopped": {
+      "playhead": 0,
+      "tlTime": 0,
+      "playing": false,
+      "seek": "0"
+    }
+  },
+  "diffBeforeDuring": {
+    "comparable": true,
+    "changedPartCount": 0,
+    "changedIds": []
+  },
+  "diffDuring1200": {
+    "comparable": true,
+    "changedPartCount": 0,
+    "changedIds": []
+  },
+  "diffBeforeAfter": {
+    "comparable": true,
+    "changedPartCount": 0,
+    "changedIds": []
+  },
+  "svgOuterLen": {
+    "before": 383,
+    "during": 383,
+    "after": 383
+  },
+  "gRect": {
+    "before": null,
+    "during": null
+  },
+  "requestCount": 44,
+  "responseCount": 44,
+  "writeMethodRequests": [],
+  "allRequests": [
+    {
+      "url": "http://127.0.0.1:8392/v2/scene.html",
+      "method": "GET",
+      "type": "Document"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/shell.css",
+      "method": "GET",
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:8392/vendor/gsap-3.15.1.min.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/shared.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/index.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/v2-adapter.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/studio/params.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/rig-svg.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/rig-thu.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/rig-anthro.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/characters.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/props.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/bodies.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/hair.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/parts.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/schema.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/set3d.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/combos.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/index.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/v2-anthro-records.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/v2-records.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/marks.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/shading.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/lighting.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/receptionist.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/barista.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/granny.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/grandpa.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/clerk.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/girl.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/boy.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/manager.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/api/projects",
+      "method": "GET",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/data/scene-library.json",
+      "method": "GET",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/data/backgrounds/index.json",
+      "method": "GET",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/data/catalog.json",
+      "method": "GET",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/api/v2/characters",
+      "method": "GET",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/api/v2/scenes",
+      "method": "GET",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/api/v2/scenes/m3-family-story",
+      "method": "GET",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/scenes/m3-family-story/timings.json",
+      "method": "GET",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/scenes/m3-family-story/index.html",
+      "method": "GET",
+      "type": "Document"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/scenes/m3-family-story/gsap.min.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/scenes/m3-family-story/character.slim.js",
+      "method": "GET",
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/scenes/m3-family-story/living-room.svg",
+      "method": "GET",
+      "type": "Image"
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:8392/v2/scene.html",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/shell.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "url": "http://127.0.0.1:8392/vendor/gsap-3.15.1.min.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/shared.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/index.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/v2-adapter.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/studio/params.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/rig-anthro.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/characters.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/bodies.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/props.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/hair.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/schema.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/parts.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/rig-thu.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/set3d.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/index.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/combos.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/v2-anthro-records.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/v2-records.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/marks.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/rig-svg.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/receptionist.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/grandpa.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/granny.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/shading.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/barista.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/runtime/lighting.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/clerk.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/girl.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/manager.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/characters/boy.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/data/scene-library.json",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/data/catalog.json",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/data/backgrounds/index.json",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/api/v2/characters",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/api/v2/scenes",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/api/v2/scenes/m3-family-story",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/scenes/m3-family-story/timings.json",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/scenes/m3-family-story/index.html",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/scenes/m3-family-story/gsap.min.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/scenes/m3-family-story/living-room.svg",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/scenes/m3-family-story/character.slim.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "url": "http://127.0.0.1:8392/v2/api/projects",
+      "status": 200,
+      "type": "Fetch"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failed": [],
+  "responses404": [],
+  "screenshotSha256Verification": {
+    "before": {
+      "file": "scene_play_before.png",
+      "recordedSha256": "851ff5aa5099a07349db199be5581349c5516e169a63463c1545acfdf2480b5e",
+      "actualSha256": "851ff5aa5099a07349db199be5581349c5516e169a63463c1545acfdf2480b5e",
+      "match": true,
+      "size": 130794
+    },
+    "during_0500ms": {
+      "file": "scene_play_during_0500ms.png",
+      "recordedSha256": "59e69affdad05f527d9062378730242b83bf582ed4aaea3e24b6964e18574836",
+      "actualSha256": "59e69affdad05f527d9062378730242b83bf582ed4aaea3e24b6964e18574836",
+      "match": true,
+      "size": 133847
+    },
+    "during_1200ms": {
+      "file": "scene_play_during_1200ms.png",
+      "recordedSha256": "242ee77b7a7a459f3f126fdd0909908c63be7f2ac6f95d039226cd0c2b783bf0",
+      "actualSha256": "242ee77b7a7a459f3f126fdd0909908c63be7f2ac6f95d039226cd0c2b783bf0",
+      "match": true,
+      "size": 135094
+    },
+    "after": {
+      "file": "scene_play_after.png",
+      "recordedSha256": "0711086876937017a18149401882ca44ae8eddbd1a4077d2da7c86798e622b69",
+      "actualSha256": "0711086876937017a18149401882ca44ae8eddbd1a4077d2da7c86798e622b69",
+      "match": true,
+      "size": 138017
+    },
+    "stopped": {
+      "file": "scene_play_stopped.png",
+      "recordedSha256": "851ff5aa5099a07349db199be5581349c5516e169a63463c1545acfdf2480b5e",
+      "actualSha256": "851ff5aa5099a07349db199be5581349c5516e169a63463c1545acfdf2480b5e",
+      "match": true,
+      "size": 130794
+    }
+  },
+  "pixelDiff": {
+    "before_vs_during_0500ms": {
+      "comparable": true,
+      "size": [
+        1400,
+        900
+      ],
+      "changedPixels": 2674,
+      "totalPixels": 1260000,
+      "changedRatio": 0.002122,
+      "bbox": [
+        373,
+        406,
+        892,
+        899
+      ]
+    },
+    "before_vs_during_1200ms": {
+      "comparable": true,
+      "size": [
+        1400,
+        900
+      ],
+      "changedPixels": 4602,
+      "totalPixels": 1260000,
+      "changedRatio": 0.003652,
+      "bbox": [
+        373,
+        406,
+        893,
+        899
+      ]
+    },
+    "before_vs_after": {
+      "comparable": true,
+      "size": [
+        1400,
+        900
+      ],
+      "changedPixels": 5301,
+      "totalPixels": 1260000,
+      "changedRatio": 0.004207,
+      "bbox": [
+        373,
+        362,
+        998,
+        899
+      ]
+    },
+    "before_vs_stopped": {
+      "comparable": true,
+      "size": [
+        1400,
+        900
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1260000,
+      "changedRatio": 0.0,
+      "bbox": null
+    }
+  },
+  "pixelDiffNote": "SVG transform diff was 0 because the m3 scene animates via GSAP timeline/CSS, not per-part transform attributes. Real screenshot pixel deltas prove motion; before vs stopped is pixel-identical (hash equal)."
+}

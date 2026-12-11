@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "review_session": "VISUAL-REVIEW-01",
+  "action_id": "point",
+  "evidence_source": "RECOVERY-05 corrected seek frames",
+  "copied_without_modification": true,
+  "duration_source": "runtime timeline duration recorded by RECOVERY-05",
+  "timeline_duration_seconds": 2.05,
+  "seek_method": "timeline progress (0/25/50/75/100%)",
+  "frames": [
+    {
+      "progress": 0.0,
+      "progress_label": "0%",
+      "timeline_time_seconds": 0.0,
+      "timeline_duration_seconds": 2.05,
+      "screenshot_path": "evidence/point/point-seek-000-corrected.png",
+      "screenshot_sha256": "d6b3a30bf5174ffe09ea28f511b2f66f81937988117fbfb34e92c0b8b2f2a1df",
+      "screenshot_size": [
+        128806
+      ],
+      "source_path": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-000-corrected.png",
+      "source_sha256": "d6b3a30bf5174ffe09ea28f511b2f66f81937988117fbfb34e92c0b8b2f2a1df",
+      "capture_timestamp": "2026-12-04T06:58:40.763641+00:00"
+    },
+    {
+      "progress": 0.25,
+      "progress_label": "25%",
+      "timeline_time_seconds": 0.5125,
+      "timeline_duration_seconds": 2.05,
+      "screenshot_path": "evidence/point/point-seek-025-corrected.png",
+      "screenshot_sha256": "1bea0a2ae5659a1a089a9b884badb62e02ac748cdee93813bb9a3e3c7bc931f5",
+      "screenshot_size": [
+        129077
+      ],
+      "source_path": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-025-corrected.png",
+      "source_sha256": "1bea0a2ae5659a1a089a9b884badb62e02ac748cdee93813bb9a3e3c7bc931f5",
+      "capture_timestamp": "2026-12-04T06:58:40.765205+00:00"
+    },
+    {
+      "progress": 0.5,
+      "progress_label": "50%",
+      "timeline_time_seconds": 1.025,
+      "timeline_duration_seconds": 2.05,
+      "screenshot_path": "evidence/point/point-seek-050-corrected.png",
+      "screenshot_sha256": "26c74a55ccc9ad56bc4a53f3c74540d635b1bb166726a225bcc1810a8412c7b7",
+      "screenshot_size": [
+        128845
+      ],
+      "source_path": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-050-corrected.png",
+      "source_sha256": "26c74a55ccc9ad56bc4a53f3c74540d635b1bb166726a225bcc1810a8412c7b7",
+      "capture_timestamp": "2026-12-04T06:58:40.765205+00:00"
+    },
+    {
+      "progress": 0.75,
+      "progress_label": "75%",
+      "timeline_time_seconds": 1.5375,
+      "timeline_duration_seconds": 2.05,
+      "screenshot_path": "evidence/point/point-seek-075-corrected.png",
+      "screenshot_sha256": "8947e82dfc4770e61297783e2b3e6c6a1c9b26adea70214e03c59f6ed1911a1e",
+      "screenshot_size": [
+        128947
+      ],
+      "source_path": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-075-corrected.png",
+      "source_sha256": "8947e82dfc4770e61297783e2b3e6c6a1c9b26adea70214e03c59f6ed1911a1e",
+      "capture_timestamp": "2026-12-04T06:58:40.779225+00:00"
+    },
+    {
+      "progress": 1.0,
+      "progress_label": "100%",
+      "timeline_time_seconds": 2.05,
+      "timeline_duration_seconds": 2.05,
+      "screenshot_path": "evidence/point/point-seek-100-corrected.png",
+      "screenshot_sha256": "d6b3a30bf5174ffe09ea28f511b2f66f81937988117fbfb34e92c0b8b2f2a1df",
+      "screenshot_size": [
+        128806
+      ],
+      "source_path": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-100-corrected.png",
+      "source_sha256": "d6b3a30bf5174ffe09ea28f511b2f66f81937988117fbfb34e92c0b8b2f2a1df",
+      "capture_timestamp": "2026-12-04T06:58:40.790287+00:00"
+    }
+  ],
+  "notes": "Originals under docs/qa/recovery-05-evidence-correction remain unchanged. Frame 000/100 are rest poses; 025/050/075 are intermediate seek samples, not a continuous video."
+}

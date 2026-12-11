@@ -1,0 +1,20 @@
+{
+  "run": "20261208-023500",
+  "tests": [
+    {
+      "name": "open_folder_qa_guard_code",
+      "result": "PASS_STATIC",
+      "detail": "QA mode: no mkdir, no fallback; requires existing resolved dir else 404; invalid QA config -> 400."
+    },
+    {
+      "name": "open_resource_folder_qa_guard_code",
+      "result": "PASS_STATIC",
+      "detail": "QA mode: no mkdir, no fallback; returns 404 when unavailable; catches resource dir resolution errors in QA."
+    },
+    {
+      "name": "real_explorer_open",
+      "result": "NOT_RUN",
+      "detail": "No Explorer/subprocess open executed."
+    }
+  ]
+}

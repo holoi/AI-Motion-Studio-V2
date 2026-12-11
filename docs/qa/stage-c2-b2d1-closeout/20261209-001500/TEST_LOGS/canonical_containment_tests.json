@@ -1,0 +1,56 @@
+[
+  {
+    "name": "valid_qa_containment",
+    "rc": 0,
+    "stdout": "RESULT={\"ok\": true, \"reason\": \"ok\", \"mode\": \"qa\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "sibling_prefix_blocked",
+    "rc": 0,
+    "stdout": "RESULT={\"contained\": false}\n",
+    "stderr": ""
+  },
+  {
+    "name": "traversal_run_id_rejected",
+    "rc": 0,
+    "stdout": "RESULT={\"ok\": false, \"error\": \"invalid QA path config: run_id must be a single path segment\", \"type\": \"VoiceServicePathError\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing_allow_flag_blocked",
+    "rc": 0,
+    "stdout": "RESULT={\"ok\": false, \"reason\": \"QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION\", \"mode\": \"qa\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "default_port_blocked",
+    "rc": 0,
+    "stdout": "RESULT={\"ok\": false, \"reason\": \"QA_PORT_MUST_NOT_USE_DEFAULT_8130\", \"mode\": \"qa\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "invalid_root_rejected",
+    "rc": 0,
+    "stdout": "RESULT={\"ok\": false, \"error\": \"AMS_QA_ROOT must exist and be a directory\", \"type\": \"VoiceServicePathError\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "absolute_external_and_traversal_commonpath",
+    "rc": 0,
+    "stdout": "RESULT={\"external_contained\": false, \"traversal_contained\": false}\n",
+    "stderr": ""
+  },
+  {
+    "name": "cross_drive_rejected",
+    "rc": 0,
+    "stdout": "RESULT={\"cross_drive_contained\": false, \"same_drive_sibling_contained\": false}\n",
+    "stderr": ""
+  },
+  {
+    "name": "production_containment_matrix",
+    "rc": 0,
+    "stdout": "RESULT={\"production_valid_contained\": {\"ok\": true, \"reason\": \"ok\"}, \"production_sibling_prefix_rejected\": {\"ok\": false, \"reason\": \"QA_BACKEND_PATHS_NOT_CONTAINED:[{'key': 'cache_dir', 'value': 'C:\\\\\\\\Users\\\\\\\\hophu\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\tmp2mr28xg5\\\\\\\\qa\\\\\\\\run1_evil'}]\"}, \"production_external_absolute_rejected\": {\"ok\": false, \"reason\": \"QA_BACKEND_PATHS_NOT_CONTAINED:[{'key': 'cache_dir', 'value': 'C:\\\\\\\\External\\\\\\\\run1'}]\"}, \"production_cross_drive_rejected\": {\"ok\": false, \"reason\": \"QA_BACKEND_PATHS_NOT_CONTAINED:[{'key': 'cache_dir', 'value': 'D:\\\\\\\\QA\\\\\\\\run1'}]\"}}\n",
+    "stderr": ""
+  }
+]

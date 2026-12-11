@@ -1,0 +1,66 @@
+{
+  "stage": "C2-A-evidence-correction",
+  "source_folder": "docs/qa/stage-c2-a-voice-service-paths/20261206-130000",
+  "files": [
+    {
+      "file": "C2_A_EVIDENCE_CORRECTION_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-a-voice-service-paths/20261206-evidence-correction/C2_A_EVIDENCE_CORRECTION_REPORT.md",
+      "bytes": 5154,
+      "sha256": "f3c8c7a19430862f20e61eae64415ac696518fef3856b3223ad0e7b6a7be5a06",
+      "type": "md",
+      "description": "Audit/correction report with before/after T01-T12 mapping and root cause."
+    },
+    {
+      "file": "C2_A_IMPLEMENTATION_REPORT_CORRECTED.md",
+      "relative_path": "docs/qa/stage-c2-a-voice-service-paths/20261206-evidence-correction/C2_A_IMPLEMENTATION_REPORT_CORRECTED.md",
+      "bytes": 5732,
+      "sha256": "20c1fcc6b55115ef5b361a3abcf3acdd5b72fa4e762dab3f3e4bb2b4741880cc",
+      "type": "md",
+      "description": "Markdown-escaped-path corrected implementation report; no technical meaning change."
+    },
+    {
+      "file": "DEV_PATH_COMPATIBILITY_CORRECTED.json",
+      "relative_path": "docs/qa/stage-c2-a-voice-service-paths/20261206-evidence-correction/DEV_PATH_COMPATIBILITY_CORRECTED.json",
+      "bytes": 528,
+      "sha256": "4eeb71084b732f783e3d8ae3cddca2f3737e14df528bf9543a57bda4c9b8e29e",
+      "type": "json",
+      "description": "Corrected dev compatibility result (T01)."
+    },
+    {
+      "file": "QA_PATH_CONTAINMENT_CORRECTED.json",
+      "relative_path": "docs/qa/stage-c2-a-voice-service-paths/20261206-evidence-correction/QA_PATH_CONTAINMENT_CORRECTED.json",
+      "bytes": 1202,
+      "sha256": "cb49d866cbc349f26b95bfc6cc01b43fb81d4c7bd591a559866729ed6b9d911d",
+      "type": "json",
+      "description": "Corrected QA containment result (T02/T03/T04/T11/T12)."
+    },
+    {
+      "file": "QA_PROCESS_BLOCK_TEST_CORRECTED.json",
+      "relative_path": "docs/qa/stage-c2-a-voice-service-paths/20261206-evidence-correction/QA_PROCESS_BLOCK_TEST_CORRECTED.json",
+      "bytes": 961,
+      "sha256": "238f583d814376b59fa7ff308001729c9be5efa65cb70a47a7219bccf30cdcf9",
+      "type": "json",
+      "description": "Corrected QA process-block/fail-closed result (T05/T06/T07)."
+    },
+    {
+      "file": "QA_PROXY_ISOLATION_TEST_CORRECTED.json",
+      "relative_path": "docs/qa/stage-c2-a-voice-service-paths/20261206-evidence-correction/QA_PROXY_ISOLATION_TEST_CORRECTED.json",
+      "bytes": 705,
+      "sha256": "d04533a92305cb60ed9f476b722ad3e94cec82a73c4a17283553aebffd7ebfc7",
+      "type": "json",
+      "description": "Corrected QA proxy isolation result (T08/T09)."
+    },
+    {
+      "file": "VOICE_SERVICE_PATH_TESTS_CORRECTED.json",
+      "relative_path": "docs/qa/stage-c2-a-voice-service-paths/20261206-evidence-correction/VOICE_SERVICE_PATH_TESTS_CORRECTED.json",
+      "bytes": 3009,
+      "sha256": "2d897cfa4cfe68e4a47989fb7fbdadba90489eb1fc4920ccb6a41d814418f9ab",
+      "type": "json",
+      "description": "Corrected per-test T01-T12 results mapped from stdout+test source."
+    }
+  ],
+  "notes": [
+    "Original evidence files left unchanged.",
+    "No runtime code/tests modified."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "run": "20261207-024500",
+  "calls": [
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1929,
+      "function": "permanently_delete_library_task",
+      "target_expr": "target = safe_task_path(TRASH_DIR, task_id)",
+      "root": "TRASH_DIR (hardcoded PROJECT_ROOT/data/trash/tasks)",
+      "id_validation": "YES safe_task_path TASK_ID_RE",
+      "containment": "YES resolve+parent==root",
+      "symlink_reparse": "NO explicit check; resolve+parent blocks escaped symlink/junction",
+      "confirm": "YES confirm query required",
+      "can_delete_parent_or_prod": "Can delete production trash task dir (by design for prod mode). QA leak: operates on prod trash root, not QA. Cannot delete parent because parent!=root check.",
+      "classification": "QA_PRODUCTION_PATH_LEAK",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1964,
+      "function": "cleanup_storage trash branch",
+      "target_expr": "item from trash_targets; each validated by safe_task_path(TRASH_DIR, task_id)",
+      "root": "TRASH_DIR (hardcoded production)",
+      "id_validation": "YES per task id",
+      "containment": "YES safe_task_path before append",
+      "symlink_reparse": "NO explicit check; resolve+parent blocks escaped symlink/junction",
+      "confirm": "YES execute+confirm",
+      "can_delete_parent_or_prod": "Can delete production trash task dirs. QA leak (prod root). Cannot delete parent/root.",
+      "classification": "QA_PRODUCTION_PATH_LEAK",
+      "evidence": "SOURCE_VERIFIED"
+    }
+  ]
+}

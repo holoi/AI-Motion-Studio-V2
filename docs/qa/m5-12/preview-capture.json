@@ -1,0 +1,51 @@
+{
+  "page": "docs/qa/m5-12/preview.html",
+  "svg_present": true,
+  "status_text": "Static pose t=0.450 s. Use Play or a key pose to animate.",
+  "runtime_error": null,
+  "console_fatal": [],
+  "shots": [
+    {
+      "file": "preview-right-start.png",
+      "direction": 1,
+      "time_s": 0.0,
+      "bytes": 167423,
+      "exit": 0
+    },
+    {
+      "file": "preview-right-peak.png",
+      "direction": 1,
+      "time_s": 0.45,
+      "bytes": 176698,
+      "exit": 0
+    },
+    {
+      "file": "preview-right-mid.png",
+      "direction": 1,
+      "time_s": 0.9,
+      "bytes": 172497,
+      "exit": 0
+    },
+    {
+      "file": "preview-right-settle.png",
+      "direction": 1,
+      "time_s": 1.52,
+      "bytes": 159045,
+      "exit": 0
+    },
+    {
+      "file": "preview-right-end.png",
+      "direction": 1,
+      "time_s": 2.02,
+      "bytes": 161806,
+      "exit": 0
+    },
+    {
+      "file": "preview-left-peak.png",
+      "direction": -1,
+      "time_s": 0.45,
+      "bytes": 176248,
+      "exit": 0
+    }
+  ]
+}

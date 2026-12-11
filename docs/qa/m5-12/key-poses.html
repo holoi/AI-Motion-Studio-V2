@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5.12 — Walk key poses (static)</title>
+<style>
+  body { margin: 0; background: #0f1720; color: #e9f1f6; font: 13px/1.5 system-ui, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 22px; }
+  h1 { font-size: 17px; margin: 0 0 4px; }
+  p { color: #9fb6c6; margin: 0 0 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  figure { margin: 0; background: #14212c; border: 1px solid #24384a; border-radius: 12px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; background: #172633; }
+  figcaption { padding: 8px 12px; color: #cfe0ea; font-variant-numeric: tabular-nums; }
+  figcaption small { display: block; color: #8fa6b6; font-variant-numeric: normal; }
+  .warn { border-left: 3px solid #d99a3a; background: #1d1912; color: #d9c9a6; padding: 10px 12px; border-radius: 0 8px 8px 0; margin-bottom: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>M5.12 — Human walk key poses (static captures)</h1>
+  <p>These are still images captured from the real runtime timeline, not a video. Use <code>preview.html</code> for live playback.</p>
+  <div class="warn">Visual review is human-owned. This contact sheet does not assert a PASS. It only makes the feet, head and full body visible at chosen times.</div>
+  <div class="grid">
+    <figure><img src="preview-right-start.png" alt="walk right at start"><figcaption>walk_right · t = 0.00 s<small>start / rest</small></figcaption></figure>
+    <figure><img src="preview-right-peak.png" alt="walk right at peak velocity"><figcaption>walk_right · t = 0.45 s<small>root-velocity peak</small></figcaption></figure>
+    <figure><img src="preview-right-mid.png" alt="walk right mid stride"><figcaption>walk_right · t = 0.90 s<small>mid stride</small></figcaption></figure>
+    <figure><img src="preview-right-settle.png" alt="walk right settle window"><figcaption>walk_right · t = 1.52 s<small>settle window start</small></figcaption></figure>
+    <figure><img src="preview-right-end.png" alt="walk right endpoint"><figcaption>walk_right · t = 2.02 s<small>endpoint</small></figcaption></figure>
+    <figure><img src="preview-left-peak.png" alt="walk left at peak velocity"><figcaption>walk_left · t = 0.45 s<small>mirror peak</small></figcaption></figure>
+  </div>
+</div>
+</body>
+</html>

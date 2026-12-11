@@ -1,0 +1,48 @@
+{
+  "tolerance_frames": 1.0,
+  "rows": [
+    {
+      "action": "s1_wave",
+      "scene": "s1",
+      "character": "an",
+      "actionId": "wave",
+      "scene_json_start": 2.427,
+      "scene_json_end": 4.677,
+      "compiled_start": 2.43,
+      "compiled_end": 4.68,
+      "start_delta_frames": 0.09,
+      "end_delta_frames": 0.09,
+      "compile_status": "PASS",
+      "mp4_observed": "Boundary frames extracted (FRAME_INDEX). No automated pixel-motion detector; visual confirmation pending user."
+    },
+    {
+      "action": "s2_nod",
+      "scene": "s2",
+      "character": "binh",
+      "actionId": "nod",
+      "scene_json_start": 7.065,
+      "scene_json_end": 8.465,
+      "compiled_start": 7.065,
+      "compiled_end": 8.465,
+      "start_delta_frames": 0.0,
+      "end_delta_frames": 0.0,
+      "compile_status": "PASS",
+      "mp4_observed": "Boundary frames extracted (FRAME_INDEX). No automated pixel-motion detector; visual confirmation pending user."
+    },
+    {
+      "action": "s2_point",
+      "scene": "s2",
+      "character": "an",
+      "actionId": "point",
+      "scene_json_start": 9.034,
+      "scene_json_end": 11.084,
+      "compiled_start": 9.035,
+      "compiled_end": 11.085,
+      "start_delta_frames": 0.03,
+      "end_delta_frames": 0.03,
+      "compile_status": "PASS",
+      "mp4_observed": "Boundary frames extracted (FRAME_INDEX). No automated pixel-motion detector; visual confirmation pending user."
+    }
+  ],
+  "notes": "Action timing from compile actionTiming (PASS). Boundary frames extracted for human review."
+}

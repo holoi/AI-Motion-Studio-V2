@@ -1,0 +1,4 @@
+CHROME_RUN_FUNCTIONAL_STATUS=PASS
+CHROME_RUN_PROCESS_TERMINATION={"pid": 8396, "owned": true, "terminated": true, "method": "terminate"}
+CHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T130904-66ee4e73 path=
+["{\"frames\":38,\"rows\":10,\"imgs\":39,\"status\":\"PENDING_USER\",\"progress\":\"\u0110\u00e3 ch\u1ecdn 0/10\"}", "bottom", "{\"status\":\"PENDING_USER\",\"progress\":\"\u0110\u00e3 ch\u1ecdn 0/10\",\"sections\":3}", "top", "{\"status\":\"DRAFT\",\"selected\":1,\"first\":\"ACCEPTED\",\"rows\":10}", "{\"status\":\"READY_TO_SUBMIT\",\"selected\":10,\"total\":10,\"missingDefect\":0,\"allNeed\":true}", "PENDING_USER"]

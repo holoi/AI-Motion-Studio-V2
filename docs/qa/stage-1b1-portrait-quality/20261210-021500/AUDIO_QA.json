@@ -1,0 +1,185 @@
+{
+  "task_id": "1999ddf23b6b",
+  "chunks": [
+    {
+      "index": 0,
+      "voice_id": "minhquang",
+      "text": "Chào bạn, mình là An.",
+      "file_duration_s": 1.88,
+      "speech_duration_manifest_s": 1.877,
+      "pause_after_s": 0.45,
+      "actual_start_s": 0,
+      "actual_end_s": 1.877,
+      "silence_total_s": 1.1613,
+      "silence_ratio": 0.6177,
+      "leading_silence_s": 0.0,
+      "trailing_silence_s": 0.6551,
+      "speech_active_estimate_s": 0.7187,
+      "silence_spans": [
+        {
+          "end": 0.839819,
+          "dur": 0.506122,
+          "start": 0.3337
+        },
+        {
+          "end": 1.877007,
+          "dur": 0.655147,
+          "start": 1.2219
+        }
+      ],
+      "assessment": "EXCESSIVE_SILENCE"
+    },
+    {
+      "index": 1,
+      "voice_id": "ngochuyen",
+      "text": "Chào An, mình là Bình. Rất vui được gặp bạn.",
+      "file_duration_s": 4.09,
+      "speech_duration_manifest_s": 4.088,
+      "pause_after_s": 0.45,
+      "actual_start_s": 2.327,
+      "actual_end_s": 6.415,
+      "silence_total_s": 2.0067,
+      "silence_ratio": 0.4906,
+      "leading_silence_s": 0.1263,
+      "trailing_silence_s": 0.7213,
+      "speech_active_estimate_s": 2.0833,
+      "silence_spans": [
+        {
+          "end": 0.126304,
+          "dur": 0.126304,
+          "start": 0.0
+        },
+        {
+          "end": 1.077687,
+          "dur": 0.423039,
+          "start": 0.6546
+        },
+        {
+          "end": 2.419093,
+          "dur": 0.736009,
+          "start": 1.6831
+        },
+        {
+          "end": 4.088118,
+          "dur": 0.721315,
+          "start": 3.3668
+        }
+      ],
+      "assessment": "EXCESSIVE_SILENCE"
+    },
+    {
+      "index": 2,
+      "voice_id": "minhquang",
+      "text": "Chúng ta cùng bắt đầu nhé.",
+      "file_duration_s": 1.62,
+      "speech_duration_manifest_s": 1.619,
+      "pause_after_s": 0.45,
+      "actual_start_s": 6.865,
+      "actual_end_s": 8.484,
+      "silence_total_s": 0.6551,
+      "silence_ratio": 0.4044,
+      "leading_silence_s": 0.0,
+      "trailing_silence_s": 0.6551,
+      "speech_active_estimate_s": 0.9649,
+      "silence_spans": [
+        {
+          "end": 1.619002,
+          "dur": 0.655102,
+          "start": 0.9639
+        }
+      ],
+      "assessment": "EXCESSIVE_SILENCE"
+    },
+    {
+      "index": 3,
+      "voice_id": "ngochuyen",
+      "text": "Được rồi, mình sẵn sàng.",
+      "file_duration_s": 2.32,
+      "speech_duration_manifest_s": 2.318,
+      "pause_after_s": 0.45,
+      "actual_start_s": 8.934,
+      "actual_end_s": 11.252,
+      "silence_total_s": 1.0647,
+      "silence_ratio": 0.4589,
+      "leading_silence_s": 0.0,
+      "trailing_silence_s": 0.6145,
+      "speech_active_estimate_s": 1.2553,
+      "silence_spans": [
+        {
+          "end": 1.030658,
+          "dur": 0.450159,
+          "start": 0.5805
+        },
+        {
+          "end": 2.318186,
+          "dur": 0.614512,
+          "start": 1.7037
+        }
+      ],
+      "assessment": "EXCESSIVE_SILENCE"
+    }
+  ],
+  "final_wav_duration_s": "11.701723",
+  "mp4_audio_stream": {
+    "index": 1,
+    "codec_name": "aac",
+    "codec_long_name": "AAC (Advanced Audio Coding)",
+    "profile": "LC",
+    "codec_type": "audio",
+    "codec_tag_string": "mp4a",
+    "codec_tag": "0x6134706d",
+    "mime_codec_string": "mp4a.40.2",
+    "sample_fmt": "fltp",
+    "sample_rate": "44100",
+    "channels": 1,
+    "channel_layout": "mono",
+    "bits_per_sample": 0,
+    "initial_padding": 1024,
+    "id": "0x2",
+    "r_frame_rate": "0/0",
+    "avg_frame_rate": "0/0",
+    "time_base": "1/44100",
+    "start_pts": 0,
+    "start_time": "0.000000",
+    "duration_ts": 516045,
+    "duration": "11.701701",
+    "bit_rate": "86679",
+    "nb_frames": "505",
+    "extradata_size": 5,
+    "disposition": {
+      "default": 1,
+      "dub": 0,
+      "original": 0,
+      "comment": 0,
+      "lyrics": 0,
+      "karaoke": 0,
+      "forced": 0,
+      "hearing_impaired": 0,
+      "visual_impaired": 0,
+      "clean_effects": 0,
+      "attached_pic": 0,
+      "timed_thumbnails": 0,
+      "non_diegetic": 0,
+      "captions": 0,
+      "descriptions": 0,
+      "metadata": 0,
+      "dependent": 0,
+      "still_image": 0,
+      "multilayer": 0
+    },
+    "tags": {
+      "language": "und",
+      "handler_name": "SoundHandler"
+    }
+  },
+  "mp4_format_duration_s": "11.701701",
+  "method": {
+    "silence_detect": "ffmpeg silencedetect noise=-35dB:d=0.12 (independent waveform energy measurement)",
+    "notes": "Leading/trailing measured from silence spans touching start/end; internal silence included in silence_total. speech_active_estimate = file_duration - silence_total. This is an approximation, not phoneme-level VAD; no ASR forced-alignment used."
+  },
+  "chunk0_baseline_stage1b": {
+    "silence_ratio": 0.5436,
+    "leading_internal_trailing_observed": "0.307s start, 0.511s internal, 0.617s trailing (2.307s file) from Stage 1B ffmpeg run.",
+    "note": "Stage 1B chunk 0 had EXCESSIVE_SILENCE warning (manifest)."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "gates": {
+    "A_import_isolation": {
+      "pass": false,
+      "details": "home_calls==0 but hf_api_init==1 at modules/voice/backend/main.py:1466 during import; no prod writes; QA run files empty."
+    },
+    "B_worker_lifecycle": {
+      "pass": false,
+      "status": "NOT_RUN",
+      "details": "Blocked by Gate A."
+    },
+    "C_real_tts": {
+      "pass": false,
+      "status": "NOT_RUN"
+    },
+    "D_merge_timeline": {
+      "pass": false,
+      "status": "NOT_RUN"
+    },
+    "E_portrait_render": {
+      "pass": false,
+      "status": "NOT_RUN"
+    },
+    "F_landscape_regression": {
+      "pass": false,
+      "status": "NOT_RUN"
+    },
+    "worker_cleanup": {
+      "pass": true,
+      "details": "No worker started; nothing to clean up."
+    },
+    "production_integrity": {
+      "pass": true,
+      "details": "No production files changed by Gate A probe; no worker started; no QA render executed."
+    }
+  },
+  "overall": "BLOCKED"
+}

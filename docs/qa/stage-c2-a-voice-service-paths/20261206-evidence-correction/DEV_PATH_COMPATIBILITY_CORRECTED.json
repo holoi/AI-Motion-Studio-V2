@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "correction_timestamp": "20261206-evidence-correction",
+  "checks": [
+    {
+      "id": "T01",
+      "name": "Development compatibility",
+      "test_method": "test_T01_development_compatibility",
+      "status": "PASS",
+      "stdout_result": "OK",
+      "expected": {
+        "mode": "development",
+        "state_file": "D:\\AI-Motion-Studio-V2\\run\\voice-service.json",
+        "log_file": "D:\\AI-Motion-Studio-V2\\run\\voice.log",
+        "default_port": 8130
+      }
+    }
+  ]
+}

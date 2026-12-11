@@ -1,0 +1,40 @@
+{
+  "stage": "C2-B2A2-WAV-RESTORE-FIX",
+  "new_test": "tools/tests/test_c2b2a2_wav_restore_fix.py",
+  "result": "PASS",
+  "ran": 4,
+  "failures": 0,
+  "errors": 0,
+  "cases": [
+    {
+      "id": "W1",
+      "name": "valid current format accepted; plain basename not producer-verified => fail closed",
+      "result": "PASS"
+    },
+    {
+      "id": "W2",
+      "name": "invalid references rejected (traversal fwd/backslash, abs posix, win drive, UNC, sibling task, sibling traversal, percent-encoded traversal, double query, empty, malformed scheme, wrong endpoint)",
+      "result": "PASS"
+    },
+    {
+      "id": "W3",
+      "name": "basename alias regression: internal same-basename file not used for traversal reference",
+      "result": "PASS"
+    },
+    {
+      "id": "W4",
+      "name": "percent-encoded traversal rejected",
+      "result": "PASS"
+    }
+  ],
+  "regression": [
+    {
+      "name": "tools.tests.test_c2b2a2_task_manager_containment",
+      "result": "PASS",
+      "ran": 7,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ]
+}

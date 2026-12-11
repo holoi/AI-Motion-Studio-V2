@@ -1,0 +1,99 @@
+===== phase_b_results.txt =====
+===== PHASE A3: GIT FORENSIC DETAILS =====
+
+===== CMD: git diff --cached --stat =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+
+===== CMD: git diff --name-status =====
+RETURNCODE: 0
+--- STDOUT ---
+M	characters/v2-records.js
+M	dist/character.iife.js
+M	dist/character.slim.js
+M	docs/M5_CHATGPT_WEB_HANDOFF.md
+M	modules/voice/backend/config.py
+M	modules/voice/backend/main.py
+M	runtime/rig-svg.js
+M	tools/serve.py
+M	v2/scene.html
+M	v2/storage.html
+
+--- STDERR ---
+warning: in the working copy of 'characters/v2-records.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'modules/voice/backend/config.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'modules/voice/backend/main.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/serve.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v2/scene.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v2/storage.html', LF will be replaced by CRLF the next time Git touches it
+
+
+===== CMD: git log --all --oneline -- docs/qa/m5-12/ =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+
+===== CMD: git log --all --oneline -- docs/M5_12_CURRENT_STATE.md docs/M5_12_MOTION_PROBE_VALIDATION.md =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+
+===== CMD: git log --all --oneline -- tools/m512_*.py =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+
+===== CMD: git ls-files -- docs/qa/m5-12/ docs/M5_12_CURRENT_STATE.md docs/M5_12_MOTION_PROBE_VALIDATION.md tools/m512_*.py =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+
+===== phase_b_results2.txt =====
+===== CMD: git ls-files -- docs/qa/m5-13/ docs/M5_13_CURRENT_STATE.md docs/M5_13_CONTACT_SIGNAL_VALIDATION.md tools/m513_*.py =====
+RETURNCODE: 0
+--- STDOUT ---
+--- STDERR ---
+
+
+===== CMD: git ls-files -- docs/qa/m5-14/ docs/M5_14_CURRENT_STATE.md docs/M5_14_CONTACT_SIGNAL_VALIDATION.md tools/m514_*.py =====
+RETURNCODE: 0
+--- STDOUT ---
+--- STDERR ---
+
+
+===== CMD: git ls-files -- docs/qa/action-review-hotfix-01/ docs/PROJECT_STATUS.md docs/qa/m5-14/contact-validator-correction.json tools/m514_validate_contact.py =====
+RETURNCODE: 0
+--- STDOUT ---
+--- STDERR ---
+
+
+===== CMD: git log --oneline -5 =====
+RETURNCODE: 0
+--- STDOUT ---
+a0592ed Maintenance 03: run-owned QA scratch and read-only Storage Manager
+7523271 M5.8.2: hotfix composition/action contracts and render QA dialogue
+ff96495 M5.8.1: stabilize anthropomorphic timing and registration
+8be19c1 M5.8: native anthropomorphic humanoid runtime and QA evidence
+079793d M5.7: extensible voice registry and library foundation
+--- STDERR ---
+
+
+===== CMD: git rev-parse HEAD =====
+RETURNCODE: 0
+--- STDOUT ---
+a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d
+--- STDERR ---
+
+
+

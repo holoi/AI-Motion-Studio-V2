@@ -1,0 +1,67 @@
+{
+  "run": "20261208-033500",
+  "decision": "Case A (existing models read-only) is viable for controlled QA startup candidate, with caveats.",
+  "existing_models": {
+    "piper_model_count": 2,
+    "sample": [
+      "minhquang.onnx",
+      "ngochuyen.onnx"
+    ],
+    "location": "modules/voice/models/piper (shared read-only source)"
+  },
+  "findings": [
+    {
+      "item": "config.get_resource_dir() in QA",
+      "result": "PASS",
+      "detail": "Returns shared project model source read-only; no mkdir in QA; raises if missing."
+    },
+    {
+      "item": "config.get_voices_dir() in QA",
+      "result": "PASS",
+      "detail": "Returns shared voices path; no mkdir in QA."
+    },
+    {
+      "item": "HF cache QA routing",
+      "result": "PASS",
+      "detail": "hf_cache_dir resolves under QA run root; setup_hf_env validates containment and sets HF_HOME/HUGGINGFACE_HUB_CACHE to QA path."
+    },
+    {
+      "item": "Registry QA isolation",
+      "result": "PASS",
+      "detail": "tools/m5_voice_registry.py resolves voice_registry_file to QA run root via PathManager; prod voices.json hash unchanged in prior test."
+    },
+    {
+      "item": "tts_engine model writes",
+      "result": "PASS_STATIC",
+      "detail": "No model dir writes/downloads found. _combined dict is created under CUSTOM_DICT_DIR (QA-routed)."
+    },
+    {
+      "item": "main.py model download",
+      "result": "BLOCKED_IN_QA",
+      "detail": "/tts/start_download returns 403 in QA mode. _RESOURCE_DEFS still contains hardcoded local_dir Path.home()/.cache/huggingface/hub for vieneu entry (dev/default metadata) - not used in QA because download blocked; but confirms download path not fully QA-isolated if ever unblocked."
+    },
+    {
+      "item": "open_folder/open_resource_folder",
+      "result": "PASS_STATIC",
+      "detail": "QA fail-closed, no mkdir, no fallback."
+    },
+    {
+      "item": "production model mutation needed?",
+      "result": "NO (for existing Piper models)",
+      "detail": "Piper models already present; worker can load by reading existing ONNX files."
+    }
+  ],
+  "answers": {
+    "worker_can_load_existing_models_without_prod_write": "YES for existing Piper model files by static/read-path evidence; no runtime TTS load executed.",
+    "registry_qa_read_write_independent": "YES (scoped test PASS, prod hash unchanged).",
+    "hf_cache_routed_to_qa": "YES (config resolves to QA root; setup_hf_env containment check).",
+    "tts_engine_temp_cache_beside_model_source": "NO writes beside model source found; combined dict uses CUSTOM_DICT_DIR (QA).",
+    "any_module_writes_metadata_settings_model_cache_to_source": "Settings writes go to QA SETTINGS_FILE; model download blocked in QA; registry QA-routed. No evidence of source-model-dir writes."
+  },
+  "residual_risks": [
+    "Real TTS engine model load not executed (no model load/inference test).",
+    "vieneu _RESOURCE_DEFS local_dir hardcoded to Path.home() cache (download blocked in QA, but metadata/path not QA-modeled).",
+    "HF cache dir is created in QA by ensure_runtime_paths/setup_hf_env; this is inside QA root (ok) but means disk use in QA root.",
+    "tts_engine.normalize_vietnamese writes _combined CSV under CUSTOM_DICT_DIR (QA-routed) - acceptable mutable QA data."
+  ]
+}

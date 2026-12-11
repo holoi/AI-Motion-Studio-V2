@@ -1,0 +1,4 @@
+CHROME_RUN_FUNCTIONAL_STATUS=PASS
+CHROME_RUN_PROCESS_TERMINATION={"pid": 27708, "owned": true, "terminated": true, "method": "terminate"}
+CHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T135814-b01e3d27 path=
+["{\"tab\":true}", "{\"id\":\"happy\",\"hasTl\":true,\"time\":0.96,\"duration\":1.92,\"paused\":true,\"host_rect\":{\"x\":361,\"y\":549,\"w\":172,\"h\":103.1875},\"svg_rect\":{\"x\":363,\"y\":551,\"w\":168,\"h\":197.390625},\"lower_face_clipped\":true,\"viewBox\":\"92 24 216 216\"}"]

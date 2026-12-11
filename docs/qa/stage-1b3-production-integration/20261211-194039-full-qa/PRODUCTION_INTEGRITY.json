@@ -1,0 +1,739 @@
+{
+  "gate": "production-integrity",
+  "run_id": "20261211-194039-full-qa",
+  "captured_at": "2026-12-11T19:41:26+07:00",
+  "compared_at": "2026-12-11T19:58:50+07:00",
+  "production_root": "D:\\AI-Motion-Studio-V2",
+  "qa_run_root": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa",
+  "roots": {
+    "run": {
+      "unchanged": true,
+      "before_entries": 17,
+      "after_entries": 17,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "v2/data": {
+      "unchanged": true,
+      "before_entries": 219,
+      "after_entries": 219,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "v2/scenes": {
+      "unchanged": true,
+      "before_entries": 1978,
+      "after_entries": 1978,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "v2/render": {
+      "unchanged": true,
+      "before_entries": 569,
+      "after_entries": 569,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "v2/output": {
+      "unchanged": true,
+      "before_entries": 31,
+      "after_entries": 31,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "v2/projects": {
+      "unchanged": true,
+      "before_entries": 773,
+      "after_entries": 773,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "modules/voice/data": {
+      "unchanged": true,
+      "before_entries": 343,
+      "after_entries": 343,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "modules/voice/logs": {
+      "unchanged": true,
+      "before_entries": 1,
+      "after_entries": 1,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "modules/voice/registry": {
+      "unchanged": true,
+      "before_entries": 1,
+      "after_entries": 1,
+      "added": [],
+      "removed": [],
+      "changed": []
+    }
+  },
+  "qa_artifact_count": 161,
+  "qa_artifact_bytes": 32193533,
+  "qa_artifact_manifest": [
+    {
+      "path": "modules/voice/data/audio/948c86b05149/chunk_0.raw.wav",
+      "bytes": 208374
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/chunk_0.wav",
+      "bytes": 185264
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/chunk_1.raw.wav",
+      "bytes": 61316
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/chunk_1.wav",
+      "bytes": 36646
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/chunk_2.raw.wav",
+      "bytes": 163602
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/chunk_2.wav",
+      "bytes": 142486
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/chunk_3.raw.wav",
+      "bytes": 169860
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/chunk_3.wav",
+      "bytes": 143810
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/chunk_4.raw.wav",
+      "bytes": 200580
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/chunk_4.wav",
+      "bytes": 176002
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/chunk_5.raw.wav",
+      "bytes": 186870
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/chunk_5.wav",
+      "bytes": 162332
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/segments.json",
+      "bytes": 1008
+    },
+    {
+      "path": "modules/voice/data/audio/948c86b05149/tts_task_manifest.json",
+      "bytes": 13321
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/chunk_0.raw.wav",
+      "bytes": 205814
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/chunk_0.wav",
+      "bytes": 183500
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/chunk_1.raw.wav",
+      "bytes": 60292
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/chunk_1.wav",
+      "bytes": 34882
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/chunk_2.raw.wav",
+      "bytes": 167698
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/chunk_2.wav",
+      "bytes": 148660
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/chunk_3.raw.wav",
+      "bytes": 166788
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/chunk_3.wav",
+      "bytes": 142928
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/chunk_4.raw.wav",
+      "bytes": 204676
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/chunk_4.wav",
+      "bytes": 178648
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/chunk_5.raw.wav",
+      "bytes": 180726
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/chunk_5.wav",
+      "bytes": 157480
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/final.mp3",
+      "bytes": 893430
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/final.srt",
+      "bytes": 683
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/final.wav",
+      "bytes": 982574
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/segments.json",
+      "bytes": 1010
+    },
+    {
+      "path": "modules/voice/data/audio/d49943a8d71b/tts_task_manifest.json",
+      "bytes": 13746
+    },
+    {
+      "path": "modules/voice/data/custom_dict/_history.json",
+      "bytes": 539
+    },
+    {
+      "path": "run/voice.log",
+      "bytes": 1190
+    },
+    {
+      "path": "v2/data/backgrounds/kitchen.svg",
+      "bytes": 3069
+    },
+    {
+      "path": "v2/data/backgrounds/living-room.svg",
+      "bytes": 2985
+    },
+    {
+      "path": "v2/data/backgrounds/street.svg",
+      "bytes": 2932
+    },
+    {
+      "path": "v2/data/backgrounds/village.svg",
+      "bytes": 2176
+    },
+    {
+      "path": "v2/data/backgrounds/yard-vertical.svg",
+      "bytes": 1961
+    },
+    {
+      "path": "v2/data/backgrounds/yard.svg",
+      "bytes": 2202
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/audio/final.mp3",
+      "bytes": 893430
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/audio/s1b3_landscape_20261211_chunk_0.wav",
+      "bytes": 183500
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/audio/s1b3_landscape_20261211_chunk_1.wav",
+      "bytes": 34882
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/audio/s1b3_landscape_20261211_chunk_2.wav",
+      "bytes": 148660
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/audio/s1b3_landscape_20261211_chunk_3.wav",
+      "bytes": 142928
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/audio/s1b3_landscape_20261211_chunk_4.wav",
+      "bytes": 178648
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/audio/s1b3_landscape_20261211_chunk_5.wav",
+      "bytes": 157480
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/compile.json",
+      "bytes": 19084
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/narration.json",
+      "bytes": 5693
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/plan.json",
+      "bytes": 3233
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/render.json",
+      "bytes": 2652
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/subtitles.srt",
+      "bytes": 660
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/sync.json",
+      "bytes": 3647
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211/validation.json",
+      "bytes": 1226
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_landscape_20261211.json",
+      "bytes": 6043
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/audio/final.mp3",
+      "bytes": 893430
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/audio/s1b3_portrait_20261211_chunk_0.wav",
+      "bytes": 183500
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/audio/s1b3_portrait_20261211_chunk_1.wav",
+      "bytes": 34882
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/audio/s1b3_portrait_20261211_chunk_2.wav",
+      "bytes": 148660
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/audio/s1b3_portrait_20261211_chunk_3.wav",
+      "bytes": 142928
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/audio/s1b3_portrait_20261211_chunk_4.wav",
+      "bytes": 178648
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/audio/s1b3_portrait_20261211_chunk_5.wav",
+      "bytes": 157480
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/compile.json",
+      "bytes": 19051
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/narration.json",
+      "bytes": 5679
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/plan.json",
+      "bytes": 3223
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/render.json",
+      "bytes": 2639
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/subtitles.srt",
+      "bytes": 660
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/sync.json",
+      "bytes": 3647
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211/validation.json",
+      "bytes": 1226
+    },
+    {
+      "path": "v2/data/director/projects/s1b3_portrait_20261211.json",
+      "bytes": 6022
+    },
+    {
+      "path": "v2/output/s1b3_landscape_20261211-director-v2-3a80bd5cf0d0.mp4",
+      "bytes": 1353208
+    },
+    {
+      "path": "v2/output/s1b3_portrait_20261211-director-v2-940261a0348e.mp4",
+      "bytes": 1885123
+    },
+    {
+      "path": "v2/render/director/s1b3_landscape_20261211/3a80bd5cf0d0/concat.txt",
+      "bytes": 298
+    },
+    {
+      "path": "v2/render/director/s1b3_landscape_20261211/3a80bd5cf0d0/joined.mp4",
+      "bytes": 986154
+    },
+    {
+      "path": "v2/render/director/s1b3_landscape_20261211/3a80bd5cf0d0/parts/01_m4_s1b3_landscape_20261211_s1.mp4",
+      "bytes": 450823
+    },
+    {
+      "path": "v2/render/director/s1b3_landscape_20261211/3a80bd5cf0d0/parts/01_m4_s1b3_landscape_20261211_s1_raw.mp4",
+      "bytes": 1290971
+    },
+    {
+      "path": "v2/render/director/s1b3_landscape_20261211/3a80bd5cf0d0/parts/02_m4_s1b3_landscape_20261211_s2.mp4",
+      "bytes": 536058
+    },
+    {
+      "path": "v2/render/director/s1b3_landscape_20261211/3a80bd5cf0d0/parts/02_m4_s1b3_landscape_20261211_s2_raw.mp4",
+      "bytes": 1607627
+    },
+    {
+      "path": "v2/render/director/s1b3_landscape_20261211/3a80bd5cf0d0/render.log",
+      "bytes": 39171
+    },
+    {
+      "path": "v2/render/director/s1b3_portrait_20261211/940261a0348e/concat.txt",
+      "bytes": 294
+    },
+    {
+      "path": "v2/render/director/s1b3_portrait_20261211/940261a0348e/joined.mp4",
+      "bytes": 1518085
+    },
+    {
+      "path": "v2/render/director/s1b3_portrait_20261211/940261a0348e/parts/01_m4_s1b3_portrait_20261211_s1.mp4",
+      "bytes": 676723
+    },
+    {
+      "path": "v2/render/director/s1b3_portrait_20261211/940261a0348e/parts/01_m4_s1b3_portrait_20261211_s1_raw.mp4",
+      "bytes": 1888484
+    },
+    {
+      "path": "v2/render/director/s1b3_portrait_20261211/940261a0348e/parts/02_m4_s1b3_portrait_20261211_s2.mp4",
+      "bytes": 842067
+    },
+    {
+      "path": "v2/render/director/s1b3_portrait_20261211/940261a0348e/parts/02_m4_s1b3_portrait_20261211_s2_raw.mp4",
+      "bytes": 2369853
+    },
+    {
+      "path": "v2/render/director/s1b3_portrait_20261211/940261a0348e/render.log",
+      "bytes": 43198
+    },
+    {
+      "path": "v2/scenes/audio/m4_s1b3_landscape_20261211_seg_0.wav",
+      "bytes": 183500
+    },
+    {
+      "path": "v2/scenes/audio/m4_s1b3_landscape_20261211_seg_1.wav",
+      "bytes": 34882
+    },
+    {
+      "path": "v2/scenes/audio/m4_s1b3_landscape_20261211_seg_2.wav",
+      "bytes": 148660
+    },
+    {
+      "path": "v2/scenes/audio/m4_s1b3_landscape_20261211_seg_3.wav",
+      "bytes": 142928
+    },
+    {
+      "path": "v2/scenes/audio/m4_s1b3_landscape_20261211_seg_4.wav",
+      "bytes": 178648
+    },
+    {
+      "path": "v2/scenes/audio/m4_s1b3_landscape_20261211_seg_5.wav",
+      "bytes": 157480
+    },
+    {
+      "path": "v2/scenes/audio/m4_s1b3_portrait_20261211_seg_0.wav",
+      "bytes": 183500
+    },
+    {
+      "path": "v2/scenes/audio/m4_s1b3_portrait_20261211_seg_1.wav",
+      "bytes": 34882
+    },
+    {
+      "path": "v2/scenes/audio/m4_s1b3_portrait_20261211_seg_2.wav",
+      "bytes": 148660
+    },
+    {
+      "path": "v2/scenes/audio/m4_s1b3_portrait_20261211_seg_3.wav",
+      "bytes": 142928
+    },
+    {
+      "path": "v2/scenes/audio/m4_s1b3_portrait_20261211_seg_4.wav",
+      "bytes": 178648
+    },
+    {
+      "path": "v2/scenes/audio/m4_s1b3_portrait_20261211_seg_5.wav",
+      "bytes": 157480
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/.hyperframes/history-id",
+      "bytes": 37
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/.hyperframes/video-state.json",
+      "bytes": 5498
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/build.json",
+      "bytes": 1940
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/character.slim.js",
+      "bytes": 939863
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/gsap.min.js",
+      "bytes": 73368
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/index.html",
+      "bytes": 7926
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/living-room.svg",
+      "bytes": 2985
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/m4-compile.json",
+      "bytes": 3041
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/m4_s1b3_landscape_20261211_seg_0.cues.js",
+      "bytes": 1376
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/m4_s1b3_landscape_20261211_seg_0.wav",
+      "bytes": 183500
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/m4_s1b3_landscape_20261211_seg_1.cues.js",
+      "bytes": 526
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/m4_s1b3_landscape_20261211_seg_1.wav",
+      "bytes": 34882
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/m4_s1b3_landscape_20261211_seg_2.cues.js",
+      "bytes": 1166
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/m4_s1b3_landscape_20261211_seg_2.wav",
+      "bytes": 148660
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1/timings.json",
+      "bytes": 1134
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s1.json",
+      "bytes": 1346
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/.hyperframes/history-id",
+      "bytes": 37
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/.hyperframes/video-state.json",
+      "bytes": 5494
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/build.json",
+      "bytes": 1945
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/character.slim.js",
+      "bytes": 939863
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/gsap.min.js",
+      "bytes": 73368
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/index.html",
+      "bytes": 8003
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/kitchen.svg",
+      "bytes": 3069
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/m4-compile.json",
+      "bytes": 4164
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/m4_s1b3_landscape_20261211_seg_3.cues.js",
+      "bytes": 1126
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/m4_s1b3_landscape_20261211_seg_3.wav",
+      "bytes": 142928
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/m4_s1b3_landscape_20261211_seg_4.cues.js",
+      "bytes": 1313
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/m4_s1b3_landscape_20261211_seg_4.wav",
+      "bytes": 178648
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/m4_s1b3_landscape_20261211_seg_5.cues.js",
+      "bytes": 1092
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/m4_s1b3_landscape_20261211_seg_5.wav",
+      "bytes": 157480
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2/timings.json",
+      "bytes": 1385
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_landscape_20261211_s2.json",
+      "bytes": 1551
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/.hyperframes/history-id",
+      "bytes": 37
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/.hyperframes/video-state.json",
+      "bytes": 6210
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/build.json",
+      "bytes": 1934
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/character.slim.js",
+      "bytes": 939863
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/gsap.min.js",
+      "bytes": 73368
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/index.html",
+      "bytes": 7915
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/m4-compile.json",
+      "bytes": 3033
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/m4_s1b3_portrait_20261211_seg_0.cues.js",
+      "bytes": 1374
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/m4_s1b3_portrait_20261211_seg_0.wav",
+      "bytes": 183500
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/m4_s1b3_portrait_20261211_seg_1.cues.js",
+      "bytes": 524
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/m4_s1b3_portrait_20261211_seg_1.wav",
+      "bytes": 34882
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/m4_s1b3_portrait_20261211_seg_2.cues.js",
+      "bytes": 1164
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/m4_s1b3_portrait_20261211_seg_2.wav",
+      "bytes": 148660
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/timings.json",
+      "bytes": 1134
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1/yard-vertical.svg",
+      "bytes": 1961
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s1.json",
+      "bytes": 1345
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/.hyperframes/history-id",
+      "bytes": 37
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/.hyperframes/video-state.json",
+      "bytes": 6208
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/build.json",
+      "bytes": 1941
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/character.slim.js",
+      "bytes": 939863
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/gsap.min.js",
+      "bytes": 73368
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/index.html",
+      "bytes": 7994
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/living-room.svg",
+      "bytes": 2985
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/m4-compile.json",
+      "bytes": 4167
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/m4_s1b3_portrait_20261211_seg_3.cues.js",
+      "bytes": 1124
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/m4_s1b3_portrait_20261211_seg_3.wav",
+      "bytes": 142928
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/m4_s1b3_portrait_20261211_seg_4.cues.js",
+      "bytes": 1311
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/m4_s1b3_portrait_20261211_seg_4.wav",
+      "bytes": 178648
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/m4_s1b3_portrait_20261211_seg_5.cues.js",
+      "bytes": 1090
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/m4_s1b3_portrait_20261211_seg_5.wav",
+      "bytes": 157480
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2/timings.json",
+      "bytes": 1385
+    },
+    {
+      "path": "v2/scenes/m4_s1b3_portrait_20261211_s2.json",
+      "bytes": 1552
+    }
+  ],
+  "checks": {
+    "all_production_trees_unchanged": true,
+    "no_production_added_paths": true,
+    "no_production_removed_paths": true,
+    "no_production_modified_paths": true,
+    "qa_run_root_exists": true,
+    "qa_artifacts_inside_run_root": true
+  },
+  "pass": true
+}

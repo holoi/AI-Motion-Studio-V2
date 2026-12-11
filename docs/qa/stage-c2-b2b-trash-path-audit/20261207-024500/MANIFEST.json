@@ -1,0 +1,88 @@
+{
+  "stage": "C2-B2B-TRASH-PATH-AUDIT",
+  "run": "20261207-024500",
+  "evidence_dir": "docs/qa/stage-c2-b2b-trash-path-audit/20261207-024500",
+  "files": [
+    {
+      "file": "GIT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-trash-path-audit/20261207-024500/GIT_BEFORE.txt",
+      "bytes": 36938,
+      "sha256": "6d1f4b942b385ce6b2bd097aa0f0d3b44fb5f8ee4f85e7f31797eaf8ca474c28"
+    },
+    {
+      "file": "QA_PRODUCTION_PATH_LEAKS.json",
+      "relative_path": "docs/qa/stage-c2-b2b-trash-path-audit/20261207-024500/QA_PRODUCTION_PATH_LEAKS.json",
+      "bytes": 2497,
+      "sha256": "b94d9398e78554cdeb3d760a5bdac6d113e192887b16aab95d20e7a20591bab7"
+    },
+    {
+      "file": "RMTREE_CALLSITE_MATRIX.json",
+      "relative_path": "docs/qa/stage-c2-b2b-trash-path-audit/20261207-024500/RMTREE_CALLSITE_MATRIX.json",
+      "bytes": 1606,
+      "sha256": "c57bdc1e255349a080840b29a38167f5a347189e05a8e83f592ff64daebf13e5"
+    },
+    {
+      "file": "SOURCE_EXCERPTS.md",
+      "relative_path": "docs/qa/stage-c2-b2b-trash-path-audit/20261207-024500/SOURCE_EXCERPTS.md",
+      "bytes": 23348,
+      "sha256": "3cc6f3768da37f22b94d67e216fdbf7f3b1281a9742fff4464ab8b818143401a"
+    },
+    {
+      "file": "TRASH_OPERATION_MATRIX.json",
+      "relative_path": "docs/qa/stage-c2-b2b-trash-path-audit/20261207-024500/TRASH_OPERATION_MATRIX.json",
+      "bytes": 14327,
+      "sha256": "054f1d599a31139ae2ab2abca958323628deef5071dbdb0d2b7f32ccc8bdc278"
+    },
+    {
+      "file": "TRASH_PATH_AUDIT_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-b2b-trash-path-audit/20261207-024500/TRASH_PATH_AUDIT_REPORT.md",
+      "bytes": 7780,
+      "sha256": "886550003330ee9a24e6fc2591adaf4af0188c146ceaf5c57737e8636d62707b"
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "relative_path": "modules/voice/backend/main.py",
+      "bytes": 85917,
+      "sha256": "81cff5142fc09fc0a4cf45d47036b45c76dd91d785771c043d35a9bcd67b4d34",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "modules/voice/taogiongdoc/storage.py",
+      "relative_path": "modules/voice/taogiongdoc/storage.py",
+      "bytes": 3578,
+      "sha256": "4d933b1acadd5b8cf3eddaa0a80c9b76de162a1dd955660fe98f890da649f58e",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "tools/m4_storage_lifecycle.py",
+      "relative_path": "tools/m4_storage_lifecycle.py",
+      "bytes": 17922,
+      "sha256": "8be7c6ccfdecb8d21a9853b847981359564cd6ed86c4bad1865b1fadc4508efc",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "modules/voice/backend/config.py",
+      "relative_path": "modules/voice/backend/config.py",
+      "bytes": 12651,
+      "sha256": "0a85d04fecfdaa3513243ea0ae454a4eae6e8ded1c19eb6f121f343fa583b29a",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "modules/voice/backend/backend_paths.py",
+      "relative_path": "modules/voice/backend/backend_paths.py",
+      "bytes": 6846,
+      "sha256": "a83b5a210ba8e3a139462b53f507a0cbf9c01104f5e762dbf015b93495395366",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "tools/tests/test_c2b2a2_trash_validation_order.py",
+      "relative_path": "tools/tests/test_c2b2a2_trash_validation_order.py",
+      "bytes": 5672,
+      "sha256": "39f33ff84b54b75cd944e780a209a3d07d1b4a00855628a117c53a360e178a83",
+      "note": "source/test reference hash"
+    }
+  ],
+  "notes": [
+    "Read-only audit. No delete/move/rmtree/unlink executed. No API calls. No source/test changes."
+  ]
+}

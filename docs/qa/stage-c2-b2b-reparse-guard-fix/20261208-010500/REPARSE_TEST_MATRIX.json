@@ -1,0 +1,40 @@
+{
+  "run": "20261208-010500",
+  "tests": [
+    {
+      "case": "A normal real directory",
+      "result": "PASS",
+      "notes": "safe_task_path accepts; list_tasks shows task; sentinel unchanged."
+    },
+    {
+      "case": "B Windows junction sibling (A->B inside root)",
+      "result": "PASS",
+      "notes": "safe_task_path rejects A; B still accepted; list_tasks excludes A; no rmtree/move called on B; B sentinel intact; destination A not created."
+    },
+    {
+      "case": "C Windows junction outside root",
+      "result": "PASS",
+      "notes": "safe_task_path rejects; external sentinel intact."
+    },
+    {
+      "case": "D directory symlink sibling/outside",
+      "result": "NOT_VERIFIED",
+      "notes": "Skipped: WinError 1314 symlink privilege not held in this environment (no Developer Mode/Admin forced)."
+    },
+    {
+      "case": "E destination nonexistent allowed; existing junction destination rejected",
+      "result": "PASS",
+      "notes": "normal move allowed; junction destination rejected fail-closed; source kept; outside target kept."
+    },
+    {
+      "case": "F cleanup-all with junction sibling present",
+      "result": "PASS",
+      "notes": "A treated invalid/skipped; B selected once only; only B passed to rmtree once; B deleted by intended cleanup-all selection (not by alias A)."
+    },
+    {
+      "case": "G restore/move_task real",
+      "result": "PASS",
+      "notes": "normal move OK; junction sibling source rejected; B sentinel intact at source; no dst/A created."
+    }
+  ]
+}

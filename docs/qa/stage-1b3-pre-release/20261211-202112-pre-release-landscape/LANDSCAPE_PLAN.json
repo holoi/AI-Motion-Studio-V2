@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "m4-director/1",
+  "projectId": "s1b3_pre_release_landscape_20261211",
+  "name": "Pre-release landscape caption check",
+  "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600",
+  "narrationRef": {
+    "audioSha256": "e7392aaae8a6b5d27f939bfb1eae830657ef02c7595634144e42f4c4b18d9213",
+    "duration": 22.279569
+  },
+  "totalDuration": 22.279569,
+  "orientation": "landscape",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "fps": 30,
+  "captions": true,
+  "casting": [
+    {
+      "instance": "an",
+      "characterId": "young_man",
+      "snapshotRef": "live",
+      "characterType": "human",
+      "rigFamily": "humanoid"
+    },
+    {
+      "instance": "binh",
+      "characterId": "young_woman",
+      "snapshotRef": "live",
+      "characterType": "human",
+      "rigFamily": "humanoid"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "end": 9.52,
+      "background": "living-room",
+      "characters": [
+        {
+          "instance": "an",
+          "assetId": "young_man",
+          "snapshotRef": "live",
+          "x": 330,
+          "height": 520,
+          "faces": "binh"
+        },
+        {
+          "instance": "binh",
+          "assetId": "young_woman",
+          "snapshotRef": "live",
+          "x": 950,
+          "height": 520,
+          "faces": "an"
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_0",
+          "character": "binh",
+          "talking": true
+        },
+        {
+          "segmentId": "seg_1",
+          "character": "an",
+          "talking": true
+        },
+        {
+          "segmentId": "seg_2",
+          "character": "binh",
+          "talking": true
+        }
+      ],
+      "actions": [
+        {
+          "id": "s1_wave",
+          "at": 5.85,
+          "character": "an",
+          "action": "wave",
+          "duration": 2.25
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "s2",
+      "start": 9.52,
+      "end": 22.279569,
+      "background": "kitchen",
+      "characters": [
+        {
+          "instance": "an",
+          "assetId": "young_man",
+          "snapshotRef": "live",
+          "x": 330,
+          "height": 520,
+          "faces": "binh"
+        },
+        {
+          "instance": "binh",
+          "assetId": "young_woman",
+          "snapshotRef": "live",
+          "x": 950,
+          "height": 520,
+          "faces": "an"
+        }
+      ],
+      "dialogueSegments": [
+        {
+          "segmentId": "seg_3",
+          "character": "an",
+          "talking": true
+        },
+        {
+          "segmentId": "seg_4",
+          "character": "binh",
+          "talking": true
+        },
+        {
+          "segmentId": "seg_5",
+          "character": "an",
+          "talking": true
+        }
+      ],
+      "actions": [
+        {
+          "id": "s2_nod",
+          "at": 9.72,
+          "character": "binh",
+          "action": "nod",
+          "duration": 1.4
+        },
+        {
+          "id": "s2_point",
+          "at": 13.31,
+          "character": "an",
+          "action": "point",
+          "duration": 2.05
+        }
+      ],
+      "transitions": [
+        {
+          "type": "cut"
+        }
+      ]
+    }
+  ]
+}

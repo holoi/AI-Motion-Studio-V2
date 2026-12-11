@@ -1,0 +1,332 @@
+{
+  "summary": {
+    "total": 30,
+    "absolute_hardcoded_machine_paths_found": 0,
+    "relative_to_project_root_GOC": 24,
+    "relative_to_CWD_dependent": 0,
+    "configurable_via_env_or_arg": 4,
+    "high_or_critical_write_risk": 18,
+    "critical": [
+      "P008",
+      "P011",
+      "P012",
+      "P013",
+      "P014",
+      "P017"
+    ],
+    "high": [
+      "P005",
+      "P006",
+      "P009",
+      "P010",
+      "P015",
+      "P016",
+      "P018",
+      "P021",
+      "P027"
+    ],
+    "notes": "No hardcoded D:\\ absolute runtime data paths found in core serve/director/m5 project path constants; paths are anchored to source file location (GOC). Main risk is fixed production locations (no QA/output root isolation) and startup side effects (makedirs)."
+  },
+  "paths": [
+    {
+      "pathId": "P001",
+      "module": "tools/serve.py",
+      "currentPath": "GOC = dirname(dirname(abspath(__file__)))",
+      "resolutionBase": "source file location (tools/serve.py)",
+      "readWrite": "read (base)",
+      "configurable": "no (implicit)",
+      "risk": "LOW",
+      "notes": "Stable anchor; resolves to repo root regardless of CWD."
+    },
+    {
+      "pathId": "P002",
+      "module": "tools/serve.py",
+      "currentPath": "v2/data/characters (V2_DATA)",
+      "resolutionBase": "GOC (project root)",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "MEDIUM",
+      "notes": "Production character records. Created at startup (makedirs exist_ok). QA would write here if using character APIs."
+    },
+    {
+      "pathId": "P003",
+      "module": "tools/serve.py",
+      "currentPath": "v2/data/characters/trash (V2_TRASH)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "MEDIUM",
+      "notes": "Trash for deleted characters. Created at startup."
+    },
+    {
+      "pathId": "P004",
+      "module": "tools/serve.py",
+      "currentPath": "v2/data/characters/thumbs (V2_THUMBS)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "MEDIUM",
+      "notes": "Thumbnail cache/files. Created at startup."
+    },
+    {
+      "pathId": "P005",
+      "module": "tools/serve.py",
+      "currentPath": "configs/ (CONFIGS)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "HIGH",
+      "notes": "Legacy/studio config JSONs; POST /api/character/config writes here. Production config path."
+    },
+    {
+      "pathId": "P006",
+      "module": "tools/serve.py",
+      "currentPath": "v2/data/scenes (V2_SCENES)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "HIGH",
+      "notes": "Scene/composition JSON storage used by API and director compile target overlaps conceptually; created at startup."
+    },
+    {
+      "pathId": "P007",
+      "module": "tools/serve.py",
+      "currentPath": "v2/assets/backgrounds/uploads (V2_UPLOADS)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "MEDIUM",
+      "notes": "Created at startup (makedirs). Currently NOT FOUND on disk; startup would create it (production write side effect)."
+    },
+    {
+      "pathId": "P008",
+      "module": "tools/serve.py",
+      "currentPath": "v2/output (V2_OUTPUT)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "CRITICAL",
+      "notes": "Scene render output (serve.py render_worker writes <name>.mp4). Fixed production output; no QA isolation."
+    },
+    {
+      "pathId": "P009",
+      "module": "tools/serve.py",
+      "currentPath": "v2/render/jobs (V2_JOBS)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "HIGH",
+      "notes": "Render/compile job JSON+logs. Created at startup; QA runs would leave job files here."
+    },
+    {
+      "pathId": "P010",
+      "module": "tools/v2_director.py",
+      "currentPath": "v2/data/director (DIRECTOR_ROOT)",
+      "resolutionBase": "GOC (project root)",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "HIGH",
+      "notes": "Director root under v2/data; fixed."
+    },
+    {
+      "pathId": "P011",
+      "module": "tools/v2_director.py",
+      "currentPath": "v2/data/director/projects (PROJECTS)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "CRITICAL",
+      "notes": "Director project artifacts: plan.json, validation.json, compile.json, sync.json, render.json, context/instructions, audio. All compile/render flows write here."
+    },
+    {
+      "pathId": "P012",
+      "module": "tools/v2_director.py",
+      "currentPath": "v2/scenes (COMPOSITIONS)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "CRITICAL",
+      "notes": "Compiled scene composition JSONs written by compile_project(); also read by render. Production-fixed."
+    },
+    {
+      "pathId": "P013",
+      "module": "tools/v2_director.py",
+      "currentPath": "v2/scenes/audio (SCENE_AUDIO)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "CRITICAL",
+      "notes": "TTS/dialogue audio copied/written for scenes. Fixed production path."
+    },
+    {
+      "pathId": "P014",
+      "module": "tools/v2_director.py",
+      "currentPath": "v2/render/director (RENDER_DIR)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "CRITICAL",
+      "notes": "Director MP4 render outputs/parts/logs. Fixed; no isolation/override."
+    },
+    {
+      "pathId": "P015",
+      "module": "tools/v2_director.py",
+      "currentPath": "v2/render/director/jobs (DIRECTOR_JOBS)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "HIGH",
+      "notes": "Director compile/render job records/logs."
+    },
+    {
+      "pathId": "P016",
+      "module": "tools/v2_director.py",
+      "currentPath": "modules/voice (VOICE_ROOT) / modules/voice/data/audio",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write (audio data)",
+      "configurable": "partial (voice service owns internals)",
+      "risk": "HIGH",
+      "notes": "Voice worker audio/data under module; dialogue/TTS flows reference this area."
+    },
+    {
+      "pathId": "P017",
+      "module": "tools/m5_projects.py",
+      "currentPath": "v2/projects (PROJECTS)",
+      "resolutionBase": "GOC (source-file-derived)",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "CRITICAL",
+      "notes": "M5 unified project data layer root (scripts/narration/handoff/packages/trash). Fixed production path."
+    },
+    {
+      "pathId": "P018",
+      "module": "tools/m5_projects.py",
+      "currentPath": "v2/projects/.trash (TRASH)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "HIGH",
+      "notes": "Project trash."
+    },
+    {
+      "pathId": "P019",
+      "module": "tools/m5_projects.py",
+      "currentPath": "v2/data/director/projects (DIRECTOR_PROJECTS)",
+      "resolutionBase": "GOC",
+      "readWrite": "read (cross-ref)",
+      "configurable": "no",
+      "risk": "MEDIUM",
+      "notes": "Cross-reference to director projects; coupling between stores."
+    },
+    {
+      "pathId": "P020",
+      "module": "tools/m5_projects.py",
+      "currentPath": "v2/projects/.m5-projects.lock (LOCK_FILE)",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "MEDIUM",
+      "notes": "Lock file in production data tree."
+    },
+    {
+      "pathId": "P021",
+      "module": "tools/m5_dialogue.py",
+      "currentPath": "modules/voice/data/audio (AUDIO_ROOT)",
+      "resolutionBase": "GOC/m5_projects.ROOT",
+      "readWrite": "read/write",
+      "configurable": "no",
+      "risk": "HIGH",
+      "notes": "Dialogue synthesis reads/writes worker audio artifacts; can create/copy task dirs."
+    },
+    {
+      "pathId": "P022",
+      "module": "tools/m5_dialogue.py",
+      "currentPath": "v2/data/catalog.json (CATALOG)",
+      "resolutionBase": "GOC",
+      "readWrite": "read",
+      "configurable": "no",
+      "risk": "LOW",
+      "notes": "Catalog read for dialogue/voice mapping."
+    },
+    {
+      "pathId": "P023",
+      "module": "tools/m5_voice_registry.py",
+      "currentPath": "modules/voice/models/piper, modules/voice/registry/voices.json",
+      "resolutionBase": "GOC",
+      "readWrite": "read/write (registry)",
+      "configurable": "no",
+      "risk": "MEDIUM",
+      "notes": "Voice model/registry paths fixed to repo."
+    },
+    {
+      "pathId": "P024",
+      "module": "tools/m5_voice_proxy.py",
+      "currentPath": "run/voice-service.json (STATE), http://127.0.0.1:<port>",
+      "resolutionBase": "GOC + env V2_VOICE_PORT default 8130",
+      "readWrite": "read state / network proxy",
+      "configurable": "partial (V2_VOICE_PORT env)",
+      "risk": "MEDIUM",
+      "notes": "Depends on local voice worker state/port; not a file-output path but runtime dependency."
+    },
+    {
+      "pathId": "P025",
+      "module": "tools/serve.py",
+      "currentPath": "--mount=... -> /__project/ (MOUNT)",
+      "resolutionBase": "os.path.abspath(arg) at startup",
+      "readWrite": "read (serve mounted dir)",
+      "configurable": "yes (CLI arg)",
+      "risk": "LOW",
+      "notes": "Explicit mount; read-only serving intent but exposes arbitrary local dir."
+    },
+    {
+      "pathId": "P026",
+      "module": "tools/serve.py",
+      "currentPath": "tools hyperframes subprocess cwd=GOC, env from os.environ",
+      "resolutionBase": "GOC + process env",
+      "readWrite": "read/exec; output path passed as arg",
+      "configurable": "output arg only",
+      "risk": "MEDIUM",
+      "notes": "Renderer invoked with cwd=GOC; inherits env; output path validation constrains to V2_OUTPUT."
+    },
+    {
+      "pathId": "P027",
+      "module": "tools/m4_storage_lifecycle.py",
+      "currentPath": "v2/render (and job roots passed in)",
+      "resolutionBase": "GOC / passed roots canonicalized",
+      "readWrite": "read/write/delete (guarded cleanup)",
+      "configurable": "function args",
+      "risk": "HIGH",
+      "notes": "Has canonicalization/ownership guards but operates on production render dirs; destructive when not dry-run."
+    },
+    {
+      "pathId": "P028",
+      "module": "tools/m5_storage_manager.py (imported)",
+      "currentPath": "workspace/storage related (not fully audited line-by-line)",
+      "resolutionBase": "likely GOC",
+      "readWrite": "read/write (storage mgmt)",
+      "configurable": "unknown",
+      "risk": "MEDIUM",
+      "notes": "Referenced by serve.py /v2/api/storage/*; not fully traced in this audit (NOT_VERIFIED deep)."
+    },
+    {
+      "pathId": "P029",
+      "module": "tools/qa scripts (m59/m510/m512/m513 etc.)",
+      "currentPath": "docs/qa/... evidence outputs; some use qa_scratch outside workspace",
+      "resolutionBase": "mixed (GOC + temp/scratch)",
+      "readWrite": "write evidence",
+      "configurable": "some args",
+      "risk": "MEDIUM",
+      "notes": "QA scripts mostly write under docs/qa (tracked area risk if misused) but probes use qa_scratch outside workspace; not unified QA_ROOT."
+    },
+    {
+      "pathId": "P030",
+      "module": "tools/chrome_run.py",
+      "currentPath": "qa_scratch temp profile outside workspace; output files as args",
+      "resolutionBase": "qa_scratch + user-supplied output paths",
+      "readWrite": "write temp + requested outputs",
+      "configurable": "yes (args)",
+      "risk": "LOW",
+      "notes": "Good pattern (run-owned scratch outside workspace). But callers choose output paths."
+    }
+  ]
+}

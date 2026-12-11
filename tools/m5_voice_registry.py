@@ -9,8 +9,49 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE_ROOT = os.path.join(ROOT, 'modules', 'voice')
+
+def _resolve_paths():
+    # Dev default: preserve existing project-relative paths.
+    piper_dir = os.path.join(VOICE_ROOT, 'models', 'piper')
+    registry_file = os.path.join(VOICE_ROOT, 'registry', 'voices.json')
+    mode = (os.environ.get('AMS_PATH_MODE') or '').strip().lower()
+    qa_root = (os.environ.get('AMS_QA_ROOT') or '').strip()
+    run_id = (os.environ.get('AMS_QA_RUN_ID') or '').strip()
+    if mode == 'qa':
+        if not qa_root or not run_id or not os.path.isdir(qa_root):
+            raise ValueError('Invalid QA voice registry path config')
+        try:
+            from path_manager import PathManager
+        except Exception:
+            import sys
+            tools_dir = os.path.join(ROOT, 'tools')
+            if tools_dir not in sys.path:
+                sys.path.insert(0, tools_dir)
+            from path_manager import PathManager
+        pm = PathManager.for_qa(ROOT, qa_root, run_id)
+        # Registry is mutable in QA -> QA run root. Piper models are read-only shared source.
+        registry_file = pm.get('voice_registry_file')
+        piper_dir = str(os.path.join(pm.get('source_voice_models_dir'), 'piper'))
+        # Fail closed if resolved registry escapes QA run root.
+        qa_run = os.path.realpath(str(os.path.join(qa_root, run_id)))
+        rr = os.path.realpath(registry_file)
+        if os.path.commonpath([rr, qa_run]) != qa_run:
+            raise ValueError('QA registry path escapes QA run root')
+    elif mode and mode not in ('development', 'dev'):
+        raise ValueError('Invalid AMS_PATH_MODE for voice registry')
+    return piper_dir, registry_file
+
 PIPER_DIR = os.path.join(VOICE_ROOT, 'models', 'piper')
 REGISTRY_FILE = os.path.join(VOICE_ROOT, 'registry', 'voices.json')
+try:
+    PIPER_DIR, REGISTRY_FILE = _resolve_paths()
+except Exception:
+    # Keep import-safe for legacy dev callers; runtime operations will still fail when used with bad QA config.
+    if (os.environ.get('AMS_PATH_MODE') or '').strip().lower() == 'qa':
+        # fail closed in QA
+        raise
+    PIPER_DIR = os.path.join(VOICE_ROOT, 'models', 'piper')
+    REGISTRY_FILE = os.path.join(VOICE_ROOT, 'registry', 'voices.json')
 SCHEMA = 'm5-voice-registry/1'
 VOICE_ID_RE = re.compile(r'^[A-Za-z][A-Za-z0-9_-]{0,47}$')
 
@@ -24,6 +65,7 @@ def _read(path, default=None):
 
 
 def _atomic(path, value):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     temp = path + '.tmp'
     with open(temp, 'w', encoding='utf-8', newline='\n') as handle:
         json.dump(value, handle, ensure_ascii=False, indent=2)

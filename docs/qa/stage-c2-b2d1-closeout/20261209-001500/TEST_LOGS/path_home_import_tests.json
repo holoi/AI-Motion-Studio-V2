@@ -1,0 +1,14 @@
+[
+  {
+    "name": "qa_import_no_path_home",
+    "rc": 0,
+    "stdout": "RESULT={\"home_calls\": 0, \"sizes_calls\": 0, \"mode\": \"qa\", \"vieneu_local_dir\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\huggingface\\\\hub\", \"vieneu_uses_user_home\": false, \"catalog_count\": 3, \"ok\": true}\n",
+    "stderr": ""
+  },
+  {
+    "name": "dev_resource_defs_resolve",
+    "rc": 0,
+    "stdout": "RESULT={\"ok\": true, \"n_defs\": 3, \"vieneu_local_dir\": \"C:\\\\Users\\\\hophu\\\\.cache\\\\huggingface\\\\hub\", \"vieneu_has_dot_cache\": true, \"labels\": [\"VieNeu-TTS Model (Medium-Low \\u00b7 48kHz ONNX)\", \"Piper Voices (Low \\u00b7 CPU)\", \"Voice References\"], \"vieneu_rdef_local\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\huggingface\\\\hub\", \"piper_rdef_local\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\", \"f5_rdef_local\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\f5\\\\f5_voice\"}\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,264 @@
+{
+  "status": "PASS",
+  "qaRootExample": "<temp>/qa-root",
+  "runId": "run_20261206_100000",
+  "containment": [
+    {
+      "key": "projects_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\projects",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "projects_trash_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\projects\\.trash",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "director_projects_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\data\\director\\projects",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "scene_compositions_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\scenes",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "scene_audio_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\scenes\\audio",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "render_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\render",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "render_director_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\render\\director",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "render_jobs_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\render\\jobs",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "output_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\output",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "voice_data_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "voice_audio_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\audio",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "voice_trash_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\trash",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "voice_preview_cache_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\audio\\_preview",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "voice_cache_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\cache",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "voice_hf_cache_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\huggingface",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "voice_custom_dict_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\custom_dict",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "voice_settings_file",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\settings.json",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "voice_registry_file",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\registry\\voices.json",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "voice_logs_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\logs",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "run_root",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\run",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "voice_worker_state_file",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\run\\voice-service.json",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "voice_worker_log_file",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\run\\voice.log",
+      "withinQaRunRoot": true
+    },
+    {
+      "key": "projects_lock_file",
+      "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\projects\\.m5-projects.lock",
+      "withinQaRunRoot": true
+    }
+  ],
+  "productionSeparation": [
+    {
+      "key": "projects_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\projects",
+      "production": "D:\\AI-Motion-Studio-V2\\v2\\projects",
+      "isolated": true
+    },
+    {
+      "key": "projects_trash_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\projects\\.trash",
+      "production": "D:\\AI-Motion-Studio-V2\\v2\\projects\\.trash",
+      "isolated": true
+    },
+    {
+      "key": "director_projects_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\data\\director\\projects",
+      "production": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects",
+      "isolated": true
+    },
+    {
+      "key": "scene_compositions_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\scenes",
+      "production": "D:\\AI-Motion-Studio-V2\\v2\\scenes",
+      "isolated": true
+    },
+    {
+      "key": "scene_audio_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\scenes\\audio",
+      "production": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\audio",
+      "isolated": true
+    },
+    {
+      "key": "render_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\render",
+      "production": "D:\\AI-Motion-Studio-V2\\v2\\render",
+      "isolated": true
+    },
+    {
+      "key": "render_director_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\render\\director",
+      "production": "D:\\AI-Motion-Studio-V2\\v2\\render\\director",
+      "isolated": true
+    },
+    {
+      "key": "render_jobs_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\render\\jobs",
+      "production": "D:\\AI-Motion-Studio-V2\\v2\\render\\jobs",
+      "isolated": true
+    },
+    {
+      "key": "output_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\output",
+      "production": "D:\\AI-Motion-Studio-V2\\v2\\output",
+      "isolated": true
+    },
+    {
+      "key": "voice_data_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data",
+      "production": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data",
+      "isolated": true
+    },
+    {
+      "key": "voice_audio_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\audio",
+      "production": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\audio",
+      "isolated": true
+    },
+    {
+      "key": "voice_trash_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\trash",
+      "production": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\trash",
+      "isolated": true
+    },
+    {
+      "key": "voice_preview_cache_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\audio\\_preview",
+      "production": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\audio\\_preview",
+      "isolated": true
+    },
+    {
+      "key": "voice_cache_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\cache",
+      "production": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\cache",
+      "isolated": true
+    },
+    {
+      "key": "voice_hf_cache_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\huggingface",
+      "production": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\huggingface",
+      "isolated": true
+    },
+    {
+      "key": "voice_custom_dict_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\custom_dict",
+      "production": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\custom_dict",
+      "isolated": true
+    },
+    {
+      "key": "voice_settings_file",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\data\\settings.json",
+      "production": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\settings.json",
+      "isolated": true
+    },
+    {
+      "key": "voice_registry_file",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\registry\\voices.json",
+      "production": "D:\\AI-Motion-Studio-V2\\modules\\voice\\registry\\voices.json",
+      "isolated": true
+    },
+    {
+      "key": "voice_logs_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\modules\\voice\\logs",
+      "production": "D:\\AI-Motion-Studio-V2\\modules\\voice\\logs",
+      "isolated": true
+    },
+    {
+      "key": "run_root",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\run",
+      "production": "D:\\AI-Motion-Studio-V2\\run",
+      "isolated": true
+    },
+    {
+      "key": "voice_worker_state_file",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\run\\voice-service.json",
+      "production": "D:\\AI-Motion-Studio-V2\\run\\voice-service.json",
+      "isolated": true
+    },
+    {
+      "key": "voice_worker_log_file",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\run\\voice.log",
+      "production": "D:\\AI-Motion-Studio-V2\\run\\voice.log",
+      "isolated": true
+    },
+    {
+      "key": "projects_lock_file",
+      "qa": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpm3733oag\\qa-root\\run_20261206_100000\\v2\\projects\\.m5-projects.lock",
+      "production": "D:\\AI-Motion-Studio-V2\\v2\\projects\\.m5-projects.lock",
+      "isolated": true
+    }
+  ],
+  "qaRootCreatedDuringResolution": false,
+  "notes": "QA mutable roots resolve under <QA_ROOT>/<run_id>. Immutable roots remain in project root. No directories created during resolution/validation."
+}

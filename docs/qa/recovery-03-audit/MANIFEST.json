@@ -1,0 +1,388 @@
+{
+  "generated_at": "2026-12-04",
+  "workspace": "D:\\AI-Motion-Studio-V2",
+  "branch": "master",
+  "head": "a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d",
+  "zip": "D:\\AI-Motion-Studio-V2\\docs\\qa\\recovery-03-audit\\CHATGPT_HANDOFF_EVIDENCE.zip",
+  "files": [
+    {
+      "path": "docs/qa/recovery-03-audit/CHATGPT_HANDOFF.md",
+      "purpose": "Main handoff report",
+      "included_in_zip": true,
+      "size_bytes": 10978,
+      "sha256": "26824bd1b17d425ca2c9ad1944e760f047046ea8b811718697bb71d78469ca17"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/AUDIT_M5_12_14_HOTFIX_ACTION_REVIEW.md",
+      "purpose": "Detailed audit report",
+      "included_in_zip": true,
+      "size_bytes": 10508,
+      "sha256": "c3103dd4e8c0b268e0baa1dd4bdfc3b5c05bffbd76e35e1db259643383ede001"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/hotfix-recovery-source.patch",
+      "purpose": "Git diff patch for v2/scene.html and v2/shared.js",
+      "included_in_zip": true,
+      "size_bytes": 19960,
+      "sha256": "6052d49472d45f1e8dcf17d0e3096db124681e8db41bdd9b8653243c439b28b1"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/recovery-02-source-diff.patch",
+      "purpose": "RECOVERY-02 shared.play patch",
+      "included_in_zip": true,
+      "size_bytes": 1466,
+      "sha256": "96b164a82da208b936596a139bd0bd1807793431c041c1f45278070b89fa9c0e"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "purpose": "Single source of truth status",
+      "included_in_zip": true,
+      "size_bytes": 6996,
+      "sha256": "c6cec2b0549cb5fed54d54b8601986d50ee3130ff1420bbf4129d10699ed190e"
+    },
+    {
+      "path": "docs/qa/recovery-01/RECOVERY_01_REPORT.md",
+      "purpose": "RECOVERY-01 report",
+      "included_in_zip": true,
+      "size_bytes": 9149,
+      "sha256": "19ab45c5c57f7260f7d11cf2944fd0bb8dbb372695baf82b2589cb6fada65c0d"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/RECOVERY_02_REPORT.md",
+      "purpose": "RECOVERY-02 report",
+      "included_in_zip": true,
+      "size_bytes": 7633,
+      "sha256": "10c45b967dd065a877bf16a05bb6de2a2dc3fa1a83e2adde543c8030d3ed697e"
+    },
+    {
+      "path": "docs/M5_12_CURRENT_STATE.md",
+      "purpose": "M5.12 current state",
+      "included_in_zip": true,
+      "size_bytes": 11229,
+      "sha256": "11f4e77a232be7cd3ea677b11c482766add4d31e5b20538fd6c0e9a2e5e0739e"
+    },
+    {
+      "path": "docs/M5_12_MOTION_PROBE_VALIDATION.md",
+      "purpose": "M5.12 validation report",
+      "included_in_zip": true,
+      "size_bytes": 15285,
+      "sha256": "193008fc7f69be6d456ff16067f03455e30e1ab88a6e87bfd92f2fc6e759b0f5"
+    },
+    {
+      "path": "docs/M5_13_CURRENT_STATE.md",
+      "purpose": "M5.13 current state",
+      "included_in_zip": true,
+      "size_bytes": 8527,
+      "sha256": "dc6a3d86c271ef04fb5a527b0a7254dbce0c005db5d7390172566603097ecf01"
+    },
+    {
+      "path": "docs/M5_13_CONTACT_SIGNAL_VALIDATION.md",
+      "purpose": "M5.13 validation report",
+      "included_in_zip": true,
+      "size_bytes": 5960,
+      "sha256": "6242f8dc254fb00b0bd79afcf51b92fafca9ea973c1a903a9ea1407577cba6a7"
+    },
+    {
+      "path": "docs/M5_14_CURRENT_STATE.md",
+      "purpose": "M5.14 current state",
+      "included_in_zip": true,
+      "size_bytes": 6161,
+      "sha256": "3c2d1c6ff803da07b546da6971b2fa684dc8b77281195f321f3ea50e7480fbe1"
+    },
+    {
+      "path": "docs/M5_14_CONTACT_SIGNAL_VALIDATION.md",
+      "purpose": "M5.14 validation report",
+      "included_in_zip": true,
+      "size_bytes": 5334,
+      "sha256": "a1587e425c88406fbf2b8328b69b5ef794abdbfaccda6476f1113c7534a7d7ce"
+    },
+    {
+      "path": "docs/qa/m5-12/runtime-motion-probe.json",
+      "purpose": "M5.12 raw probe data (large)",
+      "included_in_zip": true,
+      "size_bytes": 1342187,
+      "sha256": "1523cc84420b2e346fe1bed14fe55aad7f1e1e9cd4a7aeedd3896e559ffc3e20"
+    },
+    {
+      "path": "docs/qa/m5-12/runtime-motion-metrics.json",
+      "purpose": "M5.12 motion metrics",
+      "included_in_zip": true,
+      "size_bytes": 330590,
+      "sha256": "54b3f2c6687fc2cbb9e1d6615d93c440fe63d71473d64115328b3a1ea22a6e70"
+    },
+    {
+      "path": "docs/qa/m5-12/contact-metrics.json",
+      "purpose": "M5.12 contact metrics",
+      "included_in_zip": true,
+      "size_bytes": 193902,
+      "sha256": "fe56f65e7b822111fd52fc0b7554d238fbf8455c83382672d68e78090e6d22ab"
+    },
+    {
+      "path": "docs/qa/m5-12/sampling-validation.json",
+      "purpose": "M5.12 sampling validation",
+      "included_in_zip": true,
+      "size_bytes": 3670,
+      "sha256": "45c1d77bd9941cf230d1537dc4958e4821b8906d34649a4ec23462c6ba179b69"
+    },
+    {
+      "path": "docs/qa/m5-13/contact-signal-validation.json",
+      "purpose": "M5.13 contact signal validation",
+      "included_in_zip": true,
+      "size_bytes": 14806,
+      "sha256": "2cef3d9117aea9e6ebd22d1a358694f6825f9274e86ca42172e2d7f6a626e679"
+    },
+    {
+      "path": "docs/qa/m5-14/contact-validator-correction.json",
+      "purpose": "M5.14 validator correction output",
+      "included_in_zip": true,
+      "size_bytes": 309524,
+      "sha256": "9ae0ebd7a043592a668a33aede131e99ea3b0424ea26c51f9d9cdddfaf0df7cd"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/audit-7.steps.json",
+      "purpose": "7-item browser audit steps",
+      "included_in_zip": true,
+      "size_bytes": 5797,
+      "sha256": "c297cb274c20ab722d89a868bd39250d97c723d72f354c4e1dd381fdebee431a"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/audit-7.errors.txt",
+      "purpose": "7-item browser audit console/errors",
+      "included_in_zip": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/expr-fix.steps.json",
+      "purpose": "Expression preview fix verification steps",
+      "included_in_zip": true,
+      "size_bytes": 4107,
+      "sha256": "23bafc9efbaa5e58239d9304984389a8bd1f66036c28348f203e7e3afa77090f"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/expr-fix.errors.txt",
+      "purpose": "Expression fix verification console/errors",
+      "included_in_zip": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/preview-status.json",
+      "purpose": "RECOVERY-02 preview status",
+      "included_in_zip": true,
+      "size_bytes": 2418,
+      "sha256": "5994fed2d8d06a2034e3aef052b1fc5dae6b1158cf9629bb22c21c6a616509e6"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/browser-console.errors.txt",
+      "purpose": "RECOVERY-02 browser console",
+      "included_in_zip": true,
+      "size_bytes": 57,
+      "sha256": "1a0a6d542da138bfdd31d117fd4d9b8fcff827b5be019dfc087cf9ab73d37d34"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/browser-network.json",
+      "purpose": "RECOVERY-02 browser network",
+      "included_in_zip": true,
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/character-library.steps.json",
+      "purpose": "Library switch steps",
+      "included_in_zip": true,
+      "size_bytes": 1930,
+      "sha256": "fd6793a2aaf914d98f7266108d57ea9bf65407d46dddb4fa2c41a7e3fd4fa3d4"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/character-builder.steps.json",
+      "purpose": "Builder switch steps",
+      "included_in_zip": true,
+      "size_bytes": 2044,
+      "sha256": "98200eda9457a95ecea0d86a354103fdf1514a742691f57e5adffa0f710b12e3"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/scene-studio-regression.steps.json",
+      "purpose": "Scene regression steps",
+      "included_in_zip": true,
+      "size_bytes": 2388,
+      "sha256": "167739b4abf6180cde5c83fcc9deb3d59d6c6c979cc76aded8bc94b4c44352d6"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/expr-neutral-afterfix-400.png",
+      "purpose": "Neutral: not found in UI (screenshot)",
+      "included_in_zip": true,
+      "size_bytes": 119860,
+      "sha256": "08546049eb3234b5738bd65ebb9a5f838f34979ac9d601d6f22d4d25332fb67a"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/expr-neutral-afterfix-1200.png",
+      "purpose": "Neutral: not found in UI (screenshot)",
+      "included_in_zip": true,
+      "size_bytes": 118743,
+      "sha256": "f364a69c58b559e1521184e28168f67e18630718bf8e9cf5c3b9ae8b7f0e55b0"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/expr-happy-afterfix-400.png",
+      "purpose": "Happy expression preview after fix (400ms)",
+      "included_in_zip": true,
+      "size_bytes": 118846,
+      "sha256": "c94ee9a0b764fb7684f3471fbb6ecb5c420f66cfb904fd565852688c9504e578"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/expr-happy-afterfix-1200.png",
+      "purpose": "Happy expression preview after fix (1200ms)",
+      "included_in_zip": true,
+      "size_bytes": 118918,
+      "sha256": "b29422ff28870a7f6703ff4dd4f8ea27315fcffbf96d03a0d169f05cf6cae7d9"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/expr-sad-afterfix-400.png",
+      "purpose": "Sad expression preview after fix (400ms)",
+      "included_in_zip": true,
+      "size_bytes": 118568,
+      "sha256": "16ba71f2948f2930033f08e086a7a38e925f0f57acb88f6357999cfd87d7b56e"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/expr-sad-afterfix-1200.png",
+      "purpose": "Sad expression preview after fix (1200ms)",
+      "included_in_zip": true,
+      "size_bytes": 118598,
+      "sha256": "83828193eefc396c62e823ad3c26a4756203e0b617409e0bae326015185575ae"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/expr-angry-afterfix-400.png",
+      "purpose": "Angry expression preview after fix (400ms)",
+      "included_in_zip": true,
+      "size_bytes": 118829,
+      "sha256": "b963c2848388b9d9350f305490525295e72470dbd8d50296d93f7a4136e9e8d4"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/expr-angry-afterfix-1200.png",
+      "purpose": "Angry expression preview after fix (1200ms)",
+      "included_in_zip": true,
+      "size_bytes": 118866,
+      "sha256": "bcf6459e943e31ddaa47e326abfceebd2f44c4ea1aeb78d20e047027a3e0088d"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/expr-surprised-afterfix-400.png",
+      "purpose": "Surprised expression preview after fix (400ms)",
+      "included_in_zip": true,
+      "size_bytes": 119017,
+      "sha256": "c9c72008e25998e7c7b40a0c315480af76e1a7b69aecc0e84d1756bfea4702b0"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/expr-surprised-afterfix-1200.png",
+      "purpose": "Surprised expression preview after fix (1200ms)",
+      "included_in_zip": true,
+      "size_bytes": 118959,
+      "sha256": "0521a4e6130e6d7b2dbaf7ec5b1417de2f2d91271fe2d8939fee803c5c23ef8f"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/action-speak-400.png",
+      "purpose": "Speak action preview (400ms)",
+      "included_in_zip": true,
+      "size_bytes": 110296,
+      "sha256": "2087a531938f0e1062daf0d39a9d5b9ff535f56e61439450bb3905304682a82a"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/action-speak-1200.png",
+      "purpose": "Speak action preview (1200ms)",
+      "included_in_zip": true,
+      "size_bytes": 110296,
+      "sha256": "2087a531938f0e1062daf0d39a9d5b9ff535f56e61439450bb3905304682a82a"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/action-point-400.png",
+      "purpose": "Point action preview (400ms)",
+      "included_in_zip": true,
+      "size_bytes": 110173,
+      "sha256": "66a63385dac974ed90b238f58302d02e5dc37d8e3f1f590fee1e66353db72918"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/action-point-1200.png",
+      "purpose": "Point action preview (1200ms)",
+      "included_in_zip": true,
+      "size_bytes": 110173,
+      "sha256": "66a63385dac974ed90b238f58302d02e5dc37d8e3f1f590fee1e66353db72918"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/screenshots/library-wave-0.png",
+      "purpose": "Library wave 0%",
+      "included_in_zip": true,
+      "size_bytes": 158170,
+      "sha256": "6fcd6e0a476c9193ffe204c20f8e963f48ce55e8a85ff217d03f92b99c47fd3c"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/screenshots/library-wave-100.png",
+      "purpose": "Library wave 100%",
+      "included_in_zip": true,
+      "size_bytes": 159920,
+      "sha256": "ea04f61216206f91f75fc4536ef08a8a24d71757992225472845622df889227a"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/screenshots/library-nod-0.png",
+      "purpose": "Library nod 0%",
+      "included_in_zip": true,
+      "size_bytes": 158170,
+      "sha256": "6fcd6e0a476c9193ffe204c20f8e963f48ce55e8a85ff217d03f92b99c47fd3c"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/screenshots/library-nod-100.png",
+      "purpose": "Library nod 100%",
+      "included_in_zip": true,
+      "size_bytes": 157675,
+      "sha256": "efb4de2f5b19e6f63b928893e1fce0b25d09e12e716e337b5a5870ceee5aa4a9"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/screenshots/builder-wave-0.png",
+      "purpose": "Builder wave 0%",
+      "included_in_zip": true,
+      "size_bytes": 82542,
+      "sha256": "4a46a2b9de52d59c2146712dc8ca1673060a9681ae7620e43043a32d3b099bf2"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/screenshots/builder-wave-100.png",
+      "purpose": "Builder wave 100%",
+      "included_in_zip": true,
+      "size_bytes": 86523,
+      "sha256": "49824c9b85a9f50507ae7fbb2afd494bcefacdaddda3671023242ffbf29c3fe9"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/screenshots/builder-nod-0.png",
+      "purpose": "Builder nod 0%",
+      "included_in_zip": true,
+      "size_bytes": 82542,
+      "sha256": "4a46a2b9de52d59c2146712dc8ca1673060a9681ae7620e43043a32d3b099bf2"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/screenshots/builder-nod-100.png",
+      "purpose": "Builder nod 100%",
+      "included_in_zip": true,
+      "size_bytes": 81025,
+      "sha256": "5d146be040f0b25028c7df4449387dd395fdd63392027e8e1f8a01b890ef35a2"
+    }
+  ],
+  "excluded_notes": [
+    {
+      "path": "docs/qa/m5-12/runtime-motion-probe.html",
+      "reason": "Large/secondary; probe json included"
+    },
+    {
+      "path": "docs/qa/m5-12/preview*.png",
+      "reason": "M5.12 visual assets large; available in workspace"
+    },
+    {
+      "path": "docs/qa/recovery-02-character-preview/screenshots/*-25/50/75.png",
+      "reason": "Representative 0/100 included; rest in workspace"
+    },
+    {
+      "path": "docs/qa/recovery-03-audit/screenshots/*-beforefix* and non-afterfix duplicates",
+      "reason": "Afterfix representative screenshots included"
+    },
+    {
+      "path": "models/, voice models, audio/video, cache, .venv, node_modules",
+      "reason": "Excluded by policy/size"
+    }
+  ]
+}

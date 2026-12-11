@@ -1,0 +1,257 @@
+{
+  "generated_at": "2026-12-04",
+  "branch": "master",
+  "head": "a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d",
+  "files": [
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/action-browser-console.json",
+      "purpose": "Consolidated browser console capture",
+      "size_bytes": 409,
+      "sha256": "d9af6cb17564f98889a60a3989784919fdbd766850456eea17c102d4801a810e",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/action-network-errors.json",
+      "purpose": "Consolidated network capture",
+      "size_bytes": 469,
+      "sha256": "3caef6517964fe89c335bcec7a99aaf30700f9926cf1044c16456b58a6158f4d",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/action-point-analysis.json",
+      "purpose": "Point changed-element analysis",
+      "size_bytes": 33157,
+      "sha256": "f8087a7a6059432d277ef7d3313ca50edd1f247fef835c8ca4389aabde05e936",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/action-point-samples.json",
+      "purpose": "Point seek+playback sample data",
+      "size_bytes": 247117,
+      "sha256": "592f016587c4e39ee88c01d53afee29a2e809d45b075ce00e11fac37a7d1827c",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/action-speak-analysis.json",
+      "purpose": "Speak changed-element analysis",
+      "size_bytes": 34732,
+      "sha256": "5ad8f83d134a80341e123acd3678fec409fbba5cd74d77f0db034e3622103875",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/action-speak-samples.json",
+      "purpose": "Speak seek+playback sample data",
+      "size_bytes": 250088,
+      "sha256": "ce9dda82bac6e14ebda465374085b5ec0558ab8124e72659d95d22b242bbf2b2",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/ACTION_REVIEW_VERIFICATION.md",
+      "purpose": "Speak/point verification details",
+      "size_bytes": 4249,
+      "sha256": "3393f0ddc6bb8de61a990b8d6cbea585db301a179c3b3318454543e8c52c1b20",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/CHATGPT_HANDOFF_ADDENDUM.md",
+      "purpose": "Addendum to RECOVERY-03 ChatGPT handoff",
+      "size_bytes": 1990,
+      "sha256": "fa85f0b247b44643cc627d13ee0fa60d787ee36dd3813c5bf2e96c0fdd5de2fd",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/EVIDENCE_VERIFICATION_REPORT.md",
+      "purpose": "Main RECOVERY-04 verification report",
+      "size_bytes": 5296,
+      "sha256": "f1d62b923471ae7c28c58220ddd6930e6c17c768ebbba667149f9df4a56326dd",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/hotfix-recovery-source.utf8.patch",
+      "purpose": "UTF-8 copy of RECOVERY-03 patch (original preserved)",
+      "size_bytes": 10233,
+      "sha256": "d8e15c5f0df6b770493caff8e518f7da4428abaf207abc0710ab13d23352e44a",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/M512_M513_EVIDENCE_RECHECK.md",
+      "purpose": "M5.12/M5.13 evidence recheck",
+      "size_bytes": 2212,
+      "sha256": "252a7b061f8acc169caed065774f8a3d03d1cc431fe8e69cbac539606de7246f",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/M514_SOURCE_AUDIT.md",
+      "purpose": "M5.14 validator read-only source audit",
+      "size_bytes": 3224,
+      "sha256": "0fb71ec96dd1e48c1ffa3ba76c546725d6c5e61016eeb9fc365d061fed09328f",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/point-console.errors.txt",
+      "purpose": "Point console log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/point-network.json",
+      "purpose": "Point network log",
+      "size_bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/point-steps.json",
+      "purpose": "Point browser steps",
+      "size_bytes": 9732,
+      "sha256": "faf45b4bcf3f7d7570de5eeccebecf79750b872882b64f247d4fa3c84ad48785",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/pre-reconcile/M5_14_CONTACT_SIGNAL_VALIDATION.md",
+      "purpose": "Pre-reconcile backup of M5.14 validation doc",
+      "size_bytes": 5334,
+      "sha256": "a1587e425c88406fbf2b8328b69b5ef794abdbfaccda6476f1113c7534a7d7ce",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/pre-reconcile/M5_14_CURRENT_STATE.md",
+      "purpose": "Pre-reconcile backup of M5.14 current state",
+      "size_bytes": 6161,
+      "sha256": "3c2d1c6ff803da07b546da6971b2fa684dc8b77281195f321f3ea50e7480fbe1",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/pre-reconcile/PROJECT_STATUS.md",
+      "purpose": "Pre-reconcile backup of PROJECT_STATUS",
+      "size_bytes": 6996,
+      "sha256": "c6cec2b0549cb5fed54d54b8601986d50ee3130ff1420bbf4129d10699ed190e",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/point/point-playback-1.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 111247,
+      "sha256": "8e2324f4dd3b7edf260d6833990f5b1845fbc6ffcf76fad8b8d7a0a624000aa5",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/point/point-playback-2.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 110236,
+      "sha256": "a8e7fd4d0a3a5761b337fd7498ca3f1ebaacf45ce047f6908a73248a555f614e",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/point/point-seek-000.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 110236,
+      "sha256": "a8e7fd4d0a3a5761b337fd7498ca3f1ebaacf45ce047f6908a73248a555f614e",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/point/point-seek-025.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 110236,
+      "sha256": "a8e7fd4d0a3a5761b337fd7498ca3f1ebaacf45ce047f6908a73248a555f614e",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/point/point-seek-050.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 110236,
+      "sha256": "a8e7fd4d0a3a5761b337fd7498ca3f1ebaacf45ce047f6908a73248a555f614e",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/point/point-seek-075.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 110236,
+      "sha256": "a8e7fd4d0a3a5761b337fd7498ca3f1ebaacf45ce047f6908a73248a555f614e",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/point/point-seek-100.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 110236,
+      "sha256": "a8e7fd4d0a3a5761b337fd7498ca3f1ebaacf45ce047f6908a73248a555f614e",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-playback-1.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 111343,
+      "sha256": "da3ef6cb371fd52323d3984111808cf9960b50040f7656c085c8b368e7419faf",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-playback-2.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 110399,
+      "sha256": "c6c4748df5ba75cb740c11ecf7f50ca5bde1327f6e51323aa6ddd874495996a1",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-seek-000.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 110399,
+      "sha256": "c6c4748df5ba75cb740c11ecf7f50ca5bde1327f6e51323aa6ddd874495996a1",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-seek-025.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 110399,
+      "sha256": "c6c4748df5ba75cb740c11ecf7f50ca5bde1327f6e51323aa6ddd874495996a1",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-seek-050.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 110399,
+      "sha256": "c6c4748df5ba75cb740c11ecf7f50ca5bde1327f6e51323aa6ddd874495996a1",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-seek-075.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 110399,
+      "sha256": "c6c4748df5ba75cb740c11ecf7f50ca5bde1327f6e51323aa6ddd874495996a1",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-seek-100.png",
+      "purpose": "RECOVERY-04 evidence artifact",
+      "size_bytes": 110399,
+      "sha256": "c6c4748df5ba75cb740c11ecf7f50ca5bde1327f6e51323aa6ddd874495996a1",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/speak-console.errors.txt",
+      "purpose": "Speak console log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/speak-network.json",
+      "purpose": "Speak network log",
+      "size_bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-04-evidence-verification/speak-steps.json",
+      "purpose": "Speak browser steps",
+      "size_bytes": 9732,
+      "sha256": "0cae6afcde468b3e129523c59daf2ca499f80fbe4e0e6dbad02defc4d9a155b5",
+      "included_in_zip": true
+    }
+  ],
+  "excluded_notes": [
+    "Original UTF-16 patch preserved at docs/qa/recovery-03-audit/hotfix-recovery-source.patch",
+    "RECOVERY-03 ZIP unchanged",
+    "No .venv/node_modules/models/caches/large media included"
+  ]
+}

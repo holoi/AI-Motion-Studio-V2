@@ -1,0 +1,15 @@
+{
+  "A1_import_isolation": {
+    "pass": true
+  },
+  "A2_lazy_init": {
+    "pass": true
+  },
+  "A3_regression": {
+    "pass": true,
+    "command": "python -m pytest tools/tests/test_c2b1_voice_backend_config.py tools/tests/test_c2b2b1_voice_backend_write_paths.py tools/tests/test_stage1b3_audio_trim.py tools/tests/test_stage1b3_caption_layout.py -q",
+    "result": "32 passed, 1 warning, 35 subtests passed",
+    "notes": "Covered requested voice backend config/write-path tests and existing Stage 1B.3 tests. No dedicated resource-catalog/download unit test file found by name; A2 covers lazy helper/_get_file_sizes with mocked API (no network)."
+  },
+  "overall": "GATE_A_PASS"
+}

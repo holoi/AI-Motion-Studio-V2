@@ -1924,8 +1924,14 @@ def create_project(payload):
         return None, 'orientation: landscape or vertical'
     resolution = payload.get('resolution') or ({'width': 1920, 'height': 1080} if orientation == 'landscape'
                                                else {'width': 1080, 'height': 1920})
-    if not isinstance(resolution, dict) or resolution.get('width') not in (1920, 1080) or resolution.get('height') not in (1080, 1920):
-        return None, 'resolution: 1920x1080 or 1080x1920'
+    allowed = {(1920, 1080), (1280, 720), (1080, 1920)}
+    if not isinstance(resolution, dict):
+        return None, 'resolution: 1920x1080, 1280x720 or 1080x1920'
+    width, height = resolution.get('width'), resolution.get('height')
+    if (isinstance(width, bool) or not isinstance(width, int)
+            or isinstance(height, bool) or not isinstance(height, int)
+            or (width, height) not in allowed):
+        return None, 'resolution: 1920x1080, 1280x720 or 1080x1920'
     if (orientation == 'landscape') != (resolution['width'] > resolution['height']):
         return None, 'resolution does not match orientation'
     fps = int(payload.get('fps') or 30)

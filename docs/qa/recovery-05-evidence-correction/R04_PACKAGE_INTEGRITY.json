@@ -1,0 +1,29 @@
+{
+  "audit": "R04_PACKAGE_INTEGRITY",
+  "generated_at": "2026-12-04",
+  "workspace": "D:\\AI-Motion-Studio-V2",
+  "zip_path": "docs/qa/recovery-04-evidence-verification/CHATGPT_HANDOFF_EVIDENCE_R04.zip",
+  "zip_exists": true,
+  "zip_size_bytes": 1558709,
+  "zip_sha256": "d13e3b045ad5cb50092d1f5987c6c75869c01e0a163a82eece361abf6d6da6bc",
+  "read_only": true,
+  "zip_recreated_or_modified": false,
+  "method": "Python zipfile: testzip() for CRC, namelist(), in-memory read of every entry, SHA-256 and size comparison against MANIFEST.json, then comparison against the same paths in the workspace.",
+  "crc_test": "PASS",
+  "crc_failure_member": null,
+  "entry_count": 36,
+  "manifest_declared_files": 35,
+  "extra_entries_in_zip": [
+    "docs/qa/recovery-04-evidence-verification/MANIFEST.json"
+  ],
+  "extra_entry_note": "MANIFEST.json is intentionally self-excluded from its own file list, as in RECOVERY-04. It is present in the ZIP and matches the workspace copy.",
+  "missing_declared_files": [],
+  "duplicate_entry_names": [],
+  "zip_content_size_or_hash_mismatches": [],
+  "workspace_missing_declared_files": [],
+  "workspace_size_or_hash_mismatches": [],
+  "declared_included_in_zip_count": 35,
+  "verdict": "PASS",
+  "interpretation": "The R04 archive is structurally intact and its manifest is accurate for file paths, sizes, and SHA-256 values. This does not validate the evidentiary meaning of the screenshots; that is covered separately by R04_SCREENSHOT_HASH_AUDIT.json. The patch is a UTF-8 copy; the original UTF-16 patch remains outside this ZIP as documented by RECOVERY-04.",
+  "entry_list": "package-audit/R04_ZIP_ENTRY_LIST.txt"
+}

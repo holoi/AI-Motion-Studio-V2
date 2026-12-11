@@ -1,0 +1,41 @@
+{
+  "task_root": "D:\\AMS_QA_STAGE1B\\20261209-201437\\modules\\voice\\data\\audio\\450606945d3d",
+  "files": [
+    {
+      "name": "chunk_0.wav",
+      "bytes": 101764
+    },
+    {
+      "name": "chunk_1.wav",
+      "bytes": 96018
+    },
+    {
+      "name": "chunk_2.wav",
+      "bytes": 72978
+    },
+    {
+      "name": "chunk_3.wav",
+      "bytes": 104722
+    },
+    {
+      "name": "final.mp3",
+      "bytes": 454573
+    },
+    {
+      "name": "final.srt",
+      "bytes": 313
+    },
+    {
+      "name": "final.wav",
+      "bytes": 498844
+    },
+    {
+      "name": "segments.json",
+      "bytes": 535
+    },
+    {
+      "name": "tts_task_manifest.json",
+      "bytes": 6517
+    }
+  ]
+}

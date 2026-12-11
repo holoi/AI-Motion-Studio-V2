@@ -1,0 +1,32 @@
+{
+  "question": "Why TEST_RESULTS shows command_line_contains_expected=false while CIM command line is correct?",
+  "cim_command_line": "D:\\AI-Motion-Studio-V2\\modules\\voice\\.venv\\Scripts\\python.exe -m uvicorn main:app --host 127.0.0.1 --port 18131 --app-dir D:\\AI-Motion-Studio-V2\\modules\\voice\\backend",
+  "pid_matches": true,
+  "service_manager_owned": true,
+  "test_results_value": {
+    "pass": true,
+    "owned": true,
+    "command_line_contains_expected": false,
+    "pid_matches": true
+  },
+  "assertion_source": "b_results.py computed: command_line_contains_expected = ('--port 18131' in proc and 'main:app' in proc and 'modules\\\\voice\\\\backend' in proc) where proc is raw stdout string from PowerShell JSON.",
+  "actual_string_checks": {
+    "contains_--port_18131": true,
+    "contains_main:app": true,
+    "contains_modules\\\\voice\\\\backend_literal_backslash_v_tab_issue": false,
+    "contains_modules\\\\\\\\voice\\\\\\\\backend_double_escaped_in_json_text": true,
+    "contains_modules/voice/backend_forward": false
+  },
+  "bad_literal_used_in_assertion_repr": "'modules\\\\voice\\\\backend'",
+  "bad_literal_contains_vertical_tab": false,
+  "explanation": "Assertion bug. The check used Python string literal 'modules\\\\voice\\\\backend' where \\v is interpreted as vertical-tab escape (and \\b as backspace) in a non-raw Python string, so it searched for the wrong characters. The actual CIM command line DOES contain '--port 18131', 'main:app', and 'D:\\AI-Motion-Studio-V2\\modules\\voice\\backend' (Windows path). Service manager ownership was also true (it uses a different check).",
+  "is_process_wrong": false,
+  "is_assertion_bug": true,
+  "ownership_pass": true,
+  "evidence": {
+    "pid": 4560,
+    "command_line_has_port_18131": true,
+    "command_line_has_main_app": true,
+    "command_line_has_backend_path": true
+  }
+}

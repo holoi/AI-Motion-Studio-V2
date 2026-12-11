@@ -1,0 +1,16 @@
+{
+  "collected_at": "2026-12-04",
+  "method": "chrome_run --log per action, consolidated",
+  "entries": [
+    {
+      "action": "speak",
+      "file": "docs/qa/recovery-04-evidence-verification/speak-console.errors.txt",
+      "content": ""
+    },
+    {
+      "action": "point",
+      "file": "docs/qa/recovery-04-evidence-verification/point-console.errors.txt",
+      "content": ""
+    }
+  ]
+}

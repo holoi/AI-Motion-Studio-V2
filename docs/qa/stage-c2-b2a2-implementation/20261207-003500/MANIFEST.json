@@ -1,0 +1,107 @@
+{
+  "stage": "C2-B2A2-IMPLEMENTATION",
+  "run": "20261207-003500",
+  "evidence_dir": "docs/qa/stage-c2-b2a2-implementation/20261207-003500",
+  "files": [
+    {
+      "file": "C2_B2A2_IMPLEMENTATION_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-b2a2-implementation/20261207-003500/C2_B2A2_IMPLEMENTATION_REPORT.md",
+      "bytes": 6534,
+      "sha256": "c6de8dabdbfbfd7ec6ef35400fee7e111c683a9534978429267734bc71f5e031"
+    },
+    {
+      "file": "GIT_AFTER.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-implementation/20261207-003500/GIT_AFTER.txt",
+      "bytes": 36668,
+      "sha256": "bc229b62e806f58a74d4fcb4398950414a2eb9b9d2958e89a7f5182eabc695ae"
+    },
+    {
+      "file": "GIT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-implementation/20261207-003500/GIT_BEFORE.txt",
+      "bytes": 36588,
+      "sha256": "4b60332b0fb414c740f54c9d4e376995526d8452f9448bca3090525b4c66d3eb"
+    },
+    {
+      "file": "GIT_DIFF_STAT.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-implementation/20261207-003500/GIT_DIFF_STAT.txt",
+      "bytes": 2278,
+      "sha256": "03ab6b343e29b857c5e6eedf18b1a749c1a3d3f5c9f81217c70c3dcf779389bb"
+    },
+    {
+      "file": "GIT_DIFF_STAT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-implementation/20261207-003500/GIT_DIFF_STAT_BEFORE.txt",
+      "bytes": 2074,
+      "sha256": "a6419c5d7ade4f27d7e2e520f013786730bb86098fd4fb22236fd95fb74d877d"
+    },
+    {
+      "file": "IMPLEMENTATION_PATCH.diff",
+      "relative_path": "docs/qa/stage-c2-b2a2-implementation/20261207-003500/IMPLEMENTATION_PATCH.diff",
+      "bytes": 38044,
+      "sha256": "0b40cec88d206041b195eff5d52636974d5ef362b60444527383b9aae796b7cc"
+    },
+    {
+      "file": "REPOSITORY_CALLSITE_MATRIX.json",
+      "relative_path": "docs/qa/stage-c2-b2a2-implementation/20261207-003500/REPOSITORY_CALLSITE_MATRIX.json",
+      "bytes": 16101,
+      "sha256": "6f3eabfbc671d36fc2a85c7e5ff67cc4fc9645b03c4f0d88884a38b82f253c35"
+    },
+    {
+      "file": "SOURCE_EXCERPTS.md",
+      "relative_path": "docs/qa/stage-c2-b2a2-implementation/20261207-003500/SOURCE_EXCERPTS.md",
+      "bytes": 14812,
+      "sha256": "c4aee79250123a67bac2b65e9641f0583543bc272561b2512f765eebcf48fe5f"
+    },
+    {
+      "file": "TASKMANAGER_CONTAINMENT_TESTS.json",
+      "relative_path": "docs/qa/stage-c2-b2a2-implementation/20261207-003500/TASKMANAGER_CONTAINMENT_TESTS.json",
+      "bytes": 1096,
+      "sha256": "deb6b8573459f218a6a978c5bed6122c9062e318dc7def39d486f5bafd20a14e"
+    },
+    {
+      "file": "TRASH_VALIDATION_ORDER_TESTS.json",
+      "relative_path": "docs/qa/stage-c2-b2a2-implementation/20261207-003500/TRASH_VALIDATION_ORDER_TESTS.json",
+      "bytes": 452,
+      "sha256": "39baee7c0153fd73485a49fbc7ba7034e91c9fc64ca943bb3a34235eba48c9cd"
+    },
+    {
+      "file": "modules/voice/backend/tts_engine.py",
+      "relative_path": "modules/voice/backend/tts_engine.py",
+      "bytes": 33967,
+      "sha256": "0247334ef89dc043f8a84cfd3ff6cdaf0a5495ae9dafa652dd913a5698f3fe47",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "relative_path": "modules/voice/backend/main.py",
+      "bytes": 85917,
+      "sha256": "81cff5142fc09fc0a4cf45d47036b45c76dd91d785771c043d35a9bcd67b4d34",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "modules/voice/backend/backend_paths.py",
+      "relative_path": "modules/voice/backend/backend_paths.py",
+      "bytes": 6846,
+      "sha256": "a83b5a210ba8e3a139462b53f507a0cbf9c01104f5e762dbf015b93495395366",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "tools/tests/test_c2b2a2_task_manager_containment.py",
+      "relative_path": "tools/tests/test_c2b2a2_task_manager_containment.py",
+      "bytes": 13034,
+      "sha256": "713ee0edd3cef4c038d77e37b0e6da8eef465ec110fe5916c3264e6f803ca9d5",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "tools/tests/test_c2b2a2_trash_validation_order.py",
+      "relative_path": "tools/tests/test_c2b2a2_trash_validation_order.py",
+      "bytes": 5672,
+      "sha256": "39f33ff84b54b75cd944e780a209a3d07d1b4a00855628a117c53a360e178a83",
+      "note": "source/test reference hash"
+    }
+  ],
+  "notes": [
+    "Narrow implementation slice only.",
+    "No runtime worker/TTS/render.",
+    "No production data mutation."
+  ]
+}

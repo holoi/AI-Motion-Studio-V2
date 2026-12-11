@@ -1,0 +1,140 @@
+{
+  "fps": 30,
+  "frames": [
+    {
+      "name": "s1_before_start",
+      "time_s": 2.7,
+      "frame_approx": 81,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s1_before_start.png",
+      "exists": true,
+      "bytes": 214615,
+      "note": "before s1_wave planned 2.86"
+    },
+    {
+      "name": "s1_wave_start",
+      "time_s": 2.86,
+      "frame_approx": 86,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s1_wave_start.png",
+      "exists": true,
+      "bytes": 199717,
+      "note": "at s1_wave planned/actual start"
+    },
+    {
+      "name": "s1_wave_mid",
+      "time_s": 3.98,
+      "frame_approx": 119,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s1_wave_mid.png",
+      "exists": true,
+      "bytes": 229194,
+      "note": "mid s1_wave"
+    },
+    {
+      "name": "s1_wave_near_end",
+      "time_s": 5.05,
+      "frame_approx": 152,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s1_wave_near_end.png",
+      "exists": true,
+      "bytes": 225239,
+      "note": "near end s1_wave (planned end 5.11)"
+    },
+    {
+      "name": "s1_after_wave",
+      "time_s": 5.3,
+      "frame_approx": 159,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s1_after_wave.png",
+      "exists": true,
+      "bytes": 226195,
+      "note": "after s1_wave end"
+    },
+    {
+      "name": "s1_scene_end",
+      "time_s": 5.85,
+      "frame_approx": 176,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s1_scene_end.png",
+      "exists": true,
+      "bytes": 164750,
+      "note": "near s1 end / before cut"
+    },
+    {
+      "name": "s2_cut_start",
+      "time_s": 5.9,
+      "frame_approx": 177,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s2_cut_start.png",
+      "exists": true,
+      "bytes": 166001,
+      "note": "after cut to s2 (5.883)"
+    },
+    {
+      "name": "s2_nod_start",
+      "time_s": 6.0,
+      "frame_approx": 180,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s2_nod_start.png",
+      "exists": true,
+      "bytes": 169205,
+      "note": "at s2_nod start"
+    },
+    {
+      "name": "s2_nod_mid",
+      "time_s": 6.7,
+      "frame_approx": 201,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s2_nod_mid.png",
+      "exists": true,
+      "bytes": 175516,
+      "note": "mid s2_nod"
+    },
+    {
+      "name": "s2_nod_end",
+      "time_s": 7.35,
+      "frame_approx": 220,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s2_nod_end.png",
+      "exists": true,
+      "bytes": 185522,
+      "note": "near end s2_nod (planned end 7.40)"
+    },
+    {
+      "name": "s2_point_start",
+      "time_s": 8.12,
+      "frame_approx": 244,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s2_point_start.png",
+      "exists": true,
+      "bytes": 184497,
+      "note": "at s2_point start"
+    },
+    {
+      "name": "s2_point_mid",
+      "time_s": 9.14,
+      "frame_approx": 274,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s2_point_mid.png",
+      "exists": true,
+      "bytes": 193144,
+      "note": "mid s2_point"
+    },
+    {
+      "name": "s2_point_near_end",
+      "time_s": 10.1,
+      "frame_approx": 303,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s2_point_near_end.png",
+      "exists": true,
+      "bytes": 199879,
+      "note": "near end s2_point (planned end 10.17)"
+    },
+    {
+      "name": "s2_after_point",
+      "time_s": 10.3,
+      "frame_approx": 309,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\s2_after_point.png",
+      "exists": true,
+      "bytes": 200339,
+      "note": "after s2_point end"
+    },
+    {
+      "name": "final_frame",
+      "time_s": 11.2,
+      "frame_approx": 336,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\FRAME_INDEX\\final_frame.png",
+      "exists": true,
+      "bytes": 196211,
+      "note": "near final frame"
+    }
+  ]
+}

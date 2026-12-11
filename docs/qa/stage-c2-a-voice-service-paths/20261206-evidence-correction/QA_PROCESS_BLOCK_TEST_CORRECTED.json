@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "correction_timestamp": "20261206-evidence-correction",
+  "checks": [
+    {
+      "id": "T05",
+      "name": "Invalid QA config fail closed",
+      "test_method": "test_T05_invalid_qa_config_fail_closed",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T06",
+      "name": "QA start blocked",
+      "test_method": "test_T06_qa_start_blocked",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T07",
+      "name": "QA stop blocked",
+      "test_method": "test_T07_qa_stop_blocked",
+      "status": "PASS",
+      "stdout_result": "OK"
+    }
+  ],
+  "notes": [
+    "QA start/stop blocked; invalid config fail-closed; no Popen/health/taskkill in blocked/fail-closed paths per mocked tests (verified by test source + PASS stdout).",
+    "T07 was present as OK in stdout but recorded as MISSING in original JSON due to wrapped-line parsing artifact."
+  ]
+}

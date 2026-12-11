@@ -1,0 +1,92 @@
+{
+  "stage": "C2-B2A2-WAV-RESTORE-FIX",
+  "run": "20261207-020500",
+  "evidence_dir": "docs/qa/stage-c2-b2a2-wav-restore-fix/20261207-020500",
+  "files": [
+    {
+      "file": "AUDIO_PATH_CONTRACT.json",
+      "relative_path": "docs/qa/stage-c2-b2a2-wav-restore-fix/20261207-020500/AUDIO_PATH_CONTRACT.json",
+      "bytes": 1889,
+      "sha256": "87ca3681c28e16362598715628a76008ba4639e2f9d700ec72726e946c3f1944"
+    },
+    {
+      "file": "GIT_AFTER.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-wav-restore-fix/20261207-020500/GIT_AFTER.txt",
+      "bytes": 36852,
+      "sha256": "9dc2bfb822f3ce32a19c845d765984ea0da9a574a175a4c14f07f05f515159e7"
+    },
+    {
+      "file": "GIT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-wav-restore-fix/20261207-020500/GIT_BEFORE.txt",
+      "bytes": 36852,
+      "sha256": "9dc2bfb822f3ce32a19c845d765984ea0da9a574a175a4c14f07f05f515159e7"
+    },
+    {
+      "file": "GIT_DIFF_STAT.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-wav-restore-fix/20261207-020500/GIT_DIFF_STAT.txt",
+      "bytes": 2294,
+      "sha256": "a1f22ae1afe0f050b5804dd645dcb98dc2169910a617aa94eccebec118880b75"
+    },
+    {
+      "file": "GIT_DIFF_STAT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-wav-restore-fix/20261207-020500/GIT_DIFF_STAT_BEFORE.txt",
+      "bytes": 2278,
+      "sha256": "03ab6b343e29b857c5e6eedf18b1a749c1a3d3f5c9f81217c70c3dcf779389bb"
+    },
+    {
+      "file": "IMPLEMENTATION_PATCH.diff",
+      "relative_path": "docs/qa/stage-c2-b2a2-wav-restore-fix/20261207-020500/IMPLEMENTATION_PATCH.diff",
+      "bytes": 19706,
+      "sha256": "ba101f0611a6dc0bf72d8e62852cfd968d9b0b5773ec0e4c82b13bb4a685eb5a"
+    },
+    {
+      "file": "SOURCE_EXCERPTS.md",
+      "relative_path": "docs/qa/stage-c2-b2a2-wav-restore-fix/20261207-020500/SOURCE_EXCERPTS.md",
+      "bytes": 15597,
+      "sha256": "aeeb88a7aebff866cb4b10ae52927a798a46e17cb190831e80c7a68b96d6c6a7"
+    },
+    {
+      "file": "WAV_RESTORE_FIX_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-b2a2-wav-restore-fix/20261207-020500/WAV_RESTORE_FIX_REPORT.md",
+      "bytes": 4250,
+      "sha256": "745891bf0bd828c2bcebdf9fc32af0219d9649b5d6616a311d354233a771cb74"
+    },
+    {
+      "file": "WAV_RESTORE_TESTS.json",
+      "relative_path": "docs/qa/stage-c2-b2a2-wav-restore-fix/20261207-020500/WAV_RESTORE_TESTS.json",
+      "bytes": 1104,
+      "sha256": "2469e974a943f2ba716e7aa618494a1d586b392d08cf8c7609100808df7b779c"
+    },
+    {
+      "file": "modules/voice/backend/tts_engine.py",
+      "relative_path": "modules/voice/backend/tts_engine.py",
+      "bytes": 36266,
+      "sha256": "e7fce1030f04df90f1b30cafd1861784acaa8abbeb59b876971f1a10cba71eca",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "relative_path": "modules/voice/backend/main.py",
+      "bytes": 85917,
+      "sha256": "81cff5142fc09fc0a4cf45d47036b45c76dd91d785771c043d35a9bcd67b4d34",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "modules/voice/backend/backend_paths.py",
+      "relative_path": "modules/voice/backend/backend_paths.py",
+      "bytes": 6846,
+      "sha256": "a83b5a210ba8e3a139462b53f507a0cbf9c01104f5e762dbf015b93495395366",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "tools/tests/test_c2b2a2_wav_restore_fix.py",
+      "relative_path": "tools/tests/test_c2b2a2_wav_restore_fix.py",
+      "bytes": 10325,
+      "sha256": "9074f5c98aa72fedcbcd33283ff51c951738e1d617006d0da53dfa94d42e52d4",
+      "note": "source/test reference hash"
+    }
+  ],
+  "notes": [
+    "Narrow fix only. No worker/TTS/render. Temp QA roots only."
+  ]
+}

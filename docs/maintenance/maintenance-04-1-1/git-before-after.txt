@@ -1,0 +1,31 @@
+MAINTENANCE 04.1.1 — GIT BEFORE/AFTER
+Generated: 2026-12-01 19:15:5x
+Workspace: D:\AI-Motion-Studio-V2
+
+HEAD before: a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d
+HEAD after:  a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d
+Branch:      master
+Commit:      NO
+Push:        NO
+Branch change: NO
+
+git status --short BEFORE: 369 lines, staged empty.
+- 3 pre-existing modified protected files: characters/v2-records.js, dist/character.iife.js, dist/character.slim.js
+- pre-existing M04/M04.1 changes: tools/serve.py, modules/voice/backend/config.py, modules/voice/backend/main.py, v2/storage.html
+- pre-existing untracked historical/QA paths
+
+git status --short AFTER: 373 lines, staged empty.
+Added by this maintenance:
+- tools/m411_verify.py
+- tools/m411_baseline_probe.py
+- tools/m411_diagnose.py
+- docs/maintenance/maintenance-04-1-1/ (MAINTENANCE_04_1_1_REPORT.md, responsive-verification.json, browser-qa.json, diagnostic-*.json, baseline.html, overflow-probe.html, before-*.png, mobile.png, tablet.png, desktop.png, git-before-after.txt)
+
+Modified by this maintenance:
+- v2/storage.html (scoped lifecycle/history timeline grid; no shared CSS change)
+
+Staged after: (none)
+Data deleted or overwritten: NO
+Protected files / archives / tmp / render / output / cache / voice models / .venv: unchanged
+Job m4a053c819fcfa: untouched
+Servers 8312 and Voice Worker 8130: not restarted

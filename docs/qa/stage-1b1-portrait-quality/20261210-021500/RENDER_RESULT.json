@@ -1,0 +1,151 @@
+{
+  "error": null,
+  "result": {
+    "ok": true,
+    "output": "../AMS_QA_STAGE1B1/20261210-021500/output/s1b1_portrait_20261210-director-v2-93e7474c361c.mp4",
+    "outputAbs": "D:\\AI-Motion-Studio-V2\\../AMS_QA_STAGE1B1/20261210-021500/output/s1b1_portrait_20261210-director-v2-93e7474c361c.mp4",
+    "verify": {
+      "ok": true,
+      "duration": 11.701701,
+      "expected": 11.701701,
+      "videoDuration": "11.700000",
+      "videoFrames": 351,
+      "fps": "30/1",
+      "width": 1080,
+      "height": 1920,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "sampleRate": "44100",
+      "channels": 1,
+      "sha256": "38ecaf1afd55714be16f9e8804061a3e08d3f2d8f7c598859a31b1371f11976f",
+      "bytes": 915482,
+      "path": "../AMS_QA_STAGE1B1/20261210-021500/output/s1b1_portrait_20261210-director-v2-93e7474c361c.mp4",
+      "audioSha256": "9ef7a0166422e1649e8aac6d842b80306ebac5b375b4b47b812e0c2db2bf63bc"
+    },
+    "timeline": {
+      "frameSeconds": 0.03333333333333333,
+      "status": "PASS",
+      "scenes": [
+        {
+          "id": "s1",
+          "compiledStart": 0.0,
+          "renderStart": 0.0,
+          "frame": 0,
+          "delta": 0.0,
+          "pass": true
+        },
+        {
+          "id": "s2",
+          "compiledStart": 6.865,
+          "renderStart": 6.866667,
+          "frame": 206,
+          "delta": 0.001667,
+          "pass": true
+        }
+      ],
+      "gaps": [],
+      "videoFrames": 351,
+      "videoDuration": 11.7,
+      "narrationDuration": 11.701701
+    },
+    "fingerprint": "93e7474c361cc0d89e1eac0f233bccd4a897863120898d5eea5ac0459523f056",
+    "renderVersion": "m4-render/3",
+    "compileFingerprint": "93e7474c361cc0d89e1eac0f233bccd4a897863120898d5eea5ac0459523f056",
+    "compileVersion": "m4-compile/5",
+    "outputSha256": "38ecaf1afd55714be16f9e8804061a3e08d3f2d8f7c598859a31b1371f11976f",
+    "outputBytes": 915482,
+    "outputRevision": "93e7474c361cc0d89e1eac0f233bccd4a897863120898d5eea5ac0459523f056",
+    "revision": {
+      "name": "Stage 1B.1 Portrait QA - 9:16",
+      "contextRevision": "",
+      "fingerprint": "93e7474c361cc0d89e1eac0f233bccd4a897863120898d5eea5ac0459523f056",
+      "short": "93e7474c361c"
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "part": "../AMS_QA_STAGE1B1/20261210-021500/v2/render/director/s1b1_portrait_20261210/93e7474c361c/parts/01_m4_s1b1_portrait_20261210_s1.mp4"
+      },
+      {
+        "id": "s2",
+        "part": "../AMS_QA_STAGE1B1/20261210-021500/v2/render/director/s1b1_portrait_20261210/93e7474c361c/parts/02_m4_s1b1_portrait_20261210_s2.mp4"
+      }
+    ],
+    "log": "../AMS_QA_STAGE1B1/20261210-021500/v2/render/director/s1b1_portrait_20261210/93e7474c361c/render.log",
+    "renderedAt": "2026-12-10T13:54:30+00:00"
+  },
+  "render_report": {
+    "ok": true,
+    "output": "../AMS_QA_STAGE1B1/20261210-021500/output/s1b1_portrait_20261210-director-v2-93e7474c361c.mp4",
+    "outputAbs": "D:\\AI-Motion-Studio-V2\\../AMS_QA_STAGE1B1/20261210-021500/output/s1b1_portrait_20261210-director-v2-93e7474c361c.mp4",
+    "verify": {
+      "ok": true,
+      "duration": 11.701701,
+      "expected": 11.701701,
+      "videoDuration": "11.700000",
+      "videoFrames": 351,
+      "fps": "30/1",
+      "width": 1080,
+      "height": 1920,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "sampleRate": "44100",
+      "channels": 1,
+      "sha256": "38ecaf1afd55714be16f9e8804061a3e08d3f2d8f7c598859a31b1371f11976f",
+      "bytes": 915482,
+      "path": "../AMS_QA_STAGE1B1/20261210-021500/output/s1b1_portrait_20261210-director-v2-93e7474c361c.mp4",
+      "audioSha256": "9ef7a0166422e1649e8aac6d842b80306ebac5b375b4b47b812e0c2db2bf63bc"
+    },
+    "timeline": {
+      "frameSeconds": 0.03333333333333333,
+      "status": "PASS",
+      "scenes": [
+        {
+          "id": "s1",
+          "compiledStart": 0.0,
+          "renderStart": 0.0,
+          "frame": 0,
+          "delta": 0.0,
+          "pass": true
+        },
+        {
+          "id": "s2",
+          "compiledStart": 6.865,
+          "renderStart": 6.866667,
+          "frame": 206,
+          "delta": 0.001667,
+          "pass": true
+        }
+      ],
+      "gaps": [],
+      "videoFrames": 351,
+      "videoDuration": 11.7,
+      "narrationDuration": 11.701701
+    },
+    "fingerprint": "93e7474c361cc0d89e1eac0f233bccd4a897863120898d5eea5ac0459523f056",
+    "renderVersion": "m4-render/3",
+    "compileFingerprint": "93e7474c361cc0d89e1eac0f233bccd4a897863120898d5eea5ac0459523f056",
+    "compileVersion": "m4-compile/5",
+    "outputSha256": "38ecaf1afd55714be16f9e8804061a3e08d3f2d8f7c598859a31b1371f11976f",
+    "outputBytes": 915482,
+    "outputRevision": "93e7474c361cc0d89e1eac0f233bccd4a897863120898d5eea5ac0459523f056",
+    "revision": {
+      "name": "Stage 1B.1 Portrait QA - 9:16",
+      "contextRevision": "",
+      "fingerprint": "93e7474c361cc0d89e1eac0f233bccd4a897863120898d5eea5ac0459523f056",
+      "short": "93e7474c361c"
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "part": "../AMS_QA_STAGE1B1/20261210-021500/v2/render/director/s1b1_portrait_20261210/93e7474c361c/parts/01_m4_s1b1_portrait_20261210_s1.mp4"
+      },
+      {
+        "id": "s2",
+        "part": "../AMS_QA_STAGE1B1/20261210-021500/v2/render/director/s1b1_portrait_20261210/93e7474c361c/parts/02_m4_s1b1_portrait_20261210_s2.mp4"
+      }
+    ],
+    "log": "../AMS_QA_STAGE1B1/20261210-021500/v2/render/director/s1b1_portrait_20261210/93e7474c361c/render.log",
+    "renderedAt": "2026-12-10T13:54:30+00:00"
+  }
+}

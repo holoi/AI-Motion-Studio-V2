@@ -7,6 +7,9 @@ the locally bound internal worker recorded by tools/m5_voice_service.py.  It
 never accepts a host/port from the request, never exposes arbitrary file
 paths, and does not forward settings, dictionary, history, cleanup, open-folder
 or library-mutation routes.  No destructive method is exposed.
+
+C2-A: resolve state path via m5_voice_service.resolve_service_paths() (shared
+PathManager contract). QA mode is fail-closed and does NOT proxy to production.
 """
 
 import json
@@ -16,11 +19,13 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import m5_voice_service
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STATE = os.path.join(ROOT, "run", "voice-service.json")
 PREFIX = "/v2/api/voice/"
 TASK = r"[A-Za-z0-9_-]{1,48}"
 MAX_BODY = 12_000_000
+QA_PROXY_BLOCKED = "QA_VOICE_PROXY_BLOCKED_UNTIL_BACKEND_ISOLATION"
 
 ALLOW = {
     "GET": [
@@ -55,15 +60,21 @@ DOWNLOAD_PATH = re.compile(
 DOWNLOAD_FORMATS = {"", "srt", "wav", "mp3"}
 
 
+def _resolved_paths(env=None):
+    return m5_voice_service.resolve_service_paths(env=env)
+
+
 def _port():
+    paths = _resolved_paths()
+    if paths["mode"] == "qa":
+        raise m5_voice_service.VoiceServicePathError(QA_PROXY_BLOCKED)
+    state = m5_voice_service.read_state(state_file=paths["state_file"])
     try:
-        with open(STATE, encoding="utf-8") as handle:
-            state = json.load(handle)
-        if state.get("root") == ROOT and state.get("voiceRoot") == os.path.join(ROOT, "modules", "voice"):
+        if state and state.get("root") == ROOT and state.get("voiceRoot") == os.path.join(ROOT, "modules", "voice"):
             return int(state["port"])
-    except (OSError, ValueError, KeyError, TypeError):
+    except (ValueError, KeyError, TypeError):
         pass
-    return int(os.environ.get("V2_VOICE_PORT", "8130"))
+    return int(os.environ.get("V2_VOICE_PORT", str(m5_voice_service.DEFAULT_PORT)))
 
 
 def _safe_suffix(suffix):
@@ -119,6 +130,13 @@ def handle(handler, path, query, method):
         problem = _download_query_error(query)
         if problem:
             return handler._tra(400, {"error": problem})
+    try:
+        paths = _resolved_paths()
+    except m5_voice_service.VoiceServicePathError as error:
+        return handler._tra(503, {"error": "voice service unavailable", "code": "INVALID_PATH_CONFIG", "detail": str(error)[:300]})
+    if paths["mode"] == "qa":
+        return handler._tra(503, {"error": "voice service unavailable", "code": QA_PROXY_BLOCKED,
+                                  "detail": "QA mode does not proxy to production voice worker; backend data isolation not implemented"})
     body = b""
     content_type = "application/json; charset=utf-8"
     if method in ("POST", "PATCH"):
@@ -135,7 +153,11 @@ def handle(handler, path, query, method):
             except (ValueError, UnicodeDecodeError):
                 return handler._tra(400, {"error": "JSON body required"})
         content_type = handler.headers.get("Content-Type") or content_type
-    url = f"http://127.0.0.1:{_port()}{suffix}"
+    try:
+        port = _port()
+    except m5_voice_service.VoiceServicePathError as error:
+        return handler._tra(503, {"error": "voice service unavailable", "code": "INVALID_PATH_CONFIG", "detail": str(error)[:300]})
+    url = f"http://127.0.0.1:{port}{suffix}"
     if query:
         url += "?" + query
     request = urllib.request.Request(url, data=body if body else None, method=method,

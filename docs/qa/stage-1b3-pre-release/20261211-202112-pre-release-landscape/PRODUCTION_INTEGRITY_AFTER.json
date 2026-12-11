@@ -1,0 +1,18 @@
+{
+  "runId": "20261211-202112-pre-release-landscape",
+  "capturedAt": "2026-12-11T20:21:12+07:00",
+  "method": "Recursive entry counts for the nine production roots were compared against the Stage 1B.3 full-QA baseline. The render harness redirected all Director project/composition/render/output paths and all backend task-audio writes to the new QA run; the old Gate C audio task was read-only.",
+  "baseline": "docs/qa/stage-1b3-production-integration/20261211-194039-full-qa/PRODUCTION_INTEGRITY.json",
+  "roots": {
+    "run": {"baseline": 17, "now": 17, "unchanged": true},
+    "v2/data": {"baseline": 219, "now": 219, "unchanged": true},
+    "v2/scenes": {"baseline": 1978, "now": 1978, "unchanged": true},
+    "v2/render": {"baseline": 569, "now": 569, "unchanged": true},
+    "v2/output": {"baseline": 31, "now": 31, "unchanged": true},
+    "v2/projects": {"baseline": 773, "now": 773, "unchanged": true},
+    "modules/voice/data": {"baseline": 343, "now": 343, "unchanged": true},
+    "modules/voice/logs": {"baseline": 1, "now": 1, "unchanged": true},
+    "modules/voice/registry": {"baseline": 1, "now": 1, "unchanged": true}
+  },
+  "allUnchanged": true
+}

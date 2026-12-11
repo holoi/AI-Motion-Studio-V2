@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-06T12:00:00+07:00",
+  "status": "PARTIAL_AUDIT",
+  "gaps": [
+    {"id":"G-001","severity":"CRITICAL","area":"v2/scenes colocation","detail":"source_scenes_dir and scene_compositions_root resolve to same physical path (v2/scenes). Runtime also writes compositions/audio there; no read/write separation enforced.","evidence":["tools/path_manager.py:156-158,172-174,226-229","tools/serve.py:38-45","tools/v2_director.py:34-36"]},
+    {"id":"G-002","severity":"CRITICAL","area":"serve.py data roots unmapped","detail":"V2_SCENES=v2/data/scenes, V2_BACKGROUNDS/UPLOADS, V2_DATA/V2_THUMBS/V2_TRASH, V2_PRESETS have no explicit PathManager keys; V2_SCENES name collides semantically with scene_compositions_root.","evidence":["tools/serve.py:32-45","tools/serve.py:501-560"]},
+    {"id":"G-003","severity":"CRITICAL","area":"voice backend import-time side effects","detail":"config.py creates dirs and may write settings.json on import/save; main.py uses fixed dirs and includes task/history/cache/preview/trash/log operations. Integration requires removing/controlling import-time mkdir/write.","evidence":["modules/voice/backend/config.py:15-40,51-67,102-170","modules/voice/backend/main.py:64,153,502"]},
+    {"id":"G-004","severity":"HIGH","area":"smoke/report path unmapped","detail":"m5_projects.SMOKE_REPORT_PATH is fixed to docs/qa/m5-projects-smoke.json and smoke() creates/deletes real project fixtures.","evidence":["tools/m5_projects.py:54,1325-1480"]},
+    {"id":"G-005","severity":"HIGH","area":"subprocess output/cwd not governed","detail":"serve and director/voice launch subprocesses with cwd=GOC and output paths passed as strings; PathManager has no enforcement at subprocess boundary.","evidence":["tools/serve.py:274-276,646-667","tools/m5_voice_service.py:155-163"]},
+    {"id":"G-006","severity":"HIGH","area":"lock/state/cache split risk","detail":"projects lock is in v2/projects; voice state/log in run; voice caches/logs/data elsewhere. QA opt-in must move all related mutable state together or fail closed.","evidence":["tools/m5_projects.py:52","tools/m5_voice_service.py:25-28","modules/voice/backend/config.py:15-27"]},
+    {"id":"G-007","severity":"HIGH","area":"PathManager TOCTOU/no fs contract","detail":"PathManager validates strings only; no runtime guard at open/write/mkdir/rmtree boundary, no re-check after create/symlink swap, no helper for safe join-under-root for file targets.","evidence":["tools/path_manager.py:52-68,318-435"]},
+    {"id":"G-008","severity":"MEDIUM","area":"duplicate root semantics","detail":"source_scenes_dir and scene_compositions_root same value in dev; voice_audio_root appears both as mutable root and implied by scene_audio_root/director/voice usage; no key for v2/data/scenes project metadata.","evidence":["tools/path_manager.py:156,172,205","tools/serve.py:38-45"]},
+    {"id":"G-009","severity":"HIGH","area":"m5_dialogue crosses domains","detail":"Dialogue isolates/copies worker audio tasks (voice_audio_root) and writes project dialogue/narration (projects_root). A partial QA redirect can mix roots.","evidence":["tools/m5_dialogue.py:27-34,195-236,596-940"]},
+    {"id":"G-010","severity":"MEDIUM","area":"No config selection mechanism","detail":"No env/config flag design implemented; integration plan must define explicit opt-in and fail-closed invalid config without defaulting to QA or prod silently.","evidence":["tools/path_manager.py:1-40","docs/architecture/PATH_MANAGER_DESIGN.md"]},
+    {"id":"G-011","severity":"MEDIUM","area":"realpath on non-existent paths","detail":"_join/_norm_abs use realpath on target paths that may not exist; on Windows this is usually stable but symlink/junction ancestry checks are limited to lexical+realpath result, not opened-handle checks.","evidence":["tools/path_manager.py:52-68"]},
+    {"id":"G-012","severity":"CRITICAL","area":"runtime modules not wired","detail":"No runtime module imports path_manager; all audited roots remain hardcoded.","evidence":["tools/m5_projects.py:41-54","tools/m5_dialogue.py:27-34","tools/m5_voice_service.py:21-28","tools/serve.py:26-45","tools/v2_director.py:17-45","modules/voice/backend/config.py:15-40"]}
+  ],
+  "notVerified": [
+    "Full line-by-line audit of tools/v2_director.py compile/render subprocess and every file output",
+    "Full line-by-line audit of tools/serve.py all API route handlers/static mounts",
+    "All modules/voice/backend/main.py endpoints and helper modules (storage.py, model_manager.py, task worker internals)",
+    "Any other scripts under tools/ writing to v2/render, v2/output, v2/scenes outside audited entrypoints",
+    "Windows junction/reparse behavior under real runtime moves/deletes"
+  ]
+}

@@ -1,0 +1,4 @@
+CHROME_RUN_FUNCTIONAL_STATUS=PASS
+CHROME_RUN_PROCESS_TERMINATION={"pid": 28976, "owned": true, "terminated": true, "method": "terminate"}
+CHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T125829-8dc4468d path=
+["clicked", "{\"exprBtns\":[\"happy\",\"sad\",\"surprised\",\"angry\",\"thinking\",\"laughing\",\"worried\",\"confused\",\"tired\",\"crying\",\"embarrassed\",\"sleepy\"],\"exprPreview\":true}", "clicked", "{\"expr\":\"happy\",\"hasTl\":true,\"paused\":false,\"time\":0.638}", "clicked", "{\"expr\":\"sad\",\"hasTl\":true,\"paused\":false,\"time\":0.372}", "clicked", "{\"expr\":\"angry\",\"hasTl\":true,\"paused\":false,\"time\":0.384}", "clicked", "{\"expr\":\"surprised\",\"hasTl\":true,\"paused\":false,\"time\":0.4}"]

@@ -1,0 +1,23 @@
+[
+  {
+    "eval": "(async()=>{window.scrollTo(0,0);await new Promise(r=>setTimeout(r,300));return 'top';})()"
+  },
+  {
+    "screenshot": "docs/qa/visual-review-01-preflight-correction/capture/console-top.png"
+  },
+  {
+    "eval": "(async()=>{window.scrollTo(0,0);await new Promise(r=>setTimeout(r,200));const imgs=[...document.images].filter(i=>i.src.includes('/evidence/'));await Promise.all(imgs.map(i=>i.decode().catch(()=>null)));return JSON.stringify({loaded:imgs.filter(i=>i.complete&&i.naturalWidth>0).length,total:imgs.length});})()"
+  },
+  {
+    "eval": "(async()=>{document.getElementById('expressions').scrollIntoView({block:'start'});await new Promise(r=>setTimeout(r,300));return 'expr';})()"
+  },
+  {
+    "screenshot": "docs/qa/visual-review-01-preflight-correction/capture/console-expressions.png"
+  },
+  {
+    "eval": "(async()=>{document.getElementById('builder').scrollIntoView({block:'start'});await new Promise(r=>setTimeout(r,300));return 'builder';})()"
+  },
+  {
+    "screenshot": "docs/qa/visual-review-01-preflight-correction/capture/console-builder.png"
+  }
+]

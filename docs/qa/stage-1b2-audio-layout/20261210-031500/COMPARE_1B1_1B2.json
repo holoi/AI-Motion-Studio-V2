@@ -1,0 +1,38 @@
+{
+  "stage1b1": {
+    "mp4": "D:\\AMS_QA_STAGE1B1\\20261210-021500\\output\\s1b1_portrait_20261210-director-v2-93e7474c361c.mp4",
+    "sha256": "38ecaf1afd55714be16f9e8804061a3e08d3f2d8f7c598859a31b1371f11976f",
+    "duration_s": 11.7,
+    "caption_topPercent": 73,
+    "caption_band_y": "~1402-1493",
+    "chunk0_silence_ratio": 0.6177,
+    "chunk_silence_ratios": [
+      0.6177,
+      0.4906,
+      0.4044,
+      0.4589
+    ],
+    "manifest_warn": "EXCESSIVE_SILENCE on 4/4 chunks"
+  },
+  "stage1b2": {
+    "mp4": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\output\\s1b2_portrait_20261210-director-v2-6939d5cd086e.mp4",
+    "sha256": "eb8eea45fabe205903240b4a8fc3d2877a2e384cbb6e4a99efd17ec0d6dc294f",
+    "size": 748982,
+    "duration_s": 9.966667,
+    "caption_topPercent": 83,
+    "caption_band_observed": {
+      "top_y_min": 1594,
+      "top_y_max": 1594,
+      "bottom_y_min": 1667,
+      "bottom_y_max": 1667,
+      "max_height_px": 74
+    },
+    "chunk_silence_ratios_before_trim": [
+      0.6177,
+      0.4906,
+      0.4044,
+      0.4589
+    ],
+    "fix": "Option B: trimmed trailing silence (ffmpeg silencedetect -35dB d=0.12) keeping 120ms pad; speech_duration/actual_end set to trimmed duration; pause_after=0.35s between chunks; last tail 1.0s for scene boundary room; caption moved to topPercent 83/font 46/pad 8 (QA harness monkeypatch)"
+  }
+}

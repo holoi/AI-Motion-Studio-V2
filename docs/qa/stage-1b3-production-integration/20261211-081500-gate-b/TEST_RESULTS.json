@@ -1,0 +1,88 @@
+{
+  "preflight": {
+    "pass": true,
+    "details": {
+      "port_8130_open_before": false,
+      "selected_port_open_before": false,
+      "qa_root_exists_before": false,
+      "venv": true,
+      "piper_models": {
+        "minhquang.onnx": true,
+        "minhquang.json": true,
+        "ngochuyen.onnx": true,
+        "ngochuyen.json": true
+      }
+    }
+  },
+  "worker_start": {
+    "pass": true,
+    "pid": 4560,
+    "port": 18131,
+    "status": "started"
+  },
+  "health_readiness": {
+    "pass": true,
+    "http_status": 200,
+    "ready": true,
+    "service_owned": true,
+    "service_healthHttp": 200
+  },
+  "process_ownership": {
+    "pass": true,
+    "owned": true,
+    "command_line_contains_expected": false,
+    "pid_matches": true
+  },
+  "path_isolation": {
+    "pass": true,
+    "production_changed_keys": [],
+    "qa_files_seen_while_running": [
+      "20261211-081500-gate-b\\run\\voice-service.json",
+      "20261211-081500-gate-b\\run\\voice.log"
+    ],
+    "state_file_match_expected": true,
+    "log_file_match_expected": true,
+    "note": "QA state/log paths contain duplicated run-id segment (qa_root already includes run id; service appends run-like path again) but remain under AMS_QA_STAGE1B3 root; no production writes."
+  },
+  "worker_stop": {
+    "pass": true,
+    "details": {
+      "stop_rc": 0,
+      "stop_json": {
+        "status": "stopped",
+        "pid": 4560,
+        "taskkill": 0,
+        "mode": "qa"
+      },
+      "post_stop": {
+        "pid_alive": false,
+        "port_open": false,
+        "port_8130_open": false,
+        "status_after": {
+          "rc": 0,
+          "stdout": "{\"mode\": \"qa\", \"state\": null, \"owned\": false, \"port\": 18131, \"healthHttp\": null, \"health\": {\"error\": \"<urlopen error timed out>\"}, \"blocked\": true, \"code\": \"QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION\", \"stateFile\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\\\\voice-service.json\", \"logFile\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\\\\voice.log\", \"runRoot\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\"}\n",
+          "json": {
+            "mode": "qa",
+            "state": null,
+            "owned": false,
+            "port": 18131,
+            "healthHttp": null,
+            "health": {
+              "error": "<urlopen error timed out>"
+            },
+            "blocked": true,
+            "code": "QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION",
+            "stateFile": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice-service.json",
+            "logFile": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice.log",
+            "runRoot": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run"
+          }
+        }
+      }
+    }
+  },
+  "production_snapshot_no_change": {
+    "pass": true,
+    "changed_keys": []
+  },
+  "overall": "GATE_B_PASS"
+}

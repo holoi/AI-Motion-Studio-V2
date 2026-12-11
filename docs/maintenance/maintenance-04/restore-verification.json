@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "projectCount": 21,
+  "archiveRoot": "D:\\AI-Motion-Studio-V2-QA-Archive\\maintenance-02",
+  "staging": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\restore-stage",
+  "manifestProjectCount": 21,
+  "checkedFiles": 2,
+  "failures": 0,
+  "files": [
+    {
+      "path": "v2/data/director/projects/m5_p035ab801dd8.json",
+      "sourceBytes": 5019,
+      "sourceSha256Matches": true,
+      "restoreSha256Matches": true,
+      "workspaceUntouched": true
+    },
+    {
+      "path": "v2/data/director/projects/m5_p035ab801dd8/compile.json",
+      "sourceBytes": 30417,
+      "sourceSha256Matches": true,
+      "restoreSha256Matches": true,
+      "workspaceUntouched": true
+    }
+  ],
+  "noWorkspaceWrite": true,
+  "stagingIsExternal": true
+}

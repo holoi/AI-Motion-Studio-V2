@@ -1,0 +1,39 @@
+{
+  "stage": "C2-B2A2-WAV-RESTORE-FIX",
+  "source_verified_producer_formats": [
+    {
+      "format": "/tts/download_file?path=<task_id>/<filename>",
+      "evidence": [
+        "modules/voice/backend/main.py:535 preview uses /tts/download_file?path=_preview/{preview_filename} (preview, different root)",
+        "modules/voice/backend/main.py:742 generate chunk stores f\"/tts/download_file?path={task_id}/{chunk_filename}\"",
+        "modules/voice/backend/main.py:921 regenerate stores f\"/tts/download_file?path={req.task_id}/{chunk_filename}\"",
+        "modules/voice/backend/main.py:926 regenerate response uses same format",
+        "modules/voice/backend/main.py:1162 merge returns same format"
+      ],
+      "manifest_persisted": "YES (set_chunk_audio_with_quality / update paths store chunk.audio_path)",
+      "restore_support": "YES (strictly validated: exact endpoint path, single path query, task_id match, resolve_task_file containment)"
+    }
+  ],
+  "legacy_formats_seen_in_source": [
+    {
+      "format": "plain basename (e.g. chunk_0.wav)",
+      "producer_evidence": "NOT_FOUND",
+      "restore_support_before_fix": "IMPLICITLY accepted by basename extraction (unsafe alias risk)",
+      "restore_support_after_fix": "REJECTED (fail closed as missing) because not producer-verified",
+      "status": "LEGACY_FORMAT_NOT_VERIFIED"
+    }
+  ],
+  "rejected_by_policy": [
+    "absolute POSIX path",
+    "Windows drive path",
+    "UNC path",
+    "any path with .. traversal",
+    "backslash traversal",
+    "sibling/other task path",
+    "double/missing query param",
+    "wrong endpoint/scheme/netloc",
+    "percent-encoded traversal in query value",
+    "empty/malformed/non-string"
+  ],
+  "notes": "Fix validates full original reference before basename extraction and before any exists/stat. No format change for producer output."
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<100&&!document.title.includes('DONE');i++)await sleep(100);return {title:document.title, mode:document.querySelector('#charType')?.value, moodButtons:[...document.querySelectorAll('#moods button')].map(b=>b.textContent)};})()"
+  },
+  {
+    "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/before/builder-human-no-expression.png"
+  },
+  {
+    "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));const sel=document.querySelector('#charType');sel.value='animal';sel.dispatchEvent(new Event('change'));for(let i=0;i<150&&!document.querySelector('#preview svg');i++)await sleep(100);await sleep(500);return {mode:sel.value, moods:[...document.querySelectorAll('#moods button')].map(b=>b.textContent), species:document.querySelector('#species')?.value};})()"
+  },
+  {
+    "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));const b=[...document.querySelectorAll('#moods button')].find(x=>x.dataset.mood==='happy');b.click();await sleep(400);const rig=document.querySelector('#preview')._rig;const sample=()=>({s:{matY:rig.s.matY,cuoi:rig.s.cuoi,mieng:rig.s.mieng,taiL:rig.s.taiL},mouth:(rig.svg.querySelector('[id$=\"-mieng\"]')||{}).outerHTML||null,eye:(rig.svg.querySelector('[id$=\"-matL\"]')||{}).outerHTML||null});return {at400:sample(),moodName:rig.moodName};})()"
+  },
+  {
+    "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/before/builder-animal-express-happy-400ms.png"
+  },
+  {
+    "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));await sleep(2000);const rig=document.querySelector('#preview')._rig;return {at2400:{s:{matY:rig.s.matY,cuoi:rig.s.cuoi,mieng:rig.s.mieng,taiL:rig.s.taiL}},moodName:rig.moodName,activeMoodButton:[...document.querySelectorAll('#moods button')].find(b=>b.classList.contains('active'))?.textContent||null};})()"
+  }
+]

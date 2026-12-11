@@ -1,0 +1,56 @@
+[
+ {
+  "eval": "(async()=>{\nconst sleep=(ms)=>new Promise(r=>setTimeout(r,ms));\nconst host=document.querySelector('#exprPreview')&&document.querySelector('#exprPreview').firstElementChild;\nconst rig=()=>host&&host._rig;\nconst F=['matY','nhinX','nhinY','mayL','mayR','mieng','chum','cuoi','khoc','khocY','doMa','moHoi','taiL','taiR','dongTu','dau','dauY','duoi'];\nconst face=(r=rig())=>Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)]));\nconst active=()=>[...document.querySelectorAll('#leftBody [data-act=\"preview-expr\"]')].length;\n\nfor(let i=0;i<200&&!document.title.includes('DONE');i++)await sleep(100);\nconst tab=document.querySelector('#leftTabs button[data-tab=\"expressions\"]');if(!tab)throw new Error('no expressions tab');tab.click();\nawait sleep(700);\nconst buttons=[...document.querySelectorAll('#leftBody [data-act=\"preview-expr\"]')].map(b=>b.dataset.id);\nreturn {buttons,host:!!host,rig:rig()&&rig().id,status:document.querySelector('#status')&&document.querySelector('#status').textContent};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-expressions-tab.png"
+ },
+ {
+  "eval": "(async()=>{\nconst sleep=(ms)=>new Promise(r=>setTimeout(r,ms));\nconst host=document.querySelector('#exprPreview')&&document.querySelector('#exprPreview').firstElementChild;\nconst rig=()=>host&&host._rig;\nconst F=['matY','nhinX','nhinY','mayL','mayR','mieng','chum','cuoi','khoc','khocY','doMa','moHoi','taiL','taiR','dongTu','dau','dauY','duoi'];\nconst face=(r=rig())=>Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)]));\nconst active=()=>[...document.querySelectorAll('#leftBody [data-act=\"preview-expr\"]')].length;\n\nfor(let i=0;i<200&&!document.title.includes('DONE');i++)await sleep(100);\nconst b=document.querySelector(`#leftBody [data-act=\"preview-expr\"][data-id=\"${'\"+id+\"'}\"]`);if(!b)throw new Error('no preview '+`${'\"+id+\"'}`);\nconst before=face();b.click();await sleep(450);const mid=face();const status=document.querySelector('#status')&&document.querySelector('#status').textContent;\nawait sleep(1500);const after=face();\nreturn {id:'happy',before,mid,after,changed:JSON.stringify(before)!==JSON.stringify(mid),reverted:JSON.stringify(after)===JSON.stringify(before),status,rig:rig()&&rig().id};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-happy-mid.png"
+ },
+ {
+  "eval": "(async()=>{\nconst sleep=(ms)=>new Promise(r=>setTimeout(r,ms));\nconst host=document.querySelector('#exprPreview')&&document.querySelector('#exprPreview').firstElementChild;\nconst rig=()=>host&&host._rig;\nconst F=['matY','nhinX','nhinY','mayL','mayR','mieng','chum','cuoi','khoc','khocY','doMa','moHoi','taiL','taiR','dongTu','dau','dauY','duoi'];\nconst face=(r=rig())=>Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)]));\nconst active=()=>[...document.querySelectorAll('#leftBody [data-act=\"preview-expr\"]')].length;\n\nawait sleep(1450);return {id:'happy',after:face(),active:document.querySelector('#leftBody [data-act=\"preview-expr\"]').length};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-happy-after.png"
+ },
+ {
+  "eval": "(async()=>{\nconst sleep=(ms)=>new Promise(r=>setTimeout(r,ms));\nconst host=document.querySelector('#exprPreview')&&document.querySelector('#exprPreview').firstElementChild;\nconst rig=()=>host&&host._rig;\nconst F=['matY','nhinX','nhinY','mayL','mayR','mieng','chum','cuoi','khoc','khocY','doMa','moHoi','taiL','taiR','dongTu','dau','dauY','duoi'];\nconst face=(r=rig())=>Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)]));\nconst active=()=>[...document.querySelectorAll('#leftBody [data-act=\"preview-expr\"]')].length;\n\nfor(let i=0;i<200&&!document.title.includes('DONE');i++)await sleep(100);\nconst b=document.querySelector(`#leftBody [data-act=\"preview-expr\"][data-id=\"${'\"+id+\"'}\"]`);if(!b)throw new Error('no preview '+`${'\"+id+\"'}`);\nconst before=face();b.click();await sleep(450);const mid=face();const status=document.querySelector('#status')&&document.querySelector('#status').textContent;\nawait sleep(1500);const after=face();\nreturn {id:'sad',before,mid,after,changed:JSON.stringify(before)!==JSON.stringify(mid),reverted:JSON.stringify(after)===JSON.stringify(before),status,rig:rig()&&rig().id};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-sad-mid.png"
+ },
+ {
+  "eval": "(async()=>{\nconst sleep=(ms)=>new Promise(r=>setTimeout(r,ms));\nconst host=document.querySelector('#exprPreview')&&document.querySelector('#exprPreview').firstElementChild;\nconst rig=()=>host&&host._rig;\nconst F=['matY','nhinX','nhinY','mayL','mayR','mieng','chum','cuoi','khoc','khocY','doMa','moHoi','taiL','taiR','dongTu','dau','dauY','duoi'];\nconst face=(r=rig())=>Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)]));\nconst active=()=>[...document.querySelectorAll('#leftBody [data-act=\"preview-expr\"]')].length;\n\nawait sleep(1450);return {id:'sad',after:face(),active:document.querySelector('#leftBody [data-act=\"preview-expr\"]').length};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-sad-after.png"
+ },
+ {
+  "eval": "(async()=>{\nconst sleep=(ms)=>new Promise(r=>setTimeout(r,ms));\nconst host=document.querySelector('#exprPreview')&&document.querySelector('#exprPreview').firstElementChild;\nconst rig=()=>host&&host._rig;\nconst F=['matY','nhinX','nhinY','mayL','mayR','mieng','chum','cuoi','khoc','khocY','doMa','moHoi','taiL','taiR','dongTu','dau','dauY','duoi'];\nconst face=(r=rig())=>Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)]));\nconst active=()=>[...document.querySelectorAll('#leftBody [data-act=\"preview-expr\"]')].length;\n\nfor(let i=0;i<200&&!document.title.includes('DONE');i++)await sleep(100);\nconst b=document.querySelector(`#leftBody [data-act=\"preview-expr\"][data-id=\"${'\"+id+\"'}\"]`);if(!b)throw new Error('no preview '+`${'\"+id+\"'}`);\nconst before=face();b.click();await sleep(450);const mid=face();const status=document.querySelector('#status')&&document.querySelector('#status').textContent;\nawait sleep(1500);const after=face();\nreturn {id:'angry',before,mid,after,changed:JSON.stringify(before)!==JSON.stringify(mid),reverted:JSON.stringify(after)===JSON.stringify(before),status,rig:rig()&&rig().id};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-angry-mid.png"
+ },
+ {
+  "eval": "(async()=>{\nconst sleep=(ms)=>new Promise(r=>setTimeout(r,ms));\nconst host=document.querySelector('#exprPreview')&&document.querySelector('#exprPreview').firstElementChild;\nconst rig=()=>host&&host._rig;\nconst F=['matY','nhinX','nhinY','mayL','mayR','mieng','chum','cuoi','khoc','khocY','doMa','moHoi','taiL','taiR','dongTu','dau','dauY','duoi'];\nconst face=(r=rig())=>Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)]));\nconst active=()=>[...document.querySelectorAll('#leftBody [data-act=\"preview-expr\"]')].length;\n\nawait sleep(1450);return {id:'angry',after:face(),active:document.querySelector('#leftBody [data-act=\"preview-expr\"]').length};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-angry-after.png"
+ },
+ {
+  "eval": "(async()=>{\nconst sleep=(ms)=>new Promise(r=>setTimeout(r,ms));\nconst host=document.querySelector('#exprPreview')&&document.querySelector('#exprPreview').firstElementChild;\nconst rig=()=>host&&host._rig;\nconst F=['matY','nhinX','nhinY','mayL','mayR','mieng','chum','cuoi','khoc','khocY','doMa','moHoi','taiL','taiR','dongTu','dau','dauY','duoi'];\nconst face=(r=rig())=>Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)]));\nconst active=()=>[...document.querySelectorAll('#leftBody [data-act=\"preview-expr\"]')].length;\n\nfor(let i=0;i<200&&!document.title.includes('DONE');i++)await sleep(100);\nconst b=document.querySelector(`#leftBody [data-act=\"preview-expr\"][data-id=\"${'\"+id+\"'}\"]`);if(!b)throw new Error('no preview '+`${'\"+id+\"'}`);\nconst before=face();b.click();await sleep(450);const mid=face();const status=document.querySelector('#status')&&document.querySelector('#status').textContent;\nawait sleep(1500);const after=face();\nreturn {id:'surprised',before,mid,after,changed:JSON.stringify(before)!==JSON.stringify(mid),reverted:JSON.stringify(after)===JSON.stringify(before),status,rig:rig()&&rig().id};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-surprised-mid.png"
+ },
+ {
+  "eval": "(async()=>{\nconst sleep=(ms)=>new Promise(r=>setTimeout(r,ms));\nconst host=document.querySelector('#exprPreview')&&document.querySelector('#exprPreview').firstElementChild;\nconst rig=()=>host&&host._rig;\nconst F=['matY','nhinX','nhinY','mayL','mayR','mieng','chum','cuoi','khoc','khocY','doMa','moHoi','taiL','taiR','dongTu','dau','dauY','duoi'];\nconst face=(r=rig())=>Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)]));\nconst active=()=>[...document.querySelectorAll('#leftBody [data-act=\"preview-expr\"]')].length;\n\nawait sleep(1450);return {id:'surprised',after:face(),active:document.querySelector('#leftBody [data-act=\"preview-expr\"]').length};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-surprised-after.png"
+ }
+]

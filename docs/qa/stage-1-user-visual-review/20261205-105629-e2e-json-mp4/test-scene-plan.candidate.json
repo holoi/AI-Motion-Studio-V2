@@ -1,0 +1,57 @@
+﻿{
+  "note": "CANDIDATE ONLY - NOT EXECUTED. Not validated/compiled/rendered because pipeline output isolation is blocked (see report). Field names mirror observed m4-director/1 plan example; values are placeholders where runtime-validated IDs/hashes/revisions would be required.",
+  "schemaVersion": "m4-director/1",
+  "projectId": "BLOCKED_ISOLATION_NO_PROJECT_CREATED",
+  "name": "STAGE1B_E2E_TIMING_CANDIDATE",
+  "catalogHash": "REQUIRES_EXPORTED_CONTEXT_HASH",
+  "contextRevision": "REQUIRES_EXPORTED_CONTEXT_REVISION",
+  "narrationRef": {
+    "audioSha256": "REQUIRES_IMPORTED_AUDIO_SHA256",
+    "duration": 12.0
+  },
+  "totalDuration": 12.0,
+  "orientation": "landscape",
+  "resolution": { "width": 1920, "height": 1080 },
+  "fps": 30,
+  "captions": true,
+  "casting": [
+    { "instance": "a", "characterId": "young_man", "snapshotRef": "live" }
+  ],
+  "camera": null,
+  "globalStyle": null,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0.0,
+      "end": 12.0,
+      "background": "living-room",
+      "seed": 1,
+      "characters": [
+        { "instance": "a", "assetId": "young_man", "x": 960, "height": 620, "faces": "camera" }
+      ],
+      "dialogueSegments": [
+        { "segmentId": "seg_0", "character": "a", "talking": true },
+        { "segmentId": "seg_1", "character": "a", "talking": true },
+        { "segmentId": "seg_2", "character": "a", "talking": true }
+      ],
+      "actions": [
+        { "id": "a1", "at": 0.4, "character": "a", "action": "wave", "duration": 2.25 },
+        { "id": "a2", "at": 4.2, "character": "a", "action": "nod", "duration": 1.4 },
+        { "id": "a3", "at": 6.0, "character": "a", "action": "point", "duration": 2.05, "args": [{"x":380,"y":190}] },
+        { "id": "a4", "at": 9.8, "character": "a", "action": "cheer", "duration": 1.9 }
+      ],
+      "expressions": [],
+      "props": [],
+      "cameraTracks": [ { "at": 0.0, "shot": "wide" } ],
+      "transitions": []
+    }
+  ],
+  "intended_timing_notes": {
+    "dialogue_1": "0.8-2.8s overlaps wave",
+    "pause_1": "2.8-4.0s",
+    "dialogue_2": "4.0-6.8s overlaps nod then point",
+    "pause_2": "6.8-8.0s",
+    "dialogue_3": "8.0-10.0s before cheer",
+    "cheer": "9.8-11.7s near end"
+  }
+}

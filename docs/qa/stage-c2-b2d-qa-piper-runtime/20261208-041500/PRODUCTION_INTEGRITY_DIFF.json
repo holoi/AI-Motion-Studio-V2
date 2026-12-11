@@ -1,0 +1,115 @@
+{
+  "all_same": true,
+  "diff": [
+    {
+      "path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx",
+      "before_exists": true,
+      "after_exists": true,
+      "before_sha256": "0a559df4c4eaab442e0d2007f32888f87567900dfe1a4e9f1632f64070090e17",
+      "after_sha256": "0a559df4c4eaab442e0d2007f32888f87567900dfe1a4e9f1632f64070090e17",
+      "before_file_count": null,
+      "after_file_count": null,
+      "same": true
+    },
+    {
+      "path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx.json",
+      "before_exists": true,
+      "after_exists": true,
+      "before_sha256": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+      "after_sha256": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+      "before_file_count": null,
+      "after_file_count": null,
+      "same": true
+    },
+    {
+      "path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx",
+      "before_exists": true,
+      "after_exists": true,
+      "before_sha256": "2140977786d76d834736c059dacfa553d4931dac2b2c7aaaea438bb2aa9da697",
+      "after_sha256": "2140977786d76d834736c059dacfa553d4931dac2b2c7aaaea438bb2aa9da697",
+      "before_file_count": null,
+      "after_file_count": null,
+      "same": true
+    },
+    {
+      "path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx.json",
+      "before_exists": true,
+      "after_exists": true,
+      "before_sha256": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+      "after_sha256": "971f57f8d504223fee5b40d664f503cf769baf7db21f7d2ae0554a75d07de2f8",
+      "before_file_count": null,
+      "after_file_count": null,
+      "same": true
+    },
+    {
+      "path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\registry\\voices.json",
+      "before_exists": true,
+      "after_exists": true,
+      "before_sha256": "1f9c12e7fb9e85e88efafbe4d2f789a649fd93a09bc5f2ffd86bac66e3cc4254",
+      "after_sha256": "1f9c12e7fb9e85e88efafbe4d2f789a649fd93a09bc5f2ffd86bac66e3cc4254",
+      "before_file_count": null,
+      "after_file_count": null,
+      "same": true
+    },
+    {
+      "path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\settings.json",
+      "before_exists": false,
+      "after_exists": false,
+      "before_sha256": null,
+      "after_sha256": null,
+      "before_file_count": null,
+      "after_file_count": null,
+      "same": true
+    },
+    {
+      "path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\custom_dict",
+      "before_exists": true,
+      "after_exists": true,
+      "before_sha256": null,
+      "after_sha256": null,
+      "before_file_count": 3,
+      "after_file_count": 3,
+      "same": true
+    },
+    {
+      "path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\audio",
+      "before_exists": true,
+      "after_exists": true,
+      "before_sha256": null,
+      "after_sha256": null,
+      "before_file_count": 306,
+      "after_file_count": 306,
+      "same": true
+    },
+    {
+      "path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\cache",
+      "before_exists": false,
+      "after_exists": false,
+      "before_sha256": null,
+      "after_sha256": null,
+      "before_file_count": null,
+      "after_file_count": null,
+      "same": true
+    },
+    {
+      "path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\trash",
+      "before_exists": false,
+      "after_exists": false,
+      "before_sha256": null,
+      "after_sha256": null,
+      "before_file_count": null,
+      "after_file_count": null,
+      "same": true
+    },
+    {
+      "path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\logs",
+      "before_exists": true,
+      "after_exists": true,
+      "before_sha256": null,
+      "after_sha256": null,
+      "before_file_count": 1,
+      "after_file_count": 1,
+      "same": true
+    }
+  ]
+}

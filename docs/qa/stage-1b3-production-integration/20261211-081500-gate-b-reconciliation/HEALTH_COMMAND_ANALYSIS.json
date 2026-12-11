@@ -1,0 +1,64 @@
+{
+  "question": "Why service_health_command returned blocked while direct HTTP and service status were PASS?",
+  "service_health_command": {
+    "rc": 0,
+    "stdout": "{\"mode\": \"qa\", \"http\": null, \"health\": null, \"blocked\": true, \"code\": \"QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION\"}\n",
+    "stderr": "",
+    "json": {
+      "mode": "qa",
+      "http": null,
+      "health": null,
+      "blocked": true,
+      "code": "QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION"
+    }
+  },
+  "service_status_while_running": {
+    "rc": 0,
+    "owned": true,
+    "healthHttp": 200,
+    "ready": true,
+    "state_present": true,
+    "port": 18131,
+    "pid": 4560
+  },
+  "direct_http_health": {
+    "status": 200,
+    "ready": true
+  },
+  "worker_start_status": "started",
+  "worker_stop_post": {
+    "pid_alive": false,
+    "port_open": false,
+    "port_8130_open": false,
+    "status_after": {
+      "rc": 0,
+      "stdout": "{\"mode\": \"qa\", \"state\": null, \"owned\": false, \"port\": 18131, \"healthHttp\": null, \"health\": {\"error\": \"<urlopen error timed out>\"}, \"blocked\": true, \"code\": \"QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION\", \"stateFile\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\\\\voice-service.json\", \"logFile\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\\\\voice.log\", \"runRoot\": \"D:\\\\AMS_QA_STAGE1B3\\\\20261211-081500-gate-b\\\\20261211-081500-gate-b\\\\run\"}\n",
+      "json": {
+        "mode": "qa",
+        "state": null,
+        "owned": false,
+        "port": 18131,
+        "healthHttp": null,
+        "health": {
+          "error": "<urlopen error timed out>"
+        },
+        "blocked": true,
+        "code": "QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION",
+        "stateFile": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice-service.json",
+        "logFile": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice.log",
+        "runRoot": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run"
+      }
+    }
+  },
+  "code_evidence": {
+    "file": "tools/m5_voice_service.py",
+    "health_command_behavior": "If paths.mode == 'qa', health command returns immediately: {mode:'qa', http:None, health:None, blocked:true, code:QA_WORKER_START_BLOCKED} (rc 0). It does NOT probe HTTP in QA mode.",
+    "status_command_behavior": "In QA mode, status reads state; if port exists it probes health(port) and returns owned/healthHttp/health. It sets blocked=not bool(state), code=QA_WORKER_START_BLOCKED only when no state.",
+    "implication": "The health subcommand is policy-blocked in QA mode by design/current implementation, regardless of whether a QA worker is actually running. It is not a worker/runtime health failure."
+  },
+  "timing_context": "b_check.py captured service_status, then service_health_command, then direct HTTP, then process/port/path snapshots in the same run while worker pid 4560 was alive (port open). Direct HTTP 200 and service_status owned/healthHttp 200 prove worker was healthy at that time.",
+  "classification": "CLI/policy mismatch (health subcommand QA guard) - NOT a worker health failure, NOT a network failure.",
+  "can_claim_health_command_pass": false,
+  "can_claim_worker_health_pass": true,
+  "reason": "JSON evidence shows health subcommand returned blocked by QA guard; but service_status and direct /tts/health both returned HTTP 200 ready=true while running, and start also returned ready health."
+}

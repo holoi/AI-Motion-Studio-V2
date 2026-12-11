@@ -1,0 +1,21 @@
+{
+  "run_id": "20261206-195148",
+  "captured_at": "2026-12-06T19:55:34+0700",
+  "logs_dir": {
+    "exists": true,
+    "entries": [
+      {
+        "path": "backend.log",
+        "isDir": false,
+        "bytes": 0,
+        "mtime": "2026-11-27 12:20:45"
+      }
+    ]
+  },
+  "cache_dir": {
+    "exists": false,
+    "entries": []
+  },
+  "preview_record_exists": false,
+  "note": "No preview cleanup record exists. backend.log mtime predates this run; no endpoint/log emit was executed."
+}

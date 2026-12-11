@@ -1,0 +1,40 @@
+{
+  "format": {
+    "filename": "D:\\AI-Motion-Studio-V2\\..\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\output\\s1b3_portrait_20261211-director-v2-940261a0348e.mp4",
+    "nb_streams": 2,
+    "nb_programs": 0,
+    "nb_stream_groups": 0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "format_long_name": "QuickTime / MOV",
+    "start_time": "0.000000",
+    "duration": "22.300000",
+    "size": "1885123",
+    "bit_rate": "676277",
+    "probe_score": 100,
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2avc1mp41",
+      "encoder": "Lavf63.1.102"
+    }
+  },
+  "video": {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "avg_frame_rate": "30/1",
+    "nb_frames": "669",
+    "pix_fmt": "yuv420p",
+    "duration": "22.300000",
+    "start_time": "0.000000"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "44100",
+    "channels": 1,
+    "duration": "22.279569",
+    "start_time": "0.000000",
+    "bit_rate": "125655"
+  }
+}

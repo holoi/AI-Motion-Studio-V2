@@ -1,0 +1,17 @@
+{
+  "run": "20261208-033500",
+  "c2b1": {
+    "file": "tools/tests/test_c2b1_voice_backend_config.py",
+    "command": "py -3 -m unittest -v tools.tests.test_c2b1_voice_backend_config",
+    "result": "PASS",
+    "summary": "Ran 9 tests in 5.342s OK",
+    "notes": "T05/T07 updated to new contract: import has no side effects; explicit ensure_runtime_paths() performs QA-contained init and HF env setup."
+  },
+  "c2b2c": {
+    "file": "tools/tests/test_c2b2c_consolidated_path_isolation.py",
+    "command": "py -3 -m unittest -v tools.tests.test_c2b2c_consolidated_path_isolation",
+    "result": "PASS",
+    "summary": "Ran 5 tests in 0.856s OK"
+  },
+  "contract": "Import config = no mkdir/no HF env side effect. ensure_runtime_paths() = explicit runtime init. QA dirs constrained to <QA_ROOT>/<run_id>. Dev unchanged. Invalid QA config fail-closed."
+}

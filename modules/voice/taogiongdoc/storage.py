@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
+import stat
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -18,6 +20,38 @@ def valid_task_id(task_id: str) -> str:
     return task_id
 
 
+def _is_reparse_point(path: Path, st: os.stat_result | None = None) -> bool:
+    """Detect symlink/junction/reparse point without following the final entry."""
+    try:
+        if path.is_symlink():
+            return True
+    except OSError:
+        return True
+    try:
+        if hasattr(path, "is_junction") and path.is_junction():
+            return True
+    except OSError:
+        return True
+    if st is None:
+        try:
+            st = os.lstat(path)
+        except FileNotFoundError:
+            return False
+        except OSError:
+            return True
+    attrs = getattr(st, "st_file_attributes", 0)
+    reparse_attr = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
+    if reparse_attr and (attrs & reparse_attr):
+        return True
+    # POSIX symlink fallback (lstat mode)
+    try:
+        if stat.S_ISLNK(st.st_mode):
+            return True
+    except Exception:
+        return True
+    return False
+
+
 def directory_size(path: Path) -> int:
     if not path.exists():
         return 0
@@ -27,10 +61,40 @@ def directory_size(path: Path) -> int:
 def safe_task_path(root: Path, task_id: str) -> Path:
     valid_task_id(task_id)
     root = root.resolve()
-    candidate = (root / task_id).resolve()
+    # Lexical candidate: task ID is already strict [0-9a-f]{12}, but keep explicit.
+    candidate = root / task_id
     if candidate.parent != root:
         raise ValueError("Duong dan task khong an toan")
-    return candidate
+
+    # Inspect the actual entry itself first (no follow) when it exists.
+    try:
+        st = os.lstat(candidate)
+    except FileNotFoundError:
+        st = None
+    except OSError as exc:
+        raise ValueError("Duong dan task khong an toan") from exc
+
+    if st is not None:
+        if _is_reparse_point(candidate, st):
+            raise ValueError("Duong dan task khong an toan")
+        # Real existing entry: canonical containment must still hold.
+        try:
+            resolved = candidate.resolve()
+        except OSError as exc:
+            raise ValueError("Duong dan task khong an toan") from exc
+        if resolved.parent != root or resolved.name != task_id:
+            raise ValueError("Duong dan task khong an toan")
+        return resolved
+
+    # Destination may not exist yet (e.g. move target). Allow only a safe lexical
+    # in-root path; never return a path that resolves to a different task.
+    try:
+        resolved = candidate.resolve()
+    except OSError as exc:
+        raise ValueError("Duong dan task khong an toan") from exc
+    if resolved.parent != root or resolved.name != task_id:
+        raise ValueError("Duong dan task khong an toan")
+    return resolved
 
 
 def read_manifest(task_dir: Path) -> dict:
@@ -75,7 +139,28 @@ def task_summary(task_dir: Path, location: str) -> dict:
 def list_tasks(root: Path, location: str) -> list[dict]:
     if not root.exists():
         return []
-    tasks = [task_summary(item, location) for item in root.iterdir() if item.is_dir() and TASK_ID_RE.fullmatch(item.name)]
+    tasks = []
+    root_resolved = root.resolve()
+    for item in root.iterdir():
+        if not TASK_ID_RE.fullmatch(item.name):
+            continue
+        try:
+            st = os.lstat(item)
+        except OSError:
+            continue
+        # Never follow/return symlink/junction/reparse-point task entries.
+        if _is_reparse_point(item, st):
+            continue
+        if not stat.S_ISDIR(st.st_mode):
+            continue
+        # Defense in depth: ensure the real entry resolves inside root with same id.
+        try:
+            resolved = item.resolve()
+        except OSError:
+            continue
+        if resolved.parent != root_resolved or resolved.name != item.name:
+            continue
+        tasks.append(task_summary(item, location))
     return sorted(tasks, key=lambda item: item["created_at"], reverse=True)
 
 

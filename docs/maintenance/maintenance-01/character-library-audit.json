@@ -1,0 +1,150 @@
+{
+ "records": [
+  {
+   "id": "qa_anthro_capybara",
+   "source": "upstream/built-in",
+   "type": "anthropomorphic",
+   "rigFamily": "humanoid_compatible",
+   "geometryProfile": null,
+   "qaCreated": true,
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "references": [
+    "docs/M5_8_1_ANTHROPOMORPHIC_STABILIZATION_REPORT.md",
+    "docs/M5_8_ANTHROPOMORPHIC_RUNTIME_GUIDE.md",
+    "v2/data/director/projects/m582_anthro_dialogue/context.json",
+    "v2/data/director/projects/m5_p26def00b958/context.json",
+    "v2/data/director/projects/m5_pm58anthroqa/compile.json",
+    "v2/data/director/projects/m5_pm58anthroqa/context.json",
+    "v2/data/director/projects/m5_pm58anthroqa/plan.json",
+    "v2/projects/p26def00b958/context/context.json"
+   ],
+   "proposedAction": "KEEP_REQUIRED"
+  },
+  {
+   "id": "u_animal_m53_qa1",
+   "source": "user-created",
+   "type": "animal",
+   "rigFamily": null,
+   "geometryProfile": null,
+   "qaCreated": false,
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "references": [
+    "v2/data/director/projects/m582_anthro_dialogue/context.json",
+    "v2/data/director/projects/m582_anthro_dialogue/instructions.md",
+    "v2/data/director/projects/m5_p26def00b958/context.json",
+    "v2/data/director/projects/m5_p26def00b958/instructions.md",
+    "v2/data/director/projects/m5_p6fd18ed3191/context.json",
+    "v2/data/director/projects/m5_p6fd18ed3191/instructions.md",
+    "v2/data/director/projects/m5_pm58anthroqa/context.json",
+    "v2/data/director/projects/m5_pm58anthroqa/instructions.md"
+   ],
+   "proposedAction": "KEEP_REQUIRED"
+  },
+  {
+   "id": "u_animal_m54_qa1",
+   "source": "user-created",
+   "type": "animal",
+   "rigFamily": "quadruped",
+   "geometryProfile": null,
+   "qaCreated": false,
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "references": [
+    "v2/data/director/projects/m582_anthro_dialogue/context.json",
+    "v2/data/director/projects/m582_anthro_dialogue/instructions.md",
+    "v2/data/director/projects/m5_p26def00b958/context.json",
+    "v2/data/director/projects/m5_p26def00b958/instructions.md",
+    "v2/data/director/projects/m5_p6fd18ed3191/context.json",
+    "v2/data/director/projects/m5_p6fd18ed3191/instructions.md",
+    "v2/data/director/projects/m5_pm58anthroqa/context.json",
+    "v2/data/director/projects/m5_pm58anthroqa/instructions.md"
+   ],
+   "proposedAction": "KEEP_REQUIRED"
+  },
+  {
+   "id": "u_anthro_m581_a",
+   "source": "user-created",
+   "type": "anthropomorphic",
+   "rigFamily": "humanoid_compatible",
+   "geometryProfile": null,
+   "qaCreated": true,
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "references": [
+    "docs/M5_8_1_ANTHROPOMORPHIC_STABILIZATION_REPORT.md",
+    "docs/M5_8_2_FINAL_PRODUCTION_HOTFIX_REPORT.md",
+    "v2/data/director/projects/m582_anthro_dialogue.json",
+    "v2/data/director/projects/m5_pm581_stabilize.json",
+    "v2/data/director/projects/m582_anthro_dialogue/compile.json",
+    "v2/data/director/projects/m582_anthro_dialogue/plan.json",
+    "v2/data/director/projects/m5_pm581_stabilize/compile.json",
+    "v2/data/director/projects/m5_pm581_stabilize/plan.json"
+   ],
+   "proposedAction": "KEEP_REQUIRED"
+  },
+  {
+   "id": "u_anthro_m581_b",
+   "source": "user-created",
+   "type": "anthropomorphic",
+   "rigFamily": "humanoid_compatible",
+   "geometryProfile": null,
+   "qaCreated": true,
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "references": [
+    "docs/M5_8_1_ANTHROPOMORPHIC_STABILIZATION_REPORT.md",
+    "docs/M5_8_2_FINAL_PRODUCTION_HOTFIX_REPORT.md",
+    "v2/data/director/projects/m582_anthro_dialogue.json",
+    "v2/data/director/projects/m5_pm581_stabilize.json",
+    "v2/data/director/projects/m582_anthro_dialogue/compile.json",
+    "v2/data/director/projects/m582_anthro_dialogue/plan.json",
+    "v2/data/director/projects/m5_pm581_stabilize/compile.json",
+    "v2/data/director/projects/m5_pm581_stabilize/plan.json"
+   ],
+   "proposedAction": "KEEP_REQUIRED"
+  },
+  {
+   "id": "u_character_15f55ff6",
+   "source": "user-created",
+   "type": null,
+   "rigFamily": null,
+   "geometryProfile": null,
+   "qaCreated": false,
+   "referenceStatus": "HISTORICAL_EVIDENCE_REFERENCE",
+   "references": [
+    "characters/v2-records.js",
+    "dist/character.iife.js",
+    "dist/character.slim.js",
+    "docs/MILESTONE_2_FINAL_REPORT.md",
+    "docs/MILESTONE_3_1_FINAL_REPORT.md",
+    "docs/MILESTONE_3_FINAL_REPORT.md",
+    "docs/qa/m2-api-verification.txt",
+    "docs/qa/m2-persistence.txt"
+   ],
+   "proposedAction": "REVIEW_REQUIRED"
+  },
+  {
+   "id": "u_human_m54_qa1",
+   "source": "user-created",
+   "type": "human",
+   "rigFamily": "humanoid",
+   "geometryProfile": null,
+   "qaCreated": false,
+   "referenceStatus": "ACTIVE_REFERENCE",
+   "references": [
+    "v2/data/director/projects/m582_anthro_dialogue/context.json",
+    "v2/data/director/projects/m5_p26def00b958/context.json",
+    "v2/data/director/projects/m5_p6fd18ed3191/context.json",
+    "v2/data/director/projects/m5_pm58anthroqa/context.json",
+    "v2/projects/p26def00b958/context/context.json",
+    "v2/scenes/m4_m582_anthro_dialogue_s1/character.slim.js",
+    "v2/scenes/m4_m5_p6fd18ed3191_m56_dialogue_qa/character.slim.js",
+    "v2/scenes/m4_m5_pm581_stabilize_s1/character.slim.js"
+   ],
+   "proposedAction": "KEEP_REQUIRED"
+  }
+ ],
+ "specialIds": {
+  "qa_anthro_capybara": true,
+  "u_anthro_m581_a": true,
+  "u_anthro_m581_b": true
+ },
+ "note": "characters/v2-records.js is user-owned and must remain untouched; future separation of QA characters from production library is design-only."
+}

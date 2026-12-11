@@ -1,0 +1,231 @@
+diff --git a/v2/scene.html b/v2/scene.html
+index 03a8443..f3bafbc 100644
+--- a/v2/scene.html
++++ b/v2/scene.html
+@@ -5,6 +5,7 @@
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>AI-Motion-Studio V2 ┬╖ Scene Studio</title>
+ <link rel="stylesheet" href="shell.css">
++<script src="../vendor/gsap-3.15.1.min.js"></script>
+ </head>
+ <body>
+ <main class="shell-main scene-main">
+@@ -140,6 +141,8 @@ const state = {
+   durationSource: 'estimate', rawTimelineDuration: 0, viewMode: 'fit', previewSize: null,
+   playhead: 0, playing: false, ticker: null, sceneListLoaded: false,
+   renderJob: null, renderTimer: null,
++  actionPreviewTl: null, actionPreviewId: '',
++  exprPreviewTl: null, exprPreviewId: '',
+ };
+ 
+ const SCENE_ID = /^[a-z][a-z0-9_-]{0,63}$/;
+@@ -305,6 +308,8 @@ function renderToolbar() {
+ function renderLeft() {
+   const lib = state.library;
+   if (!lib) return;
++  stopActionPreview();
++  stopExprPreview();
+   $('libCount').textContent = `${lib.counts.props} prop ┬╖ ${lib.counts.actions} action ┬╖ ${lib.counts.expressions} mood`;
+   document.querySelectorAll('#leftTabs button').forEach((button) => {
+     button.classList.toggle('active', button.dataset.tab === state.tab);
+@@ -420,6 +425,12 @@ function actionsPanel() {
+       <button class="btn small" type="button" data-act="quick-action" data-id="standUp">Test standUp</button>
+     </div>
+     <div id="actionPreview" class="preview-stage" style="aspect-ratio:400/300"><div style="inset:4px"></div></div>
++    <div class="btn-row" style="margin-top:8px;gap:6px;flex-wrap:wrap">
++      <button class="btn small" type="button" data-act="action-play">Γû╢ Ph├ít</button>
++      <button class="btn small" type="button" data-act="action-pause">Γ¥ÜΓ¥Ü Tß║ím dß╗½ng</button>
++      <button class="btn small" type="button" data-act="action-restart">Γå║ Restart</button>
++      <span class="muted" id="actionPreviewStatus" style="font-size:12px"></span>
++    </div>
+     <div class="action-list" style="margin-top:10px">${rows || '<p class="muted">Kh├┤ng c├│ action khß╗¢p.</p>'}</div>`;
+ }
+ 
+@@ -1128,26 +1139,134 @@ async function rigFor(id) {
+   return mount(previewHost(id === '__expr__' ? 'expr' : 'action'), record || (option ? null : null), { config, view: FULL_VIEW });
+ }
+ 
++function stopActionPreview() {
++  const tl = state.actionPreviewTl;
++  if (tl && typeof tl.kill === 'function') {
++    try { tl.pause(0); tl.kill(); } catch {}
++  }
++  state.actionPreviewTl = null;
++}
++
++function setActionPreviewStatus(text) {
++  const el = document.getElementById('actionPreviewStatus');
++  if (el) el.textContent = text || '';
++}
++
++function playActionPreview() {
++  const tl = state.actionPreviewTl;
++  if (!tl) { note('Ch╞░a c├│ action preview ─æß╗â ph├ít', 'warn'); return; }
++  tl.play();
++  setActionPreviewStatus('─Éang ph├ít: ' + (state.actionPreviewId || ''));
++}
++
++function pauseActionPreview() {
++  const tl = state.actionPreviewTl;
++  if (!tl) { note('Ch╞░a c├│ action preview ─æß╗â tß║ím dß╗½ng', 'warn'); return; }
++  tl.pause();
++  setActionPreviewStatus('Tß║ím dß╗½ng: ' + (state.actionPreviewId || ''));
++}
++
++function restartActionPreview() {
++  const tl = state.actionPreviewTl;
++  if (!tl) { note('Ch╞░a c├│ action preview ─æß╗â restart', 'warn'); return; }
++  tl.pause(0);
++  tl.play();
++  setActionPreviewStatus('Restart: ' + (state.actionPreviewId || ''));
++}
++
+ async function previewAction(id) {
+-  const row = state.library.actions.find((item) => item.id === id);
+-  if (!row) return;
++  let row = state.library && state.library.actions && state.library.actions.find((item) => item.id === id);
++
++  if (!row) {
++    try {
++      const catalogResp = await fetch('/tools/action-catalog.json', { cache: 'no-store' });
++      if (!catalogResp.ok) throw new Error('HTTP ' + catalogResp.status);
++      const catalog = await catalogResp.json();
++      const people = Array.isArray(catalog.people) ? catalog.people : [];
++      const catalogEntry = people.find((item) => item.label === id || item.id === id);
++      if (catalogEntry && Array.isArray(catalogEntry.steps) && catalogEntry.steps.length) {
++        row = { id: catalogEntry.label || catalogEntry.id || id, kind: 'catalog', steps: catalogEntry.steps };
++      }
++    } catch (e) {
++      console.warn('[scene] catalog fallback failed', e);
++    }
++  }
++
++  if (!row) {
++    const allActions = (state.library && state.library.allActions) || [];
++    row = allActions.find((item) => item.id === id) || allActions.find((item) => item.label === id);
++  }
++
++  if (!row) {
++    note('Kh├┤ng t├¼m thß║Ñy action ID: ' + id, 'err');
++    setActionPreviewStatus('Lß╗ùi: kh├┤ng t├¼m thß║Ñy action');
++    return;
++  }
++
++  const steps = Array.isArray(row.steps) ? clone(row.steps) : [];
++  if (!steps.length) {
++    note('Action kh├┤ng c├│ steps hß╗úp lß╗ç: ' + id, 'err');
++    setActionPreviewStatus('Lß╗ùi: action kh├┤ng c├│ steps');
++    return;
++  }
++
+   const character = state.selected.kind === 'character' && scene().characters[state.selected.index]
+     ? scene().characters[state.selected.index] : scene().characters[0];
++  stopActionPreview();
+   const rig = await rigFor(character ? character.id : 'default');
+-  sequence(rig, clone(row.steps || []), { gap: 0.08 });
+-  rig.render();
+-  status(`Preview ${row.kind}: ${id}`);
++
++  const actionName = Array.isArray(steps[0]) ? steps[0][0] : steps[0];
++  if (typeof actionName !== 'string' || typeof rig[actionName] !== 'function') {
++    const msg = 'Rig kh├┤ng hß╗ù trß╗ú action: ' + String(actionName);
++    note(msg, 'err');
++    setActionPreviewStatus('Lß╗ùi: ' + String(actionName));
++    status(msg);
++    console.error('[scene] previewAction unsupported', { id, actionName, character: character ? character.id : null });
++    return;
++  }
++
++  try {
++    const tl = sequence(rig, steps, { gap: 0.08 });
++    state.actionPreviewTl = tl;
++    state.actionPreviewId = id;
++    rig.render();
++    if (tl && typeof tl.play === 'function') tl.play();
++    setActionPreviewStatus('─Éang ph├ít: ' + id);
++    status(`Preview ${row.kind || 'action'}: ${id}`);
++  } catch (err) {
++    console.error('[scene] previewAction failed', err);
++    note('Preview lß╗ùi: ' + (err && err.message ? err.message : String(err)), 'err');
++    setActionPreviewStatus('Lß╗ùi preview');
++  }
++}
++
++function stopExprPreview() {
++  const tl = state.exprPreviewTl;
++  if (tl && typeof tl.kill === 'function') {
++    try { tl.pause(0); tl.kill(); } catch {}
++  }
++  state.exprPreviewTl = null;
+ }
+ 
+ async function previewExpression(id) {
+   const character = state.selected.kind === 'character' && scene().characters[state.selected.index]
+     ? scene().characters[state.selected.index] : scene().characters[0];
++  stopExprPreview();
+   const rig = await mount(previewHost('expr'), (optionFor(character ? character.id : 'default') || {}).record || null,
+     { config: character && state.project.snapshots[character.id] ? state.project.snapshots[character.id] : undefined });
+   setView(rig, 'face');
+-  sequence(rig, [['express', id, 1.2]], { gap: 0 });
+-  rig.render();
+-  state.expression = id;
++  try {
++    const tl = sequence(rig, [['express', id, 1.2]], { gap: 0 });
++    state.exprPreviewTl = tl;
++    state.exprPreviewId = id;
++    state.expression = id;
++    rig.render();
++    if (tl && typeof tl.play === 'function') tl.play();
++    status('Preview expression: ' + id);
++  } catch (err) {
++    console.error('[scene] previewExpression failed', err);
++    note('Preview expression lß╗ùi: ' + (err && err.message ? err.message : String(err)), 'err');
++  }
+ }
+ 
+ function slowPause(row) {
+@@ -1466,6 +1585,9 @@ function wire() {
+       else if (action === 'preview-action') await previewAction(id);
+       else if (action === 'add-action') addActionToTurn(id, state.selected.kind === 'turn' ? state.selected.index : null);
+       else if (action === 'quick-action') { await previewAction(id); addActionToTurn(id, state.selected.kind === 'turn' ? state.selected.index : null); }
++      else if (action === 'action-play') playActionPreview();
++      else if (action === 'action-pause') pauseActionPreview();
++      else if (action === 'action-restart') restartActionPreview();
+       else if (action === 'preview-expr') await previewExpression(id);
+       else if (action === 'apply-expr') applyExpression(id);
+     } catch (error) {
+@@ -1585,6 +1707,7 @@ window.__m3 = {
+   save, build, validate, seek, newScene,
+   importData, exportFiles, openRenderModal, closeRenderModal,
+   addTurn, moveTurn, deleteTurn, applyExpression, addActionToTurn, previewAction,
++  playActionPreview, pauseActionPreview, restartActionPreview,
+   durationInfo: () => ({ duration: timelineDuration(), source: state.durationSource,
+     rawTimelineDuration: state.rawTimelineDuration, previewSize: state.previewSize }),
+   validation: () => state.validation,
+@@ -1599,6 +1722,7 @@ window.__m3 = {
+     build: state.build ? { ok: state.build.ok, duration: state.build.duration } : null,
+   }),
+ };
++window.__scene = window.__m3;
+ 
+ main();
+ </script>
+diff --git a/v2/shared.js b/v2/shared.js
+index 0cf030d..62a9d5f 100644
+--- a/v2/shared.js
++++ b/v2/shared.js
+@@ -412,7 +412,13 @@ export function play(rig, actionId) {
+   if (!rig) return null;
+   setView(rig, 'body');
+   rig.datNghi();
+-  return sequence(rig, [[actionId, 1.6]], { gap: 0 });
++  if (rig._previewTl && typeof rig._previewTl.kill === 'function') {
++    try { rig._previewTl.pause(0); rig._previewTl.kill(); } catch {}
++  }
++  const tl = sequence(rig, [[actionId, 1.6]], { gap: 0 });
++  rig._previewTl = tl;
++  if (tl && typeof tl.play === 'function') tl.play();
++  return tl;
+ }
+ 
+ /** ß║ónh thumbnail PNG tß╗½ ch├¡nh SVG cß╗ºa rig ΓÇö kh├┤ng chß╗Ñp m├án h├¼nh, kh├┤ng phß╗Ñ thuß╗Öc CSS ngo├ái. */

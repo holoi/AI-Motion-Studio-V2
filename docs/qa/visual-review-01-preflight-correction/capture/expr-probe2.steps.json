@@ -1,0 +1,5 @@
+[
+  {"eval":"(()=>{const b=document.querySelector('#leftTabs [data-tab=\"expressions\"]'); b&&b.click(); return JSON.stringify({tab:!!b});})()"},
+  {"eval":"(()=>{const b=document.querySelector('[data-act=\"preview-expr\"][data-id=\"happy\"]'); b&&b.click(); return JSON.stringify({btn:!!b});})()"},
+  {"eval":"(async()=>{await new Promise(r=>setTimeout(r,1500)); const st=window.__scene&&window.__scene.state; const host=document.getElementById('exprPreview'); return JSON.stringify({hasState:!!st,keys:st?Object.keys(st).filter(k=>/expr/i.test(k)):[],exprPreviewId:st?st.exprPreviewId:null,hasTl:!!(st&&st.exprPreviewTl),hostRig:!!(host&&host._rig),svg:!!(host&&host.querySelector('svg')),viewBox:host&&host.querySelector('svg')?host.querySelector('svg').getAttribute('viewBox'):null});})()"}
+]

@@ -1,0 +1,18 @@
+{
+  "gate": "GATE_B",
+  "final_decision": "GATE_B_PASS_WITH_OBSERVATIONS",
+  "rationale": [
+    "Worker start/health/readiness/ownership/stop all proven by evidence: start rc=0 pid=4560 port=18131; direct HTTP 200 ready=true; service status owned=true healthHttp=200; CIM command line matches expected uvicorn app on port 18131; stop rc=0 pid dead port closed 8130 closed.",
+    "Health-command 'blocked' is explained by m5_voice_service.py health subcommand QA guard (returns blocked in QA mode without probing). This is a CLI/policy/reporting mismatch, not worker failure.",
+    "command_line_contains_expected=false is an assertion bug in TEST_RESULTS generator (bad Python escaping / \\v \\b in literal). Actual command line contains expected port/app/backend path; ownership pass is valid.",
+    "Path duplication (run-id nested twice) exists inside QA root only; actual files are under QA root; production snapshot unchanged. No production path leak."
+  ],
+  "blocking_issues": [],
+  "non_blocking_observations": [
+    "m5_voice_service.py health subcommand returns blocked for QA mode even when worker is running; status subcommand does probe. Consider aligning behavior or documenting.",
+    "QA root/run-id composition produced nested duplicated run-id path inside QA root. Should be normalized (minor).",
+    "TEST_RESULTS generator had string-escape assertion bug for command-line check."
+  ],
+  "gate_c_allowed": true,
+  "recommended_next_minimal_step": "Proceed to Gate C only with the same controlled QA discipline (new QA run root naming that avoids duplication if possible, explicit service-manager status + direct HTTP health checks, no TTS model download). Record the health-command QA-guard behavior as known observation; do not treat it as worker failure."
+}

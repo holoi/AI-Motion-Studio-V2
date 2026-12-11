@@ -1,0 +1,91 @@
+﻿{
+    "generatedAt":  "2026-12-06T11:10:04.7936311+07:00",
+    "files":  [
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/_ref_m5_audit_head.txt",
+                      "sha256":  "a15032c590ad560a347374e4c32e375704fa0014fb74c3fb08ecd62087a8ead0",
+                      "bytes":  5695
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/_ref_voice_audit_head.txt",
+                      "sha256":  "5691d0f9809e6f94ba8cf7ec02ee17098491563a4cbeaea326f3f6e6e4306b1f",
+                      "bytes":  9263
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/C2_IMPLEMENTATION_TEST_PLAN.md",
+                      "sha256":  "22faef78c5a10769758b40b7460e5739f7546bfd79987a41d16cc44b703482ba",
+                      "bytes":  3240
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/C2_PREFLIGHT_REPORT.md",
+                      "sha256":  "d20df917661a3553ab39d8e0329533e967afee258a3ba81cb7147ef01a91b359",
+                      "bytes":  10565
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/GIT_AFTER.txt",
+                      "sha256":  "bf3630932330ea2d358d4dbbf42020c737254e587b0b88cb9c935f86ed689aa4",
+                      "bytes":  35870
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/GIT_BEFORE.txt",
+                      "sha256":  "bf3630932330ea2d358d4dbbf42020c737254e587b0b88cb9c935f86ed689aa4",
+                      "bytes":  35870
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/GIT_BRANCH.txt",
+                      "sha256":  "da5f7e322467c3f64f71bd96a56df3b39697dbfe14b3be5dd19e2dfae492d4b2",
+                      "bytes":  18
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/GIT_DIFF_CACHED_STAT.txt",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "bytes":  0
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/GIT_DIFF_STAT.txt",
+                      "sha256":  "d0acefc69662582b04db8dcef45f3e66f6354bae9eb3191b2a6ede1c33711c88",
+                      "bytes":  1736
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/GIT_HEAD.txt",
+                      "sha256":  "8abafc01c6fa74f31b1e84fc6e71725c8e9f470cef3c1b809d0e0abcf846e3f0",
+                      "bytes":  86
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/GIT_STATUS_SHORT.txt",
+                      "sha256":  "bf3630932330ea2d358d4dbbf42020c737254e587b0b88cb9c935f86ed689aa4",
+                      "bytes":  35870
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/INTEGRATION_ORDER_PLAN.md",
+                      "sha256":  "4fa4bcc512cf85ffd01dcbcc91150fd462a59b666548a16eed5903dee03b30c7",
+                      "bytes":  4082
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/PATH_CALLSITE_MATRIX.csv",
+                      "sha256":  "457616be249bdd56a2fe58e6da982d36587bbf7a044f297d58b01b9c995b4fb4",
+                      "bytes":  11194
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/PATH_CALLSITE_MATRIX.json",
+                      "sha256":  "1aafa6202fed55ac8ced3ade829cff719dcbba046d814422823e513404423954",
+                      "bytes":  17010
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/PATH_MANAGER_KEY_COVERAGE.json",
+                      "sha256":  "8ea4cfc038898bf87ec63d9ccfde946a1b4ccfab439e5b868f9c3c8a7b0e8dba",
+                      "bytes":  4587
+                  },
+                  {
+                      "path":  "docs/qa/stage-c2-preflight/20261206-120000/RUNTIME_PATH_GAPS.json",
+                      "sha256":  "51c79b60f78b3a883ead6a9cc88886bf5834cff6babdbdb0545189eb8b75b5ff",
+                      "bytes":  4716
+                  }
+              ],
+    "stage":  "C2-prefilight",
+    "notes":  [
+                  "Read-only audit; no runtime source/config/data changed",
+                  "No server/worker/compile/TTS/render started",
+                  "Pre-existing dirty worktree left untouched"
+              ]
+}

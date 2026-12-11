@@ -1,0 +1,111 @@
+{
+  "run_id": "20261206-195148",
+  "command": "python -m unittest tools.tests.test_c2b2b1_voice_backend_write_paths -v",
+  "test_output": "TEST_OUTPUT.txt",
+  "test_summary": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "ok": true
+  },
+  "development_paths": {
+    "mode": "development",
+    "project_root": "D:\\AI-Motion-Studio-V2",
+    "qa_root": null,
+    "run_id": null,
+    "log_dir": "D:\\AI-Motion-Studio-V2\\modules\\voice\\logs",
+    "preview_cleanup_record_file": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\cache\\m4-preview-cleanup-record.json"
+  },
+  "qa_paths_example": {
+    "mode": "qa",
+    "qa_root": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpp6_p2l1v\\qa",
+    "run_id": "run_b2b1_path_check",
+    "log_dir": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpp6_p2l1v\\qa\\run_b2b1_path_check\\modules\\voice\\logs",
+    "preview_cleanup_record_file": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpp6_p2l1v\\qa\\run_b2b1_path_check\\modules\\voice\\data\\cache\\m4-preview-cleanup-record.json",
+    "log_inside_qa_run": true,
+    "record_inside_qa_run": true,
+    "qa_root_unchanged_by_resolution": true,
+    "qa_run_created_by_resolution": false
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "name": "Development LOG_DIR",
+      "result": "PASS",
+      "evidence": "log_dir == D:/AI-Motion-Studio-V2/modules/voice/logs"
+    },
+    {
+      "id": "T02",
+      "name": "QA LOG_DIR",
+      "result": "PASS",
+      "evidence": "log_dir is inside <qa_root>/<run_id> and not under project root"
+    },
+    {
+      "id": "T03",
+      "name": "Import-time LOG_DIR",
+      "result": "PASS",
+      "evidence": "static AST: no LOG_DIR.mkdir, no base RotatingFileHandler import; backend_paths import leaves prod logs/cache unchanged. main.py import not executed (config/CUSTOM_DICT side effects out of scope)."
+    },
+    {
+      "id": "T04",
+      "name": "Lazy log directory",
+      "result": "PASS",
+      "evidence": "handler.stream is None after construction; directory/file created only on first emit"
+    },
+    {
+      "id": "T05",
+      "name": "QA path invalid",
+      "result": "PASS",
+      "evidence": "missing root/run, relative root, missing dir, project-root qa_root, bad mode, dev+qa mix all raise BackendWritePathError"
+    },
+    {
+      "id": "T06",
+      "name": "QA path traversal",
+      "result": "PASS",
+      "evidence": ".., ../escape, ..\\escape, a/b, a\\b, ., empty, C:bad, UNC all rejected"
+    },
+    {
+      "id": "T07",
+      "name": "Preview cleanup dev path",
+      "result": "PASS",
+      "evidence": "record == D:/AI-Motion-Studio-V2/modules/voice/data/cache/m4-preview-cleanup-record.json"
+    },
+    {
+      "id": "T08",
+      "name": "Preview cleanup QA path",
+      "result": "PASS",
+      "evidence": "record is inside QA run root and not under production cache"
+    },
+    {
+      "id": "T09",
+      "name": "Preview record read/write resolver",
+      "result": "PASS",
+      "evidence": "one PREVIEW_CLEANUP_RECORD assignment; preview_apply uses that constant; no literal filename in main.py; no read callsite exists"
+    },
+    {
+      "id": "T10",
+      "name": "QA production fallback",
+      "result": "PASS",
+      "evidence": "QA log/record are not under production log/cache; one LOG_DIR assignment and no mkdir; invalid config raises instead of falling back"
+    },
+    {
+      "id": "T11",
+      "name": "Existing preview lifecycle",
+      "result": "PASS",
+      "evidence": "AST confirms preview_plan and preview_apply calls remain in preview_tts"
+    },
+    {
+      "id": "T12",
+      "name": "Existing Path Manager tests",
+      "result": "PASS",
+      "evidence": "10 tests, 9 pass + 1 environment-limited skip; subprocess exit 0"
+    }
+  ],
+  "limitations": [
+    "T03 does not import main.py because config/main import has known C2-B1 and CUSTOM_DICT_DIR side effects.",
+    "T09 read path: no read callsite exists; only the write call is present and uses the shared constant.",
+    "T11 is static AST evidence, not an endpoint/TTS execution.",
+    "No Voice Worker, port 8130, TTS, model, audio, dialogue, FFmpeg, render, or endpoint was invoked."
+  ],
+  "status": "PASS"
+}

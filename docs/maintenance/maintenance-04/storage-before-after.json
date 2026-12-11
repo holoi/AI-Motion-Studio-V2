@@ -1,0 +1,32 @@
+{
+  "type": "STORAGE_BEFORE_AFTER",
+  "generatedAt": "2026-11-30 03:34:05",
+  "before": {
+    "bytes": 1683933151,
+    "files": 12556,
+    "directories": 2132,
+    "note": "Measured in Phase 0 before any Maintenance 04 source change."
+  },
+  "after": {
+    "bytes": 1684206471,
+    "files": 12573,
+    "directories": 2133,
+    "exists": true,
+    "note": "Measured after implementation; report files add bytes, no production data was deleted."
+  },
+  "deltaBytes": 273320,
+  "productionBytesDeleted": 0,
+  "productionFilesDeleted": 0,
+  "candidateBytes": 547064,
+  "filesRetainedBecauseReferenced": 214,
+  "filesWithUnknownOwnership": 0,
+  "breakdown": {
+    "renderIntermediateBytes": 239382747,
+    "renderCandidateBytes": 0,
+    "previewTotalBytes": 138744,
+    "previewCandidateBytes": 138744,
+    "ttsReadOnlyCandidateBytes": 408320,
+    "ttsAuditedFiles": 190
+  },
+  "note": "No bulk deletion: all cleanup was exercised on TEST_FIXTURE outside the workspace."
+}

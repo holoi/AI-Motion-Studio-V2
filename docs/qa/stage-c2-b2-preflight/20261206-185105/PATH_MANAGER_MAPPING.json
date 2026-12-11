@@ -1,0 +1,91 @@
+{
+  "stage": "C2-B2-PREFLIGHT",
+  "mapping": {
+    "mapped_by_config_c2b1": [
+      {
+        "path": "DATA_DIR",
+        "key": "voice_data_root",
+        "notes": "config-owned"
+      },
+      {
+        "path": "OUTPUT_DIR",
+        "key": "voice_audio_root",
+        "notes": "config-owned"
+      },
+      {
+        "path": "CUSTOM_DICT_DIR",
+        "key": "voice_custom_dict_root",
+        "notes": "config-owned"
+      },
+      {
+        "path": "SETTINGS_FILE",
+        "key": "voice_settings_file",
+        "notes": "config-owned"
+      },
+      {
+        "path": "RESOURCE_DIR/models",
+        "key": "source_voice_models_dir",
+        "notes": "immutable source"
+      },
+      {
+        "path": "HF cache (setup_hf_env)",
+        "key": "voice_hf_cache_root",
+        "notes": "config-owned after C2-B1"
+      },
+      {
+        "path": "cache dir",
+        "key": "voice_cache_root",
+        "notes": "config-owned after C2-B1 (not directly used in main.py constants)"
+      },
+      {
+        "path": "logs dir",
+        "key": "voice_logs_root",
+        "notes": "config exposes; main.py currently hardcodes LOG_DIR separately"
+      },
+      {
+        "path": "trash dir",
+        "key": "voice_trash_root",
+        "notes": "config exposes; main.py usage needs confirmation"
+      }
+    ],
+    "main_py_hardcoded_or_unmapped": [
+      {
+        "path": "LOG_DIR = PROJECT_ROOT/'modules'/'voice'/'logs'",
+        "issue": "hardcoded bypasses config/path manager",
+        "key": "voice_logs_root",
+        "severity": "HIGH"
+      },
+      {
+        "path": "PROJECT_ROOT/'data'/'cache'/'m4-preview-cleanup-record.json'",
+        "issue": "hardcoded project cache write (pre-existing dirty)",
+        "key": "UNMAPPED",
+        "severity": "CRITICAL"
+      },
+      {
+        "path": "TRASH_DIR (exact definition/use)",
+        "issue": "needs confirmation; likely hardcoded",
+        "key": "voice_trash_root (expected)",
+        "severity": "CRITICAL"
+      },
+      {
+        "path": "cache_audio used by cleanup_storage",
+        "issue": "needs confirmation; may bypass config key",
+        "key": "voice_cache_root or voice_audio_root",
+        "severity": "HIGH"
+      },
+      {
+        "path": "open_folder user-supplied path",
+        "issue": "arbitrary path mkdir/open risk",
+        "key": "UNMAPPED / must be policy-blocked",
+        "severity": "CRITICAL"
+      }
+    ],
+    "needs_new_keys_or_policy": [
+      "preview cleanup record path (project data/cache) - map to QA-contained cache/log location or add explicit key",
+      "worker-error.log location decision (DATA_DIR vs voice_logs_root)",
+      "temp/work dir policy for ffmpeg merge (OS temp acceptable if outputs contained)",
+      "open_folder allowlist/containment policy (or disable in QA)",
+      "task_id/filename containment guard for path params used in file joins"
+    ]
+  }
+}

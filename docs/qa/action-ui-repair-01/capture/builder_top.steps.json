@@ -1,0 +1,1 @@
+[{"eval": "(async()=>{for(let i=0;i<120;i++){await new Promise(r=>setTimeout(r,50));if(document.getElementById('preview')._rig&&document.querySelectorAll('#actions [data-action]').length)break;}return true;})()"},{"screenshot":"docs/qa/action-ui-repair-01/screenshots/after/builder-top-1440x1000.png"}]

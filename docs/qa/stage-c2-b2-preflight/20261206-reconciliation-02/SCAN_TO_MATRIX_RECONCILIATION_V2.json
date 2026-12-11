@@ -1,0 +1,1099 @@
+{
+  "stage": "C2-B2-PREFLIGHT-RECONCILIATION-02",
+  "source_scan": "docs/qa/stage-c2-b2-preflight/20261206-185105/_scan.json",
+  "source_matrix": "docs/qa/stage-c2-b2-preflight/20261206-185105/FILESYSTEM_OPERATION_MATRIX.json",
+  "source_reconciliation_v1": "docs/qa/stage-c2-b2-preflight/20261206-reconciliation/SCAN_TO_MATRIX_RECONCILIATION.json",
+  "summary": {
+    "total_scan_findings": 70,
+    "total_matrix_operations": 52,
+    "mapped_direct": 44,
+    "mapped_nearby": 18,
+    "duplicate_or_combined": 6,
+    "excluded_non_mutating": 2,
+    "not_reconciled": 0
+  },
+  "rows": [
+    {
+      "scan_finding_index": 1,
+      "source_line": 64,
+      "function": "<module>",
+      "kind": "mkdir",
+      "text": "LOG_DIR.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        0
+      ],
+      "matrix_operation_ids": [
+        "OP_001"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 2,
+      "source_line": 138,
+      "function": "_load_pause_config",
+      "kind": "exists",
+      "text": "if PAUSE_FILE.exists():",
+      "matrix_operation_indexes": [
+        5,
+        6
+      ],
+      "matrix_operation_ids": [
+        "OP_006",
+        "OP_007"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 3,
+      "source_line": 140,
+      "function": "_load_pause_config",
+      "kind": "read_text",
+      "text": "cfg = json.loads(PAUSE_FILE.read_text(encoding=\"utf-8\"))",
+      "matrix_operation_indexes": [
+        6
+      ],
+      "matrix_operation_ids": [
+        "OP_007"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 4,
+      "source_line": 153,
+      "function": "_save_pause_config",
+      "kind": "mkdir",
+      "text": "PAUSE_FILE.parent.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        7
+      ],
+      "matrix_operation_ids": [
+        "OP_008"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 5,
+      "source_line": 155,
+      "function": "_save_pause_config",
+      "kind": "write_text",
+      "text": "PAUSE_FILE.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        8
+      ],
+      "matrix_operation_ids": [
+        "OP_009"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 6,
+      "source_line": 290,
+      "function": "task_dir",
+      "kind": "mkdir",
+      "text": "d.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        9
+      ],
+      "matrix_operation_ids": [
+        "OP_010"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 7,
+      "source_line": 468,
+      "function": "voice_audio",
+      "kind": "exists",
+      "text": "if p.exists():",
+      "matrix_operation_indexes": [
+        10
+      ],
+      "matrix_operation_ids": [
+        "OP_011"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 8,
+      "source_line": 469,
+      "function": "voice_audio",
+      "kind": "FileResponse",
+      "text": "return FileResponse(str(p), media_type=\"audio/mpeg\" if p.suffix == \".mp3\" else \"audio/wav\")",
+      "matrix_operation_indexes": [
+        10
+      ],
+      "matrix_operation_ids": [
+        "OP_011"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 9,
+      "source_line": 502,
+      "function": "preview_tts",
+      "kind": "mkdir",
+      "text": "preview_dir.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        23
+      ],
+      "matrix_operation_ids": [
+        "OP_024"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 10,
+      "source_line": 709,
+      "function": "_run_generation",
+      "kind": "exists",
+      "text": "if resume and chunk.get(\"status\") == \"done\" and compatible_cache and existing.exists() and existing.stat().st_size > 0:",
+      "matrix_operation_indexes": [],
+      "matrix_operation_ids": [],
+      "classification": "EXCLUDED_NON_MUTATING",
+      "explanation": "Read-only exists()/stat() guard in _run_generation to decide resume/skip for an existing chunk file; no mkdir/write/delete/move/copy/download/subprocess output. Excluded as non-mutating scan finding (no matrix row needed)."
+    },
+    {
+      "scan_finding_index": 11,
+      "source_line": 1024,
+      "function": "merge_chunks",
+      "kind": "move",
+      "text": "txt = c[\"text\"].strip().replace(\"\\n\", \" \")",
+      "matrix_operation_indexes": [
+        16,
+        17,
+        18
+      ],
+      "matrix_operation_ids": [
+        "OP_017",
+        "OP_018",
+        "OP_019"
+      ],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "Mutating/subprocess/temp move finding in same function as matrix operation(s); matrix condensed multiple lines into representative operation(s)."
+    },
+    {
+      "scan_finding_index": 12,
+      "source_line": 1048,
+      "function": "merge_chunks",
+      "kind": "move",
+      "text": "escaped = Path(path).resolve().as_posix().replace(\"'\", \"'\\\\''\")",
+      "matrix_operation_indexes": [
+        16,
+        17,
+        18
+      ],
+      "matrix_operation_ids": [
+        "OP_017",
+        "OP_018",
+        "OP_019"
+      ],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "Mutating/subprocess/temp move finding in same function as matrix operation(s); matrix condensed multiple lines into representative operation(s)."
+    },
+    {
+      "scan_finding_index": 13,
+      "source_line": 1055,
+      "function": "merge_chunks",
+      "kind": "exists",
+      "text": "if not silence_path.exists():",
+      "matrix_operation_indexes": [
+        16
+      ],
+      "matrix_operation_ids": [
+        "OP_017"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 14,
+      "source_line": 1058,
+      "function": "merge_chunks",
+      "kind": "move",
+      "text": "silence_escaped = silence_path.resolve().as_posix().replace(\"'\", \"'\\\\''\")",
+      "matrix_operation_indexes": [
+        16
+      ],
+      "matrix_operation_ids": [
+        "OP_017"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 15,
+      "source_line": 1060,
+      "function": "merge_chunks",
+      "kind": "write_text",
+      "text": "concat_file.write_text(\"\\n\".join(concat_lines), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        16
+      ],
+      "matrix_operation_ids": [
+        "OP_017"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 16,
+      "source_line": 1069,
+      "function": "merge_chunks",
+      "kind": "subprocess",
+      "text": "wav_result = subprocess.run(wav_cmd, capture_output=True, text=True, encoding=\"utf-8\", errors=\"replace\")",
+      "matrix_operation_indexes": [
+        17
+      ],
+      "matrix_operation_ids": [
+        "OP_018"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 17,
+      "source_line": 1076,
+      "function": "merge_chunks",
+      "kind": "subprocess",
+      "text": "mp3_result = subprocess.run(mp3_cmd, capture_output=True, text=True, encoding=\"utf-8\", errors=\"replace\")",
+      "matrix_operation_indexes": [
+        18
+      ],
+      "matrix_operation_ids": [
+        "OP_019"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 18,
+      "source_line": 1079,
+      "function": "merge_chunks",
+      "kind": "write_text",
+      "text": "(td / \"final.srt\").write_text(\"\\n\".join(srt_lines), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        18
+      ],
+      "matrix_operation_ids": [
+        "OP_019"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 19,
+      "source_line": 1116,
+      "function": "merge_chunks",
+      "kind": "write_text",
+      "text": "(td / \"final.srt\").write_text(\"\\n\".join(srt_lines), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        16,
+        17,
+        18
+      ],
+      "matrix_operation_ids": [
+        "OP_017",
+        "OP_018",
+        "OP_019"
+      ],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "Mutating/subprocess/temp write_text finding in same function as matrix operation(s); matrix condensed multiple lines into representative operation(s)."
+    },
+    {
+      "scan_finding_index": 20,
+      "source_line": 1153,
+      "function": "_save_segments_meta",
+      "kind": "write_text",
+      "text": "(td / \"segments.json\").write_text(json.dumps(segments, ensure_ascii=False), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        19
+      ],
+      "matrix_operation_ids": [
+        "OP_020"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 21,
+      "source_line": 1158,
+      "function": "_load_segments_meta",
+      "kind": "exists",
+      "text": "if not meta_path.exists():",
+      "matrix_operation_indexes": [
+        20
+      ],
+      "matrix_operation_ids": [
+        "OP_021"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 22,
+      "source_line": 1161,
+      "function": "_load_segments_meta",
+      "kind": "read_text",
+      "text": "return json.loads(meta_path.read_text(encoding=\"utf-8\"))",
+      "matrix_operation_indexes": [
+        20
+      ],
+      "matrix_operation_ids": [
+        "OP_021"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 23,
+      "source_line": 1173,
+      "function": "download_file",
+      "kind": "exists",
+      "text": "if not file_path.exists():",
+      "matrix_operation_indexes": [
+        11
+      ],
+      "matrix_operation_ids": [
+        "OP_012"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 24,
+      "source_line": 1180,
+      "function": "download_file",
+      "kind": "exists",
+      "text": "if srt_path.exists():",
+      "matrix_operation_indexes": [
+        12
+      ],
+      "matrix_operation_ids": [
+        "OP_013"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 25,
+      "source_line": 1181,
+      "function": "download_file",
+      "kind": "FileResponse",
+      "text": "return FileResponse(str(srt_path), media_type=\"text/plain\", headers={\"Content-Disposition\": 'attachment; filename=\"subtitles.srt\"'})",
+      "matrix_operation_indexes": [
+        12
+      ],
+      "matrix_operation_ids": [
+        "OP_013"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 26,
+      "source_line": 1208,
+      "function": "download_file",
+      "kind": "FileResponse",
+      "text": "return FileResponse(str(file_path), media_type=media_type)",
+      "matrix_operation_indexes": [
+        13
+      ],
+      "matrix_operation_ids": [
+        "OP_014"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 27,
+      "source_line": 1270,
+      "function": "export_srt",
+      "kind": "write_text",
+      "text": "(task_dir(req.task_id) / \"final.srt\").write_text(result.content, encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        15
+      ],
+      "matrix_operation_ids": [
+        "OP_016"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 28,
+      "source_line": 1289,
+      "function": "reset_task",
+      "kind": "exists",
+      "text": "if td.exists():",
+      "matrix_operation_indexes": [
+        14
+      ],
+      "matrix_operation_ids": [
+        "OP_015"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 29,
+      "source_line": 1293,
+      "function": "reset_task",
+      "kind": "exists",
+      "text": "if fp.exists():",
+      "matrix_operation_indexes": [
+        14
+      ],
+      "matrix_operation_ids": [
+        "OP_015"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 30,
+      "source_line": 1295,
+      "function": "reset_task",
+      "kind": "iterdir",
+      "text": "for f in td.iterdir():",
+      "matrix_operation_indexes": [
+        14
+      ],
+      "matrix_operation_ids": [
+        "OP_015"
+      ],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "Non-primary/repeated iterdir finding in function already represented by matrix operation(s); combined for audit readability."
+    },
+    {
+      "scan_finding_index": 31,
+      "source_line": 1297,
+      "function": "reset_task",
+      "kind": "unlink",
+      "text": "f.unlink()",
+      "matrix_operation_indexes": [
+        14
+      ],
+      "matrix_operation_ids": [
+        "OP_015"
+      ],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "Mutating/subprocess/temp unlink finding in same function as matrix operation(s); matrix condensed multiple lines into representative operation(s)."
+    },
+    {
+      "scan_finding_index": 32,
+      "source_line": 1376,
+      "function": "_get_rdef_local_dir",
+      "kind": "glob",
+      "text": "if p_new.exists() and any(p_new.glob(\"*.onnx\")):",
+      "matrix_operation_indexes": [
+        32
+      ],
+      "matrix_operation_ids": [
+        "OP_033"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 33,
+      "source_line": 1376,
+      "function": "_get_rdef_local_dir",
+      "kind": "exists",
+      "text": "if p_new.exists() and any(p_new.glob(\"*.onnx\")):",
+      "matrix_operation_indexes": [
+        32
+      ],
+      "matrix_operation_ids": [
+        "OP_033"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 34,
+      "source_line": 1395,
+      "function": "_is_vieneu_downloaded",
+      "kind": "rglob",
+      "text": "if v3_dir.exists() and any(v3_dir.rglob(\"*.onnx\")) and moss_dir.exists() and any(moss_dir.rglob(\"*.onnx\")):",
+      "matrix_operation_indexes": [
+        31
+      ],
+      "matrix_operation_ids": [
+        "OP_032"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 35,
+      "source_line": 1395,
+      "function": "_is_vieneu_downloaded",
+      "kind": "exists",
+      "text": "if v3_dir.exists() and any(v3_dir.rglob(\"*.onnx\")) and moss_dir.exists() and any(moss_dir.rglob(\"*.onnx\")):",
+      "matrix_operation_indexes": [
+        31
+      ],
+      "matrix_operation_ids": [
+        "OP_032"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 36,
+      "source_line": 1427,
+      "function": "_build_catalog",
+      "kind": "exists",
+      "text": "existing = sum(1 for fp in rdef[\"files\"] if _local_path(local_dir, fp).exists())",
+      "matrix_operation_indexes": [],
+      "matrix_operation_ids": [],
+      "classification": "EXCLUDED_NON_MUTATING",
+      "explanation": "Read-only exists() count in _build_catalog to report already-present model files; no mutation/download/write. Excluded as non-mutating scan finding (no matrix row needed)."
+    },
+    {
+      "scan_finding_index": 37,
+      "source_line": 1484,
+      "function": "_download_resource",
+      "kind": "exists",
+      "text": "downloaded_bytes = sum(sizes.get(fp,0) for fp in files if _local_path(local_dir, fp).exists())",
+      "matrix_operation_indexes": [
+        33
+      ],
+      "matrix_operation_ids": [
+        "OP_034"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 38,
+      "source_line": 1490,
+      "function": "_download_resource",
+      "kind": "exists",
+      "text": "if target.exists():",
+      "matrix_operation_indexes": [
+        34
+      ],
+      "matrix_operation_ids": [
+        "OP_035"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 39,
+      "source_line": 1492,
+      "function": "_download_resource",
+      "kind": "mkdir",
+      "text": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        34
+      ],
+      "matrix_operation_ids": [
+        "OP_035"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 40,
+      "source_line": 1499,
+      "function": "_download_resource",
+      "kind": "open",
+      "text": "async with aiofiles.open(str(target), \"wb\") as f:",
+      "matrix_operation_indexes": [
+        35
+      ],
+      "matrix_operation_ids": [
+        "OP_036"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 41,
+      "source_line": 1552,
+      "function": "open_resource_folder",
+      "kind": "mkdir",
+      "text": "local_dir.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        27
+      ],
+      "matrix_operation_ids": [
+        "OP_028"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 42,
+      "source_line": 1557,
+      "function": "open_resource_folder",
+      "kind": "subprocess",
+      "text": "subprocess.Popen([\"open\", str(local_dir)])",
+      "matrix_operation_indexes": [
+        28
+      ],
+      "matrix_operation_ids": [
+        "OP_029"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 43,
+      "source_line": 1559,
+      "function": "open_resource_folder",
+      "kind": "subprocess",
+      "text": "subprocess.Popen([\"xdg-open\", str(local_dir)])",
+      "matrix_operation_indexes": [
+        28
+      ],
+      "matrix_operation_ids": [
+        "OP_029"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 44,
+      "source_line": 1565,
+      "function": "open_folder",
+      "kind": "mkdir",
+      "text": "p.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        29
+      ],
+      "matrix_operation_ids": [
+        "OP_030"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 45,
+      "source_line": 1570,
+      "function": "open_folder",
+      "kind": "subprocess",
+      "text": "subprocess.Popen([\"open\", str(p)])",
+      "matrix_operation_indexes": [
+        30
+      ],
+      "matrix_operation_ids": [
+        "OP_031"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 46,
+      "source_line": 1572,
+      "function": "open_folder",
+      "kind": "subprocess",
+      "text": "subprocess.Popen([\"xdg-open\", str(p)])",
+      "matrix_operation_indexes": [
+        30
+      ],
+      "matrix_operation_ids": [
+        "OP_031"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 47,
+      "source_line": 1604,
+      "function": "download_progress",
+      "kind": "mkdir",
+      "text": "CUSTOM_DICT_DIR.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        1,
+        5,
+        6,
+        7,
+        8,
+        49,
+        50,
+        51
+      ],
+      "matrix_operation_ids": [
+        "OP_002",
+        "OP_006",
+        "OP_007",
+        "OP_008",
+        "OP_009",
+        "OP_050",
+        "OP_051",
+        "OP_052"
+      ],
+      "classification": "DUPLICATE_OR_COMBINED",
+      "explanation": "mkdir CUSTOM_DICT_DIR finding; scan attributed function name may be heuristic (line is within module/custom-dict area) but operation is represented by custom-dict/config mapping rows. Mutating create; covered by custom_dict containment analysis."
+    },
+    {
+      "scan_finding_index": 48,
+      "source_line": 1609,
+      "function": "_read_csv",
+      "kind": "exists",
+      "text": "if not path.exists():",
+      "matrix_operation_indexes": [
+        49
+      ],
+      "matrix_operation_ids": [
+        "OP_050"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 49,
+      "source_line": 1611,
+      "function": "_read_csv",
+      "kind": "open",
+      "text": "with open(path, encoding=\"utf-8\", newline=\"\") as f:",
+      "matrix_operation_indexes": [
+        50
+      ],
+      "matrix_operation_ids": [
+        "OP_051"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 50,
+      "source_line": 1617,
+      "function": "_write_csv",
+      "kind": "open",
+      "text": "with open(path, \"w\", encoding=\"utf-8\", newline=\"\") as f:",
+      "matrix_operation_indexes": [
+        51
+      ],
+      "matrix_operation_ids": [
+        "OP_052"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 51,
+      "source_line": 1740,
+      "function": "_save_history",
+      "kind": "mkdir",
+      "text": "HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)",
+      "matrix_operation_indexes": [
+        36
+      ],
+      "matrix_operation_ids": [
+        "OP_037"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 52,
+      "source_line": 1742,
+      "function": "_save_history",
+      "kind": "exists",
+      "text": "if HISTORY_FILE.exists():",
+      "matrix_operation_indexes": [
+        36,
+        37
+      ],
+      "matrix_operation_ids": [
+        "OP_037",
+        "OP_038"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 53,
+      "source_line": 1744,
+      "function": "_save_history",
+      "kind": "read_text",
+      "text": "history = json.loads(HISTORY_FILE.read_text(encoding=\"utf-8\"))",
+      "matrix_operation_indexes": [
+        37
+      ],
+      "matrix_operation_ids": [
+        "OP_038"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 54,
+      "source_line": 1750,
+      "function": "_save_history",
+      "kind": "write_text",
+      "text": "HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        38
+      ],
+      "matrix_operation_ids": [
+        "OP_039"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 55,
+      "source_line": 1755,
+      "function": "get_history",
+      "kind": "exists",
+      "text": "if HISTORY_FILE.exists():",
+      "matrix_operation_indexes": [
+        39
+      ],
+      "matrix_operation_ids": [
+        "OP_040"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 56,
+      "source_line": 1757,
+      "function": "get_history",
+      "kind": "read_text",
+      "text": "return json.loads(HISTORY_FILE.read_text(encoding=\"utf-8\"))",
+      "matrix_operation_indexes": [
+        39
+      ],
+      "matrix_operation_ids": [
+        "OP_040"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 57,
+      "source_line": 1766,
+      "function": "delete_history",
+      "kind": "exists",
+      "text": "if HISTORY_FILE.exists():",
+      "matrix_operation_indexes": [
+        40
+      ],
+      "matrix_operation_ids": [
+        "OP_041"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 58,
+      "source_line": 1768,
+      "function": "delete_history",
+      "kind": "read_text",
+      "text": "history = json.loads(HISTORY_FILE.read_text(encoding=\"utf-8\"))",
+      "matrix_operation_indexes": [
+        40
+      ],
+      "matrix_operation_ids": [
+        "OP_041"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 59,
+      "source_line": 1772,
+      "function": "delete_history",
+      "kind": "write_text",
+      "text": "HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        40
+      ],
+      "matrix_operation_ids": [
+        "OP_041"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 60,
+      "source_line": 1778,
+      "function": "clear_history",
+      "kind": "write_text",
+      "text": "HISTORY_FILE.write_text(\"[]\", encoding=\"utf-8\")",
+      "matrix_operation_indexes": [
+        41
+      ],
+      "matrix_operation_ids": [
+        "OP_042"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 61,
+      "source_line": 1895,
+      "function": "permanently_delete_library_task",
+      "kind": "rmtree",
+      "text": "shutil.rmtree(target)",
+      "matrix_operation_indexes": [
+        48
+      ],
+      "matrix_operation_ids": [
+        "OP_049"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 62,
+      "source_line": 1904,
+      "function": "cleanup_storage",
+      "kind": "exists",
+      "text": "if \"previews\" in categories and PREVIEW_DIR.exists():",
+      "matrix_operation_indexes": [
+        42
+      ],
+      "matrix_operation_ids": [
+        "OP_043"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 63,
+      "source_line": 1905,
+      "function": "cleanup_storage",
+      "kind": "iterdir",
+      "text": "candidates.extend(item for item in PREVIEW_DIR.iterdir() if item.is_file())",
+      "matrix_operation_indexes": [
+        42,
+        43
+      ],
+      "matrix_operation_ids": [
+        "OP_043",
+        "OP_044"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 64,
+      "source_line": 1907,
+      "function": "cleanup_storage",
+      "kind": "exists",
+      "text": "if \"audio_cache\" in categories and cache_audio.exists():",
+      "matrix_operation_indexes": [
+        43
+      ],
+      "matrix_operation_ids": [
+        "OP_044"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 65,
+      "source_line": 1908,
+      "function": "cleanup_storage",
+      "kind": "rglob",
+      "text": "candidates.extend(item for item in cache_audio.rglob(\"*\") if item.is_file())",
+      "matrix_operation_indexes": [
+        42,
+        43,
+        44
+      ],
+      "matrix_operation_ids": [
+        "OP_043",
+        "OP_044",
+        "OP_045"
+      ],
+      "classification": "MAPPED_NEARBY",
+      "explanation": "Same function and nearby line; matrix used representative line."
+    },
+    {
+      "scan_finding_index": 66,
+      "source_line": 1911,
+      "function": "cleanup_storage",
+      "kind": "exists",
+      "text": "ids = req.task_ids or [item.name for item in TRASH_DIR.iterdir() if item.is_dir()] if TRASH_DIR.exists() else []",
+      "matrix_operation_indexes": [
+        44
+      ],
+      "matrix_operation_ids": [
+        "OP_045"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 67,
+      "source_line": 1911,
+      "function": "cleanup_storage",
+      "kind": "iterdir",
+      "text": "ids = req.task_ids or [item.name for item in TRASH_DIR.iterdir() if item.is_dir()] if TRASH_DIR.exists() else []",
+      "matrix_operation_indexes": [
+        44
+      ],
+      "matrix_operation_ids": [
+        "OP_045"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 68,
+      "source_line": 1928,
+      "function": "cleanup_storage",
+      "kind": "unlink",
+      "text": "item.unlink()",
+      "matrix_operation_indexes": [
+        45
+      ],
+      "matrix_operation_ids": [
+        "OP_046"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 69,
+      "source_line": 1930,
+      "function": "cleanup_storage",
+      "kind": "rmtree",
+      "text": "shutil.rmtree(item)",
+      "matrix_operation_indexes": [
+        46
+      ],
+      "matrix_operation_ids": [
+        "OP_047"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    },
+    {
+      "scan_finding_index": 70,
+      "source_line": 1949,
+      "function": "cleanup_storage",
+      "kind": "open",
+      "text": "with open(DATA_DIR / \"worker-error.log\", \"w\", encoding=\"utf-8\") as f:",
+      "matrix_operation_indexes": [
+        47
+      ],
+      "matrix_operation_ids": [
+        "OP_048"
+      ],
+      "classification": "MAPPED",
+      "explanation": "Direct line match to matrix operation(s)."
+    }
+  ],
+  "notes": [
+    "Only classifications for findings #10 and #36 changed (DUPLICATE_OR_COMBINED -> EXCLUDED_NON_MUTATING) with explanation clarified.",
+    "No source JSON modified."
+  ]
+}

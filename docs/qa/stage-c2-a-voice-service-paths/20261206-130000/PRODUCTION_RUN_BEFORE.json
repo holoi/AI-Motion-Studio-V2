@@ -1,0 +1,108 @@
+{
+  "exists": true,
+  "isDir": true,
+  "entries": [
+    {
+      "path": "preflight.json",
+      "isDir": false,
+      "size": 1748,
+      "mtimeNs": 1796439622437956600
+    },
+    {
+      "path": "recovery01_serve.log",
+      "isDir": false,
+      "size": 154,
+      "mtimeNs": 1796352255284166300
+    },
+    {
+      "path": "recovery01_serve2.log",
+      "isDir": false,
+      "size": 154,
+      "mtimeNs": 1796352336385717600
+    },
+    {
+      "path": "recovery01_serve3.log",
+      "isDir": false,
+      "size": 41126,
+      "mtimeNs": 1796352906040017900
+    },
+    {
+      "path": "recovery01_serve4.log",
+      "isDir": false,
+      "size": 154,
+      "mtimeNs": 1796353020244446100
+    },
+    {
+      "path": "recovery01_serve5.log",
+      "isDir": false,
+      "size": 154,
+      "mtimeNs": 1796353160796712800
+    },
+    {
+      "path": "recovery01_serve6.log",
+      "isDir": false,
+      "size": 154,
+      "mtimeNs": 1796353193866377400
+    },
+    {
+      "path": "recovery01_serve7.log",
+      "isDir": false,
+      "size": 154,
+      "mtimeNs": 1796353355050548400
+    },
+    {
+      "path": "recovery02_serve.log",
+      "isDir": false,
+      "size": 154,
+      "mtimeNs": 1796357659943779100
+    },
+    {
+      "path": "recovery03_serve.log",
+      "isDir": false,
+      "size": 154,
+      "mtimeNs": 1796359664687796800
+    },
+    {
+      "path": "recovery04_serve.log",
+      "isDir": false,
+      "size": 154,
+      "mtimeNs": 1796360996161468400
+    },
+    {
+      "path": "studio-after-save.png",
+      "isDir": false,
+      "size": 362736,
+      "mtimeNs": 1795666300791970600
+    },
+    {
+      "path": "studio-hotfix.log",
+      "isDir": false,
+      "size": 154,
+      "mtimeNs": 1795790615666840500
+    },
+    {
+      "path": "studio-steps.json",
+      "isDir": false,
+      "size": 972,
+      "mtimeNs": 1795666289370999000
+    },
+    {
+      "path": "voice-preview-test.wav",
+      "isDir": false,
+      "size": 126852,
+      "mtimeNs": 1795756855505389700
+    },
+    {
+      "path": "voice-smoke-preview.bin",
+      "isDir": false,
+      "size": 96,
+      "mtimeNs": 1795920504052940100
+    },
+    {
+      "path": "voice.log",
+      "isDir": false,
+      "size": 2684,
+      "mtimeNs": 1795953633999345600
+    }
+  ]
+}

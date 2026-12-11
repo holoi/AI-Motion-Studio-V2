@@ -1,0 +1,24 @@
+{
+  "type": "STUCK_JOB_AUDIT",
+  "jobId": "m4a053c819fcfa",
+  "classification": "STALE_CONFIRMED",
+  "status": "running",
+  "scene": "m5_p092d737a4c0",
+  "pid": 45312,
+  "pidAlive": false,
+  "stateFileLastModified": "2026-11-28 22:17:24",
+  "stateAgeSeconds": 130584.7,
+  "logTail": [
+    "scene s1 → rendering 4.967s / 149 frames",
+    "scene s1 → ready (263242 bytes)",
+    "scene s2 → rendering 2.533s / 76 frames",
+    "scene s2 → ready (197822 bytes)",
+    "scene s3 → rendering 2.900s / 87 frames",
+    "scene s3 → ready (221572 bytes)",
+    "scene s4 → rendering 8.600s / 258 frames"
+  ],
+  "activeRenderProcesses": [],
+  "lockFiles": [],
+  "actionTaken": "NONE_READ_ONLY",
+  "recommendation": "User decision required before any status change or recovery; no automatic cancel/delete/restart."
+}

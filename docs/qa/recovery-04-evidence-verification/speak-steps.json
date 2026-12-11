@@ -1,0 +1,104 @@
+[
+  {
+    "wait": 1500
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('#leftTabs [data-tab=\"actions\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 1200
+  },
+  {
+    "eval": "(()=>{const host=document.querySelector('#actionPreview'); const svg=host&&host.querySelector('svg'); return JSON.stringify({hasSvg:!!svg,svgLen:svg?svg.outerHTML.length:0});})()"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-action\"][data-id=\"speak\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 1200
+  },
+  {
+    "eval": "JSON.stringify({mode:'playback',time:window.__scene.state.actionPreviewTl?.time(),duration:window.__scene.state.actionPreviewTl?.duration(),paused:window.__scene.state.actionPreviewTl?.paused(),id:window.__scene.state.actionPreviewId})"
+  },
+  {
+    "screenshot": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-playback-1.png"
+  },
+  {
+    "wait": 600
+  },
+  {
+    "eval": "JSON.stringify({mode:'playback2',time:window.__scene.state.actionPreviewTl?.time(),duration:window.__scene.state.actionPreviewTl?.duration(),paused:window.__scene.state.actionPreviewTl?.paused()})"
+  },
+  {
+    "screenshot": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-playback-2.png"
+  },
+  {
+    "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl; if(tl){tl.pause(0);} return !!tl;})()"
+  },
+  {
+    "wait": 200
+  },
+  {
+    "eval": "(()=>{const host=document.querySelector('#actionPreview'); const rig=host&&host._rig; if(rig&&rig.render) rig.render(); return !!rig;})()"
+  },
+  {
+    "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl; const host=document.querySelector('#actionPreview'); const rig=host&&host._rig; if(tl){tl.pause(); tl.progress(0);} if(rig&&rig.render) rig.render(); return tl?tl.time():-1;})()"
+  },
+  {
+    "wait": 250
+  },
+  {
+    "eval": "\n(() => {\n  const host = document.querySelector('#actionPreview');\n  const rig = host && host._rig;\n  const svg = host ? host.querySelector('svg') : null;\n  if (!svg) return JSON.stringify({error:'no-svg'});\n  const els = [...svg.querySelectorAll('[id]')].map(el => {\n    const attrs = {};\n    for (const a of ['transform','d','x','y','cx','cy','r','x1','y1','x2','y2','width','height','opacity','display','fill','stroke','stroke-width','points']) {\n      const v = el.getAttribute(a);\n      if (v !== null) attrs[a]=v;\n    }\n    const st = el.style;\n    for (const a of ['transform','opacity','display']) {\n      if (st && st[a]) attrs['style.'+a]=st[a];\n    }\n    return {id: el.id, tag: el.tagName.toLowerCase(), attrs};\n  }).filter(e => Object.keys(e.attrs).length>0);\n  const tl = window.__scene && window.__scene.state ? window.__scene.state.actionPreviewTl : null;\n  return JSON.stringify({\n    hasTl: !!tl, paused: tl ? tl.paused() : null, time: tl ? tl.time() : null,\n    duration: tl ? tl.duration() : null, progress: tl ? tl.progress() : null,\n    actionId: window.__scene.state.actionPreviewId,\n    svgLen: svg.outerHTML.length,\n    elements: els,\n  });\n})()\n"
+  },
+  {
+    "screenshot": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-seek-000.png"
+  },
+  {
+    "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl; const host=document.querySelector('#actionPreview'); const rig=host&&host._rig; if(tl){tl.pause(); tl.progress(0.25);} if(rig&&rig.render) rig.render(); return tl?tl.time():-1;})()"
+  },
+  {
+    "wait": 250
+  },
+  {
+    "eval": "\n(() => {\n  const host = document.querySelector('#actionPreview');\n  const rig = host && host._rig;\n  const svg = host ? host.querySelector('svg') : null;\n  if (!svg) return JSON.stringify({error:'no-svg'});\n  const els = [...svg.querySelectorAll('[id]')].map(el => {\n    const attrs = {};\n    for (const a of ['transform','d','x','y','cx','cy','r','x1','y1','x2','y2','width','height','opacity','display','fill','stroke','stroke-width','points']) {\n      const v = el.getAttribute(a);\n      if (v !== null) attrs[a]=v;\n    }\n    const st = el.style;\n    for (const a of ['transform','opacity','display']) {\n      if (st && st[a]) attrs['style.'+a]=st[a];\n    }\n    return {id: el.id, tag: el.tagName.toLowerCase(), attrs};\n  }).filter(e => Object.keys(e.attrs).length>0);\n  const tl = window.__scene && window.__scene.state ? window.__scene.state.actionPreviewTl : null;\n  return JSON.stringify({\n    hasTl: !!tl, paused: tl ? tl.paused() : null, time: tl ? tl.time() : null,\n    duration: tl ? tl.duration() : null, progress: tl ? tl.progress() : null,\n    actionId: window.__scene.state.actionPreviewId,\n    svgLen: svg.outerHTML.length,\n    elements: els,\n  });\n})()\n"
+  },
+  {
+    "screenshot": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-seek-025.png"
+  },
+  {
+    "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl; const host=document.querySelector('#actionPreview'); const rig=host&&host._rig; if(tl){tl.pause(); tl.progress(0.5);} if(rig&&rig.render) rig.render(); return tl?tl.time():-1;})()"
+  },
+  {
+    "wait": 250
+  },
+  {
+    "eval": "\n(() => {\n  const host = document.querySelector('#actionPreview');\n  const rig = host && host._rig;\n  const svg = host ? host.querySelector('svg') : null;\n  if (!svg) return JSON.stringify({error:'no-svg'});\n  const els = [...svg.querySelectorAll('[id]')].map(el => {\n    const attrs = {};\n    for (const a of ['transform','d','x','y','cx','cy','r','x1','y1','x2','y2','width','height','opacity','display','fill','stroke','stroke-width','points']) {\n      const v = el.getAttribute(a);\n      if (v !== null) attrs[a]=v;\n    }\n    const st = el.style;\n    for (const a of ['transform','opacity','display']) {\n      if (st && st[a]) attrs['style.'+a]=st[a];\n    }\n    return {id: el.id, tag: el.tagName.toLowerCase(), attrs};\n  }).filter(e => Object.keys(e.attrs).length>0);\n  const tl = window.__scene && window.__scene.state ? window.__scene.state.actionPreviewTl : null;\n  return JSON.stringify({\n    hasTl: !!tl, paused: tl ? tl.paused() : null, time: tl ? tl.time() : null,\n    duration: tl ? tl.duration() : null, progress: tl ? tl.progress() : null,\n    actionId: window.__scene.state.actionPreviewId,\n    svgLen: svg.outerHTML.length,\n    elements: els,\n  });\n})()\n"
+  },
+  {
+    "screenshot": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-seek-050.png"
+  },
+  {
+    "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl; const host=document.querySelector('#actionPreview'); const rig=host&&host._rig; if(tl){tl.pause(); tl.progress(0.75);} if(rig&&rig.render) rig.render(); return tl?tl.time():-1;})()"
+  },
+  {
+    "wait": 250
+  },
+  {
+    "eval": "\n(() => {\n  const host = document.querySelector('#actionPreview');\n  const rig = host && host._rig;\n  const svg = host ? host.querySelector('svg') : null;\n  if (!svg) return JSON.stringify({error:'no-svg'});\n  const els = [...svg.querySelectorAll('[id]')].map(el => {\n    const attrs = {};\n    for (const a of ['transform','d','x','y','cx','cy','r','x1','y1','x2','y2','width','height','opacity','display','fill','stroke','stroke-width','points']) {\n      const v = el.getAttribute(a);\n      if (v !== null) attrs[a]=v;\n    }\n    const st = el.style;\n    for (const a of ['transform','opacity','display']) {\n      if (st && st[a]) attrs['style.'+a]=st[a];\n    }\n    return {id: el.id, tag: el.tagName.toLowerCase(), attrs};\n  }).filter(e => Object.keys(e.attrs).length>0);\n  const tl = window.__scene && window.__scene.state ? window.__scene.state.actionPreviewTl : null;\n  return JSON.stringify({\n    hasTl: !!tl, paused: tl ? tl.paused() : null, time: tl ? tl.time() : null,\n    duration: tl ? tl.duration() : null, progress: tl ? tl.progress() : null,\n    actionId: window.__scene.state.actionPreviewId,\n    svgLen: svg.outerHTML.length,\n    elements: els,\n  });\n})()\n"
+  },
+  {
+    "screenshot": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-seek-075.png"
+  },
+  {
+    "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl; const host=document.querySelector('#actionPreview'); const rig=host&&host._rig; if(tl){tl.pause(); tl.progress(1);} if(rig&&rig.render) rig.render(); return tl?tl.time():-1;})()"
+  },
+  {
+    "wait": 250
+  },
+  {
+    "eval": "\n(() => {\n  const host = document.querySelector('#actionPreview');\n  const rig = host && host._rig;\n  const svg = host ? host.querySelector('svg') : null;\n  if (!svg) return JSON.stringify({error:'no-svg'});\n  const els = [...svg.querySelectorAll('[id]')].map(el => {\n    const attrs = {};\n    for (const a of ['transform','d','x','y','cx','cy','r','x1','y1','x2','y2','width','height','opacity','display','fill','stroke','stroke-width','points']) {\n      const v = el.getAttribute(a);\n      if (v !== null) attrs[a]=v;\n    }\n    const st = el.style;\n    for (const a of ['transform','opacity','display']) {\n      if (st && st[a]) attrs['style.'+a]=st[a];\n    }\n    return {id: el.id, tag: el.tagName.toLowerCase(), attrs};\n  }).filter(e => Object.keys(e.attrs).length>0);\n  const tl = window.__scene && window.__scene.state ? window.__scene.state.actionPreviewTl : null;\n  return JSON.stringify({\n    hasTl: !!tl, paused: tl ? tl.paused() : null, time: tl ? tl.time() : null,\n    duration: tl ? tl.duration() : null, progress: tl ? tl.progress() : null,\n    actionId: window.__scene.state.actionPreviewId,\n    svgLen: svg.outerHTML.length,\n    elements: els,\n  });\n})()\n"
+  },
+  {
+    "screenshot": "docs/qa/recovery-04-evidence-verification/screenshots/speak/speak-seek-100.png"
+  }
+]

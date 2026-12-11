@@ -1,0 +1,5 @@
+[
+  {"eval": "(() => { const b=document.querySelector('#leftTabs [data-tab=\"actions\"]'); if(b){b.click(); return 'clicked';} return 'no'; })()"},
+  {"eval": "new Promise(r=>setTimeout(r,1200)).then(()=>JSON.stringify({tab:window.__scene?.tab, hasPreview:!!document.querySelector('[data-act=\"preview-action\"]'), btns:Array.from(document.querySelectorAll('[data-act=\"preview-action\"]')).slice(0,8).map(b=>b.dataset.id), actionPreview:!!document.getElementById('actionPreview'), notice:(document.getElementById('notice')||{}).textContent||''}))"},
+  {"screenshot": "docs/qa/recovery-01/scene-actions.png"}
+]

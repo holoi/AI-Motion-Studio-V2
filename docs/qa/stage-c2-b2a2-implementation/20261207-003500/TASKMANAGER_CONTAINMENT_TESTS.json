@@ -1,0 +1,46 @@
+{
+  "test_file": "tools/tests/test_c2b2a2_task_manager_containment.py",
+  "result": "PASS",
+  "exit_code": 0,
+  "ran": 7,
+  "failures": 0,
+  "errors": 0,
+  "cases": [
+    {
+      "id": "T1",
+      "name": "dev path compat valid task",
+      "result": "PASS"
+    },
+    {
+      "id": "T2",
+      "name": "QA manifest path under QA run root",
+      "result": "PASS"
+    },
+    {
+      "id": "T3",
+      "name": "invalid task IDs rejected no state mutation",
+      "result": "PASS"
+    },
+    {
+      "id": "T4",
+      "name": "invalid ID no filesystem side effects",
+      "result": "PASS"
+    },
+    {
+      "id": "T5",
+      "name": "valid create/get/update/persist under QA root",
+      "result": "PASS"
+    },
+    {
+      "id": "T6",
+      "name": "restore wav backslash traversal not accepted",
+      "result": "PASS"
+    },
+    {
+      "id": "T7",
+      "name": "symlink/junction escape rejected if possible",
+      "result": "PASS",
+      "note": "Windows junction/symlink probe; test accepts SKIP_NO_LINK only if creation impossible"
+    }
+  ]
+}

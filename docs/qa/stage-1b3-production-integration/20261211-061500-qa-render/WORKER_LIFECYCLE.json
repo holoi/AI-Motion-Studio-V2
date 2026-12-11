@@ -1,0 +1,9 @@
+{
+  "gate": "GATE_B_WORKER_LIFECYCLE",
+  "status": "NOT_RUN",
+  "reason": "Stopped after Gate A FAIL (HF API object created during import). No worker started.",
+  "qa_root": "D:\\AMS_QA_STAGE1B3\\20261211-061500",
+  "port": null,
+  "worker_started": false,
+  "production_port_8130_touched": false
+}

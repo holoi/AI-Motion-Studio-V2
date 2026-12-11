@@ -1,0 +1,70 @@
+{
+  "stage": "C2-B2B-SYMLINK-JUNCTION-AUDIT",
+  "run": "20261208-001500",
+  "evidence_dir": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500",
+  "files": [
+    {
+      "file": "CLEANUP_TESTS.json",
+      "relative_path": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500/CLEANUP_TESTS.json",
+      "bytes": 825,
+      "sha256": "baafe2f0f99c89d21a9566aa094bc08ddadc592da5e8ba5ad21cbd1f14f42a7d"
+    },
+    {
+      "file": "DELETE_SCOPE_TESTS.json",
+      "relative_path": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500/DELETE_SCOPE_TESTS.json",
+      "bytes": 1229,
+      "sha256": "4e499563c2bd0637e1b809964302a1d602d6d99afd18f5ae112c24f6c64cf2e1"
+    },
+    {
+      "file": "GIT_AFTER.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500/GIT_AFTER.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "GIT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500/GIT_BEFORE.txt",
+      "bytes": 37176,
+      "sha256": "af6d90bcd5e8ecc3bf8f010ea8e3a386171b2e9f083704f3a8a5f747c8960138"
+    },
+    {
+      "file": "LINK_TEST_MATRIX.json",
+      "relative_path": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500/LINK_TEST_MATRIX.json",
+      "bytes": 11094,
+      "sha256": "d6dd0875d7323a3082e7b1ade9b80dfe714b901528a9c081631b001f94e1b4aa"
+    },
+    {
+      "file": "RESTORE_TESTS.json",
+      "relative_path": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500/RESTORE_TESTS.json",
+      "bytes": 1208,
+      "sha256": "08ef8070d154225b21d168cea578e06e3e60c56a299be745abecef47bd92231d"
+    },
+    {
+      "file": "SOURCE_EXCERPTS.md",
+      "relative_path": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500/SOURCE_EXCERPTS.md",
+      "bytes": 12376,
+      "sha256": "d71057f66c19448e7654aa4d92da58fecffaebd32ae67643ff62136fc5d3ae33"
+    },
+    {
+      "file": "SYMLINK_JUNCTION_AUDIT_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500/SYMLINK_JUNCTION_AUDIT_REPORT.md",
+      "bytes": 6504,
+      "sha256": "5a4226dc497950a6488aa07bd9a2cfccbcad0b5ec0586a455770c965360074c4"
+    },
+    {
+      "file": "console.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500/TEST_LOGS/console.txt",
+      "bytes": 13692,
+      "sha256": "ff6159fbbc7c6f7bb1f3c8c23e255ddeb7113d2d275cbc073723579b5c1eeb67"
+    },
+    {
+      "file": "real_link_tests.jsonl",
+      "relative_path": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500/TEST_LOGS/real_link_tests.jsonl",
+      "bytes": 6839,
+      "sha256": "2ab28ec5fd903369fb922a21ded888df479fa5574c12e6b0656e76c30797499a"
+    }
+  ],
+  "notes": [
+    "Read-only source audit + real temp filesystem tests. No production touched. No source/config changes. Symlink cases NOT_VERIFIED due to WinError 1314. Windows junction sibling delete/move risk CONFIRMED FAIL. External sentinel intact."
+  ]
+}

@@ -1,0 +1,4 @@
+[
+  {"eval":"(()=>{const c=[...document.querySelectorAll('.char-card')].find(x=>x.textContent.includes('Default (plain adult)'))||document.querySelector('.char-card'); if(c)c.click(); return JSON.stringify({clicked:!!c,id:c?c.querySelector('.mono')?.textContent:null});})()"},
+  {"eval":"(async()=>{const t=Date.now()+10000; while(Date.now()<t){const h=document.getElementById('preview'); if(h&&h._rig&&document.querySelector('#actions [data-action=\"nod\"]')){const s=document.getElementById('stage').getBoundingClientRect(); const pr=h.getBoundingClientRect(); return JSON.stringify({ready:true,rigId:h._rig.publicId||null,previewId:(document.getElementById('previewId')||{}).textContent||'',stage:{x:s.x,y:s.y,w:s.width,h:s.height,bottom:s.bottom},preview:{x:pr.x,y:pr.y,w:pr.width,h:pr.height,bottom:pr.bottom},vh:innerHeight});} await new Promise(r=>setTimeout(r,100));} return JSON.stringify({ready:false});})()"}
+]

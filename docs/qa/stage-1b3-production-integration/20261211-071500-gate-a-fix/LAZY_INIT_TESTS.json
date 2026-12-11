@@ -1,0 +1,13 @@
+{
+  "test": "A2_LAZY_INITIALIZATION_BEHAVIOR",
+  "init_before_helper": 0,
+  "init_after_first_call": 1,
+  "init_after_second_call": 1,
+  "same_instance_reused": true,
+  "helper_returns_object": true,
+  "mocked_get_paths_info_sizes": {
+    "a/b.txt": 123
+  },
+  "network_calls": "none (HfApi.__init__ mocked; no real network)",
+  "pass": true
+}

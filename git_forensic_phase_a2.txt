@@ -1,0 +1,79 @@
+===== CMD: diff_cached_stat =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+
+===== CMD: diff_name_status =====
+RETURNCODE: 0
+--- STDOUT ---
+M	characters/v2-records.js
+M	dist/character.iife.js
+M	dist/character.slim.js
+M	docs/M5_CHATGPT_WEB_HANDOFF.md
+M	modules/voice/backend/config.py
+M	modules/voice/backend/main.py
+M	runtime/rig-svg.js
+M	tools/serve.py
+M	v2/scene.html
+M	v2/storage.html
+
+--- STDERR ---
+warning: in the working copy of 'characters/v2-records.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'modules/voice/backend/config.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'modules/voice/backend/main.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/serve.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v2/scene.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'v2/storage.html', LF will be replaced by CRLF the next time Git touches it
+
+
+===== CMD: log_m5_12_docs =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+
+===== CMD: log_m5_12_md =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+
+===== CMD: log_m5_12_tools =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+
+===== CMD: ls_files_m5_12 =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+
+===== CMD: ls_files_m5_13 =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+
+===== CMD: ls_files_m5_14 =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+
+===== CMD: ls_files_hotfix =====
+RETURNCODE: 0
+--- STDOUT ---
+
+--- STDERR ---
+
+

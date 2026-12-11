@@ -1,0 +1,104 @@
+{
+  "stage": "C2-A",
+  "timestamp": "20261206-130000",
+  "correction_timestamp": "20261206-evidence-correction",
+  "source_evidence": "docs/qa/stage-c2-a-voice-service-paths/20261206-130000",
+  "command": "py -3 -m unittest -v tools.tests.test_c2a_voice_service_paths",
+  "overall_result": "PASS",
+  "productionRunUnchanged": true,
+  "summary": {
+    "PASS": 12,
+    "FAIL": 0,
+    "NOT_VERIFIED": 0
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "name": "Development compatibility",
+      "test_method": "test_T01_development_compatibility",
+      "stdout_result": "OK",
+      "status": "PASS"
+    },
+    {
+      "id": "T02",
+      "name": "QA path resolution / no auto-create",
+      "test_method": "test_T02_qa_path_resolution_no_create",
+      "stdout_result": "OK",
+      "status": "PASS"
+    },
+    {
+      "id": "T03",
+      "name": "QA state write/read",
+      "test_method": "test_T03_qa_state_write_read",
+      "stdout_result": "OK",
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "name": "QA log append",
+      "test_method": "test_T04_qa_log_append",
+      "stdout_result": "OK",
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "name": "Invalid QA config fail closed",
+      "test_method": "test_T05_invalid_qa_config_fail_closed",
+      "stdout_result": "OK",
+      "status": "PASS"
+    },
+    {
+      "id": "T06",
+      "name": "QA start blocked",
+      "test_method": "test_T06_qa_start_blocked",
+      "stdout_result": "OK",
+      "status": "PASS"
+    },
+    {
+      "id": "T07",
+      "name": "QA stop blocked",
+      "test_method": "test_T07_qa_stop_blocked",
+      "stdout_result": "OK",
+      "status": "PASS"
+    },
+    {
+      "id": "T08",
+      "name": "QA proxy isolation",
+      "test_method": "test_T08_qa_proxy_isolation",
+      "stdout_result": "OK",
+      "status": "PASS"
+    },
+    {
+      "id": "T09",
+      "name": "Development proxy compatibility",
+      "test_method": "test_T09_development_proxy_compatibility",
+      "stdout_result": "OK",
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "name": "Import safety",
+      "test_method": "test_T10_import_safety",
+      "stdout_result": "OK",
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "name": "Production run snapshot unchanged",
+      "test_method": "test_T11_production_snapshot_unchanged",
+      "stdout_result": "OK",
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "name": "QA run separation",
+      "test_method": "test_T12_qa_run_separation",
+      "stdout_result": "OK",
+      "status": "PASS"
+    }
+  ],
+  "notes": [
+    "Corrected from VOICE_SERVICE_PATH_TEST_STDOUT.txt (normalized UTF-8). Original JSON had parser artifacts: T04/T10 empty and T07 MISSING due to PowerShell Tee-Object/wrapped-line parsing in previous evidence generation.",
+    "No tests were rerun; correction is based on existing stdout and test source mapping."
+  ]
+}

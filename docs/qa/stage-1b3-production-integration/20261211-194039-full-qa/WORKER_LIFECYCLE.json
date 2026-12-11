@@ -1,0 +1,120 @@
+{
+  "gate": "worker-lifecycle",
+  "manager": "tools/m5_voice_service.py",
+  "pid": 16200,
+  "port": 18141,
+  "mode": "qa",
+  "qa_run_root": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa",
+  "status_before_stop": {
+    "mode": "qa",
+    "state": {
+      "schema": "v2-voice-service/1",
+      "manager": "tools/m5_voice_service.py",
+      "root": "D:\\AI-Motion-Studio-V2",
+      "backend": "D:\\AI-Motion-Studio-V2\\modules\\voice\\backend",
+      "python": "D:\\AI-Motion-Studio-V2\\modules\\voice\\.venv\\Scripts\\python.exe",
+      "host": "127.0.0.1",
+      "port": 18141,
+      "pid": 16200,
+      "signature": "fee207588c3556d85b9f9872387eb345c3bb730f4f7b6d8c11180cc44bbed6fe",
+      "startedAt": "2026-12-11T12:41:45+00:00",
+      "health": "/tts/health",
+      "pathMode": "qa",
+      "qaRoot": "D:\\AMS_QA_STAGE1B3",
+      "runId": "20261211-194039-full-qa",
+      "stateFile": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\run\\voice-service.json",
+      "logFile": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\run\\voice.log"
+    },
+    "owned": true,
+    "port": 18141,
+    "healthHttp": 200,
+    "health": {
+      "status": "ok",
+      "ready": true,
+      "voices": {
+        "minhquang": {
+          "id": "minhquang",
+          "ready": true,
+          "loaded": true,
+          "model_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx",
+          "config_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx.json",
+          "error": null,
+          "engine": "piper",
+          "sample_rate": 22050,
+          "region": "DIALECT_UNVERIFIED",
+          "license_status": "UNVERIFIED",
+          "model_fingerprint": "2481d5fb5a4a0c509fd3b83735e18f73"
+        },
+        "ngochuyen": {
+          "id": "ngochuyen",
+          "ready": true,
+          "loaded": true,
+          "model_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx",
+          "config_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx.json",
+          "error": null,
+          "engine": "piper",
+          "sample_rate": 22050,
+          "region": "DIALECT_UNVERIFIED",
+          "license_status": "UNVERIFIED",
+          "model_fingerprint": "f494be65c8b679925960a21dc32e3160"
+        }
+      },
+      "ffmpeg": true,
+      "ffprobe": true
+    },
+    "blocked": false,
+    "code": null,
+    "stateFile": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\run\\voice-service.json",
+    "logFile": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\run\\voice.log",
+    "runRoot": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\run"
+  },
+  "stop_result": {
+    "status": "stopped",
+    "pid": 16200,
+    "taskkill": 0,
+    "mode": "qa"
+  },
+  "status_after_stop": {
+    "mode": "qa",
+    "state": null,
+    "owned": false,
+    "port": 18141,
+    "healthHttp": null,
+    "health": {
+      "error": "<urlopen error timed out>"
+    },
+    "blocked": true,
+    "code": "QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION",
+    "stateFile": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\run\\voice-service.json",
+    "logFile": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\run\\voice.log",
+    "runRoot": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\run"
+  },
+  "pid_check": {
+    "alive": false,
+    "tasklist": [
+      "INFO: No tasks are running which match the specified criteria."
+    ]
+  },
+  "ports": {
+    "18141": {
+      "open": false,
+      "owners": []
+    },
+    "8130": {
+      "open": false,
+      "owners": []
+    }
+  },
+  "matching_python_processes": [],
+  "checks": {
+    "start_was_owned": true,
+    "stop_reported_stopped": true,
+    "taskkill_exit_zero": true,
+    "pid_not_alive": true,
+    "qa_port_closed": true,
+    "production_port_8130_closed": true,
+    "no_matching_python_processes": true,
+    "service_manager_state_cleared": true
+  },
+  "pass": true
+}

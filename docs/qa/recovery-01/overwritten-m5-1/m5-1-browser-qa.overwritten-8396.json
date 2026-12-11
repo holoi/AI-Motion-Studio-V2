@@ -1,0 +1,1909 @@
+{
+  "status": "FAIL",
+  "generatedAt": "2026-12-04T02:55:22+00:00",
+  "baseUrl": "http://127.0.0.1:8396",
+  "chrome": "C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe",
+  "offline": true,
+  "isolationScope": "process-scoped Chrome DNS/proxy denial; not host firewall isolation",
+  "projectId": null,
+  "viewports": [
+    "1366x768",
+    "1440x900",
+    "1920x1080"
+  ],
+  "assertion": "Every page at every viewport must report window.__m5Ready, have no page error, no external request, no horizontal overflow, no `[object Object]`, and a screenshot.",
+  "acceptanceNote": "Technical/layout evidence only. It does not promote visual review or user acceptance.",
+  "pages": [
+    {
+      "page": "index",
+      "url": "/v2/index.html",
+      "viewport": "1366x768",
+      "pass": false,
+      "exitCode": 3,
+      "ready": null,
+      "metrics": {},
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/index-1366×768.png",
+      "screenshotBytes": 81199,
+      "screenshotSha256": "20e30e2019dd2c3b4fe4728125560f0b2b1941db65c9f42af38076539be3b262",
+      "stderr": "chrome_run: the page did not finish within 90s (title: \"\")\nCHROME_RUN_FUNCTIONAL_STATUS=FAIL\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 9108, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095241-cfbfe5c0 path="
+    },
+    {
+      "page": "projects",
+      "url": "/v2/projects.html",
+      "viewport": "1366x768",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "projects",
+        "projects": 34,
+        "active": ""
+      },
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "scrollWidth": 1366,
+        "bodyScrollWidth": 1366,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/projects-1366×768.png",
+      "screenshotBytes": 72186,
+      "screenshotSha256": "943e66742d5b775c18cefd9fd1dde6dbac9c87cf88ff40f79f4281bd4c6f18d6",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 29792, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095413-75991467 path="
+    },
+    {
+      "page": "script",
+      "url": "/v2/script.html",
+      "viewport": "1366x768",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "script",
+        "project": "p035ab801dd8",
+        "versions": 1,
+        "mode": "narration",
+        "dialogueLines": 0,
+        "visibleEditor": "script"
+      },
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "scrollWidth": 1366,
+        "bodyScrollWidth": 1366,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/script-1366×768.png",
+      "screenshotBytes": 70904,
+      "screenshotSha256": "5a3b661155d5aa4b0818f22803908e8390e4808bc336191d3303bcf0f0cb998a",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 30320, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095417-57dd39c7 path="
+    },
+    {
+      "page": "voice",
+      "url": "/v2/voice.html",
+      "viewport": "1366x768",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "ready": true,
+        "healthReady": false,
+        "profilesReady": false,
+        "scriptLoaded": true,
+        "voices": 0,
+        "pausePresetCount": 0,
+        "segmentCount": 0,
+        "timingSource": "pending",
+        "finalAudioReady": false,
+        "page": "voice",
+        "project": "p035ab801dd8",
+        "taskId": null
+      },
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "scrollWidth": 1366,
+        "bodyScrollWidth": 1366,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": {
+        "page": "voice",
+        "project": "p035ab801dd8",
+        "taskId": null,
+        "status": null,
+        "stage": null,
+        "segmentCount": 0,
+        "timingSource": "pending",
+        "finalAudioReady": false,
+        "srtVerified": false,
+        "dialogueRevision": null,
+        "dialogueMode": null,
+        "dialogueLines": 0,
+        "dialogueMerged": false
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/voice-1366×768.png",
+      "screenshotBytes": 79737,
+      "screenshotSha256": "e67edd92d46694a00992f69f8e73f412ba3cc623b46b59d9451fc44cff140a14",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 29240, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095419-31ee4b5b path="
+    },
+    {
+      "page": "timeline",
+      "url": "/v2/timeline.html",
+      "viewport": "1366x768",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "timeline",
+        "project": "p035ab801dd8",
+        "projectName": null,
+        "status": null,
+        "duration": 0,
+        "segments": 0,
+        "cues": 0,
+        "tracks": 8,
+        "planLoaded": false,
+        "blocks": 0,
+        "previewScene": null,
+        "previewSceneIndex": 0,
+        "previewLoaded": 0,
+        "previewTotal": 0,
+        "previewLocalTime": 0,
+        "previewSubtitle": "",
+        "previewTimelineReady": false
+      },
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "scrollWidth": 1366,
+        "bodyScrollWidth": 1366,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": {
+        "pid": "p035ab801dd8",
+        "name": "",
+        "project": null,
+        "narrationDoc": null,
+        "narration": null,
+        "segments": [],
+        "cues": [],
+        "duration": 0,
+        "plan": null,
+        "detail": null,
+        "time": 0,
+        "playing": false,
+        "audioReady": false,
+        "raf": 0,
+        "lastTick": 0,
+        "loading": true,
+        "preview": {
+          "scenes": [],
+          "frames": {},
+          "loaded": {},
+          "activeIndex": -1,
+          "activeId": "",
+          "localTime": 0,
+          "captionText": ""
+        }
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/timeline-1366×768.png",
+      "screenshotBytes": 89312,
+      "screenshotSha256": "3bd5bd098d932f1d81c5f5beeae8fca1ec6c7f1d867d9556eff989ae13e339ce",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 29584, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095427-96d66373 path="
+    },
+    {
+      "page": "director",
+      "url": "/v2/director.html",
+      "viewport": "1366x768",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "director",
+        "project": "p035ab801dd8",
+        "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "narrationReady": true,
+        "duration": 21.72,
+        "tracks": 8,
+        "hasPlan": false,
+        "validationOk": false,
+        "compiled": false,
+        "planRevision": null,
+        "renderStatus": "unknown",
+        "compileJob": null,
+        "compileProgress": null,
+        "compileScene": null,
+        "status": "AI Context Ready"
+      },
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "scrollWidth": 1366,
+        "bodyScrollWidth": 1366,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/director-1366×768.png",
+      "screenshotBytes": 82284,
+      "screenshotSha256": "ae670177834dae8be67edfa30143002cb90dd24dfc818f2dabd6ff18dc828352",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 30536, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095428-f241c68b path="
+    },
+    {
+      "page": "render",
+      "url": "/v2/render.html",
+      "viewport": "1366x768",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "render",
+        "project": "p035ab801dd8",
+        "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "status": "AI Context Ready",
+        "tab": "render",
+        "outputs": 0,
+        "job": null,
+        "canRender": false,
+        "jobStatus": null,
+        "jobProgress": 0
+      },
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "scrollWidth": 1366,
+        "bodyScrollWidth": 1366,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": {
+        "pid": "p035ab801dd8",
+        "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "project": {
+          "schemaVersion": "m5-project/1",
+          "id": "p035ab801dd8",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:24:09+00:00",
+          "updatedAt": "2026-11-28T15:24:14+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "1fa22999ba03",
+            "duration": 21.72,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "missing",
+                "reason": "project not found"
+              }
+            }
+          },
+          "status": "AI Context Ready",
+          "statusDetail": {
+            "status": "AI Context Ready",
+            "label": "AI Context Ready",
+            "labels": [
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2185326,
+            "files": 12,
+            "script": 1091,
+            "voice": 1834659,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        "detail": null,
+        "outputs": [],
+        "tab": "render",
+        "jobId": "",
+        "job": null,
+        "timer": 0,
+        "clock": 0,
+        "pendingDelete": null,
+        "loading": false,
+        "context": null,
+        "retryable": false,
+        "jobActive": false,
+        "lastOutput": ""
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/render-1366×768.png",
+      "screenshotBytes": 73871,
+      "screenshotSha256": "01e677580b7cba1240c4d09333fac838620054ccb3c4445b85009ddd781719a0",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 26932, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095430-d81ce11d path="
+    },
+    {
+      "page": "outputs",
+      "url": "/v2/outputs.html",
+      "viewport": "1366x768",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "outputs",
+        "project": "p035ab801dd8",
+        "projectName": null,
+        "status": null,
+        "files": 0
+      },
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "scrollWidth": 1366,
+        "bodyScrollWidth": 1366,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/outputs-1366×768.png",
+      "screenshotBytes": 61803,
+      "screenshotSha256": "1b11f240c165b283b8713decd56d4729845837ae44044d624a64eb6e102efd55",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 26184, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095431-b3f3609f path="
+    },
+    {
+      "page": "settings",
+      "url": "/v2/settings.html",
+      "viewport": "1366x768",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "settings",
+        "tab": "settings",
+        "preflight": "PASS",
+        "voice": "OFFLINE",
+        "runtime": "OK"
+      },
+      "metrics": {
+        "innerWidth": 1366,
+        "innerHeight": 768,
+        "scrollWidth": 1366,
+        "bodyScrollWidth": 1366,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/settings-1366×768.png",
+      "screenshotBytes": 63126,
+      "screenshotSha256": "8f9a840497d668cf91c45f77bf5349dd1fecb930b2e1651b1bf049a46fea30b0",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 29720, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095433-96f1a46c path="
+    },
+    {
+      "page": "index",
+      "url": "/v2/index.html",
+      "viewport": "1440x900",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "index",
+        "unifiedStudio": true,
+        "project": "p035ab801dd8"
+      },
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/index-1440×900.png",
+      "screenshotBytes": 99286,
+      "screenshotSha256": "3dd3048523f8a5b992ae9d48d32bfc6901380f04b80c151095117c8a8694fb27",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 26852, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095437-becdf915 path="
+    },
+    {
+      "page": "projects",
+      "url": "/v2/projects.html",
+      "viewport": "1440x900",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "projects",
+        "projects": 34,
+        "active": ""
+      },
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/projects-1440×900.png",
+      "screenshotBytes": 106160,
+      "screenshotSha256": "ac9c39299c2b648f80b353834be9d35b2080b1e9bb456853dccb575ed26607b3",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 24952, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095438-5d368ac2 path="
+    },
+    {
+      "page": "script",
+      "url": "/v2/script.html",
+      "viewport": "1440x900",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "script",
+        "project": "p035ab801dd8",
+        "versions": 1,
+        "mode": "narration",
+        "dialogueLines": 0,
+        "visibleEditor": "script"
+      },
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/script-1440×900.png",
+      "screenshotBytes": 73082,
+      "screenshotSha256": "68e94881a77877e89bd9f516046a4f120253abd913dbd921c0cdabaf241ea3a2",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 25624, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095440-069e539d path="
+    },
+    {
+      "page": "voice",
+      "url": "/v2/voice.html",
+      "viewport": "1440x900",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "ready": true,
+        "healthReady": false,
+        "profilesReady": false,
+        "scriptLoaded": true,
+        "voices": 0,
+        "pausePresetCount": 0,
+        "segmentCount": 0,
+        "timingSource": "pending",
+        "finalAudioReady": false,
+        "page": "voice",
+        "project": "p035ab801dd8",
+        "taskId": null
+      },
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": {
+        "page": "voice",
+        "project": "p035ab801dd8",
+        "taskId": null,
+        "status": null,
+        "stage": null,
+        "segmentCount": 0,
+        "timingSource": "pending",
+        "finalAudioReady": false,
+        "srtVerified": false,
+        "dialogueRevision": null,
+        "dialogueMode": null,
+        "dialogueLines": 0,
+        "dialogueMerged": false
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/voice-1440×900.png",
+      "screenshotBytes": 88556,
+      "screenshotSha256": "95f5930c47c96f853580e601a41452ed04d2659a6bd43a7b71167feaefc4f048",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 29320, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095442-08f8f23e path="
+    },
+    {
+      "page": "timeline",
+      "url": "/v2/timeline.html",
+      "viewport": "1440x900",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "timeline",
+        "project": "p035ab801dd8",
+        "projectName": null,
+        "status": null,
+        "duration": 0,
+        "segments": 0,
+        "cues": 0,
+        "tracks": 8,
+        "planLoaded": false,
+        "blocks": 0,
+        "previewScene": null,
+        "previewSceneIndex": 0,
+        "previewLoaded": 0,
+        "previewTotal": 0,
+        "previewLocalTime": 0,
+        "previewSubtitle": "",
+        "previewTimelineReady": false
+      },
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": {
+        "pid": "p035ab801dd8",
+        "name": "",
+        "project": null,
+        "narrationDoc": null,
+        "narration": null,
+        "segments": [],
+        "cues": [],
+        "duration": 0,
+        "plan": null,
+        "detail": null,
+        "time": 0,
+        "playing": false,
+        "audioReady": false,
+        "raf": 0,
+        "lastTick": 0,
+        "loading": true,
+        "preview": {
+          "scenes": [],
+          "frames": {},
+          "loaded": {},
+          "activeIndex": -1,
+          "activeId": "",
+          "localTime": 0,
+          "captionText": ""
+        }
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/timeline-1440×900.png",
+      "screenshotBytes": 105385,
+      "screenshotSha256": "d8882282be79e126c33adddede7e9bc3ce8ca020d6dc75e831ca4fb78d093350",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 30352, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095449-cdfae238 path="
+    },
+    {
+      "page": "director",
+      "url": "/v2/director.html",
+      "viewport": "1440x900",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "director",
+        "project": "p035ab801dd8",
+        "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "narrationReady": true,
+        "duration": 21.72,
+        "tracks": 8,
+        "hasPlan": false,
+        "validationOk": false,
+        "compiled": false,
+        "planRevision": null,
+        "renderStatus": "unknown",
+        "compileJob": null,
+        "compileProgress": null,
+        "compileScene": null,
+        "status": "AI Context Ready"
+      },
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/director-1440×900.png",
+      "screenshotBytes": 94905,
+      "screenshotSha256": "b3ab01ec6cb87c357c60b04ec524d0d4f49a748d84550d71eb262271b78928e2",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 25104, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095451-4016b2c9 path="
+    },
+    {
+      "page": "render",
+      "url": "/v2/render.html",
+      "viewport": "1440x900",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "render",
+        "project": "p035ab801dd8",
+        "projectName": null,
+        "status": null,
+        "tab": "render",
+        "outputs": 0,
+        "job": null,
+        "canRender": false,
+        "jobStatus": null,
+        "jobProgress": 0
+      },
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": {
+        "pid": "p035ab801dd8",
+        "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "project": {
+          "schemaVersion": "m5-project/1",
+          "id": "p035ab801dd8",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:24:09+00:00",
+          "updatedAt": "2026-11-28T15:24:14+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "1fa22999ba03",
+            "duration": 21.72,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "missing",
+                "reason": "project not found"
+              }
+            }
+          },
+          "status": "AI Context Ready",
+          "statusDetail": {
+            "status": "AI Context Ready",
+            "label": "AI Context Ready",
+            "labels": [
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2185326,
+            "files": 12,
+            "script": 1091,
+            "voice": 1834659,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        "detail": null,
+        "outputs": [],
+        "tab": "render",
+        "jobId": "",
+        "job": null,
+        "timer": 0,
+        "clock": 0,
+        "pendingDelete": null,
+        "loading": true,
+        "context": null,
+        "retryable": false,
+        "jobActive": false,
+        "lastOutput": ""
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/render-1440×900.png",
+      "screenshotBytes": 88614,
+      "screenshotSha256": "20a3849f7a44a0cdb865fd20c9e39d545bdaf4290c5705856aac4310d89b773e",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 7992, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095452-1808e9c7 path="
+    },
+    {
+      "page": "outputs",
+      "url": "/v2/outputs.html",
+      "viewport": "1440x900",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "outputs",
+        "project": "p035ab801dd8",
+        "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "status": "AI Context Ready",
+        "files": 0
+      },
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/outputs-1440×900.png",
+      "screenshotBytes": 63430,
+      "screenshotSha256": "f1c7d2226e1b5a6d5214d7ad84c1dcc3cd40fb7e07e41f155740a99ea4cdf26f",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 30144, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095454-b2874dac path="
+    },
+    {
+      "page": "settings",
+      "url": "/v2/settings.html",
+      "viewport": "1440x900",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "settings",
+        "tab": "settings",
+        "preflight": "PASS",
+        "voice": "OFFLINE",
+        "runtime": "OK"
+      },
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/settings-1440×900.png",
+      "screenshotBytes": 64793,
+      "screenshotSha256": "228735c02c2a24c2ecab1f2797d7ee965fc192049519a7f53ab421140ecaad17",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 26680, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095456-6d70790a path="
+    },
+    {
+      "page": "index",
+      "url": "/v2/index.html",
+      "viewport": "1920x1080",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "index",
+        "unifiedStudio": true,
+        "project": "p035ab801dd8"
+      },
+      "metrics": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/index-1920×1080.png",
+      "screenshotBytes": 116777,
+      "screenshotSha256": "51a3be78767c3eb5518152b7b7d84627e2465b638eb8c210de95684cbabdd700",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 5508, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095459-0f3fa7f2 path="
+    },
+    {
+      "page": "projects",
+      "url": "/v2/projects.html",
+      "viewport": "1920x1080",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "projects",
+        "projects": 34,
+        "active": ""
+      },
+      "metrics": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/projects-1920×1080.png",
+      "screenshotBytes": 166258,
+      "screenshotSha256": "d239d0a1bd12527d07b694cad2bfa4fcc234e524b58d8fe3ceddc7466169fc38",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 23712, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095501-79311e65 path="
+    },
+    {
+      "page": "script",
+      "url": "/v2/script.html",
+      "viewport": "1920x1080",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "script",
+        "project": "p035ab801dd8",
+        "versions": 1,
+        "mode": "narration",
+        "dialogueLines": 0,
+        "visibleEditor": "script"
+      },
+      "metrics": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/script-1920×1080.png",
+      "screenshotBytes": 74378,
+      "screenshotSha256": "bfdff17e79f1a10b30f1271de18dd44e8713149ae2df85a7e0065de59f090e9d",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 30168, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095502-e2ed951b path="
+    },
+    {
+      "page": "voice",
+      "url": "/v2/voice.html",
+      "viewport": "1920x1080",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "ready": true,
+        "healthReady": false,
+        "profilesReady": false,
+        "scriptLoaded": true,
+        "voices": 0,
+        "pausePresetCount": 0,
+        "segmentCount": 0,
+        "timingSource": "pending",
+        "finalAudioReady": false,
+        "page": "voice",
+        "project": "p035ab801dd8",
+        "taskId": null
+      },
+      "metrics": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": {
+        "page": "voice",
+        "project": "p035ab801dd8",
+        "taskId": null,
+        "status": null,
+        "stage": null,
+        "segmentCount": 0,
+        "timingSource": "pending",
+        "finalAudioReady": false,
+        "srtVerified": false,
+        "dialogueRevision": null,
+        "dialogueMode": null,
+        "dialogueLines": 0,
+        "dialogueMerged": false
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/voice-1920×1080.png",
+      "screenshotBytes": 100585,
+      "screenshotSha256": "c4d170945289018d0ea590b98eddf26266a76cf2b070922af8e66421d6c16c77",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 30496, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095504-6cd16c7c path="
+    },
+    {
+      "page": "timeline",
+      "url": "/v2/timeline.html",
+      "viewport": "1920x1080",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "timeline",
+        "project": "p035ab801dd8",
+        "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "status": "AI Context Ready",
+        "duration": 21.72,
+        "segments": 5,
+        "cues": 5,
+        "tracks": 8,
+        "planLoaded": false,
+        "blocks": 10,
+        "previewScene": null,
+        "previewSceneIndex": 0,
+        "previewLoaded": 0,
+        "previewTotal": 0,
+        "previewLocalTime": 0,
+        "previewSubtitle": "",
+        "previewTimelineReady": false
+      },
+      "metrics": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": {
+        "pid": "p035ab801dd8",
+        "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "project": {
+          "schemaVersion": "m5-project/1",
+          "id": "p035ab801dd8",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:24:09+00:00",
+          "updatedAt": "2026-11-28T15:24:14+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "1fa22999ba03",
+            "duration": 21.72,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "missing",
+                "reason": "project not found"
+              }
+            }
+          },
+          "status": "AI Context Ready",
+          "statusDetail": {
+            "status": "AI Context Ready",
+            "label": "AI Context Ready",
+            "labels": [
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2185326,
+            "files": 12,
+            "script": 1091,
+            "voice": 1834659,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        "narrationDoc": {
+          "schemaVersion": "m5-narration/1",
+          "narration": {
+            "source": "V2 Voice Studio · M5.2 QA fixture A",
+            "taskId": "1fa22999ba03",
+            "voiceId": "minhquang",
+            "style": "cham_rai",
+            "duration": 21.72,
+            "originalText": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đưa chiếc cốc, và người kia nhận lấy. Camera lần lượt chuyển từ toàn cảnh đến toàn thân, trung cảnh rồi cận mặt. Phụ đề luôn nằm trong vùng an toàn.",
+            "segments": [
+              {
+                "id": "seg_0",
+                "index": 0,
+                "text": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm.",
+                "start": 0,
+                "end": 5.061,
+                "voiceId": "minhquang",
+                "emotion": "cham_rai"
+              },
+              {
+                "id": "seg_1",
+                "index": 1,
+                "text": " Hai nhân vật đứng trong khung hình dọc.",
+                "start": 5.741,
+                "end": 7.859,
+                "voiceId": "minhquang",
+                "emotion": "suy_ngam"
+              },
+              {
+                "id": "seg_2",
+                "index": 2,
+                "text": " Người đầu tiên nhìn sang bạn diễn, đưa chiếc cốc, và người kia nhận lấy.",
+                "start": 8.439,
+                "end": 13.093,
+                "voiceId": "minhquang",
+                "emotion": "cham_rai"
+              },
+              {
+                "id": "seg_3",
+                "index": 3,
+                "text": " Camera lần lượt chuyển từ toàn cảnh đến toàn thân, trung cảnh rồi cận mặt.",
+                "start": 13.773,
+                "end": 18.111,
+                "voiceId": "minhquang",
+                "emotion": "cham_rai"
+              },
+              {
+                "id": "seg_4",
+                "index": 4,
+                "text": " Phụ đề luôn nằm trong vùng an toàn.",
+                "start": 18.791,
+                "end": 21.037,
+                "voiceId": "minhquang",
+                "emotion": "cham_rai"
+              }
+            ],
+            "subtitleCues": [
+              {
+                "index": 1,
+                "start": 0,
+                "end": 5.061,
+                "text": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm."
+              },
+              {
+                "index": 2,
+                "start": 5.741,
+                "end": 7.859,
+                "text": " Hai nhân vật đứng trong khung hình dọc."
+              },
+              {
+                "index": 3,
+                "start": 8.439,
+                "end": 13.093,
+                "text": " Người đầu tiên nhìn sang bạn diễn, đưa chiếc cốc, và người kia nhận lấy."
+              },
+              {
+                "index": 4,
+                "start": 13.773,
+                "end": 18.111,
+                "text": " Camera lần lượt chuyển từ toàn cảnh đến toàn thân, trung cảnh rồi cận mặt."
+              },
+              {
+                "index": 5,
+                "start": 18.791,
+                "end": 21.037,
+                "text": " Phụ đề luôn nằm trong vùng an toàn."
+              }
+            ],
+            "timingPolicy": {
+              "authoritativeFields": [
+                "chunks[*].actual_start",
+                "chunks[*].actual_end"
+              ],
+              "estimatedFieldsUsed": false
+            },
+            "audio": {
+              "duration": 21.72,
+              "format": "mp3",
+              "codec": "mp3",
+              "size": 871488,
+              "sha256": "992c22998ab09df7211aeb5ced2ca2d878ad39584687b2a934a6e5b0230d23de"
+            }
+          },
+          "attachedAt": "2026-11-28T15:24:14+00:00",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "scriptVersion": "v0001",
+          "sourceTaskId": "1fa22999ba03",
+          "status": "ready"
+        },
+        "narration": {
+          "source": "V2 Voice Studio · M5.2 QA fixture A",
+          "taskId": "1fa22999ba03",
+          "voiceId": "minhquang",
+          "style": "cham_rai",
+          "duration": 21.72,
+          "originalText": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đưa chiếc cốc, và người kia nhận lấy. Camera lần lượt chuyển từ toàn cảnh đến toàn thân, trung cảnh rồi cận mặt. Phụ đề luôn nằm trong vùng an toàn.",
+          "segments": [
+            {
+              "id": "seg_0",
+              "index": 0,
+              "text": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm.",
+              "start": 0,
+              "end": 5.061,
+              "voiceId": "minhquang",
+              "emotion": "cham_rai"
+            },
+            {
+              "id": "seg_1",
+              "index": 1,
+              "text": " Hai nhân vật đứng trong khung hình dọc.",
+              "start": 5.741,
+              "end": 7.859,
+              "voiceId": "minhquang",
+              "emotion": "suy_ngam"
+            },
+            {
+              "id": "seg_2",
+              "index": 2,
+              "text": " Người đầu tiên nhìn sang bạn diễn, đưa chiếc cốc, và người kia nhận lấy.",
+              "start": 8.439,
+              "end": 13.093,
+              "voiceId": "minhquang",
+              "emotion": "cham_rai"
+            },
+            {
+              "id": "seg_3",
+              "index": 3,
+              "text": " Camera lần lượt chuyển từ toàn cảnh đến toàn thân, trung cảnh rồi cận mặt.",
+              "start": 13.773,
+              "end": 18.111,
+              "voiceId": "minhquang",
+              "emotion": "cham_rai"
+            },
+            {
+              "id": "seg_4",
+              "index": 4,
+              "text": " Phụ đề luôn nằm trong vùng an toàn.",
+              "start": 18.791,
+              "end": 21.037,
+              "voiceId": "minhquang",
+              "emotion": "cham_rai"
+            }
+          ],
+          "subtitleCues": [
+            {
+              "index": 1,
+              "start": 0,
+              "end": 5.061,
+              "text": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm."
+            },
+            {
+              "index": 2,
+              "start": 5.741,
+              "end": 7.859,
+              "text": " Hai nhân vật đứng trong khung hình dọc."
+            },
+            {
+              "index": 3,
+              "start": 8.439,
+              "end": 13.093,
+              "text": " Người đầu tiên nhìn sang bạn diễn, đưa chiếc cốc, và người kia nhận lấy."
+            },
+            {
+              "index": 4,
+              "start": 13.773,
+              "end": 18.111,
+              "text": " Camera lần lượt chuyển từ toàn cảnh đến toàn thân, trung cảnh rồi cận mặt."
+            },
+            {
+              "index": 5,
+              "start": 18.791,
+              "end": 21.037,
+              "text": " Phụ đề luôn nằm trong vùng an toàn."
+            }
+          ],
+          "timingPolicy": {
+            "authoritativeFields": [
+              "chunks[*].actual_start",
+              "chunks[*].actual_end"
+            ],
+            "estimatedFieldsUsed": false
+          },
+          "audio": {
+            "duration": 21.72,
+            "format": "mp3",
+            "codec": "mp3",
+            "size": 871488,
+            "sha256": "992c22998ab09df7211aeb5ced2ca2d878ad39584687b2a934a6e5b0230d23de"
+          }
+        },
+        "segments": [
+          {
+            "id": "seg_0",
+            "index": 0,
+            "text": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm.",
+            "start": 0,
+            "end": 5.061,
+            "voiceId": "minhquang",
+            "emotion": "cham_rai"
+          },
+          {
+            "id": "seg_1",
+            "index": 1,
+            "text": " Hai nhân vật đứng trong khung hình dọc.",
+            "start": 5.741,
+            "end": 7.859,
+            "voiceId": "minhquang",
+            "emotion": "suy_ngam"
+          },
+          {
+            "id": "seg_2",
+            "index": 2,
+            "text": " Người đầu tiên nhìn sang bạn diễn, đưa chiếc cốc, và người kia nhận lấy.",
+            "start": 8.439,
+            "end": 13.093,
+            "voiceId": "minhquang",
+            "emotion": "cham_rai"
+          },
+          {
+            "id": "seg_3",
+            "index": 3,
+            "text": " Camera lần lượt chuyển từ toàn cảnh đến toàn thân, trung cảnh rồi cận mặt.",
+            "start": 13.773,
+            "end": 18.111,
+            "voiceId": "minhquang",
+            "emotion": "cham_rai"
+          },
+          {
+            "id": "seg_4",
+            "index": 4,
+            "text": " Phụ đề luôn nằm trong vùng an toàn.",
+            "start": 18.791,
+            "end": 21.037,
+            "voiceId": "minhquang",
+            "emotion": "cham_rai"
+          }
+        ],
+        "cues": [
+          {
+            "index": 1,
+            "start": 0,
+            "end": 5.061,
+            "text": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm."
+          },
+          {
+            "index": 2,
+            "start": 5.741,
+            "end": 7.859,
+            "text": " Hai nhân vật đứng trong khung hình dọc."
+          },
+          {
+            "index": 3,
+            "start": 8.439,
+            "end": 13.093,
+            "text": " Người đầu tiên nhìn sang bạn diễn, đưa chiếc cốc, và người kia nhận lấy."
+          },
+          {
+            "index": 4,
+            "start": 13.773,
+            "end": 18.111,
+            "text": " Camera lần lượt chuyển từ toàn cảnh đến toàn thân, trung cảnh rồi cận mặt."
+          },
+          {
+            "index": 5,
+            "start": 18.791,
+            "end": 21.037,
+            "text": " Phụ đề luôn nằm trong vùng an toàn."
+          }
+        ],
+        "duration": 21.72,
+        "plan": null,
+        "detail": null,
+        "time": 0,
+        "playing": false,
+        "audioReady": true,
+        "raf": 0,
+        "lastTick": 0,
+        "loading": false,
+        "preview": {
+          "scenes": [],
+          "frames": {},
+          "loaded": {},
+          "activeIndex": -1,
+          "activeId": "",
+          "localTime": 0,
+          "captionText": ""
+        },
+        "blocks": {
+          "Narration": [
+            {
+              "start": 0,
+              "end": 5.061,
+              "label": "N1",
+              "title": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm.",
+              "cls": ""
+            },
+            {
+              "start": 5.741,
+              "end": 7.859,
+              "label": "N2",
+              "title": " Hai nhân vật đứng trong khung hình dọc.",
+              "cls": ""
+            },
+            {
+              "start": 8.439,
+              "end": 13.093,
+              "label": "N3",
+              "title": " Người đầu tiên nhìn sang bạn diễn, đưa chiếc cốc, và người kia nhận lấy.",
+              "cls": ""
+            },
+            {
+              "start": 13.773,
+              "end": 18.111,
+              "label": "N4",
+              "title": " Camera lần lượt chuyển từ toàn cảnh đến toàn thân, trung cảnh rồi cận mặt.",
+              "cls": ""
+            },
+            {
+              "start": 18.791,
+              "end": 21.037,
+              "label": "N5",
+              "title": " Phụ đề luôn nằm trong vùng an toàn.",
+              "cls": ""
+            }
+          ],
+          "Dialogue": [],
+          "Character": [],
+          "Action": [],
+          "Expression": [],
+          "Prop": [],
+          "Camera": [],
+          "Subtitle": [
+            {
+              "start": 0,
+              "end": 5.061,
+              "label": "#1",
+              "title": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm.",
+              "cls": "text"
+            },
+            {
+              "start": 5.741,
+              "end": 7.859,
+              "label": "#2",
+              "title": " Hai nhân vật đứng trong khung hình dọc.",
+              "cls": "text"
+            },
+            {
+              "start": 8.439,
+              "end": 13.093,
+              "label": "#3",
+              "title": " Người đầu tiên nhìn sang bạn diễn, đưa chiếc cốc, và người kia nhận lấy.",
+              "cls": "text"
+            },
+            {
+              "start": 13.773,
+              "end": 18.111,
+              "label": "#4",
+              "title": " Camera lần lượt chuyển từ toàn cảnh đến toàn thân, trung cảnh rồi cận mặt.",
+              "cls": "text"
+            },
+            {
+              "start": 18.791,
+              "end": 21.037,
+              "label": "#5",
+              "title": " Phụ đề luôn nằm trong vùng an toàn.",
+              "cls": "text"
+            }
+          ]
+        },
+        "blockCount": 10
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/timeline-1920×1080.png",
+      "screenshotBytes": 108956,
+      "screenshotSha256": "971f417765f0a4945edbaf34b0c2c58035f0104609d899716d6f079bf46e402c",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 27356, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095512-110f0990 path="
+    },
+    {
+      "page": "director",
+      "url": "/v2/director.html",
+      "viewport": "1920x1080",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "director",
+        "project": "p035ab801dd8",
+        "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "narrationReady": true,
+        "duration": 21.72,
+        "tracks": 8,
+        "hasPlan": false,
+        "validationOk": false,
+        "compiled": false,
+        "planRevision": null,
+        "renderStatus": "unknown",
+        "compileJob": null,
+        "compileProgress": null,
+        "compileScene": null,
+        "status": "AI Context Ready"
+      },
+      "metrics": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/director-1920×1080.png",
+      "screenshotBytes": 104258,
+      "screenshotSha256": "07b2528343395b1de41445482f16d4c32349d9ac78c3a202a1680b2b64596d12",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 16772, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095514-c91fac93 path="
+    },
+    {
+      "page": "render",
+      "url": "/v2/render.html",
+      "viewport": "1920x1080",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "render",
+        "project": "p035ab801dd8",
+        "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "status": "AI Context Ready",
+        "tab": "render",
+        "outputs": 0,
+        "job": null,
+        "canRender": false,
+        "jobStatus": null,
+        "jobProgress": 0
+      },
+      "metrics": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": {
+        "pid": "p035ab801dd8",
+        "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "project": {
+          "schemaVersion": "m5-project/1",
+          "id": "p035ab801dd8",
+          "name": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "snapshots": {},
+          "createdAt": "2026-11-28T15:24:09+00:00",
+          "updatedAt": "2026-11-28T15:24:14+00:00",
+          "version": 3,
+          "scriptVersion": "v0001",
+          "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+          "trashed": false,
+          "script": {
+            "currentVersion": "v0001",
+            "selected": "v0001",
+            "sha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "bytes": 398,
+            "preview": "Đây là phim kiểm thử ngắn, ký hiệu A, do QA dựng trực tiếp trong phòng thí nghiệm. Hai nhân vật đứng trong khung hình dọc. Người đầu tiên nhìn sang bạn diễn, đư",
+            "versionCount": 1,
+            "versions": [
+              "v0001"
+            ]
+          },
+          "narration": {
+            "attached": true,
+            "status": "ready",
+            "scriptSha256": "10d85a5e042105dab26a4ef34230951c0cf5740611bd548a7946ba64b08d7295",
+            "scriptVersion": "v0001",
+            "sourceTaskId": "1fa22999ba03",
+            "duration": 21.72,
+            "segments": 5,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "stale": false,
+            "directorRender": {
+              "ok": false,
+              "output": null,
+              "exists": false,
+              "verify": {
+                "sha256": null,
+                "bytes": null,
+                "renderedAt": null,
+                "status": "missing",
+                "reason": "project not found"
+              }
+            }
+          },
+          "status": "AI Context Ready",
+          "statusDetail": {
+            "status": "AI Context Ready",
+            "label": "AI Context Ready",
+            "labels": [
+              "AI Context Ready",
+              "Narration Ready",
+              "Script Ready"
+            ],
+            "flags": {
+              "hasScript": true,
+              "stale": false,
+              "scriptStale": false,
+              "narrationStale": false,
+              "narrationGenerating": false,
+              "hasNarration": true,
+              "hasWav": true,
+              "hasMp3": true,
+              "hasSrt": true,
+              "narrationReady": true,
+              "hasContext": true,
+              "hasPlan": false,
+              "validationPassed": false,
+              "validationFailed": false,
+              "compiled": false,
+              "rendering": false,
+              "rendered": false,
+              "renderFailed": false,
+              "trashed": false,
+              "directorRendered": false,
+              "directorRenderOutput": null
+            },
+            "reasons": [
+              "derived from persisted project artifacts"
+            ],
+            "stale": false
+          },
+          "flags": {
+            "hasScript": true,
+            "stale": false,
+            "scriptStale": false,
+            "narrationStale": false,
+            "narrationGenerating": false,
+            "hasNarration": true,
+            "hasWav": true,
+            "hasMp3": true,
+            "hasSrt": true,
+            "narrationReady": true,
+            "hasContext": true,
+            "hasPlan": false,
+            "validationPassed": false,
+            "validationFailed": false,
+            "compiled": false,
+            "rendering": false,
+            "rendered": false,
+            "renderFailed": false,
+            "trashed": false,
+            "directorRendered": false,
+            "directorRenderOutput": null
+          },
+          "bytes": {
+            "total": 2185326,
+            "files": 12,
+            "script": 1091,
+            "voice": 1834659,
+            "context": 349114,
+            "production": 0
+          }
+        },
+        "detail": null,
+        "outputs": [],
+        "tab": "render",
+        "jobId": "",
+        "job": null,
+        "timer": 0,
+        "clock": 0,
+        "pendingDelete": null,
+        "loading": false,
+        "context": null,
+        "retryable": false,
+        "jobActive": false,
+        "lastOutput": ""
+      },
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/render-1920×1080.png",
+      "screenshotBytes": 92188,
+      "screenshotSha256": "07d753df2a8411660046c663939bbf8dad7fc022f8dc069262529563cc05884a",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 28356, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095515-cecffad9 path="
+    },
+    {
+      "page": "outputs",
+      "url": "/v2/outputs.html",
+      "viewport": "1920x1080",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "outputs",
+        "project": "p035ab801dd8",
+        "projectName": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED",
+        "status": "AI Context Ready",
+        "files": 0
+      },
+      "metrics": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/outputs-1920×1080.png",
+      "screenshotBytes": 66850,
+      "screenshotSha256": "40c37d25718e863ee631cdc5ea6fb2bf7aba907353be1f01fc0de410b55d6701",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 12036, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095517-ab7634e0 path="
+    },
+    {
+      "page": "settings",
+      "url": "/v2/settings.html",
+      "viewport": "1920x1080",
+      "pass": true,
+      "exitCode": 0,
+      "ready": {
+        "page": "settings",
+        "tab": "settings",
+        "preflight": "PASS",
+        "voice": "OFFLINE",
+        "runtime": "OK"
+      },
+      "metrics": {
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "scrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": false,
+        "objectText": false
+      },
+      "state": null,
+      "pageErrors": [],
+      "externalRequests": [],
+      "screenshot": "docs/qa/screenshots/m5-1/settings-1920×1080.png",
+      "screenshotBytes": 68526,
+      "screenshotSha256": "0cbab7aee13b58fa5ef1b808176ab85af2a4ba68aa7142db5585795cd088c769",
+      "stderr": "CHROME_RUN_FUNCTIONAL_STATUS=PASS\nCHROME_RUN_PROCESS_TERMINATION={\"pid\": 18856, \"owned\": true, \"terminated\": true, \"method\": \"terminate\"}\nCHROME_RUN_CLEANUP_STATUS=CLEANED run=20261204T095518-b6bddc66 path="
+    }
+  ],
+  "failed": [
+    "index@1366x768"
+  ]
+}

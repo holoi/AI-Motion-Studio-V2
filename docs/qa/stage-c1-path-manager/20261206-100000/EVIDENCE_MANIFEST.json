@@ -1,0 +1,67 @@
+﻿{
+    "generatedAt":  "2026-12-06T10:46:08.0887241+07:00",
+    "files":  [
+                  {
+                      "path":  "tools/path_manager.py",
+                      "sha256":  "d887e8a87a78b2363f72c02849ded77f8dd5648c63a50f9ff3c920a39c005abe",
+                      "bytes":  18427
+                  },
+                  {
+                      "path":  "tools/tests/__init__.py",
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "bytes":  0
+                  },
+                  {
+                      "path":  "tools/tests/test_path_manager.py",
+                      "sha256":  "25460325b4fc6d75c1c5778741817839def02affe4099718c7c3ebbfc0317e31",
+                      "bytes":  11668
+                  },
+                  {
+                      "path":  "docs/architecture/PATH_MANAGER_DESIGN.md",
+                      "sha256":  "0c1656630bf795a49e0d80cc165b7db6c95960ab4195fc8cce62a24864f5d7f6",
+                      "bytes":  5958
+                  },
+                  {
+                      "path":  "docs/qa/stage-c1-path-manager/20261206-100000/STAGE_C1_REPORT.md",
+                      "sha256":  "82f418960df6b7f7ce50081dfef81ab9d598f341b4fc3a242f43f773ac41d12c",
+                      "bytes":  3619
+                  },
+                  {
+                      "path":  "docs/qa/stage-c1-path-manager/20261206-100000/PATH_MANAGER_TEST_RESULTS.json",
+                      "sha256":  "1fd88fe861884c6d46de77a7728fe82dfb47c239681de282e18d2614d8eba418",
+                      "bytes":  672
+                  },
+                  {
+                      "path":  "docs/qa/stage-c1-path-manager/20261206-100000/PATH_MANAGER_TEST_STDOUT.txt",
+                      "sha256":  "5037bbc2a6f4ec068bf7363f816cbc3c02ecf8c87d392fec1199ba774d5c2342",
+                      "bytes":  4136
+                  },
+                  {
+                      "path":  "docs/qa/stage-c1-path-manager/20261206-100000/DEFAULT_PATH_COMPATIBILITY.json",
+                      "sha256":  "d414cc161c53f48096f5ee569d85d28c9456a367f702d37fd034f64fc13572d3",
+                      "bytes":  5282
+                  },
+                  {
+                      "path":  "docs/qa/stage-c1-path-manager/20261206-100000/QA_LAYOUT_CONTAINMENT.json",
+                      "sha256":  "56313467917cc4427246c7ecbfe0bb256d8b32c01f808a4b1632e1fcf0b8a31a",
+                      "bytes":  11273
+                  },
+                  {
+                      "path":  "docs/qa/stage-c1-path-manager/20261206-100000/GIT_BEFORE.txt",
+                      "sha256":  "66ca57d520d7a7ffcdcf9043d0e11a52bbb3fa2d4520a9e11834c86008c5ea74",
+                      "bytes":  35674
+                  },
+                  {
+                      "path":  "docs/qa/stage-c1-path-manager/20261206-100000/GIT_AFTER.txt",
+                      "sha256":  "246323e80e279380f527c8f8bb9e691611395ad9d7176c6ea592e6cfde917375",
+                      "bytes":  35806
+                  }
+              ],
+    "stage":  "C1",
+    "notes":  [
+                  "No runtime integration",
+                  "No server/worker started",
+                  "No compile/TTS/render",
+                  "Only new files added; pre-existing dirty worktree untouched"
+              ]
+}

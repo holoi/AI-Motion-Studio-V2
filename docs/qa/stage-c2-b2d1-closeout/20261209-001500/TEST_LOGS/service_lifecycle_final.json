@@ -1,0 +1,72 @@
+{
+  "port": 18133,
+  "qa_root": "C:\\Users\\hophu\\AppData\\Local\\Temp\\AMS_QA_CLOSEOUT_FINAL_1796821194",
+  "run_id": "run_closeout_final",
+  "start": {
+    "rc": 0,
+    "stdout": "{\"status\": \"started\", \"pid\": 3476, \"port\": 18133, \"health\": {\"status\": \"ok\", \"ready\": true, \"voices\": {\"minhquang\": {\"id\": \"minhquang\", \"ready\": true, \"loaded\": false, \"model_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx\", \"config_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx.json\", \"error\": null, \"engine\": \"piper\", \"sample_rate\": 22050, \"region\": \"DIALECT_UNVERIFIED\", \"license_status\": \"UNVERIFIED\", \"model_fingerprint\": \"2481d5fb5a4a0c509fd3b83735e18f73\"}, \"ngochuyen\": {\"id\": \"ngochuyen\", \"ready\": true, \"loaded\": false, \"model_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx\", \"config_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx.json\", \"error\": null, \"engine\": \"piper\", \"sample_rate\": 22050, \"region\": \"DIALECT_UNVERIFIED\", \"license_status\": \"UNVERIFIED\", \"model_fingerprint\": \"f494be65c8b679925960a21dc32e3160\"}}, \"ffmpeg\": true, \"ffprobe\": true}}\n",
+    "stderr": ""
+  },
+  "status_cmd": {
+    "rc": 0,
+    "stdout": "{\"mode\": \"qa\", \"state\": {\"schema\": \"v2-voice-service/1\", \"manager\": \"tools/m5_voice_service.py\", \"root\": \"D:\\\\AI-Motion-Studio-V2\", \"backend\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\backend\", \"python\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\.venv\\\\Scripts\\\\python.exe\", \"host\": \"127.0.0.1\", \"port\": 18133, \"pid\": 3476, \"signature\": \"b9d4d7e28944761b5d2c3506c233d791875b0e0e52120a79f9689b8c9c99e753\", \"startedAt\": \"2026-12-09T12:59:57+00:00\", \"health\": \"/tts/health\", \"pathMode\": \"qa\", \"qaRoot\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\AMS_QA_CLOSEOUT_FINAL_1796821194\", \"runId\": \"run_closeout_final\", \"stateFile\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\AMS_QA_CLOSEOUT_FINAL_1796821194\\\\run_closeout_final\\\\run\\\\voice-service.json\", \"logFile\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\AMS_QA_CLOSEOUT_FINAL_1796821194\\\\run_closeout_final\\\\run\\\\voice.log\"}, \"owned\": true, \"port\": 18133, \"healthHttp\": 200, \"health\": {\"status\": \"ok\", \"ready\": true, \"voices\": {\"minhquang\": {\"id\": \"minhquang\", \"ready\": true, \"loaded\": false, \"model_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx\", \"config_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\minhquang.onnx.json\", \"error\": null, \"engine\": \"piper\", \"sample_rate\": 22050, \"region\": \"DIALECT_UNVERIFIED\", \"license_status\": \"UNVERIFIED\", \"model_fingerprint\": \"2481d5fb5a4a0c509fd3b83735e18f73\"}, \"ngochuyen\": {\"id\": \"ngochuyen\", \"ready\": true, \"loaded\": false, \"model_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx\", \"config_path\": \"D:\\\\AI-Motion-Studio-V2\\\\modules\\\\voice\\\\models\\\\piper\\\\ngochuyen.onnx.json\", \"error\": null, \"engine\": \"piper\", \"sample_rate\": 22050, \"region\": \"DIALECT_UNVERIFIED\", \"license_status\": \"UNVERIFIED\", \"model_fingerprint\": \"f494be65c8b679925960a21dc32e3160\"}}, \"ffmpeg\": true, \"ffprobe\": true}, \"blocked\": false, \"code\": null, \"stateFile\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\AMS_QA_CLOSEOUT_FINAL_1796821194\\\\run_closeout_final\\\\run\\\\voice-service.json\", \"logFile\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\AMS_QA_CLOSEOUT_FINAL_1796821194\\\\run_closeout_final\\\\run\\\\voice.log\", \"runRoot\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\AMS_QA_CLOSEOUT_FINAL_1796821194\\\\run_closeout_final\\\\run\"}\n",
+    "stderr": ""
+  },
+  "owned": true,
+  "health_http_status": 200,
+  "health": {
+    "code": 200,
+    "body": {
+      "status": "ok",
+      "ready": true,
+      "voices": {
+        "minhquang": {
+          "id": "minhquang",
+          "ready": true,
+          "loaded": false,
+          "model_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx",
+          "config_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\minhquang.onnx.json",
+          "error": null,
+          "engine": "piper",
+          "sample_rate": 22050,
+          "region": "DIALECT_UNVERIFIED",
+          "license_status": "UNVERIFIED",
+          "model_fingerprint": "2481d5fb5a4a0c509fd3b83735e18f73"
+        },
+        "ngochuyen": {
+          "id": "ngochuyen",
+          "ready": true,
+          "loaded": false,
+          "model_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx",
+          "config_path": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper\\ngochuyen.onnx.json",
+          "error": null,
+          "engine": "piper",
+          "sample_rate": 22050,
+          "region": "DIALECT_UNVERIFIED",
+          "license_status": "UNVERIFIED",
+          "model_fingerprint": "f494be65c8b679925960a21dc32e3160"
+        }
+      },
+      "ffmpeg": true,
+      "ffprobe": true
+    }
+  },
+  "stop": {
+    "rc": 0,
+    "stdout": "{\"status\": \"stopped\", \"pid\": 3476, \"taskkill\": 0, \"mode\": \"qa\"}\n",
+    "stderr": ""
+  },
+  "pid": 3476,
+  "pid_alive_after_stop": false,
+  "port_open_after_stop": false,
+  "state_file_exists_after_stop": false,
+  "checks": {
+    "start_rc_zero": true,
+    "owned_true": true,
+    "health_200": true,
+    "stop_rc_zero": true,
+    "pid_dead_after_stop": true,
+    "port_closed_after_stop": true
+  },
+  "status": "PASS"
+}

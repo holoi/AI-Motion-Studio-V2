@@ -1,0 +1,4536 @@
+{
+ "audit": {
+  "name": "Maintenance 01 — Project storage audit",
+  "start": "2026-11-30 09:21:57",
+  "deadline": "2026-11-30 09:36:57",
+  "completed": "2026-11-30 09:22:46",
+  "elapsedSeconds": 10.117,
+  "scope": "D:\\AI-Motion-Studio-V2",
+  "mode": "READ_ONLY",
+  "followedLinks": false,
+  "hardlinkAllocationNote": "Windows logical bytes measured; allocated bytes and hardlink sharing not measurable with this read-only scan.",
+  "errorCount": 0,
+  "errorsSample": [],
+  "skippedReparsePoints": []
+ },
+ "totals": {
+  "bytes": 2790161520,
+  "files": 20551,
+  "directories": 4611,
+  "mib": 2660.91,
+  "gib": 2.599
+ },
+ "level1": [
+  {
+   "path": "tmp",
+   "bytes": 1373990110,
+   "mib": 1310.34
+  },
+  {
+   "path": "v2",
+   "bytes": 588518241,
+   "mib": 561.25
+  },
+  {
+   "path": "modules",
+   "bytes": 425120360,
+   "mib": 405.43
+  },
+  {
+   "path": ".git",
+   "bytes": 255497798,
+   "mib": 243.66
+  },
+  {
+   "path": "evidence",
+   "bytes": 93884758,
+   "mib": 89.54
+  },
+  {
+   "path": ".venv",
+   "bytes": 28285980,
+   "mib": 26.98
+  },
+  {
+   "path": "docs",
+   "bytes": 13895385,
+   "mib": 13.25
+  },
+  {
+   "path": "tools",
+   "bytes": 4275565,
+   "mib": 4.08
+  },
+  {
+   "path": "dist",
+   "bytes": 2373267,
+   "mib": 2.26
+  },
+  {
+   "path": "examples",
+   "bytes": 1652778,
+   "mib": 1.58
+  },
+  {
+   "path": "runtime",
+   "bytes": 1385657,
+   "mib": 1.32
+  },
+  {
+   "path": "run",
+   "bytes": 495512,
+   "mib": 0.47
+  },
+  {
+   "path": "references",
+   "bytes": 289746,
+   "mib": 0.28
+  },
+  {
+   "path": "studio",
+   "bytes": 82476,
+   "mib": 0.08
+  },
+  {
+   "path": "vendor",
+   "bytes": 73368,
+   "mib": 0.07
+  },
+  {
+   "path": "characters",
+   "bytes": 38425,
+   "mib": 0.04
+  },
+  {
+   "path": "configs",
+   "bytes": 7400,
+   "mib": 0.01
+  },
+  {
+   "path": ".github",
+   "bytes": 1305,
+   "mib": 0.0
+  },
+  {
+   "path": "bin",
+   "bytes": 609,
+   "mib": 0.0
+  }
+ ],
+ "level2": [
+  {
+   "path": "modules/voice",
+   "bytes": 425120360,
+   "mib": 405.43
+  },
+  {
+   "path": ".git/objects",
+   "bytes": 255320402,
+   "mib": 243.49
+  },
+  {
+   "path": "v2/render",
+   "bytes": 252900435,
+   "mib": 241.18
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx",
+   "bytes": 200860906,
+   "mib": 191.56
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8",
+   "bytes": 146242339,
+   "mib": 139.47
+  },
+  {
+   "path": "v2/scenes",
+   "bytes": 145268082,
+   "mib": 138.54
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g",
+   "bytes": 131183224,
+   "mib": 125.11
+  },
+  {
+   "path": "v2/output",
+   "bytes": 81684498,
+   "mib": 77.9
+  },
+  {
+   "path": "tmp/chrome-run-8xfeyeih",
+   "bytes": 79112105,
+   "mib": 75.45
+  },
+  {
+   "path": "tmp/chrome-run-kxtfqzt8",
+   "bytes": 79092619,
+   "mib": 75.43
+  },
+  {
+   "path": "v2/projects",
+   "bytes": 65253371,
+   "mib": 62.23
+  },
+  {
+   "path": "v2/data",
+   "bytes": 42983067,
+   "mib": 40.99
+  },
+  {
+   "path": "tmp/tmpx9h76gfl",
+   "bytes": 29823724,
+   "mib": 28.44
+  },
+  {
+   "path": "tmp/tmpqijxjggc",
+   "bytes": 29794294,
+   "mib": 28.41
+  },
+  {
+   "path": "tmp/tmpu9tbh8rk",
+   "bytes": 29794294,
+   "mib": 28.41
+  },
+  {
+   "path": "tmp/scoped_dir5076_913341389",
+   "bytes": 28612118,
+   "mib": 27.29
+  },
+  {
+   "path": "tmp/scoped_dir27764_1181205984",
+   "bytes": 28276015,
+   "mib": 26.97
+  },
+  {
+   "path": "tmp/scoped_dir11244_1309898510",
+   "bytes": 27844629,
+   "mib": 26.55
+  },
+  {
+   "path": ".venv/Lib",
+   "bytes": 27391071,
+   "mib": 26.12
+  },
+  {
+   "path": "tmp/scoped_dir26636_268663235",
+   "bytes": 26517045,
+   "mib": 25.29
+  },
+  {
+   "path": "tmp/scoped_dir23068_251629518",
+   "bytes": 24501451,
+   "mib": 23.37
+  },
+  {
+   "path": "tmp/scoped_dir7672_975523062",
+   "bytes": 24468457,
+   "mib": 23.33
+  },
+  {
+   "path": "tmp/scoped_dir32032_1430200583",
+   "bytes": 23993173,
+   "mib": 22.88
+  },
+  {
+   "path": "tmp/pet-seen-_c5bsqjt",
+   "bytes": 17259210,
+   "mib": 16.46
+  },
+  {
+   "path": "tmp/scoped_dir31080_1035425444",
+   "bytes": 15473814,
+   "mib": 14.76
+  },
+  {
+   "path": "docs/qa",
+   "bytes": 13448554,
+   "mib": 12.83
+  },
+  {
+   "path": "tmp/scoped_dir18300_595945096",
+   "bytes": 13361748,
+   "mib": 12.74
+  },
+  {
+   "path": "evidence/m5-1-actions",
+   "bytes": 11870464,
+   "mib": 11.32
+  },
+  {
+   "path": "evidence/qa-fixtures",
+   "bytes": 10572414,
+   "mib": 10.08
+  },
+  {
+   "path": "tmp/scoped_dir11168_1219555552",
+   "bytes": 10549407,
+   "mib": 10.06
+  },
+  {
+   "path": "tmp/scoped_dir29772_984252425",
+   "bytes": 8858700,
+   "mib": 8.45
+  },
+  {
+   "path": "tmp/scoped_dir33356_494299577",
+   "bytes": 8858700,
+   "mib": 8.45
+  },
+  {
+   "path": "tmp/scoped_dir33944_1470764390",
+   "bytes": 8858700,
+   "mib": 8.45
+  },
+  {
+   "path": "tmp/scoped_dir1500_1735282390",
+   "bytes": 8855260,
+   "mib": 8.45
+  },
+  {
+   "path": "tmp/scoped_dir35684_223186691",
+   "bytes": 8855260,
+   "mib": 8.45
+  },
+  {
+   "path": "tmp/scoped_dir36684_1222713829",
+   "bytes": 8855260,
+   "mib": 8.45
+  },
+  {
+   "path": "tmp/scoped_dir9000_565864437",
+   "bytes": 8855260,
+   "mib": 8.45
+  },
+  {
+   "path": "tmp/pet-seen-fvrkpce0",
+   "bytes": 8628963,
+   "mib": 8.23
+  },
+  {
+   "path": "tmp/node-compile-cache",
+   "bytes": 6731064,
+   "mib": 6.42
+  },
+  {
+   "path": "evidence/m5-1-animation-quality",
+   "bytes": 5842834,
+   "mib": 5.57
+  },
+  {
+   "path": "tmp/puppeteer_dev_chrome_profile-a61l6V",
+   "bytes": 5185624,
+   "mib": 4.95
+  },
+  {
+   "path": "tmp/puppeteer_dev_chrome_profile-bWILAV",
+   "bytes": 5185624,
+   "mib": 4.95
+  },
+  {
+   "path": "tmp/puppeteer_dev_chrome_profile-cX28Lu",
+   "bytes": 5185624,
+   "mib": 4.95
+  },
+  {
+   "path": "tmp/puppeteer_dev_chrome_profile-OEJc5Y",
+   "bytes": 5185624,
+   "mib": 4.95
+  },
+  {
+   "path": "tmp/puppeteer_dev_chrome_profile-pmgwEj",
+   "bytes": 5185624,
+   "mib": 4.95
+  },
+  {
+   "path": "tmp/puppeteer_dev_chrome_profile-3uj2ES",
+   "bytes": 5174297,
+   "mib": 4.93
+  },
+  {
+   "path": "evidence/m5-1",
+   "bytes": 4139575,
+   "mib": 3.95
+  },
+  {
+   "path": "evidence/qa-runs",
+   "bytes": 3851627,
+   "mib": 3.67
+  },
+  {
+   "path": "tmp/tmp0qeoc6km",
+   "bytes": 2917865,
+   "mib": 2.78
+  },
+  {
+   "path": "tmp/m3-frames",
+   "bytes": 2910347,
+   "mib": 2.78
+  },
+  {
+   "path": "tools/__pycache__",
+   "bytes": 1926550,
+   "mib": 1.84
+  },
+  {
+   "path": "evidence/m5-1-director-hotfix",
+   "bytes": 1471811,
+   "mib": 1.4
+  },
+  {
+   "path": "tmp/m31-prop-check",
+   "bytes": 1006619,
+   "mib": 0.96
+  },
+  {
+   "path": ".venv/Scripts",
+   "bytes": 894595,
+   "mib": 0.85
+  },
+  {
+   "path": "tmp/m31-evidence",
+   "bytes": 649650,
+   "mib": 0.62
+  },
+  {
+   "path": "examples/scene-interact",
+   "bytes": 612007,
+   "mib": 0.58
+  },
+  {
+   "path": "examples/scene-presenter",
+   "bytes": 566072,
+   "mib": 0.54
+  },
+  {
+   "path": "tmp/m4-frames",
+   "bytes": 400877,
+   "mib": 0.38
+  },
+  {
+   "path": "examples/voiceover",
+   "bytes": 251224,
+   "mib": 0.24
+  },
+  {
+   "path": "evidence/m5-2",
+   "bytes": 215286,
+   "mib": 0.21
+  },
+  {
+   "path": "examples/scene",
+   "bytes": 209221,
+   "mib": 0.2
+  },
+  {
+   "path": "tmp/chrome-run-uffwouzj",
+   "bytes": 159748,
+   "mib": 0.15
+  },
+  {
+   "path": "references/img",
+   "bytes": 116595,
+   "mib": 0.11
+  },
+  {
+   "path": "tmp/chrome-run-if8yskvj",
+   "bytes": 96802,
+   "mib": 0.09
+  },
+  {
+   "path": "tmp/chrome-run-j5zk65rz",
+   "bytes": 93040,
+   "mib": 0.09
+  },
+  {
+   "path": "tmp/chrome-run-4aprdakh",
+   "bytes": 92690,
+   "mib": 0.09
+  },
+  {
+   "path": ".git/hooks",
+   "bytes": 26788,
+   "mib": 0.03
+  },
+  {
+   "path": ".git/logs",
+   "bytes": 14749,
+   "mib": 0.01
+  },
+  {
+   "path": "examples/conversation",
+   "bytes": 5030,
+   "mib": 0.0
+  },
+  {
+   "path": "examples/hyperframes",
+   "bytes": 3755,
+   "mib": 0.0
+  },
+  {
+   "path": "examples/scene-3d",
+   "bytes": 2710,
+   "mib": 0.0
+  },
+  {
+   "path": "examples/lighting",
+   "bytes": 1406,
+   "mib": 0.0
+  },
+  {
+   "path": ".github/workflows",
+   "bytes": 1305,
+   "mib": 0.0
+  },
+  {
+   "path": "examples/scene-ride",
+   "bytes": 748,
+   "mib": 0.0
+  },
+  {
+   "path": "examples/scene-vertical",
+   "bytes": 605,
+   "mib": 0.0
+  },
+  {
+   "path": ".git/info",
+   "bytes": 299,
+   "mib": 0.0
+  },
+  {
+   "path": ".git/refs",
+   "bytes": 82,
+   "mib": 0.0
+  },
+  {
+   "path": "tmp/chrome-run-5htd18y8",
+   "bytes": 4,
+   "mib": 0.0
+  },
+  {
+   "path": "tmp/chrome-run-n9coxppx",
+   "bytes": 4,
+   "mib": 0.0
+  },
+  {
+   "path": "tmp/chrome-run-rp25kfuw",
+   "bytes": 4,
+   "mib": 0.0
+  }
+ ],
+ "topDirectories": [
+  {
+   "path": "tmp",
+   "bytes": 1373990110,
+   "mib": 1310.34,
+   "files": 8467
+  },
+  {
+   "path": "v2",
+   "bytes": 588518241,
+   "mib": 561.25,
+   "files": 2984
+  },
+  {
+   "path": "modules",
+   "bytes": 425120360,
+   "mib": 405.43,
+   "files": 6095
+  },
+  {
+   "path": "modules/voice",
+   "bytes": 425120360,
+   "mib": 405.43,
+   "files": 6095
+  },
+  {
+   "path": ".git",
+   "bytes": 255497798,
+   "mib": 243.66,
+   "files": 976
+  },
+  {
+   "path": ".git/objects",
+   "bytes": 255320402,
+   "mib": 243.49,
+   "files": 950
+  },
+  {
+   "path": "v2/render",
+   "bytes": 252900435,
+   "mib": 241.18,
+   "files": 482
+  },
+  {
+   "path": "v2/render/director",
+   "bytes": 250727042,
+   "mib": 239.11,
+   "files": 383
+  },
+  {
+   "path": "modules/voice/.venv",
+   "bytes": 218601030,
+   "mib": 208.47,
+   "files": 5753
+  },
+  {
+   "path": "modules/voice/.venv/Lib",
+   "bytes": 216477693,
+   "mib": 206.45,
+   "files": 5731
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages",
+   "bytes": 216477693,
+   "mib": 206.45,
+   "files": 5731
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx",
+   "bytes": 200860906,
+   "mib": 191.56,
+   "files": 1072
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8",
+   "bytes": 146242339,
+   "mib": 139.47,
+   "files": 982
+  },
+  {
+   "path": "v2/scenes",
+   "bytes": 145268082,
+   "mib": 138.54,
+   "files": 1627
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g",
+   "bytes": 131183224,
+   "mib": 125.11,
+   "files": 63
+  },
+  {
+   "path": "modules/voice/models",
+   "bytes": 127041810,
+   "mib": 121.16,
+   "files": 4
+  },
+  {
+   "path": "modules/voice/models/piper",
+   "bytes": 127041810,
+   "mib": 121.16,
+   "files": 4
+  },
+  {
+   "path": "evidence",
+   "bytes": 93884758,
+   "mib": 89.54,
+   "files": 310
+  },
+  {
+   "path": "v2/output",
+   "bytes": 81684498,
+   "mib": 77.9,
+   "files": 31
+  },
+  {
+   "path": "tmp/chrome-run-8xfeyeih",
+   "bytes": 79112105,
+   "mib": 75.45,
+   "files": 890
+  },
+  {
+   "path": "tmp/chrome-run-kxtfqzt8",
+   "bytes": 79092619,
+   "mib": 75.43,
+   "files": 897
+  },
+  {
+   "path": "modules/voice/data",
+   "bytes": 79080698,
+   "mib": 75.42,
+   "files": 309
+  },
+  {
+   "path": "modules/voice/data/audio",
+   "bytes": 79065999,
+   "mib": 75.4,
+   "files": 306
+  },
+  {
+   "path": ".git/objects/pack",
+   "bytes": 68223848,
+   "mib": 65.06,
+   "files": 8
+  },
+  {
+   "path": "v2/projects",
+   "bytes": 65253371,
+   "mib": 62.23,
+   "files": 394
+  },
+  {
+   "path": ".git/objects/2c",
+   "bytes": 58724530,
+   "mib": 56.0,
+   "files": 3
+  },
+  {
+   "path": ".git/objects/f6",
+   "bytes": 58667844,
+   "mib": 55.95,
+   "files": 6
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/onnxruntime",
+   "bytes": 54688139,
+   "mib": 52.15,
+   "files": 626
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19",
+   "bytes": 52480039,
+   "mib": 50.05,
+   "files": 38
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/component_crx_cache",
+   "bytes": 48250629,
+   "mib": 46.02,
+   "files": 21
+  }
+ ],
+ "topFiles": [
+  {
+   "path": ".git/objects/pack/pack-97f0ce357bc561fcb47e31a8a3a428ffc1836ddb.pack",
+   "bytes": 68185945,
+   "mib": 65.03,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "modules/voice/models/piper/minhquang.onnx",
+   "bytes": 63516050,
+   "mib": 60.57,
+   "category": "voice_model",
+   "gitState": "tracked"
+  },
+  {
+   "path": "modules/voice/models/piper/ngochuyen.onnx",
+   "bytes": 63516050,
+   "mib": 60.57,
+   "category": "voice_model",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/2c/8d0ce93a93977af52fe6e12ab4d62d99f28d98",
+   "bytes": 58629160,
+   "mib": 55.91,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": ".git/objects/f6/7c5ffe8d3e9fedf69e8853b2fd66d51706a550",
+   "bytes": 58617607,
+   "mib": 55.9,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "tmp/chrome-run-8xfeyeih/optimization_guide_model_store/43/E6DC4029A1E4B4C1/9EFE064BB77883F4/model.tflite",
+   "bytes": 36778224,
+   "mib": 35.07,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/optimization_guide_model_store/43/E6DC4029A1E4B4C1/F8FD6196C9D20670/model.tflite",
+   "bytes": 36778224,
+   "mib": 35.07,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-kxtfqzt8/optimization_guide_model_store/43/E6DC4029A1E4B4C1/33C34CED952FC8F1/model.tflite",
+   "bytes": 36778224,
+   "mib": 35.07,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/optimization_guide_model_store/43/E6DC4029A1E4B4C1/06C2C6F7E1E8AD24/model.tflite",
+   "bytes": 36778224,
+   "mib": 35.07,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/component_crx_cache/da8f8e65aab6802421f5bfc3140a74e45e21d8c39b302ac03edba1a511b7649f",
+   "bytes": 24315963,
+   "mib": 23.19,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/WasmTtsEngine/20261110.1/bindings_main.wasm",
+   "bytes": 23914044,
+   "mib": 22.81,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.pyd",
+   "bytes": 23516512,
+   "mib": 22.43,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/onnxruntime/capi/onnxruntime.dll",
+   "bytes": 22668640,
+   "mib": 21.62,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/piper/hebrew/nakdimon.onnx",
+   "bytes": 21312753,
+   "mib": 20.33,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+   "bytes": 20589568,
+   "mib": 19.64,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/Safe Browsing/UrlSoceng.store.4_13440142025608271",
+   "bytes": 16161016,
+   "mib": 15.41,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/Safe Browsing/UrlSoceng.store.4_13440181136156999",
+   "bytes": 16048180,
+   "mib": 15.3,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/component_crx_cache/93ba5e0e3268e4e4e400cbb02bf2246b3fb1d013d10c0228bbac40fcdae8a7da",
+   "bytes": 9527716,
+   "mib": 9.09,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/CertificateRevocation/10934/crl-set",
+   "bytes": 9522690,
+   "mib": 9.08,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/component_crx_cache/0ae0b48b84f8c427a55c9f83e9bf6a7d7106ddf8eb35b50275853589e1ca1a77",
+   "bytes": 9515008,
+   "mib": 9.07,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/hf_xet/hf_xet.pyd",
+   "bytes": 9512960,
+   "mib": 9.07,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/CertificateRevocation/10935/crl-set",
+   "bytes": 9509982,
+   "mib": 9.07,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/piper/espeak-ng-data/ru_dict",
+   "bytes": 9053144,
+   "mib": 8.63,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/01bc24c5-46e7-404e-b2ec-62c4b6e57a0a.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/13bc575e-4278-4b66-b5ce-f7728febb2e3.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/1d426feb-d782-4a63-8e86-54a2f34a81f6.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/270023f4-429d-4dee-ae55-d5ad5d11df57.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/414b46a1-6357-4288-90b6-88e8e5131eea.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/4e13537c-1377-4197-83db-e4b68b55e0a6.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/50c258a8-c513-40fd-bcbb-4c228c6423c3.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/97c6e7c5-e57f-41bc-b900-e3c1a2da88b6.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/b3adfcac-0eb7-41e8-a0ff-8a6b1d369d4b.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/b5ef9942-d3ea-4189-adbc-daf885f89b46.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/cdbafe5e-6094-4b50-82e1-dea972cd0149.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/cde746a2-594e-44a6-82bb-11c67c5291e8.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/d705ba35-ee71-4719-ad04-57f8c7606204.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/dbbf1c16-6ad4-4f11-8ba2-15295e55b0d9.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/e3ceb60d-015a-4b63-b9cd-ee8ab9894c3b.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/f13dc2f8-440a-4562-b475-18cbe435e4c0.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/f754ceb5-2ba4-4f4f-8738-e33a9b351d28.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/f952c3af-3b19-4937-a859-895d3e1c6f78.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir11168_1219555552/50c258a8-c513-40fd-bcbb-4c228c6423c3.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir11244_1309898510/f754ceb5-2ba4-4f4f-8738-e33a9b351d28.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir1500_1735282390/4e13537c-1377-4197-83db-e4b68b55e0a6.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir18300_595945096/f13dc2f8-440a-4562-b475-18cbe435e4c0.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir23068_251629518/dbbf1c16-6ad4-4f11-8ba2-15295e55b0d9.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir26636_268663235/e3ceb60d-015a-4b63-b9cd-ee8ab9894c3b.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir27764_1181205984/414b46a1-6357-4288-90b6-88e8e5131eea.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir29772_984252425/b5ef9942-d3ea-4189-adbc-daf885f89b46.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir31080_1035425444/d705ba35-ee71-4719-ad04-57f8c7606204.tmp",
+   "bytes": 8855260,
+   "mib": 8.45,
+   "category": "other",
+   "gitState": "ignored"
+  }
+ ],
+ "filesOver50MiB": [
+  {
+   "path": ".git/objects/pack/pack-97f0ce357bc561fcb47e31a8a3a428ffc1836ddb.pack",
+   "bytes": 68185945,
+   "mib": 65.03,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "modules/voice/models/piper/minhquang.onnx",
+   "bytes": 63516050,
+   "mib": 60.57,
+   "category": "voice_model",
+   "gitState": "tracked"
+  },
+  {
+   "path": "modules/voice/models/piper/ngochuyen.onnx",
+   "bytes": 63516050,
+   "mib": 60.57,
+   "category": "voice_model",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/2c/8d0ce93a93977af52fe6e12ab4d62d99f28d98",
+   "bytes": 58629160,
+   "mib": 55.91,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": ".git/objects/f6/7c5ffe8d3e9fedf69e8853b2fd66d51706a550",
+   "bytes": 58617607,
+   "mib": 55.9,
+   "category": "git_history",
+   "gitState": "unknown"
+  }
+ ],
+ "topExtensions": [
+  {
+   "ext": ".tmp",
+   "bytes": 434371186,
+   "mib": 414.25
+  },
+  {
+   "ext": ".mp4",
+   "bytes": 399566752,
+   "mib": 381.06
+  },
+  {
+   "ext": "(none)",
+   "bytes": 368736141,
+   "mib": 351.65
+  },
+  {
+   "ext": ".js",
+   "bytes": 304256987,
+   "mib": 290.16
+  },
+  {
+   "ext": ".png",
+   "bytes": 188049704,
+   "mib": 179.34
+  },
+  {
+   "ext": ".tflite",
+   "bytes": 188025000,
+   "mib": 179.31
+  },
+  {
+   "ext": ".onnx",
+   "bytes": 153133969,
+   "mib": 146.04
+  },
+  {
+   "ext": ".wav",
+   "bytes": 104868650,
+   "mib": 100.01
+  },
+  {
+   "ext": ".mp3",
+   "bytes": 92600983,
+   "mib": 88.31
+  },
+  {
+   "ext": ".json",
+   "bytes": 72108097,
+   "mib": 68.77
+  }
+ ],
+ "categories": [
+  {
+   "category": "other",
+   "bytes": 1279144480,
+   "mib": 1219.89
+  },
+  {
+   "category": "generated_artifact",
+   "bytes": 482721794,
+   "mib": 460.36
+  },
+  {
+   "category": "git_history",
+   "bytes": 255497798,
+   "mib": 243.66
+  },
+  {
+   "category": "dependency",
+   "bytes": 246887010,
+   "mib": 235.45
+  },
+  {
+   "category": "source_code",
+   "bytes": 182844647,
+   "mib": 174.37
+  },
+  {
+   "category": "voice_model",
+   "bytes": 127041810,
+   "mib": 121.16
+  },
+  {
+   "category": "project_data",
+   "bytes": 108243838,
+   "mib": 103.23
+  },
+  {
+   "category": "qa_evidence",
+   "bytes": 107333312,
+   "mib": 102.36
+  },
+  {
+   "category": "docs",
+   "bytes": 446831,
+   "mib": 0.43
+  }
+ ],
+ "areas": {
+  "v2/output": {
+   "exists": true,
+   "bytes": 81684498,
+   "files": 31,
+   "mib": 77.9
+  },
+  "v2/render": {
+   "exists": true,
+   "bytes": 252900435,
+   "files": 482,
+   "mib": 241.18
+  },
+  "v2/scenes": {
+   "exists": true,
+   "bytes": 145268082,
+   "files": 1627,
+   "mib": 138.54
+  },
+  "v2/projects": {
+   "exists": true,
+   "bytes": 65253371,
+   "files": 394,
+   "mib": 62.23
+  },
+  "v2/data": {
+   "exists": true,
+   "bytes": 42983067,
+   "files": 432,
+   "mib": 40.99
+  },
+  "v2/data/director/projects": {
+   "exists": true,
+   "bytes": 42645516,
+   "files": 375,
+   "mib": 40.67
+  },
+  "v2/data/characters": {
+   "exists": true,
+   "bytes": 28694,
+   "files": 8,
+   "mib": 0.03
+  },
+  "modules/voice": {
+   "exists": true,
+   "bytes": 425120360,
+   "files": 6095,
+   "mib": 405.43
+  },
+  "modules/voice/models": {
+   "exists": true,
+   "bytes": 127041810,
+   "files": 4,
+   "mib": 121.16
+  },
+  "modules/voice/.venv": {
+   "exists": true,
+   "bytes": 218601030,
+   "files": 5753,
+   "mib": 208.47
+  },
+  "evidence": {
+   "exists": true,
+   "bytes": 93884758,
+   "files": 310,
+   "mib": 89.54
+  },
+  "evidence/qa-runs": {
+   "exists": true,
+   "bytes": 3851627,
+   "files": 51,
+   "mib": 3.67
+  },
+  "docs/qa": {
+   "exists": true,
+   "bytes": 13448554,
+   "files": 363,
+   "mib": 12.83
+  },
+  "dist": {
+   "exists": true,
+   "bytes": 2373267,
+   "files": 2,
+   "mib": 2.26
+  },
+  "run": {
+   "exists": true,
+   "bytes": 495512,
+   "files": 9,
+   "mib": 0.47
+  },
+  ".tmp": {
+   "exists": false,
+   "bytes": 0,
+   "files": 0,
+   "mib": 0.0
+  },
+  ".git": {
+   "exists": true,
+   "bytes": 255497798,
+   "files": 976,
+   "mib": 243.66
+  },
+  "node_modules": {
+   "exists": false,
+   "bytes": 0,
+   "files": 0,
+   "mib": 0.0
+  }
+ },
+ "git": {
+  "head": "7523271361e507bde09243391819be8178292f66",
+  "branch": "master",
+  "remote": "origin https://github.com/holoi/AI-Motion-Studio-V2.git",
+  "trackedFiles": 1214,
+  "ignoredFiles": 16785,
+  "statusEntries": 396,
+  "modifiedOrUntracked": [
+   {
+    "path": "characters/v2-records.js",
+    "code": "M"
+   },
+   {
+    "path": "configs/u_animal_m54_qa1.json",
+    "code": "??"
+   },
+   {
+    "path": "configs/u_human_m54_qa1.json",
+    "code": "??"
+   },
+   {
+    "path": "dist/character.iife.js",
+    "code": "M"
+   },
+   {
+    "path": "dist/character.slim.js",
+    "code": "M"
+   },
+   {
+    "path": "evidence/m5-1-animation-quality/action-review/render-log.txt",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/A/preview-s1.errors.txt",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/A/preview-s1.network.json",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/A/preview-s2.errors.txt",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/A/preview-s2.network.json",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/A/preview-s3.errors.txt",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/A/preview-s3.network.json",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/A/preview-s4.errors.txt",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/A/preview-s4.network.json",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/A/tts-manifest.json",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/A/voice.srt",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/B/preview-s1.errors.txt",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/B/preview-s1.network.json",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/B/preview-s2.errors.txt",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/B/preview-s2.network.json",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/B/preview-s3.errors.txt",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/B/preview-s3.network.json",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/B/preview-s4.errors.txt",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/B/preview-s4.network.json",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/B/tts-manifest.json",
+    "code": "??"
+   },
+   {
+    "path": "evidence/qa-fixtures/B/voice.srt",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/characters/u_animal_m54_qa1.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/characters/u_human_m54_qa1.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m582_anthro_dialogue/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_2_timing_probe.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_2_timing_probe/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p035ab801dd8.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p035ab801dd8/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p092d737a4c0.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p092d737a4c0/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p1e2a22e7e8c.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p1e2a22e7e8c/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p26def00b958.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p26def00b958/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p32552f7cc58.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p32552f7cc58/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p3aa17432af5.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p3aa17432af5/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p3f944574fee.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p3f944574fee/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p420580935c5.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p420580935c5/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p470ff23d9be.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p470ff23d9be/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p638b7ff7e72.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p638b7ff7e72/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p6fd18ed3191.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p6fd18ed3191/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p756aaf753ea.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p756aaf753ea/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p868438c91da.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p868438c91da/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p8d00a28f901.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p8d00a28f901/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p96a990dc9ba.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_p96a990dc9ba/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pac22cd3a579.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pac22cd3a579/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pbfd1423419c.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pbfd1423419c/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pd28702ad7b4.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pd28702ad7b4/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pd377dc38561.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pd377dc38561/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pe443b86a8b0.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pe443b86a8b0/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_peae2295e392.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_peae2295e392/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pf03c2272471.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pf03c2272471/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pf04869e8120.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pf04869e8120/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pf4edc81443b.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pf4edc81443b/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pf6e616dbbdd.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pf6e616dbbdd/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pfff52b12982.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pfff52b12982/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pm58anthroqa/audio/",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/director/projects/m5_pm58anthroqa/subtitles.srt",
+    "code": "??"
+   },
+   {
+    "path": "v2/data/scenes/m5-3-animal-qa.project.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p035ab801dd8/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p092d737a4c0/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p1e2a22e7e8c/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p26def00b958/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p32552f7cc58/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p3aa17432af5/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p3f944574fee/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p420580935c5/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p470ff23d9be/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p4958d1de150/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p638b7ff7e72/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p6e52d29cd9b/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p6fd18ed3191/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p756aaf753ea/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p868438c91da/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p898f228f898/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p8d00a28f901/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/p96a990dc9ba/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pa274f8e7f56/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pac22cd3a579/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pb958e9a0d46/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pbfd1423419c/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pcd8398a49e5/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pd28702ad7b4/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pd377dc38561/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pe443b86a8b0/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/peae2295e392/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/peeaf7ea52a9/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pf03c2272471/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pf04869e8120/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pf4edc81443b/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pf6e616dbbdd/",
+    "code": "??"
+   },
+   {
+    "path": "v2/projects/pfff52b12982/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m582_anthro_dialogue/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p035ab801dd8/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p092d737a4c0/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p1e2a22e7e8c/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p3aa17432af5/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p3f944574fee/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p420580935c5/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p470ff23d9be/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p638b7ff7e72/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p6fd18ed3191/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p756aaf753ea/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p868438c91da/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p877be90ae19/concat.txt",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p8d00a28f901/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_p96a990dc9ba/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_pac22cd3a579/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_pbfd1423419c/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_pd28702ad7b4/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_pe443b86a8b0/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_peae2295e392/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_pf03c2272471/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_pf04869e8120/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_pf4edc81443b/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_pf6e616dbbdd/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/director/m5_pfff52b12982/",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/dee2502777f8.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m40ff9fa4492d1.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4119dfa0035b5.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m41b96b373d460.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m41c3eb85b4576.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m428022333b4ea.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m429f52d33cbf7.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m42e46fd20de4b.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m43879ad43fc62.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4422517683e2e.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m44a087305332c.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4526eec55ccd6.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m46341e137b2be.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m463bed6e92c51.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m47370d392a56e.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4827a465bd352.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m486fc10c911b5.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m49709b475908d.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4979c273e5792.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m499f9eddfe4a9.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m49a27d28cd666.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4a053c819fcfa.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4a56fabfce29f.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4ab2fc966650f.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4aed9e526a5d8.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4b7a0d6093d96.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4c6dfb8777968.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4d31735239cc7.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4d33dbb516a55.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4d8c257ca8334.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4da48f78fd0f3.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4dbcb5f215e94.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/m4eaba6f9565b9.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/mc59411675c117.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/mc84a6a466206e.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/mcb71dd8596e41.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/render/jobs/mcc4877db6b6db.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m582_anthro_dialogue_s1.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m582_anthro_dialogue_s1/",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s1.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s1/",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s2.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s2/",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s3.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s3/",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s4.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s4/",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s5.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s5/",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s6.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s6/",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s7.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s7/",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s8.json",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_2_timing_probe_s8/",
+    "code": "??"
+   },
+   {
+    "path": "v2/scenes/m4_m5_p035ab801dd8_s1.json",
+    "code": "??"
+   }
+  ],
+  "localCommitsNotOnBackup": [
+   "7523271 M5.8.2",
+   "ff96495 M5.8.1",
+   "8be19c1 M5.8",
+   "079793d M5.7",
+   "1399f8d M5.6.1",
+   "12d99b2 M5.6",
+   "3bab599 M5.5",
+   "b322eb2 M5.4",
+   "6c4ec66 M5.3",
+   "cdf7e45 docs(m5.2)",
+   "e50bc5b fix(m5.2)"
+  ]
+ },
+ "processes": {
+  "activeStudioServer": [
+   {
+    "pid": 2396,
+    "name": "python.exe",
+    "command": "tools\\serve.py 8312",
+    "classification": "ACTIVE_LOCKED"
+   },
+   {
+    "pid": 13724,
+    "name": "powershell.exe",
+    "command": "tools\\serve.py 8312 wrapper",
+    "classification": "ACTIVE_LOCKED"
+   }
+  ],
+  "activeBuildShells": [
+   {
+    "pid": 19276
+   },
+   {
+    "pid": 21216
+   }
+  ],
+  "chromeProcessesObserved": true,
+  "ffmpegRunning": false,
+  "hyperframesRunning": false,
+  "unrelatedProcesses": [
+   "Android emulator",
+   "Codex node host daemon"
+  ]
+ },
+ "jobs": {
+  "total": 49,
+  "active": [
+   {
+    "id": "m4a053c819fcfa",
+    "status": "running",
+    "kind": null,
+    "scene": "m5_p092d737a4c0",
+    "updatedAt": null
+   }
+  ],
+  "activeCount": 1
+ },
+ "largeFilesSample": [
+  {
+   "path": ".git/objects/pack/pack-97f0ce357bc561fcb47e31a8a3a428ffc1836ddb.pack",
+   "bytes": 68185945,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "modules/voice/models/piper/minhquang.onnx",
+   "bytes": 63516050,
+   "category": "voice_model",
+   "gitState": "tracked"
+  },
+  {
+   "path": "modules/voice/models/piper/ngochuyen.onnx",
+   "bytes": 63516050,
+   "category": "voice_model",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/2c/8d0ce93a93977af52fe6e12ab4d62d99f28d98",
+   "bytes": 58629160,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": ".git/objects/f6/7c5ffe8d3e9fedf69e8853b2fd66d51706a550",
+   "bytes": 58617607,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "tmp/chrome-run-8xfeyeih/optimization_guide_model_store/43/E6DC4029A1E4B4C1/9EFE064BB77883F4/model.tflite",
+   "bytes": 36778224,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/optimization_guide_model_store/43/E6DC4029A1E4B4C1/F8FD6196C9D20670/model.tflite",
+   "bytes": 36778224,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-kxtfqzt8/optimization_guide_model_store/43/E6DC4029A1E4B4C1/33C34CED952FC8F1/model.tflite",
+   "bytes": 36778224,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/optimization_guide_model_store/43/E6DC4029A1E4B4C1/06C2C6F7E1E8AD24/model.tflite",
+   "bytes": 36778224,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/component_crx_cache/da8f8e65aab6802421f5bfc3140a74e45e21d8c39b302ac03edba1a511b7649f",
+   "bytes": 24315963,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/WasmTtsEngine/20261110.1/bindings_main.wasm",
+   "bytes": 23914044,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.pyd",
+   "bytes": 23516512,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/onnxruntime/capi/onnxruntime.dll",
+   "bytes": 22668640,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/piper/hebrew/nakdimon.onnx",
+   "bytes": 21312753,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+   "bytes": 20589568,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/Safe Browsing/UrlSoceng.store.4_13440142025608271",
+   "bytes": 16161016,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/Safe Browsing/UrlSoceng.store.4_13440181136156999",
+   "bytes": 16048180,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/component_crx_cache/93ba5e0e3268e4e4e400cbb02bf2246b3fb1d013d10c0228bbac40fcdae8a7da",
+   "bytes": 9527716,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/CertificateRevocation/10934/crl-set",
+   "bytes": 9522690,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/component_crx_cache/0ae0b48b84f8c427a55c9f83e9bf6a7d7106ddf8eb35b50275853589e1ca1a77",
+   "bytes": 9515008,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/hf_xet/hf_xet.pyd",
+   "bytes": 9512960,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/CertificateRevocation/10935/crl-set",
+   "bytes": 9509982,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/piper/espeak-ng-data/ru_dict",
+   "bytes": 9053144,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/01bc24c5-46e7-404e-b2ec-62c4b6e57a0a.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/13bc575e-4278-4b66-b5ce-f7728febb2e3.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/1d426feb-d782-4a63-8e86-54a2f34a81f6.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/270023f4-429d-4dee-ae55-d5ad5d11df57.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/414b46a1-6357-4288-90b6-88e8e5131eea.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/4e13537c-1377-4197-83db-e4b68b55e0a6.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/50c258a8-c513-40fd-bcbb-4c228c6423c3.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/97c6e7c5-e57f-41bc-b900-e3c1a2da88b6.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/b3adfcac-0eb7-41e8-a0ff-8a6b1d369d4b.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/b5ef9942-d3ea-4189-adbc-daf885f89b46.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/cdbafe5e-6094-4b50-82e1-dea972cd0149.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/cde746a2-594e-44a6-82bb-11c67c5291e8.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/d705ba35-ee71-4719-ad04-57f8c7606204.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/dbbf1c16-6ad4-4f11-8ba2-15295e55b0d9.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/e3ceb60d-015a-4b63-b9cd-ee8ab9894c3b.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/f13dc2f8-440a-4562-b475-18cbe435e4c0.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/f754ceb5-2ba4-4f4f-8738-e33a9b351d28.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/f952c3af-3b19-4937-a859-895d3e1c6f78.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir11168_1219555552/50c258a8-c513-40fd-bcbb-4c228c6423c3.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir11244_1309898510/f754ceb5-2ba4-4f4f-8738-e33a9b351d28.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir1500_1735282390/4e13537c-1377-4197-83db-e4b68b55e0a6.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir18300_595945096/f13dc2f8-440a-4562-b475-18cbe435e4c0.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir23068_251629518/dbbf1c16-6ad4-4f11-8ba2-15295e55b0d9.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir26636_268663235/e3ceb60d-015a-4b63-b9cd-ee8ab9894c3b.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir27764_1181205984/414b46a1-6357-4288-90b6-88e8e5131eea.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir29772_984252425/b5ef9942-d3ea-4189-adbc-daf885f89b46.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir31080_1035425444/d705ba35-ee71-4719-ad04-57f8c7606204.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir32032_1430200583/13bc575e-4278-4b66-b5ce-f7728febb2e3.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir33356_494299577/cdbafe5e-6094-4b50-82e1-dea972cd0149.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir33944_1470764390/270023f4-429d-4dee-ae55-d5ad5d11df57.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir35684_223186691/1d426feb-d782-4a63-8e86-54a2f34a81f6.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir36684_1222713829/01bc24c5-46e7-404e-b2ec-62c4b6e57a0a.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir5076_913341389/f952c3af-3b19-4937-a859-895d3e1c6f78.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir7672_975523062/97c6e7c5-e57f-41bc-b900-e3c1a2da88b6.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir9000_565864437/cde746a2-594e-44a6-82bb-11c67c5291e8.tmp",
+   "bytes": 8855260,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/64e6b24a-0b8b-4ab9-b141-8d3db57c5331.tmp",
+   "bytes": 8323072,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/component_crx_cache/401532b57492b52c3bd955efe0d10e7b3f1df304d1ec2aed2217671cec11474e",
+   "bytes": 7936865,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/OnDeviceHeadSuggestModel/20251029.826691377.14/cr_en-us_500000_index.bin",
+   "bytes": 7932642,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/component_crx_cache/23759e3f6d0119a00038b963cec9fb7abafd7b65a35a7e83c7697511db59e6e7",
+   "bytes": 7932363,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/OnDeviceHeadSuggestModel/20251024.824731831.14/cr_en-us_500000_index.bin",
+   "bytes": 7928141,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": ".venv/Lib/site-packages/PIL/_avif.cp312-win_amd64.pyd",
+   "bytes": 7893504,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_p877be90ae19-director-v2-eb55b86afd10.mp4",
+   "bytes": 6612390,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/ab/dbf56988f7eb930af15204982bdcf300264a0c",
+   "bytes": 6566557,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "v2/output/m5_p877be90ae19-director.mp4",
+   "bytes": 6456446,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/89/fdf6487ba8110a8454fb34a32f3d86452fd891",
+   "bytes": 6408439,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "evidence/m3-1-family-story.mp4",
+   "bytes": 6314534,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/output/m3-1-family-story.mp4",
+   "bytes": 6314534,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "evidence/m4-director-story.mp4",
+   "bytes": 6170642,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/8e/0a0a86973ac8e4ef5619de606065b8ce94605e",
+   "bytes": 6138260,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "evidence/m3-family-story.mp4",
+   "bytes": 6063457,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/output/m3-family-story.mp4",
+   "bytes": 6063457,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/eb55b86afd10/joined.mp4",
+   "bytes": 5995948,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/ca/11062faa25cc088817449888448611b175c022",
+   "bytes": 5969254,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/joined.mp4",
+   "bytes": 5840016,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/pydantic_core/_pydantic_core.cp312-win_amd64.pyd",
+   "bytes": 5785600,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m4-story/joined.mp4",
+   "bytes": 5502561,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/render/director/m4-story/parts/01_m4_m4-story_s1_raw.mp4",
+   "bytes": 5382477,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "evidence/m2-family-scene-test.mp4",
+   "bytes": 4878689,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/piper/tashkeel/model.onnx",
+   "bytes": 4788213,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-8xfeyeih/optimization_guide_model_store/24/E6DC4029A1E4B4C1/F2E844815ACEE314/model.tflite",
+   "bytes": 4602152,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/optimization_guide_model_store/24/E6DC4029A1E4B4C1/9297E9DC9CD44956/model.tflite",
+   "bytes": 4602152,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-kxtfqzt8/optimization_guide_model_store/24/E6DC4029A1E4B4C1/E0C3D0C1D8D66BD3/model.tflite",
+   "bytes": 4602152,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/optimization_guide_model_store/24/E6DC4029A1E4B4C1/CC0E16E540251820/model.tflite",
+   "bytes": 4602152,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m4-story/parts/02_m4_m4-story_s2_raw.mp4",
+   "bytes": 4403501,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "evidence/v2-scene-json-test.mp4",
+   "bytes": 4321645,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/BrowserMetrics-spare.pma",
+   "bytes": 4194304,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/BrowserMetrics-spare.pma",
+   "bytes": 4194304,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "evidence/m2-character-action-test.mp4",
+   "bytes": 3912781,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp312-win_amd64.pyd",
+   "bytes": 3855872,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m4-story/parts/03_m4_m4-story_s3_raw.mp4",
+   "bytes": 3683999,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "evidence/m3-1-vertical-story.mp4",
+   "bytes": 3674022,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/output/m3-1-vertical-story.mp4",
+   "bytes": 3674022,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "evidence/m5-1-actions/reel-work/reel-young_man/reel-young_man.mp4",
+   "bytes": 3578679,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "evidence/m5-1-actions/videos/verification-reel-young_man.mp4",
+   "bytes": 3578679,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/d0/fa44faaa5193cad16f2da12a5c475544ed98ae",
+   "bytes": 3531733,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "tmp/dcb34eb9-4422-4000-a775-d996773d7959.tmp",
+   "bytes": 3473408,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-8xfeyeih/optimization_guide_model_store/25/E6DC4029A1E4B4C1/12C18F85C929844F/visual_model_desktop.tflite",
+   "bytes": 3452826,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/optimization_guide_model_store/25/E6DC4029A1E4B4C1/B2E5316CFB8C9714/visual_model_desktop.tflite",
+   "bytes": 3452826,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-kxtfqzt8/optimization_guide_model_store/25/E6DC4029A1E4B4C1/449CCB8BDD9DC94F/visual_model_desktop.tflite",
+   "bytes": 3452826,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/optimization_guide_model_store/25/E6DC4029A1E4B4C1/3A252CA89064C49A/visual_model_desktop.tflite",
+   "bytes": 3452826,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p6fd18ed3191/8c747ab82628/parts/01_m4_m5_p6fd18ed3191_m56_dialogue_qa_raw.mp4",
+   "bytes": 3387882,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/m2-baseline-regression.mp4",
+   "bytes": 3354087,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "evidence/v2-baseline.mp4",
+   "bytes": 3352479,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "evidence/character-action-preview.mp4",
+   "bytes": 3352344,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "evidence/m3-vertical-story.mp4",
+   "bytes": 3088537,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/output/m3-vertical-story.mp4",
+   "bytes": 3088537,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/images/dfd_landing/dfd_landing_video_eg.svg",
+   "bytes": 3025254,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/images/dfd_landing/dfd_landing_video_eg.svg",
+   "bytes": 3025254,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/images/dfd_landing/dfd_landing_video_eg.svg",
+   "bytes": 3025254,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/images/dfd_landing/dfd_landing_video_eg.svg",
+   "bytes": 3025254,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir11244_1309898510/CRX_INSTALL/images/dfd_landing/dfd_landing_video_eg.svg",
+   "bytes": 3025254,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir23068_251629518/CRX_INSTALL/images/dfd_landing/dfd_landing_video_eg.svg",
+   "bytes": 3025254,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir26636_268663235/CRX_INSTALL/images/dfd_landing/dfd_landing_video_eg.svg",
+   "bytes": 3025254,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir27764_1181205984/CRX_INSTALL/images/dfd_landing/dfd_landing_video_eg.svg",
+   "bytes": 3025254,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir32032_1430200583/CRX_INSTALL/images/dfd_landing/dfd_landing_video_eg.svg",
+   "bytes": 3025254,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir5076_913341389/CRX_INSTALL/images/dfd_landing/dfd_landing_video_eg.svg",
+   "bytes": 3025254,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir7672_975523062/CRX_INSTALL/images/dfd_landing/dfd_landing_video_eg.svg",
+   "bytes": 3025254,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/01_m4_m5_p877be90ae19_s1_raw.mp4",
+   "bytes": 2901565,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/50/43fec8849aecf8500df404127242790ee93d34",
+   "bytes": 2889374,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/parts/06_m4_m5_p877be90ae19_s6_raw.mp4",
+   "bytes": 2885065,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/parts/05_m4_m5_p877be90ae19_s5_raw.mp4",
+   "bytes": 2794137,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": ".venv/Lib/site-packages/PIL/_imaging.cp312-win_amd64.pyd",
+   "bytes": 2662400,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/component_crx_cache/c1d06372335775cfd1512f62e8a0464d08f5058a6a622904f2357fb2c3aa6b09",
+   "bytes": 2639389,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/component_crx_cache/c1d06372335775cfd1512f62e8a0464d08f5058a6a622904f2357fb2c3aa6b09",
+   "bytes": 2639389,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/ActorSafetyLists/9.8200.9609/listdata.json",
+   "bytes": 2635245,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/ActorSafetyLists/9.8200.9609/listdata.json",
+   "bytes": 2635245,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/05_m4_m5_p877be90ae19_s5_raw.mp4",
+   "bytes": 2455691,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/c2/48791c2d8c9285c676b801a54ede05bfccf796",
+   "bytes": 2433979,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/parts/01_m4_m5_p877be90ae19_s1_raw.mp4",
+   "bytes": 2405798,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_pe443b86a8b0-director-v2-6d9a5ac36f72.mp4",
+   "bytes": 2282979,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_p1e2a22e7e8c-director-v2-97a4ff013e1b.mp4",
+   "bytes": 2274086,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_pfff52b12982-director-v2-e2eea4d99fb2.mp4",
+   "bytes": 2267855,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_pf6e616dbbdd-director-v2-8b7714666f62.mp4",
+   "bytes": 2265430,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_p3aa17432af5-director-v2-038e1a045b7d.mp4",
+   "bytes": 2263198,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_p638b7ff7e72-director-v2-3b3daa7c8a2c.mp4",
+   "bytes": 2260026,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": ".venv/Lib/site-packages/PIL/_imagingft.cp312-win_amd64.pyd",
+   "bytes": 2250752,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_p756aaf753ea-director-v2-7c1c77ee5520.mp4",
+   "bytes": 2245453,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_pf03c2272471-director-v2-37b4cba0369a.mp4",
+   "bytes": 2243561,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_p035ab801dd8-director-v2-dcd95fc9e827.mp4",
+   "bytes": 2241862,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "evidence/qa-fixtures/A/fixture-A.mp4",
+   "bytes": 2241637,
+   "category": "qa_evidence",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4",
+   "bytes": 2241637,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/39f61fdb-1f99-4095-8bdf-bcc2ef695f32.tmp",
+   "bytes": 2228224,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_peae2295e392-director-v2-8695d68db0c5.mp4",
+   "bytes": 2226710,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_p8d00a28f901-director-v2-b2a6f7983463.mp4",
+   "bytes": 2225906,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_p3f944574fee-director-v2-573b4a5aa12d.mp4",
+   "bytes": 2210082,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m582_anthro_dialogue/9b3b8d71af71/parts/01_m4_m582_anthro_dialogue_s1_raw.mp4",
+   "bytes": 2201335,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_pac22cd3a579-director-v2-1b0f05121d97.mp4",
+   "bytes": 2196144,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_p420580935c5-director-v2-c03e66d00ca2.mp4",
+   "bytes": 2191641,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet11-a.png",
+   "bytes": 2188658,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet12-a.png",
+   "bytes": 2183896,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet9-a.png",
+   "bytes": 2180797,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet1-a.png",
+   "bytes": 2179595,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-_c5bsqjt/care-pet1-a.png",
+   "bytes": 2179595,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet10-a.png",
+   "bytes": 2179400,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet8-a.png",
+   "bytes": 2178782,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet7-a.png",
+   "bytes": 2178337,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet11-c.png",
+   "bytes": 2177419,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet6-a.png",
+   "bytes": 2177105,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet3-a.png",
+   "bytes": 2176871,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet5-a.png",
+   "bytes": 2176530,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet2-a.png",
+   "bytes": 2176497,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet4-a.png",
+   "bytes": 2176245,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet0-a.png",
+   "bytes": 2175328,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-_c5bsqjt/care-pet0-a.png",
+   "bytes": 2175328,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-fvrkpce0/care-pet0-a.png",
+   "bytes": 2173233,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet9-c.png",
+   "bytes": 2172445,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet10-c.png",
+   "bytes": 2172443,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet1-c.png",
+   "bytes": 2170854,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-_c5bsqjt/care-pet1-c.png",
+   "bytes": 2170854,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet8-c.png",
+   "bytes": 2170514,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet7-c.png",
+   "bytes": 2170280,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet2-c.png",
+   "bytes": 2169410,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet6-c.png",
+   "bytes": 2168883,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet5-c.png",
+   "bytes": 2168699,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet3-c.png",
+   "bytes": 2167698,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet4-c.png",
+   "bytes": 2166956,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet0-c.png",
+   "bytes": 2165978,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-_c5bsqjt/care-pet0-c.png",
+   "bytes": 2165978,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-fvrkpce0/care-pet0-c.png",
+   "bytes": 2163793,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/2e17f72b-18d1-4be5-a416-2fbbfbf73ea8.tmp",
+   "bytes": 2162688,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet11-b.png",
+   "bytes": 2152787,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet1-b.png",
+   "bytes": 2150774,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-_c5bsqjt/care-pet1-b.png",
+   "bytes": 2150774,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet10-b.png",
+   "bytes": 2150080,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet7-b.png",
+   "bytes": 2150062,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet3-b.png",
+   "bytes": 2149837,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet8-b.png",
+   "bytes": 2149709,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet9-b.png",
+   "bytes": 2148604,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet5-b.png",
+   "bytes": 2148546,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet6-b.png",
+   "bytes": 2148510,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet2-b.png",
+   "bytes": 2148263,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet4-b.png",
+   "bytes": 2146988,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet0-b.png",
+   "bytes": 2146466,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-_c5bsqjt/care-pet0-b.png",
+   "bytes": 2146466,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-fvrkpce0/care-pet0-b.png",
+   "bytes": 2144924,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_p868438c91da-director-v2-2a3c78c9c6ea.mp4",
+   "bytes": 2131197,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet11-d.png",
+   "bytes": 2129635,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet11-e.png",
+   "bytes": 2129561,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet1-e.png",
+   "bytes": 2127428,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet9-e.png",
+   "bytes": 2127229,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet1-d.png",
+   "bytes": 2126898,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet9-d.png",
+   "bytes": 2126855,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet10-d.png",
+   "bytes": 2126346,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet10-e.png",
+   "bytes": 2126222,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet8-e.png",
+   "bytes": 2125226,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet7-e.png",
+   "bytes": 2124977,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet8-d.png",
+   "bytes": 2124905,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet6-d.png",
+   "bytes": 2124575,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet7-d.png",
+   "bytes": 2124459,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet3-e.png",
+   "bytes": 2124198,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet6-e.png",
+   "bytes": 2124176,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet3-d.png",
+   "bytes": 2123948,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet4-e.png",
+   "bytes": 2123584,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet2-e.png",
+   "bytes": 2123435,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet4-d.png",
+   "bytes": 2123033,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet2-d.png",
+   "bytes": 2122996,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m4-story/parts/01_m4_m4-story_s1.mp4",
+   "bytes": 2122884,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet0-e.png",
+   "bytes": 2122271,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-_c5bsqjt/care-pet0-e.png",
+   "bytes": 2122271,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet5-e.png",
+   "bytes": 2121686,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet0-d.png",
+   "bytes": 2121459,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-_c5bsqjt/care-pet0-d.png",
+   "bytes": 2121459,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-4bsdd52g/care-pet5-d.png",
+   "bytes": 2121391,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/pet-seen-fvrkpce0/care-pet0-d.png",
+   "bytes": 2120528,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "evidence/m5-1-animation-quality/action-review/action-review-young_man.mp4",
+   "bytes": 2089495,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "evidence/m5-1-animation-quality/action-review/reel-work/reel-young_man/reel-young_man.mp4",
+   "bytes": 2089495,
+   "category": "qa_evidence",
+   "gitState": "ignored"
+  },
+  {
+   "path": ".git/objects/04/bd649f0a5c433458149e834e361a9e74d5eda7",
+   "bytes": 2043606,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "modules/voice/data/audio/5f1f7ef36071/final.wav",
+   "bytes": 2033474,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "evidence/m5-1/m5-1-pilot-voice.wav",
+   "bytes": 2027786,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "modules/voice/data/audio/206883da9a6a/final.wav",
+   "bytes": 2027786,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/projects/p877be90ae19/voice/final.wav",
+   "bytes": 2027786,
+   "category": "project_data",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/render/director/m5_p1e2a22e7e8c/97a4ff013e1b/joined.mp4",
+   "bytes": 1998855,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pe443b86a8b0/6d9a5ac36f72/joined.mp4",
+   "bytes": 1997491,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pfff52b12982/e2eea4d99fb2/joined.mp4",
+   "bytes": 1992982,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pf6e616dbbdd/8b7714666f62/joined.mp4",
+   "bytes": 1990057,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p3aa17432af5/038e1a045b7d/joined.mp4",
+   "bytes": 1985370,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p638b7ff7e72/3b3daa7c8a2c/joined.mp4",
+   "bytes": 1979398,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pf03c2272471/37b4cba0369a/joined.mp4",
+   "bytes": 1968797,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p756aaf753ea/7c1c77ee5520/joined.mp4",
+   "bytes": 1965388,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pd28702ad7b4/0a62c16290cc/joined.mp4",
+   "bytes": 1963030,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_pbfd1423419c-director-v2-09a17f24b775.mp4",
+   "bytes": 1962331,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p035ab801dd8/dcd95fc9e827/joined.mp4",
+   "bytes": 1962284,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p8d00a28f901/b2a6f7983463/joined.mp4",
+   "bytes": 1952019,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_pf04869e8120-director-v2-ea10eedfc723.mp4",
+   "bytes": 1950155,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_peae2295e392/8695d68db0c5/joined.mp4",
+   "bytes": 1949373,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "evidence/qa-fixtures/B/fixture-B.mp4",
+   "bytes": 1941986,
+   "category": "qa_evidence",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_p96a990dc9ba-director-v2-28b9c8acbdd6.mp4",
+   "bytes": 1941986,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_pf4edc81443b-director-v2-0205d4533710.mp4",
+   "bytes": 1935793,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p3f944574fee/573b4a5aa12d/joined.mp4",
+   "bytes": 1928225,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m5_p470ff23d9be-director-v2-47babf744232.mp4",
+   "bytes": 1924000,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pac22cd3a579/1b0f05121d97/joined.mp4",
+   "bytes": 1920570,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p420580935c5/c03e66d00ca2/joined.mp4",
+   "bytes": 1915075,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/parts/07_m4_m5_p877be90ae19_s7_raw.mp4",
+   "bytes": 1868860,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/Safe Browsing/ChromeExtMalware.store.32_13440175727877262",
+   "bytes": 1868128,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/Safe Browsing/ChromeExtMalware.store.32_13440142025338375",
+   "bytes": 1868064,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m4-story/parts/02_m4_m4-story_s2.mp4",
+   "bytes": 1862007,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/render/director/m5_p868438c91da/2a3c78c9c6ea/joined.mp4",
+   "bytes": 1856275,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "evidence/m5-action-catalog.json",
+   "bytes": 1854996,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "modules/voice/data/audio/5f1f7ef36071/final.mp3",
+   "bytes": 1847422,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "evidence/m5-1/m5-1-pilot-voice.mp3",
+   "bytes": 1842198,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "modules/voice/data/audio/206883da9a6a/final.mp3",
+   "bytes": 1842198,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/data/director/projects/m5_2_timing_probe/audio/final.mp3",
+   "bytes": 1842198,
+   "category": "project_data",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/data/director/projects/m5_p877be90ae19/audio/final.mp3",
+   "bytes": 1842198,
+   "category": "project_data",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/projects/p877be90ae19/voice/final.mp3",
+   "bytes": 1842198,
+   "category": "project_data",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/parts/03_m4_m5_p877be90ae19_s3_raw.mp4",
+   "bytes": 1778658,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/06_m4_m5_p877be90ae19_s6_raw.mp4",
+   "bytes": 1733484,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/5c/83608a71788eb7bfca97f7de7c64edfa1e1e23",
+   "bytes": 1717878,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/parts/04_m4_m5_p877be90ae19_s4_raw.mp4",
+   "bytes": 1699680,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pbfd1423419c/09a17f24b775/joined.mp4",
+   "bytes": 1675991,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pe443b86a8b0/6d9a5ac36f72/parts/04_m4_m5_pe443b86a8b0_s4_raw.mp4",
+   "bytes": 1667473,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pf04869e8120/ea10eedfc723/joined.mp4",
+   "bytes": 1662495,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p96a990dc9ba/28b9c8acbdd6/joined.mp4",
+   "bytes": 1656076,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/data/director/projects/m4-story/audio/final.mp3",
+   "bytes": 1654116,
+   "category": "project_data",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/render/director/m5_pf4edc81443b/0205d4533710/joined.mp4",
+   "bytes": 1650955,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pfff52b12982/e2eea4d99fb2/parts/04_m4_m5_pfff52b12982_s4_raw.mp4",
+   "bytes": 1650467,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p1e2a22e7e8c/97a4ff013e1b/parts/04_m4_m5_p1e2a22e7e8c_s4_raw.mp4",
+   "bytes": 1650113,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pf03c2272471/37b4cba0369a/parts/04_m4_m5_pf03c2272471_s4_raw.mp4",
+   "bytes": 1646243,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pd28702ad7b4/0a62c16290cc/parts/04_m4_m5_pd28702ad7b4_s4_raw.mp4",
+   "bytes": 1645042,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pf6e616dbbdd/8b7714666f62/parts/04_m4_m5_pf6e616dbbdd_s4_raw.mp4",
+   "bytes": 1644259,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p638b7ff7e72/3b3daa7c8a2c/parts/04_m4_m5_p638b7ff7e72_s4_raw.mp4",
+   "bytes": 1643213,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p3aa17432af5/038e1a045b7d/parts/04_m4_m5_p3aa17432af5_s4_raw.mp4",
+   "bytes": 1641982,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p470ff23d9be/47babf744232/joined.mp4",
+   "bytes": 1639755,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p035ab801dd8/dcd95fc9e827/parts/04_m4_m5_p035ab801dd8_s4_raw.mp4",
+   "bytes": 1637737,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pbfd1423419c/09a17f24b775/parts/04_m4_m5_pbfd1423419c_s4_raw.mp4",
+   "bytes": 1633263,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_peae2295e392/8695d68db0c5/parts/04_m4_m5_peae2295e392_s4_raw.mp4",
+   "bytes": 1630955,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p8d00a28f901/b2a6f7983463/parts/04_m4_m5_p8d00a28f901_s4_raw.mp4",
+   "bytes": 1629975,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p3f944574fee/573b4a5aa12d/parts/04_m4_m5_p3f944574fee_s4_raw.mp4",
+   "bytes": 1628132,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p756aaf753ea/7c1c77ee5520/parts/04_m4_m5_p756aaf753ea_s4_raw.mp4",
+   "bytes": 1621912,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p96a990dc9ba/28b9c8acbdd6/parts/04_m4_m5_p96a990dc9ba_s4_raw.mp4",
+   "bytes": 1616878,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p420580935c5/c03e66d00ca2/parts/04_m4_m5_p420580935c5_s4_raw.mp4",
+   "bytes": 1612851,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pac22cd3a579/1b0f05121d97/parts/04_m4_m5_pac22cd3a579_s4_raw.mp4",
+   "bytes": 1609279,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pf4edc81443b/0205d4533710/parts/04_m4_m5_pf4edc81443b_s4_raw.mp4",
+   "bytes": 1603049,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_pf04869e8120/ea10eedfc723/parts/04_m4_m5_pf04869e8120_s4_raw.mp4",
+   "bytes": 1602303,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p470ff23d9be/47babf744232/parts/04_m4_m5_p470ff23d9be_s4_raw.mp4",
+   "bytes": 1600713,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "modules/voice/.venv/Lib/site-packages/piper/espeak-ng-data/cmn_dict",
+   "bytes": 1566347,
+   "category": "dependency",
+   "gitState": "ignored"
+  },
+  {
+   "path": "docs/qa/m5-6-20261129_1218/dialogue-qa.mp4",
+   "bytes": 1554842,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/output/m5_p6fd18ed3191-director-v2-8c747ab82628.mp4",
+   "bytes": 1554842,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": ".git/objects/5d/c795d02d892ae3bec79a4988e1b76711276523",
+   "bytes": 1535650,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/images/site_status/thanks_feedback_icon.svg",
+   "bytes": 1527369,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/images/site_status/thanks_feedback_icon.svg",
+   "bytes": 1527369,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/images/site_status/thanks_feedback_icon.svg",
+   "bytes": 1527369,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/images/site_status/thanks_feedback_icon.svg",
+   "bytes": 1527369,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir11244_1309898510/CRX_INSTALL/images/site_status/thanks_feedback_icon.svg",
+   "bytes": 1527369,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir26636_268663235/CRX_INSTALL/images/site_status/thanks_feedback_icon.svg",
+   "bytes": 1527369,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir27764_1181205984/CRX_INSTALL/images/site_status/thanks_feedback_icon.svg",
+   "bytes": 1527369,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir5076_913341389/CRX_INSTALL/images/site_status/thanks_feedback_icon.svg",
+   "bytes": 1527369,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "evidence/m3-1-preview-render-comparison.png",
+   "bytes": 1479573,
+   "category": "qa_evidence",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/render/director/m5_p868438c91da/2a3c78c9c6ea/parts/04_m4_m5_p868438c91da_s4_raw.mp4",
+   "bytes": 1434157,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "dist/character.iife.js",
+   "bytes": 1433404,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/render/director/m5_p6fd18ed3191/8c747ab82628/joined.mp4",
+   "bytes": 1414237,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p6fd18ed3191/8c747ab82628/parts/01_m4_m5_p6fd18ed3191_m56_dialogue_qa.mp4",
+   "bytes": 1414151,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m4-story/parts/03_m4_m4-story_s3.mp4",
+   "bytes": 1397023,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/parts/08_m4_m5_p877be90ae19_s8_raw.mp4",
+   "bytes": 1370658,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/08_m4_m5_p877be90ae19_s8_raw.mp4",
+   "bytes": 1369818,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/10/6499642abd343f7def4805bff62fe87fb226b0",
+   "bytes": 1363818,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/07_m4_m5_p877be90ae19_s7_raw.mp4",
+   "bytes": 1305548,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir11244_1309898510/CRX_INSTALL/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir18300_595945096/CRX_INSTALL/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir23068_251629518/CRX_INSTALL/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir26636_268663235/CRX_INSTALL/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir27764_1181205984/CRX_INSTALL/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir31080_1035425444/CRX_INSTALL/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir32032_1430200583/CRX_INSTALL/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir5076_913341389/CRX_INSTALL/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/scoped_dir7672_975523062/CRX_INSTALL/wasm_feature.wasm",
+   "bytes": 1303357,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": ".git/objects/81/472b5946a39c590a590c71d2ebb1af717deaa5",
+   "bytes": 1299683,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/01_m4_m5_p877be90ae19_s1.mp4",
+   "bytes": 1225992,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/d9/2aaf79e4b03b11246eca6a84ac76a350544e6d",
+   "bytes": 1222096,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "tmp/chrome-run-8xfeyeih/optimization_guide_model_store/13/E6DC4029A1E4B4C1/BD2A891E6D2CA206/model.tflite",
+   "bytes": 1219248,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/optimization_guide_model_store/13/E6DC4029A1E4B4C1/DD3A7000E3224BA3/model.tflite",
+   "bytes": 1219248,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-kxtfqzt8/optimization_guide_model_store/13/E6DC4029A1E4B4C1/AD73F4BCC1D13AA7/model.tflite",
+   "bytes": 1219248,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/optimization_guide_model_store/13/E6DC4029A1E4B4C1/685E374F852559B4/model.tflite",
+   "bytes": 1219248,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/04_m4_m5_p877be90ae19_s4_raw.mp4",
+   "bytes": 1171085,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/78/c87f986ed798308778dcc0abe226da611ccb9b",
+   "bytes": 1164567,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/eb55b86afd10/parts/05_m4_m5_p877be90ae19_s5.mp4",
+   "bytes": 1155109,
+   "category": "generated_artifact",
+   "gitState": "tracked"
+  },
+  {
+   "path": ".git/objects/60/c8ae3932920fdc64a98031a0560da517d15880",
+   "bytes": 1150861,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "v2/output/m5-8-2-anthropomorphic-dialogue.mp4",
+   "bytes": 1126198,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/output/m582_anthro_dialogue-director-v2-9b3b8d71af71.mp4",
+   "bytes": 1126198,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/component_crx_cache/c52c62a7c50daf7d3f73ec16977cd4b0ea401710807d5dbe3850941dd1b73a70",
+   "bytes": 1114805,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": ".git/objects/9b/f4106811117fb9f5db069697e76b0ed98abd1c",
+   "bytes": 1071538,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": ".git/objects/d6/0334b237db06bbabaae61e892e866e5ffad326",
+   "bytes": 1063413,
+   "category": "git_history",
+   "gitState": "unknown"
+  },
+  {
+   "path": "tmp/chrome-run-8xfeyeih/Default/Cache/Cache_Data/data_2",
+   "bytes": 1056768,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/Default/Cache/Cache_Data/data_2",
+   "bytes": 1056768,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-kxtfqzt8/Default/Cache/Cache_Data/data_2",
+   "bytes": 1056768,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/Default/Cache/Cache_Data/data_2",
+   "bytes": 1056768,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/puppeteer_dev_chrome_profile-3uj2ES/Default/Cache/Cache_Data/data_2",
+   "bytes": 1056768,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/puppeteer_dev_chrome_profile-a61l6V/Default/Cache/Cache_Data/data_2",
+   "bytes": 1056768,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/puppeteer_dev_chrome_profile-bWILAV/Default/Cache/Cache_Data/data_2",
+   "bytes": 1056768,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/puppeteer_dev_chrome_profile-cX28Lu/Default/Cache/Cache_Data/data_2",
+   "bytes": 1056768,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/puppeteer_dev_chrome_profile-OEJc5Y/Default/Cache/Cache_Data/data_2",
+   "bytes": 1056768,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/puppeteer_dev_chrome_profile-pmgwEj/Default/Cache/Cache_Data/data_2",
+   "bytes": 1056768,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/parts/05_m4_m5_p877be90ae19_s5.mp4",
+   "bytes": 1052566,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "v2/render/director/m5_p877be90ae19/parts/02_m4_m5_p877be90ae19_s2_raw.mp4",
+   "bytes": 1050415,
+   "category": "generated_artifact",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-8xfeyeih/CrashpadMetrics-active.pma",
+   "bytes": 1048576,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-fkvtodv8/CrashpadMetrics-active.pma",
+   "bytes": 1048576,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-kxtfqzt8/CrashpadMetrics-active.pma",
+   "bytes": 1048576,
+   "category": "other",
+   "gitState": "ignored"
+  },
+  {
+   "path": "tmp/chrome-run-szdshqyx/CrashpadMetrics-active.pma",
+   "bytes": 1048576,
+   "category": "other",
+   "gitState": "ignored"
+  }
+ ],
+ "referenceAudit": {
+  "tokens": 1482,
+  "textFilesScanned": 2652,
+  "method": "static token scan + dynamic-path review",
+  "status": "PARTIAL — static text scan of source/manifests/docs/evidence; dynamic path generation reviewed but not exhaustively proven"
+ },
+ "gitAuditSummary": {
+  "countObjects": {
+   "count:": "941",
+   "size:": "182711",
+   "in-pack:": "544",
+   "packs:": "2",
+   "size-pack:": "66606",
+   "prune-packable:": "0",
+   "garbage:": "0",
+   "size-garbage:": "0"
+  },
+  "historyBlobStatus": "PASS",
+  "largeBlobsInHistory": [
+   {
+    "sha": "2c8d0ce93a93977af52fe6e12ab4d62d99f28d98",
+    "bytes": 63516050,
+    "path": "modules/voice/models/piper/minhquang.onnx"
+   },
+   {
+    "sha": "f67c5ffe8d3e9fedf69e8853b2fd66d51706a550",
+    "bytes": 63516050,
+    "path": "modules/voice/models/piper/ngochuyen.onnx"
+   }
+  ]
+ },
+ "characterLibrarySummary": {
+  "records": [
+   {
+    "id": "qa_anthro_capybara",
+    "source": "upstream/built-in",
+    "type": "anthropomorphic",
+    "rigFamily": "humanoid_compatible",
+    "geometryProfile": null,
+    "qaCreated": true,
+    "referenceStatus": "ACTIVE_REFERENCE",
+    "references": [
+     "docs/M5_8_1_ANTHROPOMORPHIC_STABILIZATION_REPORT.md",
+     "docs/M5_8_ANTHROPOMORPHIC_RUNTIME_GUIDE.md",
+     "v2/data/director/projects/m582_anthro_dialogue/context.json",
+     "v2/data/director/projects/m5_p26def00b958/context.json",
+     "v2/data/director/projects/m5_pm58anthroqa/compile.json",
+     "v2/data/director/projects/m5_pm58anthroqa/context.json",
+     "v2/data/director/projects/m5_pm58anthroqa/plan.json",
+     "v2/projects/p26def00b958/context/context.json"
+    ],
+    "proposedAction": "KEEP_REQUIRED"
+   },
+   {
+    "id": "u_animal_m53_qa1",
+    "source": "user-created",
+    "type": "animal",
+    "rigFamily": null,
+    "geometryProfile": null,
+    "qaCreated": false,
+    "referenceStatus": "ACTIVE_REFERENCE",
+    "references": [
+     "v2/data/director/projects/m582_anthro_dialogue/context.json",
+     "v2/data/director/projects/m582_anthro_dialogue/instructions.md",
+     "v2/data/director/projects/m5_p26def00b958/context.json",
+     "v2/data/director/projects/m5_p26def00b958/instructions.md",
+     "v2/data/director/projects/m5_p6fd18ed3191/context.json",
+     "v2/data/director/projects/m5_p6fd18ed3191/instructions.md",
+     "v2/data/director/projects/m5_pm58anthroqa/context.json",
+     "v2/data/director/projects/m5_pm58anthroqa/instructions.md"
+    ],
+    "proposedAction": "KEEP_REQUIRED"
+   },
+   {
+    "id": "u_animal_m54_qa1",
+    "source": "user-created",
+    "type": "animal",
+    "rigFamily": "quadruped",
+    "geometryProfile": null,
+    "qaCreated": false,
+    "referenceStatus": "ACTIVE_REFERENCE",
+    "references": [
+     "v2/data/director/projects/m582_anthro_dialogue/context.json",
+     "v2/data/director/projects/m582_anthro_dialogue/instructions.md",
+     "v2/data/director/projects/m5_p26def00b958/context.json",
+     "v2/data/director/projects/m5_p26def00b958/instructions.md",
+     "v2/data/director/projects/m5_p6fd18ed3191/context.json",
+     "v2/data/director/projects/m5_p6fd18ed3191/instructions.md",
+     "v2/data/director/projects/m5_pm58anthroqa/context.json",
+     "v2/data/director/projects/m5_pm58anthroqa/instructions.md"
+    ],
+    "proposedAction": "KEEP_REQUIRED"
+   },
+   {
+    "id": "u_anthro_m581_a",
+    "source": "user-created",
+    "type": "anthropomorphic",
+    "rigFamily": "humanoid_compatible",
+    "geometryProfile": null,
+    "qaCreated": true,
+    "referenceStatus": "ACTIVE_REFERENCE",
+    "references": [
+     "docs/M5_8_1_ANTHROPOMORPHIC_STABILIZATION_REPORT.md",
+     "docs/M5_8_2_FINAL_PRODUCTION_HOTFIX_REPORT.md",
+     "v2/data/director/projects/m582_anthro_dialogue.json",
+     "v2/data/director/projects/m5_pm581_stabilize.json",
+     "v2/data/director/projects/m582_anthro_dialogue/compile.json",
+     "v2/data/director/projects/m582_anthro_dialogue/plan.json",
+     "v2/data/director/projects/m5_pm581_stabilize/compile.json",
+     "v2/data/director/projects/m5_pm581_stabilize/plan.json"
+    ],
+    "proposedAction": "KEEP_REQUIRED"
+   },
+   {
+    "id": "u_anthro_m581_b",
+    "source": "user-created",
+    "type": "anthropomorphic",
+    "rigFamily": "humanoid_compatible",
+    "geometryProfile": null,
+    "qaCreated": true,
+    "referenceStatus": "ACTIVE_REFERENCE",
+    "references": [
+     "docs/M5_8_1_ANTHROPOMORPHIC_STABILIZATION_REPORT.md",
+     "docs/M5_8_2_FINAL_PRODUCTION_HOTFIX_REPORT.md",
+     "v2/data/director/projects/m582_anthro_dialogue.json",
+     "v2/data/director/projects/m5_pm581_stabilize.json",
+     "v2/data/director/projects/m582_anthro_dialogue/compile.json",
+     "v2/data/director/projects/m582_anthro_dialogue/plan.json",
+     "v2/data/director/projects/m5_pm581_stabilize/compile.json",
+     "v2/data/director/projects/m5_pm581_stabilize/plan.json"
+    ],
+    "proposedAction": "KEEP_REQUIRED"
+   },
+   {
+    "id": "u_character_15f55ff6",
+    "source": "user-created",
+    "type": null,
+    "rigFamily": null,
+    "geometryProfile": null,
+    "qaCreated": false,
+    "referenceStatus": "HISTORICAL_EVIDENCE_REFERENCE",
+    "references": [
+     "characters/v2-records.js",
+     "dist/character.iife.js",
+     "dist/character.slim.js",
+     "docs/MILESTONE_2_FINAL_REPORT.md",
+     "docs/MILESTONE_3_1_FINAL_REPORT.md",
+     "docs/MILESTONE_3_FINAL_REPORT.md",
+     "docs/qa/m2-api-verification.txt",
+     "docs/qa/m2-persistence.txt"
+    ],
+    "proposedAction": "REVIEW_REQUIRED"
+   },
+   {
+    "id": "u_human_m54_qa1",
+    "source": "user-created",
+    "type": "human",
+    "rigFamily": "humanoid",
+    "geometryProfile": null,
+    "qaCreated": false,
+    "referenceStatus": "ACTIVE_REFERENCE",
+    "references": [
+     "v2/data/director/projects/m582_anthro_dialogue/context.json",
+     "v2/data/director/projects/m5_p26def00b958/context.json",
+     "v2/data/director/projects/m5_p6fd18ed3191/context.json",
+     "v2/data/director/projects/m5_pm58anthroqa/context.json",
+     "v2/projects/p26def00b958/context/context.json",
+     "v2/scenes/m4_m582_anthro_dialogue_s1/character.slim.js",
+     "v2/scenes/m4_m5_p6fd18ed3191_m56_dialogue_qa/character.slim.js",
+     "v2/scenes/m4_m5_pm581_stabilize_s1/character.slim.js"
+    ],
+    "proposedAction": "KEEP_REQUIRED"
+   }
+  ],
+  "specialIds": {
+   "qa_anthro_capybara": true,
+   "u_anthro_m581_a": true,
+   "u_anthro_m581_b": true
+  },
+  "note": "characters/v2-records.js is user-owned and must remain untouched; future separation of QA characters from production library is design-only."
+ }
+}

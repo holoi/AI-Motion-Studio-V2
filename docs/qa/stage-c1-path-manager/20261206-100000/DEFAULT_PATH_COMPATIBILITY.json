@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "mode": "development",
+  "projectRoot": "D:\\AI-Motion-Studio-V2",
+  "checks": [
+    {
+      "key": "projects_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\v2\\projects",
+      "actual": "D:\\AI-Motion-Studio-V2\\v2\\projects",
+      "match": true
+    },
+    {
+      "key": "projects_trash_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\v2\\projects\\.trash",
+      "actual": "D:\\AI-Motion-Studio-V2\\v2\\projects\\.trash",
+      "match": true
+    },
+    {
+      "key": "director_projects_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects",
+      "actual": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects",
+      "match": true
+    },
+    {
+      "key": "scene_compositions_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\v2\\scenes",
+      "actual": "D:\\AI-Motion-Studio-V2\\v2\\scenes",
+      "match": true
+    },
+    {
+      "key": "scene_audio_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\audio",
+      "actual": "D:\\AI-Motion-Studio-V2\\v2\\scenes\\audio",
+      "match": true
+    },
+    {
+      "key": "render_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\v2\\render",
+      "actual": "D:\\AI-Motion-Studio-V2\\v2\\render",
+      "match": true
+    },
+    {
+      "key": "render_director_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\v2\\render\\director",
+      "actual": "D:\\AI-Motion-Studio-V2\\v2\\render\\director",
+      "match": true
+    },
+    {
+      "key": "render_jobs_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\v2\\render\\jobs",
+      "actual": "D:\\AI-Motion-Studio-V2\\v2\\render\\jobs",
+      "match": true
+    },
+    {
+      "key": "output_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\v2\\output",
+      "actual": "D:\\AI-Motion-Studio-V2\\v2\\output",
+      "match": true
+    },
+    {
+      "key": "voice_data_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data",
+      "actual": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data",
+      "match": true
+    },
+    {
+      "key": "voice_audio_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\audio",
+      "actual": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\audio",
+      "match": true
+    },
+    {
+      "key": "voice_trash_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\trash",
+      "actual": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\trash",
+      "match": true
+    },
+    {
+      "key": "voice_preview_cache_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\audio\\_preview",
+      "actual": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\audio\\_preview",
+      "match": true
+    },
+    {
+      "key": "voice_cache_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\cache",
+      "actual": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\cache",
+      "match": true
+    },
+    {
+      "key": "voice_hf_cache_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\huggingface",
+      "actual": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\huggingface",
+      "match": true
+    },
+    {
+      "key": "voice_custom_dict_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\custom_dict",
+      "actual": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\custom_dict",
+      "match": true
+    },
+    {
+      "key": "voice_settings_file",
+      "expected": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\settings.json",
+      "actual": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\settings.json",
+      "match": true
+    },
+    {
+      "key": "voice_registry_file",
+      "expected": "D:\\AI-Motion-Studio-V2\\modules\\voice\\registry\\voices.json",
+      "actual": "D:\\AI-Motion-Studio-V2\\modules\\voice\\registry\\voices.json",
+      "match": true
+    },
+    {
+      "key": "voice_logs_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\modules\\voice\\logs",
+      "actual": "D:\\AI-Motion-Studio-V2\\modules\\voice\\logs",
+      "match": true
+    },
+    {
+      "key": "voice_models_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models",
+      "actual": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models",
+      "match": true
+    },
+    {
+      "key": "run_root",
+      "expected": "D:\\AI-Motion-Studio-V2\\run",
+      "actual": "D:\\AI-Motion-Studio-V2\\run",
+      "match": true
+    },
+    {
+      "key": "voice_worker_state_file",
+      "expected": "D:\\AI-Motion-Studio-V2\\run\\voice-service.json",
+      "actual": "D:\\AI-Motion-Studio-V2\\run\\voice-service.json",
+      "match": true
+    },
+    {
+      "key": "voice_worker_log_file",
+      "expected": "D:\\AI-Motion-Studio-V2\\run\\voice.log",
+      "actual": "D:\\AI-Motion-Studio-V2\\run\\voice.log",
+      "match": true
+    },
+    {
+      "key": "projects_lock_file",
+      "expected": "D:\\AI-Motion-Studio-V2\\v2\\projects\\.m5-projects.lock",
+      "actual": "D:\\AI-Motion-Studio-V2\\v2\\projects\\.m5-projects.lock",
+      "match": true
+    }
+  ],
+  "notes": "Default development paths resolve from project root only; no hardcoded D:\\ path literals; no filesystem mutation."
+}

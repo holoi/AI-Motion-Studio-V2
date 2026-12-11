@@ -1,0 +1,112 @@
+{
+  "stage": "C2-B1",
+  "evidence_dir": "docs/qa/stage-c2-b1-voice-backend-config/20261206-114956",
+  "files": [
+    {
+      "file": "CACHE_PATH_ISOLATION.json",
+      "relative_path": "docs/qa/stage-c2-b1-voice-backend-config/20261206-114956/CACHE_PATH_ISOLATION.json",
+      "bytes": 403,
+      "sha256": "5fcb0a6220d1ef4807a44df4f4f3c85d7b99755e25b062312c56c030f7b65e7c"
+    },
+    {
+      "file": "DEV_PATH_COMPATIBILITY.json",
+      "relative_path": "docs/qa/stage-c2-b1-voice-backend-config/20261206-114956/DEV_PATH_COMPATIBILITY.json",
+      "bytes": 305,
+      "sha256": "07b9409d2942e998275c84b372c7f7ae4e73f280bf1d04a9dc6847e3e7e3c9f3"
+    },
+    {
+      "file": "GIT_AFTER.txt",
+      "relative_path": "docs/qa/stage-c2-b1-voice-backend-config/20261206-114956/GIT_AFTER.txt",
+      "bytes": 36166,
+      "sha256": "312e2f97a2d68b3e0b9e62588c5fdae1086fd7ec315df5a857645b039ddd94d3"
+    },
+    {
+      "file": "GIT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b1-voice-backend-config/20261206-114956/GIT_BEFORE.txt",
+      "bytes": 350,
+      "sha256": "ef257489e0116b54cda115fe4763add0e12a43e5abf7ffcd41e1d0aba0fddd0c"
+    },
+    {
+      "file": "GIT_DIFF_STAT.txt",
+      "relative_path": "docs/qa/stage-c2-b1-voice-backend-config/20261206-114956/GIT_DIFF_STAT.txt",
+      "bytes": 2054,
+      "sha256": "fa2535f864a1799528f392ca412671b9a74dba79a423e3176b08661686e4402e"
+    },
+    {
+      "file": "IMPORT_SIDE_EFFECT_TEST.json",
+      "relative_path": "docs/qa/stage-c2-b1-voice-backend-config/20261206-114956/IMPORT_SIDE_EFFECT_TEST.json",
+      "bytes": 835,
+      "sha256": "6a09169039497160faea7cc67046ecd4156ea00ec56c9f8dee6b72480ed349fc"
+    },
+    {
+      "file": "PRODUCTION_DATA_AFTER.json",
+      "relative_path": "docs/qa/stage-c2-b1-voice-backend-config/20261206-114956/PRODUCTION_DATA_AFTER.json",
+      "bytes": 50274,
+      "sha256": "4e01ac4260fd9d6eaa47b1300a6024eaa672bcfe2edfc429b428c26ea7da21c8"
+    },
+    {
+      "file": "PRODUCTION_DATA_BEFORE.json",
+      "relative_path": "docs/qa/stage-c2-b1-voice-backend-config/20261206-114956/PRODUCTION_DATA_BEFORE.json",
+      "bytes": 50274,
+      "sha256": "4e01ac4260fd9d6eaa47b1300a6024eaa672bcfe2edfc429b428c26ea7da21c8"
+    },
+    {
+      "file": "QA_PATH_CONTAINMENT.json",
+      "relative_path": "docs/qa/stage-c2-b1-voice-backend-config/20261206-114956/QA_PATH_CONTAINMENT.json",
+      "bytes": 1207,
+      "sha256": "0b8862e25405a4f9416b14f61a70d5b537c00b79b91bf6ea0abd3761abb6dd45"
+    },
+    {
+      "file": "VOICE_BACKEND_PATH_TEST_STDOUT.txt",
+      "relative_path": "docs/qa/stage-c2-b1-voice-backend-config/20261206-114956/VOICE_BACKEND_PATH_TEST_STDOUT.txt",
+      "bytes": 1992,
+      "sha256": "51a8bbb51d957e43b1fd00a74810ab7a7667d19322da587b51622f12efd2d5ba"
+    },
+    {
+      "file": "VOICE_BACKEND_PATH_TESTS.json",
+      "relative_path": "docs/qa/stage-c2-b1-voice-backend-config/20261206-114956/VOICE_BACKEND_PATH_TESTS.json",
+      "bytes": 2057,
+      "sha256": "0eed06b2d141f75cc8fe0d01151db5f5c0aacbdcb73b30723a4c46310a2ef93c"
+    },
+    {
+      "file": "modules/voice/backend/config.py",
+      "relative_path": "modules/voice/backend/config.py",
+      "bytes": 12651,
+      "sha256": "0a85d04fecfdaa3513243ea0ae454a4eae6e8ded1c19eb6f121f343fa583b29a",
+      "note": "scope/reference file hash"
+    },
+    {
+      "file": "tools/tests/test_c2b1_voice_backend_config.py",
+      "relative_path": "tools/tests/test_c2b1_voice_backend_config.py",
+      "bytes": 17186,
+      "sha256": "2875b8cfcbfe4e6e6505be31d283de87f99ec619dd6dee61b42a22d263fb9b9b",
+      "note": "scope/reference file hash"
+    },
+    {
+      "file": "tools/path_manager.py",
+      "relative_path": "tools/path_manager.py",
+      "bytes": 18427,
+      "sha256": "d887e8a87a78b2363f72c02849ded77f8dd5648c63a50f9ff3c920a39c005abe",
+      "note": "scope/reference file hash"
+    },
+    {
+      "file": "tools/m5_voice_service.py",
+      "relative_path": "tools/m5_voice_service.py",
+      "bytes": 14755,
+      "sha256": "879ad40c8d204b994ed7556522a5a9f89e756849c52bf44696b28646c6b1f17d",
+      "note": "scope/reference file hash"
+    },
+    {
+      "file": "tools/m5_voice_proxy.py",
+      "relative_path": "tools/m5_voice_proxy.py",
+      "bytes": 7075,
+      "sha256": "1b7f613464263254035963cc6b827a457a0cae306ac81ce8292e425253aba875",
+      "note": "scope/reference file hash"
+    }
+  ],
+  "notes": [
+    "No runtime files outside allowed C2-B1 scope were modified.",
+    "m5_voice_service.py/m5_voice_proxy.py unchanged (hash recorded).",
+    "PathManager unchanged (hash recorded)."
+  ]
+}

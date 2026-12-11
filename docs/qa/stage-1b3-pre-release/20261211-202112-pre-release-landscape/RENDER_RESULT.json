@@ -1,0 +1,296 @@
+{
+  "runId": "20261211-202112-pre-release-landscape",
+  "qaRoot": "D:\\AMS_QA\\AI-Motion-Studio-V2\\stage-1b3-pre-release\\20261211-202112-pre-release-landscape",
+  "evidenceRoot": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b3-pre-release\\20261211-202112-pre-release-landscape",
+  "taskId": "d49943a8d71b",
+  "taskAudioSource": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\modules\\voice\\data\\audio\\d49943a8d71b",
+  "taskAudioReused": true,
+  "ttsRerun": false,
+  "stages": {
+    "create_project": {
+      "error": null
+    },
+    "import_source": {
+      "error": null
+    },
+    "validate": {
+      "error": null,
+      "ok": true
+    },
+    "compile": {
+      "error": null,
+      "ok": true,
+      "sync": "PASS",
+      "action_timing_pass": true
+    },
+    "render": {
+      "error": null,
+      "ok": true
+    }
+  },
+  "projectId": "s1b3_pre_release_landscape_20261211",
+  "output": "D:\\AI-Motion-Studio-V2\\..\\AMS_QA\\AI-Motion-Studio-V2\\stage-1b3-pre-release\\20261211-202112-pre-release-landscape\\v2\\output\\s1b3_pre_release_landscape_20261211-director-v2-e70b507e9187.mp4",
+  "evidenceMp4": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b3-pre-release\\20261211-202112-pre-release-landscape\\renders\\PRE_RELEASE_landscape_1280x720.mp4",
+  "mp4Sha256": "aee9381f4c392a86d6b27ba1715c5346bbc42631ad295dbbc38639e84d1b1224",
+  "mp4Bytes": 1310556,
+  "media": {
+    "format": {
+      "filename": "D:\\AI-Motion-Studio-V2\\..\\AMS_QA\\AI-Motion-Studio-V2\\stage-1b3-pre-release\\20261211-202112-pre-release-landscape\\v2\\output\\s1b3_pre_release_landscape_20261211-director-v2-e70b507e9187.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "22.300000",
+      "size": "1310556",
+      "bit_rate": "470154",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    "video": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": "669",
+      "pix_fmt": "yuv420p",
+      "duration": "22.300000",
+      "start_time": "0.000000"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "sample_rate": "44100",
+      "channels": 1,
+      "duration": "22.279569",
+      "start_time": "0.000000",
+      "bit_rate": "125655"
+    }
+  },
+  "renderTimeline": {
+    "frameSeconds": 0.03333333333333333,
+    "status": "PASS",
+    "scenes": [
+      {
+        "id": "s1",
+        "compiledStart": 0.0,
+        "renderStart": 0.0,
+        "frame": 0,
+        "delta": 0.0,
+        "pass": true
+      },
+      {
+        "id": "s2",
+        "compiledStart": 9.52,
+        "renderStart": 9.533333,
+        "frame": 286,
+        "delta": 0.013333,
+        "pass": true
+      }
+    ],
+    "gaps": [],
+    "videoFrames": 669,
+    "videoDuration": 22.3,
+    "narrationDuration": 22.279569
+  },
+  "frameAccounting": {
+    "actual": 669,
+    "renderTimeline": 669,
+    "narrationTimes30": 668.3871
+  },
+  "decode": {
+    "ok": true,
+    "error": ""
+  },
+  "sceneBuilds": {
+    "s1": {
+      "compositionId": "m4_s1b3_pre_release_landscape_20261211_s1",
+      "captionLayout": {
+        "enabled": true,
+        "leftPercent": 50,
+        "widthPercent": 24,
+        "topPercent": null,
+        "bottomPercent": 5,
+        "fontSize": 30,
+        "color": "#f5f8fa",
+        "outline": true,
+        "background": true,
+        "align": "center",
+        "maxChars": 42,
+        "maxLines": 3,
+        "padding": 8,
+        "cameraFill": 0.66,
+        "cameraCenterY": 0.45,
+        "safeMargins": {
+          "top": 60,
+          "right": 80,
+          "bottom": 48,
+          "left": 80
+        },
+        "orientation": "landscape"
+      },
+      "duration": 9.52,
+      "boundary": {
+        "declaredSpan": 9.52,
+        "rawTimelineDuration": 10.9609231,
+        "speechSettleTailSeconds": 0.2,
+        "status": "SAFE_TAIL"
+      },
+      "indexSha256": "41ee7959f047899e52e40d09f262eba70f9aa1d188737e0645f0e344c40033de"
+    },
+    "s2": {
+      "compositionId": "m4_s1b3_pre_release_landscape_20261211_s2",
+      "captionLayout": {
+        "enabled": true,
+        "leftPercent": 50,
+        "widthPercent": 24,
+        "topPercent": null,
+        "bottomPercent": 5,
+        "fontSize": 30,
+        "color": "#f5f8fa",
+        "outline": true,
+        "background": true,
+        "align": "center",
+        "maxChars": 42,
+        "maxLines": 3,
+        "padding": 8,
+        "cameraFill": 0.66,
+        "cameraCenterY": 0.45,
+        "safeMargins": {
+          "top": 60,
+          "right": 80,
+          "bottom": 48,
+          "left": 80
+        },
+        "orientation": "landscape"
+      },
+      "duration": 12.759569,
+      "boundary": {
+        "declaredSpan": 12.759569,
+        "rawTimelineDuration": 13.1229688,
+        "speechSettleTailSeconds": 0,
+        "status": "PASS"
+      },
+      "indexSha256": "367fd72999f4d83687bf9588351125efb910ef32a1cf4a7f2a3786445405e2dc"
+    }
+  },
+  "htmlChecks": {
+    "s1": {
+      "caption_css_present": true,
+      "caption_width_24": true,
+      "caption_bottom_48": true,
+      "caption_font_30": true,
+      "caption_centered": true,
+      "max_chars_42": true
+    },
+    "s2": {
+      "caption_css_present": true,
+      "caption_width_24": true,
+      "caption_bottom_48": true,
+      "caption_font_30": true,
+      "caption_centered": true,
+      "max_chars_42": true
+    }
+  },
+  "captionGeometry": {
+    "s1": {
+      "widthPercent": 24,
+      "fontSize": 30.0,
+      "maxLines": 3,
+      "estimatedBoxHeight": 128.5,
+      "estimatedTop": 543.5,
+      "estimatedBottom": 672,
+      "estimatedLeft": 486.4,
+      "estimatedRight": 793.6,
+      "frameWidth": 1280,
+      "frameHeight": 720,
+      "bottomInset": 48,
+      "declaredBottomSafeMargin": 48,
+      "insideFrame": true,
+      "safeAreaRespected": true
+    },
+    "s2": {
+      "widthPercent": 24,
+      "fontSize": 30.0,
+      "maxLines": 3,
+      "estimatedBoxHeight": 128.5,
+      "estimatedTop": 543.5,
+      "estimatedBottom": 672,
+      "estimatedLeft": 486.4,
+      "estimatedRight": 793.6,
+      "frameWidth": 1280,
+      "frameHeight": 720,
+      "bottomInset": 48,
+      "declaredBottomSafeMargin": 48,
+      "insideFrame": true,
+      "safeAreaRespected": true
+    }
+  },
+  "frames": [
+    {
+      "name": "seg_0_mid",
+      "at": 2.08,
+      "file": "seg_0_mid.png"
+    },
+    {
+      "name": "seg_1_mid",
+      "at": 4.905,
+      "file": "seg_1_mid.png"
+    },
+    {
+      "name": "seg_2_mid",
+      "at": 7.485,
+      "file": "seg_2_mid.png"
+    },
+    {
+      "name": "seg_3_mid",
+      "at": 11.14,
+      "file": "seg_3_mid.png"
+    },
+    {
+      "name": "seg_4_mid",
+      "at": 15.285,
+      "file": "seg_4_mid.png"
+    },
+    {
+      "name": "seg_5_mid",
+      "at": 19.495,
+      "file": "seg_5_mid.png"
+    },
+    {
+      "name": "tail",
+      "at": 21.78,
+      "file": "tail.png"
+    }
+  ],
+  "contactSheet": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b3-pre-release\\20261211-202112-pre-release-landscape\\frames\\contact_sheet.jpg",
+  "checks": {
+    "render_ok": true,
+    "decode_clean": true,
+    "video_codec_h264": true,
+    "resolution_1280x720": true,
+    "fps_30": true,
+    "audio_codec_aac": true,
+    "audio_mono": true,
+    "render_timeline_pass": true,
+    "frame_count_matches_render_timeline": true,
+    "duration_matches_narration": true,
+    "caption_layouts_compact": true,
+    "caption_css_applied": true,
+    "caption_boxes_inside_frame": true,
+    "caption_boxes_respect_safe_area": true,
+    "caption_bottom_inset_at_least_48": true,
+    "caption_centered_between_marks": true,
+    "frames_created": true,
+    "contact_sheet_created": true
+  },
+  "pass": true,
+  "visualReview": "PENDING_USER",
+  "audioListeningReview": "PENDING_USER (audio reused from Gate C)"
+}

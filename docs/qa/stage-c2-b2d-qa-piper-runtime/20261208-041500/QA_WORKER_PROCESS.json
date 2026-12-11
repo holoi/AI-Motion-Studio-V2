@@ -1,0 +1,15 @@
+{
+  "state_file": "C:\\Users\\hophu\\AppData\\Local\\Temp\\AMS_QA_RUNTIME_20261208_041500\\run_piper_smoke_01\\run\\voice-service.json",
+  "pid": 6076,
+  "cmdline_confirmed": "D:\\AI-Motion-Studio-V2\\modules\\voice\\.venv\\Scripts\\python.exe -m uvicorn main:app --host 127.0.0.1 --port 18130",
+  "stop": {
+    "method": "taskkill_pid_owned_confirmed",
+    "pid": 6076,
+    "rc": 0,
+    "stdout": "SUCCESS: The process with PID 20336 (child process of PID 4884) has been terminated.\nSUCCESS: The process with PID 4884 (child process of PID 6076) has been terminated.\nSUCCESS: The process with PID 6076 (child process of PID 22664) has been terminated.",
+    "stderr": "",
+    "cmdline": "D:\\AI-Motion-Studio-V2\\modules\\voice\\.venv\\Scripts\\python.exe -m uvicorn main:app --host 127.0.0.1 --port 18130"
+  },
+  "port_open_after_stop": false,
+  "pid_alive_after_stop": "0"
+}

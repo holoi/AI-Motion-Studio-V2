@@ -1,0 +1,13 @@
+{
+  "mode": "qa",
+  "qa_root": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmp.CyEH4lqSl3\\qa",
+  "run_id": "run_b2b1_integration",
+  "log_dir": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmp.CyEH4lqSl3\\qa\\run_b2b1_integration\\modules\\voice\\logs",
+  "preview_cleanup_record_file": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmp.CyEH4lqSl3\\qa\\run_b2b1_integration\\modules\\voice\\data\\cache\\m4-preview-cleanup-record.json",
+  "log_inside_qa_run": true,
+  "record_inside_qa_run": true,
+  "log_under_production": false,
+  "record_under_production": false,
+  "log_exists_after_resolve": true,
+  "record_exists_after_resolve": false
+}

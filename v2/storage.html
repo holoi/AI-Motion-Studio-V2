@@ -6,6 +6,38 @@
 <title>AI-Motion-Studio V2 · Quản lý lưu trữ</title>
 <link rel="stylesheet" href="shell.css">
 <link rel="stylesheet" href="m5.css">
+<style>
+/* Maintenance 04.1 — scoped Storage Manager layout fixes only. */
+.storage-stats { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.storage-stats .m5-stat { min-width: 0; }
+.storage-stats .m5-stat b { font-size: clamp(15px, 1.6vw, 22px); white-space: nowrap;
+  overflow-wrap: normal; word-break: normal; font-variant-numeric: tabular-nums; }
+.storage-stats .m5-stat small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px;
+  overflow-wrap: anywhere; white-space: normal; }
+.storage-stats .m5-stat small .num { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.storage-grid { display: grid; gap: 8px; }
+.storage-cards { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.storage-card, .storage-archive-row { min-width: 0; padding: 10px 12px; border: 1px solid var(--line-soft);
+  border-radius: 10px; background: var(--panel); }
+.storage-card { display: grid; gap: 5px; }
+.storage-kv { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; align-items: start; }
+.storage-kv > span { min-width: 0; overflow-wrap: anywhere; font-size: 12px; }
+.storage-kv > span:first-child { color: var(--muted); }
+.storage-kv b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.storage-timeline-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; align-items: start; padding: 6px 0; border-bottom: 1px solid var(--line-soft); }
+.storage-timeline-row > span { min-width: 0; overflow-wrap: anywhere; font-size: 12px; }
+.storage-timeline-row > span:last-child { text-align: left; color: var(--muted); }
+@media (max-width: 700px) { .storage-timeline-row { grid-template-columns: 1fr; gap: 2px; } }
+.storage-rows { display: grid; gap: 6px; }
+.storage-archive-row { display: grid; grid-template-columns: minmax(150px, 1.5fr) minmax(80px, .7fr) minmax(60px, .5fr) minmax(90px, .7fr);
+  gap: 10px; align-items: center; }
+.storage-archive-row > span { min-width: 0; overflow-wrap: anywhere; font-size: 12px; }
+.storage-archive-row > span:nth-child(2), .storage-archive-row > span:nth-child(3) { font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .storage-archive-row { grid-template-columns: 1fr; gap: 3px; }
+  .storage-kv { grid-template-columns: 1fr; gap: 1px; }
+}
+</style>
 </head>
 <body>
 <main class="shell-main">
@@ -27,12 +59,19 @@
   <section class="m5-section">
     <div class="panel-head" style="padding:0 0 12px"><h2>Dữ liệu tạm thuộc run QA</h2><span class="muted" id="candidateStatus">Chưa tải</span></div>
     <div id="candidates" class="m5-loading">Đang tải danh sách candidate…</div>
+    <div id="candidateScope" class="notice warn" style="margin-top:12px" hidden></div>
   </section>
 
   <section class="m5-section">
     <div class="panel-head" style="padding:0 0 12px"><h2>Kho lưu trữ QA · Maintenance 02</h2><span class="muted" id="archiveStatus">Chưa tải</span></div>
     <div id="archives" class="m5-loading">Đang đọc archive manifest…</div>
     <div class="notice" style="margin-top:12px">Các project trong kho lưu trữ chỉ để đọc và khôi phục thủ công theo manifest; V2 không mở chúng như project sản xuất và không phụ thuộc vào kho này.</div>
+  </section>
+
+  <section class="m5-section">
+    <div class="panel-head" style="padding:0 0 12px"><h2>Vòng đời sản xuất · Maintenance 04</h2><span class="muted" id="lifecycleStatus">Chưa tải</span></div>
+    <div id="lifecycle" class="m5-loading">Đang tải trạng thái render/preview/TTS/job…</div>
+    <div class="notice" style="margin-top:12px">Chỉ đọc. Cleanup chỉ chạy trên fixture có ownership manifest; không có API xóa tùy ý.</div>
   </section>
 
   <section class="m5-section">
@@ -55,7 +94,14 @@ import { shell, note, esc } from './shared.js';
 shell('storage.html');
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => typeof n === 'number' ? n.toLocaleString('vi-VN') : '—';
-const rows = (items) => `<div class="timeline-row"><span>${esc(items[0])}</span><span>${esc(items[1])}</span><span>${esc(items[2] || '')}</span></div>`;
+const unit = (n) => {
+  if (typeof n !== 'number') return '—';
+  const u = ['bytes', 'KB', 'MB', 'GB', 'TB']; let v = n, i = 0;
+  while (v >= 1024 && i < u.length - 1) { v /= 1024; i += 1; }
+  return `${v.toLocaleString('vi-VN', { maximumFractionDigits: i ? 2 : 0 })} ${u[i]}`;
+};
+const kv = (label, value) => `<div class="storage-kv"><span>${esc(label)}</span><span>${esc(value)}</span></div>`;
+const rows = (items) => `<div class="storage-timeline-row">${items.map((x) => `<span>${esc(x || '')}</span>`).join('')}</div>`;
 async function get(path) {
   const response = await fetch(path, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
   const text = await response.text();
@@ -86,20 +132,50 @@ function renderSummary(data) {
     ['tmp tồn đọng', fmt(data.residualTmp?.bytes), 'không tự xóa'],
   ];
   $('summary').className = '';
-  $('summary').innerHTML = `<div class="m5-stats">${pairs.map((p) => `<div class="m5-stat"><b>${esc(p[1])}</b><span>${esc(p[0])} · ${esc(p[2])}</span></div>`).join('')}</div><div class="notice" style="margin-top:12px">${esc(data.note || '')}</div>`;
+  $('summary').innerHTML = `<div class="m5-stats storage-stats">${pairs.map((p) => {
+    const raw = p[1];
+    const bytes = typeof raw === 'string' && /^[0-9.,]+$/.test(raw) ? Number(raw.replace(/\./g, '').replace(',', '.')) : null;
+    const shown = bytes === null ? raw : unit(bytes);
+    const exact = bytes === null ? '' : `<span class="num">${fmt(bytes)} bytes</span><br>`;
+    return `<div class="m5-stat"><b title="${esc(raw)}">${esc(shown)}</b><small>${exact}${esc(p[0])} · ${esc(p[2])}</small></div>`;
+  }).join('')}</div><div class="notice" style="margin-top:12px">${esc(data.note || '')}</div>`;
 }
-function renderCandidates(data) {
-  $('candidateStatus').textContent = `${data.scanStatus || '—'} · ${data.candidateCount ?? 0} candidate`;
+function renderCandidates(data, report) {
+  $('candidateStatus').textContent = `${data.scanStatus || '—'} · ${data.candidateCount ?? 0} mục · quét ${esc(data.generatedAt || '—')}`;
   $('candidates').className = '';
   $('candidates').innerHTML = data.items?.length
-    ? data.items.map((it) => rows([it.kind, `${it.tool || '—'} · ${fmt(it.sizeBytes)} bytes`, `${it.cleanupStatus || '—'} · duyệt tay`])).join('')
-    : '<div class="notice">Không có candidate run-owned nào được phát hiện.</div>';
+    ? `<div class="storage-grid storage-cards">${data.items.map((it) => `<div class="storage-card">`
+      + kv('Loại phát hiện', it.kind || '—')
+      + kv('Owner / generator', it.tool || 'UNKNOWN_GENERATOR')
+      + kv('Dung lượng thô', `${fmt(it.sizeBytes)} bytes (${unit(it.sizeBytes)}) · ${fmt(it.files)} file`)
+      + kv('Đánh giá', `${it.cleanupStatus || 'NOT_EVALUATED'} · ${it.action || 'MANUAL_REVIEW'}`)
+      + kv('Phạm vi', it.kind === 'UNKNOWN_DEPENDENCY' ? 'Toàn bộ thư mục; đã nằm trong Workspace; KHÔNG phải cleanup an toàn'
+        : 'Chỉ quét thô; chưa có bằng chứng ownership/tham chiếu')
+      + kv('Lý do', it.reason || '—')
+      + kv('Đường dẫn', it.path || '—') + '</div>').join('')}</div>`
+    : '<div class="notice">Không có mục quét thô nào được phát hiện.</div>';
+  const scope = $('candidateScope');
+  if (report && typeof report.candidateBytes === 'number') {
+    const b = report.breakdown || {};
+    scope.textContent = `Phạm vi số liệu — ${fmt(report.candidateBytes)} bytes trong báo cáo Maintenance 04 là tổng đề xuất từ lifecycle `
+      + `(preview LRU ${fmt(b.previewCandidateBytes)} bytes + TTS READ_ONLY_CANDIDATE ${fmt(b.ttsReadOnlyCandidateBytes)} bytes; render an toàn ${fmt(b.renderCandidateBytes)} bytes). `
+      + `Các mục UNKNOWN_* ở trên là quét thô theo thư mục, chưa đánh giá ownership, nằm trong tổng Workspace và KHÔNG được cộng vào số đề xuất dọn. `
+      + `Hai con số không cùng phạm vi; không tự đổi số liệu để khớp nhau.`;
+    scope.hidden = false;
+  } else {
+    scope.textContent = 'Không đọc được báo cáo đối chiếu Maintenance 04; giữ các mục ở trạng thái UNKNOWN.';
+    scope.hidden = false;
+  }
 }
 function renderArchives(data) {
   $('archiveStatus').textContent = `${data.status || '—'} · ${data.projectCount ?? 0} project`;
   $('archives').className = '';
   $('archives').innerHTML = data.projects?.length
-    ? data.projects.map((p) => rows([p.projectId, `${fmt(p.byteCount)} bytes · ${fmt(p.fileCount)} file`, p.integrityStatus])).join('')
+    ? `<div class="storage-rows">${data.projects.map((p) => `<div class="storage-archive-row">`
+      + `<span title="${esc(p.projectId)}">${esc(p.projectId)}</span>`
+      + `<span>${fmt(p.byteCount)} bytes (${unit(p.byteCount)})</span>`
+      + `<span>${fmt(p.fileCount)} file</span>`
+      + `<span>${esc(p.integrityStatus)}</span></div>`).join('')}</div>`
       + `<div class="notice" style="margin-top:12px">${esc(data.restoreContract || '')}</div>`
     : `<div class="notice warn">${esc(data.error || 'Không đọc được manifest archive.')}</div>`;
 }
@@ -108,19 +184,37 @@ function renderHistory(data) {
   $('history').className = '';
   $('history').innerHTML = data.items.map((i) => rows([i.milestone, i.reportPath, i.present ? `${fmt(i.bytes)} bytes · ${esc(i.modifiedAt)}` : 'THIẾU'])).join('');
 }
+function renderLifecycle(data) {
+  const render = data.render || {}, preview = data.preview || {}, tts = data.tts || {}, jobs = data.jobs || {};
+  $('lifecycleStatus').textContent = `${data.status || 'UNKNOWN'} · ${data.scannedAt || '—'}`;
+  const lines = [
+    rows(['Render intermediate', `${fmt(render.count)} revision · ${fmt(render.items?.reduce((s, i) => s + i.intermediateBytes, 0))} bytes`,
+      render.items?.filter((i) => i.classification === 'SAFE_TO_CLEAN').length + ' có manifest']),
+    rows(['Preview cache', `${fmt(preview.totalBytes)} bytes · giới hạn ${fmt(preview.maxBytes)} bytes`,
+      `${preview.selected?.length || 0} candidate · tuổi tối đa ${Math.round((preview.maxAgeSeconds || 0) / 3600)}h`]),
+    rows(['TTS cache/orphan', `${fmt(tts.files?.length)} file được kiểm tra`, `${tts.files?.filter((f) => f.classification === 'READ_ONLY_CANDIDATE').length || 0} READ_ONLY_CANDIDATE`]),
+    rows(['Job cần xem xét', `${fmt(jobs.count)} job chưa kết thúc`,
+      (jobs.items || []).map((j) => `${j.id}: ${j.classification}`).join(', ') || '—']),
+    rows(['Recovery', data.restore?.status || '—', `ghi đè workspace: ${data.restore?.workspaceOverwrite ? 'CÓ' : 'KHÔNG'}`]),
+  ];
+  $('lifecycle').className = '';
+  $('lifecycle').innerHTML = lines.join('') + `<div class="notice" style="margin-top:12px">${esc(data.policy || '')}</div>`;
+}
 async function loadAll(refresh = false) {
   const suffix = refresh ? '?refresh=1' : '';
-  const [summary, candidates, archives, history] = await Promise.all([
+  const [summary, candidates, archives, lifecycle, history, report] = await Promise.all([
     get('/v2/api/storage/summary' + suffix),
     get('/v2/api/storage/candidates' + suffix),
     get('/v2/api/storage/archives'),
+    get('/v2/api/storage/lifecycle' + suffix),
     get('/v2/api/storage/history'),
+    get('/docs/maintenance/maintenance-04/storage-before-after.json'),
   ]);
-  renderSummary(summary); renderCandidates(candidates); renderArchives(archives); renderHistory(history);
+  renderSummary(summary); renderCandidates(candidates, report); renderArchives(archives); renderLifecycle(lifecycle); renderHistory(history);
 }
 $('refresh').onclick = () => loadAll(true).catch((error) => setNotice(error.message, 'err'));
 loadAll().catch((error) => {
-  ['summary', 'candidates', 'archives', 'history'].forEach((id) => { $(id).className = ''; $(id).textContent = `Lỗi tải dữ liệu thật: ${error.message}`; });
+  ['summary', 'candidates', 'archives', 'lifecycle', 'history'].forEach((id) => { $(id).className = ''; $(id).textContent = `Lỗi tải dữ liệu thật: ${error.message}`; });
   setNotice(error.message, 'err');
 });
 </script>

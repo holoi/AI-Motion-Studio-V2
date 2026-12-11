@@ -1,0 +1,93 @@
+{
+  "status_check": {
+    "status": 200,
+    "body": {
+      "task_id": "2be0b1ffd95e",
+      "status": "chunks_done",
+      "text": "Xin ch?o, ??y l? ki?m tra gi?ng ??c c?a AI Motion Studio.",
+      "voice_id": "minhquang",
+      "voice_mode": "low",
+      "progress": 85,
+      "stage": "chunks_done",
+      "audio_url": null,
+      "duration": null,
+      "error": null,
+      "pipeline": "single_generate",
+      "summary": {
+        "total": 1,
+        "done": 1,
+        "generating": 0,
+        "pending": 0,
+        "failed": 0,
+        "cache_skipped": 0,
+        "remaining": 0
+      },
+      "can_resume": false,
+      "chunks": [
+        {
+          "index": 0,
+          "text": "Xin ch?o, ??y l? ki?m tra gi?ng ??c c?a AI Motion Studio.",
+          "gen_text": "Xin ch?o, ??y l? ki?m tra gi?ng ??c c?a AI Motion Studio.",
+          "status": "done",
+          "audio_url": "/tts/download_file?path=2be0b1ffd95e/chunk_0.wav",
+          "duration": 7.858,
+          "error": null,
+          "speech_duration": 7.858,
+          "pause_baked_in": false,
+          "warning": true,
+          "issues": [
+            {
+              "code": "EXCESSIVE_SILENCE",
+              "severity": "warning",
+              "message": "Silence detected",
+              "details": {
+                "silence_ratio": 0.6789
+              }
+            }
+          ],
+          "can_export": true,
+          "should_recommend_retry": true,
+          "voice_id": "minhquang",
+          "emotion": "tu_nhien",
+          "speed": 1.0,
+          "pause_after": 0.0,
+          "estimated_start": null,
+          "estimated_end": null,
+          "actual_start": null,
+          "actual_end": null
+        }
+      ]
+    }
+  },
+  "files": {
+    "task.json": {
+      "exists": false
+    },
+    "chunk_0.wav": {
+      "exists": true,
+      "size": 346574,
+      "sha256": "c5cd827e45dda0dcbe1affcba0eb46e56bec8a68afb3f428cdbd633f91df57c3",
+      "channels": 1,
+      "sample_rate": 22050,
+      "frames": 173265,
+      "duration_sec": 7.857823129251701,
+      "sampwidth": 2
+    },
+    "full.wav": {
+      "exists": false
+    }
+  },
+  "contained_in_qa_audio_root": true,
+  "task_dir": "C:\\Users\\hophu\\AppData\\Local\\Temp\\AMS_QA_RUNTIME_20261208_041500\\run_piper_smoke_01\\modules\\voice\\data\\audio\\2be0b1ffd95e",
+  "qa_audio_root": "C:\\Users\\hophu\\AppData\\Local\\Temp\\AMS_QA_RUNTIME_20261208_041500\\run_piper_smoke_01\\modules\\voice\\data\\audio",
+  "stop": {
+    "method": "taskkill_pid_owned_confirmed",
+    "pid": 6076,
+    "rc": 0,
+    "stdout": "SUCCESS: The process with PID 20336 (child process of PID 4884) has been terminated.\nSUCCESS: The process with PID 4884 (child process of PID 6076) has been terminated.\nSUCCESS: The process with PID 6076 (child process of PID 22664) has been terminated.",
+    "stderr": "",
+    "cmdline": "D:\\AI-Motion-Studio-V2\\modules\\voice\\.venv\\Scripts\\python.exe -m uvicorn main:app --host 127.0.0.1 --port 18130"
+  },
+  "port_open_after_stop": false,
+  "pid_alive_after_stop": "0"
+}

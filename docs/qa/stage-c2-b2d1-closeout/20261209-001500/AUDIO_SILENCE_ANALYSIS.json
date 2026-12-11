@@ -1,0 +1,435 @@
+{
+  "wav": "C:\\Users\\hophu\\AppData\\Local\\Temp\\AMS_QA_RUNTIME_20261208_041500\\run_piper_smoke_01\\modules\\voice\\data\\audio\\2be0b1ffd95e\\chunk_0.wav",
+  "exists": true,
+  "status": "ANALYZED",
+  "sample_rate": 22050,
+  "channels": 1,
+  "sampwidth": 2,
+  "frames": 173265,
+  "total_duration_sec": 7.858,
+  "threshold_amp": 300,
+  "max_amp": 30085,
+  "leading_silence_sec": 0.02,
+  "trailing_silence_sec": 0.678,
+  "internal_silence_count": 7,
+  "internal_silences": [
+    {
+      "start": 0.4,
+      "end": 1.14,
+      "dur": 0.74
+    },
+    {
+      "start": 1.22,
+      "end": 1.92,
+      "dur": 0.7
+    },
+    {
+      "start": 2.14,
+      "end": 2.78,
+      "dur": 0.64
+    },
+    {
+      "start": 2.92,
+      "end": 3.44,
+      "dur": 0.52
+    },
+    {
+      "start": 3.9,
+      "end": 4.52,
+      "dur": 0.62
+    },
+    {
+      "start": 4.8,
+      "end": 5.48,
+      "dur": 0.68
+    },
+    {
+      "start": 5.78,
+      "end": 6.36,
+      "dur": 0.58
+    }
+  ],
+  "speech_active_duration_sec": 2.64,
+  "silence_detector_false_positive_risk": "MEDIUM-HIGH for simple energy threshold: results vary strongly by threshold; no VAD model; low-energy speech/breaths can be misclassified. Treat as heuristic only.",
+  "notes": "Read-only analysis of existing WAV only. No speed/normalization/pause settings changed; no replacement WAV created.",
+  "rms_percentiles": {
+    "p10": 0.0,
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2008.84,
+    "p90": 5063.13,
+    "p99": 7404.98
+  },
+  "threshold_sensitivity": [
+    {
+      "threshold_amp": 100,
+      "leading_silence_sec": 0.0,
+      "trailing_silence_sec": 0.658,
+      "internal_silence_count": 7,
+      "speech_active_duration_sec": 2.84,
+      "internal_silences": [
+        {
+          "start": 0.4,
+          "end": 1.12,
+          "dur": 0.72
+        },
+        {
+          "start": 1.22,
+          "end": 1.9,
+          "dur": 0.68
+        },
+        {
+          "start": 2.14,
+          "end": 2.78,
+          "dur": 0.64
+        },
+        {
+          "start": 2.92,
+          "end": 3.44,
+          "dur": 0.52
+        },
+        {
+          "start": 3.9,
+          "end": 4.5,
+          "dur": 0.6
+        },
+        {
+          "start": 4.82,
+          "end": 5.46,
+          "dur": 0.64
+        },
+        {
+          "start": 5.78,
+          "end": 6.34,
+          "dur": 0.56
+        }
+      ],
+      "mode": "absolute",
+      "value": 100
+    },
+    {
+      "threshold_amp": 200,
+      "leading_silence_sec": 0.02,
+      "trailing_silence_sec": 0.658,
+      "internal_silence_count": 7,
+      "speech_active_duration_sec": 2.7,
+      "internal_silences": [
+        {
+          "start": 0.4,
+          "end": 1.12,
+          "dur": 0.72
+        },
+        {
+          "start": 1.22,
+          "end": 1.92,
+          "dur": 0.7
+        },
+        {
+          "start": 2.14,
+          "end": 2.78,
+          "dur": 0.64
+        },
+        {
+          "start": 2.92,
+          "end": 3.44,
+          "dur": 0.52
+        },
+        {
+          "start": 3.9,
+          "end": 4.52,
+          "dur": 0.62
+        },
+        {
+          "start": 4.8,
+          "end": 5.48,
+          "dur": 0.68
+        },
+        {
+          "start": 5.78,
+          "end": 6.36,
+          "dur": 0.58
+        }
+      ],
+      "mode": "absolute",
+      "value": 200
+    },
+    {
+      "threshold_amp": 300,
+      "leading_silence_sec": 0.02,
+      "trailing_silence_sec": 0.678,
+      "internal_silence_count": 7,
+      "speech_active_duration_sec": 2.64,
+      "internal_silences": [
+        {
+          "start": 0.4,
+          "end": 1.14,
+          "dur": 0.74
+        },
+        {
+          "start": 1.22,
+          "end": 1.92,
+          "dur": 0.7
+        },
+        {
+          "start": 2.14,
+          "end": 2.78,
+          "dur": 0.64
+        },
+        {
+          "start": 2.92,
+          "end": 3.44,
+          "dur": 0.52
+        },
+        {
+          "start": 3.9,
+          "end": 4.52,
+          "dur": 0.62
+        },
+        {
+          "start": 4.8,
+          "end": 5.48,
+          "dur": 0.68
+        },
+        {
+          "start": 5.78,
+          "end": 6.36,
+          "dur": 0.58
+        }
+      ],
+      "mode": "absolute",
+      "value": 300
+    },
+    {
+      "threshold_amp": 500,
+      "leading_silence_sec": 0.02,
+      "trailing_silence_sec": 0.678,
+      "internal_silence_count": 7,
+      "speech_active_duration_sec": 2.54,
+      "internal_silences": [
+        {
+          "start": 0.38,
+          "end": 1.14,
+          "dur": 0.76
+        },
+        {
+          "start": 1.22,
+          "end": 1.92,
+          "dur": 0.7
+        },
+        {
+          "start": 2.12,
+          "end": 2.78,
+          "dur": 0.66
+        },
+        {
+          "start": 2.9,
+          "end": 3.44,
+          "dur": 0.54
+        },
+        {
+          "start": 3.9,
+          "end": 4.52,
+          "dur": 0.62
+        },
+        {
+          "start": 4.8,
+          "end": 5.48,
+          "dur": 0.68
+        },
+        {
+          "start": 5.76,
+          "end": 6.36,
+          "dur": 0.6
+        }
+      ],
+      "mode": "absolute",
+      "value": 500
+    },
+    {
+      "threshold_amp": 150.43,
+      "leading_silence_sec": 0.02,
+      "trailing_silence_sec": 0.658,
+      "internal_silence_count": 7,
+      "speech_active_duration_sec": 2.76,
+      "internal_silences": [
+        {
+          "start": 0.4,
+          "end": 1.12,
+          "dur": 0.72
+        },
+        {
+          "start": 1.22,
+          "end": 1.92,
+          "dur": 0.7
+        },
+        {
+          "start": 2.14,
+          "end": 2.78,
+          "dur": 0.64
+        },
+        {
+          "start": 2.92,
+          "end": 3.44,
+          "dur": 0.52
+        },
+        {
+          "start": 3.9,
+          "end": 4.52,
+          "dur": 0.62
+        },
+        {
+          "start": 4.82,
+          "end": 5.46,
+          "dur": 0.64
+        },
+        {
+          "start": 5.78,
+          "end": 6.36,
+          "dur": 0.58
+        }
+      ],
+      "mode": "relative_to_max",
+      "value": 0.005
+    },
+    {
+      "threshold_amp": 300.85,
+      "leading_silence_sec": 0.02,
+      "trailing_silence_sec": 0.678,
+      "internal_silence_count": 7,
+      "speech_active_duration_sec": 2.64,
+      "internal_silences": [
+        {
+          "start": 0.4,
+          "end": 1.14,
+          "dur": 0.74
+        },
+        {
+          "start": 1.22,
+          "end": 1.92,
+          "dur": 0.7
+        },
+        {
+          "start": 2.14,
+          "end": 2.78,
+          "dur": 0.64
+        },
+        {
+          "start": 2.92,
+          "end": 3.44,
+          "dur": 0.52
+        },
+        {
+          "start": 3.9,
+          "end": 4.52,
+          "dur": 0.62
+        },
+        {
+          "start": 4.8,
+          "end": 5.48,
+          "dur": 0.68
+        },
+        {
+          "start": 5.78,
+          "end": 6.36,
+          "dur": 0.58
+        }
+      ],
+      "mode": "relative_to_max",
+      "value": 0.01
+    },
+    {
+      "threshold_amp": 601.7,
+      "leading_silence_sec": 0.02,
+      "trailing_silence_sec": 0.678,
+      "internal_silence_count": 7,
+      "speech_active_duration_sec": 2.48,
+      "internal_silences": [
+        {
+          "start": 0.38,
+          "end": 1.14,
+          "dur": 0.76
+        },
+        {
+          "start": 1.22,
+          "end": 1.92,
+          "dur": 0.7
+        },
+        {
+          "start": 2.12,
+          "end": 2.8,
+          "dur": 0.68
+        },
+        {
+          "start": 2.9,
+          "end": 3.44,
+          "dur": 0.54
+        },
+        {
+          "start": 3.88,
+          "end": 4.52,
+          "dur": 0.64
+        },
+        {
+          "start": 4.8,
+          "end": 5.48,
+          "dur": 0.68
+        },
+        {
+          "start": 5.76,
+          "end": 6.36,
+          "dur": 0.6
+        }
+      ],
+      "mode": "relative_to_max",
+      "value": 0.02
+    },
+    {
+      "threshold_amp": 1504.25,
+      "leading_silence_sec": 0.04,
+      "trailing_silence_sec": 0.698,
+      "internal_silence_count": 7,
+      "speech_active_duration_sec": 2.1,
+      "internal_silences": [
+        {
+          "start": 0.38,
+          "end": 1.14,
+          "dur": 0.76
+        },
+        {
+          "start": 1.2,
+          "end": 1.92,
+          "dur": 0.72
+        },
+        {
+          "start": 2.1,
+          "end": 2.8,
+          "dur": 0.7
+        },
+        {
+          "start": 2.88,
+          "end": 3.44,
+          "dur": 0.56
+        },
+        {
+          "start": 3.86,
+          "end": 4.52,
+          "dur": 0.66
+        },
+        {
+          "start": 4.78,
+          "end": 5.48,
+          "dur": 0.7
+        },
+        {
+          "start": 5.74,
+          "end": 6.36,
+          "dur": 0.62
+        }
+      ],
+      "mode": "relative_to_max",
+      "value": 0.05
+    }
+  ],
+  "old_wav_provenance_note": "Old QA smoke request text was stored with ? substitutions; Piper pause structure may reflect those characters, so silence/pause layout is not representative of clean Vietnamese text.",
+  "audio_listening_review": "PENDING_USER"
+}

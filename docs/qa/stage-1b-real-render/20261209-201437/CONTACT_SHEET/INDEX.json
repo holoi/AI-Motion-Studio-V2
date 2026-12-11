@@ -1,0 +1,17 @@
+{
+  "sheet": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b-real-render\\20261209-201437\\CONTACT_SHEET\\contact_sheet.png",
+  "exists": true,
+  "bytes": 313164,
+  "selected_frames": [
+    81,
+    86,
+    119,
+    176,
+    180,
+    201,
+    244,
+    304,
+    336
+  ],
+  "notes": "frames chosen around action boundaries and scene cut (s1 wave, s1->s2 cut, s2 nod, s2 point, near end)."
+}

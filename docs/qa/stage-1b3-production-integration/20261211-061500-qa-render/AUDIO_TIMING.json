@@ -1,0 +1,5 @@
+{
+  "gate": "GATE_C_D_REAL_TTS_MERGE",
+  "status": "NOT_RUN",
+  "reason": "Blocked by Gate A FAIL; no worker started."
+}

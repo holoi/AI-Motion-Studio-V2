@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VISUAL REVIEW 01 — PRE-FLIGHT CORRECTION — AI-Motion-Studio V2</title>
+<style>
+  :root{
+    --bg:#081013; --panel:#101b20; --panel2:#0d171b; --line:#24343c;
+    --text:#e6f0f2; --muted:#92a7ae; --accent:#43d6b4; --accent2:#f3b34c;
+    --bad:#ef6b6b; --warn:#f3b34c; --ok:#43d6b4; --blue:#72b7ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#071013,#0a1418 35%,#081013);color:var(--text);
+       font:14px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+  a{color:var(--blue)}
+  .wrap{max-width:1500px;margin:0 auto;padding:28px 22px 60px}
+  .hero{border:1px solid var(--line);background:linear-gradient(135deg,#0f1d22,#0b1519 55%,#101a1d);
+        border-radius:18px;padding:24px 26px;margin-bottom:18px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+  h1{margin:6px 0 8px;font-size:30px;line-height:1.15}
+  h2{font-size:20px;margin:0 0 4px}
+  h3{font-size:15px;margin:18px 0 8px}
+  p{margin:8px 0}
+  .muted{color:var(--muted)}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+         background:#0a1418;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700}
+  .badge.pending{color:var(--warn);border-color:#5a4520;background:#1b160d}
+  .badge.info{color:var(--blue);border-color:#263d55;background:#0d1822}
+  .badge.ok{color:var(--ok);border-color:#1d4a40;background:#0b1a16}
+  .badge.bad{color:var(--bad);border-color:#5a2525;background:#1d0f0f}
+  .callout{border-left:3px solid var(--warn);background:#17140c;color:#f4dfb4;
+           padding:12px 14px;border-radius:10px;margin:14px 0}
+  .callout.info{border-left-color:var(--blue);background:#0c1720;color:#cfe6ff}
+  .callout.bad{border-left-color:var(--bad);background:#1d0f0f;color:#ffd6d6}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+  .live-card{display:block;text-decoration:none;color:var(--text);background:var(--panel2);
+             border:1px solid var(--line);border-radius:14px;padding:16px;transition:.15s;overflow-wrap:anywhere}
+  .live-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .live-card strong{display:block;font-size:16px;margin-bottom:4px}
+  .live-card span{display:block}
+  .live-card code{color:var(--accent2);font-size:12px;word-break:break-all}
+  .nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+  .nav a{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;
+         padding:5px 10px;font-size:12px;background:#0a1418}
+  .nav a:hover{color:var(--text);border-color:var(--accent)}
+  .section{margin:20px 0}
+  .section-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:10px}
+  .section-head p{margin:4px 0 0;max-width:1000px}
+  .gallery-row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start;
+               border-top:1px solid var(--line);padding:12px 0}
+  .gallery-row:first-of-type{border-top:0}
+  .row-label{font-weight:700;color:#cfe3e7;font-size:13px;padding-top:4px}
+  .frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+  .frames[data-cols="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .frames[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .frames[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .frame{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+         overflow:hidden;cursor:zoom-in;transition:.15s}
+  .frame:hover{border-color:#3b5a65}
+  .frame.key{border-color:var(--accent);box-shadow:0 0 0 1px rgba(67,214,180,.18) inset}
+  .frame img{display:block;width:100%;height:auto;background:#05090b}
+  .frame figcaption{padding:7px 9px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .frame.key figcaption{color:#bff5e7}
+  .frame figcaption a{font-size:11px;text-decoration:none}
+  .tiny{font-size:12px;color:var(--muted)}
+  .meta-link{font-size:12px;margin-top:8px}
+  .review-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .progress{font-weight:700;color:var(--accent)}
+  .review-row{display:grid;grid-template-columns:1.25fr 1.15fr 1.2fr 1.2fr;gap:10px;
+              border-top:1px solid var(--line);padding:14px 0;align-items:start}
+  .review-row:first-child{border-top:0}
+  .review-row.missing-defect{background:linear-gradient(90deg,rgba(239,107,107,.07),transparent 60%)}
+  .review-label strong{display:block;font-size:14px}
+  .review-label small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+  .verdicts{display:flex;flex-direction:column;gap:6px}
+  .verdict{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:9px;
+           padding:7px 9px;background:#0a1418;font-size:12px;cursor:pointer}
+  .verdict input{accent-color:var(--accent)}
+  .verdict.Accepted{border-color:#1d4a40}
+  .verdict.Rejected{border-color:#5a2525}
+  .verdict.Needs{border-color:#5a4520}
+  textarea{width:100%;min-height:64px;resize:vertical;background:#0a1418;color:var(--text);
+           border:1px solid var(--line);border-radius:9px;padding:8px 9px;font:12px/1.45 inherit}
+  textarea:focus{outline:none;border-color:var(--accent)}
+  textarea[aria-invalid="true"]{border-color:var(--bad);box-shadow:0 0 0 1px rgba(239,107,107,.25) inset}
+  .defect-error{display:none;color:#ffb3b3;font-size:11px;margin-top:4px;font-weight:600}
+  .defect-error.show{display:block}
+  .field-label{font-size:11px;color:var(--muted);margin-bottom:4px;display:block}
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  #result-json{min-height:300px;font:12px/1.5 Consolas,"Courier New",monospace;white-space:pre}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  button{cursor:pointer;border:1px solid var(--line);background:#132126;color:var(--text);
+         border-radius:10px;padding:9px 13px;font:600 13px/1 inherit}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:linear-gradient(180deg,#2bb99c,#20927e);border-color:#2bb99c;color:#04110e}
+  button.warn{background:#241b0d;border-color:#5a4520;color:#f4dfb4}
+  .status-line{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .status-line .hint{color:var(--muted);font-size:12px}
+  .export-status{display:none;margin:8px 0 0;font-size:12px;font-weight:700;color:#ffb3b3}
+  .export-status.show{display:block}
+  .lightbox{position:fixed;inset:0;background:rgba(2,6,8,.94);display:none;align-items:center;
+            justify-content:center;padding:28px;z-index:50}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:94vw;max-height:86vh;border:1px solid #34505a;border-radius:10px;background:#05090b}
+  .lightbox .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#cfe3e7;font-size:13px}
+  .lightbox .close{position:absolute;top:14px;right:18px;font-size:26px;color:#fff;background:none;border:0}
+  .footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}
+  @media (max-width:1050px){
+    .review-row{grid-template-columns:1fr}
+    .gallery-row{grid-template-columns:1fr}
+    .result-grid{grid-template-columns:1fr}
+    .frames[data-cols="5"],.frames[data-cols="4"],.frames[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:700px){
+    .frames[data-cols="5"],.frames[data-cols="4"],.frames[data-cols="2"]{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">AI-Motion-Studio V2 · QA evidence · pre-flight correction</div>
+    <h1>Visual Review 01 — bản hiệu chỉnh trước khi gửi</h1>
+    <p class="muted">Speak · Point · Happy · Sad · Angry · Surprised · Library Wave/Nod · Builder Wave/Nod</p>
+    <div class="badges">
+      <span class="badge pending" id="hero-status">PENDING_USER — chưa có đánh giá</span>
+      <span class="badge info">HEAD a0592ed… (không đổi)</span>
+      <span class="badge info">Self-contained package</span>
+      <span class="badge info">Không sửa source</span>
+      <span class="badge info">Không sửa RECOVERY-01..05</span>
+    </div>
+    <div class="callout">
+      Trang này chỉ <strong>chuẩn bị</strong> phiên review. Không mục nào được đánh PASS.
+      <strong>READY_TO_SUBMIT</strong> chỉ có nghĩa là đã điền đủ 10 verdict — không phải tất cả đều đạt.
+      ACCEPTED là kết luận riêng của từng mục. Mọi mục vẫn <code>PENDING_USER</code> cho đến khi bạn gửi verdict.
+    </div>
+    <div class="nav">
+      <a href="#live">Live preview</a>
+      <a href="#speak">Speak / Point</a>
+      <a href="#expressions">Expressions</a>
+      <a href="#library">Library</a>
+      <a href="#builder">Builder</a>
+      <a href="#review">Đánh giá</a>
+      <a href="#result">Kết quả JSON</a>
+    </div>
+  </header>
+
+  <section class="section" id="live">
+    <div class="section-head">
+      <div>
+        <h2>0. Live preview</h2>
+        <p class="muted">Server QA của dự án tại <code>127.0.0.1:8392</code>. Nếu chưa chạy: <code>python tools/serve.py 8392</code>.</p>
+      </div>
+    </div>
+    <div class="cards">
+      <a class="live-card" href="http://127.0.0.1:8392/v2/scene.html" target="_blank" rel="noopener">
+        <strong>Scene Studio</strong>
+        <span class="muted">Hành động → speak / point → Xem trước; Biểu cảm → từng mood</span>
+        <code>http://127.0.0.1:8392/v2/scene.html</code>
+      </a>
+      <a class="live-card" href="http://127.0.0.1:8392/v2/library.html" target="_blank" rel="noopener">
+        <strong>Character Library</strong>
+        <span class="muted">Chọn Default (plain adult) → Wave / Nod</span>
+        <code>http://127.0.0.1:8392/v2/library.html</code>
+      </a>
+      <a class="live-card" href="http://127.0.0.1:8392/v2/builder.html" target="_blank" rel="noopener">
+        <strong>Character Builder</strong>
+        <span class="muted">Nhân vật trống mặc định → Wave / Nod</span>
+        <code>http://127.0.0.1:8392/v2/builder.html</code>
+      </a>
+    </div>
+    <div class="callout info">
+      <strong>Expressions — giới hạn UI:</strong> khung preview trong Scene Studio vẫn cắt phần dưới mặt
+      (host 103px, SVG 197px, <code>overflow:hidden</code>). Ảnh tĩnh bên dưới render chính runtime SVG
+      ở <code>viewBox</code> mặt đầy đủ, không kéo giãn và không sửa artwork; cần live preview để đánh giá
+      framing trong app. Đây là giới hạn công cụ review, không phải kết luận lỗi animation.
+    </div>
+  </section>
+
+  <div class="callout info" style="margin-top:0">
+    Click vào bất kỳ ảnh nào để mở lightbox. Ảnh Builder/Library được seek bằng <strong>timeline progress</strong>
+    (0/25/50/75/100%), không dùng mốc ms cố định. Ảnh Speak/Point là bản corrected từ RECOVERY-05.
+  </div>
+
+  <div id="galleries"></div>
+
+  <section class="section" id="review">
+    <div class="section-head">
+      <div>
+        <h2>5. Đánh giá từng mục</h2>
+        <p class="muted">Đạt = ACCEPTED · Không đạt = REJECTED · Cần xem lại = NEEDS_REVIEW. REJECTED bắt buộc ghi defect; thiếu defect sẽ chặn xuất JSON.</p>
+      </div>
+      <div class="progress" id="progress">Đã chọn 0/10</div>
+    </div>
+    <div class="card">
+      <div class="review-head">
+        <div class="muted" style="font-size:12px">Reviewer (tùy chọn): <input id="reviewer" style="background:#0a1418;border:1px solid var(--line);border-radius:7px;color:var(--text);padding:5px 8px" placeholder="Tên / handle"></div>
+        <div class="status-line"><span class="badge pending" id="form-status">PENDING_USER</span><span class="hint" id="form-hint">Chưa có verdict nào.</span></div>
+      </div>
+      <div id="review-form"></div>
+      <div class="export-status" id="export-status" role="alert"></div>
+    </div>
+  </section>
+
+  <section class="section" id="result">
+    <div class="section-head">
+      <div>
+        <h2>6. Kết quả JSON</h2>
+        <p class="muted">Copy khối JSON này gửi lại trong chat. Không tự sửa trạng thái repo.</p>
+      </div>
+    </div>
+    <div class="result-grid">
+      <div class="card">
+        <label class="field-label" for="result-json">JSON sinh ra từ form</label>
+        <textarea id="result-json" readonly placeholder="Điền đủ 10 verdict (và defect cho mọi REJECTED) rồi bấm Tạo JSON..."></textarea>
+        <div class="btn-row">
+          <button class="primary" id="btn-generate">Tạo JSON</button>
+          <button id="btn-copy">Copy JSON</button>
+          <button id="btn-download">Tải JSON</button>
+          <button class="warn" id="btn-reset">Xóa nháp / Reset</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Quy ước trạng thái</h3>
+        <ul class="muted" style="padding-left:20px">
+          <li><strong>PENDING_USER — DRAFT</strong>: 0 verdict; 10 mục còn PENDING_USER.</li>
+          <li><strong>DRAFT</strong>: còn thiếu verdict.</li>
+          <li><strong>READY_TO_SUBMIT</strong>: đã đủ 10 verdict, kèm số ACCEPTED / REJECTED / NEEDS_REVIEW.</li>
+          <li><strong>REJECTED</strong> thiếu defect: vẫn có thể đủ verdict nhưng <strong>bị chặn xuất JSON</strong>.</li>
+          <li><strong>RESET</strong>: đưa toàn bộ về PENDING_USER, xóa draft cục bộ.</li>
+        </ul>
+        <div class="callout" style="margin-top:12px">
+          Không dùng nhãn "tất cả đạt". READY_TO_SUBMIT không đồng nghĩa animation đã PASS.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    Prepared 2026-12-04 · Branch master · HEAD a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d (unchanged) ·
+    Evidence: RECOVERY-05 Speak/Point copies, corrected Builder/Library exact-progress captures,
+    runtime-SVG expression faces, and a Scene Studio UI-crop limitation screenshot.
+    Không sửa source/runtime; không sửa evidence RECOVERY-01..05.
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Ảnh phóng to">
+  <button class="close" id="lightbox-close" aria-label="Đóng">×</button>
+  <img id="lightbox-img" alt="">
+  <div class="cap" id="lightbox-cap"></div>
+</div>
+
+<script>
+const E = 'evidence';
+
+const SECTIONS = [
+  {
+    id: 'speak',
+    title: '1. Speak — corrected seek frames',
+    note: 'RECOVERY-05 corrected frames, copied into this package. 0% và 100% là rest; 25/50/75% là các frame trung gian khác nhau. Đây là seek sample, không phải video liên tục.',
+    meta: [{label: 'speak.metadata.json', href: E + '/speak/speak.metadata.json'}],
+    rows: [{
+      label: 'Speak · duration 2.75s',
+      frames: [
+        {src: E + '/speak/speak-seek-000-corrected.png', label: '0% · 0.00s'},
+        {src: E + '/speak/speak-seek-025-corrected.png', label: '25% · 0.69s', key: true},
+        {src: E + '/speak/speak-seek-050-corrected.png', label: '50% · 1.38s', key: true},
+        {src: E + '/speak/speak-seek-075-corrected.png', label: '75% · 2.06s', key: true},
+        {src: E + '/speak/speak-seek-100-corrected.png', label: '100% · 2.75s'}
+      ]
+    }]
+  },
+  {
+    id: 'point',
+    title: '2. Point — corrected seek frames',
+    note: 'RECOVERY-05 corrected frames, copied into this package. 0% và 100% là rest; 25/50/75% khác nhau. Đây là seek sample, không phải video liên tục.',
+    meta: [{label: 'point.metadata.json', href: E + '/point/point.metadata.json'}],
+    rows: [{
+      label: 'Point · duration 2.05s',
+      frames: [
+        {src: E + '/point/point-seek-000-corrected.png', label: '0% · 0.00s'},
+        {src: E + '/point/point-seek-025-corrected.png', label: '25% · 0.51s', key: true},
+        {src: E + '/point/point-seek-050-corrected.png', label: '50% · 1.03s', key: true},
+        {src: E + '/point/point-seek-075-corrected.png', label: '75% · 1.54s', key: true},
+        {src: E + '/point/point-seek-100-corrected.png', label: '100% · 2.05s'}
+      ]
+    }]
+  },
+  {
+    id: 'expressions',
+    title: '3. Scene Expressions',
+    note: 'Ảnh 512×512 render từ runtime SVG tại face viewBox, thời điểm 50% timeline (peak). Đầu/mặt đầy đủ, giữ tỉ lệ, không sửa artwork. Khung preview trong app vẫn cắt phần dưới mặt — xem hàng "UI limitation" và live preview.',
+    meta: [{label: 'expressions.metadata.json', href: E + '/expressions/expressions.metadata.json'}],
+    rows: [
+      {label: 'Peak · 50% timeline', frames: [
+        {src: E + '/expressions/happy-peak.png', label: 'Happy · 0.96s', key: true},
+        {src: E + '/expressions/sad-peak.png', label: 'Sad · 0.96s', key: true},
+        {src: E + '/expressions/angry-peak.png', label: 'Angry · 0.96s', key: true},
+        {src: E + '/expressions/surprised-peak.png', label: 'Surprised · 0.88s', key: true}
+      ]},
+      {label: 'UI limitation (not fixed)', frames: [
+        {src: E + '/expressions/ui-crop-happy-panel.png', label: 'Scene Studio preview cắt cằm — host 103px / SVG 197px'}
+      ]}
+    ]
+  },
+  {
+    id: 'library',
+    title: '4a. Character Library — Wave / Nod',
+    note: 'Recapture trong thư mục correction bằng timeline progress chính xác. Nhân vật Default (plain adult). Ảnh gốc RECOVERY-02 vẫn được giữ nguyên, không sửa.',
+    meta: [
+      {label: 'library-wave.metadata.json', href: E + '/library/library-wave.metadata.json'},
+      {label: 'library-nod.metadata.json', href: E + '/library/library-nod.metadata.json'}
+    ],
+    rows: [
+      {label: 'Wave · duration 2.25s', frames: [
+        {src: E + '/library/library-wave-000.png', label: '0% · 0.00s'},
+        {src: E + '/library/library-wave-025.png', label: '25% · 0.56s', key: true},
+        {src: E + '/library/library-wave-050.png', label: '50% · 1.13s', key: true},
+        {src: E + '/library/library-wave-075.png', label: '75% · 1.69s', key: true},
+        {src: E + '/library/library-wave-100.png', label: '100% · 2.25s'}
+      ]},
+      {label: 'Nod · duration 1.40s', frames: [
+        {src: E + '/library/library-nod-000.png', label: '0% · 0.00s'},
+        {src: E + '/library/library-nod-025.png', label: '25% · 0.35s', key: true},
+        {src: E + '/library/library-nod-050.png', label: '50% · 0.70s', key: true},
+        {src: E + '/library/library-nod-075.png', label: '75% · 1.05s', key: true},
+        {src: E + '/library/library-nod-100.png', label: '100% · 1.40s'}
+      ]}
+    ]
+  },
+  {
+    id: 'builder',
+    title: '4b. Character Builder — Wave / Nod',
+    note: 'Recapture bằng timeline progress, không dùng mốc 400/800/1200/1700ms. Nod dài 1.40s; Wave dài 2.25s. Mỗi ảnh có metadata + SHA-256 trong package. Ảnh Nod cũ (chụp trước khi bấm Nod) không còn được dùng.',
+    meta: [
+      {label: 'builder-wave.metadata.json', href: E + '/builder/builder-wave.metadata.json'},
+      {label: 'builder-nod.metadata.json', href: E + '/builder/builder-nod.metadata.json'}
+    ],
+    rows: [
+      {label: 'Wave · duration 2.25s', frames: [
+        {src: E + '/builder/builder-wave-000.png', label: '0% · 0.00s'},
+        {src: E + '/builder/builder-wave-025.png', label: '25% · 0.56s', key: true},
+        {src: E + '/builder/builder-wave-050.png', label: '50% · 1.13s', key: true},
+        {src: E + '/builder/builder-wave-075.png', label: '75% · 1.69s', key: true},
+        {src: E + '/builder/builder-wave-100.png', label: '100% · 2.25s'}
+      ]},
+      {label: 'Nod · duration 1.40s', frames: [
+        {src: E + '/builder/builder-nod-000.png', label: '0% · 0.00s'},
+        {src: E + '/builder/builder-nod-025.png', label: '25% · 0.35s', key: true},
+        {src: E + '/builder/builder-nod-050.png', label: '50% · 0.70s', key: true},
+        {src: E + '/builder/builder-nod-075.png', label: '75% · 1.05s', key: true},
+        {src: E + '/builder/builder-nod-100.png', label: '100% · 1.40s'}
+      ]}
+    ]
+  }
+];
+
+const REVIEW_ITEMS = [
+  {id:'speak', label:'Speak', hint:'Scene Studio → Hành động → speak', evidence:'RECOVERY-05 corrected seek frames 0/25/50/75/100%; frames copied unchanged into this package'},
+  {id:'point', label:'Point', hint:'Scene Studio → Hành động → point', evidence:'RECOVERY-05 corrected seek frames 0/25/50/75/100%; frames copied unchanged into this package'},
+  {id:'expression_happy', label:'Happy', hint:'Scene Studio → Biểu cảm → happy', evidence:'Runtime SVG full-face capture 512x512 at 50% timeline (peak). Scene Studio preview clips the lower face; STATIC_IMAGE_LIMITATION - LIVE PREVIEW REQUIRED.'},
+  {id:'expression_sad', label:'Sad', hint:'Scene Studio → Biểu cảm → sad', evidence:'Runtime SVG full-face capture 512x512 at 50% timeline (peak). Scene Studio preview clips the lower face; STATIC_IMAGE_LIMITATION - LIVE PREVIEW REQUIRED.'},
+  {id:'expression_angry', label:'Angry', hint:'Scene Studio → Biểu cảm → angry', evidence:'Runtime SVG full-face capture 512x512 at 50% timeline (peak). Scene Studio preview clips the lower face; STATIC_IMAGE_LIMITATION - LIVE PREVIEW REQUIRED.'},
+  {id:'expression_surprised', label:'Surprised', hint:'Scene Studio → Biểu cảm → surprised', evidence:'Runtime SVG full-face capture 512x512 at 50% timeline (peak; duration 1.76s). Scene Studio preview clips the lower face; STATIC_IMAGE_LIMITATION - LIVE PREVIEW REQUIRED.'},
+  {id:'library_wave', label:'Library Wave', hint:'Character Library → Default (plain adult) → Wave', evidence:'Preflight correction exact timeline progress 0/25/50/75/100% (Default plain adult, duration 2.25s); RECOVERY-02 originals untouched'},
+  {id:'library_nod', label:'Library Nod', hint:'Character Library → Default (plain adult) → Nod', evidence:'Preflight correction exact timeline progress 0/25/50/75/100% (Default plain adult, duration 1.40s); RECOVERY-02 originals untouched'},
+  {id:'builder_wave', label:'Builder Wave', hint:'Character Builder → Wave', evidence:'Preflight correction exact timeline progress 0/25/50/75/100% (Builder default, duration 2.25s); no fixed 400/800/1200/1700 ms sampling'},
+  {id:'builder_nod', label:'Builder Nod', hint:'Character Builder → Nod', evidence:'Preflight correction exact timeline progress 0/25/50/75/100% (Builder default, duration 1.40s). Old pre-click Nod frame showing Wave is retired; not used.'}
+];
+
+const VERDICT_LABEL = {ACCEPTED:'Đạt', REJECTED:'Không đạt', NEEDS_REVIEW:'Cần xem lại'};
+const STORAGE_KEY = 'ai-motion-studio-visual-review-01-corrected';
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderGalleries(){
+  const root = document.getElementById('galleries');
+  root.innerHTML = SECTIONS.map(sec => `
+    <section class="section" id="${esc(sec.id)}">
+      <div class="section-head">
+        <div>
+          <h2>${esc(sec.title)}</h2>
+          <p class="muted">${esc(sec.note)}</p>
+          ${(sec.meta || []).map(m => `<p class="meta-link muted">Metadata: <a href="${esc(m.href)}" target="_blank" rel="noopener">${esc(m.label)}</a></p>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        ${sec.rows.map(row => `
+          <div class="gallery-row">
+            <div class="row-label">${esc(row.label)}</div>
+            <div class="frames" data-cols="${row.frames.length}">
+              ${row.frames.map(f => `
+                <figure class="frame ${f.key ? 'key' : ''}" data-src="${esc(f.src)}" data-caption="${esc(row.label)} · ${esc(f.label)}">
+                  <img src="${esc(f.src)}" alt="${esc(row.label)} ${esc(f.label)}" loading="lazy">
+                  <figcaption><span>${esc(f.label)}</span><a href="${esc(f.src)}" target="_blank" rel="noopener">mở</a></figcaption>
+                </figure>`).join('')}
+            </div>
+          </div>`).join('')}
+      </div>
+    </section>`).join('');
+}
+
+function renderForm(){
+  const root = document.getElementById('review-form');
+  root.innerHTML = REVIEW_ITEMS.map((item, i) => `
+    <div class="review-row" data-id="${esc(item.id)}">
+      <div class="review-label">
+        <strong>${i + 1}. ${esc(item.label)}</strong>
+        <small>${esc(item.hint)}</small>
+      </div>
+      <div class="verdicts">
+        ${['ACCEPTED','REJECTED','NEEDS_REVIEW'].map(v => `
+          <label class="verdict ${v === 'ACCEPTED' ? 'Accepted' : v === 'REJECTED' ? 'Rejected' : 'Needs'}">
+            <input type="radio" name="v_${esc(item.id)}" value="${v}">
+            <span>${VERDICT_LABEL[v]}</span>
+          </label>`).join('')}
+      </div>
+      <div>
+        <label class="field-label">Defect (bắt buộc nếu Không đạt)</label>
+        <textarea data-field="defect" placeholder="Mô tả cụ thể: sai pose, clipping, timing, framing..."></textarea>
+        <div class="defect-error" data-error="defect">Bắt buộc nhập defect cho mục REJECTED.</div>
+      </div>
+      <div>
+        <label class="field-label">Ghi chú thêm</label>
+        <textarea data-field="notes" placeholder="Ảnh/frame nào, live hay static..."></textarea>
+      </div>
+    </div>`).join('');
+  document.getElementById('review-form').addEventListener('input', onFormChange);
+  document.getElementById('review-form').addEventListener('change', onFormChange);
+}
+
+function readItem(item){
+  const row = document.querySelector(`.review-row[data-id="${item.id}"]`);
+  const checked = row ? row.querySelector('input[type="radio"]:checked') : null;
+  const verdict = checked ? checked.value : null;
+  const defect = row ? (row.querySelector('[data-field="defect"]').value || '').trim() : '';
+  const notes = row ? (row.querySelector('[data-field="notes"]').value || '').trim() : '';
+  const defectMissing = verdict === 'REJECTED' && !defect;
+  return {
+    id: item.id,
+    label: item.label,
+    live_url: item.id.startsWith('expression_')
+      ? 'http://127.0.0.1:8392/v2/scene.html'
+      : item.id.startsWith('library_')
+        ? 'http://127.0.0.1:8392/v2/library.html'
+        : item.id.startsWith('builder_')
+          ? 'http://127.0.0.1:8392/v2/builder.html'
+          : 'http://127.0.0.1:8392/v2/scene.html',
+    evidence: item.evidence,
+    status: verdict ? 'REVIEWED' : 'PENDING_USER',
+    verdict,
+    defect,
+    notes,
+    defect_required: verdict === 'REJECTED',
+    defect_missing: defectMissing
+  };
+}
+
+function collect(){
+  const reviewer = (document.getElementById('reviewer').value || '').trim();
+  const items = REVIEW_ITEMS.map(readItem);
+  const selected = items.filter(i => i.verdict).length;
+  const missing = items.filter(i => i.defect_missing);
+  const all = selected === items.length;
+  const counts = {ACCEPTED:0, REJECTED:0, NEEDS_REVIEW:0};
+  items.forEach(i => { if (i.verdict) counts[i.verdict] += 1; });
+  const exportReady = all && missing.length === 0;
+  const status = selected === 0 ? 'PENDING_USER' : all ? 'READY_TO_SUBMIT' : 'DRAFT';
+  return {
+    review_session: 'VISUAL-REVIEW-01',
+    review_tool_version: 'preflight-correction-1.0',
+    prepared_at: '2026-12-04',
+    workspace: 'D:/AI-Motion-Studio-V2',
+    status,
+    ui_state: status,
+    reviewer: reviewer || null,
+    reviewed_at: all ? new Date().toISOString() : null,
+    repo_status_unchanged: 'PENDING_USER',
+    items,
+    summary: {
+      selected,
+      total: items.length,
+      missing_defect: missing.length,
+      counts,
+      export_ready: exportReady
+    },
+    session_completion: selected === 0 ? 'PENDING_USER'
+      : !all ? 'DRAFT'
+        : exportReady ? 'READY_TO_SUBMIT' : 'VERDICTS_COMPLETE_EXPORT_BLOCKED'
+  };
+}
+
+function updateDefectErrors(data){
+  data.items.forEach(item => {
+    const row = document.querySelector(`.review-row[data-id="${item.id}"]`);
+    if (!row) return;
+    const err = row.querySelector('[data-error="defect"]');
+    const ta = row.querySelector('[data-field="defect"]');
+    if (err) err.classList.toggle('show', item.defect_missing);
+    if (ta) ta.setAttribute('aria-invalid', item.defect_missing ? 'true' : 'false');
+    row.classList.toggle('missing-defect', item.defect_missing);
+  });
+}
+
+function onFormChange(){
+  const data = collect();
+  updateDefectErrors(data);
+  const progress = document.getElementById('progress');
+  const status = document.getElementById('form-status');
+  const hint = document.getElementById('form-hint');
+  const hero = document.getElementById('hero-status');
+  progress.textContent = `Đã chọn ${data.summary.selected}/${data.summary.total}`;
+  const c = data.summary.counts;
+  if (data.summary.selected === 0) {
+    status.className = 'badge pending';
+    status.textContent = 'PENDING_USER — DRAFT';
+    hero.className = 'badge pending';
+    hero.textContent = 'PENDING_USER — chưa có đánh giá';
+    hint.textContent = '0/10 verdict. Tất cả mục đang PENDING_USER.';
+  } else if (data.status === 'READY_TO_SUBMIT') {
+    status.className = data.summary.export_ready ? 'badge ok' : 'badge bad';
+    const counts = `${c.ACCEPTED} ACCEPTED / ${c.REJECTED} REJECTED / ${c.NEEDS_REVIEW} NEEDS_REVIEW`;
+    status.textContent = data.summary.export_ready
+      ? `READY_TO_SUBMIT — ${counts}`
+      : `READY_TO_SUBMIT — ${counts} · ${data.summary.missing_defect} REJECTED thiếu defect`;
+    hero.className = data.summary.export_ready ? 'badge ok' : 'badge bad';
+    hero.textContent = data.summary.export_ready ? 'READY_TO_SUBMIT — đủ 10 verdict' : 'READY_TO_SUBMIT — xuất JSON bị chặn';
+    hint.textContent = data.summary.missing_defect
+      ? `Đủ 10 verdict, nhưng ${data.summary.missing_defect} mục REJECTED chưa ghi defect — không thể xuất JSON.`
+      : 'Đủ 10 verdict. Có thể xuất JSON; không có nghĩa animation PASS.';
+  } else {
+    status.className = 'badge info';
+    status.textContent = `DRAFT — ${data.summary.selected}/10`;
+    hero.className = 'badge info';
+    hero.textContent = `DRAFT — ${data.summary.selected}/10 verdict`;
+    hint.textContent = `Còn ${data.summary.total - data.summary.selected} mục chưa chọn.`;
+  }
+  saveDraft();
+}
+
+function saveDraft(){
+  try {
+    const raw = {reviewer: document.getElementById('reviewer').value || '', rows: {}};
+    REVIEW_ITEMS.forEach(item => {
+      const row = document.querySelector(`.review-row[data-id="${item.id}"]`);
+      if (!row) return;
+      const checked = row.querySelector('input[type="radio"]:checked');
+      raw.rows[item.id] = {
+        verdict: checked ? checked.value : null,
+        defect: row.querySelector('[data-field="defect"]').value || '',
+        notes: row.querySelector('[data-field="notes"]').value || ''
+      };
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(raw));
+  } catch (e) {}
+}
+
+function loadDraft(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (!raw || !raw.rows) return;
+    document.getElementById('reviewer').value = raw.reviewer || '';
+    REVIEW_ITEMS.forEach(item => {
+      const row = document.querySelector(`.review-row[data-id="${item.id}"]`);
+      const saved = raw.rows[item.id];
+      if (!row || !saved) return;
+      if (saved.verdict) {
+        const radio = row.querySelector(`input[type="radio"][value="${saved.verdict}"]`);
+        if (radio) radio.checked = true;
+      }
+      row.querySelector('[data-field="defect"]').value = saved.defect || '';
+      row.querySelector('[data-field="notes"]').value = saved.notes || '';
+    });
+  } catch (e) {}
+}
+
+function clearExportError(){
+  const el = document.getElementById('export-status');
+  el.textContent = '';
+  el.classList.remove('show');
+}
+
+function showExportError(message){
+  const el = document.getElementById('export-status');
+  el.textContent = message;
+  el.classList.add('show');
+}
+
+function validateForExport(data){
+  const blockers = data.items.filter(i => i.defect_missing).map(i => i.id);
+  return {ok: blockers.length === 0 && data.summary.selected === data.items.length, blockers};
+}
+
+function generate(){
+  const data = collect();
+  const check = validateForExport(data);
+  if (!check.ok) {
+    document.getElementById('result-json').value = '';
+    const msg = data.summary.selected !== data.items.length
+      ? `Chưa thể xuất JSON: mới có ${data.summary.selected}/10 verdict.`
+      : `Chưa thể xuất JSON: REJECTED thiếu defect ở ${check.blockers.join(', ')}.`;
+    showExportError(msg);
+    return null;
+  }
+  data.exported_at = new Date().toISOString();
+  const json = JSON.stringify(data, null, 2);
+  document.getElementById('result-json').value = json;
+  clearExportError();
+  return json;
+}
+
+async function copyResult(){
+  const json = generate();
+  if (!json) return;
+  try {
+    await navigator.clipboard.writeText(json);
+    alert('Đã copy JSON. Gửi lại trong chat để cập nhật trạng thái.');
+  } catch (e) {
+    const ta = document.getElementById('result-json');
+    ta.focus(); ta.select();
+    try { document.execCommand('copy'); alert('Đã copy JSON (fallback).'); }
+    catch (err) { alert('Không copy tự động được; hãy chọn toàn bộ JSON và copy thủ công.'); }
+  }
+}
+
+function downloadResult(){
+  const json = generate();
+  if (!json) return;
+  const blob = new Blob([json], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'VISUAL_REVIEW_01_CORRECTED_RESULTS.json';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+function clearDraft(){
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  document.getElementById('reviewer').value = '';
+  document.querySelectorAll('#review-form input[type="radio"]').forEach(r => { r.checked = false; });
+  document.querySelectorAll('#review-form textarea').forEach(t => { t.value = ''; });
+  document.getElementById('result-json').value = '';
+  clearExportError();
+  onFormChange();
+}
+
+function openLightbox(src, caption){
+  const box = document.getElementById('lightbox');
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = caption || '';
+  box.classList.add('open');
+}
+
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lightbox-img').src = '';
+}
+
+document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target.id === 'lightbox') closeLightbox();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+document.addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const fig = e.target.closest('.frame');
+  if (fig) openLightbox(fig.dataset.src, fig.dataset.caption);
+});
+document.getElementById('btn-generate').addEventListener('click', generate);
+document.getElementById('btn-copy').addEventListener('click', copyResult);
+document.getElementById('btn-download').addEventListener('click', downloadResult);
+document.getElementById('btn-reset').addEventListener('click', clearDraft);
+
+renderGalleries();
+renderForm();
+loadDraft();
+onFormChange();
+
+window.__visualReview = {collect, generate, validateForExport, clearDraft, REVIEW_ITEMS};
+</script>
+</body>
+</html>

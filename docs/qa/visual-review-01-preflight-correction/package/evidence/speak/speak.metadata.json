@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "review_session": "VISUAL-REVIEW-01",
+  "action_id": "speak",
+  "evidence_source": "RECOVERY-05 corrected seek frames",
+  "copied_without_modification": true,
+  "duration_source": "runtime timeline duration recorded by RECOVERY-05",
+  "timeline_duration_seconds": 2.75,
+  "seek_method": "timeline progress (0/25/50/75/100%)",
+  "frames": [
+    {
+      "progress": 0.0,
+      "progress_label": "0%",
+      "timeline_time_seconds": 0.0,
+      "timeline_duration_seconds": 2.75,
+      "screenshot_path": "evidence/speak/speak-seek-000-corrected.png",
+      "screenshot_sha256": "4c2493ee0e07a4b25b46d0e6dc1bfd782510468617bd854e5ca1e922549d9ee4",
+      "screenshot_size": [
+        128932
+      ],
+      "source_path": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-000-corrected.png",
+      "source_sha256": "4c2493ee0e07a4b25b46d0e6dc1bfd782510468617bd854e5ca1e922549d9ee4",
+      "capture_timestamp": "2026-12-04T06:58:40.700749+00:00"
+    },
+    {
+      "progress": 0.25,
+      "progress_label": "25%",
+      "timeline_time_seconds": 0.6875,
+      "timeline_duration_seconds": 2.75,
+      "screenshot_path": "evidence/speak/speak-seek-025-corrected.png",
+      "screenshot_sha256": "1252bf603eb38e4f140d2f2fc240281aa55f3ac1b231ca248929d33cba106a92",
+      "screenshot_size": [
+        129177
+      ],
+      "source_path": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-025-corrected.png",
+      "source_sha256": "1252bf603eb38e4f140d2f2fc240281aa55f3ac1b231ca248929d33cba106a92",
+      "capture_timestamp": "2026-12-04T06:58:40.700749+00:00"
+    },
+    {
+      "progress": 0.5,
+      "progress_label": "50%",
+      "timeline_time_seconds": 1.375,
+      "timeline_duration_seconds": 2.75,
+      "screenshot_path": "evidence/speak/speak-seek-050-corrected.png",
+      "screenshot_sha256": "073a3588492838c1cdab5eb4b493cb4d8b32fe7140103cd5183e94006e8bd4f2",
+      "screenshot_size": [
+        129051
+      ],
+      "source_path": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-050-corrected.png",
+      "source_sha256": "073a3588492838c1cdab5eb4b493cb4d8b32fe7140103cd5183e94006e8bd4f2",
+      "capture_timestamp": "2026-12-04T06:58:40.716156+00:00"
+    },
+    {
+      "progress": 0.75,
+      "progress_label": "75%",
+      "timeline_time_seconds": 2.0625,
+      "timeline_duration_seconds": 2.75,
+      "screenshot_path": "evidence/speak/speak-seek-075-corrected.png",
+      "screenshot_sha256": "de34fd6f62d4aff8f5fb4df7319c3d0760188c87fe40a09c806d0f72d3207cd4",
+      "screenshot_size": [
+        129007
+      ],
+      "source_path": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-075-corrected.png",
+      "source_sha256": "de34fd6f62d4aff8f5fb4df7319c3d0760188c87fe40a09c806d0f72d3207cd4",
+      "capture_timestamp": "2026-12-04T06:58:40.716156+00:00"
+    },
+    {
+      "progress": 1.0,
+      "progress_label": "100%",
+      "timeline_time_seconds": 2.75,
+      "timeline_duration_seconds": 2.75,
+      "screenshot_path": "evidence/speak/speak-seek-100-corrected.png",
+      "screenshot_sha256": "4c2493ee0e07a4b25b46d0e6dc1bfd782510468617bd854e5ca1e922549d9ee4",
+      "screenshot_size": [
+        128932
+      ],
+      "source_path": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-100-corrected.png",
+      "source_sha256": "4c2493ee0e07a4b25b46d0e6dc1bfd782510468617bd854e5ca1e922549d9ee4",
+      "capture_timestamp": "2026-12-04T06:58:40.731801+00:00"
+    }
+  ],
+  "notes": "Originals under docs/qa/recovery-05-evidence-correction remain unchanged. Frame 000/100 are rest poses; 025/050/075 are intermediate seek samples, not a continuous video."
+}

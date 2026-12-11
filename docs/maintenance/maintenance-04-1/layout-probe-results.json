@@ -1,0 +1,272 @@
+{
+  "desktop": {
+    "requested": [
+      1440,
+      900
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "checks": [
+      {
+        "name": "summary_cards_rendered",
+        "ok": true,
+        "count": 10
+      },
+      {
+        "name": "summary_numbers_not_clipped",
+        "ok": true,
+        "widths": [
+          [
+            187,
+            187
+          ],
+          [
+            187,
+            187
+          ],
+          [
+            187,
+            187
+          ],
+          [
+            187,
+            187
+          ],
+          [
+            187,
+            187
+          ],
+          [
+            187,
+            187
+          ],
+          [
+            187,
+            187
+          ],
+          [
+            187,
+            187
+          ],
+          [
+            187,
+            187
+          ],
+          [
+            187,
+            187
+          ]
+        ]
+      },
+      {
+        "name": "exact_bytes_nowrap",
+        "ok": true,
+        "count": 10
+      },
+      {
+        "name": "candidate_fields_no_overlap",
+        "ok": true,
+        "bad": 0,
+        "total": 7
+      },
+      {
+        "name": "archive_fields_no_overlap",
+        "ok": true,
+        "bad": 0,
+        "total": 21
+      },
+      {
+        "name": "no_horizontal_overflow",
+        "ok": true,
+        "scrollWidth": 1433,
+        "viewportWidth": 1440
+      },
+      {
+        "name": "scope_explanation_visible",
+        "ok": true
+      }
+    ]
+  },
+  "tablet": {
+    "requested": [
+      1024,
+      768
+    ],
+    "viewport": [
+      1024,
+      768
+    ],
+    "checks": [
+      {
+        "name": "summary_cards_rendered",
+        "ok": true,
+        "count": 10
+      },
+      {
+        "name": "summary_numbers_not_clipped",
+        "ok": true,
+        "widths": [
+          [
+            199,
+            199
+          ],
+          [
+            199,
+            199
+          ],
+          [
+            199,
+            199
+          ],
+          [
+            199,
+            199
+          ],
+          [
+            199,
+            199
+          ],
+          [
+            199,
+            199
+          ],
+          [
+            199,
+            199
+          ],
+          [
+            199,
+            199
+          ],
+          [
+            199,
+            199
+          ],
+          [
+            199,
+            199
+          ]
+        ]
+      },
+      {
+        "name": "exact_bytes_nowrap",
+        "ok": true,
+        "count": 10
+      },
+      {
+        "name": "candidate_fields_no_overlap",
+        "ok": true,
+        "bad": 0,
+        "total": 7
+      },
+      {
+        "name": "archive_fields_no_overlap",
+        "ok": true,
+        "bad": 0,
+        "total": 21
+      },
+      {
+        "name": "no_horizontal_overflow",
+        "ok": true,
+        "scrollWidth": 1025,
+        "viewportWidth": 1024
+      },
+      {
+        "name": "scope_explanation_visible",
+        "ok": true
+      }
+    ]
+  },
+  "mobile": {
+    "requested": [
+      390,
+      844
+    ],
+    "viewport": [
+      390,
+      844
+    ],
+    "checks": [
+      {
+        "name": "summary_cards_rendered",
+        "ok": true,
+        "count": 10
+      },
+      {
+        "name": "summary_numbers_not_clipped",
+        "ok": true,
+        "widths": [
+          [
+            283,
+            283
+          ],
+          [
+            283,
+            283
+          ],
+          [
+            283,
+            283
+          ],
+          [
+            283,
+            283
+          ],
+          [
+            283,
+            283
+          ],
+          [
+            283,
+            283
+          ],
+          [
+            283,
+            283
+          ],
+          [
+            283,
+            283
+          ],
+          [
+            283,
+            283
+          ],
+          [
+            283,
+            283
+          ]
+        ]
+      },
+      {
+        "name": "exact_bytes_nowrap",
+        "ok": true,
+        "count": 10
+      },
+      {
+        "name": "candidate_fields_no_overlap",
+        "ok": true,
+        "bad": 0,
+        "total": 7
+      },
+      {
+        "name": "archive_fields_no_overlap",
+        "ok": true,
+        "bad": 0,
+        "total": 21
+      },
+      {
+        "name": "no_horizontal_overflow",
+        "ok": true,
+        "scrollWidth": 391,
+        "viewportWidth": 390
+      },
+      {
+        "name": "scope_explanation_visible",
+        "ok": true
+      }
+    ]
+  }
+}

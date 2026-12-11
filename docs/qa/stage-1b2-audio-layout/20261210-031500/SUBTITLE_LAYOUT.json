@@ -1,0 +1,36 @@
+{
+  "before_stage1b1": {
+    "topPercent": 73,
+    "top_y_px": 1402,
+    "observed_band_y": "~1402-1493 (from Stage 1B.1 frame measurement)",
+    "fontSize": 54,
+    "padding": 12,
+    "issue": "caption bar overlapped calves/shoes area (feet visible ~1560-1600)"
+  },
+  "after_stage1b2": {
+    "config": {
+      "topPercent": 83,
+      "top_y_px": 1594,
+      "fontSize": 46,
+      "lineHeight": 1.25,
+      "padding": 8,
+      "widthPercent": 86,
+      "safe_bottom_margin_px": 180,
+      "safe_bottom_limit_y": 1740,
+      "estimated_box_height_2lines_px": 131,
+      "estimated_box_bottom_y": 1725
+    },
+    "observed": {
+      "top_y_min": 1594,
+      "top_y_max": 1594,
+      "bottom_y_min": 1667,
+      "bottom_y_max": 1667,
+      "max_height_px": 74
+    },
+    "safe_bottom_margin_px": 180,
+    "safe_bottom_limit_y": 1740,
+    "overlaps_safe_bottom_margin": false,
+    "overlaps_feet_observed_stage1b1": "NO (band moved to ~1594+; Stage 1B.1 feet ended ~1600, caption now starts below that) - PENDING_USER visual confirmation",
+    "notes": "Position changed by runtime monkeypatch in QA harness (v2_scene_build.caption_layout) only; no source code changed. Human visual confirmation required."
+  }
+}

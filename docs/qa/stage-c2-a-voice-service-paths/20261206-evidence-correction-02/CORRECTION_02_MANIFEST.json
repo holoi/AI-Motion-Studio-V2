@@ -1,0 +1,53 @@
+{
+  "stage": "C2-A-evidence-correction-02",
+  "source_file": "docs/qa/stage-c2-a-voice-service-paths/20261206-evidence-correction/C2_A_IMPLEMENTATION_REPORT_CORRECTED.md",
+  "files": [
+    {
+      "file": "C2_A_DOCUMENTATION_CORRECTION_02_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-a-voice-service-paths/20261206-evidence-correction-02/C2_A_DOCUMENTATION_CORRECTION_02_REPORT.md",
+      "bytes": 2580,
+      "sha256": "e0a3f815cb9bbb22dced82571c2af796926e566e561e5b3d1be0e9dd916453da",
+      "type": "md"
+    },
+    {
+      "file": "C2_A_IMPLEMENTATION_REPORT_CORRECTED_V2.md",
+      "relative_path": "docs/qa/stage-c2-a-voice-service-paths/20261206-evidence-correction-02/C2_A_IMPLEMENTATION_REPORT_CORRECTED_V2.md",
+      "bytes": 5738,
+      "sha256": "40f82b4a99343786e38fa11289bc75d7d8ed32db14057610ec71817a7478a5d6",
+      "type": "md"
+    },
+    {
+      "file": "GIT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-a-voice-service-paths/20261206-evidence-correction-02/GIT_BEFORE.txt",
+      "bytes": 36074,
+      "sha256": "1ab89be0d68e8076d3a01a69561ddf194b1ae0d1b51620c98e61e8a11666953a",
+      "type": "txt"
+    }
+  ],
+  "runtime_hashes_unchanged": [
+    {
+      "file": "tools/m5_voice_service.py",
+      "bytes": 14755,
+      "sha256": "879ad40c8d204b994ed7556522a5a9f89e756849c52bf44696b28646c6b1f17d"
+    },
+    {
+      "file": "tools/m5_voice_proxy.py",
+      "bytes": 7075,
+      "sha256": "1b7f613464263254035963cc6b827a457a0cae306ac81ce8292e425253aba875"
+    },
+    {
+      "file": "tools/tests/test_c2a_voice_service_paths.py",
+      "bytes": 14124,
+      "sha256": "75d465dee4bca0ae7d94600d03dc01bd4638958ae4694b9b377c1cdf34704d64"
+    },
+    {
+      "file": "tools/path_manager.py",
+      "bytes": 18427,
+      "sha256": "d887e8a87a78b2363f72c02849ded77f8dd5648c63a50f9ff3c920a39c005abe"
+    }
+  ],
+  "notes": [
+    "No runtime code/tests/previous correction JSON modified.",
+    "Original correction files preserved."
+  ]
+}

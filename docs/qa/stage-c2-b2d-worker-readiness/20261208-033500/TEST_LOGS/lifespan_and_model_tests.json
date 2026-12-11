@@ -1,0 +1,26 @@
+[
+  {
+    "name": "lifespan_equivalent_ensure_runtime_paths_qa",
+    "returncode": 0,
+    "stdout": "RESULT={\"before\": {\"custom_dict\": false, \"cache\": false, \"audio\": false}, \"after\": {\"custom_dict\": true, \"output\": true, \"cache\": true, \"hf\": true, \"logs\": true, \"trash\": true}, \"settings_file\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\tmpgf9kfqld\\\\run_life1\\\\modules\\\\voice\\\\data\\\\settings.json\", \"output_dir\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\tmpgf9kfqld\\\\run_life1\\\\modules\\\\voice\\\\data\\\\audio\", \"cache\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\tmpgf9kfqld\\\\run_life1\\\\modules\\\\voice\\\\data\\\\cache\", \"hf\": \"C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\tmpgf9kfqld\\\\run_life1\\\\modules\\\\voice\\\\data\\\\huggingface\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "fastapi_testclient_lifespan_qa_mocked",
+    "returncode": 0,
+    "stdout": "RESULT={\"before\": {\"custom_dict\": false}, \"after\": {\"custom_dict\": true, \"output\": true, \"logs\": true}, \"settings_status\": 200, \"settings_keys\": [\"default_resource_dir\", \"resource_dir\", \"use_mirror\"]}\n",
+    "stderr": ""
+  },
+  {
+    "name": "model_readonly_static_audit",
+    "returncode": 0,
+    "stdout": "RESULT={\"piper_model_count\": 2, \"sample_models\": [\"minhquang.onnx\", \"ngochuyen.onnx\"], \"flags\": {\"writes_model_dir\": false, \"uses_custom_dict_qa_routed\": true, \"creates_combined_under_custom_dict\": true, \"no_download\": false, \"registry_has_qa_resolve\": true}}\n",
+    "stderr": ""
+  },
+  {
+    "name": "static_guards_check",
+    "returncode": 0,
+    "stdout": "RESULT={\"start_download_blocks_qa\": true, \"open_folder_blocks_qa\": true, \"lifespan_calls_ensure\": true, \"no_import_mkdir_custom_dict\": true}\n",
+    "stderr": ""
+  }
+]

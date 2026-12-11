@@ -1,0 +1,315 @@
+{
+  "stage": "C2-B2A2-PREFLIGHT",
+  "audit": "TASK_MANAGER_CALLSITE_MATRIX",
+  "source_files": {
+    "modules/voice/backend/tts_engine.py": {
+      "sha256": "a5466eef2dc79f8fa1a3b093f72c11e3f4c69b7b8c9ed4007f668e9d4ed31acc"
+    },
+    "modules/voice/backend/main.py": {
+      "sha256": "8870745a0f93dbd972b008c6b1e6c95cd8d0929f9826287b61465eecbfecc764"
+    },
+    "modules/voice/taogiongdoc/storage.py": {
+      "sha256": "4d933b1acadd5b8cf3eddaa0a80c9b76de162a1dd955660fe98f890da649f58e"
+    }
+  },
+  "task_manager_api": [
+    {
+      "symbol": "TaskManager.__init__",
+      "line": "647-649",
+      "fs_ops": "none",
+      "validation": "none",
+      "notes": "in-memory dict only"
+    },
+    {
+      "symbol": "TaskManager._manifest_path",
+      "line": "651-652",
+      "fs_ops": "path join only (no IO) but no containment",
+      "validation": "NONE",
+      "notes": "returns OUTPUT_DIR / task_id / 'tts_task_manifest.json' with no task_id validation, no canonicalization, no containment, no backend_paths resolver."
+    },
+    {
+      "symbol": "TaskManager._persist_unlocked",
+      "line": "654-662",
+      "fs_ops": "mkdir(parents=True, exist_ok=True), write_text temp, os.replace",
+      "validation": "NONE (relies on caller/task_id already in self._tasks)",
+      "notes": "Can create dirs and write manifest under OUTPUT_DIR-derived path; path escape possible if task_id contains traversal and method called directly."
+    },
+    {
+      "symbol": "TaskManager._restore_unlocked",
+      "line": "664-693",
+      "fs_ops": "path.exists(), read_text, stat(), writes back via _persist_unlocked",
+      "validation": "NONE",
+      "notes": "Reads manifest from OUTPUT_DIR/task_id; can read arbitrary path under/escaping OUTPUT_DIR if task_id malicious; then may persist normalized manifest back (WRITE) to same path."
+    },
+    {
+      "symbol": "TaskManager.create",
+      "line": "695-712",
+      "fs_ops": "_persist_unlocked",
+      "validation": "task_id generated internally via uuid.uuid4().hex[:12] (safe)",
+      "notes": "Only safe constructor for new tasks; does not validate/contain externally supplied IDs because it generates ID."
+    },
+    {
+      "symbol": "TaskManager.get",
+      "line": "720-723",
+      "fs_ops": "possible read+write via _restore_unlocked",
+      "validation": "NONE",
+      "notes": "Accepts any task_id; no endpoint boundary enforcement inside method."
+    },
+    {
+      "symbol": "TaskManager.update/update_chunk/set_chunk_* /set_chunk_error/recalc_progress/set_chunks",
+      "line": "714-794",
+      "fs_ops": "_persist_unlocked when task exists in memory",
+      "validation": "NONE",
+      "notes": "If task exists in memory, writes manifest; no ID validation."
+    },
+    {
+      "symbol": "TaskManager.reset",
+      "line": "783-785",
+      "fs_ops": "none (pops memory only)",
+      "validation": "NONE",
+      "notes": "No manifest deletion; no path access."
+    }
+  ],
+  "callers": [
+    {
+      "caller": "main.py:231 task_manager = TaskManager()",
+      "context": "module global init",
+      "passes_endpoint_validation": false,
+      "validates_task_id": false,
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "N/A (no path)",
+      "qa_prod_leak_possible": "N/A",
+      "read_write": "none",
+      "classification": "SAFE_BY_CONSTRUCTION",
+      "notes": "Instantiation only; but module import has config side effects (C2-B1 known)."
+    },
+    {
+      "caller": "main.py:555/623 create()",
+      "context": "generate_tts / generate-plan endpoints",
+      "passes_endpoint_validation": "N/A (creates ID)",
+      "validates_task_id": "internal uuid",
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "NO (TaskManager path join)",
+      "qa_prod_leak_possible": "Depends on OUTPUT_DIR config only; ID safe",
+      "read_write": "write manifest",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "Safe because ID is generated; but TaskManager itself lacks containment. OUTPUT_DIR QA routing depends on config (see OUTPUT_DIR audit)."
+    },
+    {
+      "caller": "main.py:636 update() after create",
+      "context": "generate_tts internal",
+      "passes_endpoint_validation": "N/A internal generated ID",
+      "validates_task_id": "generated",
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "NO",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent",
+      "read_write": "write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "generated task_id"
+    },
+    {
+      "caller": "main.py:667/679/708/710/712/730/739/746/752/754/760/771/785/786 get/update* inside _run_generation",
+      "context": "background task launched by endpoint after validation/create",
+      "passes_endpoint_validation": "indirect (task_id came from validated/create path)",
+      "validates_task_id": "indirect",
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "NO",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent; no independent manifest guard",
+      "read_write": "read/write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "Background internal flow; trusts task_id. No TaskManager-level guard."
+    },
+    {
+      "caller": "main.py:792 resume_task -> get()",
+      "context": "POST /tts/resume/{task_id}",
+      "passes_endpoint_validation": true,
+      "validates_task_id": true,
+      "uses_backend_paths_or_path_manager": "task_id validated by _task_id_or_400 (local) not backend_paths; no manifest containment",
+      "canonical_containment": "Endpoint validates task_id format only; TaskManager has none",
+      "qa_prod_leak_possible": "If QA config routes OUTPUT_DIR to QA, reads QA manifest; if config invalid fail-closed at import (config). No prod fallback in config. But TaskManager has no own guard.",
+      "read_write": "read (and restore may write)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "Endpoint validates ID before call. TaskManager.get may write during restore."
+    },
+    {
+      "caller": "main.py:804 get_status -> get()",
+      "context": "GET /tts/status/{task_id}",
+      "passes_endpoint_validation": true,
+      "validates_task_id": true,
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "endpoint format only",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent",
+      "read_write": "read/possible restore write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY"
+    },
+    {
+      "caller": "main.py:855 regenerate_chunk -> get() then updates",
+      "context": "POST /tts/regenerate_chunk",
+      "passes_endpoint_validation": true,
+      "validates_task_id": true,
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "endpoint format only",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent",
+      "read_write": "read/write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY"
+    },
+    {
+      "caller": "main.py:903/921/922/923/928 update_chunk/set_chunk_audio_with_quality/recalc/set_chunk_error",
+      "context": "regenerate_chunk after validation",
+      "passes_endpoint_validation": true,
+      "validates_task_id": true,
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "endpoint format only",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent",
+      "read_write": "write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY"
+    },
+    {
+      "caller": "main.py:937 update_segment_settings -> get()",
+      "context": "PATCH /tts/tasks/{task_id}/segments/settings",
+      "passes_endpoint_validation": true,
+      "validates_task_id": true,
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "endpoint format only",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent",
+      "read_write": "read/write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY"
+    },
+    {
+      "caller": "main.py:975/976 set_chunks/update",
+      "context": "update_segment_settings after validation",
+      "passes_endpoint_validation": true,
+      "validates_task_id": true,
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "endpoint format only",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent",
+      "read_write": "write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY"
+    },
+    {
+      "caller": "main.py:990 merge_chunks -> get()",
+      "context": "POST /tts/merge",
+      "passes_endpoint_validation": true,
+      "validates_task_id": true,
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "endpoint format only",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent",
+      "read_write": "read/write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY"
+    },
+    {
+      "caller": "main.py:1007/1059/1111/1147/1153 merge updates",
+      "context": "merge_chunks internal after validation",
+      "passes_endpoint_validation": true,
+      "validates_task_id": true,
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "endpoint format only",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent",
+      "read_write": "write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY"
+    },
+    {
+      "caller": "main.py:1263 _srt_result -> get()",
+      "context": "SRT/export helper",
+      "passes_endpoint_validation": true,
+      "validates_task_id": true,
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "endpoint/helper format only",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent",
+      "read_write": "read/possible restore write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY"
+    },
+    {
+      "caller": "main.py:1314 reset_task -> get() then reset()",
+      "context": "POST /tts/reset/{task_id}",
+      "passes_endpoint_validation": true,
+      "validates_task_id": true,
+      "uses_backend_paths_or_path_manager": "task_path() used for filesystem path; manifest via TaskManager no",
+      "canonical_containment": "FS path yes; manifest no",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent",
+      "read_write": "read then memory reset only",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY"
+    },
+    {
+      "caller": "main.py:1860 rename_library_task -> get() after safe_task_path",
+      "context": "PATCH /tts/library/{task_id}/name",
+      "passes_endpoint_validation": true,
+      "validates_task_id": true,
+      "uses_backend_paths_or_path_manager": "safe_task_path validates ID/root containment for filesystem path; TaskManager.get has no own guard",
+      "canonical_containment": "FS path guarded by safe_task_path; manifest path unguarded in TaskManager",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent; rename reads/writes manifest via update() after get()",
+      "read_write": "read/write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "Ordering is safe (safe_task_path before TaskManager.get)."
+    },
+    {
+      "caller": "main.py:1868 trash_library_task -> get() BEFORE move_task validation",
+      "context": "POST /tts/library/{task_id}/trash",
+      "passes_endpoint_validation": false,
+      "validates_task_id": false,
+      "uses_backend_paths_or_path_manager": "move_task uses safe_task_path later but after get()",
+      "canonical_containment": "NO for manifest read; move_task has safe_task_path later",
+      "qa_prod_leak_possible": "YES - CRITICAL ordering issue: task_manager.get(task_id) reads/restores manifest using unvalidated task_id before move_task() validates. With invalid/traversal task_id, get() can read/restore/persist manifest outside intended root. In QA mode OUTPUT_DIR is QA-routed when config valid, but manifest guard itself is absent; also can touch unexpected paths within OUTPUT_DIR/escaped path.",
+      "read_write": "read + possible restore write BEFORE validation; then reset() memory-only",
+      "classification": "QA_PRODUCTION_PATH_LEAK",
+      "notes": "CRITICAL. Validation happens at move_task() after task_manager.get(). TaskManager.get() also can persist during _restore_unlocked."
+    },
+    {
+      "caller": "main.py:1880 trash_library_task -> reset() after move_task",
+      "context": "POST /tts/library/{task_id}/trash",
+      "passes_endpoint_validation": "post-move_task validation",
+      "validates_task_id": "indirect via move_task",
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "N/A (memory pop)",
+      "qa_prod_leak_possible": "No FS",
+      "read_write": "memory only",
+      "classification": "SAFE_BY_CONSTRUCTION"
+    },
+    {
+      "caller": "main.py:1170 _save_segments_meta -> get()",
+      "context": "internal helper called during generation/merge flows",
+      "passes_endpoint_validation": "indirect (internal task_id from validated/generated flow)",
+      "validates_task_id": "indirect",
+      "uses_backend_paths_or_path_manager": "task_dir() used for filesystem target; TaskManager.get no containment",
+      "canonical_containment": "NO in TaskManager",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent",
+      "read_write": "read/possible restore write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "Internal helper; not directly endpoint-exposed. Still no TaskManager-level guard."
+    },
+    {
+      "caller": "main.py:1759 _save_history -> get()",
+      "context": "internal helper called after merge/generation status done",
+      "passes_endpoint_validation": "indirect",
+      "validates_task_id": "indirect",
+      "uses_backend_paths_or_path_manager": false,
+      "canonical_containment": "NO in TaskManager",
+      "qa_prod_leak_possible": "OUTPUT_DIR-dependent",
+      "read_write": "read/possible restore write",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "Internal helper."
+    }
+  ],
+  "notable_non_taskmanager_callers": [
+    {
+      "caller": "main.py:1887 open_library_task_folder uses safe_task_path then os.startfile",
+      "classification": "NOT_VERIFIED",
+      "notes": "Filesystem/open side effect; outside TaskManager manifest audit but uses safe_task_path. No TaskManager call."
+    },
+    {
+      "caller": "main.py:1902 restore_library_task uses move_task only",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "No TaskManager call; validates via move_task/safe_task_path."
+    }
+  ],
+  "summary": {
+    "critical_findings": [
+      "TaskManager._manifest_path has NO task_id validation, NO canonical containment, NO PathManager/backend_paths resolver; it joins OUTPUT_DIR/task_id/'tts_task_manifest.json' directly.",
+      "TaskManager.get() can read and _restore_unlocked() can write (mkdir+persist) for arbitrary task_id before caller validation.",
+      "trash_library_task() calls task_manager.get(task_id) BEFORE move_task()/safe_task_path() validation (CRITICAL ordering bug).",
+      "All TaskManager manifest operations depend on global OUTPUT_DIR resolved at config import time; TaskManager has no independent QA containment guard."
+    ],
+    "overall": "NOT ISOLATED / NOT PROVEN"
+  },
+  "notes": "Callsite inventory built from static grep/read of current source. Line numbers are current-worktree references."
+}

@@ -1,0 +1,141 @@
+{
+  "fps": 30,
+  "resolution": "1080x1920",
+  "frames": [
+    {
+      "name": "s1_start",
+      "time_s": 0.2,
+      "frame_approx": 6,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s1_start.png",
+      "exists": true,
+      "bytes": 251305,
+      "note": "scene 1 start; framing/characters visible"
+    },
+    {
+      "name": "s1_seg0_mid",
+      "time_s": 1.0,
+      "frame_approx": 30,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s1_seg0_mid.png",
+      "exists": true,
+      "bytes": 267974,
+      "note": "during seg_0 (an/minhquang)"
+    },
+    {
+      "name": "s1_wave_before",
+      "time_s": 2.3,
+      "frame_approx": 69,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s1_wave_before.png",
+      "exists": true,
+      "bytes": 269280,
+      "note": "before s1_wave"
+    },
+    {
+      "name": "s1_wave_start",
+      "time_s": 2.43,
+      "frame_approx": 73,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s1_wave_start.png",
+      "exists": true,
+      "bytes": 267939,
+      "note": "s1_wave start (planned 2.427 actual 2.43)"
+    },
+    {
+      "name": "s1_wave_mid",
+      "time_s": 3.55,
+      "frame_approx": 106,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s1_wave_mid.png",
+      "exists": true,
+      "bytes": 281286,
+      "note": "mid s1_wave"
+    },
+    {
+      "name": "s1_wave_end",
+      "time_s": 4.65,
+      "frame_approx": 140,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s1_wave_end.png",
+      "exists": true,
+      "bytes": 284239,
+      "note": "near s1_wave end"
+    },
+    {
+      "name": "s1_before_cut",
+      "time_s": 6.7,
+      "frame_approx": 201,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s1_before_cut.png",
+      "exists": true,
+      "bytes": 291606,
+      "note": "before cut to s2"
+    },
+    {
+      "name": "s2_cut",
+      "time_s": 6.95,
+      "frame_approx": 208,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s2_cut.png",
+      "exists": true,
+      "bytes": 190912,
+      "note": "after cut to s2 (6.865)"
+    },
+    {
+      "name": "s2_nod_start",
+      "time_s": 7.07,
+      "frame_approx": 212,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s2_nod_start.png",
+      "exists": true,
+      "bytes": 196923,
+      "note": "s2_nod start (planned/actual 7.065)"
+    },
+    {
+      "name": "s2_nod_mid",
+      "time_s": 7.75,
+      "frame_approx": 232,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s2_nod_mid.png",
+      "exists": true,
+      "bytes": 206699,
+      "note": "mid s2_nod"
+    },
+    {
+      "name": "s2_nod_end",
+      "time_s": 8.4,
+      "frame_approx": 252,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s2_nod_end.png",
+      "exists": true,
+      "bytes": 209340,
+      "note": "near s2_nod end"
+    },
+    {
+      "name": "s2_point_start",
+      "time_s": 9.04,
+      "frame_approx": 271,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s2_point_start.png",
+      "exists": true,
+      "bytes": 223685,
+      "note": "s2_point start (planned 9.034 actual 9.035)"
+    },
+    {
+      "name": "s2_point_mid",
+      "time_s": 10.05,
+      "frame_approx": 302,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s2_point_mid.png",
+      "exists": true,
+      "bytes": 230066,
+      "note": "mid s2_point"
+    },
+    {
+      "name": "s2_point_end",
+      "time_s": 11.05,
+      "frame_approx": 332,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\s2_point_end.png",
+      "exists": true,
+      "bytes": 227735,
+      "note": "near s2_point end"
+    },
+    {
+      "name": "final",
+      "time_s": 11.55,
+      "frame_approx": 346,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b1-portrait-quality\\20261210-021500\\FRAME_INDEX\\final.png",
+      "exists": true,
+      "bytes": 227969,
+      "note": "near final frame"
+    }
+  ]
+}

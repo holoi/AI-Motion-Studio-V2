@@ -1,0 +1,1167 @@
+{
+  "total_lines": 1957,
+  "functions": [
+    {
+      "name": "_public_generation_error",
+      "kind": "def",
+      "start": 73,
+      "end": 86
+    },
+    {
+      "name": "_worker_count",
+      "kind": "def",
+      "start": 87,
+      "end": 97
+    },
+    {
+      "name": "_synthesize_one",
+      "kind": "def",
+      "start": 98,
+      "end": 127
+    },
+    {
+      "name": "_merge_pause_config",
+      "kind": "def",
+      "start": 128,
+      "end": 136
+    },
+    {
+      "name": "_load_pause_config",
+      "kind": "def",
+      "start": 137,
+      "end": 151
+    },
+    {
+      "name": "_save_pause_config",
+      "kind": "def",
+      "start": 152,
+      "end": 159
+    },
+    {
+      "name": "normalize_with_pause_protection",
+      "kind": "def",
+      "start": 160,
+      "end": 173
+    },
+    {
+      "name": "synthesize_with_pauses",
+      "kind": "def",
+      "start": 174,
+      "end": 240
+    },
+    {
+      "name": "lifespan",
+      "kind": "async def",
+      "start": 241,
+      "end": 253
+    },
+    {
+      "name": "add_no_cache_header",
+      "kind": "async def",
+      "start": 254,
+      "end": 264
+    },
+    {
+      "name": "load_model",
+      "kind": "async def",
+      "start": 265,
+      "end": 287
+    },
+    {
+      "name": "task_dir",
+      "kind": "def",
+      "start": 288,
+      "end": 336
+    },
+    {
+      "name": "narration_profiles",
+      "kind": "async def",
+      "start": 337,
+      "end": 366
+    },
+    {
+      "name": "narration_analyze",
+      "kind": "async def",
+      "start": 367,
+      "end": 422
+    },
+    {
+      "name": "list_voices",
+      "kind": "async def",
+      "start": 423,
+      "end": 428
+    },
+    {
+      "name": "model_status",
+      "kind": "async def",
+      "start": 429,
+      "end": 456
+    },
+    {
+      "name": "health",
+      "kind": "async def",
+      "start": 457,
+      "end": 463
+    },
+    {
+      "name": "voice_audio",
+      "kind": "async def",
+      "start": 464,
+      "end": 473
+    },
+    {
+      "name": "preview_tts",
+      "kind": "async def",
+      "start": 474,
+      "end": 524
+    },
+    {
+      "name": "generate_tts",
+      "kind": "async def",
+      "start": 525,
+      "end": 550
+    },
+    {
+      "name": "_validate_plan",
+      "kind": "def",
+      "start": 551,
+      "end": 593
+    },
+    {
+      "name": "generate_tts_plan",
+      "kind": "async def",
+      "start": 594,
+      "end": 637
+    },
+    {
+      "name": "_pause_config_hash",
+      "kind": "def",
+      "start": 638,
+      "end": 642
+    },
+    {
+      "name": "_segment_audio_key",
+      "kind": "def",
+      "start": 643,
+      "end": 649
+    },
+    {
+      "name": "_run_generation",
+      "kind": "async def",
+      "start": 650,
+      "end": 773
+    },
+    {
+      "name": "resume_task",
+      "kind": "async def",
+      "start": 774,
+      "end": 784
+    },
+    {
+      "name": "get_status",
+      "kind": "async def",
+      "start": 785,
+      "end": 834
+    },
+    {
+      "name": "regenerate_chunk",
+      "kind": "async def",
+      "start": 835,
+      "end": 915
+    },
+    {
+      "name": "update_segment_settings",
+      "kind": "async def",
+      "start": 916,
+      "end": 967
+    },
+    {
+      "name": "merge_chunks",
+      "kind": "async def",
+      "start": 968,
+      "end": 1140
+    },
+    {
+      "name": "_save_segments_meta",
+      "kind": "async def",
+      "start": 1141,
+      "end": 1154
+    },
+    {
+      "name": "_load_segments_meta",
+      "kind": "def",
+      "start": 1155,
+      "end": 1166
+    },
+    {
+      "name": "download_file",
+      "kind": "async def",
+      "start": 1167,
+      "end": 1226
+    },
+    {
+      "name": "_srt_result",
+      "kind": "async def",
+      "start": 1227,
+      "end": 1254
+    },
+    {
+      "name": "preview_srt",
+      "kind": "async def",
+      "start": 1255,
+      "end": 1266
+    },
+    {
+      "name": "export_srt",
+      "kind": "async def",
+      "start": 1267,
+      "end": 1283
+    },
+    {
+      "name": "reset_task",
+      "kind": "async def",
+      "start": 1284,
+      "end": 1306
+    },
+    {
+      "name": "get_hf_url",
+      "kind": "def",
+      "start": 1307,
+      "end": 1353
+    },
+    {
+      "name": "_local_path",
+      "kind": "def",
+      "start": 1354,
+      "end": 1359
+    },
+    {
+      "name": "_get_file_sizes",
+      "kind": "async def",
+      "start": 1360,
+      "end": 1371
+    },
+    {
+      "name": "_get_rdef_local_dir",
+      "kind": "def",
+      "start": 1372,
+      "end": 1386
+    },
+    {
+      "name": "_is_vieneu_downloaded",
+      "kind": "def",
+      "start": 1387,
+      "end": 1398
+    },
+    {
+      "name": "_build_catalog",
+      "kind": "async def",
+      "start": 1399,
+      "end": 1441
+    },
+    {
+      "name": "_download_resource",
+      "kind": "async def",
+      "start": 1442,
+      "end": 1521
+    },
+    {
+      "name": "get_settings",
+      "kind": "async def",
+      "start": 1522,
+      "end": 1529
+    },
+    {
+      "name": "update_settings",
+      "kind": "async def",
+      "start": 1530,
+      "end": 1548
+    },
+    {
+      "name": "open_resource_folder",
+      "kind": "async def",
+      "start": 1549,
+      "end": 1562
+    },
+    {
+      "name": "open_folder",
+      "kind": "async def",
+      "start": 1563,
+      "end": 1575
+    },
+    {
+      "name": "resource_catalog",
+      "kind": "async def",
+      "start": 1576,
+      "end": 1582
+    },
+    {
+      "name": "start_download",
+      "kind": "async def",
+      "start": 1583,
+      "end": 1594
+    },
+    {
+      "name": "download_progress",
+      "kind": "async def",
+      "start": 1595,
+      "end": 1606
+    },
+    {
+      "name": "_read_csv",
+      "kind": "def",
+      "start": 1607,
+      "end": 1614
+    },
+    {
+      "name": "_write_csv",
+      "kind": "def",
+      "start": 1615,
+      "end": 1622
+    },
+    {
+      "name": "_get_csv_fieldnames",
+      "kind": "def",
+      "start": 1623,
+      "end": 1628
+    },
+    {
+      "name": "_key_col",
+      "kind": "def",
+      "start": 1629,
+      "end": 1632
+    },
+    {
+      "name": "_list_dict",
+      "kind": "async def",
+      "start": 1633,
+      "end": 1637
+    },
+    {
+      "name": "_save_dict",
+      "kind": "async def",
+      "start": 1638,
+      "end": 1661
+    },
+    {
+      "name": "_delete_dict",
+      "kind": "async def",
+      "start": 1662,
+      "end": 1677
+    },
+    {
+      "name": "get_acronyms",
+      "kind": "async def",
+      "start": 1678,
+      "end": 1683
+    },
+    {
+      "name": "save_acronym",
+      "kind": "async def",
+      "start": 1684,
+      "end": 1689
+    },
+    {
+      "name": "delete_acronym",
+      "kind": "async def",
+      "start": 1690,
+      "end": 1695
+    },
+    {
+      "name": "get_words",
+      "kind": "async def",
+      "start": 1696,
+      "end": 1701
+    },
+    {
+      "name": "save_word",
+      "kind": "async def",
+      "start": 1702,
+      "end": 1707
+    },
+    {
+      "name": "delete_word",
+      "kind": "async def",
+      "start": 1708,
+      "end": 1713
+    },
+    {
+      "name": "get_pause_config",
+      "kind": "async def",
+      "start": 1714,
+      "end": 1718
+    },
+    {
+      "name": "save_pause_config",
+      "kind": "async def",
+      "start": 1719,
+      "end": 1728
+    },
+    {
+      "name": "_save_history",
+      "kind": "async def",
+      "start": 1729,
+      "end": 1753
+    },
+    {
+      "name": "get_history",
+      "kind": "async def",
+      "start": 1754,
+      "end": 1763
+    },
+    {
+      "name": "delete_history",
+      "kind": "async def",
+      "start": 1764,
+      "end": 1776
+    },
+    {
+      "name": "clear_history",
+      "kind": "async def",
+      "start": 1777,
+      "end": 1781
+    },
+    {
+      "name": "_task_is_busy",
+      "kind": "def",
+      "start": 1782,
+      "end": 1791
+    },
+    {
+      "name": "_storage_snapshot",
+      "kind": "def",
+      "start": 1792,
+      "end": 1809
+    },
+    {
+      "name": "audio_library",
+      "kind": "async def",
+      "start": 1810,
+      "end": 1822
+    },
+    {
+      "name": "rename_library_task",
+      "kind": "async def",
+      "start": 1823,
+      "end": 1837
+    },
+    {
+      "name": "trash_library_task",
+      "kind": "async def",
+      "start": 1838,
+      "end": 1855
+    },
+    {
+      "name": "open_library_task_folder",
+      "kind": "async def",
+      "start": 1856,
+      "end": 1869
+    },
+    {
+      "name": "restore_library_task",
+      "kind": "async def",
+      "start": 1870,
+      "end": 1883
+    },
+    {
+      "name": "permanently_delete_library_task",
+      "kind": "async def",
+      "start": 1884,
+      "end": 1899
+    },
+    {
+      "name": "cleanup_storage",
+      "kind": "async def",
+      "start": 1900,
+      "end": 1957
+    }
+  ],
+  "endpoints": [
+    {
+      "line": 264,
+      "method": "POST",
+      "path": "/tts/load_model",
+      "function": "load_model"
+    },
+    {
+      "line": 336,
+      "method": "GET",
+      "path": "/narration/profiles",
+      "function": "narration_profiles"
+    },
+    {
+      "line": 366,
+      "method": "POST",
+      "path": "/narration/analyze",
+      "function": "narration_analyze"
+    },
+    {
+      "line": 422,
+      "method": "GET",
+      "path": "/tts/voices",
+      "function": "list_voices"
+    },
+    {
+      "line": 428,
+      "method": "GET",
+      "path": "/tts/model_status",
+      "function": "model_status"
+    },
+    {
+      "line": 456,
+      "method": "GET",
+      "path": "/tts/health",
+      "function": "health"
+    },
+    {
+      "line": 463,
+      "method": "GET",
+      "path": "/tts/voice_audio/{engine}/{voice_id}",
+      "function": "voice_audio"
+    },
+    {
+      "line": 473,
+      "method": "POST",
+      "path": "/tts/preview",
+      "function": "preview_tts"
+    },
+    {
+      "line": 524,
+      "method": "POST",
+      "path": "/tts/generate",
+      "function": "generate_tts"
+    },
+    {
+      "line": 593,
+      "method": "POST",
+      "path": "/tts/generate-plan",
+      "function": "generate_tts_plan"
+    },
+    {
+      "line": 773,
+      "method": "POST",
+      "path": "/tts/resume/{task_id}",
+      "function": "resume_task"
+    },
+    {
+      "line": 784,
+      "method": "GET",
+      "path": "/tts/status/{task_id}",
+      "function": "get_status"
+    },
+    {
+      "line": 834,
+      "method": "POST",
+      "path": "/tts/regenerate_chunk",
+      "function": "regenerate_chunk"
+    },
+    {
+      "line": 915,
+      "method": "PATCH",
+      "path": "/tts/tasks/{task_id}/segments/settings",
+      "function": "update_segment_settings"
+    },
+    {
+      "line": 967,
+      "method": "POST",
+      "path": "/tts/merge",
+      "function": "merge_chunks"
+    },
+    {
+      "line": 1166,
+      "method": "GET",
+      "path": "/tts/download_file",
+      "function": "download_file"
+    },
+    {
+      "line": 1254,
+      "method": "POST",
+      "path": "/tts/srt/preview",
+      "function": "preview_srt"
+    },
+    {
+      "line": 1266,
+      "method": "POST",
+      "path": "/tts/srt/export",
+      "function": "export_srt"
+    },
+    {
+      "line": 1283,
+      "method": "POST",
+      "path": "/tts/reset/{task_id}",
+      "function": "reset_task"
+    },
+    {
+      "line": 1521,
+      "method": "GET",
+      "path": "/tts/settings",
+      "function": "get_settings"
+    },
+    {
+      "line": 1529,
+      "method": "POST",
+      "path": "/tts/settings",
+      "function": "update_settings"
+    },
+    {
+      "line": 1548,
+      "method": "POST",
+      "path": "/tts/open_resource_folder",
+      "function": "open_resource_folder"
+    },
+    {
+      "line": 1562,
+      "method": "POST",
+      "path": "/tts/open_folder",
+      "function": "open_folder"
+    },
+    {
+      "line": 1575,
+      "method": "GET",
+      "path": "/tts/resource_catalog",
+      "function": "resource_catalog"
+    },
+    {
+      "line": 1582,
+      "method": "POST",
+      "path": "/tts/start_download",
+      "function": "start_download"
+    },
+    {
+      "line": 1594,
+      "method": "GET",
+      "path": "/tts/download_progress",
+      "function": "download_progress"
+    },
+    {
+      "line": 1677,
+      "method": "GET",
+      "path": "/tts/dict/acronyms",
+      "function": "get_acronyms"
+    },
+    {
+      "line": 1683,
+      "method": "POST",
+      "path": "/tts/dict/acronyms",
+      "function": "save_acronym"
+    },
+    {
+      "line": 1689,
+      "method": "DELETE",
+      "path": "/tts/dict/acronyms",
+      "function": "delete_acronym"
+    },
+    {
+      "line": 1695,
+      "method": "GET",
+      "path": "/tts/dict/words",
+      "function": "get_words"
+    },
+    {
+      "line": 1701,
+      "method": "POST",
+      "path": "/tts/dict/words",
+      "function": "save_word"
+    },
+    {
+      "line": 1707,
+      "method": "DELETE",
+      "path": "/tts/dict/words",
+      "function": "delete_word"
+    },
+    {
+      "line": 1713,
+      "method": "GET",
+      "path": "/tts/pause_config",
+      "function": "get_pause_config"
+    },
+    {
+      "line": 1718,
+      "method": "POST",
+      "path": "/tts/pause_config",
+      "function": "save_pause_config"
+    },
+    {
+      "line": 1753,
+      "method": "GET",
+      "path": "/tts/history",
+      "function": "get_history"
+    },
+    {
+      "line": 1763,
+      "method": "DELETE",
+      "path": "/tts/history/{history_id}",
+      "function": "delete_history"
+    },
+    {
+      "line": 1776,
+      "method": "DELETE",
+      "path": "/tts/history",
+      "function": "clear_history"
+    },
+    {
+      "line": 1809,
+      "method": "GET",
+      "path": "/tts/library",
+      "function": "audio_library"
+    },
+    {
+      "line": 1822,
+      "method": "PATCH",
+      "path": "/tts/library/{task_id}/name",
+      "function": "rename_library_task"
+    },
+    {
+      "line": 1837,
+      "method": "POST",
+      "path": "/tts/library/{task_id}/trash",
+      "function": "trash_library_task"
+    },
+    {
+      "line": 1855,
+      "method": "POST",
+      "path": "/tts/library/{task_id}/open-folder",
+      "function": "open_library_task_folder"
+    },
+    {
+      "line": 1869,
+      "method": "POST",
+      "path": "/tts/library/{task_id}/restore",
+      "function": "restore_library_task"
+    },
+    {
+      "line": 1883,
+      "method": "DELETE",
+      "path": "/tts/library/{task_id}/permanent",
+      "function": "permanently_delete_library_task"
+    },
+    {
+      "line": 1899,
+      "method": "POST",
+      "path": "/tts/library/cleanup",
+      "function": "cleanup_storage"
+    }
+  ],
+  "findings": [
+    {
+      "line": 64,
+      "kind": "mkdir",
+      "text": "LOG_DIR.mkdir(parents=True, exist_ok=True)",
+      "function": "<module>"
+    },
+    {
+      "line": 138,
+      "kind": "exists",
+      "text": "if PAUSE_FILE.exists():",
+      "function": "_load_pause_config"
+    },
+    {
+      "line": 140,
+      "kind": "read_text",
+      "text": "cfg = json.loads(PAUSE_FILE.read_text(encoding=\"utf-8\"))",
+      "function": "_load_pause_config"
+    },
+    {
+      "line": 153,
+      "kind": "mkdir",
+      "text": "PAUSE_FILE.parent.mkdir(parents=True, exist_ok=True)",
+      "function": "_save_pause_config"
+    },
+    {
+      "line": 155,
+      "kind": "write_text",
+      "text": "PAUSE_FILE.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding=\"utf-8\")",
+      "function": "_save_pause_config"
+    },
+    {
+      "line": 290,
+      "kind": "mkdir",
+      "text": "d.mkdir(parents=True, exist_ok=True)",
+      "function": "task_dir"
+    },
+    {
+      "line": 468,
+      "kind": "exists",
+      "text": "if p.exists():",
+      "function": "voice_audio"
+    },
+    {
+      "line": 469,
+      "kind": "FileResponse",
+      "text": "return FileResponse(str(p), media_type=\"audio/mpeg\" if p.suffix == \".mp3\" else \"audio/wav\")",
+      "function": "voice_audio"
+    },
+    {
+      "line": 502,
+      "kind": "mkdir",
+      "text": "preview_dir.mkdir(parents=True, exist_ok=True)",
+      "function": "preview_tts"
+    },
+    {
+      "line": 709,
+      "kind": "exists",
+      "text": "if resume and chunk.get(\"status\") == \"done\" and compatible_cache and existing.exists() and existing.stat().st_size > 0:",
+      "function": "_run_generation"
+    },
+    {
+      "line": 1024,
+      "kind": "move",
+      "text": "txt = c[\"text\"].strip().replace(\"\\n\", \" \")",
+      "function": "merge_chunks"
+    },
+    {
+      "line": 1048,
+      "kind": "move",
+      "text": "escaped = Path(path).resolve().as_posix().replace(\"'\", \"'\\\\''\")",
+      "function": "merge_chunks"
+    },
+    {
+      "line": 1055,
+      "kind": "exists",
+      "text": "if not silence_path.exists():",
+      "function": "merge_chunks"
+    },
+    {
+      "line": 1058,
+      "kind": "move",
+      "text": "silence_escaped = silence_path.resolve().as_posix().replace(\"'\", \"'\\\\''\")",
+      "function": "merge_chunks"
+    },
+    {
+      "line": 1060,
+      "kind": "write_text",
+      "text": "concat_file.write_text(\"\\n\".join(concat_lines), encoding=\"utf-8\")",
+      "function": "merge_chunks"
+    },
+    {
+      "line": 1069,
+      "kind": "subprocess",
+      "text": "wav_result = subprocess.run(wav_cmd, capture_output=True, text=True, encoding=\"utf-8\", errors=\"replace\")",
+      "function": "merge_chunks"
+    },
+    {
+      "line": 1076,
+      "kind": "subprocess",
+      "text": "mp3_result = subprocess.run(mp3_cmd, capture_output=True, text=True, encoding=\"utf-8\", errors=\"replace\")",
+      "function": "merge_chunks"
+    },
+    {
+      "line": 1079,
+      "kind": "write_text",
+      "text": "(td / \"final.srt\").write_text(\"\\n\".join(srt_lines), encoding=\"utf-8\")",
+      "function": "merge_chunks"
+    },
+    {
+      "line": 1116,
+      "kind": "write_text",
+      "text": "(td / \"final.srt\").write_text(\"\\n\".join(srt_lines), encoding=\"utf-8\")",
+      "function": "merge_chunks"
+    },
+    {
+      "line": 1153,
+      "kind": "write_text",
+      "text": "(td / \"segments.json\").write_text(json.dumps(segments, ensure_ascii=False), encoding=\"utf-8\")",
+      "function": "_save_segments_meta"
+    },
+    {
+      "line": 1158,
+      "kind": "exists",
+      "text": "if not meta_path.exists():",
+      "function": "_load_segments_meta"
+    },
+    {
+      "line": 1161,
+      "kind": "read_text",
+      "text": "return json.loads(meta_path.read_text(encoding=\"utf-8\"))",
+      "function": "_load_segments_meta"
+    },
+    {
+      "line": 1173,
+      "kind": "exists",
+      "text": "if not file_path.exists():",
+      "function": "download_file"
+    },
+    {
+      "line": 1180,
+      "kind": "exists",
+      "text": "if srt_path.exists():",
+      "function": "download_file"
+    },
+    {
+      "line": 1181,
+      "kind": "FileResponse",
+      "text": "return FileResponse(str(srt_path), media_type=\"text/plain\", headers={\"Content-Disposition\": 'attachment; filename=\"subtitles.srt\"'})",
+      "function": "download_file"
+    },
+    {
+      "line": 1208,
+      "kind": "FileResponse",
+      "text": "return FileResponse(str(file_path), media_type=media_type)",
+      "function": "download_file"
+    },
+    {
+      "line": 1270,
+      "kind": "write_text",
+      "text": "(task_dir(req.task_id) / \"final.srt\").write_text(result.content, encoding=\"utf-8\")",
+      "function": "export_srt"
+    },
+    {
+      "line": 1289,
+      "kind": "exists",
+      "text": "if td.exists():",
+      "function": "reset_task"
+    },
+    {
+      "line": 1293,
+      "kind": "exists",
+      "text": "if fp.exists():",
+      "function": "reset_task"
+    },
+    {
+      "line": 1295,
+      "kind": "iterdir",
+      "text": "for f in td.iterdir():",
+      "function": "reset_task"
+    },
+    {
+      "line": 1297,
+      "kind": "unlink",
+      "text": "f.unlink()",
+      "function": "reset_task"
+    },
+    {
+      "line": 1376,
+      "kind": "glob",
+      "text": "if p_new.exists() and any(p_new.glob(\"*.onnx\")):",
+      "function": "_get_rdef_local_dir"
+    },
+    {
+      "line": 1376,
+      "kind": "exists",
+      "text": "if p_new.exists() and any(p_new.glob(\"*.onnx\")):",
+      "function": "_get_rdef_local_dir"
+    },
+    {
+      "line": 1395,
+      "kind": "rglob",
+      "text": "if v3_dir.exists() and any(v3_dir.rglob(\"*.onnx\")) and moss_dir.exists() and any(moss_dir.rglob(\"*.onnx\")):",
+      "function": "_is_vieneu_downloaded"
+    },
+    {
+      "line": 1395,
+      "kind": "exists",
+      "text": "if v3_dir.exists() and any(v3_dir.rglob(\"*.onnx\")) and moss_dir.exists() and any(moss_dir.rglob(\"*.onnx\")):",
+      "function": "_is_vieneu_downloaded"
+    },
+    {
+      "line": 1427,
+      "kind": "exists",
+      "text": "existing = sum(1 for fp in rdef[\"files\"] if _local_path(local_dir, fp).exists())",
+      "function": "_build_catalog"
+    },
+    {
+      "line": 1484,
+      "kind": "exists",
+      "text": "downloaded_bytes = sum(sizes.get(fp,0) for fp in files if _local_path(local_dir, fp).exists())",
+      "function": "_download_resource"
+    },
+    {
+      "line": 1490,
+      "kind": "exists",
+      "text": "if target.exists():",
+      "function": "_download_resource"
+    },
+    {
+      "line": 1492,
+      "kind": "mkdir",
+      "text": "target.parent.mkdir(parents=True, exist_ok=True)",
+      "function": "_download_resource"
+    },
+    {
+      "line": 1499,
+      "kind": "open",
+      "text": "async with aiofiles.open(str(target), \"wb\") as f:",
+      "function": "_download_resource"
+    },
+    {
+      "line": 1552,
+      "kind": "mkdir",
+      "text": "local_dir.mkdir(parents=True, exist_ok=True)",
+      "function": "open_resource_folder"
+    },
+    {
+      "line": 1557,
+      "kind": "subprocess",
+      "text": "subprocess.Popen([\"open\", str(local_dir)])",
+      "function": "open_resource_folder"
+    },
+    {
+      "line": 1559,
+      "kind": "subprocess",
+      "text": "subprocess.Popen([\"xdg-open\", str(local_dir)])",
+      "function": "open_resource_folder"
+    },
+    {
+      "line": 1565,
+      "kind": "mkdir",
+      "text": "p.mkdir(parents=True, exist_ok=True)",
+      "function": "open_folder"
+    },
+    {
+      "line": 1570,
+      "kind": "subprocess",
+      "text": "subprocess.Popen([\"open\", str(p)])",
+      "function": "open_folder"
+    },
+    {
+      "line": 1572,
+      "kind": "subprocess",
+      "text": "subprocess.Popen([\"xdg-open\", str(p)])",
+      "function": "open_folder"
+    },
+    {
+      "line": 1604,
+      "kind": "mkdir",
+      "text": "CUSTOM_DICT_DIR.mkdir(parents=True, exist_ok=True)",
+      "function": "download_progress"
+    },
+    {
+      "line": 1609,
+      "kind": "exists",
+      "text": "if not path.exists():",
+      "function": "_read_csv"
+    },
+    {
+      "line": 1611,
+      "kind": "open",
+      "text": "with open(path, encoding=\"utf-8\", newline=\"\") as f:",
+      "function": "_read_csv"
+    },
+    {
+      "line": 1617,
+      "kind": "open",
+      "text": "with open(path, \"w\", encoding=\"utf-8\", newline=\"\") as f:",
+      "function": "_write_csv"
+    },
+    {
+      "line": 1740,
+      "kind": "mkdir",
+      "text": "HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)",
+      "function": "_save_history"
+    },
+    {
+      "line": 1742,
+      "kind": "exists",
+      "text": "if HISTORY_FILE.exists():",
+      "function": "_save_history"
+    },
+    {
+      "line": 1744,
+      "kind": "read_text",
+      "text": "history = json.loads(HISTORY_FILE.read_text(encoding=\"utf-8\"))",
+      "function": "_save_history"
+    },
+    {
+      "line": 1750,
+      "kind": "write_text",
+      "text": "HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding=\"utf-8\")",
+      "function": "_save_history"
+    },
+    {
+      "line": 1755,
+      "kind": "exists",
+      "text": "if HISTORY_FILE.exists():",
+      "function": "get_history"
+    },
+    {
+      "line": 1757,
+      "kind": "read_text",
+      "text": "return json.loads(HISTORY_FILE.read_text(encoding=\"utf-8\"))",
+      "function": "get_history"
+    },
+    {
+      "line": 1766,
+      "kind": "exists",
+      "text": "if HISTORY_FILE.exists():",
+      "function": "delete_history"
+    },
+    {
+      "line": 1768,
+      "kind": "read_text",
+      "text": "history = json.loads(HISTORY_FILE.read_text(encoding=\"utf-8\"))",
+      "function": "delete_history"
+    },
+    {
+      "line": 1772,
+      "kind": "write_text",
+      "text": "HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding=\"utf-8\")",
+      "function": "delete_history"
+    },
+    {
+      "line": 1778,
+      "kind": "write_text",
+      "text": "HISTORY_FILE.write_text(\"[]\", encoding=\"utf-8\")",
+      "function": "clear_history"
+    },
+    {
+      "line": 1895,
+      "kind": "rmtree",
+      "text": "shutil.rmtree(target)",
+      "function": "permanently_delete_library_task"
+    },
+    {
+      "line": 1904,
+      "kind": "exists",
+      "text": "if \"previews\" in categories and PREVIEW_DIR.exists():",
+      "function": "cleanup_storage"
+    },
+    {
+      "line": 1905,
+      "kind": "iterdir",
+      "text": "candidates.extend(item for item in PREVIEW_DIR.iterdir() if item.is_file())",
+      "function": "cleanup_storage"
+    },
+    {
+      "line": 1907,
+      "kind": "exists",
+      "text": "if \"audio_cache\" in categories and cache_audio.exists():",
+      "function": "cleanup_storage"
+    },
+    {
+      "line": 1908,
+      "kind": "rglob",
+      "text": "candidates.extend(item for item in cache_audio.rglob(\"*\") if item.is_file())",
+      "function": "cleanup_storage"
+    },
+    {
+      "line": 1911,
+      "kind": "exists",
+      "text": "ids = req.task_ids or [item.name for item in TRASH_DIR.iterdir() if item.is_dir()] if TRASH_DIR.exists() else []",
+      "function": "cleanup_storage"
+    },
+    {
+      "line": 1911,
+      "kind": "iterdir",
+      "text": "ids = req.task_ids or [item.name for item in TRASH_DIR.iterdir() if item.is_dir()] if TRASH_DIR.exists() else []",
+      "function": "cleanup_storage"
+    },
+    {
+      "line": 1928,
+      "kind": "unlink",
+      "text": "item.unlink()",
+      "function": "cleanup_storage"
+    },
+    {
+      "line": 1930,
+      "kind": "rmtree",
+      "text": "shutil.rmtree(item)",
+      "function": "cleanup_storage"
+    },
+    {
+      "line": 1949,
+      "kind": "open",
+      "text": "with open(DATA_DIR / \"worker-error.log\", \"w\", encoding=\"utf-8\") as f:",
+      "function": "cleanup_storage"
+    }
+  ]
+}

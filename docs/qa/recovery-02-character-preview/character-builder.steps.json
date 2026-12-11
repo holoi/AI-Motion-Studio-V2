@@ -1,0 +1,47 @@
+[
+  {
+    "wait": 2000
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('#actions [data-action=\"wave\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "eval": "JSON.stringify({a:'wave',t:(()=>{try{return document.querySelector('#preview')._rig._previewTl.time()}catch(e){return -1}})(),hasTl:!!document.querySelector('#preview')._rig?._previewTl})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('#actions [data-action=\"nod\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "eval": "JSON.stringify({a:'nod',t:(()=>{try{return document.querySelector('#preview')._rig._previewTl.time()}catch(e){return -1}})(),hasTl:!!document.querySelector('#preview')._rig?._previewTl})"
+  },
+  {
+    "screenshot": "docs/qa/recovery-02-character-preview/screenshots/builder-switch-action-nod.png"
+  },
+  {
+    "eval": "(()=>{const sel=document.getElementById('typeSelect')||document.getElementById('type'); if(!sel) return 'no'; const opts=[...sel.options].map(o=>o.value); return JSON.stringify(opts);})()"
+  },
+  {
+    "eval": "(()=>{const sel=document.getElementById('typeSelect')||document.getElementById('type'); if(!sel) return 'no'; const v=sel.value; const other=[...sel.options].find(o=>o.value!==v); if(other){sel.value=other.value; sel.dispatchEvent(new Event('change',{bubbles:true})); return other.value;} return 'none';})()"
+  },
+  {
+    "wait": 1500
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('#actions [data-action=\"wave\"]')||document.querySelector('#actions [data-action=\"idle\"]'); if(b){b.click(); return b.dataset.action;} return 'no';})()"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "eval": "JSON.stringify({afterTypeSwitch:true,t:(()=>{try{return document.querySelector('#preview')._rig._previewTl.time()}catch(e){return -1}})(),hasTl:!!document.querySelector('#preview')._rig?._previewTl})"
+  },
+  {
+    "screenshot": "docs/qa/recovery-02-character-preview/screenshots/builder-switch-type-wave.png"
+  }
+]

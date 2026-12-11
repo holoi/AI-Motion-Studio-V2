@@ -1,0 +1,184 @@
+{
+ "planId": "maintenance-02-execution-plan",
+ "createdAt": "2026-11-30 09:37:16",
+ "start": "2026-11-30 09:35:46",
+ "deadline": "2026-11-30 09:50:46",
+ "sourcePlan": "docs/maintenance/maintenance-01/cleanup-plan.json",
+ "approvedScope": {
+  "deletePaths": [
+   "tmp/chrome-run-8xfeyeih",
+   "tmp/chrome-run-fkvtodv8",
+   "tmp/chrome-run-kxtfqzt8",
+   "tmp/chrome-run-szdshqyx",
+   "tmp/m3-frames",
+   "tmp/node-compile-cache",
+   "tmp/pet-seen-4bsdd52g",
+   "tmp/pet-seen-_c5bsqjt",
+   "tmp/pet-seen-fvrkpce0",
+   "tmp/puppeteer_dev_chrome_profile-3uj2ES",
+   "tmp/puppeteer_dev_chrome_profile-OEJc5Y",
+   "tmp/puppeteer_dev_chrome_profile-a61l6V",
+   "tmp/puppeteer_dev_chrome_profile-bWILAV",
+   "tmp/puppeteer_dev_chrome_profile-cX28Lu",
+   "tmp/puppeteer_dev_chrome_profile-pmgwEj",
+   "tmp/scoped_dir11168_1219555552",
+   "tmp/scoped_dir11244_1309898510",
+   "tmp/scoped_dir1500_1735282390",
+   "tmp/scoped_dir18300_595945096",
+   "tmp/scoped_dir23068_251629518",
+   "tmp/scoped_dir26636_268663235",
+   "tmp/scoped_dir27764_1181205984",
+   "tmp/scoped_dir29772_984252425",
+   "tmp/scoped_dir31080_1035425444",
+   "tmp/scoped_dir32032_1430200583",
+   "tmp/scoped_dir33356_494299577",
+   "tmp/scoped_dir33944_1470764390",
+   "tmp/scoped_dir35684_223186691",
+   "tmp/scoped_dir36684_1222713829",
+   "tmp/scoped_dir5076_913341389",
+   "tmp/scoped_dir7672_975523062",
+   "tmp/scoped_dir9000_565864437",
+   "tmp/tmp0qeoc6km",
+   "tmp/tmpqijxjggc",
+   "tmp/tmpu9tbh8rk",
+   "tmp/tmpx9h76gfl"
+  ],
+  "archiveCandidates": [
+   "v2/data/director/projects/m4-story.json",
+   "v2/data/director/projects/m5_p035ab801dd8.json",
+   "v2/data/director/projects/m5_p092d737a4c0.json",
+   "v2/data/director/projects/m5_p1e2a22e7e8c.json",
+   "v2/data/director/projects/m5_p32552f7cc58.json",
+   "v2/data/director/projects/m5_p3aa17432af5.json",
+   "v2/data/director/projects/m5_p3f944574fee.json",
+   "v2/data/director/projects/m5_p420580935c5.json",
+   "v2/data/director/projects/m5_p470ff23d9be.json",
+   "v2/data/director/projects/m5_p638b7ff7e72.json",
+   "v2/data/director/projects/m5_p756aaf753ea.json",
+   "v2/data/director/projects/m5_p868438c91da.json",
+   "v2/data/director/projects/m5_p8d00a28f901.json",
+   "v2/data/director/projects/m5_p96a990dc9ba.json",
+   "v2/data/director/projects/m5_pac22cd3a579.json",
+   "v2/data/director/projects/m5_pd377dc38561.json",
+   "v2/data/director/projects/m5_pe443b86a8b0.json",
+   "v2/data/director/projects/m5_peae2295e392.json",
+   "v2/data/director/projects/m5_pf03c2272471.json",
+   "v2/data/director/projects/m5_pf04869e8120.json",
+   "v2/data/director/projects/m5_pf4edc81443b.json",
+   "v2/data/director/projects/m5_pf6e616dbbdd.json",
+   "v2/data/director/projects/m5_pfff52b12982.json"
+  ]
+ },
+ "safetyDecisions": {
+  "delete": "all 36 revalidated: size unchanged, untracked, no cmdline ref, no reparse",
+  "archiveApproved": [
+   "v2/data/director/projects/m5_p035ab801dd8.json",
+   "v2/data/director/projects/m5_p1e2a22e7e8c.json",
+   "v2/data/director/projects/m5_p32552f7cc58.json",
+   "v2/data/director/projects/m5_p3aa17432af5.json",
+   "v2/data/director/projects/m5_p3f944574fee.json",
+   "v2/data/director/projects/m5_p420580935c5.json",
+   "v2/data/director/projects/m5_p470ff23d9be.json",
+   "v2/data/director/projects/m5_p638b7ff7e72.json",
+   "v2/data/director/projects/m5_p756aaf753ea.json",
+   "v2/data/director/projects/m5_p868438c91da.json",
+   "v2/data/director/projects/m5_p8d00a28f901.json",
+   "v2/data/director/projects/m5_p96a990dc9ba.json",
+   "v2/data/director/projects/m5_pac22cd3a579.json",
+   "v2/data/director/projects/m5_pd377dc38561.json",
+   "v2/data/director/projects/m5_pe443b86a8b0.json",
+   "v2/data/director/projects/m5_peae2295e392.json",
+   "v2/data/director/projects/m5_pf03c2272471.json",
+   "v2/data/director/projects/m5_pf04869e8120.json",
+   "v2/data/director/projects/m5_pf4edc81443b.json",
+   "v2/data/director/projects/m5_pf6e616dbbdd.json",
+   "v2/data/director/projects/m5_pfff52b12982.json"
+  ],
+  "archiveSkipped": [
+   {
+    "path": "v2/data/director/projects/m4-story.json",
+    "reasons": [
+     "TRACKED_FILES",
+     "ACTIVE_TOOL_REFERENCE"
+    ]
+   },
+   {
+    "path": "v2/data/director/projects/m5_p092d737a4c0.json",
+    "reasons": [
+     "ACTIVE_JOB_SCENE"
+    ]
+   }
+  ]
+ },
+ "protected": {
+  "files": [
+   {
+    "path": "characters/v2-records.js",
+    "exists": true,
+    "size": 15067,
+    "sha256": "d97e76cdea29123f4f3ea64e786f27ee8be9cf29a3c3a22d09558e0be5c3075c"
+   },
+   {
+    "path": "dist/character.iife.js",
+    "exists": true,
+    "size": 1433404,
+    "sha256": "421e8e396a8bdbaa76e31eeb26a913a10e6c836373ce6d623f9742b69f5046d7"
+   },
+   {
+    "path": "dist/character.slim.js",
+    "exists": true,
+    "size": 939863,
+    "sha256": "e504fa09543f06cdd2ecef242518e8123f5da1f3dfbc09651528ee1c86fee05e"
+   },
+   {
+    "path": "v2/output/m5-8-2-anthropomorphic-dialogue.mp4",
+    "exists": true,
+    "size": 1126198,
+    "sha256": "bba041e80fd394da5c485dd128a77d97976a095f5cd120400180824c2d78906e"
+   },
+   {
+    "path": "v2/output/m582_anthro_dialogue-director-v2-9b3b8d71af71.mp4",
+    "exists": true,
+    "size": 1126198,
+    "sha256": "bba041e80fd394da5c485dd128a77d97976a095f5cd120400180824c2d78906e"
+   }
+  ],
+  "projects": [
+   "m582_anthro_dialogue",
+   "m5_pm581_stabilize",
+   "m5_pm58anthroqa",
+   "m5_p6fd18ed3191",
+   "m5_p877be90ae19",
+   "m5_p26def00b958",
+   "m5_2_timing_probe",
+   "m5_pd28702ad7b4",
+   "m5_pbfd1423419c"
+  ],
+  "characters": [
+   "qa_anthro_capybara",
+   "u_anthro_m581_a",
+   "u_anthro_m581_b"
+  ],
+  "mp4s": [
+   "v2/output/m5-8-2-anthropomorphic-dialogue.mp4",
+   "v2/output/m582_anthro_dialogue-director-v2-9b3b8d71af71.mp4"
+  ]
+ },
+ "timeoutsSeconds": {
+  "git": 30,
+  "process": 20,
+  "http": 15,
+  "inventory": 90,
+  "hash": 60,
+  "cleanup": 90,
+  "archive": 90,
+  "startup": 60,
+  "smoke": 90
+ },
+ "flags": {
+  "approvedByUser": true,
+  "dryRun": false,
+  "sourceModified": false,
+  "wildcardUsed": false
+ }
+}

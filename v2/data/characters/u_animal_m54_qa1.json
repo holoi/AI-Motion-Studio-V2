@@ -1,0 +1,33 @@
+{
+  "id": "u_animal_m54_qa1",
+  "type": "animal",
+  "name": "QA thú M5.4",
+  "group": "Động vật",
+  "characterType": "animal",
+  "rigFamily": "quadruped",
+  "baseSpecies": "cat",
+  "base": "cat",
+  "configVersion": 1,
+  "wear": [
+    "cone"
+  ],
+  "config": {
+    "colors": {
+      "fur": "#778899"
+    },
+    "shape": {
+      "headSize": 1.1
+    }
+  },
+  "runtimeRequirements": {
+    "runtime": "0.81.0",
+    "rig": "quadruped"
+  },
+  "source": "V2 Universal Character Builder · native pet runtime",
+  "reviewStatus": "draft",
+  "license": "MIT (upstream-derived)",
+  "thumbnail": "/v2/data/characters/thumbs/u_animal_m54_qa1.png",
+  "createdAt": "2026-11-29T03:47:24+00:00",
+  "updatedAt": "2026-11-29T03:47:24+00:00",
+  "version": 1
+}

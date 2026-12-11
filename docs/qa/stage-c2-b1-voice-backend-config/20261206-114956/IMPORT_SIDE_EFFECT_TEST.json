@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "T02",
+      "name": "QA path resolution / no side effect from resolve()",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T05",
+      "name": "QA import creates only in QA root",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T06",
+      "name": "Invalid import no production side effect",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T08",
+      "name": "Resolve pure no side effect",
+      "status": "PASS",
+      "stdout_result": "OK"
+    }
+  ],
+  "note": "Import-time side effects (mkdir custom_dict/output + HF cache dirs + HF env) occur only after validation and only inside QA run root for QA mode. Invalid config fails closed before side effects."
+}

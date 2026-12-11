@@ -1,0 +1,166 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>M5.12 exact-60fps motion probe</title>
+<style>
+  body { margin: 0; background: #101820; color: #e8f2f6; font: 12px system-ui, sans-serif; }
+  .stage { position: relative; width: 900px; height: 540px; }
+  .host { position: absolute; top: 20px; left: 20px; width: 300px; height: 300px; }
+  pre { position: absolute; left: 340px; top: 20px; width: 540px; white-space: pre-wrap; }
+  #result { display: none; }
+</style>
+<div class="stage">
+  <div class="host" id="human"></div>
+  <pre id="result">PENDING</pre>
+</div>
+<script src="/v2/scenes/m4_m5_pm58anthroqa_s1/gsap.min.js"></script>
+<script type="module">
+const result = document.getElementById('result');
+const FPS = 60;
+const round = (n, d = 6) => Number.isFinite(n) ? Math.round(n * 10 ** d) / 10 ** d : null;
+const rect = (el) => { const r = el.getBoundingClientRect(); return { l: round(r.left, 4), t: round(r.top, 4), r: round(r.right, 4), b: round(r.bottom, 4), w: round(r.width, 4), h: round(r.height, 4) }; };
+// Same sole contact-point method as M5.9/M5.10: lowest 0.5px patch of the shoe path.
+const sole = (group, path) => {
+  if (!group || !path) return null;
+  const m = group.getScreenCTM();
+  if (!m) return null;
+  const pts = [], n = 96, len = path.getTotalLength();
+  for (let i = 0; i <= n; i++) {
+    const p = path.getPointAtLength(len * i / n), q = new DOMPoint(p.x, p.y).matrixTransform(m);
+    pts.push({ x: q.x, y: q.y });
+  }
+  const best = Math.max(...pts.map((p) => p.y));
+  const patch = pts.filter((p) => p.y >= best - 0.5);
+  return { x: round(patch.reduce((a, p) => a + p.x, 0) / patch.length, 4), y: round(best, 4), patch: patch.length };
+};
+const measureRest = (rig) => {
+  const g = rig.el;
+  return {
+    soleL: sole(g.banChanGL, g.banNgL && g.banNgL.querySelector('path')),
+    soleR: sole(g.banChanGR, g.banNgR && g.banNgR.querySelector('path')),
+    huong: round(rig.s.huong, 6), x: round(rig.s.x, 6),
+  };
+};
+// EXACT grid: frameIndex / FPS is passed straight to totalTime, never rounded.
+// The endpoint at the true duration is sampled separately and excluded from velocity stats.
+const sampleTimes = (duration) => {
+  const count = Math.floor(duration * FPS + 1e-9);
+  const out = [];
+  for (let i = 0; i <= count; i++) out.push({ frameIndex: i, time_s: i / FPS, isEndpoint: false });
+  const last = out[out.length - 1].time_s;
+  if (duration - last > 1e-9) out.push({ frameIndex: null, time_s: duration, isEndpoint: true });
+  return out;
+};
+const sampleRig = (rig, timeline, info) => {
+  timeline.totalTime(info.time_s, false);
+  const g = rig.el;
+  const left = g.banChanGL ? rect(g.banChanGL) : null;
+  const right = g.banChanGR ? rect(g.banChanGR) : null;
+  const head = g.dau ? rect(g.dau) : null;
+  const soleL = sole(g.banChanGL, g.banNgL && g.banNgL.querySelector('path'));
+  const soleR = sole(g.banChanGR, g.banNgR && g.banNgR.querySelector('path'));
+  return {
+    frameIndex: info.frameIndex, time_s: info.time_s, isEndpoint: info.isEndpoint,
+    x: round(rig.s.x, 6), y: round(rig.s.y, 6), huong: round(rig.s.huong, 6),
+    left, right, head, soleL, soleR,
+    legs: { duiL: round(rig.s.duiL, 6), ongL: round(rig.s.ongL, 6), duiR: round(rig.s.duiR, 6), ongR: round(rig.s.ongR, 6) },
+    face: { cuoi: round(rig.s.cuoi, 6), mieng: round(rig.s.mieng, 6), matY: round(rig.s.matY, 6), dau: round(rig.s.dau, 6) },
+  };
+};
+const samplingMeta = (duration, infos) => {
+  const grid = infos.filter((f) => !f.isEndpoint);
+  const dts = [];
+  for (let i = 1; i < grid.length; i++) dts.push(grid[i].time_s - grid[i - 1].time_s);
+  const sorted = [...dts].sort((a, b) => a - b);
+  const dup = new Set(grid.map((f) => f.time_s)).size !== grid.length;
+  const off = dts.filter((d) => Math.abs(d - 1 / FPS) > 1e-9).length;
+  return {
+    fps: FPS, duration: round(duration, 9), sample_count: infos.length, grid_frames: grid.length,
+    endpoint_added: infos.some((f) => f.isEndpoint), endpoint_time: infos.some((f) => f.isEndpoint) ? round(duration, 9) : null,
+    grid_first_time: round(grid[0].time_s, 9), grid_last_time: round(grid[grid.length - 1].time_s, 9),
+    dt_min: dts.length ? round(sorted[0], 12) : null,
+    dt_median: dts.length ? round(sorted[Math.floor(sorted.length / 2)], 12) : null,
+    dt_max: dts.length ? round(sorted[sorted.length - 1], 12) : null,
+    duplicate_timestamps: dup, off_step_intervals: off,
+  };
+};
+try {
+  const { createCharacter, sequence } = await import('/runtime/index.js');
+  const human = createCharacter(document.getElementById('human'), { id: 'vet', config: null });
+  const rig = human.rig;
+  const runs = {};
+  const buildDirect = (name, action, args, expected, extra = {}) => {
+    rig.datNghi();
+    const restGroundStart = measureRest(rig);
+    if (extra.pre) extra.pre(rig);
+    const tl = rig[action](...args);
+    const duration = tl.duration();
+    const infos = sampleTimes(duration);
+    const frames = infos.map((info) => sampleRig(rig, tl, info));
+    const end = frames[frames.length - 1];
+    tl.kill();
+    rig.datNghi();
+    const restGroundEnd = measureRest(rig);
+    runs[name] = {
+      name, builder: 'direct', duration: round(duration, 9), expected_final_x: expected,
+      walkWindow: { start: 0, settleStart: Math.max(0, duration - 0.5), settleEnd: duration },
+      sampling: samplingMeta(duration, infos), restGroundStart, restGroundEnd,
+      final: { x: end.x, huong: end.huong, legs: end.legs, time_s: end.time_s },
+      frames, ...extra.meta,
+    };
+  };
+  const buildSeq = (name, steps, expected, gap = 0.1, walkWindow = null) => {
+    rig.datNghi();
+    const restGroundStart = measureRest(rig);
+    const tl = sequence(rig, steps, { gap, breathe: false, sampleRate: 240 });
+    const duration = tl.duration();
+    const infos = sampleTimes(duration);
+    const frames = infos.map((info) => sampleRig(rig, tl, info));
+    const end = frames[frames.length - 1];
+    tl.kill();
+    rig.datNghi();
+    const restGroundEnd = measureRest(rig);
+    runs[name] = {
+      name, builder: 'sequence-240', duration: round(duration, 9), expected_final_x: expected,
+      walkWindow, sampling: samplingMeta(duration, infos), restGroundStart, restGroundEnd,
+      final: { x: end.x, huong: end.huong, legs: end.legs, time_s: end.time_s },
+      frames,
+    };
+  };
+
+  // 1–2: core walk, direct runtime timeline (no sequence baking).
+  buildDirect('walk_right', 'walk', [4, 140], 140);
+  buildDirect('walk_left', 'walk', [4, -140], -140);
+  // 3–4: transitions, same fixtures as M5.10/M5.11.
+  buildSeq('walk_idle', [['idle', 1], ['walk', 4, 120], ['idle', 1]], 120, 0.1,
+    { start: 1.1, end: 3.12, settleStart: 2.62, settleEnd: 3.12, direction: 1 });
+  buildSeq('walk_turn_idle', [['idle', 1], ['walk', 4, 120], ['turn', 'right', 0.5, 0.6], ['idle', 1]], 120, 0.1,
+    { start: 1.1, end: 3.12, settleStart: 2.62, settleEnd: 3.12, direction: 1 });
+  // 5: short walk => SIDESTEP branch, old #khep (no foot-lock).
+  buildDirect('walk_short', 'walk', [4, 40], 40);
+  // 6: cross-side => start facing left, walk right; held=-1 => old #khep fallback.
+  buildDirect('walk_cross_side', 'walk', [4, 100], 100, {
+    pre: (r) => { r.s.huong = -1; r.apDung(); },
+    meta: { cross_side_pre_huong: -1, note: 'held=-1 before walk right, fallback path' },
+  });
+
+  const errs = [];
+  for (const [name, run] of Object.entries(runs)) {
+    if (!run.frames.length) errs.push(`${name}: no frames`);
+    if (run.sampling.duplicate_timestamps) errs.push(`${name}: duplicate timestamps`);
+    if (run.sampling.off_step_intervals) errs.push(`${name}: ${run.sampling.off_step_intervals} off-step intervals`);
+    for (const f of run.frames) {
+      for (const [k, r] of [['left', f.left], ['right', f.right], ['head', f.head], ['soleL', f.soleL], ['soleR', f.soleR]]) {
+        if (!r) errs.push(`${name} ${f.time_s}s ${k} missing`);
+      }
+      if (!Number.isFinite(f.x) || !Number.isFinite(f.y) || !Number.isFinite(f.huong)) errs.push(`${name} ${f.time_s}s non-finite state`);
+    }
+    if (!Number.isFinite(run.restGroundStart.soleL?.y) || !Number.isFinite(run.restGroundStart.soleR?.y)) errs.push(`${name}: rest ground missing`);
+    if (!Number.isFinite(run.restGroundEnd.soleL?.y) || !Number.isFinite(run.restGroundEnd.soleR?.y)) errs.push(`${name}: end rest ground missing`);
+  }
+  result.textContent = JSON.stringify({ ok: !errs.length, errors: errs.slice(0, 30), fps: FPS, runs });
+} catch (error) {
+  result.textContent = JSON.stringify({ ok: false, error: String(error && error.stack || error) });
+}
+</script>
+</body>
+</html>

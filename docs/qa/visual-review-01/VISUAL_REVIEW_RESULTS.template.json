@@ -1,0 +1,116 @@
+{
+  "review_session": "VISUAL-REVIEW-01",
+  "prepared_at": "2026-12-04",
+  "workspace": "D:/AI-Motion-Studio-V2",
+  "status": "PENDING_USER",
+  "reviewer": "",
+  "reviewed_at": null,
+  "allowed_verdicts": [
+    "ACCEPTED",
+    "REJECTED",
+    "NEEDS_REVIEW"
+  ],
+  "instructions": "Open VISUAL_REVIEW.html, review each item (static frames + live preview), choose a verdict, enter a defect note when rejected, then copy the generated JSON back into the chat. Do not change the repository status before the review is submitted.",
+  "items": [
+    {
+      "id": "speak",
+      "label": "Scene action - Speak",
+      "live_url": "http://127.0.0.1:8392/v2/scene.html",
+      "evidence": "RECOVERY-05 corrected seek frames 0/25/50/75/100%",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": ""
+    },
+    {
+      "id": "point",
+      "label": "Scene action - Point",
+      "live_url": "http://127.0.0.1:8392/v2/scene.html",
+      "evidence": "RECOVERY-05 corrected seek frames 0/25/50/75/100%",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": ""
+    },
+    {
+      "id": "expression_happy",
+      "label": "Scene expression - Happy",
+      "live_url": "http://127.0.0.1:8392/v2/scene.html",
+      "evidence": "VISUAL-REVIEW-01 supplemental captures (peak/settle); preview panel crops lower face",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": ""
+    },
+    {
+      "id": "expression_sad",
+      "label": "Scene expression - Sad",
+      "live_url": "http://127.0.0.1:8392/v2/scene.html",
+      "evidence": "VISUAL-REVIEW-01 supplemental captures (peak/settle); preview panel crops lower face",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": ""
+    },
+    {
+      "id": "expression_angry",
+      "label": "Scene expression - Angry",
+      "live_url": "http://127.0.0.1:8392/v2/scene.html",
+      "evidence": "VISUAL-REVIEW-01 supplemental captures (peak/settle); preview panel crops lower face",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": ""
+    },
+    {
+      "id": "expression_surprised",
+      "label": "Scene expression - Surprised",
+      "live_url": "http://127.0.0.1:8392/v2/scene.html",
+      "evidence": "VISUAL-REVIEW-01 supplemental captures (peak/settle); preview panel crops lower face",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": ""
+    },
+    {
+      "id": "library_wave",
+      "label": "Character Library - Wave",
+      "live_url": "http://127.0.0.1:8392/v2/library.html",
+      "evidence": "RECOVERY-02 frames 0/25/50/75/100% (approx.)",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": ""
+    },
+    {
+      "id": "library_nod",
+      "label": "Character Library - Nod",
+      "live_url": "http://127.0.0.1:8392/v2/library.html",
+      "evidence": "RECOVERY-02 frames 0/25/50/75/100% (approx.)",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": ""
+    },
+    {
+      "id": "builder_wave",
+      "label": "Character Builder - Wave",
+      "live_url": "http://127.0.0.1:8392/v2/builder.html",
+      "evidence": "VISUAL-REVIEW-01 supplemental captures at t=0/400/800/1200/1700 ms",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": ""
+    },
+    {
+      "id": "builder_nod",
+      "label": "Character Builder - Nod",
+      "live_url": "http://127.0.0.1:8392/v2/builder.html",
+      "evidence": "VISUAL-REVIEW-01 supplemental captures at t=0/400/800/1200/1700 ms",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": ""
+    }
+  ]
+}

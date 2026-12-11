@@ -1,0 +1,2064 @@
+{
+  "exists": true,
+  "isDir": true,
+  "entries": [
+    {
+      "path": "audio",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795931273567218400
+    },
+    {
+      "path": "audio/032d35e76625",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795876128399929800
+    },
+    {
+      "path": "audio/032d35e76625/chunk_0.wav",
+      "isDir": false,
+      "size": 219126,
+      "mtimeNs": 1795876123244893800
+    },
+    {
+      "path": "audio/032d35e76625/chunk_1.wav",
+      "isDir": false,
+      "size": 94482,
+      "mtimeNs": 1795876123581490500
+    },
+    {
+      "path": "audio/032d35e76625/chunk_2.wav",
+      "isDir": false,
+      "size": 203254,
+      "mtimeNs": 1795876124041272200
+    },
+    {
+      "path": "audio/032d35e76625/chunk_3.wav",
+      "isDir": false,
+      "size": 190852,
+      "mtimeNs": 1795876124385554300
+    },
+    {
+      "path": "audio/032d35e76625/chunk_4.wav",
+      "isDir": false,
+      "size": 97042,
+      "mtimeNs": 1795876124646191300
+    },
+    {
+      "path": "audio/032d35e76625/final.mp3",
+      "isDir": false,
+      "size": 864173,
+      "mtimeNs": 1795876128392892100
+    },
+    {
+      "path": "audio/032d35e76625/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795876128395880200
+    },
+    {
+      "path": "audio/032d35e76625/final.wav",
+      "isDir": false,
+      "size": 950122,
+      "mtimeNs": 1795876128198020800
+    },
+    {
+      "path": "audio/032d35e76625/segments.json",
+      "isDir": false,
+      "size": 868,
+      "mtimeNs": 1795876124653197100
+    },
+    {
+      "path": "audio/032d35e76625/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10584,
+      "mtimeNs": 1795876128398944100
+    },
+    {
+      "path": "audio/0465c7314756",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795878904015476600
+    },
+    {
+      "path": "audio/0465c7314756/chunk_0.wav",
+      "isDir": false,
+      "size": 218614,
+      "mtimeNs": 1795878899267309100
+    },
+    {
+      "path": "audio/0465c7314756/chunk_1.wav",
+      "isDir": false,
+      "size": 110866,
+      "mtimeNs": 1795878899472586300
+    },
+    {
+      "path": "audio/0465c7314756/chunk_2.wav",
+      "isDir": false,
+      "size": 109330,
+      "mtimeNs": 1795878899744261900
+    },
+    {
+      "path": "audio/0465c7314756/chunk_3.wav",
+      "isDir": false,
+      "size": 202116,
+      "mtimeNs": 1795878900157930500
+    },
+    {
+      "path": "audio/0465c7314756/chunk_4.wav",
+      "isDir": false,
+      "size": 146308,
+      "mtimeNs": 1795878900434380400
+    },
+    {
+      "path": "audio/0465c7314756/final.mp3",
+      "isDir": false,
+      "size": 848500,
+      "mtimeNs": 1795878904011964400
+    },
+    {
+      "path": "audio/0465c7314756/final.srt",
+      "isDir": false,
+      "size": 573,
+      "mtimeNs": 1795878904013959600
+    },
+    {
+      "path": "audio/0465c7314756/final.wav",
+      "isDir": false,
+      "size": 932574,
+      "mtimeNs": 1795878903806280800
+    },
+    {
+      "path": "audio/0465c7314756/segments.json",
+      "isDir": false,
+      "size": 863,
+      "mtimeNs": 1795878900440387800
+    },
+    {
+      "path": "audio/0465c7314756/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10344,
+      "mtimeNs": 1795878904015476600
+    },
+    {
+      "path": "audio/0b924b44f865",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795873644021174200
+    },
+    {
+      "path": "audio/0b924b44f865/chunk_0.wav",
+      "isDir": false,
+      "size": 222710,
+      "mtimeNs": 1795873640304271000
+    },
+    {
+      "path": "audio/0b924b44f865/chunk_1.wav",
+      "isDir": false,
+      "size": 89874,
+      "mtimeNs": 1795873640477806200
+    },
+    {
+      "path": "audio/0b924b44f865/chunk_2.wav",
+      "isDir": false,
+      "size": 201206,
+      "mtimeNs": 1795873640786203700
+    },
+    {
+      "path": "audio/0b924b44f865/chunk_3.wav",
+      "isDir": false,
+      "size": 192900,
+      "mtimeNs": 1795873641102918600
+    },
+    {
+      "path": "audio/0b924b44f865/chunk_4.wav",
+      "isDir": false,
+      "size": 98578,
+      "mtimeNs": 1795873641274678900
+    },
+    {
+      "path": "audio/0b924b44f865/final.mp3",
+      "isDir": false,
+      "size": 865218,
+      "mtimeNs": 1795873644016218800
+    },
+    {
+      "path": "audio/0b924b44f865/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795873644019648700
+    },
+    {
+      "path": "audio/0b924b44f865/final.wav",
+      "isDir": false,
+      "size": 950566,
+      "mtimeNs": 1795873643792397300
+    },
+    {
+      "path": "audio/0b924b44f865/segments.json",
+      "isDir": false,
+      "size": 872,
+      "mtimeNs": 1795873641282700600
+    },
+    {
+      "path": "audio/0b924b44f865/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10367,
+      "mtimeNs": 1795873644021174200
+    },
+    {
+      "path": "audio/1fa22999ba03",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795879454588781500
+    },
+    {
+      "path": "audio/1fa22999ba03/chunk_0.wav",
+      "isDir": false,
+      "size": 223222,
+      "mtimeNs": 1795879450826146400
+    },
+    {
+      "path": "audio/1fa22999ba03/chunk_1.wav",
+      "isDir": false,
+      "size": 93458,
+      "mtimeNs": 1795879450944371600
+    },
+    {
+      "path": "audio/1fa22999ba03/chunk_2.wav",
+      "isDir": false,
+      "size": 205302,
+      "mtimeNs": 1795879451200141700
+    },
+    {
+      "path": "audio/1fa22999ba03/chunk_3.wav",
+      "isDir": false,
+      "size": 191364,
+      "mtimeNs": 1795879451449286800
+    },
+    {
+      "path": "audio/1fa22999ba03/chunk_4.wav",
+      "isDir": false,
+      "size": 99090,
+      "mtimeNs": 1795879451574412000
+    },
+    {
+      "path": "audio/1fa22999ba03/final.mp3",
+      "isDir": false,
+      "size": 871488,
+      "mtimeNs": 1795879454585787700
+    },
+    {
+      "path": "audio/1fa22999ba03/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795879454587788300
+    },
+    {
+      "path": "audio/1fa22999ba03/final.wav",
+      "isDir": false,
+      "size": 957754,
+      "mtimeNs": 1795879454415134400
+    },
+    {
+      "path": "audio/1fa22999ba03/segments.json",
+      "isDir": false,
+      "size": 872,
+      "mtimeNs": 1795879451579952700
+    },
+    {
+      "path": "audio/1fa22999ba03/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10588,
+      "mtimeNs": 1795879454588781500
+    },
+    {
+      "path": "audio/206883da9a6a",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795762458781498000
+    },
+    {
+      "path": "audio/206883da9a6a/chunk_0.wav",
+      "isDir": false,
+      "size": 164740,
+      "mtimeNs": 1795762440941655900
+    },
+    {
+      "path": "audio/206883da9a6a/chunk_1.wav",
+      "isDir": false,
+      "size": 112004,
+      "mtimeNs": 1795762441352850700
+    },
+    {
+      "path": "audio/206883da9a6a/chunk_2.wav",
+      "isDir": false,
+      "size": 137092,
+      "mtimeNs": 1795762441817675100
+    },
+    {
+      "path": "audio/206883da9a6a/chunk_3.wav",
+      "isDir": false,
+      "size": 218102,
+      "mtimeNs": 1795762442847961000
+    },
+    {
+      "path": "audio/206883da9a6a/chunk_4.wav",
+      "isDir": false,
+      "size": 170884,
+      "mtimeNs": 1795762443596400900
+    },
+    {
+      "path": "audio/206883da9a6a/chunk_5.wav",
+      "isDir": false,
+      "size": 81170,
+      "mtimeNs": 1795762443869975600
+    },
+    {
+      "path": "audio/206883da9a6a/chunk_6.wav",
+      "isDir": false,
+      "size": 210934,
+      "mtimeNs": 1795762444873041100
+    },
+    {
+      "path": "audio/206883da9a6a/chunk_7.wav",
+      "isDir": false,
+      "size": 322038,
+      "mtimeNs": 1795762446590789200
+    },
+    {
+      "path": "audio/206883da9a6a/chunk_8.wav",
+      "isDir": false,
+      "size": 177028,
+      "mtimeNs": 1795762447480131600
+    },
+    {
+      "path": "audio/206883da9a6a/chunk_9.wav",
+      "isDir": false,
+      "size": 143122,
+      "mtimeNs": 1795762448040200700
+    },
+    {
+      "path": "audio/206883da9a6a/final.mp3",
+      "isDir": false,
+      "size": 1842198,
+      "mtimeNs": 1795762458772505300
+    },
+    {
+      "path": "audio/206883da9a6a/final.srt",
+      "isDir": false,
+      "size": 1201,
+      "mtimeNs": 1795762458777497600
+    },
+    {
+      "path": "audio/206883da9a6a/final.wav",
+      "isDir": false,
+      "size": 2027786,
+      "mtimeNs": 1795762458213937800
+    },
+    {
+      "path": "audio/206883da9a6a/segments.json",
+      "isDir": false,
+      "size": 1777,
+      "mtimeNs": 1795762448053182700
+    },
+    {
+      "path": "audio/206883da9a6a/tts_task_manifest.json",
+      "isDir": false,
+      "size": 20101,
+      "mtimeNs": 1795762458780502100
+    },
+    {
+      "path": "audio/256bdd1f661e",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795931276290547600
+    },
+    {
+      "path": "audio/256bdd1f661e/chunk_0.wav",
+      "isDir": false,
+      "size": 60690,
+      "mtimeNs": 1795925751164863600
+    },
+    {
+      "path": "audio/256bdd1f661e/chunk_1.wav",
+      "isDir": false,
+      "size": 109956,
+      "mtimeNs": 1795925752423397800
+    },
+    {
+      "path": "audio/256bdd1f661e/chunk_2.wav",
+      "isDir": false,
+      "size": 63250,
+      "mtimeNs": 1795925752502189800
+    },
+    {
+      "path": "audio/256bdd1f661e/chunk_3.wav",
+      "isDir": false,
+      "size": 85266,
+      "mtimeNs": 1795925815921144700
+    },
+    {
+      "path": "audio/256bdd1f661e/chunk_4.wav",
+      "isDir": false,
+      "size": 68370,
+      "mtimeNs": 1795931275016878200
+    },
+    {
+      "path": "audio/256bdd1f661e/chunk_5.wav",
+      "isDir": false,
+      "size": 56082,
+      "mtimeNs": 1795925752756173400
+    },
+    {
+      "path": "audio/256bdd1f661e/final.mp3",
+      "isDir": false,
+      "size": 504728,
+      "mtimeNs": 1795931276290547600
+    },
+    {
+      "path": "audio/256bdd1f661e/final.srt",
+      "isDir": false,
+      "size": 391,
+      "mtimeNs": 1795931276290547600
+    },
+    {
+      "path": "audio/256bdd1f661e/final.wav",
+      "isDir": false,
+      "size": 553576,
+      "mtimeNs": 1795931276170251600
+    },
+    {
+      "path": "audio/256bdd1f661e/segments.json",
+      "isDir": false,
+      "size": 719,
+      "mtimeNs": 1795925752762173000
+    },
+    {
+      "path": "audio/256bdd1f661e/tts_task_manifest.json",
+      "isDir": false,
+      "size": 9599,
+      "mtimeNs": 1795931276290547600
+    },
+    {
+      "path": "audio/3a74909b2513",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795879693234618600
+    },
+    {
+      "path": "audio/3a74909b2513/chunk_0.wav",
+      "isDir": false,
+      "size": 215542,
+      "mtimeNs": 1795879689203167900
+    },
+    {
+      "path": "audio/3a74909b2513/chunk_1.wav",
+      "isDir": false,
+      "size": 92946,
+      "mtimeNs": 1795879689284171000
+    },
+    {
+      "path": "audio/3a74909b2513/chunk_2.wav",
+      "isDir": false,
+      "size": 202230,
+      "mtimeNs": 1795879689463284600
+    },
+    {
+      "path": "audio/3a74909b2513/chunk_3.wav",
+      "isDir": false,
+      "size": 196484,
+      "mtimeNs": 1795879689662953500
+    },
+    {
+      "path": "audio/3a74909b2513/chunk_4.wav",
+      "isDir": false,
+      "size": 97042,
+      "mtimeNs": 1795879689755475600
+    },
+    {
+      "path": "audio/3a74909b2513/final.mp3",
+      "isDir": false,
+      "size": 864173,
+      "mtimeNs": 1795879693231617500
+    },
+    {
+      "path": "audio/3a74909b2513/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795879693233617300
+    },
+    {
+      "path": "audio/3a74909b2513/final.wav",
+      "isDir": false,
+      "size": 949638,
+      "mtimeNs": 1795879693071371700
+    },
+    {
+      "path": "audio/3a74909b2513/segments.json",
+      "isDir": false,
+      "size": 868,
+      "mtimeNs": 1795879689759476000
+    },
+    {
+      "path": "audio/3a74909b2513/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10583,
+      "mtimeNs": 1795879693234618600
+    },
+    {
+      "path": "audio/4136d54f195b",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795874401288003800
+    },
+    {
+      "path": "audio/4136d54f195b/chunk_0.wav",
+      "isDir": false,
+      "size": 214006,
+      "mtimeNs": 1795874396070439700
+    },
+    {
+      "path": "audio/4136d54f195b/chunk_1.wav",
+      "isDir": false,
+      "size": 92946,
+      "mtimeNs": 1795874396233011600
+    },
+    {
+      "path": "audio/4136d54f195b/chunk_2.wav",
+      "isDir": false,
+      "size": 206838,
+      "mtimeNs": 1795874396623483800
+    },
+    {
+      "path": "audio/4136d54f195b/chunk_3.wav",
+      "isDir": false,
+      "size": 195460,
+      "mtimeNs": 1795874397008547200
+    },
+    {
+      "path": "audio/4136d54f195b/chunk_4.wav",
+      "isDir": false,
+      "size": 96530,
+      "mtimeNs": 1795874397212090700
+    },
+    {
+      "path": "audio/4136d54f195b/final.mp3",
+      "isDir": false,
+      "size": 865218,
+      "mtimeNs": 1795874401282488400
+    },
+    {
+      "path": "audio/4136d54f195b/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795874401284470900
+    },
+    {
+      "path": "audio/4136d54f195b/final.wav",
+      "isDir": false,
+      "size": 951136,
+      "mtimeNs": 1795874401031679000
+    },
+    {
+      "path": "audio/4136d54f195b/segments.json",
+      "isDir": false,
+      "size": 872,
+      "mtimeNs": 1795874397219103200
+    },
+    {
+      "path": "audio/4136d54f195b/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10371,
+      "mtimeNs": 1795874401287012300
+    },
+    {
+      "path": "audio/48fc09f56653",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795875363600376400
+    },
+    {
+      "path": "audio/48fc09f56653/chunk_0.wav",
+      "isDir": false,
+      "size": 222198,
+      "mtimeNs": 1795875358442684100
+    },
+    {
+      "path": "audio/48fc09f56653/chunk_1.wav",
+      "isDir": false,
+      "size": 94482,
+      "mtimeNs": 1795875358653351700
+    },
+    {
+      "path": "audio/48fc09f56653/chunk_2.wav",
+      "isDir": false,
+      "size": 201206,
+      "mtimeNs": 1795875359081812300
+    },
+    {
+      "path": "audio/48fc09f56653/chunk_3.wav",
+      "isDir": false,
+      "size": 192388,
+      "mtimeNs": 1795875359457363500
+    },
+    {
+      "path": "audio/48fc09f56653/chunk_4.wav",
+      "isDir": false,
+      "size": 100626,
+      "mtimeNs": 1795875359739690100
+    },
+    {
+      "path": "audio/48fc09f56653/final.mp3",
+      "isDir": false,
+      "size": 870443,
+      "mtimeNs": 1795875363596380300
+    },
+    {
+      "path": "audio/48fc09f56653/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795875363599377600
+    },
+    {
+      "path": "audio/48fc09f56653/final.wav",
+      "isDir": false,
+      "size": 956254,
+      "mtimeNs": 1795875363398896100
+    },
+    {
+      "path": "audio/48fc09f56653/segments.json",
+      "isDir": false,
+      "size": 872,
+      "mtimeNs": 1795875359747251600
+    },
+    {
+      "path": "audio/48fc09f56653/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10368,
+      "mtimeNs": 1795875363600376400
+    },
+    {
+      "path": "audio/5a9276e98e81",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795879997802941200
+    },
+    {
+      "path": "audio/5a9276e98e81/chunk_0.wav",
+      "isDir": false,
+      "size": 217590,
+      "mtimeNs": 1795879994340261500
+    },
+    {
+      "path": "audio/5a9276e98e81/chunk_1.wav",
+      "isDir": false,
+      "size": 111890,
+      "mtimeNs": 1795879994475795700
+    },
+    {
+      "path": "audio/5a9276e98e81/chunk_2.wav",
+      "isDir": false,
+      "size": 105746,
+      "mtimeNs": 1795879994605452900
+    },
+    {
+      "path": "audio/5a9276e98e81/chunk_3.wav",
+      "isDir": false,
+      "size": 206212,
+      "mtimeNs": 1795879994887057600
+    },
+    {
+      "path": "audio/5a9276e98e81/chunk_4.wav",
+      "isDir": false,
+      "size": 149380,
+      "mtimeNs": 1795879995098397900
+    },
+    {
+      "path": "audio/5a9276e98e81/final.mp3",
+      "isDir": false,
+      "size": 851635,
+      "mtimeNs": 1795879997800942800
+    },
+    {
+      "path": "audio/5a9276e98e81/final.srt",
+      "isDir": false,
+      "size": 573,
+      "mtimeNs": 1795879997801945000
+    },
+    {
+      "path": "audio/5a9276e98e81/final.wav",
+      "isDir": false,
+      "size": 936146,
+      "mtimeNs": 1795879997625462000
+    },
+    {
+      "path": "audio/5a9276e98e81/segments.json",
+      "isDir": false,
+      "size": 863,
+      "mtimeNs": 1795879995104399200
+    },
+    {
+      "path": "audio/5a9276e98e81/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10125,
+      "mtimeNs": 1795879997802941200
+    },
+    {
+      "path": "audio/5f1f7ef36071",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795762384652221300
+    },
+    {
+      "path": "audio/5f1f7ef36071/chunk_0.wav",
+      "isDir": false,
+      "size": 162180,
+      "mtimeNs": 1795762377021551800
+    },
+    {
+      "path": "audio/5f1f7ef36071/chunk_1.wav",
+      "isDir": false,
+      "size": 114564,
+      "mtimeNs": 1795762377135383500
+    },
+    {
+      "path": "audio/5f1f7ef36071/chunk_2.wav",
+      "isDir": false,
+      "size": 142212,
+      "mtimeNs": 1795762377283424900
+    },
+    {
+      "path": "audio/5f1f7ef36071/chunk_3.wav",
+      "isDir": false,
+      "size": 219126,
+      "mtimeNs": 1795762377511912000
+    },
+    {
+      "path": "audio/5f1f7ef36071/chunk_4.wav",
+      "isDir": false,
+      "size": 168324,
+      "mtimeNs": 1795762377706615100
+    },
+    {
+      "path": "audio/5f1f7ef36071/chunk_5.wav",
+      "isDir": false,
+      "size": 83218,
+      "mtimeNs": 1795762377817593900
+    },
+    {
+      "path": "audio/5f1f7ef36071/chunk_6.wav",
+      "isDir": false,
+      "size": 207350,
+      "mtimeNs": 1795762378106731200
+    },
+    {
+      "path": "audio/5f1f7ef36071/chunk_7.wav",
+      "isDir": false,
+      "size": 329718,
+      "mtimeNs": 1795762378502744100
+    },
+    {
+      "path": "audio/5f1f7ef36071/chunk_8.wav",
+      "isDir": false,
+      "size": 174980,
+      "mtimeNs": 1795762378708760900
+    },
+    {
+      "path": "audio/5f1f7ef36071/chunk_9.wav",
+      "isDir": false,
+      "size": 141074,
+      "mtimeNs": 1795762378875852600
+    },
+    {
+      "path": "audio/5f1f7ef36071/final.mp3",
+      "isDir": false,
+      "size": 1847422,
+      "mtimeNs": 1795762384647971400
+    },
+    {
+      "path": "audio/5f1f7ef36071/final.srt",
+      "isDir": false,
+      "size": 1201,
+      "mtimeNs": 1795762384650232000
+    },
+    {
+      "path": "audio/5f1f7ef36071/final.wav",
+      "isDir": false,
+      "size": 2033474,
+      "mtimeNs": 1795762384354121200
+    },
+    {
+      "path": "audio/5f1f7ef36071/segments.json",
+      "isDir": false,
+      "size": 1779,
+      "mtimeNs": 1795762378882861600
+    },
+    {
+      "path": "audio/5f1f7ef36071/tts_task_manifest.json",
+      "isDir": false,
+      "size": 20321,
+      "mtimeNs": 1795762384652221300
+    },
+    {
+      "path": "audio/62722712203d",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795875018068460400
+    },
+    {
+      "path": "audio/62722712203d/chunk_0.wav",
+      "isDir": false,
+      "size": 217078,
+      "mtimeNs": 1795875013107437400
+    },
+    {
+      "path": "audio/62722712203d/chunk_1.wav",
+      "isDir": false,
+      "size": 89874,
+      "mtimeNs": 1795875013270157000
+    },
+    {
+      "path": "audio/62722712203d/chunk_2.wav",
+      "isDir": false,
+      "size": 201206,
+      "mtimeNs": 1795875013818024700
+    },
+    {
+      "path": "audio/62722712203d/chunk_3.wav",
+      "isDir": false,
+      "size": 192900,
+      "mtimeNs": 1795875014337940700
+    },
+    {
+      "path": "audio/62722712203d/chunk_4.wav",
+      "isDir": false,
+      "size": 103698,
+      "mtimeNs": 1795875014554134200
+    },
+    {
+      "path": "audio/62722712203d/final.mp3",
+      "isDir": false,
+      "size": 864173,
+      "mtimeNs": 1795875018062868800
+    },
+    {
+      "path": "audio/62722712203d/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795875018065891400
+    },
+    {
+      "path": "audio/62722712203d/final.wav",
+      "isDir": false,
+      "size": 950036,
+      "mtimeNs": 1795875017856008900
+    },
+    {
+      "path": "audio/62722712203d/segments.json",
+      "isDir": false,
+      "size": 870,
+      "mtimeNs": 1795875014560699700
+    },
+    {
+      "path": "audio/62722712203d/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10369,
+      "mtimeNs": 1795875018067432500
+    },
+    {
+      "path": "audio/63292979e07c",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795877105773717900
+    },
+    {
+      "path": "audio/63292979e07c/chunk_0.wav",
+      "isDir": false,
+      "size": 216054,
+      "mtimeNs": 1795877100609552100
+    },
+    {
+      "path": "audio/63292979e07c/chunk_1.wav",
+      "isDir": false,
+      "size": 111378,
+      "mtimeNs": 1795877100868163300
+    },
+    {
+      "path": "audio/63292979e07c/chunk_2.wav",
+      "isDir": false,
+      "size": 108306,
+      "mtimeNs": 1795877101203808900
+    },
+    {
+      "path": "audio/63292979e07c/chunk_3.wav",
+      "isDir": false,
+      "size": 203652,
+      "mtimeNs": 1795877101745281300
+    },
+    {
+      "path": "audio/63292979e07c/chunk_4.wav",
+      "isDir": false,
+      "size": 144260,
+      "mtimeNs": 1795877102023805300
+    },
+    {
+      "path": "audio/63292979e07c/final.mp3",
+      "isDir": false,
+      "size": 845365,
+      "mtimeNs": 1795877105768703500
+    },
+    {
+      "path": "audio/63292979e07c/final.srt",
+      "isDir": false,
+      "size": 573,
+      "mtimeNs": 1795877105771705500
+    },
+    {
+      "path": "audio/63292979e07c/final.wav",
+      "isDir": false,
+      "size": 929000,
+      "mtimeNs": 1795877105557436300
+    },
+    {
+      "path": "audio/63292979e07c/segments.json",
+      "isDir": false,
+      "size": 861,
+      "mtimeNs": 1795877102030809200
+    },
+    {
+      "path": "audio/63292979e07c/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10346,
+      "mtimeNs": 1795877105773717900
+    },
+    {
+      "path": "audio/634319544d2c",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795929835139863600
+    },
+    {
+      "path": "audio/634319544d2c/chunk_0.wav",
+      "isDir": false,
+      "size": 60690,
+      "mtimeNs": 1795925751164863600
+    },
+    {
+      "path": "audio/634319544d2c/chunk_1.wav",
+      "isDir": false,
+      "size": 109956,
+      "mtimeNs": 1795925752423397800
+    },
+    {
+      "path": "audio/634319544d2c/chunk_2.wav",
+      "isDir": false,
+      "size": 63250,
+      "mtimeNs": 1795925752502189800
+    },
+    {
+      "path": "audio/634319544d2c/chunk_3.wav",
+      "isDir": false,
+      "size": 85266,
+      "mtimeNs": 1795925815921144700
+    },
+    {
+      "path": "audio/634319544d2c/chunk_4.wav",
+      "isDir": false,
+      "size": 67346,
+      "mtimeNs": 1795925752684975700
+    },
+    {
+      "path": "audio/634319544d2c/chunk_5.wav",
+      "isDir": false,
+      "size": 56082,
+      "mtimeNs": 1795925752756173400
+    },
+    {
+      "path": "audio/634319544d2c/final.mp3",
+      "isDir": false,
+      "size": 503684,
+      "mtimeNs": 1795929245550670400
+    },
+    {
+      "path": "audio/634319544d2c/final.srt",
+      "isDir": false,
+      "size": 391,
+      "mtimeNs": 1795929245551958400
+    },
+    {
+      "path": "audio/634319544d2c/final.wav",
+      "isDir": false,
+      "size": 552562,
+      "mtimeNs": 1795929245423977900
+    },
+    {
+      "path": "audio/634319544d2c/segments.json",
+      "isDir": false,
+      "size": 719,
+      "mtimeNs": 1795925752762173000
+    },
+    {
+      "path": "audio/634319544d2c/tts_task_manifest.json",
+      "isDir": false,
+      "size": 9597,
+      "mtimeNs": 1795929835138872000
+    },
+    {
+      "path": "audio/72404e4e3b94",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795877414801583500
+    },
+    {
+      "path": "audio/72404e4e3b94/chunk_0.wav",
+      "isDir": false,
+      "size": 221174,
+      "mtimeNs": 1795877409778379800
+    },
+    {
+      "path": "audio/72404e4e3b94/chunk_1.wav",
+      "isDir": false,
+      "size": 109330,
+      "mtimeNs": 1795877409964003800
+    },
+    {
+      "path": "audio/72404e4e3b94/chunk_2.wav",
+      "isDir": false,
+      "size": 106258,
+      "mtimeNs": 1795877410165353100
+    },
+    {
+      "path": "audio/72404e4e3b94/chunk_3.wav",
+      "isDir": false,
+      "size": 204164,
+      "mtimeNs": 1795877410516954400
+    },
+    {
+      "path": "audio/72404e4e3b94/chunk_4.wav",
+      "isDir": false,
+      "size": 145284,
+      "mtimeNs": 1795877410812308100
+    },
+    {
+      "path": "audio/72404e4e3b94/final.mp3",
+      "isDir": false,
+      "size": 847455,
+      "mtimeNs": 1795877414795988100
+    },
+    {
+      "path": "audio/72404e4e3b94/final.srt",
+      "isDir": false,
+      "size": 573,
+      "mtimeNs": 1795877414797964600
+    },
+    {
+      "path": "audio/72404e4e3b94/final.wav",
+      "isDir": false,
+      "size": 931514,
+      "mtimeNs": 1795877414598428800
+    },
+    {
+      "path": "audio/72404e4e3b94/segments.json",
+      "isDir": false,
+      "size": 863,
+      "mtimeNs": 1795877410818313500
+    },
+    {
+      "path": "audio/72404e4e3b94/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10121,
+      "mtimeNs": 1795877414800557300
+    },
+    {
+      "path": "audio/78cc9477b772",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795872420635796900
+    },
+    {
+      "path": "audio/78cc9477b772/chunk_0.wav",
+      "isDir": false,
+      "size": 220150,
+      "mtimeNs": 1795872417132621300
+    },
+    {
+      "path": "audio/78cc9477b772/chunk_1.wav",
+      "isDir": false,
+      "size": 90898,
+      "mtimeNs": 1795872417236119400
+    },
+    {
+      "path": "audio/78cc9477b772/chunk_2.wav",
+      "isDir": false,
+      "size": 203254,
+      "mtimeNs": 1795872417463376700
+    },
+    {
+      "path": "audio/78cc9477b772/chunk_3.wav",
+      "isDir": false,
+      "size": 194436,
+      "mtimeNs": 1795872417687354000
+    },
+    {
+      "path": "audio/78cc9477b772/chunk_4.wav",
+      "isDir": false,
+      "size": 97042,
+      "mtimeNs": 1795872417803329800
+    },
+    {
+      "path": "audio/78cc9477b772/final.mp3",
+      "isDir": false,
+      "size": 865218,
+      "mtimeNs": 1795872420631752000
+    },
+    {
+      "path": "audio/78cc9477b772/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795872420632750200
+    },
+    {
+      "path": "audio/78cc9477b772/final.wav",
+      "isDir": false,
+      "size": 951136,
+      "mtimeNs": 1795872420459976300
+    },
+    {
+      "path": "audio/78cc9477b772/segments.json",
+      "isDir": false,
+      "size": 866,
+      "mtimeNs": 1795872417807849600
+    },
+    {
+      "path": "audio/78cc9477b772/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10583,
+      "mtimeNs": 1795872420634787200
+    },
+    {
+      "path": "audio/865337f3530c",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795876605194610500
+    },
+    {
+      "path": "audio/865337f3530c/chunk_0.wav",
+      "isDir": false,
+      "size": 222198,
+      "mtimeNs": 1795876600007899200
+    },
+    {
+      "path": "audio/865337f3530c/chunk_1.wav",
+      "isDir": false,
+      "size": 93458,
+      "mtimeNs": 1795876600177201400
+    },
+    {
+      "path": "audio/865337f3530c/chunk_2.wav",
+      "isDir": false,
+      "size": 207350,
+      "mtimeNs": 1795876600575110700
+    },
+    {
+      "path": "audio/865337f3530c/chunk_3.wav",
+      "isDir": false,
+      "size": 197508,
+      "mtimeNs": 1795876600971845000
+    },
+    {
+      "path": "audio/865337f3530c/chunk_4.wav",
+      "isDir": false,
+      "size": 98066,
+      "mtimeNs": 1795876601149273900
+    },
+    {
+      "path": "audio/865337f3530c/final.mp3",
+      "isDir": false,
+      "size": 876712,
+      "mtimeNs": 1795876605187514100
+    },
+    {
+      "path": "audio/865337f3530c/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795876605192624700
+    },
+    {
+      "path": "audio/865337f3530c/final.wav",
+      "isDir": false,
+      "size": 963972,
+      "mtimeNs": 1795876604984029600
+    },
+    {
+      "path": "audio/865337f3530c/segments.json",
+      "isDir": false,
+      "size": 872,
+      "mtimeNs": 1795876601156851400
+    },
+    {
+      "path": "audio/865337f3530c/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10587,
+      "mtimeNs": 1795876605194610500
+    },
+    {
+      "path": "audio/8d335324cdc4",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795878489742051800
+    },
+    {
+      "path": "audio/8d335324cdc4/chunk_0.wav",
+      "isDir": false,
+      "size": 217590,
+      "mtimeNs": 1795878484685389600
+    },
+    {
+      "path": "audio/8d335324cdc4/chunk_1.wav",
+      "isDir": false,
+      "size": 93458,
+      "mtimeNs": 1795878484866853700
+    },
+    {
+      "path": "audio/8d335324cdc4/chunk_2.wav",
+      "isDir": false,
+      "size": 200694,
+      "mtimeNs": 1795878485336075100
+    },
+    {
+      "path": "audio/8d335324cdc4/chunk_3.wav",
+      "isDir": false,
+      "size": 190852,
+      "mtimeNs": 1795878485773236600
+    },
+    {
+      "path": "audio/8d335324cdc4/chunk_4.wav",
+      "isDir": false,
+      "size": 100626,
+      "mtimeNs": 1795878485972371300
+    },
+    {
+      "path": "audio/8d335324cdc4/final.mp3",
+      "isDir": false,
+      "size": 863128,
+      "mtimeNs": 1795878489739050500
+    },
+    {
+      "path": "audio/8d335324cdc4/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795878489741058100
+    },
+    {
+      "path": "audio/8d335324cdc4/final.wav",
+      "isDir": false,
+      "size": 948580,
+      "mtimeNs": 1795878489535700700
+    },
+    {
+      "path": "audio/8d335324cdc4/segments.json",
+      "isDir": false,
+      "size": 870,
+      "mtimeNs": 1795878485980886400
+    },
+    {
+      "path": "audio/8d335324cdc4/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10371,
+      "mtimeNs": 1795878489742051800
+    },
+    {
+      "path": "audio/_preview",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795953708324674200
+    },
+    {
+      "path": "audio/_preview/preview_1795920504052940100.wav",
+      "isDir": false,
+      "size": 138744,
+      "mtimeNs": 1795920504052940100
+    },
+    {
+      "path": "audio/_preview/preview_1795953699390840700.wav",
+      "isDir": false,
+      "size": 107396,
+      "mtimeNs": 1795953699405853000
+    },
+    {
+      "path": "audio/_preview/preview_1795953708324674200.wav",
+      "isDir": false,
+      "size": 162180,
+      "mtimeNs": 1795953708324674200
+    },
+    {
+      "path": "audio/a5a063dcbb84",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795874021329177600
+    },
+    {
+      "path": "audio/a5a063dcbb84/chunk_0.wav",
+      "isDir": false,
+      "size": 219126,
+      "mtimeNs": 1795874016249850800
+    },
+    {
+      "path": "audio/a5a063dcbb84/chunk_1.wav",
+      "isDir": false,
+      "size": 93458,
+      "mtimeNs": 1795874016450289300
+    },
+    {
+      "path": "audio/a5a063dcbb84/chunk_2.wav",
+      "isDir": false,
+      "size": 205814,
+      "mtimeNs": 1795874016851754900
+    },
+    {
+      "path": "audio/a5a063dcbb84/chunk_3.wav",
+      "isDir": false,
+      "size": 190340,
+      "mtimeNs": 1795874017307434900
+    },
+    {
+      "path": "audio/a5a063dcbb84/chunk_4.wav",
+      "isDir": false,
+      "size": 100114,
+      "mtimeNs": 1795874017523900500
+    },
+    {
+      "path": "audio/a5a063dcbb84/final.mp3",
+      "isDir": false,
+      "size": 868353,
+      "mtimeNs": 1795874021324164400
+    },
+    {
+      "path": "audio/a5a063dcbb84/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795874021327178700
+    },
+    {
+      "path": "audio/a5a063dcbb84/final.wav",
+      "isDir": false,
+      "size": 954180,
+      "mtimeNs": 1795874021106355100
+    },
+    {
+      "path": "audio/a5a063dcbb84/segments.json",
+      "isDir": false,
+      "size": 872,
+      "mtimeNs": 1795874017532962300
+    },
+    {
+      "path": "audio/a5a063dcbb84/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10373,
+      "mtimeNs": 1795874021329177600
+    },
+    {
+      "path": "audio/b03c2a78e7ba",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795878058518873100
+    },
+    {
+      "path": "audio/b03c2a78e7ba/chunk_0.wav",
+      "isDir": false,
+      "size": 218614,
+      "mtimeNs": 1795878055125564500
+    },
+    {
+      "path": "audio/b03c2a78e7ba/chunk_1.wav",
+      "isDir": false,
+      "size": 113938,
+      "mtimeNs": 1795878055289765200
+    },
+    {
+      "path": "audio/b03c2a78e7ba/chunk_2.wav",
+      "isDir": false,
+      "size": 105746,
+      "mtimeNs": 1795878055445426700
+    },
+    {
+      "path": "audio/b03c2a78e7ba/chunk_3.wav",
+      "isDir": false,
+      "size": 201092,
+      "mtimeNs": 1795878055729740300
+    },
+    {
+      "path": "audio/b03c2a78e7ba/chunk_4.wav",
+      "isDir": false,
+      "size": 146820,
+      "mtimeNs": 1795878055934512100
+    },
+    {
+      "path": "audio/b03c2a78e7ba/final.mp3",
+      "isDir": false,
+      "size": 847455,
+      "mtimeNs": 1795878058514863500
+    },
+    {
+      "path": "audio/b03c2a78e7ba/final.srt",
+      "isDir": false,
+      "size": 573,
+      "mtimeNs": 1795878058516884700
+    },
+    {
+      "path": "audio/b03c2a78e7ba/final.wav",
+      "isDir": false,
+      "size": 931558,
+      "mtimeNs": 1795878058318875600
+    },
+    {
+      "path": "audio/b03c2a78e7ba/segments.json",
+      "isDir": false,
+      "size": 863,
+      "mtimeNs": 1795878055938513900
+    },
+    {
+      "path": "audio/b03c2a78e7ba/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10122,
+      "mtimeNs": 1795878058517863500
+    },
+    {
+      "path": "audio/b1d10e18b4ca",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795875721020859400
+    },
+    {
+      "path": "audio/b1d10e18b4ca/chunk_0.wav",
+      "isDir": false,
+      "size": 216566,
+      "mtimeNs": 1795875715871726400
+    },
+    {
+      "path": "audio/b1d10e18b4ca/chunk_1.wav",
+      "isDir": false,
+      "size": 93458,
+      "mtimeNs": 1795875716115615000
+    },
+    {
+      "path": "audio/b1d10e18b4ca/chunk_2.wav",
+      "isDir": false,
+      "size": 202742,
+      "mtimeNs": 1795875716551652700
+    },
+    {
+      "path": "audio/b1d10e18b4ca/chunk_3.wav",
+      "isDir": false,
+      "size": 195460,
+      "mtimeNs": 1795875716975108000
+    },
+    {
+      "path": "audio/b1d10e18b4ca/chunk_4.wav",
+      "isDir": false,
+      "size": 97554,
+      "mtimeNs": 1795875717153614000
+    },
+    {
+      "path": "audio/b1d10e18b4ca/final.mp3",
+      "isDir": false,
+      "size": 865218,
+      "mtimeNs": 1795875721016879600
+    },
+    {
+      "path": "audio/b1d10e18b4ca/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795875721019861500
+    },
+    {
+      "path": "audio/b1d10e18b4ca/final.wav",
+      "isDir": false,
+      "size": 951092,
+      "mtimeNs": 1795875720815090000
+    },
+    {
+      "path": "audio/b1d10e18b4ca/segments.json",
+      "isDir": false,
+      "size": 870,
+      "mtimeNs": 1795875717161624200
+    },
+    {
+      "path": "audio/b1d10e18b4ca/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10585,
+      "mtimeNs": 1795875721020859400
+    },
+    {
+      "path": "audio/b2b454bcaf07",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795879151757204200
+    },
+    {
+      "path": "audio/b2b454bcaf07/chunk_0.wav",
+      "isDir": false,
+      "size": 220662,
+      "mtimeNs": 1795879148247387400
+    },
+    {
+      "path": "audio/b2b454bcaf07/chunk_1.wav",
+      "isDir": false,
+      "size": 93970,
+      "mtimeNs": 1795879148401818800
+    },
+    {
+      "path": "audio/b2b454bcaf07/chunk_2.wav",
+      "isDir": false,
+      "size": 196598,
+      "mtimeNs": 1795879148740947200
+    },
+    {
+      "path": "audio/b2b454bcaf07/chunk_3.wav",
+      "isDir": false,
+      "size": 191364,
+      "mtimeNs": 1795879149082210600
+    },
+    {
+      "path": "audio/b2b454bcaf07/chunk_4.wav",
+      "isDir": false,
+      "size": 97042,
+      "mtimeNs": 1795879149244758500
+    },
+    {
+      "path": "audio/b2b454bcaf07/final.mp3",
+      "isDir": false,
+      "size": 859994,
+      "mtimeNs": 1795879151753190900
+    },
+    {
+      "path": "audio/b2b454bcaf07/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795879151755192100
+    },
+    {
+      "path": "audio/b2b454bcaf07/final.wav",
+      "isDir": false,
+      "size": 945008,
+      "mtimeNs": 1795879151552610200
+    },
+    {
+      "path": "audio/b2b454bcaf07/segments.json",
+      "isDir": false,
+      "size": 866,
+      "mtimeNs": 1795879149258307800
+    },
+    {
+      "path": "audio/b2b454bcaf07/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10361,
+      "mtimeNs": 1795879151756193900
+    },
+    {
+      "path": "audio/c5dd383a3828",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795873314137172800
+    },
+    {
+      "path": "audio/c5dd383a3828/chunk_0.wav",
+      "isDir": false,
+      "size": 216054,
+      "mtimeNs": 1795873309466089900
+    },
+    {
+      "path": "audio/c5dd383a3828/chunk_1.wav",
+      "isDir": false,
+      "size": 90386,
+      "mtimeNs": 1795873309626526100
+    },
+    {
+      "path": "audio/c5dd383a3828/chunk_2.wav",
+      "isDir": false,
+      "size": 207862,
+      "mtimeNs": 1795873309994743600
+    },
+    {
+      "path": "audio/c5dd383a3828/chunk_3.wav",
+      "isDir": false,
+      "size": 185732,
+      "mtimeNs": 1795873310320835100
+    },
+    {
+      "path": "audio/c5dd383a3828/chunk_4.wav",
+      "isDir": false,
+      "size": 99090,
+      "mtimeNs": 1795873310485038300
+    },
+    {
+      "path": "audio/c5dd383a3828/final.mp3",
+      "isDir": false,
+      "size": 858949,
+      "mtimeNs": 1795873314131647100
+    },
+    {
+      "path": "audio/c5dd383a3828/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795873314135176500
+    },
+    {
+      "path": "audio/c5dd383a3828/final.wav",
+      "isDir": false,
+      "size": 944478,
+      "mtimeNs": 1795873313933922900
+    },
+    {
+      "path": "audio/c5dd383a3828/segments.json",
+      "isDir": false,
+      "size": 872,
+      "mtimeNs": 1795873310494072200
+    },
+    {
+      "path": "audio/c5dd383a3828/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10155,
+      "mtimeNs": 1795873314136174900
+    },
+    {
+      "path": "audio/d46f710933ea",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795931247353883300
+    },
+    {
+      "path": "audio/d46f710933ea/chunk_0.wav",
+      "isDir": false,
+      "size": 60690,
+      "mtimeNs": 1795925751164863600
+    },
+    {
+      "path": "audio/d46f710933ea/chunk_1.wav",
+      "isDir": false,
+      "size": 109956,
+      "mtimeNs": 1795925752423397800
+    },
+    {
+      "path": "audio/d46f710933ea/chunk_2.wav",
+      "isDir": false,
+      "size": 63250,
+      "mtimeNs": 1795925752502189800
+    },
+    {
+      "path": "audio/d46f710933ea/chunk_3.wav",
+      "isDir": false,
+      "size": 85266,
+      "mtimeNs": 1795925815921144700
+    },
+    {
+      "path": "audio/d46f710933ea/chunk_4.wav",
+      "isDir": false,
+      "size": 67346,
+      "mtimeNs": 1795925752684975700
+    },
+    {
+      "path": "audio/d46f710933ea/chunk_5.wav",
+      "isDir": false,
+      "size": 56082,
+      "mtimeNs": 1795925752756173400
+    },
+    {
+      "path": "audio/d46f710933ea/final.mp3",
+      "isDir": false,
+      "size": 503684,
+      "mtimeNs": 1795929245550670400
+    },
+    {
+      "path": "audio/d46f710933ea/final.srt",
+      "isDir": false,
+      "size": 391,
+      "mtimeNs": 1795929245551958400
+    },
+    {
+      "path": "audio/d46f710933ea/final.wav",
+      "isDir": false,
+      "size": 552562,
+      "mtimeNs": 1795929245423977900
+    },
+    {
+      "path": "audio/d46f710933ea/segments.json",
+      "isDir": false,
+      "size": 719,
+      "mtimeNs": 1795925752762173000
+    },
+    {
+      "path": "audio/d46f710933ea/tts_task_manifest.json",
+      "isDir": false,
+      "size": 9268,
+      "mtimeNs": 1795931247353883300
+    },
+    {
+      "path": "audio/d9fd81eeacd9",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795877032797264000
+    },
+    {
+      "path": "audio/d9fd81eeacd9/chunk_0.wav",
+      "isDir": false,
+      "size": 216054,
+      "mtimeNs": 1795877027743136700
+    },
+    {
+      "path": "audio/d9fd81eeacd9/chunk_1.wav",
+      "isDir": false,
+      "size": 116498,
+      "mtimeNs": 1795877027950074300
+    },
+    {
+      "path": "audio/d9fd81eeacd9/chunk_2.wav",
+      "isDir": false,
+      "size": 109330,
+      "mtimeNs": 1795877028171955500
+    },
+    {
+      "path": "audio/d9fd81eeacd9/chunk_3.wav",
+      "isDir": false,
+      "size": 199556,
+      "mtimeNs": 1795877028608438100
+    },
+    {
+      "path": "audio/d9fd81eeacd9/chunk_4.wav",
+      "isDir": false,
+      "size": 146820,
+      "mtimeNs": 1795877029016300000
+    },
+    {
+      "path": "audio/d9fd81eeacd9/final.mp3",
+      "isDir": false,
+      "size": 849545,
+      "mtimeNs": 1795877032792750900
+    },
+    {
+      "path": "audio/d9fd81eeacd9/final.srt",
+      "isDir": false,
+      "size": 573,
+      "mtimeNs": 1795877032795242600
+    },
+    {
+      "path": "audio/d9fd81eeacd9/final.wav",
+      "isDir": false,
+      "size": 933586,
+      "mtimeNs": 1795877032590360300
+    },
+    {
+      "path": "audio/d9fd81eeacd9/segments.json",
+      "isDir": false,
+      "size": 863,
+      "mtimeNs": 1795877029024905200
+    },
+    {
+      "path": "audio/d9fd81eeacd9/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10126,
+      "mtimeNs": 1795877032797264000
+    },
+    {
+      "path": "audio/ea8007e5d350",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795877704159885200
+    },
+    {
+      "path": "audio/ea8007e5d350/chunk_0.wav",
+      "isDir": false,
+      "size": 217078,
+      "mtimeNs": 1795877699171870600
+    },
+    {
+      "path": "audio/ea8007e5d350/chunk_1.wav",
+      "isDir": false,
+      "size": 113938,
+      "mtimeNs": 1795877699410883600
+    },
+    {
+      "path": "audio/ea8007e5d350/chunk_2.wav",
+      "isDir": false,
+      "size": 106258,
+      "mtimeNs": 1795877699687379800
+    },
+    {
+      "path": "audio/ea8007e5d350/chunk_3.wav",
+      "isDir": false,
+      "size": 200068,
+      "mtimeNs": 1795877700251707100
+    },
+    {
+      "path": "audio/ea8007e5d350/chunk_4.wav",
+      "isDir": false,
+      "size": 145284,
+      "mtimeNs": 1795877700509405800
+    },
+    {
+      "path": "audio/ea8007e5d350/final.mp3",
+      "isDir": false,
+      "size": 844320,
+      "mtimeNs": 1795877704156878300
+    },
+    {
+      "path": "audio/ea8007e5d350/final.srt",
+      "isDir": false,
+      "size": 573,
+      "mtimeNs": 1795877704158889300
+    },
+    {
+      "path": "audio/ea8007e5d350/final.wav",
+      "isDir": false,
+      "size": 927942,
+      "mtimeNs": 1795877703956152600
+    },
+    {
+      "path": "audio/ea8007e5d350/segments.json",
+      "isDir": false,
+      "size": 863,
+      "mtimeNs": 1795877700515414000
+    },
+    {
+      "path": "audio/ea8007e5d350/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10121,
+      "mtimeNs": 1795877704159885200
+    },
+    {
+      "path": "audio/ed246bd350da",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795872937186225700
+    },
+    {
+      "path": "audio/ed246bd350da/chunk_0.wav",
+      "isDir": false,
+      "size": 218614,
+      "mtimeNs": 1795872932669956800
+    },
+    {
+      "path": "audio/ed246bd350da/chunk_1.wav",
+      "isDir": false,
+      "size": 93970,
+      "mtimeNs": 1795872932825736500
+    },
+    {
+      "path": "audio/ed246bd350da/chunk_2.wav",
+      "isDir": false,
+      "size": 201718,
+      "mtimeNs": 1795872933106386100
+    },
+    {
+      "path": "audio/ed246bd350da/chunk_3.wav",
+      "isDir": false,
+      "size": 191364,
+      "mtimeNs": 1795872933381749500
+    },
+    {
+      "path": "audio/ed246bd350da/chunk_4.wav",
+      "isDir": false,
+      "size": 100626,
+      "mtimeNs": 1795872933562532700
+    },
+    {
+      "path": "audio/ed246bd350da/final.mp3",
+      "isDir": false,
+      "size": 866263,
+      "mtimeNs": 1795872937181219100
+    },
+    {
+      "path": "audio/ed246bd350da/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795872937185230600
+    },
+    {
+      "path": "audio/ed246bd350da/final.wav",
+      "isDir": false,
+      "size": 951624,
+      "mtimeNs": 1795872936987408500
+    },
+    {
+      "path": "audio/ed246bd350da/segments.json",
+      "isDir": false,
+      "size": 870,
+      "mtimeNs": 1795872933571620600
+    },
+    {
+      "path": "audio/ed246bd350da/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10364,
+      "mtimeNs": 1795872937186225700
+    },
+    {
+      "path": "audio/f530ce268529",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795872392878672100
+    },
+    {
+      "path": "audio/f530ce268529/chunk_0.wav",
+      "isDir": false,
+      "size": 217590,
+      "mtimeNs": 1795872389239208500
+    },
+    {
+      "path": "audio/f530ce268529/chunk_1.wav",
+      "isDir": false,
+      "size": 94482,
+      "mtimeNs": 1795872389370442900
+    },
+    {
+      "path": "audio/f530ce268529/chunk_2.wav",
+      "isDir": false,
+      "size": 205302,
+      "mtimeNs": 1795872389658635100
+    },
+    {
+      "path": "audio/f530ce268529/chunk_3.wav",
+      "isDir": false,
+      "size": 194948,
+      "mtimeNs": 1795872389910397200
+    },
+    {
+      "path": "audio/f530ce268529/chunk_4.wav",
+      "isDir": false,
+      "size": 99090,
+      "mtimeNs": 1795872390032786300
+    },
+    {
+      "path": "audio/f530ce268529/final.mp3",
+      "isDir": false,
+      "size": 870443,
+      "mtimeNs": 1795872392875666400
+    },
+    {
+      "path": "audio/f530ce268529/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795872392876669100
+    },
+    {
+      "path": "audio/f530ce268529/final.wav",
+      "isDir": false,
+      "size": 956740,
+      "mtimeNs": 1795872392614408800
+    },
+    {
+      "path": "audio/f530ce268529/segments.json",
+      "isDir": false,
+      "size": 870,
+      "mtimeNs": 1795872390039265200
+    },
+    {
+      "path": "audio/f530ce268529/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10586,
+      "mtimeNs": 1795872392878672100
+    },
+    {
+      "path": "audio/f761b59b5643",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795874693696204200
+    },
+    {
+      "path": "audio/f761b59b5643/chunk_0.wav",
+      "isDir": false,
+      "size": 219126,
+      "mtimeNs": 1795874688717279700
+    },
+    {
+      "path": "audio/f761b59b5643/chunk_1.wav",
+      "isDir": false,
+      "size": 93970,
+      "mtimeNs": 1795874688918707700
+    },
+    {
+      "path": "audio/f761b59b5643/chunk_2.wav",
+      "isDir": false,
+      "size": 197110,
+      "mtimeNs": 1795874689415503400
+    },
+    {
+      "path": "audio/f761b59b5643/chunk_3.wav",
+      "isDir": false,
+      "size": 193412,
+      "mtimeNs": 1795874690173605000
+    },
+    {
+      "path": "audio/f761b59b5643/chunk_4.wav",
+      "isDir": false,
+      "size": 96530,
+      "mtimeNs": 1795874690352888600
+    },
+    {
+      "path": "audio/f761b59b5643/final.mp3",
+      "isDir": false,
+      "size": 859994,
+      "mtimeNs": 1795874693691213200
+    },
+    {
+      "path": "audio/f761b59b5643/final.srt",
+      "isDir": false,
+      "size": 582,
+      "mtimeNs": 1795874693694209500
+    },
+    {
+      "path": "audio/f761b59b5643/final.wav",
+      "isDir": false,
+      "size": 945534,
+      "mtimeNs": 1795874693465554000
+    },
+    {
+      "path": "audio/f761b59b5643/segments.json",
+      "isDir": false,
+      "size": 870,
+      "mtimeNs": 1795874690362408300
+    },
+    {
+      "path": "audio/f761b59b5643/tts_task_manifest.json",
+      "isDir": false,
+      "size": 10366,
+      "mtimeNs": 1795874693696204200
+    },
+    {
+      "path": "custom_dict",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795762384652221300
+    },
+    {
+      "path": "custom_dict/_history.json",
+      "isDir": false,
+      "size": 14603,
+      "mtimeNs": 1795931276306196200
+    },
+    {
+      "path": "custom_dict/acronyms.csv",
+      "isDir": false,
+      "size": 71,
+      "mtimeNs": 1788376340000000000
+    },
+    {
+      "path": "custom_dict/non-vietnamese-words.csv",
+      "isDir": false,
+      "size": 25,
+      "mtimeNs": 1788376340000000000
+    },
+    {
+      "path": "huggingface",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795756844791050400
+    },
+    {
+      "path": "huggingface/hub",
+      "isDir": true,
+      "size": null,
+      "mtimeNs": 1795756844791050400
+    }
+  ]
+}

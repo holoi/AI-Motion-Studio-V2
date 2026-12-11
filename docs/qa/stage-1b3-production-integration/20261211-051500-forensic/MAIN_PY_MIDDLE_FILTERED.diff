@@ -1,0 +1,97 @@
+--- HEAD:middle(filtered)
++++ CUR:middle(filtered)
+@@ -1,8 +1,56 @@
+ def _segment_audio_key(text: str, voice_id: str, speed: float) -> str:
+     # pause_after is intentionally excluded. Segment WAVs contain speech only;
+     # inter-segment silence is applied when merging.
+-    payload = json.dumps({"schema": 2, "text": text, "voice_id": voice_id, "speed": speed, "punctuation_pause": _pause_config_hash()}, ensure_ascii=False, sort_keys=True)
++    from config import (
++        TTS_TRAILING_SILENCE_MIN_MS, TTS_TRAILING_SILENCE_PAD_MS,
++    )
++    payload = json.dumps({
++        },
++    }, ensure_ascii=False, sort_keys=True)
+     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
++
++
++    # Return (processed_audio, info). Conservative trailing-silence trim with safety pad.
++    # Original audio is not modified by caller. Falls back to original on ambiguity/error.
++    from config import (
++        TTS_TRAILING_SILENCE_MIN_MS, TTS_TRAILING_SILENCE_PAD_MS,
++    )
++    info = {
++        "trimmed": False,
++        "trimmed_ms": 0,
++    }
++        return audio, info
++    try:
++        if len(audio) <= 0:
++            return audio, info
++        if audio.dBFS == float('-inf'):
++            return audio, info
++        if not silences:
++            return audio, info
++        last_start, last_end = silences[-1]
++        if last_end < len(audio) - 30:
++            return audio, info
++        trailing_ms = len(audio) - last_start
++        pad_ms = max(0, int(TTS_TRAILING_SILENCE_PAD_MS))
++            return audio, info
++        cut_ms = last_start + pad_ms
++            return audio, info
++        if cut_ms >= len(audio):
++            return audio, info
++        trimmed = audio[:cut_ms]
++        if len(trimmed) <= 0 or trimmed.dBFS == float('-inf'):
++            return audio, info
++        info.update({
++            "trimmed": True,
++            "trimmed_ms": int(len(audio) - len(trimmed)),
++        })
++        return trimmed, info
++    except Exception as e:
++        info["error"] = str(e)
++        return audio, info
++
++
++    # Export original WAV + processed (possibly trimmed) WAV.
+ 
+ 
+ async def _run_generation(task_id: str, resume: bool = False):
+@@ -74,10 +122,6 @@
+                 def _synth_one(c=chunk, index=i):
+                     spoken = synthesize_with_pauses(piper_engine, vieneu_engine, vmode, c["gen_text"], c.get("voice_id", voice_id), pause_cfg, speed=float(c.get("speed", 1.0)), normalize_audio=norm_audio)
+                     quality = evaluate_segment_quality(c["text"], None, None, spoken)
+-                    filename = f"chunk_{index}.wav"
+-                    spoken.export(str(task_dir(task_id) / filename), format="wav")
+-                    return index, filename, round(len(spoken) / 1000, 3), quality
+-                completed_index, chunk_filename, chunk_dur, quality = await loop.run_in_executor(PIPER_EXECUTOR, _synth_one)
+                 await task_manager.set_chunk_audio_with_quality(
+                     task_id,
+                     completed_index,
+@@ -85,7 +129,11 @@
+                     duration=chunk_dur,
+                     quality=quality,
+                 )
+-                await task_manager.update_chunk(task_id, completed_index, speech_duration=chunk_dur, pause_baked_in=False)
++                await task_manager.update_chunk(
++                    task_id, completed_index,
++                    speech_duration=chunk_dur,
++                    pause_baked_in=False,
++                )
+                 if quality.get("status") == "failed":
+                     failed_indices.append(completed_index)
+             except Exception as chunk_exc:
+@@ -253,12 +301,7 @@
+             return spoken, quality
+         seg, quality = await loop.run_in_executor(PIPER_EXECUTOR, _do)
+ 
+-        chunk_filename = f"chunk_{req.chunk_index}.wav"
+-        chunk_path = task_dir(req.task_id) / chunk_filename
+-        seg.export(str(chunk_path), format="wav")
+-        chunk_dur = round(len(seg) / 1000, 3)
+         await task_manager.set_chunk_audio_with_quality(req.task_id, req.chunk_index, f"/tts/download_file?path={req.task_id}/{chunk_filename}", duration=chunk_dur, quality=quality)
+-        await task_manager.update_chunk(req.task_id, req.chunk_index, speech_duration=chunk_dur, pause_baked_in=False)
+         await task_manager.recalc_progress(req.task_id)
+ 
+         qs = quality["status"]

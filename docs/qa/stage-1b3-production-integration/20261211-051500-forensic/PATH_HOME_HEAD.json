@@ -1,0 +1,10 @@
+[
+  {
+    "idx": 0,
+    "context": "MB)\",\n        \"repo_id\": \"pnnbao-ump/VieNeu-TTS-v3-Turbo\",\n        \"files\": [\"vieneu_models\"],\n        \"local_dir\": str(Path.home() / \".cache\" / \"huggingface\" / \"hub\"),\n    },\n    {\n        \"id\": \"piper\",\n        \"label\": \"Piper Voices (Low · CPU)\",\n        \"repo_url\": \"https://huggingface."
+  },
+  {
+    "idx": 1,
+    "context": "id\n\ndef _is_vieneu_downloaded() -> bool:\n    candidates = [\n        get_resource_dir() / \"huggingface\" / \"hub\",\n        Path.home() / \".cache\" / \"huggingface\" / \"hub\"\n    ]\n    for c in candidates:\n        v3_dir = c / \"models--pnnbao-ump--VieNeu-TTS-v3-Turbo\"\n        moss_dir = c / \"models"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "run": "20261208-033500",
+  "result": "NOT_RUN/BLOCKED",
+  "reason": "Controlled QA worker startup not executed. m5_voice_service.py still enforces QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION; bypass not justified because C2-B2D model-download/staging isolation remains partial (download blocked, not fully QA-routed) and no runtime model-load/TTS smoke was executed. Also instruction requires not bypassing guard unless fully proven.",
+  "guards_observed": [
+    "tools/m5_voice_service.py QA start blocked by QA_WORKER_START_BLOCKED_UNTIL_BACKEND_ISOLATION",
+    "/tts/start_download blocked in QA (403)",
+    "config invalid QA fails closed"
+  ],
+  "preconditions_evaluation": {
+    "task_audio_isolation": "SCOPED PASS (prior evidence)",
+    "trash_cache_isolation": "SCOPED PASS (prior evidence)",
+    "custom_dict_settings_isolation": "PASS (this pass tests)",
+    "voice_registry_qa_isolation": "PASS (scoped)",
+    "model_source_readonly": "PASS_STATIC for existing Piper models",
+    "hf_cache_qa_routed": "PASS",
+    "fastapi_lifespan_qa_paths": "PASS (mocked/TestClient)",
+    "no_qa_to_production_fallback": "PASS for changed areas",
+    "worker_process_qa_specific_config": "NOT_PROVEN - service guard still blocks QA start; would need deliberate guard change + QA port/config wiring"
+  }
+}

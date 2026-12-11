@@ -1,0 +1,77 @@
+{
+  "stage": "C2-B2-PREFLIGHT",
+  "helpers": [
+    {
+      "helper": "config.setup_hf_env",
+      "used_by_main": true,
+      "line_in_main": 54,
+      "behavior": "creates HF cache dirs (hf_home/hub), sets HF_HOME/HUGGINGFACE_HUB_CACHE env, may set/clear HF_ENDPOINT",
+      "read_write_type": "CREATE+ENV_MUTATION",
+      "source_root": "config cache/hf_cache_dir (C2-B1 QA-contained)",
+      "path_manager_key": "voice_hf_cache_root / voice_cache_root",
+      "qa_risk": "MEDIUM",
+      "status": "SAFE_AFTER_C2B1_IF_IMPORT_CONTAINED",
+      "blocker": "main.py imports config at module import; invalid QA env must fail closed (C2-B1 does)."
+    },
+    {
+      "helper": "config.get_resource_dir",
+      "used_by_main": true,
+      "line_in_main": 52,
+      "behavior": "mkdir resource_dir and return it",
+      "read_write_type": "CREATE",
+      "source_root": "source_voice_models_dir (immutable models root)",
+      "path_manager_key": "source_voice_models_dir",
+      "qa_risk": "HIGH",
+      "status": "SIDE_EFFECT_RISK",
+      "blocker": "Creates source models dir even in QA; mutates immutable source root."
+    },
+    {
+      "helper": "config.get_voices_dir",
+      "used_by_main": true,
+      "line_in_main": 52,
+      "behavior": "calls get_resource_dir() then mkdir voices subdir",
+      "read_write_type": "CREATE",
+      "source_root": "source_voice_models_dir/f5/f5_voice",
+      "path_manager_key": "source_voice_models_dir",
+      "qa_risk": "HIGH",
+      "status": "SIDE_EFFECT_RISK",
+      "blocker": "Mkdir under source models dir."
+    },
+    {
+      "helper": "config.set_resource_dir",
+      "used_by_main": true,
+      "line_in_main": 52,
+      "behavior": "validates/resolves path, rejects non-internal; mkdir target resource dir; reads/writes SETTINGS_FILE",
+      "read_write_type": "CREATE+WRITE",
+      "source_root": "source models dir + settings file",
+      "path_manager_key": "source_voice_models_dir + voice_settings_file",
+      "qa_risk": "CRITICAL",
+      "status": "BLOCKER_FOR_QA",
+      "blocker": "Writes settings and can mkdir models root; QA must fail-closed or be explicitly constrained."
+    },
+    {
+      "helper": "config.get_use_mirror / set_use_mirror",
+      "used_by_main": true,
+      "line_in_main": 53,
+      "behavior": "reads/writes SETTINGS_FILE; mutates HF_ENDPOINT env",
+      "read_write_type": "READ/WRITE+ENV_MUTATION",
+      "source_root": "voice_settings_file",
+      "path_manager_key": "voice_settings_file",
+      "qa_risk": "HIGH",
+      "status": "PARTIALLY_MAPPED_VIA_CONFIG",
+      "blocker": "Settings path QA-contained by C2-B1 but endpoint mutates process env; must avoid production settings writes."
+    },
+    {
+      "helper": "config._ensure_config_side_effects (import-time)",
+      "used_by_main": "indirect",
+      "line_in_main": 47,
+      "behavior": "mkdir custom_dict/output (+ QA: cache/hf/logs/trash) and ensure settings parent",
+      "read_write_type": "CREATE",
+      "source_root": "config-resolved paths",
+      "path_manager_key": "voice_* config keys",
+      "qa_risk": "MEDIUM",
+      "status": "C2B1_CONTAINED_FOUNDATION",
+      "blocker": "Safe only with valid QA config; invalid config fails closed (C2-B1)."
+    }
+  ]
+}

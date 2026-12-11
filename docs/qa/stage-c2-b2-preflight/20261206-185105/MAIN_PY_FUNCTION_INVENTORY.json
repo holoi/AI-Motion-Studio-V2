@@ -1,0 +1,1200 @@
+{
+  "stage": "C2-B2-PREFLIGHT",
+  "source": "modules/voice/backend/main.py (working tree, read-only audit)",
+  "total_lines": 1957,
+  "functions": [
+    {
+      "function": "<module>",
+      "kind": "module",
+      "start_line": 1,
+      "end_line": 1957,
+      "endpoints": [],
+      "filesystem_findings_count": 1,
+      "filesystem_kinds": [
+        "mkdir"
+      ],
+      "notes": "Module-level path constants/import-time side effects; includes dirty PREVIEW_DIR/PREVIEW_FILE_RE constant additions (pre-existing)."
+    },
+    {
+      "function": "_public_generation_error",
+      "kind": "def",
+      "start_line": 73,
+      "end_line": 86,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_worker_count",
+      "kind": "def",
+      "start_line": 87,
+      "end_line": 97,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_synthesize_one",
+      "kind": "def",
+      "start_line": 98,
+      "end_line": 127,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_merge_pause_config",
+      "kind": "def",
+      "start_line": 128,
+      "end_line": 136,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_load_pause_config",
+      "kind": "def",
+      "start_line": 137,
+      "end_line": 151,
+      "endpoints": [],
+      "filesystem_findings_count": 2,
+      "filesystem_kinds": [
+        "exists",
+        "read_text"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "_save_pause_config",
+      "kind": "def",
+      "start_line": 152,
+      "end_line": 159,
+      "endpoints": [],
+      "filesystem_findings_count": 2,
+      "filesystem_kinds": [
+        "mkdir",
+        "write_text"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "normalize_with_pause_protection",
+      "kind": "def",
+      "start_line": 160,
+      "end_line": 173,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "synthesize_with_pauses",
+      "kind": "def",
+      "start_line": 174,
+      "end_line": 240,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "lifespan",
+      "kind": "async def",
+      "start_line": 241,
+      "end_line": 253,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "add_no_cache_header",
+      "kind": "async def",
+      "start_line": 254,
+      "end_line": 264,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "load_model",
+      "kind": "async def",
+      "start_line": 265,
+      "end_line": 287,
+      "endpoints": [
+        {
+          "line": 264,
+          "method": "POST",
+          "path": "/tts/load_model",
+          "function": "load_model"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "task_dir",
+      "kind": "def",
+      "start_line": 288,
+      "end_line": 336,
+      "endpoints": [],
+      "filesystem_findings_count": 1,
+      "filesystem_kinds": [
+        "mkdir"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "narration_profiles",
+      "kind": "async def",
+      "start_line": 337,
+      "end_line": 366,
+      "endpoints": [
+        {
+          "line": 336,
+          "method": "GET",
+          "path": "/narration/profiles",
+          "function": "narration_profiles"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "narration_analyze",
+      "kind": "async def",
+      "start_line": 367,
+      "end_line": 422,
+      "endpoints": [
+        {
+          "line": 366,
+          "method": "POST",
+          "path": "/narration/analyze",
+          "function": "narration_analyze"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "list_voices",
+      "kind": "async def",
+      "start_line": 423,
+      "end_line": 428,
+      "endpoints": [
+        {
+          "line": 422,
+          "method": "GET",
+          "path": "/tts/voices",
+          "function": "list_voices"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "model_status",
+      "kind": "async def",
+      "start_line": 429,
+      "end_line": 456,
+      "endpoints": [
+        {
+          "line": 428,
+          "method": "GET",
+          "path": "/tts/model_status",
+          "function": "model_status"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "health",
+      "kind": "async def",
+      "start_line": 457,
+      "end_line": 463,
+      "endpoints": [
+        {
+          "line": 456,
+          "method": "GET",
+          "path": "/tts/health",
+          "function": "health"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "voice_audio",
+      "kind": "async def",
+      "start_line": 464,
+      "end_line": 473,
+      "endpoints": [
+        {
+          "line": 463,
+          "method": "GET",
+          "path": "/tts/voice_audio/{engine}/{voice_id}",
+          "function": "voice_audio"
+        }
+      ],
+      "filesystem_findings_count": 2,
+      "filesystem_kinds": [
+        "FileResponse",
+        "exists"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "preview_tts",
+      "kind": "async def",
+      "start_line": 474,
+      "end_line": 524,
+      "endpoints": [
+        {
+          "line": 473,
+          "method": "POST",
+          "path": "/tts/preview",
+          "function": "preview_tts"
+        }
+      ],
+      "filesystem_findings_count": 1,
+      "filesystem_kinds": [
+        "mkdir"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "generate_tts",
+      "kind": "async def",
+      "start_line": 525,
+      "end_line": 550,
+      "endpoints": [
+        {
+          "line": 524,
+          "method": "POST",
+          "path": "/tts/generate",
+          "function": "generate_tts"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_validate_plan",
+      "kind": "def",
+      "start_line": 551,
+      "end_line": 593,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "generate_tts_plan",
+      "kind": "async def",
+      "start_line": 594,
+      "end_line": 637,
+      "endpoints": [
+        {
+          "line": 593,
+          "method": "POST",
+          "path": "/tts/generate-plan",
+          "function": "generate_tts_plan"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_pause_config_hash",
+      "kind": "def",
+      "start_line": 638,
+      "end_line": 642,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_segment_audio_key",
+      "kind": "def",
+      "start_line": 643,
+      "end_line": 649,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_run_generation",
+      "kind": "async def",
+      "start_line": 650,
+      "end_line": 773,
+      "endpoints": [],
+      "filesystem_findings_count": 1,
+      "filesystem_kinds": [
+        "exists"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "resume_task",
+      "kind": "async def",
+      "start_line": 774,
+      "end_line": 784,
+      "endpoints": [
+        {
+          "line": 773,
+          "method": "POST",
+          "path": "/tts/resume/{task_id}",
+          "function": "resume_task"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "get_status",
+      "kind": "async def",
+      "start_line": 785,
+      "end_line": 834,
+      "endpoints": [
+        {
+          "line": 784,
+          "method": "GET",
+          "path": "/tts/status/{task_id}",
+          "function": "get_status"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "regenerate_chunk",
+      "kind": "async def",
+      "start_line": 835,
+      "end_line": 915,
+      "endpoints": [
+        {
+          "line": 834,
+          "method": "POST",
+          "path": "/tts/regenerate_chunk",
+          "function": "regenerate_chunk"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "update_segment_settings",
+      "kind": "async def",
+      "start_line": 916,
+      "end_line": 967,
+      "endpoints": [
+        {
+          "line": 915,
+          "method": "PATCH",
+          "path": "/tts/tasks/{task_id}/segments/settings",
+          "function": "update_segment_settings"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "merge_chunks",
+      "kind": "async def",
+      "start_line": 968,
+      "end_line": 1140,
+      "endpoints": [
+        {
+          "line": 967,
+          "method": "POST",
+          "path": "/tts/merge",
+          "function": "merge_chunks"
+        }
+      ],
+      "filesystem_findings_count": 9,
+      "filesystem_kinds": [
+        "exists",
+        "move",
+        "subprocess",
+        "write_text"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "_save_segments_meta",
+      "kind": "async def",
+      "start_line": 1141,
+      "end_line": 1154,
+      "endpoints": [],
+      "filesystem_findings_count": 1,
+      "filesystem_kinds": [
+        "write_text"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "_load_segments_meta",
+      "kind": "def",
+      "start_line": 1155,
+      "end_line": 1166,
+      "endpoints": [],
+      "filesystem_findings_count": 2,
+      "filesystem_kinds": [
+        "exists",
+        "read_text"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "download_file",
+      "kind": "async def",
+      "start_line": 1167,
+      "end_line": 1226,
+      "endpoints": [
+        {
+          "line": 1166,
+          "method": "GET",
+          "path": "/tts/download_file",
+          "function": "download_file"
+        }
+      ],
+      "filesystem_findings_count": 4,
+      "filesystem_kinds": [
+        "FileResponse",
+        "exists"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "_srt_result",
+      "kind": "async def",
+      "start_line": 1227,
+      "end_line": 1254,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "preview_srt",
+      "kind": "async def",
+      "start_line": 1255,
+      "end_line": 1266,
+      "endpoints": [
+        {
+          "line": 1254,
+          "method": "POST",
+          "path": "/tts/srt/preview",
+          "function": "preview_srt"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "export_srt",
+      "kind": "async def",
+      "start_line": 1267,
+      "end_line": 1283,
+      "endpoints": [
+        {
+          "line": 1266,
+          "method": "POST",
+          "path": "/tts/srt/export",
+          "function": "export_srt"
+        }
+      ],
+      "filesystem_findings_count": 1,
+      "filesystem_kinds": [
+        "write_text"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "reset_task",
+      "kind": "async def",
+      "start_line": 1284,
+      "end_line": 1306,
+      "endpoints": [
+        {
+          "line": 1283,
+          "method": "POST",
+          "path": "/tts/reset/{task_id}",
+          "function": "reset_task"
+        }
+      ],
+      "filesystem_findings_count": 4,
+      "filesystem_kinds": [
+        "exists",
+        "iterdir",
+        "unlink"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "get_hf_url",
+      "kind": "def",
+      "start_line": 1307,
+      "end_line": 1353,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_local_path",
+      "kind": "def",
+      "start_line": 1354,
+      "end_line": 1359,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_get_file_sizes",
+      "kind": "async def",
+      "start_line": 1360,
+      "end_line": 1371,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_get_rdef_local_dir",
+      "kind": "def",
+      "start_line": 1372,
+      "end_line": 1386,
+      "endpoints": [],
+      "filesystem_findings_count": 2,
+      "filesystem_kinds": [
+        "exists",
+        "glob"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "_is_vieneu_downloaded",
+      "kind": "def",
+      "start_line": 1387,
+      "end_line": 1398,
+      "endpoints": [],
+      "filesystem_findings_count": 2,
+      "filesystem_kinds": [
+        "exists",
+        "rglob"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "_build_catalog",
+      "kind": "async def",
+      "start_line": 1399,
+      "end_line": 1441,
+      "endpoints": [],
+      "filesystem_findings_count": 1,
+      "filesystem_kinds": [
+        "exists"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "_download_resource",
+      "kind": "async def",
+      "start_line": 1442,
+      "end_line": 1521,
+      "endpoints": [],
+      "filesystem_findings_count": 4,
+      "filesystem_kinds": [
+        "exists",
+        "mkdir",
+        "open"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "get_settings",
+      "kind": "async def",
+      "start_line": 1522,
+      "end_line": 1529,
+      "endpoints": [
+        {
+          "line": 1521,
+          "method": "GET",
+          "path": "/tts/settings",
+          "function": "get_settings"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "update_settings",
+      "kind": "async def",
+      "start_line": 1530,
+      "end_line": 1548,
+      "endpoints": [
+        {
+          "line": 1529,
+          "method": "POST",
+          "path": "/tts/settings",
+          "function": "update_settings"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "open_resource_folder",
+      "kind": "async def",
+      "start_line": 1549,
+      "end_line": 1562,
+      "endpoints": [
+        {
+          "line": 1548,
+          "method": "POST",
+          "path": "/tts/open_resource_folder",
+          "function": "open_resource_folder"
+        }
+      ],
+      "filesystem_findings_count": 3,
+      "filesystem_kinds": [
+        "mkdir",
+        "subprocess"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "open_folder",
+      "kind": "async def",
+      "start_line": 1563,
+      "end_line": 1575,
+      "endpoints": [
+        {
+          "line": 1562,
+          "method": "POST",
+          "path": "/tts/open_folder",
+          "function": "open_folder"
+        }
+      ],
+      "filesystem_findings_count": 3,
+      "filesystem_kinds": [
+        "mkdir",
+        "subprocess"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "resource_catalog",
+      "kind": "async def",
+      "start_line": 1576,
+      "end_line": 1582,
+      "endpoints": [
+        {
+          "line": 1575,
+          "method": "GET",
+          "path": "/tts/resource_catalog",
+          "function": "resource_catalog"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "start_download",
+      "kind": "async def",
+      "start_line": 1583,
+      "end_line": 1594,
+      "endpoints": [
+        {
+          "line": 1582,
+          "method": "POST",
+          "path": "/tts/start_download",
+          "function": "start_download"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "download_progress",
+      "kind": "async def",
+      "start_line": 1595,
+      "end_line": 1606,
+      "endpoints": [
+        {
+          "line": 1594,
+          "method": "GET",
+          "path": "/tts/download_progress",
+          "function": "download_progress"
+        }
+      ],
+      "filesystem_findings_count": 1,
+      "filesystem_kinds": [
+        "mkdir"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "_read_csv",
+      "kind": "def",
+      "start_line": 1607,
+      "end_line": 1614,
+      "endpoints": [],
+      "filesystem_findings_count": 2,
+      "filesystem_kinds": [
+        "exists",
+        "open"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "_write_csv",
+      "kind": "def",
+      "start_line": 1615,
+      "end_line": 1622,
+      "endpoints": [],
+      "filesystem_findings_count": 1,
+      "filesystem_kinds": [
+        "open"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "_get_csv_fieldnames",
+      "kind": "def",
+      "start_line": 1623,
+      "end_line": 1628,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_key_col",
+      "kind": "def",
+      "start_line": 1629,
+      "end_line": 1632,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_list_dict",
+      "kind": "async def",
+      "start_line": 1633,
+      "end_line": 1637,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_save_dict",
+      "kind": "async def",
+      "start_line": 1638,
+      "end_line": 1661,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_delete_dict",
+      "kind": "async def",
+      "start_line": 1662,
+      "end_line": 1677,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "get_acronyms",
+      "kind": "async def",
+      "start_line": 1678,
+      "end_line": 1683,
+      "endpoints": [
+        {
+          "line": 1677,
+          "method": "GET",
+          "path": "/tts/dict/acronyms",
+          "function": "get_acronyms"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "save_acronym",
+      "kind": "async def",
+      "start_line": 1684,
+      "end_line": 1689,
+      "endpoints": [
+        {
+          "line": 1683,
+          "method": "POST",
+          "path": "/tts/dict/acronyms",
+          "function": "save_acronym"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "delete_acronym",
+      "kind": "async def",
+      "start_line": 1690,
+      "end_line": 1695,
+      "endpoints": [
+        {
+          "line": 1689,
+          "method": "DELETE",
+          "path": "/tts/dict/acronyms",
+          "function": "delete_acronym"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "get_words",
+      "kind": "async def",
+      "start_line": 1696,
+      "end_line": 1701,
+      "endpoints": [
+        {
+          "line": 1695,
+          "method": "GET",
+          "path": "/tts/dict/words",
+          "function": "get_words"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "save_word",
+      "kind": "async def",
+      "start_line": 1702,
+      "end_line": 1707,
+      "endpoints": [
+        {
+          "line": 1701,
+          "method": "POST",
+          "path": "/tts/dict/words",
+          "function": "save_word"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "delete_word",
+      "kind": "async def",
+      "start_line": 1708,
+      "end_line": 1713,
+      "endpoints": [
+        {
+          "line": 1707,
+          "method": "DELETE",
+          "path": "/tts/dict/words",
+          "function": "delete_word"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "get_pause_config",
+      "kind": "async def",
+      "start_line": 1714,
+      "end_line": 1718,
+      "endpoints": [
+        {
+          "line": 1713,
+          "method": "GET",
+          "path": "/tts/pause_config",
+          "function": "get_pause_config"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "save_pause_config",
+      "kind": "async def",
+      "start_line": 1719,
+      "end_line": 1728,
+      "endpoints": [
+        {
+          "line": 1718,
+          "method": "POST",
+          "path": "/tts/pause_config",
+          "function": "save_pause_config"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_save_history",
+      "kind": "async def",
+      "start_line": 1729,
+      "end_line": 1753,
+      "endpoints": [],
+      "filesystem_findings_count": 4,
+      "filesystem_kinds": [
+        "exists",
+        "mkdir",
+        "read_text",
+        "write_text"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "get_history",
+      "kind": "async def",
+      "start_line": 1754,
+      "end_line": 1763,
+      "endpoints": [
+        {
+          "line": 1753,
+          "method": "GET",
+          "path": "/tts/history",
+          "function": "get_history"
+        }
+      ],
+      "filesystem_findings_count": 2,
+      "filesystem_kinds": [
+        "exists",
+        "read_text"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "delete_history",
+      "kind": "async def",
+      "start_line": 1764,
+      "end_line": 1776,
+      "endpoints": [
+        {
+          "line": 1763,
+          "method": "DELETE",
+          "path": "/tts/history/{history_id}",
+          "function": "delete_history"
+        }
+      ],
+      "filesystem_findings_count": 3,
+      "filesystem_kinds": [
+        "exists",
+        "read_text",
+        "write_text"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "clear_history",
+      "kind": "async def",
+      "start_line": 1777,
+      "end_line": 1781,
+      "endpoints": [
+        {
+          "line": 1776,
+          "method": "DELETE",
+          "path": "/tts/history",
+          "function": "clear_history"
+        }
+      ],
+      "filesystem_findings_count": 1,
+      "filesystem_kinds": [
+        "write_text"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "_task_is_busy",
+      "kind": "def",
+      "start_line": 1782,
+      "end_line": 1791,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "_storage_snapshot",
+      "kind": "def",
+      "start_line": 1792,
+      "end_line": 1809,
+      "endpoints": [],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "audio_library",
+      "kind": "async def",
+      "start_line": 1810,
+      "end_line": 1822,
+      "endpoints": [
+        {
+          "line": 1809,
+          "method": "GET",
+          "path": "/tts/library",
+          "function": "audio_library"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "rename_library_task",
+      "kind": "async def",
+      "start_line": 1823,
+      "end_line": 1837,
+      "endpoints": [
+        {
+          "line": 1822,
+          "method": "PATCH",
+          "path": "/tts/library/{task_id}/name",
+          "function": "rename_library_task"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "trash_library_task",
+      "kind": "async def",
+      "start_line": 1838,
+      "end_line": 1855,
+      "endpoints": [
+        {
+          "line": 1837,
+          "method": "POST",
+          "path": "/tts/library/{task_id}/trash",
+          "function": "trash_library_task"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "open_library_task_folder",
+      "kind": "async def",
+      "start_line": 1856,
+      "end_line": 1869,
+      "endpoints": [
+        {
+          "line": 1855,
+          "method": "POST",
+          "path": "/tts/library/{task_id}/open-folder",
+          "function": "open_library_task_folder"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "restore_library_task",
+      "kind": "async def",
+      "start_line": 1870,
+      "end_line": 1883,
+      "endpoints": [
+        {
+          "line": 1869,
+          "method": "POST",
+          "path": "/tts/library/{task_id}/restore",
+          "function": "restore_library_task"
+        }
+      ],
+      "filesystem_findings_count": 0,
+      "filesystem_kinds": [],
+      "notes": "No direct filesystem op pattern matched by static scan (may still use paths)."
+    },
+    {
+      "function": "permanently_delete_library_task",
+      "kind": "async def",
+      "start_line": 1884,
+      "end_line": 1899,
+      "endpoints": [
+        {
+          "line": 1883,
+          "method": "DELETE",
+          "path": "/tts/library/{task_id}/permanent",
+          "function": "permanently_delete_library_task"
+        }
+      ],
+      "filesystem_findings_count": 1,
+      "filesystem_kinds": [
+        "rmtree"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    },
+    {
+      "function": "cleanup_storage",
+      "kind": "async def",
+      "start_line": 1900,
+      "end_line": 1957,
+      "endpoints": [
+        {
+          "line": 1899,
+          "method": "POST",
+          "path": "/tts/library/cleanup",
+          "function": "cleanup_storage"
+        }
+      ],
+      "filesystem_findings_count": 9,
+      "filesystem_kinds": [
+        "exists",
+        "iterdir",
+        "open",
+        "rglob",
+        "rmtree",
+        "unlink"
+      ],
+      "notes": "Contains filesystem/subprocess/temp operations; see FILESYSTEM_OPERATION_MATRIX for details."
+    }
+  ],
+  "endpoint_count": 44
+}

@@ -1,0 +1,30 @@
+{
+  "payload": {
+    "id": "s1b1_portrait_20261210",
+    "name": "Stage 1B.1 Portrait QA",
+    "orientation": "vertical",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30
+  },
+  "project": {
+    "id": "s1b1_portrait_20261210",
+    "name": "Stage 1B.1 Portrait QA",
+    "orientation": "vertical",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30,
+    "snapshots": {},
+    "createdAt": "2026-12-10T13:52:56+00:00",
+    "updatedAt": "2026-12-10T13:52:56+00:00",
+    "version": 1
+  },
+  "error": null,
+  "used_api": "v2_director.create_project (normal flow, no save_project bypass)",
+  "project_file": "D:\\AMS_QA_STAGE1B1\\20261210-021500\\v2\\data\\director\\projects\\s1b1_portrait_20261210.json",
+  "project_file_exists": true
+}

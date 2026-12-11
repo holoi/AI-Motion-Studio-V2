@@ -1,0 +1,22 @@
+1
+00:00:00,000 --> 00:00:04,887
+Đây là phim kiểm thử ngắn, ký hiệu A, do
+QA dựng trực tiếp trong phòng thí nghiệm.
+
+2
+00:00:05,567 --> 00:00:07,674
+Hai nhân vật đứng trong khung hình dọc.
+
+3
+00:00:08,254 --> 00:00:12,839
+Người đầu tiên nhìn sang bạn diễn, đưa
+chiếc cốc, và người kia nhận lấy.
+
+4
+00:00:13,519 --> 00:00:17,973
+Camera lần lượt chuyển từ toàn cảnh đến
+toàn thân, trung cảnh rồi cận mặt.
+
+5
+00:00:18,653 --> 00:00:20,853
+Phụ đề luôn nằm trong vùng an toàn.

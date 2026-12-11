@@ -1,0 +1,32 @@
+{
+  "run": "20261208-001500",
+  "tests": [
+    {
+      "name": "restore_normal_dir",
+      "result": "PASS",
+      "note": "move_task moved real dir from src to dst."
+    },
+    {
+      "name": "restore_junction_sibling_source",
+      "result": "FAIL",
+      "risk": "SIBLING_JUNCTION_MOVE_RISK",
+      "detail": "safe_task_path resolved junction source to sibling B; shutil.move moved B to dst/A. Sibling B data removed from source and reappeared under wrong task id. B sentinel lost at original location."
+    },
+    {
+      "name": "restore_symlink_sibling_source",
+      "result": "NOT_VERIFIED",
+      "reason": "WinError 1314"
+    },
+    {
+      "name": "restore_junction_outside_source",
+      "result": "NOT_TESTED_RUNTIME_IN_THIS_SCRIPT",
+      "source_audit": "move_task uses safe_task_path on both source and target; outside-root junction should be rejected by same resolve+parent check (consistent with D_junction_outside_root PASS). Not runtime-verified for move_task path specifically.",
+      "classification": "NOT_VERIFIED"
+    },
+    {
+      "name": "restore_symlink_outside_source",
+      "result": "NOT_VERIFIED",
+      "reason": "WinError 1314"
+    }
+  ]
+}

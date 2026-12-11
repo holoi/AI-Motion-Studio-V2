@@ -1,0 +1,159 @@
+{
+  "page": "http://127.0.0.1:8392/v2/library.html",
+  "pickedDefault": "ok",
+  "clickedWave": true,
+  "clickedNod": true,
+  "requestsAfterWave": [],
+  "requestsAfterNod": [],
+  "allMethods": [
+    "GET"
+  ],
+  "allWriteMethodRequests": [],
+  "totalRequests": 132,
+  "totalResponses": 132,
+  "responses404": [
+    {
+      "url": "http://127.0.0.1:8392/configs/default.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/vet.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/surgeon.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/nurse.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/doctor.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/receptionist.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/barista.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/granny.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/clerk.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/girl.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/grandpa.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/boy.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/manager.json",
+      "status": 404,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/default.json",
+      "status": 404,
+      "type": "Fetch"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/default.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/vet.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/surgeon.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/nurse.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/doctor.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/receptionist.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/barista.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/granny.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/clerk.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/girl.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/grandpa.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/boy.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/manager.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/default.json"
+    }
+  ],
+  "pageErrors": []
+}

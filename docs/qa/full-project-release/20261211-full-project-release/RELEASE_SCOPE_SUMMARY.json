@@ -1,0 +1,13 @@
+{
+  "trackedModified": 24,
+  "untracked": 2561,
+  "included": 1181,
+  "excluded": 1404,
+  "includedBytes": 26897857,
+  "excludedBytes": 204654943,
+  "excludedReasons": {
+    "SCRATCH_SCRIPT": 1,
+    "QA_ZIP_BUNDLE_LARGE_OR_DUPLICATED": 48,
+    "LOCAL_RUNTIME_OR_USER_DATA": 1355
+  }
+}

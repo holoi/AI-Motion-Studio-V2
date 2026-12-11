@@ -1,0 +1,105 @@
+{
+  "audit": "R04_SCREENSHOT_HASH_AUDIT",
+  "generated_at": "2026-12-04",
+  "workspace": "D:\\AI-Motion-Studio-V2",
+  "audited_source": "docs/qa/recovery-04-evidence-verification/",
+  "method": "Re-hashed every PNG from disk with sha256sum, parsed the RECOVERY-04 analysis JSON, inspected the RECOVERY-04 capture script, and performed one independent controlled seek capture on a QA-owned port (8397). No historical file was modified.",
+  "manifest_claim": "ACTION_REVIEW_VERIFICATION.md states 'Screenshot hashes differ: YES' for both speak and point across seek frames.",
+  "actual_files": {
+    "speak": [
+      {"file": "screenshots/speak/speak-playback-1.png", "sha256": "da3ef6cb371fd52323d3984111808cf9960b50040f7656c085c8b368e7419faf", "size_bytes": 111343},
+      {"file": "screenshots/speak/speak-playback-2.png", "sha256": "c6c4748df5ba75cb740c11ecf7f50ca5bde1327f6e51323aa6ddd874495996a1", "size_bytes": 110399},
+      {"file": "screenshots/speak/speak-seek-000.png", "sha256": "c6c4748df5ba75cb740c11ecf7f50ca5bde1327f6e51323aa6ddd874495996a1", "size_bytes": 110399},
+      {"file": "screenshots/speak/speak-seek-025.png", "sha256": "c6c4748df5ba75cb740c11ecf7f50ca5bde1327f6e51323aa6ddd874495996a1", "size_bytes": 110399},
+      {"file": "screenshots/speak/speak-seek-050.png", "sha256": "c6c4748df5ba75cb740c11ecf7f50ca5bde1327f6e51323aa6ddd874495996a1", "size_bytes": 110399},
+      {"file": "screenshots/speak/speak-seek-075.png", "sha256": "c6c4748df5ba75cb740c11ecf7f50ca5bde1327f6e51323aa6ddd874495996a1", "size_bytes": 110399},
+      {"file": "screenshots/speak/speak-seek-100.png", "sha256": "c6c4748df5ba75cb740c11ecf7f50ca5bde1327f6e51323aa6ddd874495996a1", "size_bytes": 110399}
+    ],
+    "point": [
+      {"file": "screenshots/point/point-playback-1.png", "sha256": "8e2324f4dd3b7edf260d6833990f5b1845fbc6ffcf76fad8b8d7a0a624000aa5", "size_bytes": 111247},
+      {"file": "screenshots/point/point-playback-2.png", "sha256": "a8e7fd4d0a3a5761b337fd7498ca3f1ebaacf45ce047f6908a73248a555f614e", "size_bytes": 110236},
+      {"file": "screenshots/point/point-seek-000.png", "sha256": "a8e7fd4d0a3a5761b337fd7498ca3f1ebaacf45ce047f6908a73248a555f614e", "size_bytes": 110236},
+      {"file": "screenshots/point/point-seek-025.png", "sha256": "a8e7fd4d0a3a5761b337fd7498ca3f1ebaacf45ce047f6908a73248a555f614e", "size_bytes": 110236},
+      {"file": "screenshots/point/point-seek-050.png", "sha256": "a8e7fd4d0a3a5761b337fd7498ca3f1ebaacf45ce047f6908a73248a555f614e", "size_bytes": 110236},
+      {"file": "screenshots/point/point-seek-075.png", "sha256": "a8e7fd4d0a3a5761b337fd7498ca3f1ebaacf45ce047f6908a73248a555f614e", "size_bytes": 110236},
+      {"file": "screenshots/point/point-seek-100.png", "sha256": "a8e7fd4d0a3a5761b337fd7498ca3f1ebaacf45ce047f6908a73248a555f614e", "size_bytes": 110236}
+    ]
+  },
+  "pairwise": {
+    "speak_seek_unique_hashes": 1,
+    "speak_seek_frames": 5,
+    "point_seek_unique_hashes": 1,
+    "point_seek_frames": 5,
+    "speak_playback_1_equals_seek_frames": false,
+    "speak_playback_1_differs_only_by_page_status_banner": true,
+    "speak_playback_2_equals_all_seek_frames": true,
+    "point_playback_1_equals_seek_frames": false,
+    "point_playback_2_equals_all_seek_frames": true
+  },
+  "r04_findings": [
+    {
+      "id": "SCREENSHOT-01",
+      "document": "ACTION_REVIEW_VERIFICATION.md",
+      "claim": "Screenshot hashes differ: YES (speak)",
+      "actual": "All five speak seek screenshots have the same SHA-256 (c6c4748d...). Only playback-1 differs, and that difference is the page status banner, not an action frame.",
+      "verdict": "FALSE_IN_R04"
+    },
+    {
+      "id": "SCREENSHOT-02",
+      "document": "ACTION_REVIEW_VERIFICATION.md",
+      "claim": "Screenshot hashes differ: YES (point)",
+      "actual": "All five point seek screenshots have the same SHA-256 (a8e7fd4d...). Only playback-1 differs; playback-2 equals every seek frame.",
+      "verdict": "FALSE_IN_R04"
+    },
+    {
+      "id": "SCREENSHOT-03",
+      "document": "EVIDENCE_VERIFICATION_REPORT.md",
+      "claim": "Image changes: YES (hash differs) for speak and point",
+      "actual": "Seek-frame images do not change. The SVG DOM did change (svgLen and per-element attrs differ), but the captured full-page image did not.",
+      "verdict": "FALSE_IN_R04"
+    }
+  ],
+  "root_cause": {
+    "capture_tool": "tools/chrome_run.py",
+    "capture_script": "tools/_tmp_recovery04_speak_point.py",
+    "screenshot_scope": "Page.captureScreenshot of the full 1366x768 viewport; no element clip.",
+    "target_dom": "#actionPreview is inside the left actions panel (v2/scene.html:427), above the scrollable action list.",
+    "observed": "In the R04 capture the left panel was scrolled to the action list, so #actionPreview was outside the captured region. The visible composition preview is a different timeline and did not change.",
+    "why_hashes_are_equal": "Only #actionPreview changed across seek. It was not visible in the captured pixels, so the saved PNGs were identical. playback-1 was captured before the page status banner settled, which is the sole visible difference.",
+    "confidence": "HIGH",
+    "evidence": [
+      "Identical SHA-256 for all five seek frames per action (this audit).",
+      "action-speak-samples.json and action-point-samples.json show different svgLen and element attrs at each seek.",
+      "Corrected capture that scrolls #actionPreview into view produces different pixel hashes at 25/50/75%."
+    ]
+  },
+  "corrected_capture": {
+    "performed": true,
+    "server": "127.0.0.1:8397 (QA-owned, started and stopped by this task; port 8392 left untouched)",
+    "tool": "tools/chrome_run.py",
+    "steps": "screenshots/r05_seek_capture.steps.json",
+    "stdout": "screenshots/r05_seek_capture.stdout.txt",
+    "method": "Pause the existing actionPreviewTl, seek to 0/25/50/75/100%, call rig.render(), scroll #actionPreview into view, wait 500 ms, capture the page, then hash.",
+    "results": {
+      "speak": [
+        {"pct": 0, "time_s": 0, "svg_state_hash": 1594025973, "png_sha256": "4c2493ee0e07a4b25b46d0e6dc1bfd782510468617bd854e5ca1e922549d9ee4"},
+        {"pct": 0.25, "time_s": 0.6875, "svg_state_hash": -750326190, "png_sha256": "1252bf603eb38e4f140d2f2fc240281aa55f3ac1b231ca248929d33cba106a92"},
+        {"pct": 0.5, "time_s": 1.375, "svg_state_hash": 2044138474, "png_sha256": "073a3588492838c1cdab5eb4b493cb4d8b32fe7140103cd5183e94006e8bd4f2"},
+        {"pct": 0.75, "time_s": 2.0625, "svg_state_hash": -1282298166, "png_sha256": "de34fd6f62d4aff8f5fb4df7319c3d0760188c87fe40a09c806d0f72d3207cd4"},
+        {"pct": 1, "time_s": 2.75, "svg_state_hash": 83817748, "png_sha256": "4c2493ee0e07a4b25b46d0e6dc1bfd782510468617bd854e5ca1e922549d9ee4"}
+      ],
+      "point": [
+        {"pct": 0, "time_s": 0, "svg_state_hash": 2072237575, "png_sha256": "d6b3a30bf5174ffe09ea28f511b2f66f81937988117fbfb34e92c0b8b2f2a1df"},
+        {"pct": 0.25, "time_s": 0.5125, "svg_state_hash": -139528711, "png_sha256": "1bea0a2ae5659a1a089a9b884badb62e02ac748cdee93813bb9a3e3c7bc931f5"},
+        {"pct": 0.5, "time_s": 1.025, "svg_state_hash": -43079403, "png_sha256": "26c74a55ccc9ad56bc4a53f3c74540d635b1bb166726a225bcc1810a8412c7b7"},
+        {"pct": 0.75, "time_s": 1.5375, "svg_state_hash": 1961399065, "png_sha256": "8947e82dfc4770e61297783e2b3e6c6a1c9b26adea70214e03c59f6ed1911a1e"},
+        {"pct": 1, "time_s": 2.05, "svg_state_hash": 1420046775, "png_sha256": "d6b3a30bf5174ffe09ea28f511b2f66f81937988117fbfb34e92c0b8b2f2a1df"}
+      ]
+    },
+    "notes": [
+      "Seek 0 and seek 100 are pixel-identical for both actions because the timelines start and end at the rest pose and the sequence breathing overlay fades to zero at both endpoints; this is expected, not a capture defect.",
+      "The corrected capture proves the pixels change at intermediate seek positions; it does not prove that the motion is semantically good or visually accepted."
+    ]
+  },
+  "conclusion": "The RECOVERY-04 screenshot-difference claim is not supported. Its seek PNGs are duplicates. The underlying SVG state did change, and a corrected capture now demonstrates pixel change at 25/50/75%. The old seek screenshots must not be cited as evidence of five distinct frames."
+}

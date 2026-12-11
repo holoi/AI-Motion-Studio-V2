@@ -1,0 +1,153 @@
+{
+  "stage": "C2-B2D.1",
+  "date": "2026-12-09",
+  "git": {
+    "branch": "master",
+    "head": "a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d",
+    "worktree": "dirty/uncommitted/unpushed preserved",
+    "commit_push_reset_clean_restore_checkout_stage": false
+  },
+  "gates": {
+    "qa_import_path_home_isolation": "PASS",
+    "qa_canonical_containment": "PASS",
+    "service_lifecycle_start_owned_health_stop_pid_dead_port_closed": "PASS",
+    "vietnamese_utf8_preservation": "PASS"
+  },
+  "audio": {
+    "old_wav_analysis": "ANALYZED",
+    "old_wav_sha256": "c5cd827e45dda0dcbe1affcba0eb46e56bec8a68afb3f428cdbd633f91df57c3",
+    "audio_listening_review": "PENDING_USER",
+    "replacement_wav_created": false
+  },
+  "runtime_scope": {
+    "controlled_qa_worker_smoke": "PASS",
+    "full_qa_worker_certification": false,
+    "stage_1b": "UNBLOCKED_NOT_RUN",
+    "ffmpeg": false,
+    "render_mp4": false,
+    "vieneu": false,
+    "model_download": false
+  },
+  "key_evidence": {
+    "report": "C2_B2D1_CLOSEOUT_REPORT.md",
+    "path_home_tests": "TEST_LOGS/path_home_import_tests.json",
+    "containment_tests": "TEST_LOGS/canonical_containment_tests.json",
+    "lifecycle_final": "TEST_LOGS/service_lifecycle_final.json",
+    "utf8_real_piper": "TEST_LOGS/utf8_real_piper.json",
+    "audio_analysis": "AUDIO_SILENCE_ANALYSIS.json",
+    "patch": "CHANGED_FILES.patch",
+    "source_copies": "SOURCE_CHANGED_FILES/",
+    "project_status_update": "PROJECT_STATUS_APPENDED_SECTION.md"
+  },
+  "known_residuals": [
+    "task ended chunks_done; no final.wav (full finalization semantics to review in Stage 1B)",
+    "AUDIO_LISTENING_REVIEW PENDING_USER",
+    "model download/staging not fully QA-routed; blocked in QA",
+    "VieNeu metadata path needs continued lazy/mode-aware handling",
+    "symlink runtime NOT_VERIFIED (prior WinError 1314)",
+    "TOCTOU reduced but not eliminated",
+    "no full test suite/C2 re-audit/FFmpeg/render in closeout"
+  ],
+  "files": [
+    {
+      "path": "AUDIO_SILENCE_ANALYSIS.json",
+      "size": 9491
+    },
+    {
+      "path": "C2_B2D1_CLOSEOUT_REPORT.md",
+      "size": 9791
+    },
+    {
+      "path": "CHANGED_FILES.patch",
+      "size": 49502
+    },
+    {
+      "path": "DIFFSTAT.txt",
+      "size": 416
+    },
+    {
+      "path": "GIT_AFTER.txt",
+      "size": 37730
+    },
+    {
+      "path": "GIT_BEFORE.txt",
+      "size": 37730
+    },
+    {
+      "path": "GIT_BRANCH.txt",
+      "size": 18
+    },
+    {
+      "path": "GIT_HEAD.txt",
+      "size": 86
+    },
+    {
+      "path": "OLD_WAV_READONLY.json",
+      "size": 373
+    },
+    {
+      "path": "OLD_WAV_SHA256.txt",
+      "size": 201
+    },
+    {
+      "path": "PROJECT_STATUS_APPENDED_SECTION.md",
+      "size": 1813
+    },
+    {
+      "path": "run_containment_tests.py",
+      "size": 5866
+    },
+    {
+      "path": "run_path_home_tests.py",
+      "size": 3687
+    },
+    {
+      "path": "run_service_lifecycle.py",
+      "size": 4703
+    },
+    {
+      "path": "run_utf8_real_piper.py",
+      "size": 9676
+    },
+    {
+      "path": "SOURCE_CHANGED_FILES/modules/voice/backend/main.py",
+      "size": 97289
+    },
+    {
+      "path": "SOURCE_CHANGED_FILES/tools/m5_voice_service.py",
+      "size": 18886
+    },
+    {
+      "path": "TEST_LOGS/canonical_containment_tests.json",
+      "size": 2312
+    },
+    {
+      "path": "TEST_LOGS/dev_compat.json",
+      "size": 2174
+    },
+    {
+      "path": "TEST_LOGS/path_home_import_tests.json",
+      "size": 1021
+    },
+    {
+      "path": "TEST_LOGS/service_lifecycle.json",
+      "size": 5511
+    },
+    {
+      "path": "TEST_LOGS/service_lifecycle_final.json",
+      "size": 5881
+    },
+    {
+      "path": "TEST_LOGS/source_diff.txt",
+      "size": 49502
+    },
+    {
+      "path": "TEST_LOGS/utf8_real_piper.json",
+      "size": 12329
+    },
+    {
+      "path": "TEST_LOGS/utf8_test.json",
+      "size": 3283
+    }
+  ]
+}

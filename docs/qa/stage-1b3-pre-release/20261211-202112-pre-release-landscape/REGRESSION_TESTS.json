@@ -1,0 +1,60 @@
+{
+  "runId": "20261211-202112-pre-release-landscape",
+  "branch": "master",
+  "head": "a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d",
+  "stageScopedSuite": {
+    "command": "python -m pytest -q tools/tests/test_stage1b3_director_resolution.py tools/tests/test_path_manager.py tools/tests/test_c2b2a1_voice_task_audio_paths.py tools/tests/test_c2b2b1_voice_backend_write_paths.py tools/tests/test_c2b2c_consolidated_path_isolation.py tools/tests/test_stage1b3_audio_trim.py tools/tests/test_stage1b3_caption_layout.py tools/tests/test_pre_release_merge_path_containment.py",
+    "exitCode": 0,
+    "passed": 70,
+    "failed": 0,
+    "skipped": 2,
+    "skips": [
+      {
+        "test": "tools.tests.test_path_manager.test_symlink_containment",
+        "reason": "SKIPPED_ENVIRONMENT_LIMITATION: cannot create symlink (WinError 1314)"
+      },
+      {
+        "test": "tools.tests.test_pre_release_merge_path_containment.test_symlinked_file_escape_is_rejected",
+        "reason": "SKIPPED_ENVIRONMENT_LIMITATION: cannot create file symlink"
+      }
+    ],
+    "log": "logs/STAGE_SCOPED_SUITE.log",
+    "knownPreExistingFailures": []
+  },
+  "fullToolsTestSuite": {
+    "command": "python -m pytest -q tools/tests",
+    "exitCode": 1,
+    "passed": 111,
+    "failed": 3,
+    "skipped": 4,
+    "log": "logs/FULL_TEST_SUITE.log",
+    "failures": [
+      {
+        "test": "tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T07_qa_stop_blocked",
+        "kind": "STALE_TEST_EXPECTATION",
+        "reason": "Test expects QA stop to return status=blocked with QA_WORKER_STOP_BLOCKED, but the current service returns nothing-to-stop when no state exists. The owned QA worker start/stop lifecycle was verified in Stage 1B.3 Gate B; this C2-A guard predates that enabled lifecycle.",
+        "unrelatedToThisPass": true
+      },
+      {
+        "test": "tools.tests.test_c2b2b_qa_root_routing.QARootRoutingTests.test_qa_routing_and_no_prod_fallback",
+        "kind": "TEST_STUB_INCOMPATIBILITY",
+        "reason": "The test stubs sys.modules['pydub'] as a plain module, but Stage 1B.3 production imports pydub.silence.detect_silence. Real pydub import works; the stub does not expose the submodule.",
+        "unrelatedToThisPass": true
+      },
+      {
+        "test": "tools.tests.test_c2b2b_qa_root_routing_ops.QARootRoutingOpsTests.test_trash_cache_ops_use_qa_roots_and_keep_prod_sentinels",
+        "kind": "TEST_STUB_INCOMPATIBILITY",
+        "reason": "Same incomplete pydub stub; production pydub.silence import is valid in the real environment.",
+        "unrelatedToThisPass": true
+      }
+    ]
+  },
+  "midPassTargetedRuns": [
+    {"command": "python -m unittest tools.tests.test_pre_release_merge_path_containment -v", "result": "11 tests, OK, 1 skipped"},
+    {"command": "python -m unittest tools.tests.test_c2b2a1_voice_task_audio_paths -v", "result": "13 tests, OK"},
+    {"command": "python -m pytest -q tools/tests/test_stage1b3_caption_layout.py", "result": "9 passed"},
+    {"command": "python -m pytest -q tools/tests/test_stage1b3_audio_trim.py tools/tests/test_stage1b3_director_resolution.py", "result": "12 passed"}
+  ],
+  "fullSuiteGreen": false,
+  "stageScopedGreen": true
+}

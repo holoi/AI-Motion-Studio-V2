@@ -1,0 +1,64 @@
+{
+  "stage": "C2-B2A2-VERIFICATION-ADDENDUM",
+  "run": "20261207-012500",
+  "evidence_dir": "docs/qa/stage-c2-b2a2-verification-addendum/20261207-012500",
+  "files": [
+    {
+      "file": "_wav_probe_result.json",
+      "relative_path": "docs/qa/stage-c2-b2a2-verification-addendum/20261207-012500/_wav_probe_result.json",
+      "bytes": 1479,
+      "sha256": "7ecef2e75eaf6367b129c2dace4ebd4779bd6ee89729daa15c98cad4b4077306"
+    },
+    {
+      "file": "C2_B2A2_VERIFICATION_ADDENDUM.md",
+      "relative_path": "docs/qa/stage-c2-b2a2-verification-addendum/20261207-012500/C2_B2A2_VERIFICATION_ADDENDUM.md",
+      "bytes": 6131,
+      "sha256": "34d6e342099779694307c6f7819526fb60c5a71045dfe9984daff4e89369955e"
+    },
+    {
+      "file": "CALLSITE_MATRIX_RECONCILIATION.json",
+      "relative_path": "docs/qa/stage-c2-b2a2-verification-addendum/20261207-012500/CALLSITE_MATRIX_RECONCILIATION.json",
+      "bytes": 33085,
+      "sha256": "bd53cb88b10169345192b7b4e439dc6fad6591925e91e75f5d777add006c02c7"
+    },
+    {
+      "file": "GIT_AFTER.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-verification-addendum/20261207-012500/GIT_AFTER.txt",
+      "bytes": 36766,
+      "sha256": "4167c2914058f3c1f2c3a847296c9431cd6dd6b1fe43cb2916b2948d6bc77ff9"
+    },
+    {
+      "file": "GIT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2a2-verification-addendum/20261207-012500/GIT_BEFORE.txt",
+      "bytes": 36766,
+      "sha256": "4167c2914058f3c1f2c3a847296c9431cd6dd6b1fe43cb2916b2948d6bc77ff9"
+    },
+    {
+      "file": "IMPLEMENTATION_DELTA.diff",
+      "relative_path": "docs/qa/stage-c2-b2a2-verification-addendum/20261207-012500/IMPLEMENTATION_DELTA.diff",
+      "bytes": 9124,
+      "sha256": "4e82991427214aed989cb8ec8cdfc36195f5da8152d99f89d35be977e25ec5e9"
+    },
+    {
+      "file": "IMPLEMENTATION_DELTA_TTS_ENGINE_ONLY.diff",
+      "relative_path": "docs/qa/stage-c2-b2a2-verification-addendum/20261207-012500/IMPLEMENTATION_DELTA_TTS_ENGINE_ONLY.diff",
+      "bytes": 15004,
+      "sha256": "813aae6b941f5efd33bc4a2d9ec2f0c152e6a582fd2c003359a672af8fe0f8be"
+    },
+    {
+      "file": "TEST_SOURCE_REVIEW.md",
+      "relative_path": "docs/qa/stage-c2-b2a2-verification-addendum/20261207-012500/TEST_SOURCE_REVIEW.md",
+      "bytes": 19488,
+      "sha256": "21ce9b10aa61d6aaac87075b234e736a6c1c3891d655951b0e3bdcc7c8ebac99"
+    },
+    {
+      "file": "WAV_RESTORE_EDGE_CASE_AUDIT.json",
+      "relative_path": "docs/qa/stage-c2-b2a2-verification-addendum/20261207-012500/WAV_RESTORE_EDGE_CASE_AUDIT.json",
+      "bytes": 6707,
+      "sha256": "6180d58ab65a1626c1daee8c820e31256266be90fa5cdacc76ef1a2b2098a88d"
+    }
+  ],
+  "notes": [
+    "Read-only audit. No source/test/runtime changes."
+  ]
+}

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-Motion-Studio V2 · Scene Studio</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="shell.css">
+<script src="../vendor/gsap-3.15.1.min.js"></script>
 </head>
 <body>
 <main class="shell-main scene-main">
   <div class="page-head">
     <div>
-      <span class="eyebrow">Scene &amp; Action Studio</span>
-      <h1>Scene &amp; Action Studio</h1>
-      <p>Dựng phân cảnh bằng compiler thật: nhân vật, bối cảnh, đạo cụ, hành động, biểu cảm, camera và timeline. Mọi thay đổi đều ghi vào Scene JSON/project riêng.</p>
+      <h1 title="Dựng phân cảnh bằng compiler thật: nhân vật, bối cảnh, đạo cụ, hành động, biểu cảm, camera và timeline. Mọi thay đổi ghi vào Scene JSON/project riêng.">Scene &amp; Action Studio</h1>
     </div>
   </div>
 
@@ -119,7 +119,7 @@
 
 <script type="module">
 import { shell, api, post, status, note, esc, mount, setView, downloadJson, pickJson, FULL_VIEW } from './shared.js';
-import { list, sequence } from '../runtime/index.js';
+import { list, sequence, isCombo, expandCombo } from '../runtime/index.js';
 
 const $ = (id) => document.getElementById(id);
 const copy = (value) => JSON.parse(JSON.stringify(value));
@@ -140,6 +140,8 @@ const state = {
   durationSource: 'estimate', rawTimelineDuration: 0, viewMode: 'fit', previewSize: null,
   playhead: 0, playing: false, ticker: null, sceneListLoaded: false,
   renderJob: null, renderTimer: null,
+  actionPreviewTl: null, actionPreviewId: '',
+  exprPreviewTl: null, exprPreviewId: '',
 };
 
 const SCENE_ID = /^[a-z][a-z0-9_-]{0,63}$/;
@@ -305,6 +307,8 @@ function renderToolbar() {
 function renderLeft() {
   const lib = state.library;
   if (!lib) return;
+  stopActionPreview();
+  stopExprPreview();
   $('libCount').textContent = `${lib.counts.props} prop · ${lib.counts.actions} action · ${lib.counts.expressions} mood`;
   document.querySelectorAll('#leftTabs button').forEach((button) => {
     button.classList.toggle('active', button.dataset.tab === state.tab);
@@ -391,20 +395,90 @@ function propsPanel() {
     <div class="thumb-grid">${cards || '<p class="muted">Không có prop khớp.</p>'}</div>${meta}`;
 }
 
+const TARGET_PLACEHOLDERS = new Set(['@qr', '@reader']);
+const ITEM_PREVIEW = {
+  payByQR: { items: { R: 'phone' } }, payByCard: { items: { R: 'card' } },
+  giveChange: { items: { R: 'cash' } }, stampCard: { items: { L: 'stampcard' } },
+  pourDrink: { items: { L: 'cup' } }, handOver: { items: { R: 'cup' } },
+  take: { items: { R: 'cup' }, itemsHidden: true }, phoneUp: { items: { R: 'phone' } },
+  phoneDown: { items: { R: 'phone' } }, tapPhone: { items: { R: 'phone' } },
+  showPhone: { items: { R: 'phone' } }, takeSelfie: { items: { R: 'phone' } },
+  notify: { items: { R: 'phone' } }, inject: { items: { R: 'syringe' } },
+  readChart: { items: { R: 'clipboard' } }, handOverBag: { items: { R: 'bag' } },
+};
+
+function expandPreviewSteps(steps) {
+  return steps.flatMap((step) => {
+    if (typeof step === 'number') return [step];
+    const [name, ...args] = Array.isArray(step) ? step : [step];
+    return isCombo(name) ? expandPreviewSteps(expandCombo(name, args)) : [step];
+  });
+}
+
+function collectContextPlaceholders(value, found) {
+  if (typeof value === 'string') {
+    if (value.startsWith('@') && !TARGET_PLACEHOLDERS.has(value)) found.add(value);
+  } else if (Array.isArray(value)) {
+    value.forEach((item) => collectContextPlaceholders(item, found));
+  } else if (value && typeof value === 'object') {
+    Object.values(value).forEach((item) => collectContextPlaceholders(item, found));
+  }
+  return found;
+}
+
+function stripTargetPlaceholders(value) {
+  if (value === '@qr' || value === '@reader') return null;
+  if (Array.isArray(value)) return value.map(stripTargetPlaceholders);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, stripTargetPlaceholders(item)]));
+  }
+  return value;
+}
+
+function actionPreviewSupport(row) {
+  const raw = Array.isArray(row.steps) ? clone(row.steps) : [];
+  if (!raw.length) return { ok: false, reason: 'Action không có steps.' };
+  let expanded;
+  try {
+    expanded = expandPreviewSteps(raw);
+  } catch (error) {
+    return { ok: false, reason: 'Không mở được combo: ' + error.message };
+  }
+  const names = expanded.filter((step) => typeof step !== 'number')
+    .map((step) => Array.isArray(step) ? step[0] : step).filter((name) => typeof name === 'string');
+  const context = [...collectContextPlaceholders(expanded, new Set())];
+  if (context.length) {
+    return { ok: false, reason: `Cần ${context.join(', ')} trong scene; preview một nhân vật không dựng được ngữ cảnh này.` };
+  }
+  const item = names.map((name) => ITEM_PREVIEW[name]).find(Boolean);
+  return {
+    ok: true, names, steps: stripTargetPlaceholders(expanded),
+    items: item ? item.items : null, itemsHidden: !!(item && item.itemsHidden),
+  };
+}
+
 function actionsPanel() {
   const groups = ['', ...new Set((state.library.actions || []).map((row) => row.group))];
   const kinds = ['', 'action', 'alias', 'combo', 'variant'];
   const query = state.actionQuery.trim().toLowerCase();
-  const rows = (state.library.actions || []).filter((row) =>
+  const allActions = state.library.actions || [];
+  const supportOf = new Map(allActions.map((row) => [row, actionPreviewSupport(row)]));
+  const previewable = allActions.filter((row) => supportOf.get(row).ok).length;
+  const rows = allActions.filter((row) =>
     (!state.actionGroup || row.group === state.actionGroup) &&
     (!state.actionKind || row.kind === state.actionKind) &&
     (!query || row.id.toLowerCase().includes(query) || row.action.toLowerCase().includes(query))
-  ).map((row) => `<div class="action-row">
+  ).map((row) => {
+    const support = supportOf.get(row);
+    const reason = support.ok ? '' : support.reason;
+    return `<div class="action-row" title="${esc(reason)}">
       <span class="info"><strong>${esc(row.id)} <span class="badge m3">${esc(row.kind)}</span></strong>
         <small>${esc(row.group)} · action ${esc(row.action)} · stance ${esc(row.stance || '.runtime-default')}${row.prop ? ' · prop ' + esc(row.prop) : ''}</small></span>
-      <button class="btn small" type="button" data-act="preview-action" data-id="${esc(row.id)}">Xem trước</button>
+      ${support.ok ? '' : '<span class="tag">Cần bối cảnh</span>'}
+      <button class="btn small" type="button" data-act="preview-action" data-id="${esc(row.id)}"${support.ok ? '' : ` disabled title="${esc(reason)}"`}>Xem trước</button>
       <button class="btn small primary" type="button" data-act="add-action" data-id="${esc(row.id)}">+ Shot</button>
-    </div>`).join('');
+    </div>`;
+  }).join('');
   const limits = state.library.speedLimits || { min: 0.5, max: 2 };
   return `<div class="search-row"><input id="actionSearch" class="input" type="search" placeholder="Tìm action / alias / combo..." value="${esc(state.actionQuery)}"></div>
     <div class="search-row">
@@ -420,6 +494,13 @@ function actionsPanel() {
       <button class="btn small" type="button" data-act="quick-action" data-id="standUp">Test standUp</button>
     </div>
     <div id="actionPreview" class="preview-stage" style="aspect-ratio:400/300"><div style="inset:4px"></div></div>
+    <div class="btn-row" style="margin-top:8px;gap:6px;flex-wrap:wrap">
+      <button class="btn small" type="button" data-act="action-play">▶ Phát</button>
+      <button class="btn small" type="button" data-act="action-pause">❚❚ Tạm dừng</button>
+      <button class="btn small" type="button" data-act="action-restart">↺ Restart</button>
+      <span class="muted" id="actionPreviewStatus" style="font-size:12px"></span>
+    </div>
+    <p class="muted" style="font-size:11px;margin:8px 0 0">${previewable}/${allActions.length} action xem trước trực tiếp; mục “Cần bối cảnh” vẫn thêm được vào scene bằng + Shot.</p>
     <div class="action-list" style="margin-top:10px">${rows || '<p class="muted">Không có action khớp.</p>'}</div>`;
 }
 
@@ -430,7 +511,7 @@ function expressionsPanel() {
       <button class="btn small primary" type="button" data-act="apply-expr" data-id="${esc(item.id)}">+ Shot</button>
     </div>`).join('');
   return `<div class="inline-form">
-      <div class="row"><label>Xem trước</label><div id="exprPreview" class="preview-stage" style="aspect-ratio:400/240"><div style="inset:2px"></div></div></div>
+      <div class="row"><label>Xem trước</label><div id="exprPreview" class="preview-stage" style="aspect-ratio:400/300"><div style="inset:2px"></div></div></div>
       <div class="row"><label>Từ shot</label><input id="exprStart" class="input" type="number" min="0" max="${Math.max(0, steps().length - 1)}" value="${state.expressionRange.start}"></div>
       <div class="row"><label>Đến shot</label><input id="exprEnd" class="input" type="number" min="0" max="${Math.max(0, steps().length - 1)}" value="${state.expressionRange.end}"></div>
     </div>
@@ -1121,33 +1202,149 @@ function previewHost(kind) {
   return host.firstElementChild || host;
 }
 
-async function rigFor(id) {
+async function rigFor(id, options = {}) {
   const option = optionFor(id);
   const record = option && option.record;
   const config = id && state.project.snapshots[id] ? state.project.snapshots[id] : undefined;
-  return mount(previewHost(id === '__expr__' ? 'expr' : 'action'), record || (option ? null : null), { config, view: FULL_VIEW });
+  return mount(previewHost(id === '__expr__' ? 'expr' : 'action'), record || (option ? null : null), { config, view: FULL_VIEW, ...options });
+}
+
+function stopActionPreview() {
+  const tl = state.actionPreviewTl;
+  if (tl && typeof tl.kill === 'function') {
+    try { tl.pause(0); tl.kill(); } catch {}
+  }
+  state.actionPreviewTl = null;
+}
+
+function setActionPreviewStatus(text) {
+  const el = document.getElementById('actionPreviewStatus');
+  if (el) el.textContent = text || '';
+}
+
+function playActionPreview() {
+  const tl = state.actionPreviewTl;
+  if (!tl) { note('Chưa có action preview để phát', 'warn'); return; }
+  tl.play();
+  setActionPreviewStatus('Đang phát: ' + (state.actionPreviewId || ''));
+}
+
+function pauseActionPreview() {
+  const tl = state.actionPreviewTl;
+  if (!tl) { note('Chưa có action preview để tạm dừng', 'warn'); return; }
+  tl.pause();
+  setActionPreviewStatus('Tạm dừng: ' + (state.actionPreviewId || ''));
+}
+
+function restartActionPreview() {
+  const tl = state.actionPreviewTl;
+  if (!tl) { note('Chưa có action preview để restart', 'warn'); return; }
+  tl.pause(0);
+  tl.play();
+  setActionPreviewStatus('Restart: ' + (state.actionPreviewId || ''));
 }
 
 async function previewAction(id) {
-  const row = state.library.actions.find((item) => item.id === id);
-  if (!row) return;
+  let row = state.library && state.library.actions && state.library.actions.find((item) => item.id === id);
+
+  if (!row) {
+    try {
+      const catalogResp = await fetch('/tools/action-catalog.json', { cache: 'no-store' });
+      if (!catalogResp.ok) throw new Error('HTTP ' + catalogResp.status);
+      const catalog = await catalogResp.json();
+      const people = Array.isArray(catalog.people) ? catalog.people : [];
+      const catalogEntry = people.find((item) => item.label === id || item.id === id);
+      if (catalogEntry && Array.isArray(catalogEntry.steps) && catalogEntry.steps.length) {
+        row = { id: catalogEntry.label || catalogEntry.id || id, kind: 'catalog', steps: catalogEntry.steps };
+      }
+    } catch (e) {
+      console.warn('[scene] catalog fallback failed', e);
+    }
+  }
+
+  if (!row) {
+    const allActions = (state.library && state.library.allActions) || [];
+    row = allActions.find((item) => item.id === id) || allActions.find((item) => item.label === id);
+  }
+
+  if (!row) {
+    note('Không tìm thấy action ID: ' + id, 'err');
+    setActionPreviewStatus('Lỗi: không tìm thấy action');
+    return;
+  }
+
+  stopActionPreview();
+  const support = actionPreviewSupport(row);
+  if (!support.ok) {
+    note(support.reason, 'warn');
+    setActionPreviewStatus('Không preview: cần bối cảnh');
+    status(support.reason);
+    return;
+  }
+
   const character = state.selected.kind === 'character' && scene().characters[state.selected.index]
     ? scene().characters[state.selected.index] : scene().characters[0];
-  const rig = await rigFor(character ? character.id : 'default');
-  sequence(rig, clone(row.steps || []), { gap: 0.08 });
-  rig.render();
-  status(`Preview ${row.kind}: ${id}`);
+  const rig = await rigFor(character ? character.id : 'default', { items: support.items, itemsHidden: support.itemsHidden });
+
+  const missing = support.names.find((name) => typeof rig[name] !== 'function');
+  if (missing) {
+    const msg = 'Rig không hỗ trợ action: ' + missing;
+    note(msg, 'err');
+    setActionPreviewStatus('Lỗi: ' + missing);
+    status(msg);
+    console.error('[scene] previewAction unsupported', { id, actionName: missing, character: character ? character.id : null });
+    return;
+  }
+
+  try {
+    const tl = sequence(rig, support.steps, { gap: 0.08 });
+    state.actionPreviewTl = tl;
+    state.actionPreviewId = id;
+    rig.render();
+    if (tl && typeof tl.play === 'function') tl.play();
+    note('');
+    setActionPreviewStatus('Đang phát: ' + id);
+    status(`Preview ${row.kind || 'action'}: ${id}`);
+  } catch (err) {
+    console.error('[scene] previewAction failed', err);
+    note('Preview lỗi: ' + (err && err.message ? err.message : String(err)), 'err');
+    setActionPreviewStatus('Lỗi preview');
+  }
+}
+
+function stopExprPreview() {
+  const tl = state.exprPreviewTl;
+  if (tl && typeof tl.kill === 'function') {
+    try { tl.pause(0); tl.kill(); } catch {}
+  }
+  state.exprPreviewTl = null;
 }
 
 async function previewExpression(id) {
   const character = state.selected.kind === 'character' && scene().characters[state.selected.index]
     ? scene().characters[state.selected.index] : scene().characters[0];
+  stopExprPreview();
   const rig = await mount(previewHost('expr'), (optionFor(character ? character.id : 'default') || {}).record || null,
     { config: character && state.project.snapshots[character.id] ? state.project.snapshots[character.id] : undefined });
   setView(rig, 'face');
-  sequence(rig, [['express', id, 1.2]], { gap: 0 });
-  rig.render();
-  state.expression = id;
+  const faceBox = rig.svg.viewBox.baseVal;
+  if (faceBox && faceBox.width) {
+    const pad = Math.max(faceBox.width, faceBox.height) * 0.64;
+    const cx = faceBox.x + faceBox.width / 2, cy = faceBox.y + faceBox.height / 2 + pad * 0.12;
+    rig.svg.setAttribute('viewBox', `${cx - pad} ${cy - pad} ${pad * 2} ${pad * 2}`);
+  }
+  try {
+    const tl = sequence(rig, [['express', id, 1.2]], { gap: 0 });
+    state.exprPreviewTl = tl;
+    state.exprPreviewId = id;
+    state.expression = id;
+    rig.render();
+    if (tl && typeof tl.play === 'function') tl.play();
+    status('Preview expression: ' + id);
+  } catch (err) {
+    console.error('[scene] previewExpression failed', err);
+    note('Preview expression lỗi: ' + (err && err.message ? err.message : String(err)), 'err');
+  }
 }
 
 function slowPause(row) {
@@ -1466,6 +1663,9 @@ function wire() {
       else if (action === 'preview-action') await previewAction(id);
       else if (action === 'add-action') addActionToTurn(id, state.selected.kind === 'turn' ? state.selected.index : null);
       else if (action === 'quick-action') { await previewAction(id); addActionToTurn(id, state.selected.kind === 'turn' ? state.selected.index : null); }
+      else if (action === 'action-play') playActionPreview();
+      else if (action === 'action-pause') pauseActionPreview();
+      else if (action === 'action-restart') restartActionPreview();
       else if (action === 'preview-expr') await previewExpression(id);
       else if (action === 'apply-expr') applyExpression(id);
     } catch (error) {
@@ -1566,7 +1766,8 @@ async function main() {
     else newScene();
     renderAll();
     status('Scene Studio sẵn sàng');
-    note('Sẵn sàng. Chọn tab bên trái để sửa Scene JSON; bấm Dựng composition rồi Xuất MP4.', 'warn');
+    const counts = state.library.counts || {};
+    note(`Đã nạp ${counts.actions || 0} action · ${counts.props || 0} prop · ${counts.expressions || 0} mood cho scene ${esc(state.project.id)}.`, 'warn');
     document.title = 'DONE';
   } catch (error) {
     status('Lỗi khởi tạo', true);
@@ -1585,6 +1786,7 @@ window.__m3 = {
   save, build, validate, seek, newScene,
   importData, exportFiles, openRenderModal, closeRenderModal,
   addTurn, moveTurn, deleteTurn, applyExpression, addActionToTurn, previewAction,
+  playActionPreview, pauseActionPreview, restartActionPreview,
   durationInfo: () => ({ duration: timelineDuration(), source: state.durationSource,
     rawTimelineDuration: state.rawTimelineDuration, previewSize: state.previewSize }),
   validation: () => state.validation,
@@ -1599,6 +1801,7 @@ window.__m3 = {
     build: state.build ? { ok: state.build.ok, duration: state.build.duration } : null,
   }),
 };
+window.__scene = window.__m3;
 
 main();
 </script>

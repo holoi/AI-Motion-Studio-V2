@@ -1,0 +1,157 @@
+{
+  "requested": [
+    1440,
+    900
+  ],
+  "document": {
+    "scrollWidth": 1433,
+    "clientWidth": 1425
+  },
+  "body": {
+    "scrollWidth": 1433,
+    "clientWidth": 1425,
+    "rect": {
+      "left": 0,
+      "right": 1425,
+      "width": 1425,
+      "height": 3353
+    }
+  },
+  "top": [
+    {
+      "tag": "DIV",
+      "cls": "",
+      "scrollWidth": 1170,
+      "clientWidth": 1123,
+      "offsetWidth": 1123,
+      "rect": {
+        "left": 263,
+        "right": 1386,
+        "width": 1123,
+        "height": 318
+      },
+      "cssWidth": "1123px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "timeline-row",
+      "scrollWidth": 1170,
+      "clientWidth": 1123,
+      "offsetWidth": 1123,
+      "rect": {
+        "left": 263,
+        "right": 1386,
+        "width": 1123,
+        "height": 55
+      },
+      "cssWidth": "1123px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "scrollWidth": 121,
+      "clientWidth": 74,
+      "offsetWidth": 74,
+      "rect": {
+        "left": 1312,
+        "right": 1386,
+        "width": 74,
+        "height": 33
+      },
+      "cssWidth": "74px",
+      "minWidth": "auto"
+    },
+    {
+      "tag": "SECTION",
+      "cls": "m5-section",
+      "scrollWidth": 1186,
+      "clientWidth": 1155,
+      "offsetWidth": 1157,
+      "rect": {
+        "left": 246,
+        "right": 1403,
+        "width": 1157,
+        "height": 441
+      },
+      "cssWidth": "1157px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "timeline-row",
+      "scrollWidth": 1143,
+      "clientWidth": 1123,
+      "offsetWidth": 1123,
+      "rect": {
+        "left": 263,
+        "right": 1386,
+        "width": 1123,
+        "height": 46
+      },
+      "cssWidth": "1123px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "scrollWidth": 94,
+      "clientWidth": 74,
+      "offsetWidth": 74,
+      "rect": {
+        "left": 1312,
+        "right": 1386,
+        "width": 74,
+        "height": 33
+      },
+      "cssWidth": "74px",
+      "minWidth": "auto"
+    },
+    {
+      "tag": "HTML",
+      "cls": "",
+      "scrollWidth": 1433,
+      "clientWidth": 1425,
+      "offsetWidth": 1425,
+      "rect": {
+        "left": 0,
+        "right": 1425,
+        "width": 1425,
+        "height": 3353
+      },
+      "cssWidth": "1425px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "BODY",
+      "cls": "",
+      "scrollWidth": 1433,
+      "clientWidth": 1425,
+      "offsetWidth": 1425,
+      "rect": {
+        "left": 0,
+        "right": 1425,
+        "width": 1425,
+        "height": 3353
+      },
+      "cssWidth": "1425px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "MAIN",
+      "cls": "shell-main",
+      "scrollWidth": 1209,
+      "clientWidth": 1201,
+      "offsetWidth": 1201,
+      "rect": {
+        "left": 224,
+        "right": 1425,
+        "width": 1201,
+        "height": 3272
+      },
+      "cssWidth": "1201px",
+      "minWidth": "0px"
+    }
+  ]
+}

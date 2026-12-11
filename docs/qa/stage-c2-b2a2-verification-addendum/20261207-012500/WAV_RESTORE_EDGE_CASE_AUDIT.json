@@ -1,0 +1,142 @@
+{
+  "stage": "C2-B2A2-VERIFICATION-ADDENDUM",
+  "run": "20261207-012500",
+  "method": "static source inspection + isolated QA-temp runtime probe (no main.py import, no worker/TTS, temp QA root only)",
+  "source_file": "modules/voice/backend/tts_engine.py",
+  "source_sha256": "0247334ef89dc043f8a84cfd3ff6cdaf0a5495ae9dafa652dd913a5698f3fe47",
+  "observed_logic": {
+    "extracts_filename_only": true,
+    "normalizes_backslashes_before_split": true,
+    "uses_backend_paths_resolve_task_file": true,
+    "rejects_when_resolve_task_file_raises": true,
+    "outside_file_access_possible": false,
+    "but_accepts_manifest_path_as_done_when_basename_exists_inside_task": true,
+    "code_excerpt": "            audio_path = chunk.get(\"audio_path\") or \"\"\n            filename = audio_path.split(\"?path=\")[-1].replace(\"\\\\\", \"/\").split(\"/\")[-1] if audio_path else \"\"\n            wav = None\n            if filename:\n                try:\n                    wav = resolve_task_file(OUTPUT_DIR, task_id, filename)\n                except TaskPathError:\n                    wav = None\n"
+  },
+  "cases": {
+    "valid_current_format": {
+      "restored_status": "done",
+      "restored_audio_path": "/tts/download_file?path=0123456789ab/chunk_0.wav",
+      "error": null,
+      "outside_file_access": "NO",
+      "original_path_valid": "YES (expected format)",
+      "alias_risk": "NO"
+    },
+    "relative_plain": {
+      "restored_status": "done",
+      "restored_audio_path": "chunk_0.wav",
+      "error": null,
+      "outside_file_access": "NO",
+      "original_path_valid": "AMBIGUOUS/COMPAT (basename-only accepted)",
+      "alias_risk": "LOW (points to same task dir by basename)"
+    },
+    "traversal_forward": {
+      "restored_status": "done",
+      "restored_audio_path": "/tts/download_file?path=0123456789ab/../outside/chunk_0.wav",
+      "error": null,
+      "outside_file_access": "NO",
+      "original_path_valid": "NO - path is traversal/escape attempt",
+      "alias_risk": "YES - silently accepted as done because basename exists inside task"
+    },
+    "traversal_backslash": {
+      "restored_status": "done",
+      "restored_audio_path": "/tts/download_file?path=0123456789ab/..\\outside\\chunk_0.wav",
+      "error": null,
+      "outside_file_access": "NO",
+      "original_path_valid": "NO - path is traversal/escape attempt",
+      "alias_risk": "YES - silently accepted as done because basename exists inside task"
+    },
+    "absolute_windows": {
+      "restored_status": "done",
+      "restored_audio_path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpeoxtm9it\\qa\\run1\\modules\\voice\\data\\outside\\chunk_0.wav",
+      "error": null,
+      "outside_file_access": "NO",
+      "original_path_valid": "NO - absolute path outside contract",
+      "alias_risk": "YES if basename exists in task"
+    },
+    "unc_like": {
+      "restored_status": "done",
+      "restored_audio_path": "\\\\server\\share\\chunk_0.wav",
+      "error": null,
+      "outside_file_access": "NO",
+      "original_path_valid": "NO - UNC outside contract",
+      "alias_risk": "YES if basename exists in task"
+    },
+    "sibling_prefix_basename_collision": {
+      "restored_status": "done",
+      "restored_audio_path": "/tts/download_file?path=0123456789ab/../bbbbbbbbbbbb/chunk_0.wav",
+      "error": null,
+      "outside_file_access": "NO",
+      "original_path_valid": "NO - crosses task boundary",
+      "alias_risk": "YES - accepts internal chunk_0.wav even though manifest referenced sibling task path"
+    },
+    "traversal_basename_same_as_internal": {
+      "restored_status": "done",
+      "restored_audio_path": "/tts/download_file?path=0123456789ab/../outside/chunk_0.wav",
+      "error": null,
+      "outside_file_access": "NO",
+      "original_path_valid": "NO",
+      "alias_risk": "YES CRITICAL - outside-targeting path accepted as done because internal same-basename file exists"
+    }
+  },
+  "conclusion": {
+    "outside_file_read_write_blocked": "YES (basename extracted then resolved through resolve_task_file containment)",
+    "original_path_validated_as_safe": "NO - current logic validates only extracted basename-in-task existence, not the original path contract/location",
+    "silent_alias_same_basename": "YES - confirmed by probe",
+    "severity": "MEDIUM/HIGH for manifest integrity (not direct path escape). Can hide tampered/malformed manifest paths by mapping them to an internal file with same basename.",
+    "recommendation": "Validate original audio_path format/containment before basename extraction (e.g. require relative filename or resolve_task_file on normalized path segments; reject any path separators / .. / absolute / UNC / query path pointing outside task). Keep containment check on resolved candidate."
+  },
+  "runtime_probe": {
+    "temp_qa_root_only": true,
+    "main_py_imported": false,
+    "worker_started": false,
+    "production_touched": false,
+    "result": {
+      "valid_current_format": {
+        "restored_status": "done",
+        "restored_audio_path": "/tts/download_file?path=0123456789ab/chunk_0.wav",
+        "error": null
+      },
+      "relative_plain": {
+        "restored_status": "done",
+        "restored_audio_path": "chunk_0.wav",
+        "error": null
+      },
+      "traversal_forward": {
+        "restored_status": "done",
+        "restored_audio_path": "/tts/download_file?path=0123456789ab/../outside/chunk_0.wav",
+        "error": null
+      },
+      "traversal_backslash": {
+        "restored_status": "done",
+        "restored_audio_path": "/tts/download_file?path=0123456789ab/..\\outside\\chunk_0.wav",
+        "error": null
+      },
+      "absolute_windows": {
+        "restored_status": "done",
+        "restored_audio_path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\tmpeoxtm9it\\qa\\run1\\modules\\voice\\data\\outside\\chunk_0.wav",
+        "error": null
+      },
+      "unc_like": {
+        "restored_status": "done",
+        "restored_audio_path": "\\\\server\\share\\chunk_0.wav",
+        "error": null
+      },
+      "sibling_prefix_basename_collision": {
+        "restored_status": "done",
+        "restored_audio_path": "/tts/download_file?path=0123456789ab/../bbbbbbbbbbbb/chunk_0.wav",
+        "error": null
+      },
+      "traversal_basename_same_as_internal": {
+        "restored_status": "done",
+        "restored_audio_path": "/tts/download_file?path=0123456789ab/../outside/chunk_0.wav",
+        "error": null
+      },
+      "_files": {
+        "internal_exists": true,
+        "outside_exists": true,
+        "sib_exists": true
+      }
+    }
+  }
+}

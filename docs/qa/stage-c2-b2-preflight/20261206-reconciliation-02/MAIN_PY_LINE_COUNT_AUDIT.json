@@ -1,0 +1,88 @@
+{
+  "stage": "C2-B2-PREFLIGHT-RECONCILIATION-02",
+  "question": "Resolve main.py line-count mismatch (1701 vs 1957)",
+  "current_source": {
+    "path": "modules/voice/backend/main.py",
+    "bytes": 82598,
+    "sha256": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+    "crlf": 0,
+    "lf_only": 1957,
+    "endswith_lf": true,
+    "encoding_observed": "UTF-8 decodable (no BOM observed in hash context)"
+  },
+  "manifest_hashes": {
+    "original_20261206_185105_main_py_sha256": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+    "reconciliation_20261206_main_py_sha256": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+    "current_main_py_sha256": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+    "all_match": true
+  },
+  "original_evidence_counts": {
+    "_scan.json.total_lines": 1957,
+    "MAIN_PY_FUNCTION_INVENTORY.json.total_lines": 1957
+  },
+  "methods": [
+    {
+      "source": "_scan.json (original preflight evidence)",
+      "method": "Python static scan script wrote total_lines = len(text.splitlines()) over working-tree main.py (same method used by reconciliation helper script shape; raw scan artifact records result).",
+      "hash": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+      "line_count": 1957,
+      "result": "RECORDED_AS_1957"
+    },
+    {
+      "source": "MAIN_PY_FUNCTION_INVENTORY.json (original preflight evidence)",
+      "method": "Same preflight static inventory generation (total_lines from scanned source).",
+      "hash": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+      "line_count": 1957,
+      "result": "RECORDED_AS_1957"
+    },
+    {
+      "source": "Current main.py (Python splitlines)",
+      "method": "Python Path.read_text(utf-8).splitlines()",
+      "hash": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+      "line_count": 1957,
+      "result": "MATCHES_1957"
+    },
+    {
+      "source": "Current main.py (Python newline count)",
+      "method": "text.count(\"\\n\") where file endswith LF",
+      "hash": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+      "line_count": 1957,
+      "result": "MATCHES_1957"
+    },
+    {
+      "source": "Current main.py (PowerShell Get-Content | Measure-Object -Line)",
+      "method": "(Get-Content modules/voice/backend/main.py | Measure-Object -Line).Lines (default Get-Content array piped)",
+      "hash": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+      "line_count": 1701,
+      "result": "RETURNS_1701_NONEMPTY_LINES_ONLY"
+    },
+    {
+      "source": "Current main.py (PowerShell Get-Content).Count",
+      "method": "(Get-Content modules/voice/backend/main.py).Count",
+      "hash": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+      "line_count": 1957,
+      "result": "MATCHES_1957"
+    },
+    {
+      "source": "Current main.py (PowerShell Raw + regex split)",
+      "method": "[regex]::Split((Get-Content -Raw), \"\\r?\\n\") minus trailing empty when endswith newline",
+      "hash": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+      "line_count": 1957,
+      "result": "MATCHES_1957"
+    },
+    {
+      "source": "Current main.py (Python non-empty line count)",
+      "method": "count lines where strip() != \"\"",
+      "hash": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+      "line_count": 1701,
+      "result": "MATCHES_1701"
+    }
+  ],
+  "conclusion": {
+    "status": "RESOLVED_WITH_METHOD_EXPLANATION",
+    "actual_physical_line_count": 1957,
+    "why_1701_appeared": "PowerShell Measure-Object -Line counts non-empty lines (Lines property) for the piped string objects; empty lines are not counted as Lines. The file has 1957 total lines including 256 empty lines and 1701 non-empty lines.",
+    "line_count_not_verified": false,
+    "confidence": "HIGH (same SHA-256 as original/reconciliation manifests; multiple methods agree on 1957 total / 1701 non-empty)."
+  }
+}

@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:04,933
+Đây là phim kiểm thử ngắn, ký hiệu B, dùng
+khung hình ngang để kiểm tra bố cục.
+
+2
+00:00:05,613 --> 00:00:08,149
+Hai nhân vật đứng gần nhau phía trước bối
+cảnh.
+
+3
+00:00:08,729 --> 00:00:11,126
+Họ trao nhau chiếc cốc rồi cùng vẫy tay.
+
+4
+00:00:11,806 --> 00:00:16,481
+Máy quay đi từ toàn cảnh đến cận mặt, các
+cạnh phụ đề vẫn cách đều mép hình.
+
+5
+00:00:17,161 --> 00:00:20,547
+Toàn bộ là dữ kiện QA, không phải phim
+nghiệm thu.

@@ -1,0 +1,15 @@
+test_default_root_resolution_matches_current_structure (tools.tests.test_path_manager.PathManagerTests.test_default_root_resolution_matches_current_structure) ... ok
+test_different_drive_compatibility (tools.tests.test_path_manager.PathManagerTests.test_different_drive_compatibility) ... ok
+test_fail_closed_invalid_inputs (tools.tests.test_path_manager.PathManagerTests.test_fail_closed_invalid_inputs) ... ok
+test_import_safety_no_side_effects (tools.tests.test_path_manager.PathManagerTests.test_import_safety_no_side_effects) ... ok
+test_no_filesystem_mutation_during_resolution_and_validation (tools.tests.test_path_manager.PathManagerTests.test_no_filesystem_mutation_during_resolution_and_validation) ... ok
+test_production_root_separation (tools.tests.test_path_manager.PathManagerTests.test_production_root_separation) ... ok
+test_qa_root_containment (tools.tests.test_path_manager.PathManagerTests.test_qa_root_containment) ... ok
+test_run_id_validation (tools.tests.test_path_manager.PathManagerTests.test_run_id_validation) ... ok
+test_symlink_canonical_path_safety (tools.tests.test_path_manager.PathManagerTests.test_symlink_canonical_path_safety) ... skipped "SKIPPED_ENVIRONMENT_LIMITATION: cannot create symlink ([WinError 1314] A required privilege is not held by the client: 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\tmp7o9sxy9x\\\\real_qa' -> 'C:\\\\Users\\\\hophu\\\\AppData\\\\Local\\\\Temp\\\\tmp7o9sxy9x\\\\qa_link')"
+test_working_directory_independence (tools.tests.test_path_manager.PathManagerTests.test_working_directory_independence) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.385s
+
+OK (skipped=1)

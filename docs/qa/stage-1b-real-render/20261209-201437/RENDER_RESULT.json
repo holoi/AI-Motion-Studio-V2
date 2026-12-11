@@ -1,0 +1,151 @@
+{
+  "error": null,
+  "result": {
+    "ok": true,
+    "output": "../AMS_QA_STAGE1B/20261209-201437/output/stage1b_qa_20261209-director-v2-13e6c09e4821.mp4",
+    "outputAbs": "D:\\AI-Motion-Studio-V2\\../AMS_QA_STAGE1B/20261209-201437/output/stage1b_qa_20261209-director-v2-13e6c09e4821.mp4",
+    "verify": {
+      "ok": true,
+      "duration": 11.310635,
+      "expected": 11.310635,
+      "videoDuration": "11.300000",
+      "videoFrames": 339,
+      "fps": "30/1",
+      "width": 1280,
+      "height": 720,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "sampleRate": "44100",
+      "channels": 1,
+      "sha256": "a4242053d46c610a81365fe14fcab57b42f5565d10d4afd6318cc49980c38c7f",
+      "bytes": 781527,
+      "path": "../AMS_QA_STAGE1B/20261209-201437/output/stage1b_qa_20261209-director-v2-13e6c09e4821.mp4",
+      "audioSha256": "a531b1619efd592311d28a032911eb334c4f0a69e104ded1d06abc0bd6afe82e"
+    },
+    "timeline": {
+      "frameSeconds": 0.03333333333333333,
+      "status": "PASS",
+      "scenes": [
+        {
+          "id": "s1",
+          "compiledStart": 0.0,
+          "renderStart": 0.0,
+          "frame": 0,
+          "delta": 0.0,
+          "pass": true
+        },
+        {
+          "id": "s2",
+          "compiledStart": 5.883,
+          "renderStart": 5.866667,
+          "frame": 176,
+          "delta": -0.016333,
+          "pass": true
+        }
+      ],
+      "gaps": [],
+      "videoFrames": 339,
+      "videoDuration": 11.3,
+      "narrationDuration": 11.310635
+    },
+    "fingerprint": "13e6c09e4821d5050b04b5375ab333465885114922073b8d5331cd2fcd41489a",
+    "renderVersion": "m4-render/3",
+    "compileFingerprint": "13e6c09e4821d5050b04b5375ab333465885114922073b8d5331cd2fcd41489a",
+    "compileVersion": "m4-compile/5",
+    "outputSha256": "a4242053d46c610a81365fe14fcab57b42f5565d10d4afd6318cc49980c38c7f",
+    "outputBytes": 781527,
+    "outputRevision": "13e6c09e4821d5050b04b5375ab333465885114922073b8d5331cd2fcd41489a",
+    "revision": {
+      "name": "Stage 1B QA — 2 characters, 4 Vietnamese Piper lines, 3 actions",
+      "contextRevision": "",
+      "fingerprint": "13e6c09e4821d5050b04b5375ab333465885114922073b8d5331cd2fcd41489a",
+      "short": "13e6c09e4821"
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "part": "../AMS_QA_STAGE1B/20261209-201437/v2/render/director/stage1b_qa_20261209/13e6c09e4821/parts/01_m4_stage1b_qa_20261209_s1.mp4"
+      },
+      {
+        "id": "s2",
+        "part": "../AMS_QA_STAGE1B/20261209-201437/v2/render/director/stage1b_qa_20261209/13e6c09e4821/parts/02_m4_stage1b_qa_20261209_s2.mp4"
+      }
+    ],
+    "log": "../AMS_QA_STAGE1B/20261209-201437/v2/render/director/stage1b_qa_20261209/13e6c09e4821/render.log",
+    "renderedAt": "2026-12-10T12:51:10+00:00"
+  },
+  "render_report": {
+    "ok": true,
+    "output": "../AMS_QA_STAGE1B/20261209-201437/output/stage1b_qa_20261209-director-v2-13e6c09e4821.mp4",
+    "outputAbs": "D:\\AI-Motion-Studio-V2\\../AMS_QA_STAGE1B/20261209-201437/output/stage1b_qa_20261209-director-v2-13e6c09e4821.mp4",
+    "verify": {
+      "ok": true,
+      "duration": 11.310635,
+      "expected": 11.310635,
+      "videoDuration": "11.300000",
+      "videoFrames": 339,
+      "fps": "30/1",
+      "width": 1280,
+      "height": 720,
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "sampleRate": "44100",
+      "channels": 1,
+      "sha256": "a4242053d46c610a81365fe14fcab57b42f5565d10d4afd6318cc49980c38c7f",
+      "bytes": 781527,
+      "path": "../AMS_QA_STAGE1B/20261209-201437/output/stage1b_qa_20261209-director-v2-13e6c09e4821.mp4",
+      "audioSha256": "a531b1619efd592311d28a032911eb334c4f0a69e104ded1d06abc0bd6afe82e"
+    },
+    "timeline": {
+      "frameSeconds": 0.03333333333333333,
+      "status": "PASS",
+      "scenes": [
+        {
+          "id": "s1",
+          "compiledStart": 0.0,
+          "renderStart": 0.0,
+          "frame": 0,
+          "delta": 0.0,
+          "pass": true
+        },
+        {
+          "id": "s2",
+          "compiledStart": 5.883,
+          "renderStart": 5.866667,
+          "frame": 176,
+          "delta": -0.016333,
+          "pass": true
+        }
+      ],
+      "gaps": [],
+      "videoFrames": 339,
+      "videoDuration": 11.3,
+      "narrationDuration": 11.310635
+    },
+    "fingerprint": "13e6c09e4821d5050b04b5375ab333465885114922073b8d5331cd2fcd41489a",
+    "renderVersion": "m4-render/3",
+    "compileFingerprint": "13e6c09e4821d5050b04b5375ab333465885114922073b8d5331cd2fcd41489a",
+    "compileVersion": "m4-compile/5",
+    "outputSha256": "a4242053d46c610a81365fe14fcab57b42f5565d10d4afd6318cc49980c38c7f",
+    "outputBytes": 781527,
+    "outputRevision": "13e6c09e4821d5050b04b5375ab333465885114922073b8d5331cd2fcd41489a",
+    "revision": {
+      "name": "Stage 1B QA — 2 characters, 4 Vietnamese Piper lines, 3 actions",
+      "contextRevision": "",
+      "fingerprint": "13e6c09e4821d5050b04b5375ab333465885114922073b8d5331cd2fcd41489a",
+      "short": "13e6c09e4821"
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "part": "../AMS_QA_STAGE1B/20261209-201437/v2/render/director/stage1b_qa_20261209/13e6c09e4821/parts/01_m4_stage1b_qa_20261209_s1.mp4"
+      },
+      {
+        "id": "s2",
+        "part": "../AMS_QA_STAGE1B/20261209-201437/v2/render/director/stage1b_qa_20261209/13e6c09e4821/parts/02_m4_stage1b_qa_20261209_s2.mp4"
+      }
+    ],
+    "log": "../AMS_QA_STAGE1B/20261209-201437/v2/render/director/stage1b_qa_20261209/13e6c09e4821/render.log",
+    "renderedAt": "2026-12-10T12:51:10+00:00"
+  }
+}

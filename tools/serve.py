@@ -18,6 +18,7 @@ Chỉ nghe trên 127.0.0.1.
 import base64, functools, glob, http.server, json, os, re, shutil, subprocess, sys, threading, time, urllib.parse
 import m5_voice_proxy
 import m5_storage_manager
+import m4_storage_lifecycle
 import m5_projects
 import m5_dialogue
 import m5_voice_registry
@@ -363,6 +364,16 @@ def director_render_worker(job_id, ident, force=False):
     finally:
         stop_process(job_id)
         live = job_of(job_id) or job
+        # Maintenance 04: cleanup status is separate from render status. A cleanup
+        # error must never rewrite RENDER_STATUS recorded above.
+        try:
+            lifecycle = m4_storage_lifecycle.render_finish_for_job(
+                GOC, ident, live.get('status') or 'error', live)
+            live['renderCleanup'] = lifecycle
+            log(f"render cleanup: {lifecycle.get('CLEANUP_STATUS')}")
+        except Exception as error:
+            live['renderCleanup'] = {'CLEANUP_STATUS': 'CLEANUP_FAILED', 'error': str(error)[:400]}
+            log(f'render cleanup failed: {type(error).__name__}: {error}')
         live['finishedAt'] = time.time()
         write_job(live)
 
@@ -859,6 +870,22 @@ class H(http.server.SimpleHTTPRequestHandler):
                     body = m5_storage_manager.archives()
                 elif action == 'history':
                     body = m5_storage_manager.history()
+                elif action == 'lifecycle':
+                    # Maintenance 04 — read-only; no delete endpoint is added.
+                    body = {
+                        'status': 'OK', 'scannedAt': m4_storage_lifecycle.utc(),
+                        'render': m4_storage_lifecycle.audit_render(GOC),
+                        'preview': m4_storage_lifecycle.preview_plan(
+                            os.path.join(GOC, 'modules', 'voice', 'data', 'audio', '_preview'),
+                            32 * 1024 * 1024, 24 * 3600),
+                        'tts': m4_storage_lifecycle.tts_audit(
+                            os.path.join(GOC, 'modules', 'voice'), GOC),
+                        'jobs': m4_storage_lifecycle.audit_jobs(GOC),
+                        'restore': {'status': 'VERIFIED_TEST_FIXTURE',
+                                    'report': 'docs/maintenance/maintenance-04/restore-verification.json',
+                                    'workspaceOverwrite': False},
+                        'policy': 'Read-only lifecycle view. Cleanup requires an explicit owned job/fixture operation.',
+                    }
                 else:
                     return self._tra(404, {'error': 'unknown storage action'})
                 return self._tra(200, body)

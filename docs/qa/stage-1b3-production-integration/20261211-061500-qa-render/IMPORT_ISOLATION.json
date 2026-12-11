@@ -1,0 +1,54 @@
+{
+  "gate": "GATE_A_IMPORT_ISOLATION",
+  "returncode": 0,
+  "ok": true,
+  "home_calls": 0,
+  "home_call_stacks": [],
+  "hf_api_init": 1,
+  "main_import_error": null,
+  "qa_run_root_exists_after_import": true,
+  "qa_run_files": [],
+  "resource_defs_count": 3,
+  "resource_defs_summary": [
+    {
+      "id": "vieneu",
+      "label": "VieNeu-TTS Model (Medium-Low · 48kHz ONNX)",
+      "local_dir": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\huggingface\\hub",
+      "repo_url": null
+    },
+    {
+      "id": "piper",
+      "label": "Piper Voices (Low · CPU)",
+      "local_dir": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\piper",
+      "repo_url": "https://huggingface.co/Hacht/CapCapResource/tree/main/piper-new"
+    },
+    {
+      "id": "f5_voices",
+      "label": "Voice References",
+      "local_dir": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models\\f5\\f5_voice",
+      "repo_url": "https://huggingface.co/Hacht/CapCapResource/tree/main/f5_voice"
+    }
+  ],
+  "production_snapshot_changed_keys": [],
+  "config": {
+    "mode": "qa",
+    "qa_root": "D:\\AMS_QA_STAGE1B3",
+    "run_id": "20261211-061500",
+    "output_dir": "D:\\AMS_QA_STAGE1B3\\20261211-061500\\modules\\voice\\data\\audio",
+    "cache_dir": "D:\\AMS_QA_STAGE1B3\\20261211-061500\\modules\\voice\\data\\cache",
+    "hf_cache_dir": "D:\\AMS_QA_STAGE1B3\\20261211-061500\\modules\\voice\\data\\huggingface",
+    "logs_dir": "D:\\AMS_QA_STAGE1B3\\20261211-061500\\modules\\voice\\logs",
+    "trash_dir": "D:\\AMS_QA_STAGE1B3\\20261211-061500\\modules\\voice\\data\\trash",
+    "settings_file": "D:\\AMS_QA_STAGE1B3\\20261211-061500\\modules\\voice\\data\\settings.json",
+    "custom_dict_dir": "D:\\AMS_QA_STAGE1B3\\20261211-061500\\modules\\voice\\data\\custom_dict",
+    "resource_dir": "D:\\AI-Motion-Studio-V2\\modules\\voice\\models",
+    "data_dir": "D:\\AMS_QA_STAGE1B3\\20261211-061500\\modules\\voice\\data",
+    "tools_dir": "D:\\AI-Motion-Studio-V2\\modules\\voice\\tools"
+  },
+  "pass": false,
+  "hf_api_init_stack": [
+    "File \"D:\\AI-Motion-Studio-V2\\modules\\voice\\backend\\main.py\", line 1466, in <module>",
+    "    _hf_api = HfApi()"
+  ],
+  "gate_decision": "STOP - Gate A FAIL (hf_api_init==1 during import; home_calls==0 but HF API object created at import time)"
+}

@@ -1,0 +1,103 @@
+{
+  "audit": "supplement-02 / Task B - Library 404 root cause",
+  "date": "2026-12-05",
+  "status": "ROOT_CAUSE_IDENTIFIED",
+  "classification": "NON_BLOCKING_LEGACY_CONFIG_FALLBACK",
+  "qaIsolationImpact": "NONE (read-only failed GET; no write, no delete, no create)",
+  "observed": {
+    "page": "http://127.0.0.1:8392/v2/library.html",
+    "sourceEvidence": "BROWSER_EVIDENCE/library_wave_*.png + LIBRARY_ACTION_RETEST.json + _library_network_proof.json",
+    "responses404Count": 14,
+    "consoleErrorsCount": 14,
+    "allRequestMethods": ["GET"],
+    "writeMethodRequests": 0,
+    "requestsAfterWaveClick": 0,
+    "requestsAfterNodClick": 0,
+    "requested404Paths": [
+      "configs/default.json",
+      "configs/surgeon.json",
+      "configs/vet.json",
+      "configs/nurse.json",
+      "configs/doctor.json",
+      "configs/receptionist.json",
+      "configs/barista.json",
+      "configs/grandpa.json",
+      "configs/granny.json",
+      "configs/clerk.json",
+      "configs/boy.json",
+      "configs/manager.json",
+      "configs/girl.json"
+    ],
+    "requested404Note": "13 distinct ids; default.json is requested twice (thumbnail + preview), totalling 14 x 404."
+  },
+  "fetchCallSite": {
+    "file": "v2/shared.js",
+    "function": "configFor(record)",
+    "lines": "349-357",
+    "request": "fetch(`/configs/${encodeURIComponent(record.id)}.json`)",
+    "notOkBehavior": "returns null (line 354)",
+    "exceptionBehavior": "returns null (line 356)",
+    "caller": {
+      "file": "v2/shared.js",
+      "function": "mount(host, record, ...)",
+      "line": 413,
+      "guard": "if (cfg && Object.keys(cfg).length) applyConfig(rig, cfg); (line 416)"
+    },
+    "downstreamCallers": [
+      "v2/library.html thumbnail render (characters list)",
+      "v2/library.html preview stage (selected character, lines 217-220)"
+    ]
+  },
+  "staticRouteMapping": {
+    "file": "tools/serve.py",
+    "function": "translate_path",
+    "lines": "800-823",
+    "rootConstant": "CONFIGS = os.path.join(GOC, 'configs')  (line 36)",
+    "resolution": "request path /configs/<id>.json -> GOC/configs/<id>.json (no dynamic lookup, no fallback path)",
+    "traversalGuard": "repeated URL-decode + '..' segment rejection + realpath containment (lines 805-822)"
+  },
+  "filesystemCheck": {
+    "catalogFile": "v2/data/catalog.json",
+    "catalogPeopleIds": [
+      "default", "vet", "surgeon", "nurse", "doctor", "qa_anthro_capybara",
+      "receptionist", "barista", "granny", "grandpa", "clerk", "girl", "boy",
+      "manager", "elder_man", "elder_woman", "father", "mother", "young_man",
+      "young_woman", "u_character_15f55ff6", "u_human_m54_qa1"
+    ],
+    "existingConfigFiles": [
+      "elder_man", "elder_woman", "father", "mother", "qa_anthro_capybara",
+      "u_animal_m53_qa1", "u_animal_m54_qa1", "u_anthro_m581_a",
+      "u_anthro_m581_b", "u_character_15f55ff6", "u_human_m54_qa1",
+      "young_man", "young_woman"
+    ],
+    "missingConfigIds": [
+      "default", "vet", "surgeon", "nurse", "doctor", "receptionist",
+      "barista", "granny", "grandpa", "clerk", "girl", "boy", "manager"
+    ],
+    "conclusion": "Every 404 corresponds to a catalog people id that has no configs/<id>.json file on disk. No server bug, no path-escape, no permission error."
+  },
+  "whyNonBlocking": {
+    "configForReturnsNull": true,
+    "mountSkipsApplyConfig": true,
+    "characterStillRendered": true,
+    "libraryActionsStillWork": "wave clicked=true, nod clicked=true; DOM rig parts changed (9 parts) and screenshot pixels changed (wave before-vs-during 12034 px / 0.955%; nod 5146 px / 0.408%)",
+    "sceneAndStudioUnaffected": "Library only; Scene playback test recorded 0 x 404 and 0 console errors"
+  },
+  "fixOptionsWithoutSourceChange": [
+    "Add the 13 missing configs/<id>.json files (data-only) so legacy fallback resolves; no code change.",
+    "Leave as-is: 404 is handled gracefully by configFor()/mount() and does not block actions or preview.",
+    "Future (requires code change, not done in this audit): seed configs from catalog defaults or suppress the fetch when catalog marks the id as upstream/default."
+  ],
+  "evidenceFiles": [
+    "LIBRARY_ACTION_RETEST.json",
+    "_library_network_proof.json",
+    "BROWSER_EVIDENCE/library_wave_before.png",
+    "BROWSER_EVIDENCE/library_wave_during.png",
+    "BROWSER_EVIDENCE/library_wave_after.png",
+    "BROWSER_EVIDENCE/library_nod_before.png",
+    "BROWSER_EVIDENCE/library_nod_during.png",
+    "BROWSER_EVIDENCE/library_nod_after.png"
+  ],
+  "noSourceChanges": true,
+  "noDataChanges": true
+}

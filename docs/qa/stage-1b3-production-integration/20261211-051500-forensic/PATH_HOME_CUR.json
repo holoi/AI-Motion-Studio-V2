@@ -1,0 +1,18 @@
+[
+  {
+    "idx": 0,
+    "context": ", \"vietthao3886\", \"yannew\",\n]\n\ndef _resource_defs():\n    \"\"\"Build resource defs lazily/mode-aware.\n\n    QA: never touch Path.home() or user-home HF cache; use QA-resolved paths only.\n    Dev: preserve existing defaults.\n    \"\"\"\n    mode = str(VOICE_PATHS.get(\"mode\") or \"\").strip().lower()\n "
+  },
+  {
+    "idx": 1,
+    "context": "t_resource_dir() / \"huggingface\" / \"hub\")\n        f5_local = str(get_voices_dir())\n    else:\n        vieneu_local = str(Path.home() / \".cache\" / \"huggingface\" / \"hub\")\n        # dev keeps existing get_voices_dir() side effect/behavior\n        f5_local = str(get_voices_dir())\n    return [\n  "
+  },
+  {
+    "idx": 2,
+    "context": "            # fail-closed/unknown -> treat as not downloaded\n                continue\n        return False\n\n    cache = Path.home() / \".cache\" / \"huggingface\" / \"hub\"\n    for sub in cache.glob(\"models--pnnbao-ump--VieNeu-TTS-v3-Turbo*\"):\n        # ONNX weights are in a sub-directory, e.g. o"
+  },
+  {
+    "idx": 3,
+    "context": "lob(\"*.onnx\")):\n            return True\n    # Fallback: check legacy known local paths\n    local_candidates = [\n        Path.home() / \".vieneu\" / \"weights\" / \"vieneu-turbo-cpu-latest\",\n        get_resource_dir() / \"huggingface\" / \"hub\",\n    ]\n    for c in local_candidates:\n        v3_dir = "
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "full_wav": {
+    "exists": false
+  },
+  "chunk_0_wav": {
+    "exists": true,
+    "size": 346574,
+    "sha256": "c5cd827e45dda0dcbe1affcba0eb46e56bec8a68afb3f428cdbd633f91df57c3",
+    "channels": 1,
+    "sample_rate": 22050,
+    "frames": 173265,
+    "duration_sec": 7.857823129251701,
+    "sampwidth": 2
+  },
+  "contained_in_qa_audio_root": true,
+  "task_status": "chunks_done"
+}

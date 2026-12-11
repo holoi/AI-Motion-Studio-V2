@@ -1,0 +1,35 @@
+{
+  "run": "20261208-001500",
+  "tests": [
+    {
+      "name": "permanent_delete_normal_dir",
+      "result": "PASS",
+      "note": "safe_task_path accepted real dir inside root; parent==root."
+    },
+    {
+      "name": "permanent_delete_junction_sibling",
+      "result": "FAIL",
+      "risk": "SIBLING_JUNCTION_DELETE_RISK",
+      "actual_target_returned": "C:/.../trash_root/dddd3333eeee (sibling B real path, not junction A path)",
+      "requested_task_id": "cccc3333dddd (junction A pointing to B)",
+      "filesystem_effect": "shutil.rmtree deleted sibling B; B sentinel lost; B dir removed. Junction A became dangling then absent.",
+      "sentinel_B_before": true,
+      "sentinel_B_after": false
+    },
+    {
+      "name": "permanent_delete_symlink_sibling",
+      "result": "NOT_VERIFIED",
+      "reason": "WinError 1314 symlink privilege not held"
+    },
+    {
+      "name": "permanent_delete_junction_outside_root",
+      "result": "PASS",
+      "note": "safe_task_path rejected (ValueError). No rmtree called. External sentinel intact."
+    },
+    {
+      "name": "permanent_delete_symlink_outside_root",
+      "result": "NOT_VERIFIED",
+      "reason": "WinError 1314"
+    }
+  ]
+}

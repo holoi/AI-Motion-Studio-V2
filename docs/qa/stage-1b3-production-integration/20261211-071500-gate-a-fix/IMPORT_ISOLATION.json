@@ -1,0 +1,22 @@
+{
+  "test": "A1_FRESH_SUBPROCESS_IMPORT",
+  "env": {
+    "AMS_PATH_MODE": "qa",
+    "AMS_QA_ROOT": "D:\\AMS_QA_STAGE1B3",
+    "AMS_QA_RUN_ID": "20261211-071500",
+    "AMS_QA_ALLOW_WORKER_START": null
+  },
+  "home_calls": 0,
+  "hf_api_init": 0,
+  "main_import_error": null,
+  "resource_defs_count": 3,
+  "resource_defs_ids": [
+    "vieneu",
+    "piper",
+    "f5_voices"
+  ],
+  "prod_changed": [],
+  "qa_run_root_exists": false,
+  "qa_run_files": [],
+  "pass": true
+}

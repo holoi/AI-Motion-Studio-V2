@@ -1,0 +1,207 @@
+{
+  "type": "MAINTENANCE_04_TARGETED_QA",
+  "generatedAt": "2026-11-30 10:33:49",
+  "fixtureRoot": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x",
+  "outsideWorkspace": true,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "render_success_dry_run_separates_status",
+      "status": "PASS",
+      "evidence": {
+        "RENDER_STATUS": "success",
+        "CLEANUP_STATUS": "DRY_RUN",
+        "manifest": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\render\\demo\\abc123456789\\m4-cleanup-manifest.json",
+        "outcomes": [],
+        "files": 2,
+        "elapsedSeconds": 0.003,
+        "reason": ""
+      }
+    },
+    {
+      "name": "render_success_intermediate_cleanup",
+      "status": "PASS",
+      "evidence": {
+        "RENDER_STATUS": "success",
+        "CLEANUP_STATUS": "CLEANED",
+        "manifest": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\render\\demo\\abc123456789\\m4-cleanup-manifest.json",
+        "outcomes": [
+          {
+            "path": "joined.mp4",
+            "result": "REMOVED"
+          },
+          {
+            "path": "concat.txt",
+            "result": "REMOVED"
+          }
+        ],
+        "files": 2,
+        "elapsedSeconds": 0.005,
+        "reason": ""
+      }
+    },
+    {
+      "name": "render_success_keeps_parts_and_final",
+      "status": "PASS",
+      "evidence": {
+        "parts": 400,
+        "final": 1000
+      }
+    },
+    {
+      "name": "render_does_not_touch_other_job",
+      "status": "PASS",
+      "evidence": {
+        "path": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\render\\other\\deadbeef0000\\joined.mp4"
+      }
+    },
+    {
+      "name": "render_failed_retained_for_resume",
+      "status": "PASS",
+      "evidence": {
+        "RENDER_STATUS": "error",
+        "CLEANUP_STATUS": "RETAINED_FOR_RESUME",
+        "manifest": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\render\\demo\\failed000000\\m4-cleanup-manifest.json",
+        "outcomes": [],
+        "files": 0,
+        "elapsedSeconds": 0.001,
+        "reason": "final output must exist before cleanup"
+      }
+    },
+    {
+      "name": "render_cancelled_cleans_owned_only",
+      "status": "PASS",
+      "evidence": {
+        "RENDER_STATUS": "cancelled",
+        "CLEANUP_STATUS": "RETAINED_FOR_RESUME",
+        "manifest": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\render\\demo\\cancel000000\\m4-cleanup-manifest.json",
+        "outcomes": [],
+        "files": 0,
+        "elapsedSeconds": 0.001,
+        "reason": "final output must exist before cleanup"
+      }
+    },
+    {
+      "name": "render_active_not_cleaned",
+      "status": "PASS",
+      "evidence": {
+        "RENDER_STATUS": "running",
+        "CLEANUP_STATUS": "DRY_RUN",
+        "manifest": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\render\\demo\\active000000\\m4-cleanup-manifest.json",
+        "outcomes": [],
+        "files": 0,
+        "elapsedSeconds": 0.0,
+        "reason": ""
+      }
+    },
+    {
+      "name": "render_outside_root_untouched",
+      "status": "PASS",
+      "evidence": {
+        "canonical": null
+      }
+    },
+    {
+      "name": "render_symlink_not_followed",
+      "status": "PASS",
+      "evidence": {
+        "junction": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\render\\demo\\abc123456789\\linkdir",
+        "stdout": "Junction created for C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\render\\demo\\abc123456789\\linkdir <<===>> C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run"
+      }
+    },
+    {
+      "name": "render_timeout_recorded",
+      "status": "PASS",
+      "evidence": {
+        "RENDER_STATUS": "success",
+        "CLEANUP_STATUS": "TIMEOUT",
+        "manifest": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\render\\demo\\timeout000000\\m4-cleanup-manifest.json",
+        "outcomes": [
+          {
+            "path": "joined.mp4",
+            "result": "REMOVED"
+          }
+        ],
+        "files": 2,
+        "elapsedSeconds": 0.003,
+        "reason": ""
+      }
+    },
+    {
+      "name": "render_cleanup_failure_does_not_change_render_status",
+      "status": "PASS",
+      "evidence": {
+        "RENDER_STATUS": "success",
+        "CLEANUP_STATUS": "CLEANUP_FAILED",
+        "manifest": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\render\\demo\\locked000000\\m4-cleanup-manifest.json",
+        "outcomes": [
+          {
+            "path": "joined.mp4",
+            "result": "FAILED"
+          }
+        ],
+        "files": 1,
+        "elapsedSeconds": 0.002,
+        "reason": ""
+      }
+    },
+    {
+      "name": "preview_lru_plan_bounded",
+      "status": "PASS",
+      "evidence": {
+        "selected": [
+          "preview_1700000000000000004.wav",
+          "preview_1700000000000000003.wav",
+          "preview_1700000000000000002.wav"
+        ],
+        "bytes": 1509
+      }
+    },
+    {
+      "name": "preview_cleanup_keeps_protected_and_record",
+      "status": "PASS",
+      "evidence": {
+        "removed": [
+          "preview_1700000000000000004.wav",
+          "preview_1700000000000000003.wav",
+          "preview_1700000000000000002.wav"
+        ],
+        "status": "CLEANED"
+      }
+    },
+    {
+      "name": "tts_audit_read_only",
+      "status": "PASS",
+      "evidence": {
+        "files": 5,
+        "manifests": 5,
+        "activeJobs": 1
+      }
+    },
+    {
+      "name": "stuck_job_read_only_classification",
+      "status": "PASS",
+      "evidence": {
+        "status": "running",
+        "pid": 45312,
+        "pidAlive": false,
+        "stateAgeSeconds": 130584.7,
+        "classification": "STALE_CONFIRMED"
+      }
+    },
+    {
+      "name": "restore_checksum_and_no_overwrite",
+      "status": "PASS",
+      "evidence": {
+        "checkedFiles": 2,
+        "failures": 0,
+        "staging": "C:\\Users\\hophu\\AppData\\Local\\Temp\\ai-motion-studio-v2-m04-qa\\run-yz1yos8x\\restore-stage"
+      }
+    }
+  ],
+  "timeoutsSeconds": {
+    "cleanup": 20,
+    "process": 15,
+    "browser": 60
+  }
+}

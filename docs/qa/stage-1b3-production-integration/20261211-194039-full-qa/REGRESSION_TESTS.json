@@ -1,0 +1,114 @@
+{
+  "gate": "regression-tests",
+  "python": "3.12.10",
+  "cwd": "D:\\AI-Motion-Studio-V2",
+  "modules": [
+    {
+      "runner": "unittest",
+      "module": "tools.tests.test_stage1b3_director_resolution",
+      "exitCode": 0,
+      "testsRun": 6,
+      "ok": true,
+      "failures": []
+    },
+    {
+      "runner": "unittest",
+      "module": "tools.tests.test_path_manager",
+      "exitCode": 0,
+      "testsRun": 10,
+      "ok": true,
+      "failures": []
+    },
+    {
+      "runner": "unittest",
+      "module": "tools.tests.test_c2b2a1_voice_task_audio_paths",
+      "exitCode": 1,
+      "testsRun": 13,
+      "ok": false,
+      "failures": [
+        {
+          "kind": "FAIL",
+          "test": "test_static_routing_audit",
+          "knownPreexisting": true,
+          "reason": "Pre-existing C2-B2A1 test/source mismatch: the test expects chunk_path_obj.is_relative_to(td) in merge_chunks, but the current modules/voice/backend/main.py still resolves manifest chunk audio paths without that containment check. Stage 1B.3 did not modify main.py. Gate C/D used backend-generated 12-hex task IDs and did not exercise tampered manifest paths."
+        }
+      ]
+    },
+    {
+      "runner": "unittest",
+      "module": "tools.tests.test_c2b2b1_voice_backend_write_paths",
+      "exitCode": 0,
+      "testsRun": 12,
+      "ok": true,
+      "failures": []
+    },
+    {
+      "runner": "unittest",
+      "module": "tools.tests.test_c2b2c_consolidated_path_isolation",
+      "exitCode": 0,
+      "testsRun": 5,
+      "ok": true,
+      "failures": []
+    },
+    {
+      "runner": "pytest",
+      "module": "tools/tests/test_stage1b3_audio_trim.py",
+      "exitCode": 0,
+      "testsRun": 6,
+      "ok": true,
+      "failures": []
+    },
+    {
+      "runner": "pytest",
+      "module": "tools/tests/test_stage1b3_caption_layout.py",
+      "exitCode": 0,
+      "testsRun": 5,
+      "ok": true,
+      "failures": []
+    }
+  ],
+  "totalTests": 57,
+  "compile": [
+    {
+      "file": "tools/v2_director.py",
+      "ok": true
+    },
+    {
+      "file": "tools/v2_scene_build.py",
+      "ok": true
+    },
+    {
+      "file": "tools/m5_voice_service.py",
+      "ok": true
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "ok": true
+    },
+    {
+      "file": "modules/voice/backend/backend_paths.py",
+      "ok": true
+    }
+  ],
+  "knownPreexistingFailures": [
+    {
+      "kind": "FAIL",
+      "test": "test_static_routing_audit",
+      "knownPreexisting": true,
+      "reason": "Pre-existing C2-B2A1 test/source mismatch: the test expects chunk_path_obj.is_relative_to(td) in merge_chunks, but the current modules/voice/backend/main.py still resolves manifest chunk audio paths without that containment check. Stage 1B.3 did not modify main.py. Gate C/D used backend-generated 12-hex task IDs and did not exercise tampered manifest paths."
+    }
+  ],
+  "unexpectedFailures": [],
+  "checks": {
+    "stage1b3_tests_pass": true,
+    "stage1b3_tests_ran": true,
+    "all_sources_compile": true,
+    "no_unexpected_failures": true,
+    "no_path_isolation_failures_beyond_known": true,
+    "known_preexisting_static_routing_failure_present": true,
+    "full_suite_green": false
+  },
+  "stage1b3Pass": true,
+  "pass": false,
+  "classification": "KNOWN_PREEXISTING_FAILURE"
+}

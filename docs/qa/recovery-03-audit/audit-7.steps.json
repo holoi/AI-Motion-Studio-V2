@@ -1,0 +1,149 @@
+[
+  {
+    "wait": 1500
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('#leftTabs [data-tab=\"expressions\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 1200
+  },
+  {
+    "eval": "JSON.stringify({exprBtns:[...document.querySelectorAll('[data-act=\"preview-expr\"]')].map(b=>b.dataset.id)})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-expr\"][data-id=\"neutral\"]'); if(b){b.click(); return 'clicked';} return 'not-found';})()"
+  },
+  {
+    "wait": 400
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-neutral-400.png"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-neutral-1200.png"
+  },
+  {
+    "eval": "JSON.stringify({expr:'neutral',hasTl:!!window.__scene.state.actionPreviewTl,actionPreviewId:window.__scene.state.actionPreviewId,exprState:window.__scene.state.expression,previewHasSvg:!!document.querySelector('#exprPreview svg')})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-expr\"][data-id=\"happy\"]'); if(b){b.click(); return 'clicked';} return 'not-found';})()"
+  },
+  {
+    "wait": 400
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-happy-400.png"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-happy-1200.png"
+  },
+  {
+    "eval": "JSON.stringify({expr:'happy',hasTl:!!window.__scene.state.actionPreviewTl,actionPreviewId:window.__scene.state.actionPreviewId,exprState:window.__scene.state.expression,previewHasSvg:!!document.querySelector('#exprPreview svg')})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-expr\"][data-id=\"sad\"]'); if(b){b.click(); return 'clicked';} return 'not-found';})()"
+  },
+  {
+    "wait": 400
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-sad-400.png"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-sad-1200.png"
+  },
+  {
+    "eval": "JSON.stringify({expr:'sad',hasTl:!!window.__scene.state.actionPreviewTl,actionPreviewId:window.__scene.state.actionPreviewId,exprState:window.__scene.state.expression,previewHasSvg:!!document.querySelector('#exprPreview svg')})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-expr\"][data-id=\"angry\"]'); if(b){b.click(); return 'clicked';} return 'not-found';})()"
+  },
+  {
+    "wait": 400
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-angry-400.png"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-angry-1200.png"
+  },
+  {
+    "eval": "JSON.stringify({expr:'angry',hasTl:!!window.__scene.state.actionPreviewTl,actionPreviewId:window.__scene.state.actionPreviewId,exprState:window.__scene.state.expression,previewHasSvg:!!document.querySelector('#exprPreview svg')})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-expr\"][data-id=\"surprised\"]'); if(b){b.click(); return 'clicked';} return 'not-found';})()"
+  },
+  {
+    "wait": 400
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-surprised-400.png"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/expr-surprised-1200.png"
+  },
+  {
+    "eval": "JSON.stringify({expr:'surprised',hasTl:!!window.__scene.state.actionPreviewTl,actionPreviewId:window.__scene.state.actionPreviewId,exprState:window.__scene.state.expression,previewHasSvg:!!document.querySelector('#exprPreview svg')})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('#leftTabs [data-tab=\"actions\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 1000
+  },
+  {
+    "eval": "JSON.stringify({hasSpeak:!!document.querySelector('[data-act=\"preview-action\"][data-id=\"speak\"]'),hasPoint:!!document.querySelector('[data-act=\"preview-action\"][data-id=\"point\"]'),sample:[...document.querySelectorAll('[data-act=\"preview-action\"]')].slice(0,12).map(b=>b.dataset.id)})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-action\"][data-id=\"speak\"]'); if(b){b.click(); return 'clicked';} return 'not-found';})()"
+  },
+  {
+    "wait": 400
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/action-speak-400.png"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/action-speak-1200.png"
+  },
+  {
+    "eval": "JSON.stringify({act:'speak',hasTl:!!window.__scene.state.actionPreviewTl,paused:(()=>{try{return window.__scene.state.actionPreviewTl.paused()}catch(e){return String(e)}})(),time:(()=>{try{return window.__scene.state.actionPreviewTl.time()}catch(e){return -1}})(),id:window.__scene.state.actionPreviewId,status:(document.getElementById('actionPreviewStatus')||{}).textContent||''})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('[data-act=\"preview-action\"][data-id=\"point\"]'); if(b){b.click(); return 'clicked';} return 'not-found';})()"
+  },
+  {
+    "wait": 400
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/action-point-400.png"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "screenshot": "docs/qa/recovery-03-audit/screenshots/action-point-1200.png"
+  },
+  {
+    "eval": "JSON.stringify({act:'point',hasTl:!!window.__scene.state.actionPreviewTl,paused:(()=>{try{return window.__scene.state.actionPreviewTl.paused()}catch(e){return String(e)}})(),time:(()=>{try{return window.__scene.state.actionPreviewTl.time()}catch(e){return -1}})(),id:window.__scene.state.actionPreviewId,status:(document.getElementById('actionPreviewStatus')||{}).textContent||''})"
+  }
+]

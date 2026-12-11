@@ -1,0 +1,20 @@
+{
+  "error": null,
+  "verdict": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "scenes[0].actions[0]: 'wave' is catalog-only, not production-ready",
+      "scenes[0].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[1].actions[0]: 'nod' is catalog-only, not production-ready",
+      "scenes[1].actions[0]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[1].actions[1]: 'point' is catalog-only, not production-ready",
+      "scenes[1].actions[1]: M5.1 runtime measured 2.05–2.05s (8 browser runs, median 2.05s); planned 2.05s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+    ],
+    "info": {
+      "scenes": 2,
+      "segments": 4,
+      "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600"
+    }
+  }
+}

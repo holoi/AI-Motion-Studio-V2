@@ -1,0 +1,68 @@
+[
+ {
+  "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<200&&!document.title.includes('DONE');i++)await sleep(100);const tab=document.querySelector('#leftTabs button[data-tab=\"expressions\"]');if(!tab)throw new Error('no tab');tab.click();await sleep(900);\nwindow.__sceneFace=()=>{\n const host=document.querySelector('#exprPreview')&&document.querySelector('#exprPreview').firstElementChild;\n const r=host&&host._rig; if(!r)return {error:'no rig'};\n const F=['matY','nhinX','nhinY','mayL','mayR','mieng','chum','cuoi','khoc','khocY','doMa','moHoi','taiL','taiR','dongTu','dau','dauY','duoi'];\n return {rig:r.id,face:Object.fromEntries(F.map(k=>[k,+(r.s[k]??0).toFixed(3)]))};\n};\nwindow.__sceneExpr=(id,wait)=>(async()=>{\n const host=document.querySelector('#exprPreview')&&document.querySelector('#exprPreview').firstElementChild;\n if(!host||!host._rig)throw new Error('no preview rig');\n const b=document.querySelector(`#leftBody [data-act=\"preview-expr\"][data-id=\"${id}\"]`);if(!b)throw new Error('no preview button '+id);\n b.click();await new Promise(r=>setTimeout(r,wait));return window.__sceneFace();\n})();\n\nreturn {buttons:[...document.querySelectorAll('#leftBody [data-act=\"preview-expr\"]')].map(b=>b.dataset.id),host:!!document.querySelector('#exprPreview').firstElementChild,status:(document.querySelector('[data-status]')||{}).textContent||null};})()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-expressions-tab-v2.png"
+ },
+ {
+  "eval": "window.__sceneExpr(\"happy\",450)"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-happy-mid-v2.png"
+ },
+ {
+  "eval": "window.__sceneFace()"
+ },
+ {
+  "eval": "(()=>new Promise(r=>setTimeout(()=>r(window.__sceneFace()),1500)))()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-happy-after-v2.png"
+ },
+ {
+  "eval": "window.__sceneExpr(\"sad\",450)"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-sad-mid-v2.png"
+ },
+ {
+  "eval": "window.__sceneFace()"
+ },
+ {
+  "eval": "(()=>new Promise(r=>setTimeout(()=>r(window.__sceneFace()),1500)))()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-sad-after-v2.png"
+ },
+ {
+  "eval": "window.__sceneExpr(\"angry\",450)"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-angry-mid-v2.png"
+ },
+ {
+  "eval": "window.__sceneFace()"
+ },
+ {
+  "eval": "(()=>new Promise(r=>setTimeout(()=>r(window.__sceneFace()),1500)))()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-angry-after-v2.png"
+ },
+ {
+  "eval": "window.__sceneExpr(\"surprised\",450)"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-surprised-mid-v2.png"
+ },
+ {
+  "eval": "window.__sceneFace()"
+ },
+ {
+  "eval": "(()=>new Promise(r=>setTimeout(()=>r(window.__sceneFace()),1500)))()"
+ },
+ {
+  "screenshot": "docs/qa/expression-runtime-repair-01/screenshots/after/scene/scene-surprised-after-v2.png"
+ }
+]

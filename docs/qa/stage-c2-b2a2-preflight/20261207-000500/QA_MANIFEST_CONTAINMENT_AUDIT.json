@@ -1,0 +1,102 @@
+{
+  "stage": "C2-B2A2-PREFLIGHT",
+  "audit": "QA_MANIFEST_CONTAINMENT_AUDIT",
+  "target": "modules/voice/backend/tts_engine.py::TaskManager._manifest_path/_restore_unlocked/_persist_unlocked/get",
+  "source_hash": "a5466eef2dc79f8fa1a3b093f72c11e3f4c69b7b8c9ed4007f668e9d4ed31acc",
+  "method_behavior": {
+    "_manifest_path": {
+      "line": -1,
+      "code_behavior": "returns OUTPUT_DIR / task_id / 'tts_task_manifest.json'",
+      "validates_task_id": false,
+      "canonicalizes": false,
+      "contains_check": false,
+      "uses_backend_paths": false,
+      "uses_path_manager": false
+    },
+    "_persist_unlocked": {
+      "line": -8,
+      "creates_parent_dirs": true,
+      "writes_file": true,
+      "validates_task_id": false,
+      "canonicalizes": false,
+      "contains_check": false
+    },
+    "_restore_unlocked": {
+      "line": -29,
+      "reads_file": true,
+      "stats_wav_files": true,
+      "writes_back_via_persist": true,
+      "validates_task_id": false,
+      "canonicalizes": false,
+      "contains_check": false
+    },
+    "get": {
+      "line": -3,
+      "can_trigger_restore_read_write": true,
+      "validates_task_id": false
+    }
+  },
+  "cases": [
+    {
+      "case": "valid 12-hex task_id",
+      "expected": "resolves under OUTPUT_DIR/<id>/tts_task_manifest.json",
+      "static_verdict": "POSSIBLE_PASS_BY_FORMAT_IF_CALLER_VALIDATED",
+      "notes": "No guard in TaskManager; safe only when caller passes valid ID and OUTPUT_DIR is trusted."
+    },
+    {
+      "case": "../ traversal",
+      "expected": "must reject",
+      "static_verdict": "FAIL_OPEN_IN_TASKMANAGER",
+      "notes": "No validation/join guard; Path join can escape OUTPUT_DIR semantics."
+    },
+    {
+      "case": "..\\ traversal",
+      "expected": "must reject",
+      "static_verdict": "FAIL_OPEN_IN_TASKMANAGER"
+    },
+    {
+      "case": "absolute path",
+      "expected": "must reject",
+      "static_verdict": "FAIL_OPEN_IN_TASKMANAGER",
+      "notes": "Pathlib join with absolute operand discards left side on Windows/Posix semantics; critical escape."
+    },
+    {
+      "case": "Windows drive path",
+      "expected": "must reject",
+      "static_verdict": "FAIL_OPEN_IN_TASKMANAGER"
+    },
+    {
+      "case": "UNC path",
+      "expected": "must reject",
+      "static_verdict": "FAIL_OPEN_IN_TASKMANAGER"
+    },
+    {
+      "case": "canonical path escape",
+      "expected": "must reject",
+      "static_verdict": "FAIL_OPEN_IN_TASKMANAGER",
+      "notes": "No resolve/commonpath check."
+    },
+    {
+      "case": "symlink/junction escape",
+      "expected": "must reject/fail closed",
+      "static_verdict": "FAIL_OPEN_IN_TASKMANAGER",
+      "notes": "No symlink/reparse check; restore also stats wav files under derived path."
+    },
+    {
+      "case": "invalid QA root/run_id config",
+      "expected": "fail closed before use",
+      "static_verdict": "PASS_BY_CONFIG_IMPORT_FAIL_CLOSED",
+      "notes": "config.py raises before side effects; but this protects only when config is the source. TaskManager itself has no protection."
+    }
+  ],
+  "read_write_risk": {
+    "can_read_production_manifest_in_qa": "NOT_VERIFIED_RUNTIME_BUT_STATIC_RISK_HIGH",
+    "details": "_restore_unlocked persists normalized manifest; _persist_unlocked mkdir+writes. No containment/validation.",
+    "can_write_production_manifest_in_qa": "NOT_VERIFIED_RUNTIME_BUT_STATIC_RISK_HIGH"
+  },
+  "caller_boundary_protection": {
+    "all_callers_protected": "NO",
+    "known_unprotected_or_weak": "trash_library_task() calls get() before move_task() validation."
+  },
+  "conclusion": "TaskManager manifest path handling is NOT containment-safe by construction. It is only conditionally safe when every caller validates task_id and OUTPUT_DIR is already isolated by trusted config."
+}

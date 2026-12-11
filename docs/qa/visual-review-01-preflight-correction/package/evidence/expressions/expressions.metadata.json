@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "action_id": "express",
+  "character_id": "default",
+  "scene": "m3-family-story",
+  "capture_method": "runtime SVG clone rasterized 512x512 at current face viewBox; no source/UI change",
+  "viewport": {
+    "width": 1440,
+    "height": 1200,
+    "dpr": 1
+  },
+  "scene_preview_ui_limit": {
+    "host_height_px": 103.1875,
+    "svg_height_px": 197.390625,
+    "lower_face_clipped": true,
+    "cause": "Scene Studio #exprPreview stage is 400/240 with overflow hidden; rendered SVG is taller than the stage."
+  },
+  "frames": [
+    {
+      "id": "happy",
+      "character_id": "default",
+      "timeline_action": "express",
+      "timeline_arg": "happy",
+      "viewBox": "92 24 216 216",
+      "host_rect": {
+        "x": 361,
+        "y": 549,
+        "w": 172,
+        "h": 103.1875
+      },
+      "svg_rect": {
+        "x": 363,
+        "y": 551,
+        "w": 168,
+        "h": 197.390625
+      },
+      "lower_face_clipped": true,
+      "svg_signature_sha256": "af80bc43b82e25aeb32a2aee66f5c1053ac24622303a2332403192bcd36010ef",
+      "svg_signature_length": 4561,
+      "capture_method": "runtime SVG clone rasterized 512x512 at current viewBox; no source/UI change",
+      "screenshot_path": "evidence/expressions/happy-peak.png",
+      "screenshot_sha256": "d74ed6b3f247937b32705c09574884806002e4493d913259be2d0a2b4559222d",
+      "screenshot_size": {
+        "w": 512,
+        "h": 512
+      },
+      "capture_timestamp": "2026-12-04T13:53:56.002277+07:00",
+      "progress": 0.5,
+      "progress_label": "50%",
+      "timeline_duration_seconds": 1.92,
+      "timeline_time_seconds": 0.96,
+      "timeline_progress_actual": 0.5,
+      "timeline_paused": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1200,
+        "dpr": 1
+      },
+      "source_evidence": "capture/expressions.stdout.txt",
+      "notes": "Runtime SVG rasterized at its face viewBox; Scene Studio UI preview box still clips the lower face (host h=103.19, svg h=197.39)."
+    },
+    {
+      "id": "sad",
+      "character_id": "default",
+      "timeline_action": "express",
+      "timeline_arg": "sad",
+      "viewBox": "92 24 216 216",
+      "host_rect": {
+        "x": 361,
+        "y": 549,
+        "w": 172,
+        "h": 103.1875
+      },
+      "svg_rect": {
+        "x": 363,
+        "y": 551,
+        "w": 168,
+        "h": 197.390625
+      },
+      "lower_face_clipped": true,
+      "svg_signature_sha256": "51334b53aada6d90c51de7065de880383849c3edb4460ef41b8228d17285e476",
+      "svg_signature_length": 4544,
+      "capture_method": "runtime SVG clone rasterized 512x512 at current viewBox; no source/UI change",
+      "screenshot_path": "evidence/expressions/sad-peak.png",
+      "screenshot_sha256": "cc60075b966156340b8f6306f9547c771c87c28ee0a30efc1c9fc1113e0fb934",
+      "screenshot_size": {
+        "w": 512,
+        "h": 512
+      },
+      "capture_timestamp": "2026-12-04T13:53:56.002277+07:00",
+      "progress": 0.5,
+      "progress_label": "50%",
+      "timeline_duration_seconds": 1.92,
+      "timeline_time_seconds": 0.96,
+      "timeline_progress_actual": 0.5,
+      "timeline_paused": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1200,
+        "dpr": 1
+      },
+      "source_evidence": "capture/expressions.stdout.txt",
+      "notes": "Runtime SVG rasterized at its face viewBox; Scene Studio UI preview box still clips the lower face (host h=103.19, svg h=197.39)."
+    },
+    {
+      "id": "angry",
+      "character_id": "default",
+      "timeline_action": "express",
+      "timeline_arg": "angry",
+      "viewBox": "92 24 216 216",
+      "host_rect": {
+        "x": 361,
+        "y": 549,
+        "w": 172,
+        "h": 103.1875
+      },
+      "svg_rect": {
+        "x": 363,
+        "y": 551,
+        "w": 168,
+        "h": 197.390625
+      },
+      "lower_face_clipped": true,
+      "svg_signature_sha256": "749b0f23a5a61d45b4a8cc880aadb780cc7327423cfcc4de53c380a984f0f308",
+      "svg_signature_length": 4527,
+      "capture_method": "runtime SVG clone rasterized 512x512 at current viewBox; no source/UI change",
+      "screenshot_path": "evidence/expressions/angry-peak.png",
+      "screenshot_sha256": "e7d2688e0cbdd337fbb18262f2c9b654e6239ef63e5536cb5c9ad8cbe59a4256",
+      "screenshot_size": {
+        "w": 512,
+        "h": 512
+      },
+      "capture_timestamp": "2026-12-04T13:53:56.015794+07:00",
+      "progress": 0.5,
+      "progress_label": "50%",
+      "timeline_duration_seconds": 1.92,
+      "timeline_time_seconds": 0.96,
+      "timeline_progress_actual": 0.5,
+      "timeline_paused": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1200,
+        "dpr": 1
+      },
+      "source_evidence": "capture/expressions.stdout.txt",
+      "notes": "Runtime SVG rasterized at its face viewBox; Scene Studio UI preview box still clips the lower face (host h=103.19, svg h=197.39)."
+    },
+    {
+      "id": "surprised",
+      "character_id": "default",
+      "timeline_action": "express",
+      "timeline_arg": "surprised",
+      "viewBox": "92 24 216 216",
+      "host_rect": {
+        "x": 361,
+        "y": 549,
+        "w": 172,
+        "h": 103.1875
+      },
+      "svg_rect": {
+        "x": 363,
+        "y": 551,
+        "w": 168,
+        "h": 197.390625
+      },
+      "lower_face_clipped": true,
+      "svg_signature_sha256": "dcb723ebfbb0910ad95b791f670c1c5a6a6e972e4c11a9c0da95e2fa6a0e659e",
+      "svg_signature_length": 4508,
+      "capture_method": "runtime SVG clone rasterized 512x512 at current viewBox; no source/UI change",
+      "screenshot_path": "evidence/expressions/surprised-peak.png",
+      "screenshot_sha256": "232637f2d06343b3f6ab0593a8df94c6d1a4abcd8a29b3a58f9623f71c986df1",
+      "screenshot_size": {
+        "w": 512,
+        "h": 512
+      },
+      "capture_timestamp": "2026-12-04T13:53:56.015794+07:00",
+      "progress": 0.5,
+      "progress_label": "50%",
+      "timeline_duration_seconds": 1.76,
+      "timeline_time_seconds": 0.88,
+      "timeline_progress_actual": 0.5,
+      "timeline_paused": true,
+      "viewport": {
+        "width": 1440,
+        "height": 1200,
+        "dpr": 1
+      },
+      "source_evidence": "capture/expressions.stdout.txt",
+      "notes": "Runtime SVG rasterized at its face viewBox; Scene Studio UI preview box still clips the lower face (host h=103.19, svg h=197.39)."
+    }
+  ]
+}

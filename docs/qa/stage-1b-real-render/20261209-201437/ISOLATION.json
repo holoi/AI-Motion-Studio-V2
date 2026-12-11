@@ -1,0 +1,55 @@
+{
+  "qa_run": "D:\\AMS_QA_STAGE1B\\20261209-201437",
+  "project_root": "D:\\AI-Motion-Studio-V2",
+  "production_paths_expected": {
+    "projects": "D:\\AI-Motion-Studio-V2\\v2\\data\\director\\projects",
+    "compositions": "D:\\AI-Motion-Studio-V2\\v2\\scenes",
+    "render": "D:\\AI-Motion-Studio-V2\\v2\\render\\director",
+    "output": "D:\\AI-Motion-Studio-V2\\v2\\output",
+    "voice_audio": "D:\\AI-Motion-Studio-V2\\modules\\voice\\data\\audio"
+  },
+  "patched": {
+    "PROJECTS": "D:\\AMS_QA_STAGE1B\\20261209-201437\\v2\\data\\director\\projects",
+    "DIRECTOR_ROOT": "D:\\AMS_QA_STAGE1B\\20261209-201437\\v2\\data\\director",
+    "COMPOSITIONS": "D:\\AMS_QA_STAGE1B\\20261209-201437\\v2\\scenes",
+    "SCENE_AUDIO": "D:\\AMS_QA_STAGE1B\\20261209-201437\\v2\\scenes\\audio",
+    "RENDER_DIR": "D:\\AMS_QA_STAGE1B\\20261209-201437\\v2\\render\\director",
+    "DIRECTOR_JOBS": "D:\\AMS_QA_STAGE1B\\20261209-201437\\v2\\render\\director\\jobs",
+    "OUTPUT": "D:\\AMS_QA_STAGE1B\\20261209-201437\\v2\\output",
+    "TAO_ROOT": "D:\\AMS_QA_STAGE1B\\20261209-201437\\modules\\voice\\data\\audio",
+    "render_output_rel_sample": "../AMS_QA_STAGE1B/20261209-201437/output/sample-director-v2-aaaaaaaaaaaa.mp4",
+    "_hyperframes_command": "call \"%HF_BAT%\" && cd /d \"%HF_ROOT%\" && node \"C:\\Users\\hophu\\AppData\\Local\\npm-cache\\_npx\\56d07fea2d9f6f1f\\node_modules\\hyperframes\\bin\\hyperframes.mjs\" render \"%HF_SCENE%\" -o \"%HF_OUTPUT%\" --fps 30 --strict"
+  },
+  "hyperframes_binary": "C:\\Users\\hophu\\AppData\\Local\\npm-cache\\_npx\\56d07fea2d9f6f1f\\node_modules\\hyperframes\\bin\\hyperframes.mjs",
+  "hyperframes_binary_exists": true,
+  "background_copy": {
+    "dir": "D:\\AMS_QA_STAGE1B\\20261209-201437\\v2\\data\\backgrounds",
+    "count": 6,
+    "items": [
+      {
+        "name": "kitchen.svg",
+        "exists": true
+      },
+      {
+        "name": "living-room.svg",
+        "exists": true
+      },
+      {
+        "name": "street.svg",
+        "exists": true
+      },
+      {
+        "name": "village.svg",
+        "exists": true
+      },
+      {
+        "name": "yard-vertical.svg",
+        "exists": true
+      },
+      {
+        "name": "yard.svg",
+        "exists": true
+      }
+    ]
+  }
+}

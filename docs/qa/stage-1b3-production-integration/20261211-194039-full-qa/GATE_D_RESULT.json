@@ -1,0 +1,280 @@
+{
+  "gate": "D",
+  "task_id": "d49943a8d71b",
+  "pass": true,
+  "checks": {
+    "six_chunks_in_order": true,
+    "speaker_order_preserved": true,
+    "text_order_preserved": true,
+    "timeline_starts_at_zero": true,
+    "speech_span_matches_all": true,
+    "gaps_match_pause_all": true,
+    "no_overlap": true,
+    "no_double_pause": true,
+    "pause_windows_silent": true,
+    "speech_windows_present": true,
+    "final_wav_duration_matches_timeline": true,
+    "final_tail_matches_last_pause": true,
+    "final_tail_silent": true,
+    "srt_has_six_cues": true,
+    "srt_times_match_chunks": true,
+    "srt_text_matches_chunks": true,
+    "final_wav_rate_channels": true,
+    "final_mp3_present": true,
+    "srt_present": true
+  },
+  "final_wav": {
+    "channels": 1,
+    "sample_width": 2,
+    "frame_rate": 22050,
+    "frames": 491265,
+    "duration": 22.279592,
+    "codec": "pcm_s16le",
+    "sample_rate": 22050,
+    "bit_rate": 352815,
+    "file_size": 982574,
+    "sha256": "0dc25533853ddedb6e55f8059802390b35c2a350a48e7d192544f0874cb2fa64"
+  },
+  "final_mp3": {
+    "codec": "mp3",
+    "sample_rate": 44100,
+    "channels": 1,
+    "duration": 22.279569,
+    "bit_rate": 320806,
+    "file_size": 893430,
+    "sha256": "e7392aaae8a6b5d27f939bfb1eae830657ef02c7595634144e42f4c4b18d9213"
+  },
+  "final_srt": {
+    "file_size": 683,
+    "sha256": "8d5aa09d3e6e3d4ed11c0d991a157b85da6ad0d5317377f9185b07ec11d6f101"
+  },
+  "chunks": [
+    {
+      "index": 0,
+      "voice_id": "ngochuyen",
+      "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé. ",
+      "actual_start": 0.0,
+      "actual_end": 4.16,
+      "speech_duration": 4.16,
+      "pause_after": 0.35,
+      "next_start": 4.51,
+      "gap_to_next": 0.35,
+      "gap_matches_pause": true,
+      "speech_span_matches": true,
+      "pause_baked_in": false,
+      "speech_rms_db": -20.46,
+      "tail_pad_rms_db": -57.3
+    },
+    {
+      "index": 1,
+      "voice_id": "minhquang",
+      "text": "Ừ, đi thôi! ",
+      "actual_start": 4.51,
+      "actual_end": 5.3,
+      "speech_duration": 0.79,
+      "pause_after": 0.5,
+      "next_start": 5.8,
+      "gap_to_next": 0.5,
+      "gap_matches_pause": true,
+      "speech_span_matches": true,
+      "pause_baked_in": false,
+      "speech_rms_db": -19.21,
+      "tail_pad_rms_db": -50.57
+    },
+    {
+      "index": 2,
+      "voice_id": "ngochuyen",
+      "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa? ",
+      "actual_start": 5.8,
+      "actual_end": 9.17,
+      "speech_duration": 3.37,
+      "pause_after": 0.35,
+      "next_start": 9.52,
+      "gap_to_next": 0.35,
+      "gap_matches_pause": true,
+      "speech_span_matches": true,
+      "pause_baked_in": false,
+      "speech_rms_db": -20.34,
+      "tail_pad_rms_db": -54.05
+    },
+    {
+      "index": 3,
+      "voice_id": "minhquang",
+      "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi. ",
+      "actual_start": 9.52,
+      "actual_end": 12.76,
+      "speech_duration": 3.24,
+      "pause_after": 0.5,
+      "next_start": 13.26,
+      "gap_to_next": 0.5,
+      "gap_matches_pause": true,
+      "speech_span_matches": true,
+      "pause_baked_in": false,
+      "speech_rms_db": -20.23,
+      "tail_pad_rms_db": -44.14
+    },
+    {
+      "index": 4,
+      "voice_id": "ngochuyen",
+      "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ. ",
+      "actual_start": 13.26,
+      "actual_end": 17.31,
+      "speech_duration": 4.05,
+      "pause_after": 0.4,
+      "next_start": 17.71,
+      "gap_to_next": 0.4,
+      "gap_matches_pause": true,
+      "speech_span_matches": true,
+      "pause_baked_in": false,
+      "speech_rms_db": -20.39,
+      "tail_pad_rms_db": -45.12
+    },
+    {
+      "index": 5,
+      "voice_id": "minhquang",
+      "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!",
+      "actual_start": 17.71,
+      "actual_end": 21.28,
+      "speech_duration": 3.57,
+      "pause_after": 1.0,
+      "next_start": null,
+      "gap_to_next": null,
+      "gap_matches_pause": true,
+      "speech_span_matches": true,
+      "pause_baked_in": false,
+      "speech_rms_db": -20.02,
+      "tail_pad_rms_db": -49.93
+    }
+  ],
+  "gaps": [
+    {
+      "after_chunk": 0,
+      "gap_start": 4.16,
+      "gap_end": 4.51,
+      "gap_duration": 0.35,
+      "expected_pause": 0.35,
+      "rms_db": -240.0
+    },
+    {
+      "after_chunk": 1,
+      "gap_start": 5.3,
+      "gap_end": 5.8,
+      "gap_duration": 0.5,
+      "expected_pause": 0.5,
+      "rms_db": -240.0
+    },
+    {
+      "after_chunk": 2,
+      "gap_start": 9.17,
+      "gap_end": 9.52,
+      "gap_duration": 0.35,
+      "expected_pause": 0.35,
+      "rms_db": -240.0
+    },
+    {
+      "after_chunk": 3,
+      "gap_start": 12.76,
+      "gap_end": 13.26,
+      "gap_duration": 0.5,
+      "expected_pause": 0.5,
+      "rms_db": -240.0
+    },
+    {
+      "after_chunk": 4,
+      "gap_start": 17.31,
+      "gap_end": 17.71,
+      "gap_duration": 0.4,
+      "expected_pause": 0.4,
+      "rms_db": -240.0
+    }
+  ],
+  "final_tail_seconds": 1.0,
+  "final_tail_rms_db": -240.0,
+  "srt_cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 4.16,
+      "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé."
+    },
+    {
+      "index": 2,
+      "start": 4.51,
+      "end": 5.3,
+      "text": "Ừ, đi thôi!"
+    },
+    {
+      "index": 3,
+      "start": 5.8,
+      "end": 9.17,
+      "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa?"
+    },
+    {
+      "index": 4,
+      "start": 9.52,
+      "end": 12.76,
+      "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi."
+    },
+    {
+      "index": 5,
+      "start": 13.26,
+      "end": 17.31,
+      "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ."
+    },
+    {
+      "index": 6,
+      "start": 17.71,
+      "end": 21.28,
+      "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!"
+    }
+  ],
+  "silencedetect": {
+    "threshold_db": -35.0,
+    "starts": [
+      0.0,
+      0.57356,
+      1.932381,
+      2.23873,
+      3.151837,
+      4.053696,
+      4.618594,
+      5.2,
+      7.890204,
+      9.060499,
+      10.250794,
+      12.673288,
+      13.73805,
+      13.91034,
+      14.264308,
+      15.85229,
+      17.221224,
+      17.845714,
+      19.07678,
+      20.41746,
+      21.183175
+    ],
+    "ends": [
+      0.132154,
+      1.19424,
+      2.003628,
+      2.813515,
+      3.213878,
+      4.522177,
+      4.939773,
+      5.887075,
+      7.977098,
+      9.542676,
+      10.797052,
+      13.355374,
+      13.813469,
+      14.00712,
+      14.818866,
+      15.925261,
+      17.730204,
+      18.208345,
+      19.536735,
+      20.552789,
+      22.279592
+    ]
+  }
+}

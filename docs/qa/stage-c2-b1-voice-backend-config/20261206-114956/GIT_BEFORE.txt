@@ -1,0 +1,4 @@
+﻿NOTE: GIT_BEFORE.txt was not captured as a separate pre-run snapshot in this turn.
+Current worktree state at evidence capture time is recorded in GIT_AFTER.txt.
+Per-scope code changes in this C2-B1 slice: modules/voice/backend/config.py and tools/tests/test_c2b1_voice_backend_config.py (new).
+No other runtime files were modified by this slice.

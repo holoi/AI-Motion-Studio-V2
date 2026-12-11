@@ -1,0 +1,107 @@
+{
+  "stage": "C2-B2-PREFLIGHT-RECONCILIATION",
+  "evidence_dir": "docs/qa/stage-c2-b2-preflight/20261206-reconciliation",
+  "files": [
+    {
+      "file": "C2_B2_PREFLIGHT_REPORT_CORRECTED.md",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-reconciliation/C2_B2_PREFLIGHT_REPORT_CORRECTED.md",
+      "bytes": 11545,
+      "sha256": "b0aa32e7a780cfc73f7ff0eaa740a0e2060dc7695bbb908220a6d227bbfb5921"
+    },
+    {
+      "file": "C2_B2_RECONCILIATION_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-reconciliation/C2_B2_RECONCILIATION_REPORT.md",
+      "bytes": 3103,
+      "sha256": "f556703191a80675378f03eddc4589bb5f60e19017cc4ad7b112437eaad6f956"
+    },
+    {
+      "file": "GIT_AFTER.txt",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-reconciliation/GIT_AFTER.txt",
+      "bytes": 36236,
+      "sha256": "91bec7bc96da55cbbb9bf12dda351fd025cac84c27b933461fd0c86ce63194a5"
+    },
+    {
+      "file": "GIT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-reconciliation/GIT_BEFORE.txt",
+      "bytes": 36236,
+      "sha256": "91bec7bc96da55cbbb9bf12dda351fd025cac84c27b933461fd0c86ce63194a5"
+    },
+    {
+      "file": "GIT_DIFF_STAT.txt",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-reconciliation/GIT_DIFF_STAT.txt",
+      "bytes": 2054,
+      "sha256": "fa2535f864a1799528f392ca412671b9a74dba79a423e3176b08661686e4402e"
+    },
+    {
+      "file": "GIT_DIFF_STAT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-reconciliation/GIT_DIFF_STAT_BEFORE.txt",
+      "bytes": 2054,
+      "sha256": "fa2535f864a1799528f392ca412671b9a74dba79a423e3176b08661686e4402e"
+    },
+    {
+      "file": "MAIN_PY_EXISTING_DIFF_AUDIT_CORRECTED.md",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-reconciliation/MAIN_PY_EXISTING_DIFF_AUDIT_CORRECTED.md",
+      "bytes": 3008,
+      "sha256": "46b548b9a02c1a10f85bef80cd087185cdab626efddf6f65c1ed512c73583c4f"
+    },
+    {
+      "file": "SCAN_TO_MATRIX_RECONCILIATION.json",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-reconciliation/SCAN_TO_MATRIX_RECONCILIATION.json",
+      "bytes": 63157,
+      "sha256": "050a8aa6d264b8e8f33004f06f91fe27ad5b6fa9862a72319142ec120bf80eea"
+    },
+    {
+      "file": "docs/qa/stage-c2-b2-preflight/20261206-185105/C2_B2_PREFLIGHT_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/C2_B2_PREFLIGHT_REPORT.md",
+      "bytes": 10242,
+      "sha256": "21797a626e90f4a4e72082431c6edd36a7ab48a35cd4eced76f3017fe0f12691",
+      "note": "source/reference file hash (unchanged by reconciliation)"
+    },
+    {
+      "file": "docs/qa/stage-c2-b2-preflight/20261206-185105/MAIN_PY_EXISTING_DIFF_AUDIT.md",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/MAIN_PY_EXISTING_DIFF_AUDIT.md",
+      "bytes": 1826,
+      "sha256": "592615945ed0a8eda6c5139c2091632164ecf276b1750058e38e96e98053bdb3",
+      "note": "source/reference file hash (unchanged by reconciliation)"
+    },
+    {
+      "file": "docs/qa/stage-c2-b2-preflight/20261206-185105/MAIN_PY_EXISTING_DIFF.txt",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/MAIN_PY_EXISTING_DIFF.txt",
+      "bytes": 4438,
+      "sha256": "9994a7a13a2d9e6b50c4ec93df0147363b780f2c4d54429ead1e09ec2ac8c119",
+      "note": "source/reference file hash (unchanged by reconciliation)"
+    },
+    {
+      "file": "docs/qa/stage-c2-b2-preflight/20261206-185105/_scan.json",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/_scan.json",
+      "bytes": 27375,
+      "sha256": "333eb26ce28dec231f39b0d69807963e17387b19c943c947949a83473d8143cb",
+      "note": "source/reference file hash (unchanged by reconciliation)"
+    },
+    {
+      "file": "docs/qa/stage-c2-b2-preflight/20261206-185105/FILESYSTEM_OPERATION_MATRIX.json",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/FILESYSTEM_OPERATION_MATRIX.json",
+      "bytes": 28241,
+      "sha256": "23e2a377f8eb3e99fbec6685c893038013751a3bc4418b9a99dc42929d175b43",
+      "note": "source/reference file hash (unchanged by reconciliation)"
+    },
+    {
+      "file": "docs/qa/stage-c2-b2-preflight/20261206-185105/MAIN_PY_FUNCTION_INVENTORY.json",
+      "relative_path": "docs/qa/stage-c2-b2-preflight/20261206-185105/MAIN_PY_FUNCTION_INVENTORY.json",
+      "bytes": 34853,
+      "sha256": "d430d0c4807d609c8b3790cc492ff6f56c5a7f7bd91865a8d0b146d40cdffc52",
+      "note": "source/reference file hash (unchanged by reconciliation)"
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "relative_path": "modules/voice/backend/main.py",
+      "bytes": 82598,
+      "sha256": "2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa",
+      "note": "source/reference file hash (unchanged by reconciliation)"
+    }
+  ],
+  "notes": [
+    "Documentation-only reconciliation. No runtime code changed.",
+    "Original 20261206-185105 evidence preserved."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "stage": "C2-A",
+  "timestamp": "20261206-130000",
+  "command": "py -3 -m unittest -v tools.tests.test_c2a_voice_service_paths",
+  "passed": true,
+  "productionRunUnchanged": true,
+  "cases": [
+    [
+      "T01",
+      "Development compatibility",
+      "OK"
+    ],
+    [
+      "T02",
+      "QA path resolution / no auto-create",
+      "OK"
+    ],
+    [
+      "T03",
+      "QA state write/read",
+      "OK"
+    ],
+    [
+      "T04",
+      "QA log append",
+      ""
+    ],
+    [
+      "T05",
+      "Invalid QA config fail closed",
+      "OK"
+    ],
+    [
+      "T06",
+      "QA start blocked",
+      "OK"
+    ],
+    [
+      "T07",
+      "QA stop blocked",
+      "MISSING"
+    ],
+    [
+      "T08",
+      "QA proxy isolation",
+      "OK"
+    ],
+    [
+      "T09",
+      "Development proxy compatibility",
+      "OK"
+    ],
+    [
+      "T10",
+      "Import safety",
+      ""
+    ],
+    [
+      "T11",
+      "Production run snapshot unchanged",
+      "OK"
+    ],
+    [
+      "T12",
+      "QA run separation",
+      "OK"
+    ]
+  ]
+}

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>V2 · Thư viện nhân vật</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="shell.css">
 <script src="../vendor/gsap-3.15.1.min.js"></script>
 </head>
@@ -11,9 +12,7 @@
 <main class="shell-main">
   <div class="page-head">
     <div>
-      <span class="eyebrow">Character library</span>
-      <h1>Thư viện nhân vật</h1>
-      <p>Tất cả nhân vật được dựng trực tiếp bằng runtime. Tìm kiếm, lọc nhóm, mở xem toàn thân/khuôn mặt, thử động tác, tạo bản sao, đổi tên, lưu lại và quản lý thùng rác.</p>
+      <h1 title="Tất cả nhân vật được dựng trực tiếp bằng runtime. Tìm kiếm, lọc nhóm, mở xem toàn thân/khuôn mặt, thử động tác, tạo bản sao, đổi tên, lưu lại và quản lý thùng rác.">Thư viện nhân vật</h1>
     </div>
     <div class="btn-row">
       <a class="btn primary" href="builder.html">+ Tạo nhân vật</a>
@@ -48,6 +47,10 @@
         </div>
         <div class="group-title">Thử động tác</div>
         <div class="btn-row" id="actions"></div>
+        <div id="expressionGroup" hidden>
+          <div class="group-title">Biểu cảm</div>
+          <div class="btn-row expression-row" id="expressions"></div>
+        </div>
         <div class="group-title">Thông tin &amp; lưu</div>
         <div class="field"><label for="editName">Tên hiển thị</label><input type="text" id="editName"><span class="muted" id="dirtyLabel"><span class="clean-dot"></span>Đã lưu</span></div>
         <div class="btn-row" style="margin-top:12px">
@@ -68,7 +71,7 @@
 </main>
 
 <script type="module">
-import { shell, api, post, put, del, esc, status, note, mount, mountAnimalRecord, mountAnthropomorphicRecord, setView, play, pngOf, downloadJson, pickJson, FULL_VIEW } from './shared.js';
+import { shell, api, post, put, del, esc, status, note, mount, mountAnimalRecord, mountAnthropomorphicRecord, setView, play, applyExpression, UI_EXPRESSIONS, EXPRESSION_LABELS, pngOf, downloadJson, pickJson, FULL_VIEW } from './shared.js';
 import { petTemplate, anthroTemplate } from '../runtime/index.js';
 import RECORDS from '../characters/v2-records.js';
 
@@ -76,7 +79,7 @@ shell('library.html');
 const $ = (id) => document.getElementById(id);
 const TESTED_ACTIONS = ['idle', 'wave', 'nod', 'speak', 'point', 'cheer'];
 const PET_PREVIEW_ACTIONS = ['idle', 'walk', 'sit', 'lieDown', 'sleep', 'wagTail', 'bark', 'eat', 'drink', 'playBow', 'groomFace', 'binky'];
-let records = [], selected = null, rig = null, thumbCache = new Map(), dirty = false, view = 'body';
+let records = [], selected = null, rig = null, thumbCache = new Map(), dirty = false, view = 'body', expression = 'neutral';
 
 const upstreamName = (id) => id;
 function mergeRecords(catalog, users) {
@@ -186,8 +189,26 @@ async function render() {
   document.title = 'DONE';
 }
 
+function expressionSupported(id) {
+  if (!rig) return false;
+  return typeof rig.supportsExpression === 'function' ? rig.supportsExpression(id) : UI_EXPRESSIONS.includes(id);
+}
+
+function renderExpressions() {
+  $('expressionGroup').hidden = !rig;
+  if (!rig) { $('expressions').innerHTML = ''; return; }
+  $('expressions').innerHTML = UI_EXPRESSIONS.map((id) => {
+    const ok = expressionSupported(id);
+    const label = EXPRESSION_LABELS[id] || id;
+    const reason = ok ? `${label} · ${id}` : `Rig không hỗ trợ ${id}`;
+    return `<button class="btn small${expression === id ? ' active' : ''}" data-expression="${id}"${ok ? '' : ' disabled'} title="${esc(reason)}">${esc(label)}</button>`;
+  }).join('');
+}
+
 async function select(record) {
-  selected = record; dirty = false;
+  selected = record; dirty = false; expression = 'neutral';
+  $('expressionGroup').hidden = true;
+  $('expressions').innerHTML = '';
   $('dirtyLabel').innerHTML = '<span class="clean-dot"></span>Đã lưu';
   $('saveBtn').disabled = true;
   $('editName').value = record.name || '';
@@ -207,6 +228,7 @@ async function select(record) {
       : anthro ? template.actions.filter((a) => TESTED_ACTIONS.includes(a) || a === 'sitDown' || a === 'standUp')
         : TESTED_ACTIONS;
     $('actions').innerHTML = actions.map((a) => `<button class="btn small" data-action="${esc(a)}">${esc(a)}</button>`).join('');
+    renderExpressions();
     $('viewTabs').querySelector('[data-view="face"]').disabled = animal;
     $('editBtn').href = `builder.html?id=${encodeURIComponent(record.id)}`;
     $('dupBtn').disabled = !user;
@@ -225,6 +247,17 @@ $('actions').onclick = (event) => {
   const a = event.target.dataset.action;
   if (!a || !rig) return;
   try { play(rig, a); status('Đang diễn: ' + a); } catch (error) { note(esc(error.message), 'warn'); }
+};
+$('expressions').onclick = (event) => {
+  const id = event.target.dataset.expression;
+  if (!id || !rig) return;
+  const stoppedAction = !!(rig._previewTl && typeof rig._previewTl.isActive === 'function' && rig._previewTl.isActive());
+  try {
+    applyExpression(rig, id);
+    expression = id;
+    renderExpressions();
+    status(`Biểu cảm: ${EXPRESSION_LABELS[id] || id}${stoppedAction ? ' · đã dừng action đang chạy' : ''}`);
+  } catch (error) { note(esc(error.message), 'warn'); }
 };
 $('viewTabs').onclick = (event) => {
   const v = event.target.dataset.view;

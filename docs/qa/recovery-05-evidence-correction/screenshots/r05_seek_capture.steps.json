@@ -1,0 +1,83 @@
+[
+ {
+  "eval": "new Promise(r=>setTimeout(()=>r(true),2500))"
+ },
+ {
+  "eval": "(()=>{const b=document.querySelector('#leftTabs [data-tab=\\\"actions\\\"]');if(b)b.click();return !!b;})()"
+ },
+ {
+  "eval": "new Promise(r=>setTimeout(()=>r(true),1500))"
+ },
+ {
+  "eval": "(()=>{const b=document.querySelector('[data-act=\\\"preview-action\\\"][data-id=\\\"speak\\\"]');if(b)b.click();return !!b;})()"
+ },
+ {
+  "eval": "new Promise(r=>setTimeout(()=>r(true),2500))"
+ },
+ {
+  "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl;const host=document.querySelector('#actionPreview');const rig=host&&host._rig;if(tl){tl.pause();tl.progress(0);}if(rig&&rig.render)rig.render();if(host)host.scrollIntoView({block:'center'});const svg=host&&host.querySelector('svg');const s=svg?svg.outerHTML:'';let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return new Promise(r=>setTimeout(()=>{const t=window.__scene.state.actionPreviewTl;r(JSON.stringify({pct:0,time:t?t.time():null,duration:t?t.duration():null,svgHash:h,svgLen:s.length}));},500));})()"
+ },
+ {
+  "screenshot": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-000-corrected.png"
+ },
+ {
+  "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl;const host=document.querySelector('#actionPreview');const rig=host&&host._rig;if(tl){tl.pause();tl.progress(0.25);}if(rig&&rig.render)rig.render();if(host)host.scrollIntoView({block:'center'});const svg=host&&host.querySelector('svg');const s=svg?svg.outerHTML:'';let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return new Promise(r=>setTimeout(()=>{const t=window.__scene.state.actionPreviewTl;r(JSON.stringify({pct:0.25,time:t?t.time():null,duration:t?t.duration():null,svgHash:h,svgLen:s.length}));},500));})()"
+ },
+ {
+  "screenshot": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-025-corrected.png"
+ },
+ {
+  "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl;const host=document.querySelector('#actionPreview');const rig=host&&host._rig;if(tl){tl.pause();tl.progress(0.5);}if(rig&&rig.render)rig.render();if(host)host.scrollIntoView({block:'center'});const svg=host&&host.querySelector('svg');const s=svg?svg.outerHTML:'';let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return new Promise(r=>setTimeout(()=>{const t=window.__scene.state.actionPreviewTl;r(JSON.stringify({pct:0.5,time:t?t.time():null,duration:t?t.duration():null,svgHash:h,svgLen:s.length}));},500));})()"
+ },
+ {
+  "screenshot": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-050-corrected.png"
+ },
+ {
+  "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl;const host=document.querySelector('#actionPreview');const rig=host&&host._rig;if(tl){tl.pause();tl.progress(0.75);}if(rig&&rig.render)rig.render();if(host)host.scrollIntoView({block:'center'});const svg=host&&host.querySelector('svg');const s=svg?svg.outerHTML:'';let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return new Promise(r=>setTimeout(()=>{const t=window.__scene.state.actionPreviewTl;r(JSON.stringify({pct:0.75,time:t?t.time():null,duration:t?t.duration():null,svgHash:h,svgLen:s.length}));},500));})()"
+ },
+ {
+  "screenshot": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-075-corrected.png"
+ },
+ {
+  "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl;const host=document.querySelector('#actionPreview');const rig=host&&host._rig;if(tl){tl.pause();tl.progress(1);}if(rig&&rig.render)rig.render();if(host)host.scrollIntoView({block:'center'});const svg=host&&host.querySelector('svg');const s=svg?svg.outerHTML:'';let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return new Promise(r=>setTimeout(()=>{const t=window.__scene.state.actionPreviewTl;r(JSON.stringify({pct:1,time:t?t.time():null,duration:t?t.duration():null,svgHash:h,svgLen:s.length}));},500));})()"
+ },
+ {
+  "screenshot": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-100-corrected.png"
+ },
+ {
+  "eval": "(()=>{const b=document.querySelector('[data-act=\\\"preview-action\\\"][data-id=\\\"point\\\"]');if(b)b.click();return !!b;})()"
+ },
+ {
+  "eval": "new Promise(r=>setTimeout(()=>r(true),2500))"
+ },
+ {
+  "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl;const host=document.querySelector('#actionPreview');const rig=host&&host._rig;if(tl){tl.pause();tl.progress(0);}if(rig&&rig.render)rig.render();if(host)host.scrollIntoView({block:'center'});const svg=host&&host.querySelector('svg');const s=svg?svg.outerHTML:'';let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return new Promise(r=>setTimeout(()=>{const t=window.__scene.state.actionPreviewTl;r(JSON.stringify({pct:0,time:t?t.time():null,duration:t?t.duration():null,svgHash:h,svgLen:s.length}));},500));})()"
+ },
+ {
+  "screenshot": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-000-corrected.png"
+ },
+ {
+  "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl;const host=document.querySelector('#actionPreview');const rig=host&&host._rig;if(tl){tl.pause();tl.progress(0.25);}if(rig&&rig.render)rig.render();if(host)host.scrollIntoView({block:'center'});const svg=host&&host.querySelector('svg');const s=svg?svg.outerHTML:'';let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return new Promise(r=>setTimeout(()=>{const t=window.__scene.state.actionPreviewTl;r(JSON.stringify({pct:0.25,time:t?t.time():null,duration:t?t.duration():null,svgHash:h,svgLen:s.length}));},500));})()"
+ },
+ {
+  "screenshot": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-025-corrected.png"
+ },
+ {
+  "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl;const host=document.querySelector('#actionPreview');const rig=host&&host._rig;if(tl){tl.pause();tl.progress(0.5);}if(rig&&rig.render)rig.render();if(host)host.scrollIntoView({block:'center'});const svg=host&&host.querySelector('svg');const s=svg?svg.outerHTML:'';let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return new Promise(r=>setTimeout(()=>{const t=window.__scene.state.actionPreviewTl;r(JSON.stringify({pct:0.5,time:t?t.time():null,duration:t?t.duration():null,svgHash:h,svgLen:s.length}));},500));})()"
+ },
+ {
+  "screenshot": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-050-corrected.png"
+ },
+ {
+  "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl;const host=document.querySelector('#actionPreview');const rig=host&&host._rig;if(tl){tl.pause();tl.progress(0.75);}if(rig&&rig.render)rig.render();if(host)host.scrollIntoView({block:'center'});const svg=host&&host.querySelector('svg');const s=svg?svg.outerHTML:'';let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return new Promise(r=>setTimeout(()=>{const t=window.__scene.state.actionPreviewTl;r(JSON.stringify({pct:0.75,time:t?t.time():null,duration:t?t.duration():null,svgHash:h,svgLen:s.length}));},500));})()"
+ },
+ {
+  "screenshot": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-075-corrected.png"
+ },
+ {
+  "eval": "(()=>{const tl=window.__scene.state.actionPreviewTl;const host=document.querySelector('#actionPreview');const rig=host&&host._rig;if(tl){tl.pause();tl.progress(1);}if(rig&&rig.render)rig.render();if(host)host.scrollIntoView({block:'center'});const svg=host&&host.querySelector('svg');const s=svg?svg.outerHTML:'';let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return new Promise(r=>setTimeout(()=>{const t=window.__scene.state.actionPreviewTl;r(JSON.stringify({pct:1,time:t?t.time():null,duration:t?t.duration():null,svgHash:h,svgLen:s.length}));},500));})()"
+ },
+ {
+  "screenshot": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-100-corrected.png"
+ }
+]

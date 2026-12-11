@@ -1,0 +1,36 @@
+{
+  "runId": "20261211-full-project-release",
+  "command": "python -m pytest -q tools/tests",
+  "exitCode": 0,
+  "passed": 115,
+  "failed": 0,
+  "skipped": 3,
+  "subtestsPassed": 94,
+  "durationSeconds": 18.51,
+  "log": "logs/FULL_SUITE_AFTER_FIX.log",
+  "previousFailuresResolved": [
+    {
+      "test": "tools.tests.test_c2a_voice_service_paths.C2AVoiceServicePathsTests.test_T07_qa_stop_without_state_is_noop",
+      "oldName": "test_T07_qa_stop_blocked",
+      "resolution": "Updated the stale test expectation to the current safe contract: with no QA state, stop returns nothing-to-stop, does not call taskkill, and creates no run files. Production behavior was not changed."
+    },
+    {
+      "test": "tools.tests.test_c2b2b_qa_root_routing.QARootRoutingTests.test_qa_routing_and_no_prod_fallback",
+      "resolution": "Completed the test's pydub stub with a pydub.silence module and detect_silence callable, matching the production import. No production change."
+    },
+    {
+      "test": "tools.tests.test_c2b2b_qa_root_routing_ops.QARootRoutingOpsTests.test_trash_cache_ops_use_qa_roots_and_keep_prod_sentinels",
+      "resolution": "Same pydub.silence stub completion. No production change."
+    }
+  ],
+  "skips": [
+    "Windows symlink creation is not permitted (WinError 1314) in environment-only containment tests."
+  ],
+  "stageScopedSuite": {
+    "status": "PASS (earlier Stage 1B.3 evidence)",
+    "passed": 70,
+    "failed": 0,
+    "skipped": 2
+  },
+  "note": "The full suite is green; no test was weakened to hide a production failure."
+}

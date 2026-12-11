@@ -2634,8 +2634,9 @@ export class RigSVG {
     return [this.NGHI['bat' + side], this.NGHI['cang' + side]];
   }
 
-  // Khép về tư thế nghỉ, bàn tay đổi về 'mo' ở nửa sau đoạn khép.
-  #khep(t, d = 0.5, at = '>', giu = {}) {
+  // Trạng thái ĐÍCH của một lần khép về nghỉ. Tách khỏi `#khep` để `walk()` dựng được cùng
+  // một đích bằng tay, có tính toán khoá chân (xem `#khepDi`).
+  #khepTarget(giu = {}) {
     // VỊ TRÍ `x` KHÔNG thuộc tư thế nghỉ: nhân vật đã đi tới đâu thì đứng lại ở đó.
     // Khép cả `x` thì động tác nào chạy sau một lần đi cũng kéo nhân vật trượt về giữa.
     // (`datNghi()` mới là thứ đưa nhân vật về giữa.)
@@ -2664,16 +2665,78 @@ export class RigSVG {
       const [upper, fore] = this.#restArm(side, target['item' + side]);
       target['bat' + side] = upper; target['cang' + side] = fore; hands['tay' + side] = 'mo';
     }
+    return { target, hands };
+  }
+
+  // Khép về tư thế nghỉ, bàn tay đổi về 'mo' ở nửa sau đoạn khép.
+  #khep(t, d = 0.5, at = '>', giu = {}) {
+    const { target, hands } = this.#khepTarget(giu);
     t.to(this.s, { ...target, duration: d, ease: 'power2.inOut' }, at);
     // Bàn tay về hình dạng NGHỈ của nhân vật (mặc định thả lỏng, nhưng có thể là nắm tay).
     t.set(this.s, hands, `>-${d * 0.5}`);
     return t;
   }
 
+  // Hoành độ MẮT CÁ của một chân trong hệ khung (chưa cộng `s.x`): hông dời theo `huong`
+  // rồi đùi/ống xoay. Dùng để KHOÁ bàn chân trụ lúc dứt bước.
+  #chanX(ben, huong, dui, ong) {
+    const nv = this.nv, ah = Math.abs(huong);
+    const legShift = Math.sign(huong) * Math.sin(Math.PI * Math.min(1, ah) * 0.9) * 3;
+    const hip = (ben === 'L' ? -1 : 1) * (nv.cachChan * (1 - ah * 0.7) + ah * 3) + legShift;
+    const Ld = DAI.dui * nv.daiDui, Lo = DAI.ong * nv.daiOng;
+    return hip - (Ld * Math.sin(dui * RAD) + Lo * Math.sin((dui + ong) * RAD));
+  }
+
+  // DỨT BƯỚC có KHOÁ CHÂN TRỤ — chỉ dùng cho `walk()` có quãng đường.
+  //
+  // `#khep` thường khép hai chân về nghỉ trong khi `x` đứng yên, nên bàn chân trụ bị kéo
+  // trượt đúng bằng phần đùi/ống xoay về 0 (đo được ~12 px ở M5.9) rồi trượt thêm khi thân
+  // quay từ nghiêng về thẳng (~5 px). Ở đây chân GẦN người xem được giữ nguyên hoành độ mắt
+  // cá bằng cách dời `x` bù lại, còn chân XA nhấc lên bước vào thế nghỉ. `x` vẫn kết thúc
+  // đúng `dest` — không đổi đích.
+  //
+  // `start` là tư thế cuối chu kỳ bước (đã soi gương nếu đi sang trái); `xStart` là chỗ `#di`
+  // dừng, chọn sao cho `xStart + offStart - offRest === dest`.
+  #khepDi(t, at, dur, start, huongCuoi, dest, near, far, xStart) {
+    const N = this.NGHI, s = this.s, self = this;
+    const { target, hands } = this.#khepTarget({ huong: huongCuoi });
+    const keys = Object.keys(N).filter((k) => typeof N[k] === 'number' && k !== 'x');
+    const from = {};
+    for (const k of keys) from[k] = k in start ? start[k] : s[k];
+    from.cuoi = 0.5; from.huong = start.huong;       // walk tô miệng cười và quay ngang ở giây 0
+    const offDau = this.#chanX(near, start.huong, start['dui' + near], start['ong' + near]);
+    // Ghi cả hai kênh trong MỘT setter: GSAP ghi thuộc tính mỗi lần vẽ (kể cả khi tua), nên
+    // `huong`, tư thế và `x` luôn khớp nhau trong cùng một khung.
+    const proxy = {
+      _q: 0,
+      get q() { return this._q; },
+      set q(v) {
+        this._q = v;
+        for (const k of keys) s[k] = from[k] + (target[k] - from[k]) * v;
+        s.huong = from.huong + (target.huong - from.huong) * v;
+        // Chân xa nhấc lên rồi đặt xuống: gập gối + đưa đùi tới, đỉnh ở giữa đoạn.
+        // `nhac` (gối đưa về phía người xem) nâng hẳn bàn chân khỏi mặt đất mà gần
+        // như không đổi hoành độ; chỉ gập `ong` thì mũi giày chúc xuống, vẫn chạm sàn
+        // và bị đo thành chân trụ, còn đưa `dui` mạnh thì bàn chân vung quá xa rồi lùi.
+        const nhac = Math.sin(Math.PI * clamp(v, 0, 1));
+        s['ong' + far] += 5 * nhac;
+        s['dui' + far] -= 2.5 * nhac;
+        s['nhac' + far] += 0.07 * nhac;
+        // Bù `x` để mắt cá chân trụ đứng yên; cuối đoạn `x` về đúng `dest`.
+        s.x = xStart + (offDau - self.#chanX(near, s.huong, s['dui' + near], s['ong' + near]));
+      },
+    };
+    t.to(proxy, { q: 1, duration: dur, ease: 'power2.inOut', immediateRender: false }, at);
+    t.set(s, hands, at + dur * 0.5);
+    return at + dur;
+  }
+
   #chop(t, at) {
-    // Chớp xong mắt mở lại tới `blinkTo`: 0 lúc thường, lớn hơn khi nét mặt đang giữ mắt khép hờ (buồn, mệt).
+    // Chớp xong mắt mở lại tới `blinkTo`, hoặc tới độ khép của nét mặt đang giữ (NGHI) —
+    // action không được mở mắt về 0 và xoá mất biểu cảm bền vững (idle trước đây làm vậy).
+    const eyes = this.blinkTo || this.NGHI.matY || 0;
     t.to(this.s, { matY: 1, duration: 0.07, ease: 'power1.in' }, at)
-     .to(this.s, { matY: this.blinkTo || 0, duration: 0.11, ease: 'power1.out' }, at + 0.07);
+     .to(this.s, { matY: eyes, duration: 0.11, ease: 'power1.out' }, at + 0.07);
   }
 
   /* ------------------------------------------------------------ chu kỳ đi
@@ -2768,7 +2831,7 @@ export class RigSVG {
   // `chieu` −1 = đi sang TRÁI: lấy đúng tư thế đi sang phải rồi soi gương — đổi dấu
   // mọi góc xoay trong mặt phẳng màn hình và ĐỔI VAI hai bên (chân/tay gần người
   // xem khi quay trái là bên R, khi quay phải là bên L).
-  #di(t, at, buoc, h, { vao = true, ra = true, kA = 1, x = null, chieu = 1 } = {}) {
+  #di(t, at, buoc, h, { vao = true, ra = true, kA = 1, x = null, chieu = 1, ease = 'none' } = {}) {
     const s = this.s, bao = this.#baoDi(buoc, vao, ra);
     const dat = (b) => {
       const o = this.#tuTheDi(0.75 + b / 2, bao(b), kA).o;
@@ -2790,7 +2853,7 @@ export class RigSVG {
     // đúng tư thế nghỉ và vị trí xuất phát. Dùng `onUpdate` thì tua ngược xong nhân vật
     // vẫn đứng ở chỗ đã đi tới.
     const pr = { _b: 0, get b() { return this._b; }, set b(v) { this._b = v; dat(v); } };
-    t.to(pr, { b: buoc, duration: buoc * h, ease: 'none' }, at);
+    t.to(pr, { b: buoc, duration: buoc * h, ease }, at);
     return at + buoc * h;
   }
 
@@ -3234,6 +3297,39 @@ export class RigSVG {
     embarrassed: { cuoi: 0.35, mieng: 0.04, mayL: 0.7, mayR: 0.7, matY: 0.15, dau: 6, dauY: 3, nhinX: 1.6, nhinY: 1, doMa: 1, moHoi: 1 },   // cười ngượng, liếc đi, má đỏ, giọt mồ hôi
     sleepy:    { cuoi: 0, mieng: 0, mayL: 0.1, mayR: 0.1, matY: 0.72, dau: 6, dauY: 7, nhinY: 1, vai: 3 },              // mắt díp, đầu gục, ngáp
   };
+
+  // Năm biểu cảm dùng chung cho Library/Builder. `neutral` là trạng thái nghỉ gốc, không
+  // nằm trong bảng EXPRESSIONS vì nó không phải một tween tạm thời.
+  static UI_EXPRESSIONS = ['neutral', 'happy', 'sad', 'angry', 'surprised'];
+  // Chỉ các kênh KHUÔN MẶT được giữ lâu dài; tay/chân/thân vẫn thuộc action toàn thân.
+  static EXPRESSION_FACE_CHANNELS = ['matY', 'nhinX', 'nhinY', 'mayL', 'mayR', 'mieng', 'chum', 'cuoi', 'khoc', 'khocY', 'doMa', 'moHoi'];
+
+  /** Kiểm tra rig người/anthro có biểu cảm này không (neutral luôn có). */
+  supportsExpression(name) { return name === 'neutral' || !!RigSVG.EXPRESSIONS[name]; }
+
+  /**
+   * GIỮ một biểu cảm trên khuôn mặt tới khi đổi: `setExpression('happy')`,
+   * `setExpression('neutral')` trả mắt/mày/miệng về đúng tư thế nghỉ ban đầu.
+   * Chỉ ghi các kênh mặt vào NGHI để action toàn thân sau đó vẫn khép về đúng biểu cảm.
+   * Trả timeline paused; lớp gọi (shared.applyExpression) chịu trách nhiệm chạy.
+   */
+  setExpression(name = 'neutral', { duration = 0.3 } = {}) {
+    if (!this.supportsExpression(name)) throw new Error(`[character] no expression "${name}" (available: ${RigSVG.UI_EXPRESSIONS.join(', ')})`);
+    const channels = RigSVG.EXPRESSION_FACE_CHANNELS;
+    if (!this._faceRest) {
+      this._faceRest = Object.freeze(Object.fromEntries(channels.map((key) => [key, this.NGHI[key]])));
+    }
+    const face = { ...this._faceRest };
+    if (name !== 'neutral') {
+      const source = RigSVG.EXPRESSIONS[name];
+      for (const key of channels) if (source[key] !== undefined) face[key] = source[key];
+    }
+    this.NGHI = Object.freeze({ ...this.NGHI, ...face });
+    this.expressionName = name;
+    const t = this.tl();
+    t.to(this.s, { ...face, duration: Math.max(0.01, duration), ease: name === 'surprised' ? 'back.out(1.6)' : 'power2.out' }, 0);
+    return t;
+  }
 
   /**
    * Làm một BIỂU CẢM rồi trở về: `express('happy')`, `express('sad', 2)`.
@@ -7615,9 +7711,50 @@ export class RigSVG {
     }
     t.to(s, { huong: chieu, cuoi: 0.5, duration: 0.4, ease: 'power2.inOut' }, 0);   // xoay người rồi mới bước
     if (quang) {
-      const x0 = s.x, d = this.#doBuoc(Math.abs(quang), true, true);
-      const at = this.#di(t, 0.14, d.buoc, 0.46, { kA: d.kA, chieu, x: (b) => x0 + chieu * d.x(b) });
-      this.#khep(t, 0.45, at, { x: x0 + quang });
+      const x0 = s.x, dest = x0 + quang, held = s.huong;
+      const near = chieu > 0 ? 'L' : 'R', far = near === 'L' ? 'R' : 'L';
+      // Tư thế cuối chu kỳ bước — đúng thứ `#di` ghi ở `b = buoc` (kể cả soi gương và đồ cầm tay).
+      const cuoiBuoc = (d) => {
+        const o = this.#tuTheDi(0.75 + d.buoc / 2, this.#baoDi(d.buoc, true, true)(d.buoc), d.kA).o;
+        if (chieu < 0) {
+          const a = { ...o }, N = this.NGHI;
+          for (const [l, r] of [['duiL', 'duiR'], ['ongL', 'ongR']]) { o[l] = -a[r]; o[r] = -a[l]; }
+          o.vungL = a.vungR; o.vungR = a.vungL;
+          o.than = N.than - (a.than - N.than); o.dau = N.dau - (a.dau - N.dau);
+        }
+        for (const side of ['L', 'R']) if (this.holds[side] && s['item' + side] > 0.5) o['vung' + side] *= 0.15;
+        return o;
+      };
+      // Chỉ khoá chân khi hướng cuối không đổi phía (nếu đổi phía thì chân trụ đổi bên giữa
+      // đoạn) và quãng còn đủ dài để chu kỳ bước vẫn hợp lệ.
+      const khoa = (held === 0 || Math.sign(held) === chieu);
+      // M5.11: giữ buoc/kA/hình dáng bước của quãng GỐC (tránh M5.10 tái tính kA làm tăng peak),
+      // nén root travel để dành `g` cho #khepDi khoá chân. Pha b vẫn khớp pose+x (an toàn tiếp xúc).
+      const dOrig = this.#doBuoc(Math.abs(quang), true, true);
+      let travel = Math.abs(quang), d = dOrig, ep = null, g = 0;
+      if (khoa) {
+        for (let i = 0; i < 4; i++) {
+          d = { ...dOrig, x: (b) => dOrig.x(b) * (travel / Math.abs(quang)) };
+          ep = cuoiBuoc(dOrig);
+          g = this.#chanX(near, chieu, ep['dui' + near], ep['ong' + near]) - this.#chanX(near, held, 0, 0);
+          const next = Math.abs(quang) - chieu * g;
+          if (!(next > RigSVG.SIDESTEP) || Math.abs(next - travel) < 0.02) { travel = next; break; }
+          travel = next;
+        }
+        d = { ...dOrig, x: (b) => dOrig.x(b) * (travel / Math.abs(quang)) };
+        ep = cuoiBuoc(dOrig);
+        g = this.#chanX(near, chieu, ep['dui' + near], ep['ong' + near]) - this.#chanX(near, held, 0, 0);
+      }
+      if (khoa && travel > RigSVG.SIDESTEP && Math.sign(g) === chieu && Math.abs(travel - Math.abs(quang)) < Math.abs(quang) * 0.5) {
+        const diEnd = dest - g;
+        const at = this.#di(t, 0.14, d.buoc, 0.46, { kA: d.kA, chieu, x: (b) => x0 + (diEnd - x0) * (dOrig.x(b) / Math.abs(quang)) });
+        ep.huong = chieu;
+        this.#khepDi(t, at, 0.5, ep, held, dest, near, far, diEnd);
+      } else {
+        const d = this.#doBuoc(Math.abs(quang), true, true);
+        const at = this.#di(t, 0.14, d.buoc, 0.46, { kA: d.kA, chieu, x: (b) => x0 + chieu * d.x(b) });
+        this.#khep(t, 0.45, at, { x: dest });
+      }
     } else {
       const at = this.#di(t, 0.14, buoc, 0.46);
       this.#khep(t, 0.45, at);

@@ -1,0 +1,2137 @@
+{
+  "gate": "E",
+  "spec": {
+    "gate": "E",
+    "project_id": "s1b3_portrait_20261211",
+    "name": "Stage 1B.3 Gate E Portrait",
+    "orientation": "vertical",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "scene1_background": "yard",
+    "scene2_background": "living-room"
+  },
+  "isolated_paths": {
+    "PROJECTS": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects",
+    "DIRECTOR_ROOT": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director",
+    "COMPOSITIONS": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\scenes",
+    "SCENE_AUDIO": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\scenes\\audio",
+    "RENDER_DIR": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\render\\director",
+    "OUTPUT": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\output",
+    "TAO_ROOT": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\modules\\voice\\data\\audio"
+  },
+  "stages": {
+    "create_project": {
+      "payload": {
+        "id": "s1b3_portrait_20261211",
+        "name": "Stage 1B.3 Gate E Portrait",
+        "orientation": "vertical",
+        "resolution": {
+          "width": 1080,
+          "height": 1920
+        },
+        "fps": 30
+      },
+      "project": {
+        "id": "s1b3_portrait_20261211",
+        "name": "Stage 1B.3 Gate E Portrait",
+        "orientation": "vertical",
+        "resolution": {
+          "width": 1080,
+          "height": 1920
+        },
+        "fps": 30,
+        "snapshots": {},
+        "createdAt": "2026-12-11T12:44:54+00:00",
+        "updatedAt": "2026-12-11T12:48:58+00:00",
+        "version": 4,
+        "narration": {
+          "source": "TaoGiongDoc d49943a8d71b",
+          "audio": {
+            "duration": 22.279569,
+            "codec": "mp3",
+            "sampleRate": 44100,
+            "channels": 1,
+            "bitRate": 320000,
+            "format": "mp3",
+            "size": 893430,
+            "sha256": "e7392aaae8a6b5d27f939bfb1eae830657ef02c7595634144e42f4c4b18d9213",
+            "integrity": "PASS (ffprobe + full decode)",
+            "originalDuration": 22.279569,
+            "trimmedFrom": null
+          },
+          "duration": 22.279569,
+          "segments": [
+            {
+              "id": "seg_0",
+              "index": 0,
+              "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé.",
+              "start": 0.0,
+              "end": 4.16,
+              "duration": 4.16,
+              "pauseAfter": 0.35,
+              "audioName": "chunk_0.wav",
+              "audioRef": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects\\s1b3_portrait_20261211\\audio\\s1b3_portrait_20261211_chunk_0.wav",
+              "estimatedStart": null,
+              "estimatedEnd": null
+            },
+            {
+              "id": "seg_1",
+              "index": 1,
+              "text": "Ừ, đi thôi!",
+              "start": 4.51,
+              "end": 5.3,
+              "duration": 0.79,
+              "pauseAfter": 0.5,
+              "audioName": "chunk_1.wav",
+              "audioRef": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects\\s1b3_portrait_20261211\\audio\\s1b3_portrait_20261211_chunk_1.wav",
+              "estimatedStart": null,
+              "estimatedEnd": null
+            },
+            {
+              "id": "seg_2",
+              "index": 2,
+              "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa?",
+              "start": 5.8,
+              "end": 9.17,
+              "duration": 3.37,
+              "pauseAfter": 0.35,
+              "audioName": "chunk_2.wav",
+              "audioRef": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects\\s1b3_portrait_20261211\\audio\\s1b3_portrait_20261211_chunk_2.wav",
+              "estimatedStart": null,
+              "estimatedEnd": null
+            },
+            {
+              "id": "seg_3",
+              "index": 3,
+              "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi.",
+              "start": 9.52,
+              "end": 12.76,
+              "duration": 3.24,
+              "pauseAfter": 0.5,
+              "audioName": "chunk_3.wav",
+              "audioRef": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects\\s1b3_portrait_20261211\\audio\\s1b3_portrait_20261211_chunk_3.wav",
+              "estimatedStart": null,
+              "estimatedEnd": null
+            },
+            {
+              "id": "seg_4",
+              "index": 4,
+              "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ.",
+              "start": 13.26,
+              "end": 17.31,
+              "duration": 4.05,
+              "pauseAfter": 0.4,
+              "audioName": "chunk_4.wav",
+              "audioRef": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects\\s1b3_portrait_20261211\\audio\\s1b3_portrait_20261211_chunk_4.wav",
+              "estimatedStart": null,
+              "estimatedEnd": null
+            },
+            {
+              "id": "seg_5",
+              "index": 5,
+              "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!",
+              "start": 17.71,
+              "end": 21.28,
+              "duration": 3.57,
+              "pauseAfter": 1.0,
+              "audioName": "chunk_5.wav",
+              "audioRef": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects\\s1b3_portrait_20261211\\audio\\s1b3_portrait_20261211_chunk_5.wav",
+              "estimatedStart": null,
+              "estimatedEnd": null
+            }
+          ],
+          "subtitleCues": [
+            {
+              "index": 1,
+              "start": 0.0,
+              "end": 4.16,
+              "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé."
+            },
+            {
+              "index": 2,
+              "start": 4.51,
+              "end": 5.3,
+              "text": "Ừ, đi thôi!"
+            },
+            {
+              "index": 3,
+              "start": 5.8,
+              "end": 9.17,
+              "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa?"
+            },
+            {
+              "index": 4,
+              "start": 9.52,
+              "end": 12.76,
+              "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi."
+            },
+            {
+              "index": 5,
+              "start": 13.26,
+              "end": 17.31,
+              "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ."
+            },
+            {
+              "index": 6,
+              "start": 17.71,
+              "end": 21.28,
+              "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!"
+            }
+          ],
+          "gapCount": 6,
+          "tailPadding": 0.999569,
+          "taskId": "d49943a8d71b",
+          "originalText": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé. Ừ, đi thôi! Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa? Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi. Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ. Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!"
+        },
+        "narrationImport": {
+          "sourceId": "d49943a8d71b",
+          "importedAt": "2026-12-11T12:48:58+00:00",
+          "maxSegments": null,
+          "truncated": false,
+          "trimEnd": 22.28,
+          "originalDuration": 22.279569,
+          "finalAudio": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/data/director/projects/s1b3_portrait_20261211/audio/final.mp3",
+          "subtitleFile": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/data/director/projects/s1b3_portrait_20261211/subtitles.srt"
+        }
+      },
+      "error": null,
+      "reused_existing_qa_project": true
+    },
+    "import_source": {
+      "error": null,
+      "import": {
+        "sourceId": "d49943a8d71b",
+        "importedAt": "2026-12-11T12:55:50+00:00",
+        "maxSegments": null,
+        "truncated": false,
+        "trimEnd": 22.28,
+        "originalDuration": 22.279569,
+        "finalAudio": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/data/director/projects/s1b3_portrait_20261211/audio/final.mp3",
+        "subtitleFile": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/data/director/projects/s1b3_portrait_20261211/subtitles.srt",
+        "narration": {
+          "source": "TaoGiongDoc d49943a8d71b",
+          "audio": {
+            "duration": 22.279569,
+            "codec": "mp3",
+            "sampleRate": 44100,
+            "channels": 1,
+            "bitRate": 320000,
+            "format": "mp3",
+            "size": 893430,
+            "sha256": "e7392aaae8a6b5d27f939bfb1eae830657ef02c7595634144e42f4c4b18d9213",
+            "integrity": "PASS (ffprobe + full decode)",
+            "originalDuration": 22.279569,
+            "trimmedFrom": null
+          },
+          "duration": 22.279569,
+          "segments": [
+            {
+              "id": "seg_0",
+              "index": 0,
+              "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé.",
+              "start": 0.0,
+              "end": 4.16,
+              "duration": 4.16,
+              "pauseAfter": 0.35,
+              "audioName": "chunk_0.wav",
+              "audioRef": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects\\s1b3_portrait_20261211\\audio\\s1b3_portrait_20261211_chunk_0.wav",
+              "estimatedStart": null,
+              "estimatedEnd": null
+            },
+            {
+              "id": "seg_1",
+              "index": 1,
+              "text": "Ừ, đi thôi!",
+              "start": 4.51,
+              "end": 5.3,
+              "duration": 0.79,
+              "pauseAfter": 0.5,
+              "audioName": "chunk_1.wav",
+              "audioRef": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects\\s1b3_portrait_20261211\\audio\\s1b3_portrait_20261211_chunk_1.wav",
+              "estimatedStart": null,
+              "estimatedEnd": null
+            },
+            {
+              "id": "seg_2",
+              "index": 2,
+              "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa?",
+              "start": 5.8,
+              "end": 9.17,
+              "duration": 3.37,
+              "pauseAfter": 0.35,
+              "audioName": "chunk_2.wav",
+              "audioRef": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects\\s1b3_portrait_20261211\\audio\\s1b3_portrait_20261211_chunk_2.wav",
+              "estimatedStart": null,
+              "estimatedEnd": null
+            },
+            {
+              "id": "seg_3",
+              "index": 3,
+              "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi.",
+              "start": 9.52,
+              "end": 12.76,
+              "duration": 3.24,
+              "pauseAfter": 0.5,
+              "audioName": "chunk_3.wav",
+              "audioRef": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects\\s1b3_portrait_20261211\\audio\\s1b3_portrait_20261211_chunk_3.wav",
+              "estimatedStart": null,
+              "estimatedEnd": null
+            },
+            {
+              "id": "seg_4",
+              "index": 4,
+              "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ.",
+              "start": 13.26,
+              "end": 17.31,
+              "duration": 4.05,
+              "pauseAfter": 0.4,
+              "audioName": "chunk_4.wav",
+              "audioRef": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects\\s1b3_portrait_20261211\\audio\\s1b3_portrait_20261211_chunk_4.wav",
+              "estimatedStart": null,
+              "estimatedEnd": null
+            },
+            {
+              "id": "seg_5",
+              "index": 5,
+              "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!",
+              "start": 17.71,
+              "end": 21.28,
+              "duration": 3.57,
+              "pauseAfter": 1.0,
+              "audioName": "chunk_5.wav",
+              "audioRef": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\data\\director\\projects\\s1b3_portrait_20261211\\audio\\s1b3_portrait_20261211_chunk_5.wav",
+              "estimatedStart": null,
+              "estimatedEnd": null
+            }
+          ],
+          "subtitleCues": [
+            {
+              "index": 1,
+              "start": 0.0,
+              "end": 4.16,
+              "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé."
+            },
+            {
+              "index": 2,
+              "start": 4.51,
+              "end": 5.3,
+              "text": "Ừ, đi thôi!"
+            },
+            {
+              "index": 3,
+              "start": 5.8,
+              "end": 9.17,
+              "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa?"
+            },
+            {
+              "index": 4,
+              "start": 9.52,
+              "end": 12.76,
+              "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi."
+            },
+            {
+              "index": 5,
+              "start": 13.26,
+              "end": 17.31,
+              "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ."
+            },
+            {
+              "index": 6,
+              "start": 17.71,
+              "end": 21.28,
+              "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!"
+            }
+          ],
+          "gapCount": 6,
+          "tailPadding": 0.999569,
+          "taskId": "d49943a8d71b",
+          "originalText": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé. Ừ, đi thôi! Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa? Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi. Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ. Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!"
+        }
+      }
+    },
+    "validate": {
+      "error": null,
+      "verdict": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "scenes[0].actions[0]: 'wave' is catalog-only, not production-ready",
+          "scenes[0].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[1].actions[0]: 'nod' is catalog-only, not production-ready",
+          "scenes[1].actions[0]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+          "scenes[1].actions[1]: 'point' is catalog-only, not production-ready",
+          "scenes[1].actions[1]: M5.1 runtime measured 2.05–2.05s (8 browser runs, median 2.05s); planned 2.05s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+        ],
+        "info": {
+          "scenes": 2,
+          "segments": 6,
+          "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600"
+        }
+      }
+    },
+    "compile": {
+      "error": null,
+      "result": {
+        "ok": true,
+        "scenes": [
+          {
+            "id": "s1",
+            "compositionId": "m4_s1b3_portrait_20261211_s1",
+            "start": 0,
+            "end": 9.52,
+            "duration": 9.52,
+            "measuredDuration": 9.52,
+            "boundary": {
+              "declaredSpan": 9.52,
+              "rawTimelineDuration": 11.6195313,
+              "speechSettleTailSeconds": 0.2,
+              "status": "SAFE_TAIL"
+            },
+            "sceneJsonSha256": "375d2446042b94b12a7520eefcac3c252f677638a3e9486739095e356fe2f23b",
+            "compositionSha256": "7558401926d546af48eba2d88a02542d5fa628cd7a5dfc6ac5eb76253ef56ed6",
+            "warnings": [],
+            "ok": true,
+            "build": {
+              "ok": true,
+              "scene": "m4_s1b3_portrait_20261211_s1",
+              "output": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/scenes/m4_s1b3_portrait_20261211_s1",
+              "duration": 9.52,
+              "timelineDuration": 9.52,
+              "durationSource": "timings.json / composition data-duration",
+              "rawTimelineDuration": null,
+              "boundary": {
+                "declaredSpan": 9.52,
+                "rawTimelineDuration": 11.6195313,
+                "speechSettleTailSeconds": 0.2,
+                "status": "SAFE_TAIL"
+              },
+              "captionLayout": {
+                "enabled": true,
+                "leftPercent": 50,
+                "widthPercent": 86,
+                "topPercent": 83,
+                "bottomPercent": null,
+                "fontSize": 46,
+                "color": "#f5f8fa",
+                "outline": true,
+                "background": true,
+                "align": "center",
+                "maxChars": 24,
+                "maxLines": 2,
+                "padding": 8,
+                "cameraFill": 0.58,
+                "cameraCenterY": 0.38,
+                "safeMargins": {
+                  "top": 96,
+                  "right": 48,
+                  "bottom": 180,
+                  "left": 48
+                },
+                "orientation": "vertical"
+              },
+              "problems": [],
+              "warnings": [],
+              "storyWarnings": [],
+              "snapshots": [],
+              "info": {
+                "customAnimals": {},
+                "orientation": "vertical",
+                "aspectRatio": "9:16",
+                "backgroundImage": "../data/backgrounds/yard-vertical.svg",
+                "characters": 2,
+                "turns": 4,
+                "problems": 0
+              },
+              "log": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\scenes\\m4_s1b3_portrait_20261211_s1\\index.html\n  2 characters · 4 script entries · 3 voice lines · 0 voice-over cues · 9.52 s\n  m4_s1b3_portrait_20261211_seg_0.wav: binh at 0.00 s (4.16 s)\n  m4_s1b3_portrait_20261211_seg_1.wav: an at 4.51 s (0.79 s)\n  m4_s1b3_portrait_20261211_seg_2.wav: binh at 5.80 s (3.37 s)\nnext: sh tools/peek.sh ..\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\scenes\\m4_s1b3_portrait_20261211_s1\\index.html      # timings, warnings and a contact sheet\n",
+              "indexSha256": "7651ad994d915328231a91c58969339d96169058191ba4f2c0b4684c6a1d2b46"
+            },
+            "waits": {},
+            "history": [
+              {
+                "attempt": 1,
+                "duration": 9.52,
+                "lines": [
+                  {
+                    "start": 0,
+                    "end": 4.16,
+                    "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé."
+                  },
+                  {
+                    "start": 4.51,
+                    "end": 5.3,
+                    "text": "Ừ, đi thôi!"
+                  },
+                  {
+                    "start": 5.8,
+                    "end": 9.17,
+                    "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa?"
+                  }
+                ],
+                "adjusted": [],
+                "scheduling": "scene-relative absolute turns; no wait adjustment"
+              }
+            ],
+            "slots": [
+              [
+                "event",
+                "speech:seg_0"
+              ],
+              [
+                "event",
+                "speech:seg_1"
+              ],
+              [
+                "event",
+                "speech:seg_2"
+              ],
+              [
+                "event",
+                "action:s1_wave"
+              ]
+            ],
+            "sceneFile": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/scenes/m4_s1b3_portrait_20261211_s1.json",
+            "composition": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/scenes/m4_s1b3_portrait_20261211_s1",
+            "actionTargets": [
+              {
+                "id": "s1_wave",
+                "action": "wave",
+                "character": "an",
+                "relativeAt": 5.85,
+                "absoluteAt": 5.85,
+                "plannedDuration": 2.25,
+                "steps": [
+                  "wave"
+                ]
+              }
+            ],
+            "actionTiming": [
+              {
+                "id": "s1_wave",
+                "character": "an",
+                "action": "wave",
+                "plannedStart": 5.85,
+                "actualStart": 5.85,
+                "plannedEnd": 8.1,
+                "actualEnd": 8.1,
+                "plannedDuration": 2.25,
+                "actualDuration": 2.25,
+                "durationSource": "plan",
+                "deltaSeconds": 0.0,
+                "deltaFrames": 0.0,
+                "endDeltaSeconds": 0.0,
+                "endDeltaFrames": 0.0,
+                "durationDeltaSeconds": 0.0,
+                "durationDeltaFrames": 0.0,
+                "status": "PASS",
+                "reasons": [],
+                "compiledStep": "wave"
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "compositionId": "m4_s1b3_portrait_20261211_s2",
+            "start": 9.52,
+            "end": 22.279569,
+            "duration": 12.759569,
+            "measuredDuration": 12.759569,
+            "boundary": {
+              "declaredSpan": 12.759569,
+              "rawTimelineDuration": 13.9633333,
+              "speechSettleTailSeconds": 0,
+              "status": "PASS"
+            },
+            "sceneJsonSha256": "2592befa556cb23e8c59acf87aeb2254f127fd7244fd2e7981dae002e9dce956",
+            "compositionSha256": "c314a2f723ccc71a178ff00f3d16dcd7316de5f238faf49e0e33d3b180570d38",
+            "warnings": [],
+            "ok": true,
+            "build": {
+              "ok": true,
+              "scene": "m4_s1b3_portrait_20261211_s2",
+              "output": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/scenes/m4_s1b3_portrait_20261211_s2",
+              "duration": 12.759569,
+              "timelineDuration": 12.759569,
+              "durationSource": "timings.json / composition data-duration",
+              "rawTimelineDuration": null,
+              "boundary": {
+                "declaredSpan": 12.759569,
+                "rawTimelineDuration": 13.9633333,
+                "speechSettleTailSeconds": 0,
+                "status": "PASS"
+              },
+              "captionLayout": {
+                "enabled": true,
+                "leftPercent": 50,
+                "widthPercent": 86,
+                "topPercent": 83,
+                "bottomPercent": null,
+                "fontSize": 46,
+                "color": "#f5f8fa",
+                "outline": true,
+                "background": true,
+                "align": "center",
+                "maxChars": 24,
+                "maxLines": 2,
+                "padding": 8,
+                "cameraFill": 0.58,
+                "cameraCenterY": 0.38,
+                "safeMargins": {
+                  "top": 96,
+                  "right": 48,
+                  "bottom": 180,
+                  "left": 48
+                },
+                "orientation": "vertical"
+              },
+              "problems": [],
+              "warnings": [],
+              "storyWarnings": [],
+              "snapshots": [],
+              "info": {
+                "customAnimals": {},
+                "orientation": "vertical",
+                "aspectRatio": "9:16",
+                "backgroundImage": "../data/backgrounds/living-room.svg",
+                "characters": 2,
+                "turns": 5,
+                "problems": 0
+              },
+              "log": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\scenes\\m4_s1b3_portrait_20261211_s2\\index.html\n  2 characters · 5 script entries · 3 voice lines · 0 voice-over cues · 12.7596 s\n  m4_s1b3_portrait_20261211_seg_3.wav: an at 0.00 s (3.24 s)\n  m4_s1b3_portrait_20261211_seg_4.wav: binh at 3.74 s (4.05 s)\n  m4_s1b3_portrait_20261211_seg_5.wav: an at 8.19 s (3.57 s)\nnext: sh tools/peek.sh ..\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\scenes\\m4_s1b3_portrait_20261211_s2\\index.html      # timings, warnings and a contact sheet\n",
+              "indexSha256": "1db4b94e6ad9a0b70a120fd4074950c5b29093607484172f5661ad891094affe"
+            },
+            "waits": {},
+            "history": [
+              {
+                "attempt": 1,
+                "duration": 12.759569,
+                "lines": [
+                  {
+                    "start": 0,
+                    "end": 3.24,
+                    "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi."
+                  },
+                  {
+                    "start": 3.74,
+                    "end": 7.79,
+                    "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ."
+                  },
+                  {
+                    "start": 8.19,
+                    "end": 11.76,
+                    "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!"
+                  }
+                ],
+                "adjusted": [],
+                "scheduling": "scene-relative absolute turns; no wait adjustment"
+              }
+            ],
+            "slots": [
+              [
+                "event",
+                "speech:seg_3"
+              ],
+              [
+                "event",
+                "action:s2_nod"
+              ],
+              [
+                "event",
+                "speech:seg_4"
+              ],
+              [
+                "event",
+                "action:s2_point"
+              ],
+              [
+                "event",
+                "speech:seg_5"
+              ]
+            ],
+            "sceneFile": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/scenes/m4_s1b3_portrait_20261211_s2.json",
+            "composition": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/scenes/m4_s1b3_portrait_20261211_s2",
+            "actionTargets": [
+              {
+                "id": "s2_nod",
+                "action": "nod",
+                "character": "binh",
+                "relativeAt": 0.2,
+                "absoluteAt": 9.719999999999999,
+                "plannedDuration": 1.4,
+                "steps": [
+                  "nod"
+                ]
+              },
+              {
+                "id": "s2_point",
+                "action": "point",
+                "character": "an",
+                "relativeAt": 3.79,
+                "absoluteAt": 13.309999999999999,
+                "plannedDuration": 2.05,
+                "steps": [
+                  "point"
+                ]
+              }
+            ],
+            "actionTiming": [
+              {
+                "id": "s2_nod",
+                "character": "binh",
+                "action": "nod",
+                "plannedStart": 9.72,
+                "actualStart": 9.72,
+                "plannedEnd": 11.12,
+                "actualEnd": 11.12,
+                "plannedDuration": 1.4,
+                "actualDuration": 1.4,
+                "durationSource": "plan",
+                "deltaSeconds": 0.0,
+                "deltaFrames": 0.0,
+                "endDeltaSeconds": 0.0,
+                "endDeltaFrames": 0.0,
+                "durationDeltaSeconds": 0.0,
+                "durationDeltaFrames": 0.0,
+                "status": "PASS",
+                "reasons": [],
+                "compiledStep": "nod"
+              },
+              {
+                "id": "s2_point",
+                "character": "an",
+                "action": "point",
+                "plannedStart": 13.31,
+                "actualStart": 13.31,
+                "plannedEnd": 15.36,
+                "actualEnd": 15.36,
+                "plannedDuration": 2.05,
+                "actualDuration": 2.05,
+                "durationSource": "plan",
+                "deltaSeconds": 0.0,
+                "deltaFrames": 0.0,
+                "endDeltaSeconds": 0.0,
+                "endDeltaFrames": 0.0,
+                "durationDeltaSeconds": 0.0,
+                "durationDeltaFrames": 0.0,
+                "status": "PASS",
+                "reasons": [],
+                "compiledStep": "point"
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "projectId": "s1b3_portrait_20261211",
+        "revision": {
+          "name": "Stage 1B.3 Gate E Portrait",
+          "contextRevision": "",
+          "fingerprint": "940261a0348e879c91573c7368444b90bc1b13dec5bcafaba9f8deb7f5bcf27d",
+          "short": "940261a0348e"
+        },
+        "duration": 22.279569,
+        "compiledAt": "2026-12-11T12:55:58+00:00",
+        "fingerprint": "940261a0348e879c91573c7368444b90bc1b13dec5bcafaba9f8deb7f5bcf27d",
+        "compileVersion": "m4-compile/5",
+        "plan": {
+          "schemaVersion": "m4-director/1",
+          "projectId": "s1b3_portrait_20261211",
+          "name": "Stage 1B.3 Gate E Portrait",
+          "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600",
+          "narrationRef": {
+            "audioSha256": "e7392aaae8a6b5d27f939bfb1eae830657ef02c7595634144e42f4c4b18d9213",
+            "duration": 22.279569
+          },
+          "totalDuration": 22.279569,
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "captions": true,
+          "casting": [
+            {
+              "instance": "an",
+              "characterId": "young_man",
+              "snapshotRef": "live",
+              "characterType": "human",
+              "rigFamily": "humanoid"
+            },
+            {
+              "instance": "binh",
+              "characterId": "young_woman",
+              "snapshotRef": "live",
+              "characterType": "human",
+              "rigFamily": "humanoid"
+            }
+          ],
+          "scenes": [
+            {
+              "id": "s1",
+              "start": 0,
+              "end": 9.52,
+              "background": "yard",
+              "characters": [
+                {
+                  "instance": "an",
+                  "assetId": "young_man",
+                  "snapshotRef": "live",
+                  "x": 330,
+                  "height": 760,
+                  "faces": "binh"
+                },
+                {
+                  "instance": "binh",
+                  "assetId": "young_woman",
+                  "snapshotRef": "live",
+                  "x": 760,
+                  "height": 760,
+                  "faces": "an"
+                }
+              ],
+              "dialogueSegments": [
+                {
+                  "segmentId": "seg_0",
+                  "character": "binh",
+                  "talking": true
+                },
+                {
+                  "segmentId": "seg_1",
+                  "character": "an",
+                  "talking": true
+                },
+                {
+                  "segmentId": "seg_2",
+                  "character": "binh",
+                  "talking": true
+                }
+              ],
+              "actions": [
+                {
+                  "id": "s1_wave",
+                  "at": 5.85,
+                  "character": "an",
+                  "action": "wave",
+                  "duration": 2.25
+                }
+              ],
+              "transitions": []
+            },
+            {
+              "id": "s2",
+              "start": 9.52,
+              "end": 22.279569,
+              "background": "living-room",
+              "characters": [
+                {
+                  "instance": "an",
+                  "assetId": "young_man",
+                  "snapshotRef": "live",
+                  "x": 330,
+                  "height": 760,
+                  "faces": "binh"
+                },
+                {
+                  "instance": "binh",
+                  "assetId": "young_woman",
+                  "snapshotRef": "live",
+                  "x": 760,
+                  "height": 760,
+                  "faces": "an"
+                }
+              ],
+              "dialogueSegments": [
+                {
+                  "segmentId": "seg_3",
+                  "character": "an",
+                  "talking": true
+                },
+                {
+                  "segmentId": "seg_4",
+                  "character": "binh",
+                  "talking": true
+                },
+                {
+                  "segmentId": "seg_5",
+                  "character": "an",
+                  "talking": true
+                }
+              ],
+              "actions": [
+                {
+                  "id": "s2_nod",
+                  "at": 9.72,
+                  "character": "binh",
+                  "action": "nod",
+                  "duration": 1.4
+                },
+                {
+                  "id": "s2_point",
+                  "at": 13.31,
+                  "character": "an",
+                  "action": "point",
+                  "duration": 2.05
+                }
+              ],
+              "transitions": [
+                {
+                  "type": "cut"
+                }
+              ]
+            }
+          ]
+        },
+        "sync": {
+          "status": "PASS",
+          "frameSeconds": 0.03333333333333333,
+          "rounding": " timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ",
+          "segments": [
+            {
+              "segmentId": "seg_0",
+              "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé.",
+              "scene": "s1",
+              "sourceStart": 0.0,
+              "sourceEnd": 4.16,
+              "compiledStart": 0.0,
+              "compiledEnd": 4.16,
+              "deltaStart": 0.0,
+              "deltaEnd": 0.0,
+              "framesStart": 0,
+              "framesEnd": 0,
+              "sourceFrameStart": 0,
+              "compiledFrameStart": 0,
+              "pass": true
+            },
+            {
+              "segmentId": "seg_1",
+              "text": "Ừ, đi thôi!",
+              "scene": "s1",
+              "sourceStart": 4.51,
+              "sourceEnd": 5.3,
+              "compiledStart": 4.51,
+              "compiledEnd": 5.3,
+              "deltaStart": 0.0,
+              "deltaEnd": 0.0,
+              "framesStart": 0,
+              "framesEnd": 0,
+              "sourceFrameStart": 135,
+              "compiledFrameStart": 135,
+              "pass": true
+            },
+            {
+              "segmentId": "seg_2",
+              "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa?",
+              "scene": "s1",
+              "sourceStart": 5.8,
+              "sourceEnd": 9.17,
+              "compiledStart": 5.8,
+              "compiledEnd": 9.17,
+              "deltaStart": 0.0,
+              "deltaEnd": 0.0,
+              "framesStart": 0,
+              "framesEnd": 0,
+              "sourceFrameStart": 174,
+              "compiledFrameStart": 174,
+              "pass": true
+            },
+            {
+              "segmentId": "seg_3",
+              "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi.",
+              "scene": "s2",
+              "sourceStart": 9.52,
+              "sourceEnd": 12.76,
+              "compiledStart": 9.52,
+              "compiledEnd": 12.76,
+              "deltaStart": 0.0,
+              "deltaEnd": 0.0,
+              "framesStart": 0,
+              "framesEnd": 0,
+              "sourceFrameStart": 286,
+              "compiledFrameStart": 286,
+              "pass": true
+            },
+            {
+              "segmentId": "seg_4",
+              "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ.",
+              "scene": "s2",
+              "sourceStart": 13.26,
+              "sourceEnd": 17.31,
+              "compiledStart": 13.26,
+              "compiledEnd": 17.31,
+              "deltaStart": 0.0,
+              "deltaEnd": 0.0,
+              "framesStart": 0,
+              "framesEnd": 0,
+              "sourceFrameStart": 398,
+              "compiledFrameStart": 398,
+              "pass": true
+            },
+            {
+              "segmentId": "seg_5",
+              "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!",
+              "scene": "s2",
+              "sourceStart": 17.71,
+              "sourceEnd": 21.28,
+              "compiledStart": 17.71,
+              "compiledEnd": 21.28,
+              "deltaStart": 0.0,
+              "deltaEnd": 0.0,
+              "framesStart": 0,
+              "framesEnd": 0,
+              "sourceFrameStart": 531,
+              "compiledFrameStart": 531,
+              "pass": true
+            }
+          ],
+          "problems": [],
+          "audio": {
+            "duration": 22.279569,
+            "codec": "mp3",
+            "sampleRate": 44100,
+            "channels": 1,
+            "bitRate": 320000,
+            "format": "mp3",
+            "size": 893430,
+            "sha256": "e7392aaae8a6b5d27f939bfb1eae830657ef02c7595634144e42f4c4b18d9213",
+            "integrity": "PASS (ffprobe + full decode)",
+            "originalDuration": 22.279569,
+            "trimmedFrom": null
+          },
+          "gaps": [
+            {
+              "after": "seg_0",
+              "declared": 0.35,
+              "compiled": 0.35
+            },
+            {
+              "after": "seg_1",
+              "declared": 0.5,
+              "compiled": 0.5
+            },
+            {
+              "after": "seg_2",
+              "declared": 0.35,
+              "compiled": 0.35
+            },
+            {
+              "after": "seg_3",
+              "declared": 0.5,
+              "compiled": 0.5
+            },
+            {
+              "after": "seg_4",
+              "declared": 0.4,
+              "compiled": 0.4
+            }
+          ]
+        }
+      },
+      "sync": {
+        "status": "PASS",
+        "frameSeconds": 0.03333333333333333,
+        "rounding": " timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ",
+        "segments": [
+          {
+            "segmentId": "seg_0",
+            "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé.",
+            "scene": "s1",
+            "sourceStart": 0.0,
+            "sourceEnd": 4.16,
+            "compiledStart": 0.0,
+            "compiledEnd": 4.16,
+            "deltaStart": 0.0,
+            "deltaEnd": 0.0,
+            "framesStart": 0,
+            "framesEnd": 0,
+            "sourceFrameStart": 0,
+            "compiledFrameStart": 0,
+            "pass": true
+          },
+          {
+            "segmentId": "seg_1",
+            "text": "Ừ, đi thôi!",
+            "scene": "s1",
+            "sourceStart": 4.51,
+            "sourceEnd": 5.3,
+            "compiledStart": 4.51,
+            "compiledEnd": 5.3,
+            "deltaStart": 0.0,
+            "deltaEnd": 0.0,
+            "framesStart": 0,
+            "framesEnd": 0,
+            "sourceFrameStart": 135,
+            "compiledFrameStart": 135,
+            "pass": true
+          },
+          {
+            "segmentId": "seg_2",
+            "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa?",
+            "scene": "s1",
+            "sourceStart": 5.8,
+            "sourceEnd": 9.17,
+            "compiledStart": 5.8,
+            "compiledEnd": 9.17,
+            "deltaStart": 0.0,
+            "deltaEnd": 0.0,
+            "framesStart": 0,
+            "framesEnd": 0,
+            "sourceFrameStart": 174,
+            "compiledFrameStart": 174,
+            "pass": true
+          },
+          {
+            "segmentId": "seg_3",
+            "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi.",
+            "scene": "s2",
+            "sourceStart": 9.52,
+            "sourceEnd": 12.76,
+            "compiledStart": 9.52,
+            "compiledEnd": 12.76,
+            "deltaStart": 0.0,
+            "deltaEnd": 0.0,
+            "framesStart": 0,
+            "framesEnd": 0,
+            "sourceFrameStart": 286,
+            "compiledFrameStart": 286,
+            "pass": true
+          },
+          {
+            "segmentId": "seg_4",
+            "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ.",
+            "scene": "s2",
+            "sourceStart": 13.26,
+            "sourceEnd": 17.31,
+            "compiledStart": 13.26,
+            "compiledEnd": 17.31,
+            "deltaStart": 0.0,
+            "deltaEnd": 0.0,
+            "framesStart": 0,
+            "framesEnd": 0,
+            "sourceFrameStart": 398,
+            "compiledFrameStart": 398,
+            "pass": true
+          },
+          {
+            "segmentId": "seg_5",
+            "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!",
+            "scene": "s2",
+            "sourceStart": 17.71,
+            "sourceEnd": 21.28,
+            "compiledStart": 17.71,
+            "compiledEnd": 21.28,
+            "deltaStart": 0.0,
+            "deltaEnd": 0.0,
+            "framesStart": 0,
+            "framesEnd": 0,
+            "sourceFrameStart": 531,
+            "compiledFrameStart": 531,
+            "pass": true
+          }
+        ],
+        "problems": [],
+        "audio": {
+          "duration": 22.279569,
+          "codec": "mp3",
+          "sampleRate": 44100,
+          "channels": 1,
+          "bitRate": 320000,
+          "format": "mp3",
+          "size": 893430,
+          "sha256": "e7392aaae8a6b5d27f939bfb1eae830657ef02c7595634144e42f4c4b18d9213",
+          "integrity": "PASS (ffprobe + full decode)",
+          "originalDuration": 22.279569,
+          "trimmedFrom": null
+        },
+        "gaps": [
+          {
+            "after": "seg_0",
+            "declared": 0.35,
+            "compiled": 0.35
+          },
+          {
+            "after": "seg_1",
+            "declared": 0.5,
+            "compiled": 0.5
+          },
+          {
+            "after": "seg_2",
+            "declared": 0.35,
+            "compiled": 0.35
+          },
+          {
+            "after": "seg_3",
+            "declared": 0.5,
+            "compiled": 0.5
+          },
+          {
+            "after": "seg_4",
+            "declared": 0.4,
+            "compiled": 0.4
+          }
+        ]
+      },
+      "compile_report": {
+        "ok": true,
+        "scenes": [
+          {
+            "id": "s1",
+            "compositionId": "m4_s1b3_portrait_20261211_s1",
+            "start": 0,
+            "end": 9.52,
+            "duration": 9.52,
+            "measuredDuration": 9.52,
+            "boundary": {
+              "declaredSpan": 9.52,
+              "rawTimelineDuration": 11.6195313,
+              "speechSettleTailSeconds": 0.2,
+              "status": "SAFE_TAIL"
+            },
+            "sceneJsonSha256": "375d2446042b94b12a7520eefcac3c252f677638a3e9486739095e356fe2f23b",
+            "compositionSha256": "7558401926d546af48eba2d88a02542d5fa628cd7a5dfc6ac5eb76253ef56ed6",
+            "warnings": [],
+            "ok": true,
+            "build": {
+              "ok": true,
+              "scene": "m4_s1b3_portrait_20261211_s1",
+              "output": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/scenes/m4_s1b3_portrait_20261211_s1",
+              "duration": 9.52,
+              "timelineDuration": 9.52,
+              "durationSource": "timings.json / composition data-duration",
+              "rawTimelineDuration": null,
+              "boundary": {
+                "declaredSpan": 9.52,
+                "rawTimelineDuration": 11.6195313,
+                "speechSettleTailSeconds": 0.2,
+                "status": "SAFE_TAIL"
+              },
+              "captionLayout": {
+                "enabled": true,
+                "leftPercent": 50,
+                "widthPercent": 86,
+                "topPercent": 83,
+                "bottomPercent": null,
+                "fontSize": 46,
+                "color": "#f5f8fa",
+                "outline": true,
+                "background": true,
+                "align": "center",
+                "maxChars": 24,
+                "maxLines": 2,
+                "padding": 8,
+                "cameraFill": 0.58,
+                "cameraCenterY": 0.38,
+                "safeMargins": {
+                  "top": 96,
+                  "right": 48,
+                  "bottom": 180,
+                  "left": 48
+                },
+                "orientation": "vertical"
+              },
+              "problems": [],
+              "warnings": [],
+              "storyWarnings": [],
+              "snapshots": [],
+              "info": {
+                "customAnimals": {},
+                "orientation": "vertical",
+                "aspectRatio": "9:16",
+                "backgroundImage": "../data/backgrounds/yard-vertical.svg",
+                "characters": 2,
+                "turns": 4,
+                "problems": 0
+              },
+              "log": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\scenes\\m4_s1b3_portrait_20261211_s1\\index.html\n  2 characters · 4 script entries · 3 voice lines · 0 voice-over cues · 9.52 s\n  m4_s1b3_portrait_20261211_seg_0.wav: binh at 0.00 s (4.16 s)\n  m4_s1b3_portrait_20261211_seg_1.wav: an at 4.51 s (0.79 s)\n  m4_s1b3_portrait_20261211_seg_2.wav: binh at 5.80 s (3.37 s)\nnext: sh tools/peek.sh ..\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\scenes\\m4_s1b3_portrait_20261211_s1\\index.html      # timings, warnings and a contact sheet\n",
+              "indexSha256": "7651ad994d915328231a91c58969339d96169058191ba4f2c0b4684c6a1d2b46"
+            },
+            "waits": {},
+            "history": [
+              {
+                "attempt": 1,
+                "duration": 9.52,
+                "lines": [
+                  {
+                    "start": 0,
+                    "end": 4.16,
+                    "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé."
+                  },
+                  {
+                    "start": 4.51,
+                    "end": 5.3,
+                    "text": "Ừ, đi thôi!"
+                  },
+                  {
+                    "start": 5.8,
+                    "end": 9.17,
+                    "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa?"
+                  }
+                ],
+                "adjusted": [],
+                "scheduling": "scene-relative absolute turns; no wait adjustment"
+              }
+            ],
+            "slots": [
+              [
+                "event",
+                "speech:seg_0"
+              ],
+              [
+                "event",
+                "speech:seg_1"
+              ],
+              [
+                "event",
+                "speech:seg_2"
+              ],
+              [
+                "event",
+                "action:s1_wave"
+              ]
+            ],
+            "sceneFile": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/scenes/m4_s1b3_portrait_20261211_s1.json",
+            "composition": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/scenes/m4_s1b3_portrait_20261211_s1",
+            "actionTargets": [
+              {
+                "id": "s1_wave",
+                "action": "wave",
+                "character": "an",
+                "relativeAt": 5.85,
+                "absoluteAt": 5.85,
+                "plannedDuration": 2.25,
+                "steps": [
+                  "wave"
+                ]
+              }
+            ],
+            "actionTiming": [
+              {
+                "id": "s1_wave",
+                "character": "an",
+                "action": "wave",
+                "plannedStart": 5.85,
+                "actualStart": 5.85,
+                "plannedEnd": 8.1,
+                "actualEnd": 8.1,
+                "plannedDuration": 2.25,
+                "actualDuration": 2.25,
+                "durationSource": "plan",
+                "deltaSeconds": 0.0,
+                "deltaFrames": 0.0,
+                "endDeltaSeconds": 0.0,
+                "endDeltaFrames": 0.0,
+                "durationDeltaSeconds": 0.0,
+                "durationDeltaFrames": 0.0,
+                "status": "PASS",
+                "reasons": [],
+                "compiledStep": "wave"
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "compositionId": "m4_s1b3_portrait_20261211_s2",
+            "start": 9.52,
+            "end": 22.279569,
+            "duration": 12.759569,
+            "measuredDuration": 12.759569,
+            "boundary": {
+              "declaredSpan": 12.759569,
+              "rawTimelineDuration": 13.9633333,
+              "speechSettleTailSeconds": 0,
+              "status": "PASS"
+            },
+            "sceneJsonSha256": "2592befa556cb23e8c59acf87aeb2254f127fd7244fd2e7981dae002e9dce956",
+            "compositionSha256": "c314a2f723ccc71a178ff00f3d16dcd7316de5f238faf49e0e33d3b180570d38",
+            "warnings": [],
+            "ok": true,
+            "build": {
+              "ok": true,
+              "scene": "m4_s1b3_portrait_20261211_s2",
+              "output": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/scenes/m4_s1b3_portrait_20261211_s2",
+              "duration": 12.759569,
+              "timelineDuration": 12.759569,
+              "durationSource": "timings.json / composition data-duration",
+              "rawTimelineDuration": null,
+              "boundary": {
+                "declaredSpan": 12.759569,
+                "rawTimelineDuration": 13.9633333,
+                "speechSettleTailSeconds": 0,
+                "status": "PASS"
+              },
+              "captionLayout": {
+                "enabled": true,
+                "leftPercent": 50,
+                "widthPercent": 86,
+                "topPercent": 83,
+                "bottomPercent": null,
+                "fontSize": 46,
+                "color": "#f5f8fa",
+                "outline": true,
+                "background": true,
+                "align": "center",
+                "maxChars": 24,
+                "maxLines": 2,
+                "padding": 8,
+                "cameraFill": 0.58,
+                "cameraCenterY": 0.38,
+                "safeMargins": {
+                  "top": 96,
+                  "right": 48,
+                  "bottom": 180,
+                  "left": 48
+                },
+                "orientation": "vertical"
+              },
+              "problems": [],
+              "warnings": [],
+              "storyWarnings": [],
+              "snapshots": [],
+              "info": {
+                "customAnimals": {},
+                "orientation": "vertical",
+                "aspectRatio": "9:16",
+                "backgroundImage": "../data/backgrounds/living-room.svg",
+                "characters": 2,
+                "turns": 5,
+                "problems": 0
+              },
+              "log": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\scenes\\m4_s1b3_portrait_20261211_s2\\index.html\n  2 characters · 5 script entries · 3 voice lines · 0 voice-over cues · 12.7596 s\n  m4_s1b3_portrait_20261211_seg_3.wav: an at 0.00 s (3.24 s)\n  m4_s1b3_portrait_20261211_seg_4.wav: binh at 3.74 s (4.05 s)\n  m4_s1b3_portrait_20261211_seg_5.wav: an at 8.19 s (3.57 s)\nnext: sh tools/peek.sh ..\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\scenes\\m4_s1b3_portrait_20261211_s2\\index.html      # timings, warnings and a contact sheet\n",
+              "indexSha256": "1db4b94e6ad9a0b70a120fd4074950c5b29093607484172f5661ad891094affe"
+            },
+            "waits": {},
+            "history": [
+              {
+                "attempt": 1,
+                "duration": 12.759569,
+                "lines": [
+                  {
+                    "start": 0,
+                    "end": 3.24,
+                    "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi."
+                  },
+                  {
+                    "start": 3.74,
+                    "end": 7.79,
+                    "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ."
+                  },
+                  {
+                    "start": 8.19,
+                    "end": 11.76,
+                    "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!"
+                  }
+                ],
+                "adjusted": [],
+                "scheduling": "scene-relative absolute turns; no wait adjustment"
+              }
+            ],
+            "slots": [
+              [
+                "event",
+                "speech:seg_3"
+              ],
+              [
+                "event",
+                "action:s2_nod"
+              ],
+              [
+                "event",
+                "speech:seg_4"
+              ],
+              [
+                "event",
+                "action:s2_point"
+              ],
+              [
+                "event",
+                "speech:seg_5"
+              ]
+            ],
+            "sceneFile": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/scenes/m4_s1b3_portrait_20261211_s2.json",
+            "composition": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/scenes/m4_s1b3_portrait_20261211_s2",
+            "actionTargets": [
+              {
+                "id": "s2_nod",
+                "action": "nod",
+                "character": "binh",
+                "relativeAt": 0.2,
+                "absoluteAt": 9.719999999999999,
+                "plannedDuration": 1.4,
+                "steps": [
+                  "nod"
+                ]
+              },
+              {
+                "id": "s2_point",
+                "action": "point",
+                "character": "an",
+                "relativeAt": 3.79,
+                "absoluteAt": 13.309999999999999,
+                "plannedDuration": 2.05,
+                "steps": [
+                  "point"
+                ]
+              }
+            ],
+            "actionTiming": [
+              {
+                "id": "s2_nod",
+                "character": "binh",
+                "action": "nod",
+                "plannedStart": 9.72,
+                "actualStart": 9.72,
+                "plannedEnd": 11.12,
+                "actualEnd": 11.12,
+                "plannedDuration": 1.4,
+                "actualDuration": 1.4,
+                "durationSource": "plan",
+                "deltaSeconds": 0.0,
+                "deltaFrames": 0.0,
+                "endDeltaSeconds": 0.0,
+                "endDeltaFrames": 0.0,
+                "durationDeltaSeconds": 0.0,
+                "durationDeltaFrames": 0.0,
+                "status": "PASS",
+                "reasons": [],
+                "compiledStep": "nod"
+              },
+              {
+                "id": "s2_point",
+                "character": "an",
+                "action": "point",
+                "plannedStart": 13.31,
+                "actualStart": 13.31,
+                "plannedEnd": 15.36,
+                "actualEnd": 15.36,
+                "plannedDuration": 2.05,
+                "actualDuration": 2.05,
+                "durationSource": "plan",
+                "deltaSeconds": 0.0,
+                "deltaFrames": 0.0,
+                "endDeltaSeconds": 0.0,
+                "endDeltaFrames": 0.0,
+                "durationDeltaSeconds": 0.0,
+                "durationDeltaFrames": 0.0,
+                "status": "PASS",
+                "reasons": [],
+                "compiledStep": "point"
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "projectId": "s1b3_portrait_20261211",
+        "revision": {
+          "name": "Stage 1B.3 Gate E Portrait",
+          "contextRevision": "",
+          "fingerprint": "940261a0348e879c91573c7368444b90bc1b13dec5bcafaba9f8deb7f5bcf27d",
+          "short": "940261a0348e"
+        },
+        "duration": 22.279569,
+        "compiledAt": "2026-12-11T12:55:58+00:00",
+        "fingerprint": "940261a0348e879c91573c7368444b90bc1b13dec5bcafaba9f8deb7f5bcf27d",
+        "compileVersion": "m4-compile/5",
+        "plan": {
+          "schemaVersion": "m4-director/1",
+          "projectId": "s1b3_portrait_20261211",
+          "name": "Stage 1B.3 Gate E Portrait",
+          "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600",
+          "narrationRef": {
+            "audioSha256": "e7392aaae8a6b5d27f939bfb1eae830657ef02c7595634144e42f4c4b18d9213",
+            "duration": 22.279569
+          },
+          "totalDuration": 22.279569,
+          "orientation": "vertical",
+          "resolution": {
+            "width": 1080,
+            "height": 1920
+          },
+          "fps": 30,
+          "captions": true,
+          "casting": [
+            {
+              "instance": "an",
+              "characterId": "young_man",
+              "snapshotRef": "live",
+              "characterType": "human",
+              "rigFamily": "humanoid"
+            },
+            {
+              "instance": "binh",
+              "characterId": "young_woman",
+              "snapshotRef": "live",
+              "characterType": "human",
+              "rigFamily": "humanoid"
+            }
+          ],
+          "scenes": [
+            {
+              "id": "s1",
+              "start": 0,
+              "end": 9.52,
+              "background": "yard",
+              "characters": [
+                {
+                  "instance": "an",
+                  "assetId": "young_man",
+                  "snapshotRef": "live",
+                  "x": 330,
+                  "height": 760,
+                  "faces": "binh"
+                },
+                {
+                  "instance": "binh",
+                  "assetId": "young_woman",
+                  "snapshotRef": "live",
+                  "x": 760,
+                  "height": 760,
+                  "faces": "an"
+                }
+              ],
+              "dialogueSegments": [
+                {
+                  "segmentId": "seg_0",
+                  "character": "binh",
+                  "talking": true
+                },
+                {
+                  "segmentId": "seg_1",
+                  "character": "an",
+                  "talking": true
+                },
+                {
+                  "segmentId": "seg_2",
+                  "character": "binh",
+                  "talking": true
+                }
+              ],
+              "actions": [
+                {
+                  "id": "s1_wave",
+                  "at": 5.85,
+                  "character": "an",
+                  "action": "wave",
+                  "duration": 2.25
+                }
+              ],
+              "transitions": []
+            },
+            {
+              "id": "s2",
+              "start": 9.52,
+              "end": 22.279569,
+              "background": "living-room",
+              "characters": [
+                {
+                  "instance": "an",
+                  "assetId": "young_man",
+                  "snapshotRef": "live",
+                  "x": 330,
+                  "height": 760,
+                  "faces": "binh"
+                },
+                {
+                  "instance": "binh",
+                  "assetId": "young_woman",
+                  "snapshotRef": "live",
+                  "x": 760,
+                  "height": 760,
+                  "faces": "an"
+                }
+              ],
+              "dialogueSegments": [
+                {
+                  "segmentId": "seg_3",
+                  "character": "an",
+                  "talking": true
+                },
+                {
+                  "segmentId": "seg_4",
+                  "character": "binh",
+                  "talking": true
+                },
+                {
+                  "segmentId": "seg_5",
+                  "character": "an",
+                  "talking": true
+                }
+              ],
+              "actions": [
+                {
+                  "id": "s2_nod",
+                  "at": 9.72,
+                  "character": "binh",
+                  "action": "nod",
+                  "duration": 1.4
+                },
+                {
+                  "id": "s2_point",
+                  "at": 13.31,
+                  "character": "an",
+                  "action": "point",
+                  "duration": 2.05
+                }
+              ],
+              "transitions": [
+                {
+                  "type": "cut"
+                }
+              ]
+            }
+          ]
+        },
+        "sync": {
+          "status": "PASS",
+          "frameSeconds": 0.03333333333333333,
+          "rounding": " timestamps kept in seconds; comparison rounds to nearest 30 FPS frame; no audio stretch ",
+          "segments": [
+            {
+              "segmentId": "seg_0",
+              "text": "Chào bạn, hôm nay trời đẹp quá, chúng ta cùng đi dạo nhé.",
+              "scene": "s1",
+              "sourceStart": 0.0,
+              "sourceEnd": 4.16,
+              "compiledStart": 0.0,
+              "compiledEnd": 4.16,
+              "deltaStart": 0.0,
+              "deltaEnd": 0.0,
+              "framesStart": 0,
+              "framesEnd": 0,
+              "sourceFrameStart": 0,
+              "compiledFrameStart": 0,
+              "pass": true
+            },
+            {
+              "segmentId": "seg_1",
+              "text": "Ừ, đi thôi!",
+              "scene": "s1",
+              "sourceStart": 4.51,
+              "sourceEnd": 5.3,
+              "compiledStart": 4.51,
+              "compiledEnd": 5.3,
+              "deltaStart": 0.0,
+              "deltaEnd": 0.0,
+              "framesStart": 0,
+              "framesEnd": 0,
+              "sourceFrameStart": 135,
+              "compiledFrameStart": 135,
+              "pass": true
+            },
+            {
+              "segmentId": "seg_2",
+              "text": "Nhưng mà bạn đã chuẩn bị đủ đồ ăn và nước uống cho chuyến đi chưa?",
+              "scene": "s1",
+              "sourceStart": 5.8,
+              "sourceEnd": 9.17,
+              "compiledStart": 5.8,
+              "compiledEnd": 9.17,
+              "deltaStart": 0.0,
+              "deltaEnd": 0.0,
+              "framesStart": 0,
+              "framesEnd": 0,
+              "sourceFrameStart": 174,
+              "compiledFrameStart": 174,
+              "pass": true
+            },
+            {
+              "segmentId": "seg_3",
+              "text": "Mình chuẩn bị rồi, chỉ cần mang thêm một chiếc áo khoác mỏng thôi.",
+              "scene": "s2",
+              "sourceStart": 9.52,
+              "sourceEnd": 12.76,
+              "compiledStart": 9.52,
+              "compiledEnd": 12.76,
+              "deltaStart": 0.0,
+              "deltaEnd": 0.0,
+              "framesStart": 0,
+              "framesEnd": 0,
+              "sourceFrameStart": 286,
+              "compiledFrameStart": 286,
+              "pass": true
+            },
+            {
+              "segmentId": "seg_4",
+              "text": "Vậy thì tốt quá, mình sẽ đợi bạn ở trước cổng công viên lúc chín giờ.",
+              "scene": "s2",
+              "sourceStart": 13.26,
+              "sourceEnd": 17.31,
+              "compiledStart": 13.26,
+              "compiledEnd": 17.31,
+              "deltaStart": 0.0,
+              "deltaEnd": 0.0,
+              "framesStart": 0,
+              "framesEnd": 0,
+              "sourceFrameStart": 398,
+              "compiledFrameStart": 398,
+              "pass": true
+            },
+            {
+              "segmentId": "seg_5",
+              "text": "Được, hẹn gặp bạn ở đó, nhớ mang theo điện thoại để liên lạc nhé!",
+              "scene": "s2",
+              "sourceStart": 17.71,
+              "sourceEnd": 21.28,
+              "compiledStart": 17.71,
+              "compiledEnd": 21.28,
+              "deltaStart": 0.0,
+              "deltaEnd": 0.0,
+              "framesStart": 0,
+              "framesEnd": 0,
+              "sourceFrameStart": 531,
+              "compiledFrameStart": 531,
+              "pass": true
+            }
+          ],
+          "problems": [],
+          "audio": {
+            "duration": 22.279569,
+            "codec": "mp3",
+            "sampleRate": 44100,
+            "channels": 1,
+            "bitRate": 320000,
+            "format": "mp3",
+            "size": 893430,
+            "sha256": "e7392aaae8a6b5d27f939bfb1eae830657ef02c7595634144e42f4c4b18d9213",
+            "integrity": "PASS (ffprobe + full decode)",
+            "originalDuration": 22.279569,
+            "trimmedFrom": null
+          },
+          "gaps": [
+            {
+              "after": "seg_0",
+              "declared": 0.35,
+              "compiled": 0.35
+            },
+            {
+              "after": "seg_1",
+              "declared": 0.5,
+              "compiled": 0.5
+            },
+            {
+              "after": "seg_2",
+              "declared": 0.35,
+              "compiled": 0.35
+            },
+            {
+              "after": "seg_3",
+              "declared": 0.5,
+              "compiled": 0.5
+            },
+            {
+              "after": "seg_4",
+              "declared": 0.4,
+              "compiled": 0.4
+            }
+          ]
+        }
+      },
+      "action_timing_pass": true
+    },
+    "render": {
+      "error": null,
+      "result": {
+        "ok": true,
+        "output": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/output/s1b3_portrait_20261211-director-v2-940261a0348e.mp4",
+        "outputAbs": "D:\\AI-Motion-Studio-V2\\../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/output/s1b3_portrait_20261211-director-v2-940261a0348e.mp4",
+        "verify": {
+          "ok": true,
+          "duration": 22.3,
+          "expected": 22.279569,
+          "videoDuration": "22.300000",
+          "videoFrames": 669,
+          "fps": "30/1",
+          "width": 1080,
+          "height": 1920,
+          "videoCodec": "h264",
+          "audioCodec": "aac",
+          "sampleRate": "44100",
+          "channels": 1,
+          "sha256": "28b1a82cd2a8f47e48a8396d676250c5c51f82073cb0562edafd532e152926c1",
+          "bytes": 1885123,
+          "path": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/output/s1b3_portrait_20261211-director-v2-940261a0348e.mp4",
+          "audioSha256": "e7392aaae8a6b5d27f939bfb1eae830657ef02c7595634144e42f4c4b18d9213"
+        },
+        "timeline": {
+          "frameSeconds": 0.03333333333333333,
+          "status": "PASS",
+          "scenes": [
+            {
+              "id": "s1",
+              "compiledStart": 0.0,
+              "renderStart": 0.0,
+              "frame": 0,
+              "delta": 0.0,
+              "pass": true
+            },
+            {
+              "id": "s2",
+              "compiledStart": 9.52,
+              "renderStart": 9.533333,
+              "frame": 286,
+              "delta": 0.013333,
+              "pass": true
+            }
+          ],
+          "gaps": [],
+          "videoFrames": 669,
+          "videoDuration": 22.3,
+          "narrationDuration": 22.279569
+        },
+        "fingerprint": "940261a0348e879c91573c7368444b90bc1b13dec5bcafaba9f8deb7f5bcf27d",
+        "renderVersion": "m4-render/3",
+        "compileFingerprint": "940261a0348e879c91573c7368444b90bc1b13dec5bcafaba9f8deb7f5bcf27d",
+        "compileVersion": "m4-compile/5",
+        "outputSha256": "28b1a82cd2a8f47e48a8396d676250c5c51f82073cb0562edafd532e152926c1",
+        "outputBytes": 1885123,
+        "outputRevision": "940261a0348e879c91573c7368444b90bc1b13dec5bcafaba9f8deb7f5bcf27d",
+        "revision": {
+          "name": "Stage 1B.3 Gate E Portrait",
+          "contextRevision": "",
+          "fingerprint": "940261a0348e879c91573c7368444b90bc1b13dec5bcafaba9f8deb7f5bcf27d",
+          "short": "940261a0348e"
+        },
+        "scenes": [
+          {
+            "id": "s1",
+            "part": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/render/director/s1b3_portrait_20261211/940261a0348e/parts/01_m4_s1b3_portrait_20261211_s1.mp4"
+          },
+          {
+            "id": "s2",
+            "part": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/render/director/s1b3_portrait_20261211/940261a0348e/parts/02_m4_s1b3_portrait_20261211_s2.mp4"
+          }
+        ],
+        "log": "../AMS_QA_STAGE1B3/20261211-194039-full-qa/v2/render/director/s1b3_portrait_20261211/940261a0348e/render.log",
+        "renderedAt": "2026-12-11T12:57:11+00:00"
+      }
+    }
+  },
+  "task_id": "d49943a8d71b",
+  "project_id": "s1b3_portrait_20261211",
+  "output": "D:\\AI-Motion-Studio-V2\\..\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\output\\s1b3_portrait_20261211-director-v2-940261a0348e.mp4",
+  "evidence_mp4": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b3-production-integration\\20261211-194039-full-qa\\renders\\GATE_E_vertical_1080x1920.mp4",
+  "mp4_sha256": "28b1a82cd2a8f47e48a8396d676250c5c51f82073cb0562edafd532e152926c1",
+  "mp4_bytes": 1885123,
+  "media": {
+    "format": {
+      "filename": "D:\\AI-Motion-Studio-V2\\..\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\v2\\output\\s1b3_portrait_20261211-director-v2-940261a0348e.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "22.300000",
+      "size": "1885123",
+      "bit_rate": "676277",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf63.1.102"
+      }
+    },
+    "video": {
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "nb_frames": "669",
+      "pix_fmt": "yuv420p",
+      "duration": "22.300000",
+      "start_time": "0.000000"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "sample_rate": "44100",
+      "channels": 1,
+      "duration": "22.279569",
+      "start_time": "0.000000",
+      "bit_rate": "125655"
+    }
+  },
+  "frame_accounting": {
+    "actualFrames": 669,
+    "renderTimelineFrames": 669,
+    "narrationDuration": 22.279569,
+    "narrationTimes30": 668.3871,
+    "deltaFromNarration": 0.6129
+  },
+  "render_timeline": {
+    "frameSeconds": 0.03333333333333333,
+    "status": "PASS",
+    "scenes": [
+      {
+        "id": "s1",
+        "compiledStart": 0.0,
+        "renderStart": 0.0,
+        "frame": 0,
+        "delta": 0.0,
+        "pass": true
+      },
+      {
+        "id": "s2",
+        "compiledStart": 9.52,
+        "renderStart": 9.533333,
+        "frame": 286,
+        "delta": 0.013333,
+        "pass": true
+      }
+    ],
+    "gaps": [],
+    "videoFrames": 669,
+    "videoDuration": 22.3,
+    "narrationDuration": 22.279569
+  },
+  "decode": {
+    "ok": true,
+    "error": ""
+  },
+  "scene_builds": {
+    "s1": {
+      "compositionId": "m4_s1b3_portrait_20261211_s1",
+      "captionLayout": {
+        "enabled": true,
+        "leftPercent": 50,
+        "widthPercent": 86,
+        "topPercent": 83,
+        "bottomPercent": null,
+        "fontSize": 46,
+        "color": "#f5f8fa",
+        "outline": true,
+        "background": true,
+        "align": "center",
+        "maxChars": 24,
+        "maxLines": 2,
+        "padding": 8,
+        "cameraFill": 0.58,
+        "cameraCenterY": 0.38,
+        "safeMargins": {
+          "top": 96,
+          "right": 48,
+          "bottom": 180,
+          "left": 48
+        },
+        "orientation": "vertical"
+      },
+      "duration": 9.52,
+      "boundary": {
+        "declaredSpan": 9.52,
+        "rawTimelineDuration": 11.6195313,
+        "speechSettleTailSeconds": 0.2,
+        "status": "SAFE_TAIL"
+      },
+      "indexSha256": "7651ad994d915328231a91c58969339d96169058191ba4f2c0b4684c6a1d2b46"
+    },
+    "s2": {
+      "compositionId": "m4_s1b3_portrait_20261211_s2",
+      "captionLayout": {
+        "enabled": true,
+        "leftPercent": 50,
+        "widthPercent": 86,
+        "topPercent": 83,
+        "bottomPercent": null,
+        "fontSize": 46,
+        "color": "#f5f8fa",
+        "outline": true,
+        "background": true,
+        "align": "center",
+        "maxChars": 24,
+        "maxLines": 2,
+        "padding": 8,
+        "cameraFill": 0.58,
+        "cameraCenterY": 0.38,
+        "safeMargins": {
+          "top": 96,
+          "right": 48,
+          "bottom": 180,
+          "left": 48
+        },
+        "orientation": "vertical"
+      },
+      "duration": 12.759569,
+      "boundary": {
+        "declaredSpan": 12.759569,
+        "rawTimelineDuration": 13.9633333,
+        "speechSettleTailSeconds": 0,
+        "status": "PASS"
+      },
+      "indexSha256": "1db4b94e6ad9a0b70a120fd4074950c5b29093607484172f5661ad891094affe"
+    }
+  },
+  "caption_geometry": {
+    "s1": {
+      "estimatedBoxHeight": 131.0,
+      "estimatedTop": 1593.6,
+      "estimatedBottom": 1724.6,
+      "frameHeight": 1920,
+      "insideFrame": true,
+      "bottomSafeInset": 195.4,
+      "declaredBottomSafeMargin": 180,
+      "safeAreaRespected": true
+    },
+    "s2": {
+      "estimatedBoxHeight": 131.0,
+      "estimatedTop": 1593.6,
+      "estimatedBottom": 1724.6,
+      "frameHeight": 1920,
+      "insideFrame": true,
+      "bottomSafeInset": 195.4,
+      "declaredBottomSafeMargin": 180,
+      "safeAreaRespected": true
+    }
+  },
+  "frames": [
+    {
+      "name": "start_0_5",
+      "at": 0.5,
+      "file": "start_0_5.png"
+    },
+    {
+      "name": "scene1_mid",
+      "at": 4.76,
+      "file": "scene1_mid.png"
+    },
+    {
+      "name": "scene_boundary",
+      "at": 9.72,
+      "file": "scene_boundary.png"
+    },
+    {
+      "name": "scene2_mid",
+      "at": 15.9,
+      "file": "scene2_mid.png"
+    },
+    {
+      "name": "tail",
+      "at": 21.78,
+      "file": "tail.png"
+    }
+  ],
+  "contact_sheet": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b3-production-integration\\20261211-194039-full-qa\\frames_E\\contact_sheet.jpg",
+  "checks": {
+    "create_project_normal_flow": true,
+    "render_ok": true,
+    "decode_clean": true,
+    "video_codec_h264": true,
+    "resolution_matches": true,
+    "fps_30": true,
+    "render_timeline_pass": true,
+    "frame_count_matches_render_timeline": true,
+    "frame_count_within_scene_rounding": true,
+    "duration_matches_narration": true,
+    "audio_codec_aac": true,
+    "audio_channels_mono": true,
+    "audio_sample_rate_positive": true,
+    "av_duration_within_one_frame": true,
+    "streams_start_at_zero": true,
+    "caption_defaults_present": true,
+    "caption_box_inside_frame": true,
+    "contact_sheet_created": true,
+    "frames_created": true
+  },
+  "pass": true,
+  "visual_review": "PENDING_USER",
+  "audio_listening_review": "PENDING_USER"
+}

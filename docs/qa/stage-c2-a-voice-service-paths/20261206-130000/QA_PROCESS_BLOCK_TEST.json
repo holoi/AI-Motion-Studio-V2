@@ -1,0 +1,23 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "T05",
+      "name": "Invalid QA config fail closed",
+      "status": "OK"
+    },
+    {
+      "id": "T06",
+      "name": "QA start blocked",
+      "status": "OK"
+    },
+    {
+      "id": "T07",
+      "name": "QA stop blocked",
+      "status": "MISSING"
+    }
+  ],
+  "notes": [
+    "QA start/stop blocked; invalid config fail-closed; no Popen/health/taskkill in blocked/fail-closed paths per mocked tests"
+  ]
+}

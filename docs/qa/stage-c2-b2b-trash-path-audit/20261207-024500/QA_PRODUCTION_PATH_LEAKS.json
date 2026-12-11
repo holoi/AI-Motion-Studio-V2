@@ -1,0 +1,62 @@
+{
+  "run": "20261207-024500",
+  "leaks": [
+    {
+      "flow": "TRASH_DIR global",
+      "line": "main.py:127",
+      "value": "PROJECT_ROOT / \"data\" / \"trash\" / \"tasks\"",
+      "issue": "Hardcoded production path; not routed through PathManager/backend_paths QA resolution.",
+      "qa_impact": "All trash/restore/permanent-delete/cleanup-trash/storage-snapshot trash bytes use production trash path in QA mode.",
+      "classification": "QA_PRODUCTION_PATH_LEAK",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "flow": "trash_library_task destination",
+      "line": "main.py:1878",
+      "issue": "Moves QA task to production TRASH_DIR.",
+      "qa_impact": "Production trash mutated from QA run; QA trash not isolated.",
+      "classification": "QA_PRODUCTION_PATH_LEAK",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "flow": "restore_library_task source",
+      "line": "main.py:1907",
+      "issue": "Restores from production TRASH_DIR into OUTPUT_DIR (QA-routed).",
+      "qa_impact": "Cross-root contamination: prod trash -> QA output or vice versa.",
+      "classification": "QA_PRODUCTION_PATH_LEAK",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "flow": "permanently_delete_library_task target root",
+      "line": "main.py:1923",
+      "issue": "Deletes under production TRASH_DIR.",
+      "qa_impact": "Permanent delete affects production trash in QA mode.",
+      "classification": "QA_PRODUCTION_PATH_LEAK",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "flow": "cleanup_storage audio_cache",
+      "line": "main.py:1940-1942",
+      "issue": "Hardcoded PROJECT_ROOT/data/cache/audio.",
+      "qa_impact": "Deletes production audio cache files during QA cleanup.",
+      "classification": "QA_PRODUCTION_PATH_LEAK",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "flow": "cleanup_storage trash",
+      "line": "main.py:1944-1952,1964",
+      "issue": "Uses production TRASH_DIR.",
+      "qa_impact": "Deletes production trashed tasks.",
+      "classification": "QA_PRODUCTION_PATH_LEAK",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "flow": "_storage_snapshot trash/cache bytes",
+      "line": "main.py:1824-1827",
+      "issue": "Reads production trash/cache dirs for snapshot.",
+      "qa_impact": "QA UI/storage snapshot exposes/mixes production sizes/paths.",
+      "classification": "QA_PRODUCTION_PATH_LEAK",
+      "evidence": "SOURCE_VERIFIED"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "T07",
+      "name": "Settings/cache not production in QA",
+      "status": "PASS",
+      "stdout_result": "OK"
+    }
+  ],
+  "note": "HF cache env (HF_HOME/HUGGINGFACE_HUB_CACHE) and config cache/settings/output/custom_dict paths resolve to QA run root in QA mode. No model download performed. Model assets remain in source models dir."
+}

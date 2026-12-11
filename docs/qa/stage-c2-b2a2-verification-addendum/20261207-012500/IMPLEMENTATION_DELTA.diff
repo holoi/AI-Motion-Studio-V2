@@ -1,0 +1,181 @@
+# IMPLEMENTATION_DELTA.diff (partial/reconstructed)
+# tts_engine.py section: EXACT git diff (B2A2-only; file was clean before slice).
+# main.py section: NOT safely reconstructable as git stage-only diff because main.py had pre-existing dirty changes.
+# See note below and cumulative IMPLEMENTATION_PATCH.diff in implementation evidence.
+
+diff --git a/modules/voice/backend/tts_engine.py b/modules/voice/backend/tts_engine.py
+index a2cfeb0..858880b 100644
+--- a/modules/voice/backend/tts_engine.py
++++ b/modules/voice/backend/tts_engine.py
+@@ -17,10 +17,12 @@ from piper.config import PhonemeType, SynthesisConfig
+ 
+ from config import (
+     PIPER_DIR, OUTPUT_DIR, PIPER_SAMPLE_RATE, CROSS_FADE_MS, CUSTOM_DICT_DIR,
+     FFMPEG_EXECUTABLE, FFPROBE_EXECUTABLE, setup_hf_env,
+ )
++from backend_paths import TaskPathError, resolve_task_dir, resolve_task_file
++
+ 
+ AudioSegment.converter = str(FFMPEG_EXECUTABLE)
+ AudioSegment.ffprobe = str(FFPROBE_EXECUTABLE)
+ os.environ["PATH"] = os.pathsep.join([str(Path(AudioSegment.converter).parent), str(Path(AudioSegment.ffprobe).parent), os.environ.get("PATH", "")])
+ 
+@@ -646,24 +648,36 @@ class VieneuEngine:
+ class TaskManager:
+     def __init__(self):
+         self._tasks: dict[str, dict] = {}
+         self._lock = asyncio.Lock()
+ 
++    def _validate_task_id(self, task_id: str) -> str:
++        # Reuse backend_paths contract (^[0-9a-f]{12}$ + canonical containment).
++        # Resolve is pure (no mkdir/write); only proves task dir is inside OUTPUT_DIR.
++        resolve_task_dir(OUTPUT_DIR, task_id)
++        return task_id
++
+     def _manifest_path(self, task_id: str) -> Path:
+-        return OUTPUT_DIR / task_id / "tts_task_manifest.json"
++        task_id = self._validate_task_id(task_id)
++        return resolve_task_file(OUTPUT_DIR, task_id, "tts_task_manifest.json")
++
++    def _task_dir_path(self, task_id: str) -> Path:
++        return resolve_task_dir(OUTPUT_DIR, self._validate_task_id(task_id))
+ 
+     def _persist_unlocked(self, task_id: str) -> None:
++        task_id = self._validate_task_id(task_id)
+         task = self._tasks.get(task_id)
+         if not task:
+             return
+         path = self._manifest_path(task_id)
+         path.parent.mkdir(parents=True, exist_ok=True)
+         temp = path.with_suffix(".tmp")
+         temp.write_text(json.dumps(task, ensure_ascii=False, indent=2), encoding="utf-8")
+         os.replace(temp, path)
+ 
+     def _restore_unlocked(self, task_id: str) -> Optional[dict]:
++        task_id = self._validate_task_id(task_id)
+         path = self._manifest_path(task_id)
+         if not path.exists():
+             return None
+         try:
+             task = json.loads(path.read_text(encoding="utf-8"))
+@@ -680,12 +694,17 @@ class TaskManager:
+                 baked_pause = float(chunk.get("pause_after", 0) or 0) if chunk["pause_baked_in"] else 0.0
+                 chunk["speech_duration"] = max(0.0, round(duration - baked_pause, 3))
+             if chunk.get("status") in ("processing", "generating"):
+                 chunk["status"] = "pending"
+             audio_path = chunk.get("audio_path") or ""
+-            filename = audio_path.split("?path=")[-1].split("/")[-1] if audio_path else ""
+-            wav = path.parent / filename if filename else None
++            filename = audio_path.split("?path=")[-1].replace("\\", "/").split("/")[-1] if audio_path else ""
++            wav = None
++            if filename:
++                try:
++                    wav = resolve_task_file(OUTPUT_DIR, task_id, filename)
++                except TaskPathError:
++                    wav = None
+             if chunk.get("status") == "done" and (not wav or not wav.exists() or wav.stat().st_size == 0):
+                 chunk.update(status="pending", audio_path=None, duration=0, error="File WAV bß╗ï thiß║┐u; cß║ºn Resume")
+         if task.get("status") in ("processing", "pending"):
+             task.update(status="paused", stage="paused_after_restart")
+         self._tasks[task_id] = task
+@@ -710,37 +729,42 @@ class TaskManager:
+             }
+             self._persist_unlocked(task_id)
+         return task_id
+ 
+     async def update(self, task_id: str, **kwargs):
++        task_id = self._validate_task_id(task_id)
+         async with self._lock:
+             if task_id in self._tasks:
+                 self._tasks[task_id].update(kwargs)
+                 self._persist_unlocked(task_id)
+ 
+     async def get(self, task_id: str) -> Optional[dict]:
++        task_id = self._validate_task_id(task_id)
+         async with self._lock:
+             task = self._tasks.get(task_id)
+             return task if task is not None else self._restore_unlocked(task_id)
+ 
+     async def update_chunk(self, task_id: str, chunk_index: int, **kwargs):
++        task_id = self._validate_task_id(task_id)
+         async with self._lock:
+             task = self._tasks.get(task_id)
+             if task and chunk_index < len(task["chunks"]):
+                 task["chunks"][chunk_index].update(kwargs)
+                 self._persist_unlocked(task_id)
+ 
+     async def set_chunk_audio(self, task_id: str, chunk_index: int, audio_path: str, duration: float = 0):
++        task_id = self._validate_task_id(task_id)
+         async with self._lock:
+             task = self._tasks.get(task_id)
+             if task and chunk_index < len(task["chunks"]):
+                 task["chunks"][chunk_index]["audio_path"] = audio_path
+                 task["chunks"][chunk_index]["duration"] = duration
+                 task["chunks"][chunk_index]["status"] = "done"
+                 self._persist_unlocked(task_id)
+ 
+     async def set_chunk_audio_with_quality(self, task_id: str, chunk_index: int, audio_path: str, duration: float, quality: dict):
++        task_id = self._validate_task_id(task_id)
+         async with self._lock:
+             task = self._tasks.get(task_id)
+             if task and chunk_index < len(task["chunks"]):
+                 chunk = task["chunks"][chunk_index]
+                 chunk["audio_path"] = audio_path
+@@ -760,18 +784,20 @@ class TaskManager:
+                     chunk["status"] = "done"
+                     chunk["warning"] = False
+                 self._persist_unlocked(task_id)
+ 
+     async def set_chunk_error(self, task_id: str, chunk_index: int, error: str):
++        task_id = self._validate_task_id(task_id)
+         async with self._lock:
+             task = self._tasks.get(task_id)
+             if task and chunk_index < len(task["chunks"]):
+                 task["chunks"][chunk_index]["status"] = "error"
+                 task["chunks"][chunk_index]["error"] = error
+                 self._persist_unlocked(task_id)
+ 
+     async def recalc_progress(self, task_id: str, extra_pct: int = 0):
++        task_id = self._validate_task_id(task_id)
+         async with self._lock:
+             task = self._tasks.get(task_id)
+             if not task or not task["chunks"]:
+                 return
+             total = len(task["chunks"])
+@@ -779,14 +805,16 @@ class TaskManager:
+             pct = 5 + int(80 * (done / total)) + extra_pct
+             task["progress"] = min(pct, 100)
+             self._persist_unlocked(task_id)
+ 
+     async def reset(self, task_id: str) -> bool:
++        task_id = self._validate_task_id(task_id)
+         async with self._lock:
+             return self._tasks.pop(task_id, None) is not None
+ 
+     async def set_chunks(self, task_id: str, chunks: list[dict]) -> bool:
++        task_id = self._validate_task_id(task_id)
+         async with self._lock:
+             task = self._tasks.get(task_id)
+             if task:
+                 task["chunks"] = chunks
+                 self._persist_unlocked(task_id)
+
+# NOTE: main.py had pre-existing uncommitted changes before C2-B2A2.
+# A git-generated stage-only diff for main.py is NOT safely reconstructable from current dirty worktree.
+# The B2A2-only main.py change is the trash_library_task validation-order block shown below (manual extraction from current source, NOT a git-generated patch).
+# CUMULATIVE main.py diff remains in implementation evidence: IMPLEMENTATION_PATCH.diff
+
+# MANUAL EXTRACT (current source lines 1866-1887, for review only)
+# @@ modules/voice/backend/main.py trash_library_task
+#  @app.post("/tts/library/{task_id}/trash")
+#  async def trash_library_task(task_id: str):
+# +    # Validate/contain task_id before any TaskManager manifest read/restore side effect.
+# +    try:
+# +        task_id = _task_id_or_400(task_id)
+# +    except HTTPException:
+# +        raise
+#      task = await task_manager.get(task_id)
+#      if _task_is_busy(task):
+#          raise HTTPException(409, "Khong the xoa task dang Generate, ghep hoac regenerate")
+#      async with TASK_MUTATION_LOCK:
+#          ... move_task()/reset() unchanged ...

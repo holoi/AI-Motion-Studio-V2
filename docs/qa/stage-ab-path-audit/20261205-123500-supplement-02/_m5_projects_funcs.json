@@ -1,0 +1,770 @@
+{
+  "file": "tools/m5_projects.py",
+  "totalLines": 1491,
+  "functions": [
+    {
+      "name": "utc_now",
+      "start": 56,
+      "end": 59,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "sha256_bytes",
+      "start": 60,
+      "end": 63,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "sha256_text",
+      "start": 64,
+      "end": 67,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "sha256_file",
+      "start": 68,
+      "end": 75,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_reserved",
+      "start": 76,
+      "end": 80,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "valid_id",
+      "start": 81,
+      "end": 84,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "new_id",
+      "start": 85,
+      "end": 89,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_check_id",
+      "start": 90,
+      "end": 95,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_check_task",
+      "start": 96,
+      "end": 103,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_check_filename",
+      "start": 104,
+      "end": 113,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_check_text",
+      "start": 114,
+      "end": 123,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_check_name",
+      "start": 124,
+      "end": 130,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_reject_unsafe_keys",
+      "start": 131,
+      "end": 142,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_is_path_key",
+      "start": 143,
+      "end": 147,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_check_manifest_paths",
+      "start": 148,
+      "end": 160,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_ensure_json",
+      "start": 161,
+      "end": 169,
+      "mutating": true,
+      "mutation_markers": [
+        "json.dump"
+      ],
+      "path_hints": []
+    },
+    {
+      "name": "locked",
+      "start": 170,
+      "end": 202,
+      "mutating": true,
+      "mutation_markers": [
+        "os.makedirs",
+        "os.remove",
+        "os.fdopen",
+        "write("
+      ],
+      "path_hints": [
+        "LOCK_FILE"
+      ]
+    },
+    {
+      "name": "_atomic_bytes",
+      "start": 203,
+      "end": 218,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_bytes",
+        "os.makedirs",
+        "os.replace",
+        "os.remove",
+        "tempfile.mkstemp",
+        "os.fdopen",
+        "write("
+      ],
+      "path_hints": []
+    },
+    {
+      "name": "_atomic_text",
+      "start": 219,
+      "end": 222,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_bytes",
+        "_atomic_text"
+      ],
+      "path_hints": []
+    },
+    {
+      "name": "_atomic_json",
+      "start": 223,
+      "end": 227,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_text",
+        "_atomic_json",
+        "json.dump"
+      ],
+      "path_hints": []
+    },
+    {
+      "name": "_read_json",
+      "start": 228,
+      "end": 235,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_read_text",
+      "start": 236,
+      "end": 243,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_goc_rel",
+      "start": 244,
+      "end": 250,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "project_dir",
+      "start": 251,
+      "end": 254,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "project_dir(",
+        "os.path.join(PROJECTS, _check_id(pid)"
+      ]
+    },
+    {
+      "name": "project_file",
+      "start": 255,
+      "end": 258,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "project_dir(",
+        "project_file("
+      ]
+    },
+    {
+      "name": "trash_dir",
+      "start": 259,
+      "end": 262,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "trash_dir(",
+        "os.path.join(TRASH, _check_id(pid)"
+      ]
+    },
+    {
+      "name": "versions_file",
+      "start": 263,
+      "end": 266,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "project_dir(",
+        "versions_file(",
+        "os.path.join(directory or project_dir(pid)"
+      ]
+    },
+    {
+      "name": "narration_file",
+      "start": 267,
+      "end": 270,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "project_dir(",
+        "narration_file(",
+        "os.path.join(directory or project_dir(pid)"
+      ]
+    },
+    {
+      "name": "_find_dir",
+      "start": 271,
+      "end": 281,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "os.path.join(PROJECTS, pid)",
+        "os.path.join(TRASH, pid)"
+      ]
+    },
+    {
+      "name": "_require_active",
+      "start": 282,
+      "end": 288,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "project_dir(",
+        "os.path.join(directory, 'project.json')"
+      ]
+    },
+    {
+      "name": "_meta",
+      "start": 289,
+      "end": 295,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "os.path.join(directory, 'project.json')"
+      ]
+    },
+    {
+      "name": "_is_trashed",
+      "start": 296,
+      "end": 299,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_wav_ok",
+      "start": 300,
+      "end": 303,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_mp3_ok",
+      "start": 304,
+      "end": 314,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_decode_audio",
+      "start": 315,
+      "end": 336,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_parse_srt",
+      "start": 337,
+      "end": 355,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_format_srt",
+      "start": 356,
+      "end": 369,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_clean_narration",
+      "start": 370,
+      "end": 407,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_current_script",
+      "start": 408,
+      "end": 413,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "os.path.join(directory, 'script', 'current.txt')"
+      ]
+    },
+    {
+      "name": "_is_stale",
+      "start": 414,
+      "end": 420,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "narration_file("
+      ]
+    },
+    {
+      "name": "_bytes_report",
+      "start": 421,
+      "end": 443,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_director_render",
+      "start": 444,
+      "end": 475,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "os.path.join(DIRECTOR_PROJECTS, ident, 'render.json')"
+      ]
+    },
+    {
+      "name": "compute_status",
+      "start": 476,
+      "end": 555,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "narration_file(",
+        "os.path.join(directory, 'voice', 'final.wav')",
+        "os.path.join(directory, 'voice', 'final.mp3')",
+        "os.path.join(directory, 'voice', 'final.srt')",
+        "os.path.join(directory, 'voice', 'tasks')",
+        "os.path.join(directory, 'context', 'context.json')",
+        "os.path.join(directory, 'director', 'plan.json')",
+        "os.path.join(directory, 'director', 'validation.json')"
+      ]
+    },
+    {
+      "name": "get",
+      "start": 556,
+      "end": 595,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "versions_file(",
+        "narration_file(",
+        "os.path.join(directory, 'voice', 'final.wav')",
+        "os.path.join(directory, 'voice', 'final.mp3')",
+        "os.path.join(directory, 'voice', 'final.srt')"
+      ]
+    },
+    {
+      "name": "list_all",
+      "start": 596,
+      "end": 609,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "os.path.join(PROJECTS, pid, 'project.json')",
+        "os.path.join(TRASH, pid, 'project.json')"
+      ]
+    },
+    {
+      "name": "create",
+      "start": 610,
+      "end": 646,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_text",
+        "_atomic_json",
+        "os.makedirs"
+      ],
+      "path_hints": [
+        "project_dir(",
+        "project_file(",
+        "versions_file(",
+        "narration_file(",
+        "os.path.join(PROJECTS, pid)",
+        "os.path.join(TRASH, pid)",
+        "os.path.join(directory, *part.split('/')",
+        "os.path.join(directory, 'script', 'versions', selected + '.txt')"
+      ]
+    },
+    {
+      "name": "update_settings",
+      "start": 647,
+      "end": 682,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_json"
+      ],
+      "path_hints": [
+        "os.path.join(directory, 'project.json')"
+      ]
+    },
+    {
+      "name": "_save_script_unlocked",
+      "start": 683,
+      "end": 716,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_text",
+        "_atomic_json"
+      ],
+      "path_hints": [
+        "project_file(",
+        "versions_file(",
+        "os.path.join(directory, 'script', 'versions', version_id + '.txt')",
+        "os.path.join(directory, 'script', 'current.txt')"
+      ]
+    },
+    {
+      "name": "save_script",
+      "start": 717,
+      "end": 724,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "select_version",
+      "start": 725,
+      "end": 750,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_text",
+        "_atomic_json"
+      ],
+      "path_hints": [
+        "project_file(",
+        "versions_file(",
+        "os.path.join(directory, 'script', 'versions', version_id + '.txt')",
+        "os.path.join(directory, 'script', 'current.txt')"
+      ]
+    },
+    {
+      "name": "get_narration",
+      "start": 751,
+      "end": 758,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": [
+        "narration_file("
+      ]
+    },
+    {
+      "name": "attach_narration",
+      "start": 759,
+      "end": 828,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_bytes",
+        "_atomic_text",
+        "_atomic_json",
+        "os.makedirs"
+      ],
+      "path_hints": [
+        "project_file(",
+        "narration_file(",
+        "os.path.join(directory, 'voice')",
+        "os.path.join(voice, 'final.wav')",
+        "os.path.join(voice, 'final.mp3')",
+        "os.path.join(voice, 'final.srt')",
+        "os.path.join(directory, 'script', 'current.txt')",
+        "os.path.join(voice, 'manifest.json')"
+      ]
+    },
+    {
+      "name": "import_audio",
+      "start": 829,
+      "end": 869,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_bytes",
+        "_atomic_json"
+      ],
+      "path_hints": [
+        "os.path.join(directory, 'voice', 'imports', name)",
+        "os.path.join(directory, 'voice', 'imports', 'index.json')"
+      ]
+    },
+    {
+      "name": "handoff_to_director",
+      "start": 870,
+      "end": 986,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_bytes",
+        "_atomic_text",
+        "_atomic_json",
+        "os.makedirs",
+        "os.remove",
+        "json.dump"
+      ],
+      "path_hints": [
+        "os.path.join(directory, 'voice', 'final.mp3')",
+        "os.path.join(directory, 'voice', 'final.srt')",
+        "os.path.join(DIRECTOR_PROJECTS, legacy_id + '.json')",
+        "os.path.join(DIRECTOR_PROJECTS, legacy_id)",
+        "os.path.join(target_dir, 'narration.json')",
+        "os.path.join(target_dir, 'audio', 'final.mp3')",
+        "os.path.join(target_dir, 'audio', 'final.srt')",
+        "os.path.join(target_dir, 'subtitles.srt')"
+      ]
+    },
+    {
+      "name": "_package_name",
+      "start": 987,
+      "end": 994,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "export_package",
+      "start": 995,
+      "end": 1017,
+      "mutating": true,
+      "mutation_markers": [
+        "json.dump",
+        "writestr",
+        "write("
+      ],
+      "path_hints": []
+    },
+    {
+      "name": "delete_output",
+      "start": 1018,
+      "end": 1095,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_json",
+        "os.makedirs",
+        "os.replace"
+      ],
+      "path_hints": [
+        "os.path.join(ROOT, *candidate.split('/')",
+        "os.path.join(directory, 'render')",
+        "os.path.join(directory, 'output')",
+        "os.path.join(ROOT, 'v2', 'output')",
+        "os.path.join(DIRECTOR_PROJECTS, legacy)",
+        "os.path.join(directory, '.trash-outputs')",
+        "os.path.join(directory, 'render', 'output-audit.json')"
+      ]
+    },
+    {
+      "name": "_validate_member",
+      "start": 1096,
+      "end": 1106,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "_rewrite_ids",
+      "start": 1107,
+      "end": 1134,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_json"
+      ],
+      "path_hints": []
+    },
+    {
+      "name": "import_package",
+      "start": 1135,
+      "end": 1219,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_bytes",
+        "_atomic_json",
+        "os.makedirs",
+        "os.replace",
+        "shutil.rmtree"
+      ],
+      "path_hints": [
+        "project_dir(",
+        "os.path.join(PROJECTS, '.stage-' + new_pid)",
+        "os.path.join(staging, *name.split('/')",
+        "os.path.join(staging, 'project.json')"
+      ]
+    },
+    {
+      "name": "rename",
+      "start": 1220,
+      "end": 1229,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_json"
+      ],
+      "path_hints": [
+        "project_file("
+      ]
+    },
+    {
+      "name": "duplicate",
+      "start": 1230,
+      "end": 1264,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_json",
+        "os.makedirs",
+        "os.replace",
+        "shutil.rmtree"
+      ],
+      "path_hints": [
+        "project_dir(",
+        "os.path.join(PROJECTS, '.stage-' + target_id)",
+        "os.path.join(staging, rel_root)",
+        "os.path.join(staging, 'project.json')"
+      ]
+    },
+    {
+      "name": "trash",
+      "start": 1265,
+      "end": 1280,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_json",
+        "os.makedirs",
+        "os.replace"
+      ],
+      "path_hints": [
+        "trash_dir(",
+        "project_file("
+      ]
+    },
+    {
+      "name": "restore",
+      "start": 1281,
+      "end": 1296,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_json",
+        "os.replace"
+      ],
+      "path_hints": [
+        "project_dir(",
+        "trash_dir(",
+        "os.path.join(source, 'project.json')"
+      ]
+    },
+    {
+      "name": "delete_permanent",
+      "start": 1297,
+      "end": 1314,
+      "mutating": true,
+      "mutation_markers": [
+        "shutil.rmtree"
+      ],
+      "path_hints": [
+        "os.path.join(PROJECTS, pid)",
+        "os.path.join(TRASH, pid)"
+      ]
+    },
+    {
+      "name": "_smoke_audio",
+      "start": 1315,
+      "end": 1324,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    },
+    {
+      "name": "smoke",
+      "start": 1325,
+      "end": 1482,
+      "mutating": true,
+      "mutation_markers": [
+        "_atomic_json",
+        "os.remove",
+        "shutil.rmtree",
+        "json.dump"
+      ],
+      "path_hints": [
+        "project_dir(",
+        "trash_dir(",
+        "os.path.join(DIRECTOR_PROJECTS, legacy_id + '.json')",
+        "os.path.join(DIRECTOR_PROJECTS, legacy_id, *part.split('/')",
+        "os.path.join(PROJECTS, item)",
+        "os.path.join(TRASH, item)",
+        "os.path.join(DIRECTOR_PROJECTS, legacy_id)",
+        "LOCK_FILE"
+      ]
+    },
+    {
+      "name": "main",
+      "start": 1483,
+      "end": 1491,
+      "mutating": false,
+      "mutation_markers": [],
+      "path_hints": []
+    }
+  ]
+}

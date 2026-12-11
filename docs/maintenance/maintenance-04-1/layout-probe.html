@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0">
+<iframe id="f" src="/v2/storage.html" style="width:100vw;height:100vh;border:0"></iframe>
+<pre id="result">PENDING</pre><script>
+const q = new URLSearchParams(location.search);
+const reqW = Number(q.get('w')) || 0, reqH = Number(q.get('h')) || 0;
+const frame = document.getElementById('f');
+if (reqW) frame.style.width = reqW + 'px';
+if (reqH) frame.style.height = reqH + 'px';
+const rects = (els) => Array.from(els).map(e => e.getBoundingClientRect());
+const overlap = (a, b) => a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1;
+setTimeout(() => {
+  const doc = document.getElementById('f').contentDocument;
+  const win = document.getElementById('f').contentWindow;
+  const out = {requested: [reqW, reqH], viewport: [win.innerWidth, win.innerHeight], checks: []};
+  const stats = doc.querySelectorAll('.m5-stat b');
+  out.checks.push({name: 'summary_cards_rendered', ok: stats.length >= 10, count: stats.length});
+  out.checks.push({name: 'summary_numbers_not_clipped', ok: Array.from(stats).every(e => e.scrollWidth <= e.clientWidth + 1),
+    widths: Array.from(stats).map(e => [e.scrollWidth, e.clientWidth])});
+  const nums = doc.querySelectorAll('.m5-stat small .num');
+  out.checks.push({name: 'exact_bytes_nowrap', ok: Array.from(nums).every(e => e.scrollWidth <= e.clientWidth + 1), count: nums.length});
+  let kvBad = 0, kvTotal = 0;
+  doc.querySelectorAll('.storage-card .storage-kv').forEach(kv => {
+    const cells = kv.children; if (cells.length < 2) return;
+    kvTotal++; const [a, b] = [cells[0].getBoundingClientRect(), cells[1].getBoundingClientRect()];
+    if (overlap(a, b)) kvBad++;
+  });
+  out.checks.push({name: 'candidate_fields_no_overlap', ok: kvBad === 0 && kvTotal > 0, bad: kvBad, total: kvTotal});
+  let rowBad = 0, rowTotal = 0;
+  doc.querySelectorAll('.storage-archive-row').forEach(row => {
+    const r = rects(row.children); rowTotal++;
+    for (let i = 1; i < r.length; i++) if (overlap(r[i - 1], r[i])) rowBad++;
+  });
+  out.checks.push({name: 'archive_fields_no_overlap', ok: rowBad === 0 && rowTotal >= 20, bad: rowBad, total: rowTotal});
+  out.checks.push({name: 'no_horizontal_overflow', ok: doc.documentElement.scrollWidth <= win.innerWidth + 1,
+    scrollWidth: doc.documentElement.scrollWidth, viewportWidth: win.innerWidth});
+  out.checks.push({name: 'scope_explanation_visible', ok: !!doc.getElementById('candidateScope') && !doc.getElementById('candidateScope').hidden});
+  document.getElementById('result').textContent = JSON.stringify(out);
+}, 5000);
+</script></body>

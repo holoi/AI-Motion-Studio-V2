@@ -1,0 +1,2576 @@
+{
+ "givenPair": {
+  "size": 1126198,
+  "sha256": "bba041e80fd394da5c485dd128a77d97976a095f5cd120400180824c2d78906e",
+  "paths": [
+   "v2/output/m5-8-2-anthropomorphic-dialogue.mp4",
+   "v2/output/m582_anthro_dialogue-director-v2-9b3b8d71af71.mp4"
+  ],
+  "verification": [
+   {
+    "path": "v2/output/m5-8-2-anthropomorphic-dialogue.mp4",
+    "exists": true,
+    "size": 1126198,
+    "sha256": "bba041e80fd394da5c485dd128a77d97976a095f5cd120400180824c2d78906e",
+    "sizeMatches": true,
+    "hashMatches": true
+   },
+   {
+    "path": "v2/output/m582_anthro_dialogue-director-v2-9b3b8d71af71.mp4",
+    "exists": true,
+    "size": 1126198,
+    "sha256": "bba041e80fd394da5c485dd128a77d97976a095f5cd120400180824c2d78906e",
+    "sizeMatches": true,
+    "hashMatches": true
+   }
+  ]
+ },
+ "groups": [
+  {
+   "size": 840492,
+   "ext": ".txt",
+   "sha256": "3154bac52db3238b7e9fd23bbd319713245505d8e517f92f13502e32059ca97f",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/txt/typosquat.txt",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/txt/typosquat.txt",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/txt/typosquat.txt",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/txt/typosquat.txt",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/txt/typosquat.txt",
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/txt/typosquat.txt",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/txt/typosquat.txt",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/txt/typosquat.txt",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/txt/typosquat.txt",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/txt/typosquat.txt",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/txt/typosquat.txt",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/txt/typosquat.txt"
+   ],
+   "removableCount": 10,
+   "potentialSavingsBytes": 8404920
+  },
+  {
+   "size": 1842198,
+   "ext": ".mp3",
+   "sha256": "8bfeadce40d6e526b092f58640b6b8f627d3b98b1110ddac1cc7d2cae5bb8aa5",
+   "canonicalCandidate": "evidence/m5-1/m5-1-pilot-voice.mp3",
+   "paths": [
+    "evidence/m5-1/m5-1-pilot-voice.mp3",
+    "modules/voice/data/audio/206883da9a6a/final.mp3",
+    "v2/data/director/projects/m5_2_timing_probe/audio/final.mp3",
+    "v2/data/director/projects/m5_p877be90ae19/audio/final.mp3",
+    "v2/projects/p877be90ae19/voice/final.mp3"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 7368792
+  },
+  {
+   "size": 6314534,
+   "ext": ".mp4",
+   "sha256": "d5ab0db04f606a503ddef5dea80c559654216a5d34f3a9794977074dc9185b86",
+   "canonicalCandidate": "evidence/m3-1-family-story.mp4",
+   "paths": [
+    "evidence/m3-1-family-story.mp4",
+    "v2/output/m3-1-family-story.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 6314534
+  },
+  {
+   "size": 6063457,
+   "ext": ".mp4",
+   "sha256": "7402c072b6c5df0fa946f67addd09acee8a29fd0e36337752ecf26099f191f38",
+   "canonicalCandidate": "evidence/m3-family-story.mp4",
+   "paths": [
+    "evidence/m3-family-story.mp4",
+    "v2/output/m3-family-story.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 6063457
+  },
+  {
+   "size": 2027786,
+   "ext": ".wav",
+   "sha256": "3e12bdc7c8d6747aae2a18ae0c88f6d51d5f6f87578f90b5801915fa8586407b",
+   "canonicalCandidate": "evidence/m5-1/m5-1-pilot-voice.wav",
+   "paths": [
+    "evidence/m5-1/m5-1-pilot-voice.wav",
+    "modules/voice/data/audio/206883da9a6a/final.wav",
+    "v2/projects/p877be90ae19/voice/final.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 4055572
+  },
+  {
+   "size": 503684,
+   "ext": ".mp3",
+   "sha256": "20c54c45db6d98d8045e11a6ee1ecd4c09d06dcaade4d292939ad91294051e0d",
+   "canonicalCandidate": "docs/qa/m5-5-evidence/dialogue-final.mp3",
+   "paths": [
+    "docs/qa/m5-5-evidence/dialogue-final.mp3",
+    "modules/voice/data/audio/634319544d2c/final.mp3",
+    "modules/voice/data/audio/d46f710933ea/final.mp3",
+    "v2/data/director/projects/m5_p6fd18ed3191/audio/final.mp3",
+    "v2/projects/p6e52d29cd9b/voice/final.mp3",
+    "v2/projects/p6fd18ed3191/voice/final.mp3",
+    "v2/projects/pa274f8e7f56/voice/final.mp3",
+    "v2/projects/pb958e9a0d46/voice/final.mp3",
+    "v2/projects/peeaf7ea52a9/voice/final.mp3"
+   ],
+   "removableCount": 8,
+   "potentialSavingsBytes": 4029472
+  },
+  {
+   "size": 552562,
+   "ext": ".wav",
+   "sha256": "e8faae807cedda12e45d3d8e049440603978fb8a7b8c48f27583cb2919adc635",
+   "canonicalCandidate": "docs/qa/m5-5-evidence/dialogue-final.wav",
+   "paths": [
+    "docs/qa/m5-5-evidence/dialogue-final.wav",
+    "modules/voice/data/audio/634319544d2c/final.wav",
+    "modules/voice/data/audio/d46f710933ea/final.wav",
+    "v2/projects/p6e52d29cd9b/voice/final.wav",
+    "v2/projects/p6fd18ed3191/voice/final.wav",
+    "v2/projects/pa274f8e7f56/voice/final.wav",
+    "v2/projects/pb958e9a0d46/voice/final.wav",
+    "v2/projects/peeaf7ea52a9/voice/final.wav"
+   ],
+   "removableCount": 7,
+   "potentialSavingsBytes": 3867934
+  },
+  {
+   "size": 245804,
+   "ext": ".wav",
+   "sha256": "f103cbc6343f9e70070540e6bd7eab384a41c2e92ecac49644dcde4ee07f3f75",
+   "canonicalCandidate": "examples/voiceover/voice.wav",
+   "paths": [
+    "examples/voiceover/voice.wav",
+    "tmp/tmp0qeoc6km/built/voice.wav",
+    "tmp/tmp0qeoc6km/staged/voice.wav",
+    "tmp/tmpqijxjggc/auto/voice.wav",
+    "tmp/tmpqijxjggc/bad/voice.wav",
+    "tmp/tmpqijxjggc/built/voice.wav",
+    "tmp/tmpqijxjggc/staged/voice.wav",
+    "tmp/tmpu9tbh8rk/auto/voice.wav",
+    "tmp/tmpu9tbh8rk/bad/voice.wav",
+    "tmp/tmpu9tbh8rk/built/voice.wav",
+    "tmp/tmpu9tbh8rk/staged/voice.wav",
+    "tmp/tmpx9h76gfl/auto/voice.wav",
+    "tmp/tmpx9h76gfl/bad/voice.wav",
+    "tmp/tmpx9h76gfl/built/voice.wav",
+    "tmp/tmpx9h76gfl/staged/voice.wav",
+    "v2/scenes/test-scene/voice.wav"
+   ],
+   "removableCount": 15,
+   "potentialSavingsBytes": 3687060
+  },
+  {
+   "size": 3674022,
+   "ext": ".mp4",
+   "sha256": "a7dd5f3942c9940028551b3b96144bd5bc170bd04f8c53211522941ddbd2d448",
+   "canonicalCandidate": "evidence/m3-1-vertical-story.mp4",
+   "paths": [
+    "evidence/m3-1-vertical-story.mp4",
+    "v2/output/m3-1-vertical-story.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 3674022
+  },
+  {
+   "size": 3578679,
+   "ext": ".mp4",
+   "sha256": "75facb5e87afaa8b67d04990de75f64e680fe2d14fa8b2995dfb36d8d35c7102",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/verification-reel-young_man.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/reel-young_man.mp4",
+    "evidence/m5-1-actions/videos/verification-reel-young_man.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 3578679
+  },
+  {
+   "size": 3088537,
+   "ext": ".mp4",
+   "sha256": "824c8dbbe798abffcf95ba7e919c96bfa8531d71d32695cb46269bef245d1520",
+   "canonicalCandidate": "evidence/m3-vertical-story.mp4",
+   "paths": [
+    "evidence/m3-vertical-story.mp4",
+    "v2/output/m3-vertical-story.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 3088537
+  },
+  {
+   "size": 2635245,
+   "ext": ".json",
+   "sha256": "246c7c41b38463721c0476e2659f7fda73bca7c9408ab244be2fbbc716db00d2",
+   "canonicalCandidate": "tmp/chrome-run-fkvtodv8/ActorSafetyLists/9.8200.9609/listdata.json",
+   "paths": [
+    "tmp/chrome-run-fkvtodv8/ActorSafetyLists/9.8200.9609/listdata.json",
+    "tmp/chrome-run-szdshqyx/ActorSafetyLists/9.8200.9609/listdata.json"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 2635245
+  },
+  {
+   "size": 864173,
+   "ext": ".mp3",
+   "sha256": "fba54d7f7138200da2272506b15df40fb641a1ac3186e12a1fd5d6bdead3644b",
+   "canonicalCandidate": "evidence/qa-fixtures/A/voice.mp3",
+   "paths": [
+    "evidence/qa-fixtures/A/voice.mp3",
+    "modules/voice/data/audio/3a74909b2513/final.mp3",
+    "v2/data/director/projects/m5_pd28702ad7b4/audio/final.mp3",
+    "v2/projects/pd28702ad7b4/voice/final.mp3"
+   ],
+   "removableCount": 3,
+   "potentialSavingsBytes": 2592519
+  },
+  {
+   "size": 851635,
+   "ext": ".mp3",
+   "sha256": "a19858825b931cbb0dda1d65b5526e3c199f4f2e88e88a8a626fc94e020b4922",
+   "canonicalCandidate": "evidence/qa-fixtures/B/voice.mp3",
+   "paths": [
+    "evidence/qa-fixtures/B/voice.mp3",
+    "modules/voice/data/audio/5a9276e98e81/final.mp3",
+    "v2/data/director/projects/m5_pbfd1423419c/audio/final.mp3",
+    "v2/projects/pbfd1423419c/voice/final.mp3"
+   ],
+   "removableCount": 3,
+   "potentialSavingsBytes": 2554905
+  },
+  {
+   "size": 2241637,
+   "ext": ".mp4",
+   "sha256": "885c1d4997c777295d993228ad7359bd2cda4e69e608577072c261d753424055",
+   "canonicalCandidate": "evidence/qa-fixtures/A/fixture-A.mp4",
+   "paths": [
+    "evidence/qa-fixtures/A/fixture-A.mp4",
+    "v2/output/m5_pd28702ad7b4-director-v2-0a62c16290cc.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 2241637
+  },
+  {
+   "size": 2179595,
+   "ext": ".png",
+   "sha256": "09154c6e0ceb5fb32ec8482a597f303e84d53ee6004e274952944e3a50f012f6",
+   "canonicalCandidate": "tmp/pet-seen-4bsdd52g/care-pet1-a.png",
+   "paths": [
+    "tmp/pet-seen-4bsdd52g/care-pet1-a.png",
+    "tmp/pet-seen-_c5bsqjt/care-pet1-a.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 2179595
+  },
+  {
+   "size": 2175328,
+   "ext": ".png",
+   "sha256": "82ffbc0e691be4dfb265d8544fafa9c72222b63208060f1e93c97467f65569c4",
+   "canonicalCandidate": "tmp/pet-seen-4bsdd52g/care-pet0-a.png",
+   "paths": [
+    "tmp/pet-seen-4bsdd52g/care-pet0-a.png",
+    "tmp/pet-seen-_c5bsqjt/care-pet0-a.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 2175328
+  },
+  {
+   "size": 2170854,
+   "ext": ".png",
+   "sha256": "e7bfac7c0d819a022273fa354358290a738bbb06a79a1d69d3980ac74f828e4a",
+   "canonicalCandidate": "tmp/pet-seen-4bsdd52g/care-pet1-c.png",
+   "paths": [
+    "tmp/pet-seen-4bsdd52g/care-pet1-c.png",
+    "tmp/pet-seen-_c5bsqjt/care-pet1-c.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 2170854
+  },
+  {
+   "size": 2165978,
+   "ext": ".png",
+   "sha256": "010a9864b424d4bc2cfb098725105a2244eff0b9ab7fef62b6885d9d3b1e14f1",
+   "canonicalCandidate": "tmp/pet-seen-4bsdd52g/care-pet0-c.png",
+   "paths": [
+    "tmp/pet-seen-4bsdd52g/care-pet0-c.png",
+    "tmp/pet-seen-_c5bsqjt/care-pet0-c.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 2165978
+  },
+  {
+   "size": 2150774,
+   "ext": ".png",
+   "sha256": "9bd9c934911564fe1c77f999bd13212c40b165c613a040c7abf09b0b41e4bedc",
+   "canonicalCandidate": "tmp/pet-seen-4bsdd52g/care-pet1-b.png",
+   "paths": [
+    "tmp/pet-seen-4bsdd52g/care-pet1-b.png",
+    "tmp/pet-seen-_c5bsqjt/care-pet1-b.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 2150774
+  },
+  {
+   "size": 2146466,
+   "ext": ".png",
+   "sha256": "f2ca175843cc21f5d987a2c3ccbe4bf839f68dec1cc68537f3639eed87e14927",
+   "canonicalCandidate": "tmp/pet-seen-4bsdd52g/care-pet0-b.png",
+   "paths": [
+    "tmp/pet-seen-4bsdd52g/care-pet0-b.png",
+    "tmp/pet-seen-_c5bsqjt/care-pet0-b.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 2146466
+  },
+  {
+   "size": 2122271,
+   "ext": ".png",
+   "sha256": "3341fbbe5c94f95557008016e1c3c6237faae28dd61a958f80b7e2141ca73583",
+   "canonicalCandidate": "tmp/pet-seen-4bsdd52g/care-pet0-e.png",
+   "paths": [
+    "tmp/pet-seen-4bsdd52g/care-pet0-e.png",
+    "tmp/pet-seen-_c5bsqjt/care-pet0-e.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 2122271
+  },
+  {
+   "size": 2121459,
+   "ext": ".png",
+   "sha256": "c9e0f2f1918c649de37dcfafad4f7551034be5021ecb98e4bf482e888becbc27",
+   "canonicalCandidate": "tmp/pet-seen-4bsdd52g/care-pet0-d.png",
+   "paths": [
+    "tmp/pet-seen-4bsdd52g/care-pet0-d.png",
+    "tmp/pet-seen-_c5bsqjt/care-pet0-d.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 2121459
+  },
+  {
+   "size": 2089495,
+   "ext": ".mp4",
+   "sha256": "36406f14f8d0d915b3eecd9ba64947e008cd7bd4bcc1a099d5a174ce69198f5e",
+   "canonicalCandidate": "evidence/m5-1-animation-quality/action-review/action-review-young_man.mp4",
+   "paths": [
+    "evidence/m5-1-animation-quality/action-review/action-review-young_man.mp4",
+    "evidence/m5-1-animation-quality/action-review/reel-work/reel-young_man/reel-young_man.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 2089495
+  },
+  {
+   "size": 504728,
+   "ext": ".mp3",
+   "sha256": "9e900da7680a91b87130375ef215488a4800c73e695a4a22f5a21469d7bad4d9",
+   "canonicalCandidate": "v2/projects/p26def00b958/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/256bdd1f661e/final.mp3",
+    "v2/data/director/projects/m582_anthro_dialogue/audio/final.mp3",
+    "v2/data/director/projects/m5_p26def00b958/audio/final.mp3",
+    "v2/data/director/projects/m5_pm58anthroqa/audio/final.mp3",
+    "v2/projects/p26def00b958/voice/final.mp3"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 2018912
+  },
+  {
+   "size": 1941986,
+   "ext": ".mp4",
+   "sha256": "196623a69587d8a98a8e9c8f31bda69a0a15e740eac3a3ed6ae3978547af308e",
+   "canonicalCandidate": "evidence/qa-fixtures/B/fixture-B.mp4",
+   "paths": [
+    "evidence/qa-fixtures/B/fixture-B.mp4",
+    "v2/output/m5_p96a990dc9ba-director-v2-28b9c8acbdd6.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 1941986
+  },
+  {
+   "size": 949638,
+   "ext": ".wav",
+   "sha256": "7719555c8456b3d470fcb07648603697e0a1cc58e4e417f871d6fed1257767e1",
+   "canonicalCandidate": "evidence/qa-fixtures/A/voice.wav",
+   "paths": [
+    "evidence/qa-fixtures/A/voice.wav",
+    "modules/voice/data/audio/3a74909b2513/final.wav",
+    "v2/projects/pd28702ad7b4/voice/final.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1899276
+  },
+  {
+   "size": 936146,
+   "ext": ".wav",
+   "sha256": "8ffe74d977101d803322705ae31246346734712e6bd880e6dc1509d94d11b3f7",
+   "canonicalCandidate": "evidence/qa-fixtures/B/voice.wav",
+   "paths": [
+    "evidence/qa-fixtures/B/voice.wav",
+    "modules/voice/data/audio/5a9276e98e81/final.wav",
+    "v2/projects/pbfd1423419c/voice/final.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1872292
+  },
+  {
+   "size": 876712,
+   "ext": ".mp3",
+   "sha256": "6c8b2bfa5dff2ed1dcd05dddb80382f965ea8c0c6f8d91e3797690867b23508b",
+   "canonicalCandidate": "v2/projects/pe443b86a8b0/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/865337f3530c/final.mp3",
+    "v2/data/director/projects/m5_pe443b86a8b0/audio/final.mp3",
+    "v2/projects/pe443b86a8b0/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1753424
+  },
+  {
+   "size": 871488,
+   "ext": ".mp3",
+   "sha256": "992c22998ab09df7211aeb5ced2ca2d878ad39584687b2a934a6e5b0230d23de",
+   "canonicalCandidate": "v2/projects/p035ab801dd8/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/1fa22999ba03/final.mp3",
+    "v2/data/director/projects/m5_p035ab801dd8/audio/final.mp3",
+    "v2/projects/p035ab801dd8/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1742976
+  },
+  {
+   "size": 870443,
+   "ext": ".mp3",
+   "sha256": "6b6ec5b515aee21ec5aa1d29f5aa5ffb9ec5d67d0a2532895ca0bd387e88d621",
+   "canonicalCandidate": "v2/projects/p638b7ff7e72/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/48fc09f56653/final.mp3",
+    "v2/data/director/projects/m5_p638b7ff7e72/audio/final.mp3",
+    "v2/projects/p638b7ff7e72/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1740886
+  },
+  {
+   "size": 870443,
+   "ext": ".mp3",
+   "sha256": "7e2477bc7f7d6428a81c8210e3879c53b96b2d651480144b60dd0517a571e937",
+   "canonicalCandidate": "v2/projects/pd377dc38561/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/f530ce268529/final.mp3",
+    "v2/data/director/projects/m5_pd377dc38561/audio/final.mp3",
+    "v2/projects/pd377dc38561/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1740886
+  },
+  {
+   "size": 868353,
+   "ext": ".mp3",
+   "sha256": "78c4641c31581ee1466a3c4d945baff085bced5530b4a2bcf585a6911fd6e310",
+   "canonicalCandidate": "v2/projects/p3f944574fee/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/a5a063dcbb84/final.mp3",
+    "v2/data/director/projects/m5_p3f944574fee/audio/final.mp3",
+    "v2/projects/p3f944574fee/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1736706
+  },
+  {
+   "size": 866263,
+   "ext": ".mp3",
+   "sha256": "31d3a01f57503af997bb40b22e5d18223eeb5eed3d983e4c55f339b2197146d8",
+   "canonicalCandidate": "v2/projects/pac22cd3a579/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/ed246bd350da/final.mp3",
+    "v2/data/director/projects/m5_pac22cd3a579/audio/final.mp3",
+    "v2/projects/pac22cd3a579/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1732526
+  },
+  {
+   "size": 865218,
+   "ext": ".mp3",
+   "sha256": "009f4076da600fecdc51b7a12c0836a80e02f4b88b8b468f6d4b25fe166fcc2f",
+   "canonicalCandidate": "v2/projects/pf6e616dbbdd/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/4136d54f195b/final.mp3",
+    "v2/data/director/projects/m5_pf6e616dbbdd/audio/final.mp3",
+    "v2/projects/pf6e616dbbdd/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1730436
+  },
+  {
+   "size": 865218,
+   "ext": ".mp3",
+   "sha256": "45e4405ea7d0ea2708b0fd45fcafdf1664a294ed07c2af13c3910bd19bca0e73",
+   "canonicalCandidate": "v2/projects/p3aa17432af5/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/0b924b44f865/final.mp3",
+    "v2/data/director/projects/m5_p3aa17432af5/audio/final.mp3",
+    "v2/projects/p3aa17432af5/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1730436
+  },
+  {
+   "size": 865218,
+   "ext": ".mp3",
+   "sha256": "5aa17be6702e69e7e312716974f2c0d232f156ef14a9368e4f769b8894832141",
+   "canonicalCandidate": "v2/projects/p420580935c5/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/78cc9477b772/final.mp3",
+    "v2/data/director/projects/m5_p420580935c5/audio/final.mp3",
+    "v2/projects/p420580935c5/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1730436
+  },
+  {
+   "size": 865218,
+   "ext": ".mp3",
+   "sha256": "fbb5b3127c509da7fd63bbd7ce01051a1e0285e8214049685982232bf8ea08b9",
+   "canonicalCandidate": "v2/projects/pfff52b12982/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/b1d10e18b4ca/final.mp3",
+    "v2/data/director/projects/m5_pfff52b12982/audio/final.mp3",
+    "v2/projects/pfff52b12982/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1730436
+  },
+  {
+   "size": 864173,
+   "ext": ".mp3",
+   "sha256": "1421e67a6158485d59393c6db50bd9c08d3e82964b07335e6f9bd8991c234b7c",
+   "canonicalCandidate": "v2/projects/p756aaf753ea/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/032d35e76625/final.mp3",
+    "v2/data/director/projects/m5_p756aaf753ea/audio/final.mp3",
+    "v2/projects/p756aaf753ea/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1728346
+  },
+  {
+   "size": 864173,
+   "ext": ".mp3",
+   "sha256": "7dfa9b6efd256dba380d6df3951ebc0cb3cf5bdc82d4cd243ec1c2dbe3b58df1",
+   "canonicalCandidate": "v2/projects/p1e2a22e7e8c/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/62722712203d/final.mp3",
+    "v2/data/director/projects/m5_p1e2a22e7e8c/audio/final.mp3",
+    "v2/projects/p1e2a22e7e8c/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1728346
+  },
+  {
+   "size": 863128,
+   "ext": ".mp3",
+   "sha256": "1401e3d47029cbe27aa3a5a739131111831a9bdb86ac123257da4b247232fc89",
+   "canonicalCandidate": "v2/projects/peae2295e392/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/8d335324cdc4/final.mp3",
+    "v2/data/director/projects/m5_peae2295e392/audio/final.mp3",
+    "v2/projects/peae2295e392/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1726256
+  },
+  {
+   "size": 859994,
+   "ext": ".mp3",
+   "sha256": "47a0464fee83c1d3054391642f6d38fb5eb568498538dac05c6740ed06d68bf0",
+   "canonicalCandidate": "v2/projects/pf03c2272471/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/f761b59b5643/final.mp3",
+    "v2/data/director/projects/m5_pf03c2272471/audio/final.mp3",
+    "v2/projects/pf03c2272471/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1719988
+  },
+  {
+   "size": 859994,
+   "ext": ".mp3",
+   "sha256": "887b4e870eac402b7b61d64b64603c14fef35b20bf02c9d5bcc19dca8086e4c7",
+   "canonicalCandidate": "v2/projects/p8d00a28f901/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/b2b454bcaf07/final.mp3",
+    "v2/data/director/projects/m5_p8d00a28f901/audio/final.mp3",
+    "v2/projects/p8d00a28f901/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1719988
+  },
+  {
+   "size": 858949,
+   "ext": ".mp3",
+   "sha256": "ceb5c219f4082dbcaa73a9e8bbec910a45633e625f38f0fbe7e6311a57ed628a",
+   "canonicalCandidate": "v2/projects/p868438c91da/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/c5dd383a3828/final.mp3",
+    "v2/data/director/projects/m5_p868438c91da/audio/final.mp3",
+    "v2/projects/p868438c91da/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1717898
+  },
+  {
+   "size": 849545,
+   "ext": ".mp3",
+   "sha256": "ee22f969956680cff31449b81beabadb7cf380b19093597597587698c41536aa",
+   "canonicalCandidate": "v2/projects/p32552f7cc58/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/d9fd81eeacd9/final.mp3",
+    "v2/data/director/projects/m5_p32552f7cc58/audio/final.mp3",
+    "v2/projects/p32552f7cc58/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1699090
+  },
+  {
+   "size": 848500,
+   "ext": ".mp3",
+   "sha256": "6474fe59316e73c2e11fd3dc900c4bb19a962372a56d16af978c18690d2f19b2",
+   "canonicalCandidate": "v2/projects/p092d737a4c0/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/0465c7314756/final.mp3",
+    "v2/data/director/projects/m5_p092d737a4c0/audio/final.mp3",
+    "v2/projects/p092d737a4c0/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1697000
+  },
+  {
+   "size": 847455,
+   "ext": ".mp3",
+   "sha256": "5f073252dacabce74cee8e8ff25e26985c262d259941f7f99dad439fedd276c5",
+   "canonicalCandidate": "v2/projects/p96a990dc9ba/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/b03c2a78e7ba/final.mp3",
+    "v2/data/director/projects/m5_p96a990dc9ba/audio/final.mp3",
+    "v2/projects/p96a990dc9ba/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1694910
+  },
+  {
+   "size": 847455,
+   "ext": ".mp3",
+   "sha256": "d98393c80142fa3c2490f70e3e263bd18e517748661fd08fdb4453716f288bad",
+   "canonicalCandidate": "v2/projects/pf4edc81443b/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/72404e4e3b94/final.mp3",
+    "v2/data/director/projects/m5_pf4edc81443b/audio/final.mp3",
+    "v2/projects/pf4edc81443b/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1694910
+  },
+  {
+   "size": 845365,
+   "ext": ".mp3",
+   "sha256": "8bd13d871a40fd35a464ada9eaba1560dceda8803c147f0b556a6d6e0fe6538a",
+   "canonicalCandidate": "v2/projects/p470ff23d9be/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/63292979e07c/final.mp3",
+    "v2/data/director/projects/m5_p470ff23d9be/audio/final.mp3",
+    "v2/projects/p470ff23d9be/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1690730
+  },
+  {
+   "size": 844320,
+   "ext": ".mp3",
+   "sha256": "4b0b3998f174ee1b6968cd85089358ade6fcdf820696e6f37b13362d6dae13a0",
+   "canonicalCandidate": "v2/projects/pf04869e8120/voice/final.mp3",
+   "paths": [
+    "modules/voice/data/audio/ea8007e5d350/final.mp3",
+    "v2/data/director/projects/m5_pf04869e8120/audio/final.mp3",
+    "v2/projects/pf04869e8120/voice/final.mp3"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 1688640
+  },
+  {
+   "size": 145964,
+   "ext": ".wav",
+   "sha256": "c3409e2e6ac4ee4fd0498239501887543c557fa3beaefb142976d9b510b98240",
+   "canonicalCandidate": "tmp/tmpqijxjggc/bad/boy-e07493c9.wav",
+   "paths": [
+    "examples/scene/voice/boy-e07493c9.wav",
+    "tmp/tmp0qeoc6km/built/boy-e07493c9.wav",
+    "tmp/tmp0qeoc6km/staged/boy-e07493c9.wav",
+    "tmp/tmpqijxjggc/bad/boy-e07493c9.wav",
+    "tmp/tmpqijxjggc/built/boy-e07493c9.wav",
+    "tmp/tmpqijxjggc/staged/boy-e07493c9.wav",
+    "tmp/tmpu9tbh8rk/bad/boy-e07493c9.wav",
+    "tmp/tmpu9tbh8rk/built/boy-e07493c9.wav",
+    "tmp/tmpu9tbh8rk/staged/boy-e07493c9.wav",
+    "tmp/tmpx9h76gfl/bad/boy-e07493c9.wav",
+    "tmp/tmpx9h76gfl/built/boy-e07493c9.wav",
+    "tmp/tmpx9h76gfl/staged/boy-e07493c9.wav"
+   ],
+   "removableCount": 11,
+   "potentialSavingsBytes": 1605604
+  },
+  {
+   "size": 1554842,
+   "ext": ".mp4",
+   "sha256": "f7a38aaee84f38112ed5842ad335c073b10411557fea438dca8c9550e5bdcdd1",
+   "canonicalCandidate": "docs/qa/m5-6-20261129_1218/dialogue-qa.mp4",
+   "paths": [
+    "docs/qa/m5-6-20261129_1218/dialogue-qa.mp4",
+    "v2/output/m5_p6fd18ed3191-director-v2-8c747ab82628.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 1554842
+  },
+  {
+   "size": 196423,
+   "ext": ".png",
+   "sha256": "47a141aa1e0294509684ae88b1b16071de5bb8b6976c8c397292cb56c687a7e7",
+   "canonicalCandidate": "docs/characters.png",
+   "paths": [
+    "docs/characters.png",
+    "tmp/tmpqijxjggc/devices3d/_check_screen.png",
+    "tmp/tmpqijxjggc/presenter/characters.png",
+    "tmp/tmpu9tbh8rk/devices3d/_check_screen.png",
+    "tmp/tmpu9tbh8rk/presenter/characters.png",
+    "tmp/tmpx9h76gfl/devices3d/_check_screen.png",
+    "tmp/tmpx9h76gfl/presenter/characters.png"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 1178538
+  },
+  {
+   "size": 1126198,
+   "ext": ".mp4",
+   "sha256": "bba041e80fd394da5c485dd128a77d97976a095f5cd120400180824c2d78906e",
+   "canonicalCandidate": "v2/output/m5-8-2-anthropomorphic-dialogue.mp4",
+   "paths": [
+    "v2/output/m5-8-2-anthropomorphic-dialogue.mp4",
+    "v2/output/m582_anthro_dialogue-director-v2-9b3b8d71af71.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 1126198
+  },
+  {
+   "size": 963972,
+   "ext": ".wav",
+   "sha256": "9f7eb337be0d495aa9a93e9f01f0c9ced1e9b86caadee5c6bb5b3c27ff319e3b",
+   "canonicalCandidate": "v2/projects/pe443b86a8b0/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/865337f3530c/final.wav",
+    "v2/projects/pe443b86a8b0/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 963972
+  },
+  {
+   "size": 957754,
+   "ext": ".wav",
+   "sha256": "b6ec3d2f75782b50e6e770caed8812da220657f246264284b082e540236c3794",
+   "canonicalCandidate": "v2/projects/p035ab801dd8/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/1fa22999ba03/final.wav",
+    "v2/projects/p035ab801dd8/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 957754
+  },
+  {
+   "size": 956740,
+   "ext": ".wav",
+   "sha256": "0f5ddf794eb15710551733802bb5a20bc82e6ed455d30b0fde60ecf681c9a2ac",
+   "canonicalCandidate": "v2/projects/pd377dc38561/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/f530ce268529/final.wav",
+    "v2/projects/pd377dc38561/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 956740
+  },
+  {
+   "size": 956254,
+   "ext": ".wav",
+   "sha256": "3d08dfb24adc7c465b935f24a69340e3d46075671fc8d779b9bb203ba7b92927",
+   "canonicalCandidate": "v2/projects/p638b7ff7e72/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/48fc09f56653/final.wav",
+    "v2/projects/p638b7ff7e72/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 956254
+  },
+  {
+   "size": 954180,
+   "ext": ".wav",
+   "sha256": "76811d49e232ea43d8fc757d561634a6fcbab949ce37104246f1351e79405fff",
+   "canonicalCandidate": "v2/projects/p3f944574fee/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/a5a063dcbb84/final.wav",
+    "v2/projects/p3f944574fee/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 954180
+  },
+  {
+   "size": 951624,
+   "ext": ".wav",
+   "sha256": "26ff3fcfc21cf4e03c2b94847a21741c3bf00181fed7ef95ced5df05f694d3f9",
+   "canonicalCandidate": "v2/projects/pac22cd3a579/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/ed246bd350da/final.wav",
+    "v2/projects/pac22cd3a579/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 951624
+  },
+  {
+   "size": 951136,
+   "ext": ".wav",
+   "sha256": "2415884e105eae534f724136f803e94cd8aa92047d11569a675e6a506f96cdad",
+   "canonicalCandidate": "v2/projects/p420580935c5/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/78cc9477b772/final.wav",
+    "v2/projects/p420580935c5/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 951136
+  },
+  {
+   "size": 951136,
+   "ext": ".wav",
+   "sha256": "faaa8bdb276fe014c17b54c982bb4007c8e35b54c33512b4689b92e6406ebdd9",
+   "canonicalCandidate": "v2/projects/pf6e616dbbdd/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/4136d54f195b/final.wav",
+    "v2/projects/pf6e616dbbdd/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 951136
+  },
+  {
+   "size": 951092,
+   "ext": ".wav",
+   "sha256": "4fa0e936dcfbf176a84740862cbf18fbac3d99cf0b564ffa9360b80c8282bac1",
+   "canonicalCandidate": "v2/projects/pfff52b12982/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/b1d10e18b4ca/final.wav",
+    "v2/projects/pfff52b12982/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 951092
+  },
+  {
+   "size": 950566,
+   "ext": ".wav",
+   "sha256": "d1183ba8f47b58d2eb75a9582c7a5011141f9551d572849a4a403cd3d888227a",
+   "canonicalCandidate": "v2/projects/p3aa17432af5/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/0b924b44f865/final.wav",
+    "v2/projects/p3aa17432af5/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 950566
+  },
+  {
+   "size": 950122,
+   "ext": ".wav",
+   "sha256": "02ecd9bfe5975ed3be77c03fd14e000aa35a828b02a3bf64da8e8866d6b99fbe",
+   "canonicalCandidate": "v2/projects/p756aaf753ea/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/032d35e76625/final.wav",
+    "v2/projects/p756aaf753ea/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 950122
+  },
+  {
+   "size": 950036,
+   "ext": ".wav",
+   "sha256": "cb05a972c0678ef33194d307a2d59bb8979232d55b6c59fd835d3655da4dd69e",
+   "canonicalCandidate": "v2/projects/p1e2a22e7e8c/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/62722712203d/final.wav",
+    "v2/projects/p1e2a22e7e8c/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 950036
+  },
+  {
+   "size": 948580,
+   "ext": ".wav",
+   "sha256": "623ae879215c861037af5e252cae20f356268b8f32af9c711f15733b4afdbf0c",
+   "canonicalCandidate": "v2/projects/peae2295e392/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/8d335324cdc4/final.wav",
+    "v2/projects/peae2295e392/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 948580
+  },
+  {
+   "size": 945534,
+   "ext": ".wav",
+   "sha256": "50e54864026070c1d8cbe83a534ca391abea806447717528f772e725c8dd1f99",
+   "canonicalCandidate": "v2/projects/pf03c2272471/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/f761b59b5643/final.wav",
+    "v2/projects/pf03c2272471/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 945534
+  },
+  {
+   "size": 945008,
+   "ext": ".wav",
+   "sha256": "99743ca244d4c0331bfe891bd523b4779fb56b61921499596b311fa2d6a5a44d",
+   "canonicalCandidate": "v2/projects/p8d00a28f901/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/b2b454bcaf07/final.wav",
+    "v2/projects/p8d00a28f901/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 945008
+  },
+  {
+   "size": 944478,
+   "ext": ".wav",
+   "sha256": "b7032968fb521297bfe7c1bd60b326fbf89ca854844822af043f244c13501e9d",
+   "canonicalCandidate": "v2/projects/p868438c91da/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/c5dd383a3828/final.wav",
+    "v2/projects/p868438c91da/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 944478
+  },
+  {
+   "size": 933586,
+   "ext": ".wav",
+   "sha256": "ecbc678f6b9f6bbdae54e73e84326feb90801a279a72ee8e7b547cc57ee5b294",
+   "canonicalCandidate": "v2/projects/p32552f7cc58/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/d9fd81eeacd9/final.wav",
+    "v2/projects/p32552f7cc58/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 933586
+  },
+  {
+   "size": 932574,
+   "ext": ".wav",
+   "sha256": "827a78d9fb81cc7febbbfbc5f78db330d4a72ea871526476383f8d66e80331fd",
+   "canonicalCandidate": "v2/projects/p092d737a4c0/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/0465c7314756/final.wav",
+    "v2/projects/p092d737a4c0/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 932574
+  },
+  {
+   "size": 931558,
+   "ext": ".wav",
+   "sha256": "336d9791035d06266aa53acf1787005707dc73f781f5d3ff9b4427906ed94a35",
+   "canonicalCandidate": "v2/projects/p96a990dc9ba/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/b03c2a78e7ba/final.wav",
+    "v2/projects/p96a990dc9ba/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 931558
+  },
+  {
+   "size": 931514,
+   "ext": ".wav",
+   "sha256": "3415a845ddc8805fca4c48c0abeacaf6db0d286d16c788fb1198783bd92c510c",
+   "canonicalCandidate": "v2/projects/pf4edc81443b/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/72404e4e3b94/final.wav",
+    "v2/projects/pf4edc81443b/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 931514
+  },
+  {
+   "size": 929000,
+   "ext": ".wav",
+   "sha256": "8e70c8bf1381ed54d536f2fa1623f09ed58e6484d5a871bf9dc046657714a243",
+   "canonicalCandidate": "v2/projects/p470ff23d9be/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/63292979e07c/final.wav",
+    "v2/projects/p470ff23d9be/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 929000
+  },
+  {
+   "size": 927942,
+   "ext": ".wav",
+   "sha256": "68dd6fb073b7b0489b33e875c0b19394e98d1261eb883809e30cb118493aff36",
+   "canonicalCandidate": "v2/projects/pf04869e8120/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/ea8007e5d350/final.wav",
+    "v2/projects/pf04869e8120/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 927942
+  },
+  {
+   "size": 303404,
+   "ext": ".wav",
+   "sha256": "d987d07f554402c3750fc03b9928ce2905ff3cc19c2c49bc09898dfdc5da7cf9",
+   "canonicalCandidate": "tmp/tmpqijxjggc/presenter/host-60a8b330.wav",
+   "paths": [
+    "examples/scene-presenter/voice/host-60a8b330.wav",
+    "tmp/tmpqijxjggc/presenter/host-60a8b330.wav",
+    "tmp/tmpu9tbh8rk/presenter/host-60a8b330.wav",
+    "tmp/tmpx9h76gfl/presenter/host-60a8b330.wav"
+   ],
+   "removableCount": 3,
+   "potentialSavingsBytes": 910212
+  },
+  {
+   "size": 138602,
+   "ext": ".json",
+   "sha256": "c282a2aa27976e36cef6675d16877c4af36f615122ed53c9d563226062383e74",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/el/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/el/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/el/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/el/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/el/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/el/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/el/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/el/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 831612
+  },
+  {
+   "size": 135095,
+   "ext": ".json",
+   "sha256": "f07c9fcd9a04765557950c2078f3530c02757d7d078a87d81474620f0883bce5",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/ru/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/ru/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/ru/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/ru/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/ru/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/ru/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/ru/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/ru/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 810570
+  },
+  {
+   "size": 339571,
+   "ext": ".mp4",
+   "sha256": "f0ccf9fce5c40dc1bfb51edbac28a960d9eb271469b277af392caa617490b995",
+   "canonicalCandidate": "v2/render/director/m5_p3f944574fee/573b4a5aa12d/parts/01_m4_m5_p3f944574fee_s1.mp4",
+   "paths": [
+    "v2/render/director/m5_p3f944574fee/573b4a5aa12d/parts/01_m4_m5_p3f944574fee_s1.mp4",
+    "v2/render/director/m5_p756aaf753ea/7c1c77ee5520/parts/01_m4_m5_p756aaf753ea_s1.mp4",
+    "v2/render/director/m5_pf03c2272471/37b4cba0369a/parts/01_m4_m5_pf03c2272471_s1.mp4"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 679142
+  },
+  {
+   "size": 319110,
+   "ext": ".wav",
+   "sha256": "d776c19b4375b1d2621b6c447716f71238737b36396a78775c6d6fdb8c4d8f1a",
+   "canonicalCandidate": "v2/scenes/audio/m4_m4-story_seg_2.wav",
+   "paths": [
+    "v2/data/director/projects/m4-story/audio/m4-story_chunk_2.wav",
+    "v2/scenes/audio/m4_m4-story_seg_2.wav",
+    "v2/scenes/m4_m4-story_s1/m4_m4-story_seg_2.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 638220
+  },
+  {
+   "size": 150497,
+   "ext": ".json",
+   "sha256": "48535c8320b222d035cad4b366f6779e570ae5aae3ec147025eb685cec6778b4",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/el/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/el/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/el/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/el/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/el/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/el/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 601988
+  },
+  {
+   "size": 84031,
+   "ext": ".json",
+   "sha256": "13868c79dfaa67631702537b8d8514b8c58270a943abd2e47d961d65d1cfe9a0",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/cs/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/cs/messages.json",
+    "tmp/scoped_dir18300_595945096/CRX_INSTALL/_locales/cs/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/cs/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/cs/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/cs/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/cs/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/cs/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/cs/messages.json"
+   ],
+   "removableCount": 7,
+   "potentialSavingsBytes": 588217
+  },
+  {
+   "size": 146990,
+   "ext": ".json",
+   "sha256": "ba51633caa61d690f52f145e1ce145a5d71f51ee766a367a810e36103c91826c",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/ru/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/ru/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/ru/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/ru/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/ru/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/ru/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 587960
+  },
+  {
+   "size": 82392,
+   "ext": ".json",
+   "sha256": "fd52ac3b91f026cb6a24dbeee5aee90072db15237adf1edc51b2818ed482b7f7",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/de/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/de/messages.json",
+    "tmp/scoped_dir18300_595945096/CRX_INSTALL/_locales/de/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/de/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/de/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/de/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/de/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/de/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/de/messages.json"
+   ],
+   "removableCount": 7,
+   "potentialSavingsBytes": 576744
+  },
+  {
+   "size": 284150,
+   "ext": ".wav",
+   "sha256": "de9128b7de18debdf571860f1bf6bc9b5072fcde177aeac0dc80cf245f576b60",
+   "canonicalCandidate": "v2/scenes/audio/chunk_3.wav",
+   "paths": [
+    "v2/scenes/audio/chunk_3.wav",
+    "v2/scenes/audio/m4_m4proto_seg_3.wav",
+    "v2/scenes/m4_m4proto_s1/m4_m4proto_seg_3.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 568300
+  },
+  {
+   "size": 553576,
+   "ext": ".wav",
+   "sha256": "22dcfab8d68f5343378f69b0c1fcd21d71a11e81b8a2003d50ec259a72624f01",
+   "canonicalCandidate": "v2/projects/p26def00b958/voice/final.wav",
+   "paths": [
+    "modules/voice/data/audio/256bdd1f661e/final.wav",
+    "v2/projects/p26def00b958/voice/final.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 553576
+  },
+  {
+   "size": 78435,
+   "ext": ".json",
+   "sha256": "4942d877e4a71d795c9b928cb6f542fb0ef89cefaa8b9f26e0d020a296b8c098",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/da/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/da/messages.json",
+    "tmp/scoped_dir18300_595945096/CRX_INSTALL/_locales/da/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/da/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/da/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/da/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/da/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/da/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/da/messages.json"
+   ],
+   "removableCount": 7,
+   "potentialSavingsBytes": 549045
+  },
+  {
+   "size": 270326,
+   "ext": ".wav",
+   "sha256": "0f81eec8a345f8480cb94f3dffbdf645ba6c59dfa6fe5bb110dd85957e362bfa",
+   "canonicalCandidate": "v2/scenes/audio/m4_m4-story_seg_6.wav",
+   "paths": [
+    "v2/data/director/projects/m4-story/audio/m4-story_chunk_6.wav",
+    "v2/scenes/audio/m4_m4-story_seg_6.wav",
+    "v2/scenes/m4_m4-story_s3/m4_m4-story_seg_6.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 540652
+  },
+  {
+   "size": 90013,
+   "ext": ".json",
+   "sha256": "534ff705da23f9867c020d5155df8e5a976e2b97793025daf35e754e8a1c0385",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/ja/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/ja/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/ja/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/ja/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/ja/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/ja/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/ja/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/ja/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 540078
+  },
+  {
+   "size": 89080,
+   "ext": ".json",
+   "sha256": "6c28aa06e42371ab01a6e1b1ce1080a055da732afec719e041c7f9cac4580c0a",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/hu/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/hu/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/hu/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/hu/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/hu/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/hu/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/hu/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/hu/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 534480
+  },
+  {
+   "size": 88812,
+   "ext": ".json",
+   "sha256": "a58fd43a6c47a6f816479847d88962fefeb0a1411ebad19c274643602e68f9fa",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/fr/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/fr/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/fr/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/fr/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/fr/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/fr/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/fr/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/fr/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 532872
+  },
+  {
+   "size": 88761,
+   "ext": ".json",
+   "sha256": "f8ca9773d13d9345be218d6fd627f5ffd4146777671c0894d10d7ebc943b55a7",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/fr_CA/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/fr_CA/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/fr_CA/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/fr_CA/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/fr_CA/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/fr_CA/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/fr_CA/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/fr_CA/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 532566
+  },
+  {
+   "size": 172844,
+   "ext": ".wav",
+   "sha256": "f75867f86638e9f524bab306e025b85f84c12abd4df91ea3eca563f8116d29c2",
+   "canonicalCandidate": "tmp/tmpqijxjggc/interact/vet-531429a0.wav",
+   "paths": [
+    "examples/scene-interact/voice/vet-531429a0.wav",
+    "tmp/tmpqijxjggc/interact/vet-531429a0.wav",
+    "tmp/tmpu9tbh8rk/interact/vet-531429a0.wav",
+    "tmp/tmpx9h76gfl/interact/vet-531429a0.wav"
+   ],
+   "removableCount": 3,
+   "potentialSavingsBytes": 518532
+  },
+  {
+   "size": 85348,
+   "ext": ".json",
+   "sha256": "567156c872879ef9b6c5ba3b6b84b6051b1d7c5ca4a2529b12c00b8db3bec5b6",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/sk/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/sk/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/sk/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/sk/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/sk/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/sk/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/sk/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/sk/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 512088
+  },
+  {
+   "size": 84942,
+   "ext": ".json",
+   "sha256": "ad57ae99453efbd09e63fb57729b0ad5eb146dcfb4d53083ec2fe46338f05a4c",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/pl/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/pl/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/pl/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/pl/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/pl/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/pl/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/pl/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/pl/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 509652
+  },
+  {
+   "size": 84524,
+   "ext": ".json",
+   "sha256": "e8d10ac8a238f785028796eb098b40a653a1338a6b07cc44023f342efa727c1e",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/ko/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/ko/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/ko/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/ko/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/ko/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/ko/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/ko/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/ko/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 507144
+  },
+  {
+   "size": 82151,
+   "ext": ".json",
+   "sha256": "de63b233d2dc062884226eb6eeaba463e6e1a493b51d866ede47560d85f9b1b8",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/es_419/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/es_419/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/es_419/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/es_419/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/es_419/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/es_419/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/es_419/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/es_419/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 492906
+  },
+  {
+   "size": 81756,
+   "ext": ".json",
+   "sha256": "a4cdc7452945ec149d785cfda01fcd624772bd757f70e9f1060b61c6f911a14d",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/tr/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/tr/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/tr/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/tr/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/tr/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/tr/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/tr/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/tr/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 490536
+  },
+  {
+   "size": 81552,
+   "ext": ".json",
+   "sha256": "9ad8238cfa798f9b189c48086a377aed98d5a6b22ff5056e9505f8be364a23fb",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/fi/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/fi/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/fi/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/fi/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/fi/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/fi/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/fi/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/fi/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 489312
+  },
+  {
+   "size": 81512,
+   "ext": ".json",
+   "sha256": "885b55c945acdcd42ef40313b6b6ab1e86933c9feb02b76a9737be055fd37860",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/pt_PT/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/pt_PT/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/pt_PT/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/pt_PT/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/pt_PT/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/pt_PT/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/pt_PT/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/pt_PT/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 489072
+  },
+  {
+   "size": 81485,
+   "ext": ".json",
+   "sha256": "30d2918e3a78f28435f6044a7b62352fecb0aa0079f6563dacb700a3972e2b54",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/es/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/es/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/es/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/es/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/es/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/es/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/es/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/es/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 488910
+  },
+  {
+   "size": 80400,
+   "ext": ".json",
+   "sha256": "8e425e0c761fd96ff552de0b7df508d220c4f788ceb30d59ad69ec61d4f54e56",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/pt_BR/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/pt_BR/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/pt_BR/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/pt_BR/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/pt_BR/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/pt_BR/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/pt_BR/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/pt_BR/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 482400
+  },
+  {
+   "size": 239720,
+   "ext": ".wav",
+   "sha256": "6a6c36c842ca06a918072daa1aa6904acfc698c6b91962642974aa3dc03bb94b",
+   "canonicalCandidate": "v2/scenes/audio/m4_m4-story_seg_0.wav",
+   "paths": [
+    "v2/data/director/projects/m4-story/audio/m4-story_chunk_0.wav",
+    "v2/scenes/audio/m4_m4-story_seg_0.wav",
+    "v2/scenes/m4_m4-story_s1/m4_m4-story_seg_0.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 479440
+  },
+  {
+   "size": 79657,
+   "ext": ".json",
+   "sha256": "769c268ab938c7adfc39084d35cb580218e71a5ad47d0ee6d2a4ba9d6ec72f8c",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/it/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/it/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/it/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/it/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/it/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/it/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/it/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/it/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 477942
+  },
+  {
+   "size": 79252,
+   "ext": ".json",
+   "sha256": "747afe3281aa7e4e0c14e66acabcf975e6587c9ee6e986f15499f355a0a65098",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/sr/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/sr/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/sr/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/sr/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/sr/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/sr/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/sr/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/sr/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 475512
+  },
+  {
+   "size": 78916,
+   "ext": ".json",
+   "sha256": "a64f185e01384737f4c00da3606f21d501dcb2c53e442bcb78440e1d753570f6",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/hr/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/hr/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/hr/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/hr/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/hr/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/hr/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/hr/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/hr/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 473496
+  },
+  {
+   "size": 78428,
+   "ext": ".json",
+   "sha256": "76edd25bf29413ffb008b70060845a078b07b9ac46c7ccfc9187a3e9e1882c72",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/nl/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/nl/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/nl/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/nl/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/nl/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/nl/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/nl/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/nl/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 470568
+  },
+  {
+   "size": 78201,
+   "ext": ".json",
+   "sha256": "6be60aec306402300f9815779fe22b49db362cf12b234174490b3018b1d8dc40",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/sv/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/sv/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/sv/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/sv/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/sv/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/sv/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/sv/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/sv/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 469206
+  },
+  {
+   "size": 77461,
+   "ext": ".json",
+   "sha256": "5f33c0b8f72b029db2f7c3d8af61a39583e95ad6cbf01fb6af1cf93f0b5bfcfc",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/nb/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/nb/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/nb/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/nb/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/nb/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/nb/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/nb/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/nb/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 464766
+  },
+  {
+   "size": 456879,
+   "ext": ".json",
+   "sha256": "88a509a018727e63b8183c9f822aa3d8e50536fe852b04127faa6359af811991",
+   "canonicalCandidate": "v2/data/director/projects/m5_p26def00b958/context.json",
+   "paths": [
+    "v2/data/director/projects/m582_anthro_dialogue/context.json",
+    "v2/data/director/projects/m5_p26def00b958/context.json"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 456879
+  },
+  {
+   "size": 75658,
+   "ext": ".json",
+   "sha256": "fbe4ec7578b9514a4cff17ab27a9b1af717173b66971c5441ce5f84e00576399",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/en/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/en/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/en/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/en/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/en/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/en/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/en/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/en/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 453948
+  },
+  {
+   "size": 149804,
+   "ext": ".wav",
+   "sha256": "87dba5a23b15537809703747b94db992129a4c09b193591e16d9638b87c1368b",
+   "canonicalCandidate": "tmp/tmpqijxjggc/interact/ba-5a7f533f.wav",
+   "paths": [
+    "examples/scene-interact/voice/ba-5a7f533f.wav",
+    "tmp/tmpqijxjggc/interact/ba-5a7f533f.wav",
+    "tmp/tmpu9tbh8rk/interact/ba-5a7f533f.wav",
+    "tmp/tmpx9h76gfl/interact/ba-5a7f533f.wav"
+   ],
+   "removableCount": 3,
+   "potentialSavingsBytes": 449412
+  },
+  {
+   "size": 448019,
+   "ext": ".json",
+   "sha256": "ab4ba98747d39bc99d14cfffaa3119ff60a238aa5dbb2d03f3c21898db90968c",
+   "canonicalCandidate": "docs/qa/m5-6-20261129_1218/ai-director-context.json",
+   "paths": [
+    "docs/qa/m5-6-20261129_1218/ai-director-context.json",
+    "v2/data/director/projects/m5_p6fd18ed3191/context.json"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 448019
+  },
+  {
+   "size": 145964,
+   "ext": ".wav",
+   "sha256": "ad5a1be4173e5ef2bcdc42d1ce98fe7ad51bb53ef0ac2d66276a50a51153fc56",
+   "canonicalCandidate": "tmp/tmpqijxjggc/presenter/host-85672cb4.wav",
+   "paths": [
+    "examples/scene-presenter/voice/host-85672cb4.wav",
+    "tmp/tmpqijxjggc/presenter/host-85672cb4.wav",
+    "tmp/tmpu9tbh8rk/presenter/host-85672cb4.wav",
+    "tmp/tmpx9h76gfl/presenter/host-85672cb4.wav"
+   ],
+   "removableCount": 3,
+   "potentialSavingsBytes": 437892
+  },
+  {
+   "size": 209596,
+   "ext": ".wav",
+   "sha256": "70efa6a9905d198b35ba34dad9d40603ec78f61da1da7a88460a0b30b244cac4",
+   "canonicalCandidate": "v2/scenes/audio/chunk_1.wav",
+   "paths": [
+    "v2/scenes/audio/chunk_1.wav",
+    "v2/scenes/audio/m4_m4proto_seg_1.wav",
+    "v2/scenes/m4_m4proto_s1/m4_m4proto_seg_1.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 419192
+  },
+  {
+   "size": 206326,
+   "ext": ".wav",
+   "sha256": "0d1a01843e2b6cb8c91c53a431ed3de3ac74b23cf07de46b232b08961a093345",
+   "canonicalCandidate": "v2/scenes/audio/m4_m4-story_seg_5.wav",
+   "paths": [
+    "v2/data/director/projects/m4-story/audio/m4-story_chunk_5.wav",
+    "v2/scenes/audio/m4_m4-story_seg_5.wav",
+    "v2/scenes/m4_m4-story_s2/m4_m4-story_seg_5.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 412652
+  },
+  {
+   "size": 205302,
+   "ext": ".wav",
+   "sha256": "74c4bfa83fd5a78604d79009016d61dc4249b962d723535b1903a03d0ef1a8b1",
+   "canonicalCandidate": "v2/scenes/audio/m4_m4-story_seg_4.wav",
+   "paths": [
+    "v2/data/director/projects/m4-story/audio/m4-story_chunk_4.wav",
+    "v2/scenes/audio/m4_m4-story_seg_4.wav",
+    "v2/scenes/m4_m4-story_s2/m4_m4-story_seg_4.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 410604
+  },
+  {
+   "size": 101908,
+   "ext": ".json",
+   "sha256": "0edeb6dc2db98a0c8816d788b4ce283f97bc99b667b5752c4e35aad8d8d78b16",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/ja/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/ja/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/ja/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/ja/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/ja/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/ja/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 407632
+  },
+  {
+   "size": 406275,
+   "ext": ".png",
+   "sha256": "5e03657f403b7d864d25ec20eaaf5d1ac6cd9d94c9823655f121f4b227352e20",
+   "canonicalCandidate": "tmp/bvr-new-1.png",
+   "paths": [
+    "tmp/bvr-new-1.png",
+    "tmp/bvr-old-1.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 406275
+  },
+  {
+   "size": 67432,
+   "ext": ".json",
+   "sha256": "de19d600686416764bfc336882c21a5224f487985f480a7abd7bacaa42ea5e68",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/zh_CN/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/zh_CN/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/zh_CN/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/zh_CN/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/zh_CN/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/zh_CN/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/zh_CN/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/zh_CN/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 404592
+  },
+  {
+   "size": 100975,
+   "ext": ".json",
+   "sha256": "7a126d2cda7b035b23627d02aee0798730e3d7746b564e91bc20bd96de229635",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/hu/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/hu/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/hu/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/hu/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/hu/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/hu/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 403900
+  },
+  {
+   "size": 100707,
+   "ext": ".json",
+   "sha256": "a620cc20c3a09862fa7807d400eb2f109d1c2c4d8bd398efc24d1a4464171e65",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/fr/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/fr/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/fr/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/fr/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/fr/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/fr/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 402828
+  },
+  {
+   "size": 100656,
+   "ext": ".json",
+   "sha256": "6461e45e27b1f7387bdc8de312f2e5d6ef3d396c00f249aa9ac8151abee69506",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/fr_CA/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/fr_CA/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/fr_CA/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/fr_CA/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/fr_CA/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/fr_CA/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 402624
+  },
+  {
+   "size": 201206,
+   "ext": ".wav",
+   "sha256": "63e892d9944b5a21a3362020e39159c06f1b4bc0205318e47a33aab2503be4c3",
+   "canonicalCandidate": "v2/scenes/audio/m4_m4-story_seg_1.wav",
+   "paths": [
+    "v2/data/director/projects/m4-story/audio/m4-story_chunk_1.wav",
+    "v2/scenes/audio/m4_m4-story_seg_1.wav",
+    "v2/scenes/m4_m4-story_s1/m4_m4-story_seg_1.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 402412
+  },
+  {
+   "size": 65653,
+   "ext": ".json",
+   "sha256": "04571314f22235edf257adf8626f9023f99ada50f932693337a32211169b8c17",
+   "canonicalCandidate": "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/zh_TW/messages.json",
+   "paths": [
+    "tmp/scoped_dir11244_1309898510/CRX_INSTALL/_locales/zh_TW/messages.json",
+    "tmp/scoped_dir23068_251629518/CRX_INSTALL/_locales/zh_TW/messages.json",
+    "tmp/scoped_dir26636_268663235/CRX_INSTALL/_locales/zh_TW/messages.json",
+    "tmp/scoped_dir27764_1181205984/CRX_INSTALL/_locales/zh_TW/messages.json",
+    "tmp/scoped_dir31080_1035425444/CRX_INSTALL/_locales/zh_TW/messages.json",
+    "tmp/scoped_dir32032_1430200583/CRX_INSTALL/_locales/zh_TW/messages.json",
+    "tmp/scoped_dir7672_975523062/CRX_INSTALL/_locales/zh_TW/messages.json"
+   ],
+   "removableCount": 6,
+   "potentialSavingsBytes": 393918
+  },
+  {
+   "size": 97243,
+   "ext": ".json",
+   "sha256": "6430c16c006ce6ae651bb6e752982c9eec3d62ac0226401d3c7b580d01fcb036",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/sk/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/sk/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/sk/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/sk/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/sk/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/sk/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 388972
+  },
+  {
+   "size": 96837,
+   "ext": ".json",
+   "sha256": "c44d24d96aea6e6a20cf16b15dec50457bef6e129f1fd0e126f514b698ee9819",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/pl/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/pl/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/pl/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/pl/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/pl/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/pl/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 387348
+  },
+  {
+   "size": 96419,
+   "ext": ".json",
+   "sha256": "2abb738754fa9f997c7ff87c47159649cb2c373a5360d46be5f27a5154c1f290",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/ko/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/ko/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/ko/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/ko/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/ko/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/ko/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 385676
+  },
+  {
+   "size": 95926,
+   "ext": ".json",
+   "sha256": "7f90eeff3cb2d4c05325db93cc71d78a0e66f9a70eed1d1ff315a5a4bb872760",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/cs/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/cs/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/cs/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/cs/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/cs/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/cs/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 383704
+  },
+  {
+   "size": 188804,
+   "ext": ".wav",
+   "sha256": "5bf9403fd202c0ffbd73b591dddeb28f979846769c8b954afa4304d468c8d04a",
+   "canonicalCandidate": "v2/scenes/audio/m4_m4-story_seg_7.wav",
+   "paths": [
+    "v2/data/director/projects/m4-story/audio/m4-story_chunk_7.wav",
+    "v2/scenes/audio/m4_m4-story_seg_7.wav",
+    "v2/scenes/m4_m4-story_s3/m4_m4-story_seg_7.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 377608
+  },
+  {
+   "size": 94287,
+   "ext": ".json",
+   "sha256": "786ca4279b009a72233115b9c3cab65681515c6ad2960e753c5b3fd653881314",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/de/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/de/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/de/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/de/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/de/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/de/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 377148
+  },
+  {
+   "size": 94046,
+   "ext": ".json",
+   "sha256": "6ec1efacf1b06779ae606564c8665ba043bd523cb45e170c3901c8e31abc332e",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/es_419/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/es_419/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/es_419/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/es_419/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/es_419/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/es_419/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 376184
+  },
+  {
+   "size": 93651,
+   "ext": ".json",
+   "sha256": "dd64ea51d8cdb994cdfc3cbcaa4f0a12a4e66618847ba6feb621298306c05b5f",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/tr/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/tr/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/tr/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/tr/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/tr/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/tr/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 374604
+  },
+  {
+   "size": 93447,
+   "ext": ".json",
+   "sha256": "22b9988be0d3ec5afeeb1904eb0c72e16d06710628c2acf262166cf4bc633c7a",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/fi/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/fi/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/fi/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/fi/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/fi/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/fi/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 373788
+  },
+  {
+   "size": 93407,
+   "ext": ".json",
+   "sha256": "1b55e8748aa1c68eca16e4837c8b655fc748b73d1d4a2e9cbc885a1a3c556361",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/pt_PT/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/pt_PT/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/pt_PT/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/pt_PT/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/pt_PT/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/pt_PT/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 373628
+  },
+  {
+   "size": 93380,
+   "ext": ".json",
+   "sha256": "cfc17f1464c40ef958a4b0aff8fbb2a8ea0a98b772e78d897e4a2f3a7f131f26",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/es/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/es/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/es/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/es/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/es/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/es/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 373520
+  },
+  {
+   "size": 92295,
+   "ext": ".json",
+   "sha256": "642211498b042a0a8f02fd93b07732c813733f6cbaded1288e2370bf23c0d9c9",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/pt_BR/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/pt_BR/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/pt_BR/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/pt_BR/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/pt_BR/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/pt_BR/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 369180
+  },
+  {
+   "size": 91552,
+   "ext": ".json",
+   "sha256": "42aef2279aeeed042e73eb605395e2925c27fcc0a5f2829894472cdd7e10a5c5",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/it/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/it/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/it/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/it/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/it/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/it/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 366208
+  },
+  {
+   "size": 91147,
+   "ext": ".json",
+   "sha256": "a3a47c17a5b00eed34690a8030959dde6153aa0b59ee2837220c9ea9778e6668",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/sr/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/sr/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/sr/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/sr/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/sr/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/sr/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 364588
+  },
+  {
+   "size": 90811,
+   "ext": ".json",
+   "sha256": "77e31b6b4ba86ba398f9f22d874d575ad74642eb6858f47560ce08d70abb7e9f",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/hr/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/hr/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/hr/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/hr/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/hr/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/hr/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 363244
+  },
+  {
+   "size": 90330,
+   "ext": ".json",
+   "sha256": "360486f55a4073107829eb8ded016a1a13dc3ab8341156cb081c8f7b71046701",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/da/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/da/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/da/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/da/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/da/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/da/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 361320
+  },
+  {
+   "size": 90323,
+   "ext": ".json",
+   "sha256": "1e2de7bb75f04444a9e5d1bd2610a48947773aad165448b331bdd70b48964e11",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/nl/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/nl/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/nl/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/nl/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/nl/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/nl/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 361292
+  },
+  {
+   "size": 90096,
+   "ext": ".json",
+   "sha256": "9f29f5ed0600544455646f345cfd8d12da6d075d33c7f852820e49c0f28a97cd",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/sv/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/sv/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/sv/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/sv/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/sv/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/sv/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 360384
+  },
+  {
+   "size": 89356,
+   "ext": ".json",
+   "sha256": "d6bf9fb440e4226e4db34269a9f9355191244c96c7de379c1fd3e4e27820a7c2",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/nb/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/nb/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/nb/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/nb/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/nb/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/nb/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 357424
+  },
+  {
+   "size": 119084,
+   "ext": ".wav",
+   "sha256": "ab8a4eb1fe60a1df232cabffefaa2934bc36e952a52a240b339b8fe32f9bdcbf",
+   "canonicalCandidate": "tmp/tmpqijxjggc/interact/vet-2b405e19.wav",
+   "paths": [
+    "examples/scene-interact/voice/vet-2b405e19.wav",
+    "tmp/tmpqijxjggc/interact/vet-2b405e19.wav",
+    "tmp/tmpu9tbh8rk/interact/vet-2b405e19.wav",
+    "tmp/tmpx9h76gfl/interact/vet-2b405e19.wav"
+   ],
+   "removableCount": 3,
+   "potentialSavingsBytes": 357252
+  },
+  {
+   "size": 88616,
+   "ext": ".json",
+   "sha256": "696c2b65b5e9e60d205b676ca4571414daff1525163ecd0d087e89edda7e30f4",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/en/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/en/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/en/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/en/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/en/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/en/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 354464
+  },
+  {
+   "size": 351627,
+   "ext": ".mp4",
+   "sha256": "76402dfd92b42aa274db4b75511284ab9a1b2c1c7a4a106b576a7aabdaa8dc20",
+   "canonicalCandidate": "v2/render/director/m5_p638b7ff7e72/3b3daa7c8a2c/parts/01_m4_m5_p638b7ff7e72_s1.mp4",
+   "paths": [
+    "v2/render/director/m5_p638b7ff7e72/3b3daa7c8a2c/parts/01_m4_m5_p638b7ff7e72_s1.mp4",
+    "v2/render/director/m5_pe443b86a8b0/6d9a5ac36f72/parts/01_m4_m5_pe443b86a8b0_s1.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 351627
+  },
+  {
+   "size": 115244,
+   "ext": ".wav",
+   "sha256": "28d51335c8edd4574b3fcf920877c7f479e8c49332d67cfffe4d1287209e8503",
+   "canonicalCandidate": "tmp/tmpqijxjggc/presenter/host-b2fd3961.wav",
+   "paths": [
+    "examples/scene-presenter/voice/host-b2fd3961.wav",
+    "tmp/tmpqijxjggc/presenter/host-b2fd3961.wav",
+    "tmp/tmpu9tbh8rk/presenter/host-b2fd3961.wav",
+    "tmp/tmpx9h76gfl/presenter/host-b2fd3961.wav"
+   ],
+   "removableCount": 3,
+   "potentialSavingsBytes": 345732
+  },
+  {
+   "size": 345514,
+   "ext": ".json",
+   "sha256": "fd416f193c70bac206f41d6b5dfc07be84f46eb5bb86cd17655d8cf5677f7c51",
+   "canonicalCandidate": "evidence/qa-fixtures/A/context.json",
+   "paths": [
+    "evidence/qa-fixtures/A/context.json",
+    "v2/data/director/projects/m5_pd28702ad7b4/context.json"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 345514
+  },
+  {
+   "size": 345490,
+   "ext": ".json",
+   "sha256": "40f4771c98e40ca8a1d4df1eb1eded328e23bedc7812c0e664be441bea47a9c7",
+   "canonicalCandidate": "evidence/qa-fixtures/B/context.json",
+   "paths": [
+    "evidence/qa-fixtures/B/context.json",
+    "v2/data/director/projects/m5_pbfd1423419c/context.json"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 345490
+  },
+  {
+   "size": 107564,
+   "ext": ".wav",
+   "sha256": "0231809a192b2dd3766b248a33c8908af92d7cd7371eadef3cad614cfcefcd84",
+   "canonicalCandidate": "tmp/tmpqijxjggc/interact/vet-9abdc257.wav",
+   "paths": [
+    "examples/scene-interact/voice/vet-9abdc257.wav",
+    "tmp/tmpqijxjggc/interact/vet-9abdc257.wav",
+    "tmp/tmpu9tbh8rk/interact/vet-9abdc257.wav",
+    "tmp/tmpx9h76gfl/interact/vet-9abdc257.wav"
+   ],
+   "removableCount": 3,
+   "potentialSavingsBytes": 322692
+  },
+  {
+   "size": 320902,
+   "ext": ".mp4",
+   "sha256": "386857c95294cc4e7fa1eeb2dddf153c08ba73fd4dbb15e92f5b833fab9a4bd9",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/clips/12-hug-person.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/clips/12-hug-person.mp4",
+    "evidence/m5-1-actions/videos/clips/12-hug-person.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 320902
+  },
+  {
+   "size": 79327,
+   "ext": ".json",
+   "sha256": "c6e3a6052b610584ec132d0da91315fc8409f724c99adb9dc7b3dd9adf8aa0f3",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/zh_CN/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/zh_CN/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/zh_CN/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/zh_CN/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/zh_CN/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/zh_CN/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 317308
+  },
+  {
+   "size": 77528,
+   "ext": ".json",
+   "sha256": "4cf03c64c77659289bf6b9471d2e36cfc140dbda29ff0d9d26f8fb92b0de0f93",
+   "canonicalCandidate": "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/zh_TW/messages.json",
+   "paths": [
+    "tmp/chrome-run-8xfeyeih/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/zh_TW/messages.json",
+    "tmp/chrome-run-fkvtodv8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/zh_TW/messages.json",
+    "tmp/chrome-run-kxtfqzt8/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/zh_TW/messages.json",
+    "tmp/chrome-run-szdshqyx/Default/Extensions/fheoggkfdfchfphceeifdbepaooicaho/8.2.0.1650_0/_locales/zh_TW/messages.json",
+    "tmp/scoped_dir5076_913341389/CRX_INSTALL/_locales/zh_TW/messages.json"
+   ],
+   "removableCount": 4,
+   "potentialSavingsBytes": 310112
+  },
+  {
+   "size": 148242,
+   "ext": ".wav",
+   "sha256": "e362684c0471132337eeadbf96bdc22ff1788e49ed9e8eb8a85b75c15156262b",
+   "canonicalCandidate": "v2/scenes/audio/m4_m4-story_seg_3.wav",
+   "paths": [
+    "v2/data/director/projects/m4-story/audio/m4-story_chunk_3.wav",
+    "v2/scenes/audio/m4_m4-story_seg_3.wav",
+    "v2/scenes/m4_m4-story_s2/m4_m4-story_seg_3.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 296484
+  },
+  {
+   "size": 133508,
+   "ext": ".wav",
+   "sha256": "e0a91e51411d5efc9fc66b0a4b180b4216bb26b7f54819ce9b1beb0d64103bfa",
+   "canonicalCandidate": "v2/scenes/audio/chunk_0.wav",
+   "paths": [
+    "v2/scenes/audio/chunk_0.wav",
+    "v2/scenes/audio/m4_m4proto_seg_0.wav",
+    "v2/scenes/m4_m4proto_s1/m4_m4proto_seg_0.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 267016
+  },
+  {
+   "size": 263242,
+   "ext": ".mp4",
+   "sha256": "2bf2104e3c18afa2aa3a1368d6423270fff48552658f6c6ab8ef2932935d374d",
+   "canonicalCandidate": "v2/render/director/m5_p092d737a4c0/ba783442ee56/parts/01_m4_m5_p092d737a4c0_s1.mp4",
+   "paths": [
+    "v2/render/director/m5_p092d737a4c0/ba783442ee56/parts/01_m4_m5_p092d737a4c0_s1.mp4",
+    "v2/render/director/m5_p96a990dc9ba/28b9c8acbdd6/parts/01_m4_m5_p96a990dc9ba_s1.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 263242
+  },
+  {
+   "size": 244364,
+   "ext": ".json",
+   "sha256": "febc3425baeb321be6825a2263857b29f8b5a87bc86a4caec5cfd532ffdd2c96",
+   "canonicalCandidate": "v2/data/director/projects/m5_p877be90ae19/context.json",
+   "paths": [
+    "v2/data/director/projects/m5_2_timing_probe/context.json",
+    "v2/data/director/projects/m5_p877be90ae19/context.json"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 244364
+  },
+  {
+   "size": 244363,
+   "ext": ".json",
+   "sha256": "4c5e8df2e6f8537b3ff6332ebd7630627788b3b67cdf195b5cce39672c5d9734",
+   "canonicalCandidate": "evidence/m5-1/m5-1-pilot-context.json",
+   "paths": [
+    "evidence/m5-1/m5-1-pilot-context.json",
+    "v2/projects/p877be90ae19/context/context.json"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 244363
+  },
+  {
+   "size": 112914,
+   "ext": ".wav",
+   "sha256": "e5d00aeed42cd9f9f4f07874f1ab206384cdea9f42ef2a66185d2466c12b9299",
+   "canonicalCandidate": "v2/scenes/audio/chunk_2.wav",
+   "paths": [
+    "v2/scenes/audio/chunk_2.wav",
+    "v2/scenes/audio/m4_m4proto_seg_2.wav",
+    "v2/scenes/m4_m4proto_s1/m4_m4proto_seg_2.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 225828
+  },
+  {
+   "size": 109956,
+   "ext": ".wav",
+   "sha256": "1875398f779fba78c7cd2b1e8876c0e4a8a4024a42c150a451fb96754a8bcdb7",
+   "canonicalCandidate": "modules/voice/data/audio/256bdd1f661e/chunk_1.wav",
+   "paths": [
+    "modules/voice/data/audio/256bdd1f661e/chunk_1.wav",
+    "modules/voice/data/audio/634319544d2c/chunk_1.wav",
+    "modules/voice/data/audio/d46f710933ea/chunk_1.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 219912
+  },
+  {
+   "size": 213967,
+   "ext": ".png",
+   "sha256": "2fca68c9994351cd81fc7a502650ee949157dd7cd45a2b5995153a489acc98e8",
+   "canonicalCandidate": "evidence/character-gallery.png",
+   "paths": [
+    "evidence/character-gallery.png",
+    "evidence/v2-character-gallery.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 213967
+  },
+  {
+   "size": 213941,
+   "ext": ".mp4",
+   "sha256": "ed1a717ed77def92f90e306c34c9d8a1b7a2be262efd003906da956a9d09899e",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/clips/13-patshoulder-person.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/clips/13-patshoulder-person.mp4",
+    "evidence/m5-1-actions/videos/clips/13-patshoulder-person.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 213941
+  },
+  {
+   "size": 212430,
+   "ext": ".mp4",
+   "sha256": "777c70a76ffbea350b5ac991f5bee1b9148643af3917d9e7fd8464163c9d2b83",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/clips/11-highfive-person.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/clips/11-highfive-person.mp4",
+    "evidence/m5-1-actions/videos/clips/11-highfive-person.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 212430
+  },
+  {
+   "size": 85266,
+   "ext": ".wav",
+   "sha256": "cd7313801dc586bc1e5cfefa1167f74c1c6f3576e0a0429a6a486667c81e1bb0",
+   "canonicalCandidate": "modules/voice/data/audio/256bdd1f661e/chunk_3.wav",
+   "paths": [
+    "modules/voice/data/audio/256bdd1f661e/chunk_3.wav",
+    "modules/voice/data/audio/634319544d2c/chunk_3.wav",
+    "modules/voice/data/audio/d46f710933ea/chunk_3.wav"
+   ],
+   "removableCount": 2,
+   "potentialSavingsBytes": 170532
+  },
+  {
+   "size": 162650,
+   "ext": ".mp4",
+   "sha256": "52a2acb4e27b54f9322bc708f7b9f5a40a566a9422382f2274bc93016eba3802",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/clips/10-phoneup-explain-phonedown.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/clips/10-phoneup-explain-phonedown.mp4",
+    "evidence/m5-1-actions/videos/clips/10-phoneup-explain-phonedown.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 162650
+  },
+  {
+   "size": 162180,
+   "ext": ".wav",
+   "sha256": "7c3fffe2cecffd27ceb3d7c7ffe971ae854035db2a6187d6a36b235ae3996e8d",
+   "canonicalCandidate": "docs/qa/m5-7-20261129_1902_retry1/samples/ngochuyen_narration.wav",
+   "paths": [
+    "docs/qa/m5-7-20261129_1902_retry1/samples/ngochuyen_narration.wav",
+    "modules/voice/data/audio/_preview/preview_1795953708324674200.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 162180
+  },
+  {
+   "size": 138744,
+   "ext": ".wav",
+   "sha256": "d05895e4c714a8f0fd15f8ce00bc1f48d28fdbd85d9a105889c7c2226aed1383",
+   "canonicalCandidate": "modules/voice/data/audio/_preview/preview_1795920504052940100.wav",
+   "paths": [
+    "evidence/qa-runs/20261129T0948Z-stabilization/voice-smoke-minhquang.wav",
+    "modules/voice/data/audio/_preview/preview_1795920504052940100.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 138744
+  },
+  {
+   "size": 135210,
+   "ext": ".mp4",
+   "sha256": "48f21c53ffceac530f37edba90646a9b6e7d46cd6fe81a5e83d8be404493208a",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/clips/07-walk.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/clips/07-walk.mp4",
+    "evidence/m5-1-actions/videos/clips/07-walk.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 135210
+  },
+  {
+   "size": 121419,
+   "ext": ".png",
+   "sha256": "21677a1d23fc382b7d6afa1f7348b0888ea011b32d106d012e1b35b3ece471d9",
+   "canonicalCandidate": "evidence/qa-runs/20261129T1019Z-m53/animal-action.png",
+   "paths": [
+    "evidence/qa-runs/20261129T1019Z-m53/animal-action.png",
+    "evidence/qa-runs/20261129T1019Z-m53/animal-builder.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 121419
+  },
+  {
+   "size": 116351,
+   "ext": ".json",
+   "sha256": "d10b9014a3f07a7f0b962d918b59865189dbe8ff57feaed32d06e455eafd312d",
+   "canonicalCandidate": "evidence/m4-ai-director-context.json",
+   "paths": [
+    "evidence/m4-ai-director-context.json",
+    "v2/data/director/projects/m4-story/context.json"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 116351
+  },
+  {
+   "size": 107396,
+   "ext": ".wav",
+   "sha256": "70836b950fda31e384dae282e6b2ed4b320398de3c5af5df6ac34101b5a05f1a",
+   "canonicalCandidate": "docs/qa/m5-7-20261129_1902_retry1/samples/minhquang_dialogue.wav",
+   "paths": [
+    "docs/qa/m5-7-20261129_1902_retry1/samples/minhquang_dialogue.wav",
+    "modules/voice/data/audio/_preview/preview_1795953699390840700.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 107396
+  },
+  {
+   "size": 104811,
+   "ext": ".mp4",
+   "sha256": "b5725b1247dfa13b490b0b1e3a3b1dc969502c63ef1b8d79fb3c98d9464a3722",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/clips/03-speak.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/clips/03-speak.mp4",
+    "evidence/m5-1-actions/videos/clips/03-speak.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 104811
+  },
+  {
+   "size": 104044,
+   "ext": ".png",
+   "sha256": "dd81a1a5802b55acc86e99c8bd9e945f5ab8e2030b3fcb0529a493afa6d8933a",
+   "canonicalCandidate": "docs/qa/m5-1-compile-hotfix/screenshots/04-master-preview-s1.png",
+   "paths": [
+    "docs/qa/m5-1-compile-hotfix/screenshots/04-master-preview-s1.png",
+    "docs/qa/m5-1-compile-hotfix/screenshots/05-master-preview-s3-subtitle.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 104044
+  },
+  {
+   "size": 103852,
+   "ext": ".mp4",
+   "sha256": "b3c016c84d9eb19e696a0a062953e920a3c11f3aadbf71e4a78969b77805c8f2",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/clips/06-sitdown-standup.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/clips/06-sitdown-standup.mp4",
+    "evidence/m5-1-actions/videos/clips/06-sitdown-standup.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 103852
+  },
+  {
+   "size": 103283,
+   "ext": ".mp4",
+   "sha256": "83ce847f63ef55ffb6ce5d15c4f85265274e4f5396b53955342c1dfa74f547e7",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/clips/01-wave.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/clips/01-wave.mp4",
+    "evidence/m5-1-actions/videos/clips/01-wave.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 103283
+  },
+  {
+   "size": 99529,
+   "ext": ".mp4",
+   "sha256": "4fc24f4d2ac92c85ec4fc905d5d2ffe8dd3317c9d79102026f0bd5a52b79dbbe",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/clips/04-face-right-front.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/clips/04-face-right-front.mp4",
+    "evidence/m5-1-actions/videos/clips/04-face-right-front.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 99529
+  },
+  {
+   "size": 92012,
+   "ext": ".png",
+   "sha256": "daf063bf2c1153315366fd63b5416d5c28da44e2d2849fcc41b1475fab6557d5",
+   "canonicalCandidate": "evidence/m5-settings-qa.png",
+   "paths": [
+    "docs/qa/screenshots/settings.png",
+    "evidence/m5-settings-qa.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 92012
+  },
+  {
+   "size": 77269,
+   "ext": ".png",
+   "sha256": "1557d5c6760dc5f2e4e6004d9132f06d42279a42ef1254e4e882c66cebb3aeaa",
+   "canonicalCandidate": "evidence/m5-studio-home.png",
+   "paths": [
+    "docs/qa/screenshots/index.png",
+    "evidence/m5-studio-home.png"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 77269
+  },
+  {
+   "size": 75877,
+   "ext": ".mp4",
+   "sha256": "734dbbd614d7f094f6e1ded94948b7f16deb0b03139b36bc1ac06aafe460455e",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/clips/02-express-happy.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/clips/02-express-happy.mp4",
+    "evidence/m5-1-actions/videos/clips/02-express-happy.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 75877
+  },
+  {
+   "size": 68505,
+   "ext": ".mp4",
+   "sha256": "6303f2c78cd93a64fc9f764eea4fa8015603557291a04de590c81a9c1d492c9b",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/clips/05-lookat.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/clips/05-lookat.mp4",
+    "evidence/m5-1-actions/videos/clips/05-lookat.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 68505
+  },
+  {
+   "size": 67346,
+   "ext": ".wav",
+   "sha256": "a9d6c12d6b5836f911d3a27c7df8128ee2911ccc311fb4a100c3f50087d75a95",
+   "canonicalCandidate": "modules/voice/data/audio/634319544d2c/chunk_4.wav",
+   "paths": [
+    "modules/voice/data/audio/634319544d2c/chunk_4.wav",
+    "modules/voice/data/audio/d46f710933ea/chunk_4.wav"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 67346
+  },
+  {
+   "size": 65806,
+   "ext": ".mp4",
+   "sha256": "4361661a455daff387cb6d0c545e65798a80a58ed07508f999b6889d394bb1e4",
+   "canonicalCandidate": "evidence/m5-1-actions/videos/clips/08-handover.mp4",
+   "paths": [
+    "evidence/m5-1-actions/reel-work/reel-young_man/clips/08-handover.mp4",
+    "evidence/m5-1-actions/videos/clips/08-handover.mp4"
+   ],
+   "removableCount": 1,
+   "potentialSavingsBytes": 65806
+  }
+ ],
+ "summary": {
+  "groups": 184,
+  "potentialSavingsBytes": 195872560
+ }
+}

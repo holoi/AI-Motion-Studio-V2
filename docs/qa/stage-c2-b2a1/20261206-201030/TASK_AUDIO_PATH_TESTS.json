@@ -1,0 +1,102 @@
+{
+  "stage": "C2-B2A1",
+  "run_id": "20261206-201030",
+  "captured_at": "2026-12-06T20:18:31+07:00",
+  "command": "python -m unittest tools.tests.test_c2b2a1_voice_task_audio_paths -v",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "duration_seconds": 2.119,
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "id": "T01",
+      "name": "development task path compatibility",
+      "result": "PASS",
+      "evidence": "task_audio_root resolves to modules/voice/data/audio; generated task ID resolves below it; no directory is created."
+    },
+    {
+      "id": "T02",
+      "name": "QA task path containment",
+      "result": "PASS",
+      "evidence": "QA task_audio_root and task directory resolve below <qa_root>/<run_id> and outside production audio."
+    },
+    {
+      "id": "T03",
+      "name": "development audio path compatibility",
+      "result": "PASS",
+      "evidence": "relative task/final.mp3 resolves under the development task audio root."
+    },
+    {
+      "id": "T04",
+      "name": "QA audio path containment",
+      "result": "PASS",
+      "evidence": "relative task/chunk_0.wav resolves below the QA run root and outside production audio."
+    },
+    {
+      "id": "T05",
+      "name": "task ID traversal rejection",
+      "result": "PASS",
+      "evidence": "13 invalid task IDs rejected, including .., separators, absolute, drive-qualified, UNC, wrong length, uppercase, empty, and trailing space."
+    },
+    {
+      "id": "T06",
+      "name": "filename traversal rejection",
+      "result": "PASS",
+      "evidence": "invalid filenames rejected, including traversal, separators, absolute, drive-qualified, UNC, dot/dotdot, empty, and NUL."
+    },
+    {
+      "id": "T07",
+      "name": "absolute and UNC audio path rejection",
+      "result": "PASS",
+      "evidence": "absolute, drive-qualified, UNC, traversal, empty-segment, and dot-segment audio paths rejected."
+    },
+    {
+      "id": "T08",
+      "name": "invalid QA configuration fail closed",
+      "result": "PASS",
+      "evidence": "missing/invalid QA root, run ID, mode, project root, development+QA mixing, and traversal run IDs raise BackendWritePathError."
+    },
+    {
+      "id": "T09",
+      "name": "no production fallback",
+      "result": "PASS",
+      "evidence": "QA task audio root is outside production audio; invalid QA config raises; an injected task_audio_root override is ignored."
+    },
+    {
+      "id": "T10",
+      "name": "path resolution creates no directories",
+      "result": "PASS",
+      "evidence": "QA root snapshot is identical before and after resolver and helper calls; QA run root is not created."
+    },
+    {
+      "id": "T11",
+      "name": "canonical containment rejects symlink/junction escape",
+      "result": "PASS",
+      "evidence": "Windows symlink creation was denied by privilege; a Windows junction fallback was created successfully, resolved outside the audio root, and was rejected with TaskPathError."
+    },
+    {
+      "id": "T12",
+      "name": "regression with B2B1 and Path Manager",
+      "result": "PASS",
+      "evidence": "tools.tests.test_c2b2b1_voice_backend_write_paths and tools.tests.test_path_manager both return 0."
+    },
+    {
+      "id": "T13",
+      "name": "static routing audit",
+      "result": "PASS",
+      "evidence": "AST/source assertions confirm TASK_AUDIO_ROOT, task_path/resolve_task_dir, task_dir/task_path, read-only task_path metadata, download containment helpers, merge chunk containment, and at least six task-ID endpoint validations."
+    }
+  ],
+  "limitations": [
+    "Runtime endpoint behavior was not exercised.",
+    "The real main.py module was compiled but not imported; server, worker, TTS, audio, and FFmpeg were not run.",
+    "TaskManager._manifest_path remains internally unguarded; user-supplied endpoint task IDs are validated at the main.py boundary.",
+    "Trash, history, custom dictionary, voice sample endpoints, and storage snapshot paths are outside B2A1 scope."
+  ]
+}

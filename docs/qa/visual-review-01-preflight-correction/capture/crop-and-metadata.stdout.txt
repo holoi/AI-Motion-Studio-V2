@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\AI-Motion-Studio-V2\docs\qa\visual-review-01-preflight-correction\capture\crop_and_metadata.py", line 41, in <module>
+    meta = load_stdout(os.path.join(ROOT, 'capture', 'builder-%s.stdout.txt' % action))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AI-Motion-Studio-V2\docs\qa\visual-review-01-preflight-correction\capture\crop_and_metadata.py", line 27, in load_stdout
+    arr = json.loads(raw)
+          ^^^^^^^^^^^^^^^
+  File "C:\Users\hophu\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hophu\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hophu\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

@@ -1,0 +1,5 @@
+﻿# C2-B2B1 pre-implementation notes
+- main.py pre-existing dirty diff preserved (m4_storage_lifecycle import + preview_plan/apply block). Hash before: 2e2e7b2222901b5ec01c5ad02c226babad244e779e49c6db3ea199aeba857faa (82598 bytes).
+- Scope: main.py only (LOG_DIR lazy + preview cleanup record resolver). No config.py/path_manager.py changes.
+- PathManager has voice_logs_root and voice_cache_root (dev resolves to modules/voice/logs and modules/voice/data/cache). No new key needed for cleanup record; use cache_dir + PREVIEW_RECORD (same dev path as before).
+- Config QA mode already creates logs_dir/cache_dir in _ensure_config_side_effects (C2-B1 existing side effect, out of scope). main.py import-time mkdir/handler is the in-scope fix.

@@ -1,0 +1,50 @@
+[
+  {
+    "wait": 2000
+  },
+  {
+    "eval": "(()=>{const cards=document.querySelectorAll('.card,[data-id].card,.char-card'); if(cards.length>1){cards[1].click(); return 'clicked1';} return 'one';})()"
+  },
+  {
+    "wait": 1500
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('#actions [data-action=\"wave\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "eval": "JSON.stringify({a:'wave',t:(()=>{try{return document.querySelector('#preview')._rig._previewTl.time()}catch(e){return -1}})(),hasTl:!!document.querySelector('#preview')._rig?._previewTl})"
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('#actions [data-action=\"nod\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "eval": "JSON.stringify({a:'nod',t:(()=>{try{return document.querySelector('#preview')._rig._previewTl.time()}catch(e){return -1}})(),hasTl:!!document.querySelector('#preview')._rig?._previewTl})"
+  },
+  {
+    "screenshot": "docs/qa/recovery-02-character-preview/screenshots/library-switch-action-nod.png"
+  },
+  {
+    "eval": "(()=>{const cards=document.querySelectorAll('.card,[data-id].card,.char-card'); if(cards.length>2){cards[2].click(); return 'clicked2';} if(cards.length>0){cards[0].click(); return 'clicked0';} return 'none';})()"
+  },
+  {
+    "wait": 1500
+  },
+  {
+    "eval": "(()=>{const b=document.querySelector('#actions [data-action=\"wave\"]'); b&&b.click(); return !!b;})()"
+  },
+  {
+    "wait": 800
+  },
+  {
+    "eval": "JSON.stringify({afterCharSwitch:true,t:(()=>{try{return document.querySelector('#preview')._rig._previewTl.time()}catch(e){return -1}})(),hasTl:!!document.querySelector('#preview')._rig?._previewTl,previewId:(document.getElementById('previewId')||{}).textContent||''})"
+  },
+  {
+    "screenshot": "docs/qa/recovery-02-character-preview/screenshots/library-switch-character-wave.png"
+  }
+]

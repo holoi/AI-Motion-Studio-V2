@@ -1,0 +1,29 @@
+{
+  "head_defs": [
+    "_segment_audio_key",
+    "_run_generation",
+    "resume_task",
+    "get_status",
+    "regenerate_chunk",
+    "update_segment_settings",
+    "merge_chunks",
+    "_save_segments_meta"
+  ],
+  "cur_defs": [
+    "_segment_audio_key",
+    "_trim_trailing_silence",
+    "_export_chunk_audio",
+    "_run_generation",
+    "resume_task",
+    "get_status",
+    "regenerate_chunk",
+    "update_segment_settings",
+    "merge_chunks",
+    "_save_segments_meta"
+  ],
+  "missing": [],
+  "added": [
+    "_trim_trailing_silence",
+    "_export_chunk_audio"
+  ]
+}

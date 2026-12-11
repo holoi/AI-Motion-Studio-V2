@@ -1,0 +1,67 @@
+{
+  "stage": "C2-B2A2-PREFLIGHT",
+  "audit": "TRASH_CALL_SEQUENCE_AUDIT",
+  "source_hash": "8870745a0f93dbd972b008c6b1e6c95cd8d0929f9826287b61465eecbfecc764",
+  "call_sequence": [
+    {
+      "step": 1,
+      "code": "task = await task_manager.get(task_id)",
+      "line": 1868,
+      "validates_task_id": false,
+      "uses_safe_task_path": false,
+      "uses_backend_paths": false,
+      "reads_manifest_fs": true,
+      "writes_manifest_fs": "possible via _restore_unlocked",
+      "notes": "CRITICAL: happens before any validation."
+    },
+    {
+      "step": 2,
+      "code": "if _task_is_busy(task): raise 409",
+      "line": -1,
+      "validates_task_id": false,
+      "notes": "Business check only; no path validation."
+    },
+    {
+      "step": 3,
+      "code": "async with TASK_MUTATION_LOCK",
+      "line": 1871
+    },
+    {
+      "step": 4,
+      "code": "_, target = move_task(OUTPUT_DIR, TRASH_DIR, task_id)",
+      "line": 1873,
+      "validates_task_id": true,
+      "uses_safe_task_path": true,
+      "uses_backend_paths": false,
+      "notes": "move_task() calls safe_task_path() which validates ^[0-9a-f]{12}$ and canonical containment under root. This is the first real validation."
+    },
+    {
+      "step": 5,
+      "code": "await task_manager.reset(task_id)",
+      "line": 1880,
+      "validates_task_id": false,
+      "fs_ops": "memory pop only"
+    }
+  ],
+  "findings": {
+    "validation_happens_at": "move_task() -> safe_task_path() (step 4, line 1873)",
+    "manifest_read_before_validation": true,
+    "manifest_write_before_validation_possible": true,
+    "reason": "TaskManager.get() may call _restore_unlocked() which reads manifest and then _persist_unlocked() (mkdir+write) to normalize old schema; both occur before move_task validates task_id.",
+    "invalid_task_id_can_reach_task_manager_get": true,
+    "can_read_production_task_manifest_in_qa_mode": "CONDITIONAL_STATIC_RISK",
+    "details": "Trash ordering fix is small but touches library lifecycle behavior and must preserve existing move semantics/locks/errors. Should be fixed together with TaskManager manifest containment or as a narrowly scoped follow-up with targeted tests.",
+    "can_write_during_restore_before_validation": true,
+    "same_root_as_taskmanager": "YES for source root (both use OUTPUT_DIR) but TaskManager lacks validation/containment while move_task uses safe_task_path. Also trash target uses TRASH_DIR; TaskManager does not know trash.",
+    "needs_separate_implementation_slice": "YES_RECOMMENDED"
+  },
+  "recommendation": {
+    "minimal_fix": "Validate task_id (and ideally resolve/contain manifest path via backend_paths) before any task_manager.get() in trash_library_task; or make TaskManager.get/_manifest_path fail-closed on invalid IDs.",
+    "required_tests": [
+      "invalid task_id rejected before task_manager.get side effects",
+      "traversal/absolute task_id does not trigger manifest read/write",
+      "valid trash flow unchanged",
+      "QA config invalid fails closed"
+    ]
+  }
+}

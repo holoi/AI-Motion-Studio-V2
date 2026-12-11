@@ -1,0 +1,93 @@
+{
+  "stage": "C2-A",
+  "timestamp": "20261206-130000",
+  "evidenceFiles": [
+    {
+      "file": "C2_A_IMPLEMENTATION_REPORT.md",
+      "bytes": 4663,
+      "sha256": "7ebf46ce63d20f36793ad1bd367a86683718b9cf17901542eba2dcda6d6c0f26"
+    },
+    {
+      "file": "DEV_PATH_COMPATIBILITY.json",
+      "bytes": 377,
+      "sha256": "056d8c7e23cf8b79192dc0a679face6d55f1e11d6addb586b1d83b33bdfd153f"
+    },
+    {
+      "file": "GIT_AFTER.txt",
+      "bytes": 20530,
+      "sha256": "dc3cd228572f6d66e379e38b88ba2a75bd1eaac011148c50c08f0cc6334b8912"
+    },
+    {
+      "file": "GIT_BEFORE.txt",
+      "bytes": 35958,
+      "sha256": "5e8799b58a1a54fe69930ea2b260aa2c8150f5ebb98476e0821c89037a13067b"
+    },
+    {
+      "file": "GIT_BRANCH.txt",
+      "bytes": 18,
+      "sha256": "da5f7e322467c3f64f71bd96a56df3b39697dbfe14b3be5dd19e2dfae492d4b2"
+    },
+    {
+      "file": "GIT_DIFF_STAT.txt",
+      "bytes": 1736,
+      "sha256": "d0acefc69662582b04db8dcef45f3e66f6354bae9eb3191b2a6ede1c33711c88"
+    },
+    {
+      "file": "GIT_HEAD.txt",
+      "bytes": 86,
+      "sha256": "8abafc01c6fa74f31b1e84fc6e71725c8e9f470cef3c1b809d0e0abcf846e3f0"
+    },
+    {
+      "file": "PRODUCTION_RUN_AFTER.json",
+      "bytes": 2354,
+      "sha256": "9df0a0a536c30a21f5e1446913f7814f47c3a74732e862597852038601c4ce2f"
+    },
+    {
+      "file": "PRODUCTION_RUN_BEFORE.json",
+      "bytes": 2354,
+      "sha256": "9df0a0a536c30a21f5e1446913f7814f47c3a74732e862597852038601c4ce2f"
+    },
+    {
+      "file": "QA_PATH_CONTAINMENT.json",
+      "bytes": 574,
+      "sha256": "b111066f9640f5ae14a9c2a1b6d9fc655755b90f085a966d886b319def65fc02"
+    },
+    {
+      "file": "QA_PROCESS_BLOCK_TEST.json",
+      "bytes": 486,
+      "sha256": "890f8468131768b3269ffdc6160f2b9c6e78c41a0339f596ec791cba67e8e206"
+    },
+    {
+      "file": "QA_PROXY_ISOLATION_TEST.json",
+      "bytes": 422,
+      "sha256": "40b1dd03d2340fcc24545e18216556e9c64b1ab541ef4c11d24065ee60539671"
+    },
+    {
+      "file": "VOICE_SERVICE_PATH_TEST_STDOUT.txt",
+      "bytes": 2155,
+      "sha256": "3a436b26450088e40fc6df6ec34909eb96d6c2f3e5b8535a0ba92cf12acfa0a9"
+    },
+    {
+      "file": "VOICE_SERVICE_PATH_TESTS.json",
+      "bytes": 1099,
+      "sha256": "5e9012e2ead387d92bc181211366fd286dcbc56ea705b46b5344b6605104e250"
+    }
+  ],
+  "scopeFiles": [
+    {
+      "file": "tools/m5_voice_service.py",
+      "bytes": 14755,
+      "sha256": "879ad40c8d204b994ed7556522a5a9f89e756849c52bf44696b28646c6b1f17d"
+    },
+    {
+      "file": "tools/m5_voice_proxy.py",
+      "bytes": 7075,
+      "sha256": "1b7f613464263254035963cc6b827a457a0cae306ac81ce8292e425253aba875"
+    },
+    {
+      "file": "tools/tests/test_c2a_voice_service_paths.py",
+      "bytes": 14124,
+      "sha256": "75d465dee4bca0ae7d94600d03dc01bd4638958ae4694b9b377c1cdf34704d64"
+    }
+  ]
+}

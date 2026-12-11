@@ -1,0 +1,148 @@
+{
+  "schema": "c2-b2b1-evidence-manifest/1",
+  "run_id": "20261206-195148",
+  "generated_at": "2026-12-06T19:58:45+0700",
+  "manifest_excludes_itself": true,
+  "evidence_files": [
+    {
+      "path": "C2_B2B1_REPORT.md",
+      "bytes": 15260,
+      "sha256": "f66ecf1f82293cb30d433c96dae93c25e42eddcb6467c69f7e1d737416fbc77c",
+      "mtime": "2026-12-06T19:58:41+0700"
+    },
+    {
+      "path": "GIT_AFTER.txt",
+      "bytes": 18247,
+      "sha256": "70630d59bf35f83038647d806ec63aea38ffac01da5182df42155153ab46b711",
+      "mtime": "2026-12-06T19:55:34+0700"
+    },
+    {
+      "path": "GIT_BEFORE.txt",
+      "bytes": 18042,
+      "sha256": "d4b5eba5a5957573575b47f4352209209be25d5792d89fcfcf972948a7978389",
+      "mtime": "2026-12-06T19:51:49+0700"
+    },
+    {
+      "path": "GIT_DIFF_STAT.txt",
+      "bytes": 1009,
+      "sha256": "bfc59371baaf09174ee27f750a2803d66b5dc8fed1ec309c615f385083f4b022",
+      "mtime": "2026-12-06T19:55:34+0700"
+    },
+    {
+      "path": "GIT_DIFF_STAT_BEFORE.txt",
+      "bytes": 1007,
+      "sha256": "866f7d0fd0575d363785dfd3d9c610d0f4fd8edef6e7dcb283cdb38e693949da",
+      "mtime": "2026-12-06T19:51:49+0700"
+    },
+    {
+      "path": "GIT_DIFF_STAT_CACHED_AFTER.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime": "2026-12-06T19:55:34+0700"
+    },
+    {
+      "path": "GIT_DIFF_STAT_CACHED_BEFORE.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime": "2026-12-06T19:51:49+0700"
+    },
+    {
+      "path": "IMPORT_SIDE_EFFECT_AUDIT.json",
+      "bytes": 3182,
+      "sha256": "4c9aa7f22fe0a263dbe5157c1c17d1a99d0577437ceec90bc5a73cbef0100772",
+      "mtime": "2026-12-06T19:54:53+0700"
+    },
+    {
+      "path": "INTEGRATION_QA_PATHS.json",
+      "bytes": 646,
+      "sha256": "b09fdc7b5fc24b6876d52dfde52948beead0ab64f62752b3fcdb26db82b04204",
+      "mtime": "2026-12-06T19:53:54+0700"
+    },
+    {
+      "path": "MAIN_PY_DIFF_AFTER.txt",
+      "bytes": 3479,
+      "sha256": "997e562473e14b8b2da9545169e37f6b78828bf55c9fd78f18173a9213275284",
+      "mtime": "2026-12-06T19:55:34+0700"
+    },
+    {
+      "path": "PATH_MANAGER_TEST_OUTPUT.txt",
+      "bytes": 1708,
+      "sha256": "24f2ab837507bca65b70af363b6ab143d15bf8bb3080fb36c46d13fdc46cb78c",
+      "mtime": "2026-12-06T19:55:17+0700"
+    },
+    {
+      "path": "PATH_RESOLUTION_TESTS.json",
+      "bytes": 4269,
+      "sha256": "a6fd650af392e9c131accfc36916e0058fb2e261bc3b878d9334ffd60a7401b6",
+      "mtime": "2026-12-06T19:55:11+0700"
+    },
+    {
+      "path": "PRODUCTION_PATH_STATE.json",
+      "bytes": 508,
+      "sha256": "98ba107f633c8039246236487f661b775f859ff6bacee2422c223d7e1156ea71",
+      "mtime": "2026-12-06T19:55:34+0700"
+    },
+    {
+      "path": "REGRESSION_C2A_OUTPUT.txt",
+      "bytes": 1774,
+      "sha256": "0bc20437e0e97ac2cb3a4e302b82e7c1b5adfdb35956e233806ec794a4f0d465",
+      "mtime": "2026-12-06T19:55:25+0700"
+    },
+    {
+      "path": "REGRESSION_C2B1_OUTPUT.txt",
+      "bytes": 1612,
+      "sha256": "d2daf2d981b05d50f30147a1f77222fb125e0bf03db96ea602abd0775866db1b",
+      "mtime": "2026-12-06T19:55:23+0700"
+    },
+    {
+      "path": "TEST_OUTPUT.txt",
+      "bytes": 2214,
+      "sha256": "23ec8fbac26b20e11c1c8d30bb55c038e97edb707af7dd5cb1016a14ba7c9c81",
+      "mtime": "2026-12-06T19:54:26+0700"
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "modules/voice/backend/main.py",
+      "exists": true,
+      "bytes": 82721,
+      "sha256": "934290139684ee2fef9e633a96374a690237a469e0de8b9a533577b038607fe1"
+    },
+    {
+      "path": "modules/voice/backend/backend_paths.py",
+      "exists": true,
+      "bytes": 4207,
+      "sha256": "4283ca76fe73c49e2ff6b81519182f788e3c448be8132b1d010d25fa69163cce"
+    },
+    {
+      "path": "tools/tests/test_c2b2b1_voice_backend_write_paths.py",
+      "exists": true,
+      "bytes": 10147,
+      "sha256": "a42bd1e1947ef27e2e4eeb803a972ce31c51865376d7a33577de436633a4236d"
+    },
+    {
+      "path": "tools/path_manager.py",
+      "exists": true,
+      "bytes": 18427,
+      "sha256": "d887e8a87a78b2363f72c02849ded77f8dd5648c63a50f9ff3c920a39c005abe"
+    },
+    {
+      "path": "modules/voice/backend/config.py",
+      "exists": true,
+      "bytes": 12651,
+      "sha256": "0a85d04fecfdaa3513243ea0ae454a4eae6e8ded1c19eb6f121f343fa583b29a"
+    },
+    {
+      "path": "tools/m4_storage_lifecycle.py",
+      "exists": true,
+      "bytes": 17922,
+      "sha256": "8be7c6ccfdecb8d21a9853b847981359564cd6ed86c4bad1865b1fadc4508efc"
+    }
+  ],
+  "status": {
+    "c2_b2b1_scoped": "PASS",
+    "voice_backend_isolation": "PARTIAL / NOT PROVEN",
+    "qa_worker_start": "BLOCKED",
+    "stage_1b": "BLOCKED"
+  }
+}

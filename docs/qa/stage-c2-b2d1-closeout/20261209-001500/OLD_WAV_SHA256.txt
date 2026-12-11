@@ -1,0 +1,1 @@
+c5cd827e45dda0dcbe1affcba0eb46e56bec8a68afb3f428cdbd633f91df57c3  C:\Users\hophu\AppData\Local\Temp\AMS_QA_RUNTIME_20261208_041500\run_piper_smoke_01\modules\voice\data\audio\2be0b1ffd95e\chunk_0.wav

@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "correction_timestamp": "20261206-evidence-correction",
+  "checks": [
+    {
+      "id": "T02",
+      "name": "QA path resolution / no auto-create",
+      "test_method": "test_T02_qa_path_resolution_no_create",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T03",
+      "name": "QA state write/read",
+      "test_method": "test_T03_qa_state_write_read",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T04",
+      "name": "QA log append",
+      "test_method": "test_T04_qa_log_append",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T11",
+      "name": "Production run snapshot unchanged",
+      "test_method": "test_T11_production_snapshot_unchanged",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T12",
+      "name": "QA run separation",
+      "test_method": "test_T12_qa_run_separation",
+      "status": "PASS",
+      "stdout_result": "OK"
+    }
+  ],
+  "productionRunUnchanged": true,
+  "notes": [
+    "T04 was present as OK in stdout but missing in original JSON due to wrapped-line parsing artifact."
+  ]
+}

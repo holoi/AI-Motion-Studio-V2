@@ -1,0 +1,161 @@
+{
+  "review_session": "VISUAL-REVIEW-01",
+  "review_tool_version": "preflight-correction-1.0",
+  "prepared_at": "2026-12-04",
+  "workspace": "D:/AI-Motion-Studio-V2",
+  "status": "PENDING_USER",
+  "ui_state": "PENDING_USER",
+  "reviewer": "",
+  "reviewed_at": null,
+  "repo_status_unchanged": "PENDING_USER",
+  "allowed_verdicts": [
+    "ACCEPTED",
+    "REJECTED",
+    "NEEDS_REVIEW"
+  ],
+  "instructions": "Open VISUAL_REVIEW_CORRECTED.html, review each item (static frames + live preview), choose a verdict, enter a defect note when rejected, then generate and copy the JSON back into the chat. READY_TO_SUBMIT means all 10 verdicts are present; it does not mean all items passed. Do not change repository status before the review is submitted.",
+  "schema_additions": [
+    "review_tool_version identifies the preflight-correction console.",
+    "ui_state mirrors status for display purposes.",
+    "repo_status_unchanged records that no repository status was changed during the review.",
+    "items[].defect_required is true when the verdict is REJECTED.",
+    "items[].defect_missing is true when a REJECTED item has no defect text; export is blocked in that case.",
+    "summary.selected/total/missing_defect/counts/export_ready summarize verdict completion.",
+    "session_completion distinguishes PENDING_USER, DRAFT, READY_TO_SUBMIT, and VERDICTS_COMPLETE_EXPORT_BLOCKED.",
+    "exported_at is added only to the JSON generated from the form."
+  ],
+  "summary": {
+    "selected": 0,
+    "total": 10,
+    "missing_defect": 0,
+    "counts": {
+      "ACCEPTED": 0,
+      "REJECTED": 0,
+      "NEEDS_REVIEW": 0
+    },
+    "export_ready": false
+  },
+  "session_completion": "PENDING_USER",
+  "items": [
+    {
+      "id": "speak",
+      "label": "Scene action - Speak",
+      "live_url": "http://127.0.0.1:8392/v2/scene.html",
+      "evidence": "RECOVERY-05 corrected seek frames 0/25/50/75/100%; frames copied unchanged into this package",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": "",
+      "defect_required": false,
+      "defect_missing": false
+    },
+    {
+      "id": "point",
+      "label": "Scene action - Point",
+      "live_url": "http://127.0.0.1:8392/v2/scene.html",
+      "evidence": "RECOVERY-05 corrected seek frames 0/25/50/75/100%; frames copied unchanged into this package",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": "",
+      "defect_required": false,
+      "defect_missing": false
+    },
+    {
+      "id": "expression_happy",
+      "label": "Scene expression - Happy",
+      "live_url": "http://127.0.0.1:8392/v2/scene.html",
+      "evidence": "Runtime SVG full-face capture 512x512 at 50% timeline (peak). Scene Studio preview clips the lower face; STATIC_IMAGE_LIMITATION - LIVE PREVIEW REQUIRED.",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": "",
+      "defect_required": false,
+      "defect_missing": false
+    },
+    {
+      "id": "expression_sad",
+      "label": "Scene expression - Sad",
+      "live_url": "http://127.0.0.1:8392/v2/scene.html",
+      "evidence": "Runtime SVG full-face capture 512x512 at 50% timeline (peak). Scene Studio preview clips the lower face; STATIC_IMAGE_LIMITATION - LIVE PREVIEW REQUIRED.",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": "",
+      "defect_required": false,
+      "defect_missing": false
+    },
+    {
+      "id": "expression_angry",
+      "label": "Scene expression - Angry",
+      "live_url": "http://127.0.0.1:8392/v2/scene.html",
+      "evidence": "Runtime SVG full-face capture 512x512 at 50% timeline (peak). Scene Studio preview clips the lower face; STATIC_IMAGE_LIMITATION - LIVE PREVIEW REQUIRED.",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": "",
+      "defect_required": false,
+      "defect_missing": false
+    },
+    {
+      "id": "expression_surprised",
+      "label": "Scene expression - Surprised",
+      "live_url": "http://127.0.0.1:8392/v2/scene.html",
+      "evidence": "Runtime SVG full-face capture 512x512 at 50% timeline (peak; duration 1.76s). Scene Studio preview clips the lower face; STATIC_IMAGE_LIMITATION - LIVE PREVIEW REQUIRED.",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": "",
+      "defect_required": false,
+      "defect_missing": false
+    },
+    {
+      "id": "library_wave",
+      "label": "Character Library - Wave",
+      "live_url": "http://127.0.0.1:8392/v2/library.html",
+      "evidence": "Preflight correction exact timeline progress 0/25/50/75/100% (Default plain adult, duration 2.25s); RECOVERY-02 originals untouched",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": "",
+      "defect_required": false,
+      "defect_missing": false
+    },
+    {
+      "id": "library_nod",
+      "label": "Character Library - Nod",
+      "live_url": "http://127.0.0.1:8392/v2/library.html",
+      "evidence": "Preflight correction exact timeline progress 0/25/50/75/100% (Default plain adult, duration 1.40s); RECOVERY-02 originals untouched",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": "",
+      "defect_required": false,
+      "defect_missing": false
+    },
+    {
+      "id": "builder_wave",
+      "label": "Character Builder - Wave",
+      "live_url": "http://127.0.0.1:8392/v2/builder.html",
+      "evidence": "Preflight correction exact timeline progress 0/25/50/75/100% (Builder default, duration 2.25s); no fixed 400/800/1200/1700 ms sampling",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": "",
+      "defect_required": false,
+      "defect_missing": false
+    },
+    {
+      "id": "builder_nod",
+      "label": "Character Builder - Nod",
+      "live_url": "http://127.0.0.1:8392/v2/builder.html",
+      "evidence": "Preflight correction exact timeline progress 0/25/50/75/100% (Builder default, duration 1.40s). Old pre-click Nod frame showing Wave is retired; not used.",
+      "status": "PENDING_USER",
+      "verdict": null,
+      "defect": "",
+      "notes": "",
+      "defect_required": false,
+      "defect_missing": false
+    }
+  ]
+}

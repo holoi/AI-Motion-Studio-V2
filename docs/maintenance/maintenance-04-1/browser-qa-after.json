@@ -1,0 +1,149 @@
+{
+  "type": "BROWSER_QA_04_1",
+  "mode": "after",
+  "status": "PASS",
+  "generatedAt": "2026-11-30 10:44:59",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "baseUrl": "http://127.0.0.1:8315",
+  "realBrowser": true,
+  "httpStatusIsNotAcceptance": true,
+  "profileCleaned": true,
+  "checks": [
+    {
+      "name": "api_summary",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200,
+        "type": "STORAGE_SUMMARY",
+        "scanStatus": "OK",
+        "generatedAt": null
+      }
+    },
+    {
+      "name": "api_candidates",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200,
+        "type": "STORAGE_CANDIDATES",
+        "scanStatus": "OK",
+        "generatedAt": "2026-11-30 10:44:52"
+      }
+    },
+    {
+      "name": "api_archives",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200,
+        "type": "STORAGE_ARCHIVES",
+        "scanStatus": null,
+        "generatedAt": null
+      }
+    },
+    {
+      "name": "api_history",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200,
+        "type": "STORAGE_HISTORY",
+        "scanStatus": null,
+        "generatedAt": "2026-11-30 10:44:52"
+      }
+    },
+    {
+      "name": "api_lifecycle",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200,
+        "type": null,
+        "scanStatus": null,
+        "generatedAt": null
+      }
+    },
+    {
+      "name": "manual_refresh",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "dom_tổng_quan_dung_lượng",
+      "status": "PASS",
+      "evidence": {
+        "token": "Tổng quan dung lượng",
+        "domBytes": 26913
+      }
+    },
+    {
+      "name": "dom_dữ_liệu_tạm_thuộc_run_qa",
+      "status": "PASS",
+      "evidence": {
+        "token": "Dữ liệu tạm thuộc run QA",
+        "domBytes": 26913
+      }
+    },
+    {
+      "name": "dom_vòng_đời_sản_xuất",
+      "status": "PASS",
+      "evidence": {
+        "token": "Vòng đời sản xuất",
+        "domBytes": 26913
+      }
+    },
+    {
+      "name": "dom_quét_lại",
+      "status": "PASS",
+      "evidence": {
+        "token": "Quét lại",
+        "domBytes": 26913
+      }
+    },
+    {
+      "name": "dom_unknown_dependency",
+      "status": "PASS",
+      "evidence": {
+        "token": "UNKNOWN_DEPENDENCY",
+        "domBytes": 26913
+      }
+    },
+    {
+      "name": "dom_read_only_candidate",
+      "status": "PASS",
+      "evidence": {
+        "token": "READ_ONLY_CANDIDATE",
+        "domBytes": 26913
+      }
+    },
+    {
+      "name": "screenshot_desktop",
+      "status": "PASS",
+      "evidence": {
+        "path": "D:\\AI-Motion-Studio-V2\\docs\\maintenance\\maintenance-04-1\\after-desktop.png",
+        "bytes": 108709
+      }
+    },
+    {
+      "name": "screenshot_tablet",
+      "status": "PASS",
+      "evidence": {
+        "path": "D:\\AI-Motion-Studio-V2\\docs\\maintenance\\maintenance-04-1\\after-tablet.png",
+        "bytes": 66096
+      }
+    },
+    {
+      "name": "screenshot_mobile",
+      "status": "PASS",
+      "evidence": {
+        "path": "D:\\AI-Motion-Studio-V2\\docs\\maintenance\\maintenance-04-1\\after-mobile.png",
+        "bytes": 46277
+      }
+    },
+    {
+      "name": "console_no_fatal_errors",
+      "status": "PASS",
+      "evidence": {
+        "fatal": []
+      }
+    }
+  ]
+}

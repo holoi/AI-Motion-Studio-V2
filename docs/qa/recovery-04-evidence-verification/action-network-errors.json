@@ -1,0 +1,19 @@
+{
+  "collected_at": "2026-12-04",
+  "method": "chrome_run --network-log per action, consolidated",
+  "entries": [
+    {
+      "action": "speak",
+      "file": "docs/qa/recovery-04-evidence-verification/speak-network.json",
+      "entries": [],
+      "failed": []
+    },
+    {
+      "action": "point",
+      "file": "docs/qa/recovery-04-evidence-verification/point-network.json",
+      "entries": [],
+      "failed": []
+    }
+  ],
+  "failed_total": 0
+}

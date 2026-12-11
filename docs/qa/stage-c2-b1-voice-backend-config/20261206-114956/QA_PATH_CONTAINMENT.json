@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "T02",
+      "name": "QA path resolution / no side effect from resolve()",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T03",
+      "name": "Missing QA env fail-closed",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T04",
+      "name": "Invalid QA root/run_id fail-closed",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T05",
+      "name": "QA import creates only in QA root",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T06",
+      "name": "Invalid import no production side effect",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T07",
+      "name": "Settings/cache not production in QA",
+      "status": "PASS",
+      "stdout_result": "OK"
+    },
+    {
+      "id": "T08",
+      "name": "Resolve pure no side effect",
+      "status": "PASS",
+      "stdout_result": "OK"
+    }
+  ],
+  "note": "Containment proven for config-owned paths/import side effects in C2-B1 scope only. Endpoint/runtime data operations in main.py remain out of scope."
+}

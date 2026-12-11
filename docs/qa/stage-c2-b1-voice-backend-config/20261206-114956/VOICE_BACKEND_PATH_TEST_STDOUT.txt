@@ -1,0 +1,33 @@
+py : test_T01_development_compatibility_pure 
+(tools.tests.test_c2b1_voice_backend_config.C2B1VoiceBackendConfigTests.test_T01_development_compatibility_pure) ... ok
+At line:1 char:91
++ ... 06-114956'; py -3 -m unittest -v tools.tests.test_c2b1_voice_backend_ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_T01_develo...ty_pure) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_T02_qa_path_resolution_no_side_effect 
+(tools.tests.test_c2b1_voice_backend_config.C2B1VoiceBackendConfigTests.test_T02_qa_path_resolution_no_side_effect) 
+... ok
+test_T03_qa_missing_env_fail_closed 
+(tools.tests.test_c2b1_voice_backend_config.C2B1VoiceBackendConfigTests.test_T03_qa_missing_env_fail_closed) ... ok
+test_T04_invalid_qa_root_or_run_id_fail_closed (tools.tests.test_c2b1_voice_backend_config.C2B1VoiceBackendConfigTests.
+test_T04_invalid_qa_root_or_run_id_fail_closed) ... ok
+test_T05_qa_import_creates_only_in_qa_root 
+(tools.tests.test_c2b1_voice_backend_config.C2B1VoiceBackendConfigTests.test_T05_qa_import_creates_only_in_qa_root) 
+... ok
+test_T06_invalid_import_no_production_side_effect (tools.tests.test_c2b1_voice_backend_config.C2B1VoiceBackendConfigTes
+ts.test_T06_invalid_import_no_production_side_effect) ... ok
+test_T07_settings_and_cache_not_production_in_qa (tools.tests.test_c2b1_voice_backend_config.C2B1VoiceBackendConfigTest
+s.test_T07_settings_and_cache_not_production_in_qa) ... ok
+test_T08_resolve_pure_no_side_effect 
+(tools.tests.test_c2b1_voice_backend_config.C2B1VoiceBackendConfigTests.test_T08_resolve_pure_no_side_effect) ... ok
+test_T09_c2a_worker_start_block_still_intact 
+(tools.tests.test_c2b1_voice_backend_config.C2B1VoiceBackendConfigTests.test_T09_c2a_worker_start_block_still_intact) 
+... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.865s
+
+OK
+EXIT_CODE=0

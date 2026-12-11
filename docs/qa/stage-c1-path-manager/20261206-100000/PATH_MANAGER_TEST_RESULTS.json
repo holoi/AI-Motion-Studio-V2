@@ -1,0 +1,13 @@
+﻿{
+    "summary":  [
+                    "test_qa_root_containment (tools.tests.test_path_manager.PathManagerTests.test_qa_root_containment) ... ok",
+                    "test_run_id_validation (tools.tests.test_path_manager.PathManagerTests.test_run_id_validation) ... ok",
+                    "(tools.tests.test_path_manager.PathManagerTests.test_working_directory_independence) ... ok",
+                    "Ran 10 tests in 0.257s",
+                    "OK (skipped=1)"
+                ],
+    "status":  "PASS",
+    "command":  "py -3 -m unittest -v tools.tests.test_path_manager",
+    "exitCode":  0,
+    "stdoutFile":  "PATH_MANAGER_TEST_STDOUT.txt"
+}

@@ -1,0 +1,245 @@
+{
+  "gate": "audio-quality",
+  "task_id": "d49943a8d71b",
+  "final_wav": {
+    "codec": "pcm_s16le",
+    "sample_rate": 22050,
+    "channels": 1,
+    "bit_rate": 352800,
+    "duration": 22.279592,
+    "size": 982574,
+    "sha256": "0dc25533853ddedb6e55f8059802390b35c2a350a48e7d192544f0874cb2fa64",
+    "file": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\modules\\voice\\data\\audio\\d49943a8d71b\\final.wav"
+  },
+  "final_mp3": {
+    "codec": "mp3",
+    "sample_rate": 44100,
+    "channels": 1,
+    "bit_rate": 320000,
+    "duration": 22.279569,
+    "size": 893430,
+    "sha256": "e7392aaae8a6b5d27f939bfb1eae830657ef02c7595634144e42f4c4b18d9213",
+    "file": "D:\\AMS_QA_STAGE1B3\\20261211-194039-full-qa\\modules\\voice\\data\\audio\\d49943a8d71b\\final.mp3"
+  },
+  "overall": {
+    "rms_dbfs": -20.98,
+    "peak_dbfs": -0.42,
+    "samples": 491265,
+    "dc_offset": 0.000134,
+    "clipped_samples": 0,
+    "duration": 22.279592
+  },
+  "loudness": {
+    "final_wav": {
+      "integrated_lufs": -20.65,
+      "true_peak_dbtp": -0.39,
+      "loudness_range_lu": 1.1,
+      "threshold_lufs": -30.85
+    },
+    "final_mp3": {
+      "integrated_lufs": -20.7,
+      "true_peak_dbtp": -0.43,
+      "loudness_range_lu": 1.1,
+      "threshold_lufs": -30.9
+    },
+    "gate_e_mp4_audio": {
+      "integrated_lufs": -20.71,
+      "true_peak_dbtp": -0.43,
+      "loudness_range_lu": 1.1,
+      "threshold_lufs": -30.91,
+      "codec": "aac",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration": 22.3
+    },
+    "gate_f_mp4_audio": {
+      "integrated_lufs": -20.71,
+      "true_peak_dbtp": -0.43,
+      "loudness_range_lu": 1.1,
+      "threshold_lufs": -30.91,
+      "codec": "aac",
+      "sample_rate": 44100,
+      "channels": 1,
+      "duration": 22.3
+    }
+  },
+  "chunks": [
+    {
+      "index": 0,
+      "voice_id": "ngochuyen",
+      "start": 0.0,
+      "end": 4.16,
+      "speech_duration": 4.16,
+      "pause_after": 0.35,
+      "speech": {
+        "rms_dbfs": -20.46,
+        "peak_dbfs": -3.17,
+        "samples": 88200
+      },
+      "silent": false
+    },
+    {
+      "index": 1,
+      "voice_id": "minhquang",
+      "start": 4.51,
+      "end": 5.3,
+      "speech_duration": 0.79,
+      "pause_after": 0.5,
+      "speech": {
+        "rms_dbfs": -19.21,
+        "peak_dbfs": -1.73,
+        "samples": 13892
+      },
+      "silent": false
+    },
+    {
+      "index": 2,
+      "voice_id": "ngochuyen",
+      "start": 5.8,
+      "end": 9.17,
+      "speech_duration": 3.37,
+      "pause_after": 0.35,
+      "speech": {
+        "rms_dbfs": -20.34,
+        "peak_dbfs": -9.22,
+        "samples": 70780
+      },
+      "silent": false
+    },
+    {
+      "index": 3,
+      "voice_id": "minhquang",
+      "start": 9.52,
+      "end": 12.76,
+      "speech_duration": 3.24,
+      "pause_after": 0.5,
+      "speech": {
+        "rms_dbfs": -20.23,
+        "peak_dbfs": -2.04,
+        "samples": 67914
+      },
+      "silent": false
+    },
+    {
+      "index": 4,
+      "voice_id": "ngochuyen",
+      "start": 13.26,
+      "end": 17.31,
+      "speech_duration": 4.05,
+      "pause_after": 0.4,
+      "speech": {
+        "rms_dbfs": -20.39,
+        "peak_dbfs": -5.99,
+        "samples": 85774
+      },
+      "silent": false
+    },
+    {
+      "index": 5,
+      "voice_id": "minhquang",
+      "start": 17.71,
+      "end": 21.28,
+      "speech_duration": 3.57,
+      "pause_after": 1.0,
+      "speech": {
+        "rms_dbfs": -20.02,
+        "peak_dbfs": -0.42,
+        "samples": 75191
+      },
+      "silent": false
+    }
+  ],
+  "pauses": [
+    {
+      "after_chunk": 0,
+      "start": 4.16,
+      "end": 4.51,
+      "duration": 0.35,
+      "rms_dbfs": -240.0,
+      "peak_dbfs": -240.0,
+      "samples": 7497
+    },
+    {
+      "after_chunk": 1,
+      "start": 5.3,
+      "end": 5.8,
+      "duration": 0.5,
+      "rms_dbfs": -240.0,
+      "peak_dbfs": -240.0,
+      "samples": 10804
+    },
+    {
+      "after_chunk": 2,
+      "start": 9.17,
+      "end": 9.52,
+      "duration": 0.35,
+      "rms_dbfs": -240.0,
+      "peak_dbfs": -240.0,
+      "samples": 7497
+    },
+    {
+      "after_chunk": 3,
+      "start": 12.76,
+      "end": 13.26,
+      "duration": 0.5,
+      "rms_dbfs": -240.0,
+      "peak_dbfs": -240.0,
+      "samples": 10804
+    },
+    {
+      "after_chunk": 4,
+      "start": 17.31,
+      "end": 17.71,
+      "duration": 0.4,
+      "rms_dbfs": -240.0,
+      "peak_dbfs": -240.0,
+      "samples": 8600
+    }
+  ],
+  "listening_samples": [
+    {
+      "file": "listen_01_scene1.mp3",
+      "start": 0.0,
+      "end": 9.5,
+      "duration": 9.5,
+      "bytes": 153016,
+      "sha256": "3f9d8186781f824bc226281cc12e0d4786199096e4ab2b2462a7b7d9a6cd3f91"
+    },
+    {
+      "file": "listen_02_scene2.mp3",
+      "start": 9.5,
+      "end": 17.0,
+      "duration": 7.5,
+      "bytes": 121251,
+      "sha256": "19b216a13ecae21ca5b5e4e3b0096e2893fb52094685a1cd4afdd9c41716e16c"
+    },
+    {
+      "file": "listen_03_tail.mp3",
+      "start": 17.0,
+      "end": 22.28,
+      "duration": 5.28,
+      "bytes": 85724,
+      "sha256": "79967dccc9a586d9542457429c85ab32a1c4627644bb3e3f76fbb8d997cdf1c4"
+    }
+  ],
+  "checks": {
+    "final_wav_22050_mono": true,
+    "final_mp3_44100_mono": true,
+    "wav_mp3_duration_match": true,
+    "no_sample_clipping": true,
+    "true_peak_below_0dbfs": true,
+    "overall_audio_not_silent": true,
+    "all_six_chunks_audible": true,
+    "all_pause_windows_silent": true,
+    "portrait_mp4_audio_duration_matches": true,
+    "landscape_mp4_audio_duration_matches": true,
+    "three_listening_samples": true
+  },
+  "technical_pass": true,
+  "audio_listening_review": "PENDING_USER",
+  "notes": [
+    "Loudness is measured, not normalized to a delivery target.",
+    "Listening samples are excerpts of the actual merged final.mp3 used by both renders.",
+    "Audio listening acceptance must be confirmed by the user."
+  ]
+}

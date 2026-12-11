@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "T01",
+      "name": "Development path compatibility (pure resolver)",
+      "status": "PASS",
+      "stdout_result": "OK"
+    }
+  ],
+  "note": "Dev resolve returns existing production modules/voice paths unchanged (resolver pure check)."
+}

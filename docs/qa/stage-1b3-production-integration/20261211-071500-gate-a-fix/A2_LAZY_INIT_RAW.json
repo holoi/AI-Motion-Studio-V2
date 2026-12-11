@@ -1,0 +1,1 @@
+{"returncode": 0, "stdout": "{\"ok\": true, \"init_before_helper\": 0, \"init_after_first_call\": 1, \"init_after_second_call\": 1, \"same_instance\": true, \"sizes\": {\"a/b.txt\": 123}, \"helper_returns_object\": true}\n", "stderr": ""}

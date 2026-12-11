@@ -1,0 +1,129 @@
+{
+  "auditedAt": "2026-12-05",
+  "scope": "deep read-only audit of m5_storage_manager.py + targeted write/delete call-site audit in serve/v2_director/m5_projects/m5_dialogue/m4_storage_lifecycle/m5_voice_registry",
+  "operations": [
+    {
+      "module": "tools/m5_storage_manager.py",
+      "operation": "READ scan/os.walk/os.path.getsize/json.load",
+      "targetPath": "workspace + configured archive root + qa_scratch.default_root()",
+      "writeDeleteRisk": "NONE",
+      "rootConstrained": "YES (fixed roots derived from ROOT/env)",
+      "qaRedirectSupported": "PARTIAL (V2_STORAGE_ARCHIVE_ROOT env only)",
+      "notes": "Deep-audited: no write/mkdir/delete/rename/replace/move. Read-only."
+    },
+    {
+      "module": "tools/serve.py",
+      "operation": "WRITE atomic_write/atomic_write_bytes (os.replace temp->target)",
+      "targetPath": "v2/data/characters/*.json, configs/*.json, v2/data/scenes/*.project.json, v2/assets/backgrounds/uploads/*, v2/render/jobs/*.json, composition JSON under v2/scenes",
+      "writeDeleteRisk": "USER_DATA_WRITE_RISK / PRODUCTION_OVERWRITE_RISK",
+      "rootConstrained": "PARTIAL (path joins constrained by ID regex in most endpoints; output path constrained to V2_OUTPUT)",
+      "qaRedirectSupported": "NO",
+      "notes": "Can overwrite existing production files when invoked by API. Not auto on startup except dirs."
+    },
+    {
+      "module": "tools/serve.py",
+      "operation": "DELETE/MOVE os.replace/os.remove (trash/restore/permadelete character endpoints)",
+      "targetPath": "v2/data/characters, v2/data/characters/trash, configs, v2/data/characters/thumbs",
+      "writeDeleteRisk": "USER_DATA_WRITE_RISK / UNBOUNDED_DELETE_RISK (single record scoped by ID)",
+      "rootConstrained": "YES (fixed dirs + ID regex)",
+      "qaRedirectSupported": "NO",
+      "notes": "Destructive only when delete/restore endpoints called."
+    },
+    {
+      "module": "tools/serve.py",
+      "operation": "MKDIR os.makedirs on startup",
+      "targetPath": "V2_DATA,V2_TRASH,V2_THUMBS,CONFIGS,V2_SCENES,V2_UPLOADS,V2_OUTPUT,V2_JOBS",
+      "writeDeleteRisk": "SOURCE_WRITE_RISK/PRODUCTION side effect (directory creation)",
+      "rootConstrained": "YES (fixed GOC-relative dirs)",
+      "qaRedirectSupported": "NO",
+      "notes": "Runs on server startup; observed missing V2_UPLOADS would be created."
+    },
+    {
+      "module": "tools/serve.py",
+      "operation": "WRITE render/compile job logs+json",
+      "targetPath": "v2/render/jobs, v2/output (render target)",
+      "writeDeleteRisk": "PRODUCTION_OVERWRITE_RISK / QA_PRODUCTION_CROSS_WRITE",
+      "rootConstrained": "YES (V2_OUTPUT/V2_JOBS fixed)",
+      "qaRedirectSupported": "NO",
+      "notes": "Render/compile operations write fixed paths."
+    },
+    {
+      "module": "tools/v2_director.py",
+      "operation": "WRITE/REPLACE project/compile/validate/sync/render/context json, scene compositions, audio copies",
+      "targetPath": "v2/data/director/projects, v2/scenes, v2/scenes/audio, v2/render/director",
+      "writeDeleteRisk": "USER_DATA_WRITE_RISK / PRODUCTION_OVERWRITE_RISK / QA_PRODUCTION_CROSS_WRITE",
+      "rootConstrained": "YES (fixed GOC dirs)",
+      "qaRedirectSupported": "NO",
+      "notes": "Core fixed-output pipeline. No output-root override found."
+    },
+    {
+      "module": "tools/v2_director.py",
+      "operation": "MKDIR os.makedirs",
+      "targetPath": "project dirs, scene dirs, audio dir, render dirs",
+      "writeDeleteRisk": "PRODUCTION side effect",
+      "rootConstrained": "YES",
+      "qaRedirectSupported": "NO",
+      "notes": "Creates production dirs as needed."
+    },
+    {
+      "module": "tools/m5_projects.py",
+      "operation": "WRITE/REPLACE/LOCK project store, manifests, narration/script/handoff, trash moves",
+      "targetPath": "v2/projects, v2/projects/.trash, lock file",
+      "writeDeleteRisk": "USER_DATA_WRITE_RISK / PRODUCTION_OVERWRITE_RISK",
+      "rootConstrained": "YES (fixed GOC dirs + id validation)",
+      "qaRedirectSupported": "NO",
+      "notes": "Not deep line-audited for every function in this supplement, but module header/paths and imports show fixed production store and lock/write semantics."
+    },
+    {
+      "module": "tools/m5_dialogue.py",
+      "operation": "WRITE/COPY audio task files and dialogue json",
+      "targetPath": "modules/voice/data/audio, project dialogue files",
+      "writeDeleteRisk": "USER_DATA_WRITE_RISK / QA_PRODUCTION_CROSS_WRITE",
+      "rootConstrained": "PARTIAL (task-id checks exist)",
+      "qaRedirectSupported": "NO",
+      "notes": "Can copy/rewrite task text and write dialogue manifests; touches voice audio area."
+    },
+    {
+      "module": "tools/m4_storage_lifecycle.py",
+      "operation": "DELETE/MOVE cleanup of owned render intermediates",
+      "targetPath": "v2/render/* owned manifests/paths",
+      "writeDeleteRisk": "UNBOUNDED_DELETE_RISK mitigated by manifest+root checks; USER_DATA_WRITE_RISK if mis-owned",
+      "rootConstrained": "YES (canonical+manifest+max files+timeout)",
+      "qaRedirectSupported": "partial (caller passes root)",
+      "notes": "Destructive only when invoked; guarded by manifest/canonical/locked checks."
+    },
+    {
+      "module": "tools/m5_voice_registry.py",
+      "operation": "READ/WRITE registry json (per functions)",
+      "targetPath": "modules/voice/registry/voices.json",
+      "writeDeleteRisk": "PRODUCTION_OVERWRITE_RISK (when registry update invoked)",
+      "rootConstrained": "YES",
+      "qaRedirectSupported": "NO",
+      "notes": "Has write_json helper; mutation depends on callers."
+    },
+    {
+      "module": "tools/m5_storage_manager.py + /v2/api/storage/*",
+      "operation": "HTTP exposure",
+      "targetPath": "n/a",
+      "writeDeleteRisk": "NONE observed",
+      "rootConstrained": "YES (no path input; read-only handlers)",
+      "qaRedirectSupported": "N/A",
+      "notes": "serve.py exposes scan/candidates/archives/history read-only only; no delete endpoint."
+    }
+  ],
+  "m5_storage_manager_deep_audit": {
+    "file": "tools/m5_storage_manager.py",
+    "writeApisFound": [],
+    "deleteApisFound": [],
+    "moveReplaceApisFound": [],
+    "mkdirApisFound": [],
+    "externalInputPathAccepted": false,
+    "cleanupMutationFunctions": [],
+    "conclusion": "READ_ONLY. No file mutation functions. Safe to call scan/candidates/archives/history for audit."
+  },
+  "notVerified": [
+    "Full line-by-line audit of every function in tools/m5_projects.py and all M5 dialogue/audio worker side effects",
+    "tools/m5_storage_manager callers outside serve.py",
+    "Any runtime path used by external voice worker binaries/services beyond repo config"
+  ]
+}

@@ -1,0 +1,147 @@
+[
+  {
+    "marker": "Path.home",
+    "in_head": true,
+    "in_current": true
+  },
+  {
+    "marker": "_safe_home",
+    "in_head": false,
+    "in_current": false
+  },
+  {
+    "marker": "QA_WORKER_START_BLOCKED",
+    "in_head": false,
+    "in_current": false
+  },
+  {
+    "marker": "_resolve_voice_runtime_dir",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "TRASH_DIR = _resolve_voice_runtime_dir",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "CACHE_DIR = _resolve_voice_runtime_dir",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "AUDIO_CACHE_DIR",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "LazyRotatingFileHandler",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "resolve_task_dir",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "_task_id_or_400",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "task_path(task_id)",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "ensure_runtime_paths",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "VOICE_PATHS",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "_BACKEND_WRITE_PATHS",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "QA mode: VieNeu load blocked",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "def _trim_trailing_silence",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "def _export_chunk_audio",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "chunk_{chunk_index}.raw.wav",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "TTS_TRAILING_SILENCE_TRIM_DB",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "schema\": 3",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "pause_baked_in=False",
+    "in_head": true,
+    "in_current": true
+  },
+  {
+    "marker": "raw_audio_path",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "trim_info",
+    "in_head": false,
+    "in_current": true
+  },
+  {
+    "marker": "merge_chunks",
+    "in_head": true,
+    "in_current": true
+  },
+  {
+    "marker": "regenerate_chunk",
+    "in_head": true,
+    "in_current": true
+  },
+  {
+    "marker": "_run_generation",
+    "in_head": true,
+    "in_current": true
+  },
+  {
+    "marker": "def _segment_audio_key",
+    "in_head": true,
+    "in_current": true
+  },
+  {
+    "marker": "set_chunk_audio_with_quality",
+    "in_head": true,
+    "in_current": true
+  },
+  {
+    "marker": "speech_duration=chunk_dur",
+    "in_head": true,
+    "in_current": true
+  }
+]

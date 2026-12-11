@@ -1,0 +1,791 @@
+{
+  "base": "http://127.0.0.1:8392",
+  "pages": [
+    {
+      "page": "library",
+      "url": "http://127.0.0.1:8392/v2/library.html",
+      "title": "V2 · Thư viện nhân vật",
+      "readyState": "complete",
+      "bodySnippet": "☰\nAI-Motion-Studio V2 · Studio\nDự án hiện tại\nM5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED\nM5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED\nM5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED\nM5.6.1 QA 20261129_1248",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "library_loaded.png"
+    },
+    {
+      "page": "builder",
+      "url": "http://127.0.0.1:8392/v2/builder.html",
+      "title": "DONE",
+      "readyState": "complete",
+      "bodySnippet": "☰\nAI-Motion-Studio V2 · Studio\nDự án hiện tại\nM5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED\nM5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED\nM5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED\nM5.6.1 QA 20261129_1248",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "builder_loaded.png"
+    },
+    {
+      "page": "scene",
+      "url": "http://127.0.0.1:8392/v2/scene.html",
+      "title": "DONE",
+      "readyState": "complete",
+      "bodySnippet": "☰\nAI-Motion-Studio V2 · Studio\nDự án hiện tại\nM5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED\nM5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED\nM5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED\nM5.6.1 QA 20261129_1248",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "scene_loaded.png"
+    }
+  ],
+  "library": {
+    "info": {
+      "chars": [
+        {
+          "tag": "OPTION",
+          "id": "p035ab801dd8",
+          "text": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p092d737a4c0",
+          "text": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTH"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p1e2a22e7e8c",
+          "text": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p26def00b958",
+          "text": "M5.6.1 QA 20261129_1248_retry1"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p32552f7cc58",
+          "text": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTH"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p3aa17432af5",
+          "text": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p3f944574fee",
+          "text": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p420580935c5",
+          "text": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p470ff23d9be",
+          "text": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTH"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p4958d1de150",
+          "text": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTH"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p638b7ff7e72",
+          "text": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p6e52d29cd9b",
+          "text": "M5.6 voice-switch QA copy"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p6fd18ed3191",
+          "text": "M5.5 Dialogue QAFixture - QA-AUTHORED"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p756aaf753ea",
+          "text": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+        },
+        {
+          "tag": "OPTION",
+          "id": "p868438c91da",
+          "text": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+        }
+      ],
+      "btns": [
+        {
+          "text": "☰",
+          "id": "shellMenuToggle",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Nhập JSON",
+          "id": "importBtn",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Tải lại",
+          "id": "reloadBtn",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Default (plain adult)\ndefault\nUpstream\nC",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Veterinarian\nvet\nUpstream\nCon người\ndefa",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Surgeon\nsurgeon\nUpstream\nCon người\ndefau",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Nurse\nnurse\nUpstream\nCon người\ndefault\nu",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Doctor with glasses\ndoctor\nUpstream\nCon ",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "QA Anthropomorphic Capybara\nqa_anthro_ca",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Receptionist\nreceptionist\nUpstream\nCon n",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Barista\nbarista\nUpstream\nCon người\ndefau",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Granny\ngranny\nUpstream\nCon người\ndefault",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Grandpa\ngrandpa\nUpstream\nCon người\ndefau",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Office clerk\nclerk\nUpstream\nCon người\nde",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Girl\ngirl\nUpstream\nCon người\ndefault\nups",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Boy\nboy\nUpstream\nCon người\ndefault\nupstr",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Manager\nmanager\nUpstream\nCon người\ndefau",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "elder_man\nelder_man\nGia đình\nCon người\nd",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "elder_woman\nelder_woman\nGia đình\nCon ngư",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "father\nfather\nGia đình\nCon người\ndefault",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "mother\nmother\nGia đình\nCon người\ndefault",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "young_man\nyoung_man\nGia đình\nCon người\nd",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "young_woman\nyoung_woman\nGia đình\nCon ngư",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Gia đình V2 · Nam trưởng thành\nu_charact",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "QA người M5.4\nu_human_m54_qa1\nNgười dùng",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Dog (golden puppy)\ndog\nĐộng vật\nĐộng vật",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Cat (grey tabby)\ncat\nĐộng vật\nĐộng vật\nc",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Dog (shiba)\nshiba\nĐộng vật\nĐộng vật\nshib",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Cat (orange tabby)\norange_cat\nĐộng vật\nĐ",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        },
+        {
+          "text": "Rabbit\nrabbit\nĐộng vật\nĐộng vật\nrabbit\nu",
+          "id": "",
+          "disabled": false,
+          "visible": true
+        }
+      ],
+      "selects": [
+        {
+          "id": "activeProject",
+          "name": "",
+          "options": [
+            {
+              "v": "p035ab801dd8",
+              "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+            },
+            {
+              "v": "p092d737a4c0",
+              "t": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTH"
+            },
+            {
+              "v": "p1e2a22e7e8c",
+              "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+            },
+            {
+              "v": "p26def00b958",
+              "t": "M5.6.1 QA 20261129_1248_retry1"
+            },
+            {
+              "v": "p32552f7cc58",
+              "t": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTH"
+            },
+            {
+              "v": "p3aa17432af5",
+              "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+            },
+            {
+              "v": "p3f944574fee",
+              "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+            },
+            {
+              "v": "p420580935c5",
+              "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHOR"
+            },
+            {
+              "v": "p470ff23d9be",
+              "t": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTH"
+            },
+            {
+              "v": "p4958d1de150",
+              "t": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTH"
+            }
+          ]
+        },
+        {
+          "id": "typeFilter",
+          "name": "",
+          "options": [
+            {
+              "v": "",
+              "t": "Tất cả"
+            },
+            {
+              "v": "human",
+              "t": "Con người"
+            },
+            {
+              "v": "animal",
+              "t": "Động vật"
+            },
+            {
+              "v": "anthropomorphic",
+              "t": "Động vật nhân hóa"
+            }
+          ]
+        },
+        {
+          "id": "sourceFilter",
+          "name": "",
+          "options": [
+            {
+              "v": "",
+              "t": "Tất cả"
+            },
+            {
+              "v": "system",
+              "t": "Mẫu hệ thống"
+            },
+            {
+              "v": "user",
+              "t": "Mẫu người dùng"
+            }
+          ]
+        },
+        {
+          "id": "speciesFilter",
+          "name": "",
+          "options": [
+            {
+              "v": "",
+              "t": "Tất cả"
+            },
+            {
+              "v": "dog",
+              "t": "Chó"
+            },
+            {
+              "v": "cat",
+              "t": "Mèo"
+            },
+            {
+              "v": "rabbit",
+              "t": "Thỏ"
+            }
+          ]
+        },
+        {
+          "id": "group",
+          "name": "",
+          "options": [
+            {
+              "v": "",
+              "t": "Tất cả"
+            },
+            {
+              "v": "Upstream",
+              "t": "Upstream"
+            },
+            {
+              "v": "Gia đình",
+              "t": "Gia đình"
+            },
+            {
+              "v": "Người dùng",
+              "t": "Người dùng"
+            },
+            {
+              "v": "Động vật",
+              "t": "Động vật"
+            },
+            {
+              "v": "__trash",
+              "t": "Thùng rác"
+            }
+          ]
+        }
+      ],
+      "url": "http://127.0.0.1:8392/v2/library.html"
+    },
+    "clickChar": {
+      "clicked": true,
+      "text": "Default (plain adult)\n      defaultUpstream\n      Con ngườid",
+      "id": ""
+    },
+    "action": {
+      "found": false
+    },
+    "play": {
+      "clicked": false,
+      "buttons": [
+        "☰",
+        "Nhập JSON",
+        "Tải lại",
+        "Default (plain adult)\ndefault\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "Veterinarian\nvet\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "Surgeon\nsurgeon\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "Nurse\nnurse\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "Doctor with glasses\ndoctor\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "QA Anthropomorphic Capybara\nqa_anthro_capybara\nQA · không phải mascot\nĐộng vật nhân hóa\ncapybara\ndraft\nv1 ·\nCapybara (QA biped) · 6 native humanoid actions",
+        "Receptionist\nreceptionist\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "Barista\nbarista\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "Granny\ngranny\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "Grandpa\ngrandpa\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "Office clerk\nclerk\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "Girl\ngirl\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "Boy\nboy\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "Manager\nmanager\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+        "elder_man\nelder_man\nGia đình\nCon người\ndefault\ndraft\nv1 · V2 preset — derived from upstream default + granny/grandpa age cues",
+        "elder_woman\nelder_woman\nGia đình\nCon người\ndefault\ndraft\nv1 · V2 preset — derived from upstream default + granny age cues",
+        "father\nfather\nGia đình\nCon người\ndefault\ndraft\nv1 · V2 preset — derived from upstream default template"
+      ]
+    },
+    "motion1": {
+      "hasSvg": true,
+      "hasG": true,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "svgHtmlLen": 92373
+    },
+    "motion2": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "playingFlag": null
+    },
+    "pause": {
+      "clicked": false
+    },
+    "restart": {
+      "clicked": true,
+      "text": "elder_man\n      elder_manGia đình\n      Con ngườidefault\n      draftv1 · V2 preset — derived from upstream default + granny/grandpa age cues"
+    },
+    "consoleErrors": [
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      },
+      {
+        "level": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "source": "network"
+      }
+    ],
+    "pageErrors": []
+  },
+  "builder": {
+    "info": {
+      "btns": [
+        "☰",
+        "+ Mới",
+        "Đã lưu · Lưu lại",
+        "Toàn thân",
+        "Khuôn mặt",
+        "Zoom +",
+        "Reset camera",
+        "idle",
+        "wave",
+        "nod",
+        "speak",
+        "point",
+        "cheer",
+        "Bình thường",
+        "Vui",
+        "Buồn",
+        "Tức giận",
+        "Ngạc nhiên"
+      ],
+      "selects": [
+        {
+          "id": "activeProject",
+          "n": 34
+        },
+        {
+          "id": "charType",
+          "n": 3
+        },
+        {
+          "id": "base",
+          "n": 22
+        },
+        {
+          "id": "outfit",
+          "n": 10
+        },
+        {
+          "id": "hair",
+          "n": 12
+        },
+        {
+          "id": "bodyFit",
+          "n": 6
+        },
+        {
+          "id": "profile",
+          "n": 8
+        },
+        {
+          "id": "species",
+          "n": 12
+        },
+        {
+          "id": "anthroProfile",
+          "n": 1
+        },
+        {
+          "id": "anthroOutfit",
+          "n": 10
+        }
+      ],
+      "hasSvg": true,
+      "ready": false,
+      "title": "DONE"
+    },
+    "play": {
+      "clicked": false,
+      "buttons": [
+        "☰",
+        "+ Mới",
+        "Đã lưu · Lưu lại",
+        "Toàn thân",
+        "Khuôn mặt",
+        "Zoom +",
+        "Reset camera",
+        "idle",
+        "wave",
+        "nod",
+        "speak",
+        "point",
+        "cheer",
+        "Bình thường",
+        "Vui",
+        "Buồn",
+        "Tức giận",
+        "Ngạc nhiên"
+      ]
+    },
+    "motion1": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "motion2": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "pause": {
+      "clicked": false
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "scene": {
+    "info": {
+      "btns": [
+        "☰",
+        "Mới",
+        "Mở",
+        "Lưu",
+        "Import JSON",
+        "Xuất Scene",
+        "Xuất Project",
+        "↶ Undo",
+        "↷ Redo",
+        "Kiểm tra",
+        "Dựng composition",
+        "Xem lại",
+        "Xuất MP4",
+        "Nhân vật",
+        "Bối cảnh",
+        "Đạo cụ",
+        "Hành động",
+        "Biểu cảm",
+        "me · mother\nID mother · x=1250 · height=",
+        "con · u_character_15f55ff6\nID u_characte",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm"
+      ],
+      "selects": [
+        {
+          "id": "activeProject",
+          "name": "",
+          "n": 1
+        },
+        {
+          "id": "scenePicker",
+          "name": "",
+          "n": 5
+        },
+        {
+          "id": "",
+          "name": "",
+          "n": 3
+        }
+      ],
+      "hasSvg": false,
+      "title": "DONE",
+      "ready": "complete"
+    },
+    "play": {
+      "clicked": false,
+      "buttons": [
+        "☰",
+        "Mới",
+        "Mở",
+        "Lưu",
+        "Import JSON",
+        "Xuất Scene",
+        "Xuất Project",
+        "↶ Undo",
+        "↷ Redo",
+        "Kiểm tra",
+        "Dựng composition",
+        "Xem lại",
+        "Xuất MP4",
+        "Nhân vật",
+        "Bối cảnh",
+        "Đạo cụ",
+        "Hành động",
+        "Biểu cảm",
+        "me · mother\nID mother · x=1250 · height=760\n#1",
+        "con · u_character_15f55ff6\nID u_character_15f55ff6 · x=640 · height=760\n#2",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm",
+        "+ Thêm"
+      ]
+    },
+    "motion1": null,
+    "motion2": null,
+    "pause": {
+      "clicked": false
+    },
+    "restart": {
+      "clicked": false
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "note": "Network domain was enabled but this script only captured request/failed event lists opportunistically; not a full HAR. Console errors captured from Runtime/Log domains."
+}

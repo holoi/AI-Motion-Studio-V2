@@ -1,0 +1,159 @@
+{
+  "error": null,
+  "verdict": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "scenes[0].actions[0]: 'wave' is catalog-only, not production-ready",
+      "scenes[0].actions[0]: M5.1 runtime measured 2.25–2.25s (8 browser runs, median 2.25s); planned 2.25s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[1].actions[0]: 'nod' is catalog-only, not production-ready",
+      "scenes[1].actions[0]: M5.1 runtime measured 1.40–1.40s (8 browser runs, median 1.40s); planned 1.40s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval",
+      "scenes[1].actions[1]: 'point' is catalog-only, not production-ready",
+      "scenes[1].actions[1]: M5.1 runtime measured 2.05–2.05s (8 browser runs, median 2.05s); planned 2.05s; runtime-verified / visual-pending — definition/timing evidence only, no visual approval"
+    ],
+    "info": {
+      "scenes": 2,
+      "segments": 4,
+      "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600"
+    }
+  },
+  "plan": {
+    "schemaVersion": "m4-director/1",
+    "projectId": "s1b1_portrait_20261210",
+    "name": "Stage 1B.1 Portrait QA - 9:16",
+    "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600",
+    "narrationRef": {
+      "audioSha256": "9ef7a0166422e1649e8aac6d842b80306ebac5b375b4b47b812e0c2db2bf63bc",
+      "duration": 11.701701
+    },
+    "totalDuration": 11.701701,
+    "orientation": "vertical",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30,
+    "captions": true,
+    "casting": [
+      {
+        "instance": "an",
+        "characterId": "young_man",
+        "snapshotRef": "live",
+        "characterType": "human",
+        "rigFamily": "humanoid"
+      },
+      {
+        "instance": "binh",
+        "characterId": "young_woman",
+        "snapshotRef": "live",
+        "characterType": "human",
+        "rigFamily": "humanoid"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "s1",
+        "start": 0,
+        "end": 6.865,
+        "background": "living-room",
+        "characters": [
+          {
+            "instance": "an",
+            "assetId": "young_man",
+            "snapshotRef": "live",
+            "x": 330,
+            "height": 760,
+            "faces": "binh"
+          },
+          {
+            "instance": "binh",
+            "assetId": "young_woman",
+            "snapshotRef": "live",
+            "x": 760,
+            "height": 760,
+            "faces": "an"
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_0",
+            "character": "an",
+            "talking": true
+          },
+          {
+            "segmentId": "seg_1",
+            "character": "binh",
+            "talking": true
+          }
+        ],
+        "actions": [
+          {
+            "id": "s1_wave",
+            "at": 2.427,
+            "character": "an",
+            "action": "wave",
+            "duration": 2.25
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s2",
+        "start": 6.865,
+        "end": 11.701701,
+        "background": "kitchen",
+        "characters": [
+          {
+            "instance": "an",
+            "assetId": "young_man",
+            "snapshotRef": "live",
+            "x": 330,
+            "height": 760,
+            "faces": "binh"
+          },
+          {
+            "instance": "binh",
+            "assetId": "young_woman",
+            "snapshotRef": "live",
+            "x": 760,
+            "height": 760,
+            "faces": "an"
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_2",
+            "character": "an",
+            "talking": true
+          },
+          {
+            "segmentId": "seg_3",
+            "character": "binh",
+            "talking": true
+          }
+        ],
+        "actions": [
+          {
+            "id": "s2_nod",
+            "at": 7.065,
+            "character": "binh",
+            "action": "nod",
+            "duration": 1.4
+          },
+          {
+            "id": "s2_point",
+            "at": 9.034,
+            "character": "an",
+            "action": "point",
+            "duration": 2.05
+          }
+        ],
+        "transitions": [
+          {
+            "type": "cut"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+ "before": {
+  "bytes": 2790161520,
+  "files": 20551,
+  "directories": 4611,
+  "diskFreeBytes": 8907538432,
+  "diskTotalBytes": 110178070528
+ },
+ "after": {
+  "bytes": 1683336046,
+  "files": 12524,
+  "directories": 2131,
+  "diskFreeBytes": 8866439168,
+  "diskTotalBytes": 110178070528
+ },
+ "deletedBytes": 1081048368,
+ "archivedBytes": 26524449,
+ "skippedBytes": 4868887,
+ "newlyGeneratedBytes": 747343,
+ "workspaceReductionBytes": 1106825474,
+ "diskFreeDeltaBytes": -41099264,
+ "expectedAfterBytes": 1682588703,
+ "targetBytes": 1677719816,
+ "targetMet": false,
+ "deletedFiles": 7800,
+ "deletedDirectories": 2438,
+ "archivedFiles": 244,
+ "archivedDirectories": 42,
+ "newFilesDetected": 17,
+ "remainingTmpBytes": 292941742,
+ "remainingTmpFiles": 667,
+ "remainingQaProjectCount": 11,
+ "note": "Archive moved to D:\\AI-Motion-Studio-V2-QA-Archive\\maintenance-02 on the same drive; it reduces workspace bytes but does not directly free the same amount of D: disk space.",
+ "remainingTmpNote": "Residual tmp consists of sub-threshold items not included in the approved exact-path plan; left untouched.",
+ "diskFreeDeltaNote": "Measured D: free space decreased 41,099,264 bytes during the execution window; not attributed to cleanup because other processes may write concurrently. Logical workspace reduction is authoritative."
+}

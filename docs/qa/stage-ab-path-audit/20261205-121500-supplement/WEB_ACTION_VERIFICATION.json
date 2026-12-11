@@ -1,0 +1,2987 @@
+{
+  "pages": {
+    "library": {
+      "url": "http://127.0.0.1:8392/v2/library.html",
+      "inspect": {
+        "title": "DONE",
+        "url": "http://127.0.0.1:8392/v2/library.html",
+        "btns": [
+          {
+            "i": 0,
+            "text": "☰",
+            "id": "shellMenuToggle",
+            "cls": "btn ghost shell-menu-toggle",
+            "disabled": false,
+            "aria": "Mở menu điều hướng"
+          },
+          {
+            "i": 1,
+            "text": "Nhập JSON",
+            "id": "importBtn",
+            "cls": "btn",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 2,
+            "text": "Tải lại",
+            "id": "reloadBtn",
+            "cls": "btn",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 3,
+            "text": "Default (plain adult)\ndefault\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 4,
+            "text": "Veterinarian\nvet\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 5,
+            "text": "Surgeon\nsurgeon\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 6,
+            "text": "Nurse\nnurse\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 7,
+            "text": "Doctor with glasses\ndoctor\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 8,
+            "text": "QA Anthropomorphic Capybara\nqa_anthro_capybara\nQA · không phải mascot\nĐộng vật n",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 9,
+            "text": "Receptionist\nreceptionist\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 10,
+            "text": "Barista\nbarista\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 11,
+            "text": "Granny\ngranny\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 12,
+            "text": "Grandpa\ngrandpa\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 13,
+            "text": "Office clerk\nclerk\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 14,
+            "text": "Girl\ngirl\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 15,
+            "text": "Boy\nboy\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 16,
+            "text": "Manager\nmanager\nUpstream\nCon người\ndefault\nupstream\nv1 · upstream",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 17,
+            "text": "elder_man\nelder_man\nGia đình\nCon người\ndefault\ndraft\nv1 · V2 preset — derived fr",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 18,
+            "text": "elder_woman\nelder_woman\nGia đình\nCon người\ndefault\ndraft\nv1 · V2 preset — derive",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 19,
+            "text": "father\nfather\nGia đình\nCon người\ndefault\ndraft\nv1 · V2 preset — derived from ups",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 20,
+            "text": "mother\nmother\nGia đình\nCon người\ndefault\ndraft\nv1 · V2 preset — derived from ups",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 21,
+            "text": "young_man\nyoung_man\nGia đình\nCon người\ndefault\ndraft\nv1 · V2 preset — derived fr",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 22,
+            "text": "young_woman\nyoung_woman\nGia đình\nCon người\ndefault\ndraft\nv1 · V2 preset — derive",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 23,
+            "text": "Gia đình V2 · Nam trưởng thành\nu_character_15f55ff6\nGia đình\nCon người\ndefault\nd",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 24,
+            "text": "QA người M5.4\nu_human_m54_qa1\nNgười dùng\nCon người\ndefault\ndraft\nv1 · V2 Charact",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 25,
+            "text": "Dog (golden puppy)\ndog\nĐộng vật\nĐộng vật\ndog\nupstream\nv1 · native pet runtime\ndo",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 26,
+            "text": "Cat (grey tabby)\ncat\nĐộng vật\nĐộng vật\ncat\nupstream\nv1 · native pet runtime\ncat ",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 27,
+            "text": "Dog (shiba)\nshiba\nĐộng vật\nĐộng vật\nshiba\nupstream\nv1 · native pet runtime\ndog ·",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 28,
+            "text": "Cat (orange tabby)\norange_cat\nĐộng vật\nĐộng vật\norange_cat\nupstream\nv1 · native ",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 29,
+            "text": "Rabbit\nrabbit\nĐộng vật\nĐộng vật\nrabbit\nupstream\nv1 · native pet runtime\nrabbit ·",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 30,
+            "text": "Dog (corgi)\ncorgi\nĐộng vật\nĐộng vật\ncorgi\nupstream\nv1 · native pet runtime\ndog ·",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 31,
+            "text": "Dog (poodle)\npoodle\nĐộng vật\nĐộng vật\npoodle\nupstream\nv1 · native pet runtime\ndo",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 32,
+            "text": "Dog (husky)\nhusky\nĐộng vật\nĐộng vật\nhusky\nupstream\nv1 · native pet runtime\ndog ·",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 33,
+            "text": "Dog (black)\nblack_dog\nĐộng vật\nĐộng vật\nblack_dog\nupstream\nv1 · native pet runti",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 34,
+            "text": "Cat (white)\nwhite_cat\nĐộng vật\nĐộng vật\nwhite_cat\nupstream\nv1 · native pet runti",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 35,
+            "text": "Cat (calico)\ncalico\nĐộng vật\nĐộng vật\ncalico\nupstream\nv1 · native pet runtime\nca",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 36,
+            "text": "Cat (black)\nblack_cat\nĐộng vật\nĐộng vật\nblack_cat\nupstream\nv1 · native pet runti",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 37,
+            "text": "QA chó nâu M5.3\nu_animal_m53_qa1\nĐộng vật\nĐộng vật\ndog\ndraft\nv4 · V2 Universal C",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 38,
+            "text": "QA thú M5.4\nu_animal_m54_qa1\nĐộng vật\nĐộng vật\ncat\ndraft\nv1 · V2 Universal Chara",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 39,
+            "text": "Capybara QA A · M5.8.1\nu_anthro_m581_a\nĐộng vật nhân hóa\nĐộng vật nhân hóa\ncapyb",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 40,
+            "text": "Capybara QA B · M5.8.1\nu_anthro_m581_b\nĐộng vật nhân hóa\nĐộng vật nhân hóa\ncapyb",
+            "id": null,
+            "cls": "char-card",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 41,
+            "text": "Toàn thân",
+            "id": null,
+            "cls": "active",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 42,
+            "text": "Khuôn mặt",
+            "id": null,
+            "cls": "",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 43,
+            "text": "idle",
+            "id": null,
+            "cls": "btn small",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 44,
+            "text": "wave",
+            "id": null,
+            "cls": "btn small",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 45,
+            "text": "nod",
+            "id": null,
+            "cls": "btn small",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 46,
+            "text": "speak",
+            "id": null,
+            "cls": "btn small",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 47,
+            "text": "point",
+            "id": null,
+            "cls": "btn small",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 48,
+            "text": "cheer",
+            "id": null,
+            "cls": "btn small",
+            "disabled": false,
+            "aria": null
+          },
+          {
+            "i": 49,
+            "text": "Lưu tên",
+            "id": "saveBtn",
+            "cls": "btn primary",
+            "disabled": true,
+            "aria": null
+          },
+          {
+            "i": 50,
+            "text": "Nhân bản",
+            "id": "dupBtn",
+            "cls": "btn",
+            "disabled": true,
+            "aria": null
+          },
+          {
+            "i": 51,
+            "text": "Xuất JSON",
+            "id": "exportBtn",
+            "cls": "btn",
+            "disabled": true,
+            "aria": null
+          },
+          {
+            "i": 52,
+            "text": "Bỏ vào thùng rác",
+            "id": "trashBtn",
+            "cls": "btn danger",
+            "disabled": true,
+            "aria": null
+          },
+          {
+            "i": 53,
+            "text": "Khôi phục",
+            "id": "restoreBtn",
+            "cls": "btn",
+            "disabled": true,
+            "aria": null
+          },
+          {
+            "i": 54,
+            "text": "Xoá vĩnh viễn",
+            "id": "deleteBtn",
+            "cls": "btn danger",
+            "disabled": true,
+            "aria": null
+          }
+        ],
+        "selects": [
+          {
+            "id": "activeProject",
+            "name": null,
+            "n": 34,
+            "opts": [
+              {
+                "v": "p035ab801dd8",
+                "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED"
+              },
+              {
+                "v": "p092d737a4c0",
+                "t": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED"
+              },
+              {
+                "v": "p1e2a22e7e8c",
+                "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED"
+              },
+              {
+                "v": "p26def00b958",
+                "t": "M5.6.1 QA 20261129_1248_retry1"
+              },
+              {
+                "v": "p32552f7cc58",
+                "t": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED"
+              },
+              {
+                "v": "p3aa17432af5",
+                "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED"
+              },
+              {
+                "v": "p3f944574fee",
+                "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED"
+              },
+              {
+                "v": "p420580935c5",
+                "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED"
+              },
+              {
+                "v": "p470ff23d9be",
+                "t": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED"
+              },
+              {
+                "v": "p4958d1de150",
+                "t": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED"
+              },
+              {
+                "v": "p638b7ff7e72",
+                "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED"
+              },
+              {
+                "v": "p6e52d29cd9b",
+                "t": "M5.6 voice-switch QA copy"
+              }
+            ]
+          },
+          {
+            "id": "typeFilter",
+            "name": null,
+            "n": 4,
+            "opts": [
+              {
+                "v": "",
+                "t": "Tất cả"
+              },
+              {
+                "v": "human",
+                "t": "Con người"
+              },
+              {
+                "v": "animal",
+                "t": "Động vật"
+              },
+              {
+                "v": "anthropomorphic",
+                "t": "Động vật nhân hóa"
+              }
+            ]
+          },
+          {
+            "id": "sourceFilter",
+            "name": null,
+            "n": 3,
+            "opts": [
+              {
+                "v": "",
+                "t": "Tất cả"
+              },
+              {
+                "v": "system",
+                "t": "Mẫu hệ thống"
+              },
+              {
+                "v": "user",
+                "t": "Mẫu người dùng"
+              }
+            ]
+          },
+          {
+            "id": "speciesFilter",
+            "name": null,
+            "n": 4,
+            "opts": [
+              {
+                "v": "",
+                "t": "Tất cả"
+              },
+              {
+                "v": "dog",
+                "t": "Chó"
+              },
+              {
+                "v": "cat",
+                "t": "Mèo"
+              },
+              {
+                "v": "rabbit",
+                "t": "Thỏ"
+              }
+            ]
+          },
+          {
+            "id": "group",
+            "name": null,
+            "n": 6,
+            "opts": [
+              {
+                "v": "",
+                "t": "Tất cả"
+              },
+              {
+                "v": "Upstream",
+                "t": "Upstream"
+              },
+              {
+                "v": "Gia đình",
+                "t": "Gia đình"
+              },
+              {
+                "v": "Người dùng",
+                "t": "Người dùng"
+              },
+              {
+                "v": "Động vật",
+                "t": "Động vật"
+              },
+              {
+                "v": "__trash",
+                "t": "Thùng rác"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "tag": "BUTTON",
+            "id": null,
+            "cls": "char-card",
+            "dataId": null,
+            "text": "Default (plain adult)\ndefault\nUpstream\nCon người\ndefault\nups"
+          },
+          {
+            "tag": "BUTTON",
+            "id": null,
+            "cls": "char-card",
+            "dataId": null,
+            "text": "Veterinarian\nvet\nUpstream\nCon người\ndefault\nupstream\nv1 · up"
+          },
+          {
+            "tag": "BUTTON",
+            "id": null,
+            "cls": "char-card",
+            "dataId": null,
+            "text": "Surgeon\nsurgeon\nUpstream\nCon người\ndefault\nupstream\nv1 · ups"
+          },
+          {
+            "tag": "BUTTON",
+            "id": null,
+            "cls": "char-card",
+            "dataId": null,
+            "text": "Nurse\nnurse\nUpstream\nCon người\ndefault\nupstream\nv1 · upstrea"
+          },
+          {
+            "tag": "BUTTON",
+            "id": null,
+            "cls": "char-card",
+            "dataId": null,
+            "text": "Doctor with glasses\ndoctor\nUpstream\nCon người\ndefault\nupstre"
+          },
+          {
+            "tag": "BUTTON",
+            "id": null,
+            "cls": "char-card",
+            "dataId": null,
+            "text": "QA Anthropomorphic Capybara\nqa_anthro_capybara\nQA · không ph"
+          },
+          {
+            "tag": "BUTTON",
+            "id": null,
+            "cls": "char-card",
+            "dataId": null,
+            "text": "Receptionist\nreceptionist\nUpstream\nCon người\ndefault\nupstrea"
+          },
+          {
+            "tag": "BUTTON",
+            "id": null,
+            "cls": "char-card",
+            "dataId": null,
+            "text": "Barista\nbarista\nUpstream\nCon người\ndefault\nupstream\nv1 · ups"
+          }
+        ],
+        "clickable": []
+      },
+      "pickCharacter": {
+        "clicked": true,
+        "tag": "BUTTON",
+        "text": "Default (plain adult)\n      defaultUpstream\n      Con ngườidefault\n      upstrea"
+      },
+      "actionScan": {
+        "actionBtns": [
+          {
+            "tag": "BUTTON",
+            "text": "idle",
+            "id": null,
+            "cls": "btn small",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "text": "wave",
+            "id": null,
+            "cls": "btn small",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "text": "nod",
+            "id": null,
+            "cls": "btn small",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "text": "speak",
+            "id": null,
+            "cls": "btn small",
+            "disabled": false
+          },
+          {
+            "tag": "BUTTON",
+            "text": "point",
+            "id": null,
+            "cls": "btn small",
+            "disabled": false
+          }
+        ],
+        "selects": [
+          {
+            "id": "activeProject",
+            "opts": [
+              "p035ab801dd8",
+              "p092d737a4c0",
+              "p1e2a22e7e8c",
+              "p26def00b958",
+              "p32552f7cc58",
+              "p3aa17432af5",
+              "p3f944574fee",
+              "p420580935c5",
+              "p470ff23d9be",
+              "p4958d1de150",
+              "p638b7ff7e72",
+              "p6e52d29cd9b",
+              "p6fd18ed3191",
+              "p756aaf753ea",
+              "p868438c91da",
+              "p877be90ae19",
+              "p898f228f898",
+              "p8d00a28f901",
+              "p96a990dc9ba",
+              "pa274f8e7f56",
+              "pac22cd3a579",
+              "pb958e9a0d46",
+              "pbfd1423419c",
+              "pcd8398a49e5",
+              "pd28702ad7b4",
+              "pd377dc38561",
+              "pe443b86a8b0",
+              "peae2295e392",
+              "peeaf7ea52a9",
+              "pf03c2272471"
+            ]
+          },
+          {
+            "id": "typeFilter",
+            "opts": [
+              "",
+              "human",
+              "animal",
+              "anthropomorphic"
+            ]
+          },
+          {
+            "id": "sourceFilter",
+            "opts": [
+              "",
+              "system",
+              "user"
+            ]
+          },
+          {
+            "id": "speciesFilter",
+            "opts": [
+              "",
+              "dog",
+              "cat",
+              "rabbit"
+            ]
+          },
+          {
+            "id": "group",
+            "opts": [
+              "",
+              "Upstream",
+              "Gia đình",
+              "Người dùng",
+              "Động vật",
+              "__trash"
+            ]
+          }
+        ]
+      },
+      "actionClicked": {
+        "clicked": false,
+        "candidates": [
+          "☰",
+          "Nhập JSON",
+          "Tải lại",
+          "Default (plain adult)\ndefault\n",
+          "Veterinarian\nvet\nUpstream\nCon ",
+          "Surgeon\nsurgeon\nUpstream\nCon n",
+          "Nurse\nnurse\nUpstream\nCon người",
+          "Doctor with glasses\ndoctor\nUps",
+          "QA Anthropomorphic Capybara\nqa",
+          "Receptionist\nreceptionist\nUpst",
+          "Barista\nbarista\nUpstream\nCon n",
+          "Granny\ngranny\nUpstream\nCon ngư",
+          "Grandpa\ngrandpa\nUpstream\nCon n",
+          "Office clerk\nclerk\nUpstream\nCo",
+          "Girl\ngirl\nUpstream\nCon người\nd",
+          "Boy\nboy\nUpstream\nCon người\ndef",
+          "Manager\nmanager\nUpstream\nCon n",
+          "elder_man\nelder_man\nGia đình\nC",
+          "elder_woman\nelder_woman\nGia đì",
+          "father\nfather\nGia đình\nCon ngư",
+          "mother\nmother\nGia đình\nCon ngư",
+          "young_man\nyoung_man\nGia đình\nC",
+          "young_woman\nyoung_woman\nGia đì",
+          "Gia đình V2 · Nam trưởng thành",
+          "QA người M5.4\nu_human_m54_qa1\n",
+          "Dog (golden puppy)\ndog\nĐộng vậ",
+          "Cat (grey tabby)\ncat\nĐộng vật\n",
+          "Dog (shiba)\nshiba\nĐộng vật\nĐộn",
+          "Cat (orange tabby)\norange_cat\n",
+          "Rabbit\nrabbit\nĐộng vật\nĐộng vậ",
+          "Dog (corgi)\ncorgi\nĐộng vật\nĐộn",
+          "Dog (poodle)\npoodle\nĐộng vật\nĐ",
+          "Dog (husky)\nhusky\nĐộng vật\nĐộn",
+          "Dog (black)\nblack_dog\nĐộng vật",
+          "Cat (white)\nwhite_cat\nĐộng vật",
+          "Cat (calico)\ncalico\nĐộng vật\nĐ",
+          "Cat (black)\nblack_cat\nĐộng vật",
+          "QA chó nâu M5.3\nu_animal_m53_q",
+          "QA thú M5.4\nu_animal_m54_qa1\nĐ",
+          "Capybara QA A · M5.8.1\nu_anthr"
+        ]
+      },
+      "screenshots": {
+        "before": {
+          "file": "library_before.png",
+          "sha256": "30788e9e5e2bd60cbe3d6dc24b01099c46eb29cc8eb9379d82b7efed7cc56fce"
+        },
+        "during": {
+          "file": "library_during.png",
+          "sha256": "30788e9e5e2bd60cbe3d6dc24b01099c46eb29cc8eb9379d82b7efed7cc56fce"
+        },
+        "after": {
+          "file": "library_after.png",
+          "sha256": "30788e9e5e2bd60cbe3d6dc24b01099c46eb29cc8eb9379d82b7efed7cc56fce"
+        }
+      },
+      "stateBefore": {
+        "hasSvg": true,
+        "gRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "parts": [
+          {
+            "id": "rig25-momClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-momClipP",
+            "t": "",
+            "d": "M -11 0 Q 0 2.4499999999999997 11 0 C 4."
+          },
+          {
+            "id": "rig25-vaiCat",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatL",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienRect",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMask",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMaskG",
+            "t": "translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClipR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClipP",
+            "t": "",
+            "d": "M 0.00 -44.00 L 1.82 -43.95 L 3.78 -43.8"
+          },
+          {
+            "id": "rig25-ring",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-goc",
+            "t": "translate(0 30) translate(200 428) scale(1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-bong",
+            "t": "translate(200 428) scale(1 1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sauChan",
+            "t": "translate(200 262) rotate(0) scale(1 1) translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanG",
+            "t": "translate(200 262) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongL",
+            "t": "translate(-14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanL",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          }
+        ],
+        "outerLen": 92373
+      },
+      "stateDuring": {
+        "hasSvg": true,
+        "gRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "parts": [
+          {
+            "id": "rig25-momClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-momClipP",
+            "t": "",
+            "d": "M -11 0 Q 0 2.4499999999999997 11 0 C 4."
+          },
+          {
+            "id": "rig25-vaiCat",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatL",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienRect",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMask",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMaskG",
+            "t": "translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClipR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClipP",
+            "t": "",
+            "d": "M 0.00 -44.00 L 1.82 -43.95 L 3.78 -43.8"
+          },
+          {
+            "id": "rig25-ring",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-goc",
+            "t": "translate(0 30) translate(200 428) scale(1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-bong",
+            "t": "translate(200 428) scale(1 1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sauChan",
+            "t": "translate(200 262) rotate(0) scale(1 1) translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanG",
+            "t": "translate(200 262) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongL",
+            "t": "translate(-14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanL",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          }
+        ],
+        "outerLen": 92373
+      },
+      "stateAfter": {
+        "hasSvg": true,
+        "gRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "parts": [
+          {
+            "id": "rig25-momClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-momClipP",
+            "t": "",
+            "d": "M -11 0 Q 0 2.4499999999999997 11 0 C 4."
+          },
+          {
+            "id": "rig25-vaiCat",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatL",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienRect",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMask",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMaskG",
+            "t": "translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClipR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClipP",
+            "t": "",
+            "d": "M 0.00 -44.00 L 1.82 -43.95 L 3.78 -43.8"
+          },
+          {
+            "id": "rig25-ring",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-goc",
+            "t": "translate(0 30) translate(200 428) scale(1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-bong",
+            "t": "translate(200 428) scale(1 1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sauChan",
+            "t": "translate(200 262) rotate(0) scale(1 1) translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanG",
+            "t": "translate(200 262) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongL",
+            "t": "translate(-14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanL",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          }
+        ],
+        "outerLen": 92373
+      },
+      "diffBeforeDuring": {
+        "comparable": true,
+        "changedPartCount": 0,
+        "changedIds": [],
+        "outerLenBefore": 92373,
+        "outerLenAfter": 92373,
+        "rectBefore": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "rectAfter": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "diffDuringAfter": {
+        "comparable": true,
+        "changedPartCount": 0,
+        "changedIds": [],
+        "outerLenBefore": 92373,
+        "outerLenAfter": 92373,
+        "rectBefore": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "rectAfter": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "diffBeforeAfter": {
+        "comparable": true,
+        "changedPartCount": 0,
+        "changedIds": [],
+        "outerLenBefore": 92373,
+        "outerLenAfter": 92373,
+        "rectBefore": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "rectAfter": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "consoleErrors": [
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/default.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/surgeon.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/vet.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/nurse.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/doctor.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/receptionist.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/barista.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/grandpa.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/granny.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/clerk.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/boy.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/manager.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/girl.json"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "source": "network",
+          "url": "http://127.0.0.1:8392/configs/default.json"
+        }
+      ],
+      "pageErrors": [],
+      "failed": [],
+      "responses404": [
+        {
+          "url": "http://127.0.0.1:8392/configs/default.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/surgeon.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/vet.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/nurse.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/doctor.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/receptionist.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/barista.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/grandpa.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/granny.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/clerk.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/boy.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/manager.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/girl.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        },
+        {
+          "url": "http://127.0.0.1:8392/configs/default.json",
+          "status": 404,
+          "mime": "text/html",
+          "type": "Fetch"
+        }
+      ],
+      "allResponseCount": 132
+    },
+    "builder": {
+      "url": "http://127.0.0.1:8392/v2/builder.html",
+      "inspect": {
+        "title": "DONE",
+        "btns": [
+          {
+            "i": 0,
+            "text": "☰",
+            "id": "shellMenuToggle",
+            "disabled": false
+          },
+          {
+            "i": 1,
+            "text": "+ Mới",
+            "id": "newBtn",
+            "disabled": false
+          },
+          {
+            "i": 2,
+            "text": "Đã lưu · Lưu lại",
+            "id": "saveBtn",
+            "disabled": false
+          },
+          {
+            "i": 3,
+            "text": "Toàn thân",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 4,
+            "text": "Khuôn mặt",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 5,
+            "text": "Zoom +",
+            "id": "zoomIn",
+            "disabled": false
+          },
+          {
+            "i": 6,
+            "text": "Reset camera",
+            "id": "resetCamera",
+            "disabled": false
+          },
+          {
+            "i": 7,
+            "text": "idle",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 8,
+            "text": "wave",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 9,
+            "text": "nod",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 10,
+            "text": "speak",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 11,
+            "text": "point",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 12,
+            "text": "cheer",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 13,
+            "text": "Bình thường",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 14,
+            "text": "Vui",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 15,
+            "text": "Buồn",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 16,
+            "text": "Tức giận",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 17,
+            "text": "Ngạc nhiên",
+            "id": null,
+            "disabled": false
+          }
+        ],
+        "selects": [
+          {
+            "id": "activeProject",
+            "n": 34,
+            "opts": [
+              {
+                "v": "p035ab801dd8",
+                "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED"
+              },
+              {
+                "v": "p092d737a4c0",
+                "t": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED"
+              },
+              {
+                "v": "p1e2a22e7e8c",
+                "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED"
+              },
+              {
+                "v": "p26def00b958",
+                "t": "M5.6.1 QA 20261129_1248_retry1"
+              },
+              {
+                "v": "p32552f7cc58",
+                "t": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED"
+              },
+              {
+                "v": "p3aa17432af5",
+                "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED"
+              },
+              {
+                "v": "p3f944574fee",
+                "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED"
+              },
+              {
+                "v": "p420580935c5",
+                "t": "M5.2 QA FIXTURE A — VERTICAL — QA-AUTHORED"
+              },
+              {
+                "v": "p470ff23d9be",
+                "t": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED"
+              },
+              {
+                "v": "p4958d1de150",
+                "t": "M5.2 QA FIXTURE B — HORIZONTAL — QA-AUTHORED"
+              }
+            ]
+          },
+          {
+            "id": "charType",
+            "n": 3,
+            "opts": [
+              {
+                "v": "human",
+                "t": "Con người · Human Builder"
+              },
+              {
+                "v": "animal",
+                "t": "Động vật · Native Pet Runtime"
+              },
+              {
+                "v": "anthropomorphic",
+                "t": "Động vật nhân hóa · Biped geometry"
+              }
+            ]
+          },
+          {
+            "id": "base",
+            "n": 22,
+            "opts": [
+              {
+                "v": "default",
+                "t": "default"
+              },
+              {
+                "v": "vet",
+                "t": "Veterinarian"
+              },
+              {
+                "v": "surgeon",
+                "t": "Surgeon"
+              },
+              {
+                "v": "nurse",
+                "t": "Nurse"
+              },
+              {
+                "v": "doctor",
+                "t": "Doctor with glasses"
+              },
+              {
+                "v": "qa_anthro_capybara",
+                "t": "qa_anthro_capybara"
+              },
+              {
+                "v": "receptionist",
+                "t": "Receptionist"
+              },
+              {
+                "v": "barista",
+                "t": "Barista"
+              },
+              {
+                "v": "granny",
+                "t": "Granny"
+              },
+              {
+                "v": "grandpa",
+                "t": "Grandpa"
+              }
+            ]
+          },
+          {
+            "id": "outfit",
+            "n": 10,
+            "opts": [
+              {
+                "v": "",
+                "t": "— không đổi —"
+              },
+              {
+                "v": "scrubs",
+                "t": "scrubs"
+              },
+              {
+                "v": "pawTunic",
+                "t": "pawTunic"
+              },
+              {
+                "v": "coat",
+                "t": "coat"
+              },
+              {
+                "v": "plainCoat",
+                "t": "plainCoat"
+              },
+              {
+                "v": "tee",
+                "t": "tee"
+              },
+              {
+                "v": "shirt",
+                "t": "shirt"
+              },
+              {
+                "v": "dress",
+                "t": "dress"
+              },
+              {
+                "v": "hoodie",
+                "t": "hoodie"
+              },
+              {
+                "v": "suit",
+                "t": "suit"
+              }
+            ]
+          },
+          {
+            "id": "hair",
+            "n": 12,
+            "opts": [
+              {
+                "v": "",
+                "t": "— không đổi —"
+              },
+              {
+                "v": "crop",
+                "t": "crop"
+              },
+              {
+                "v": "sidePart",
+                "t": "sidePart"
+              },
+              {
+                "v": "bob",
+                "t": "bob"
+              },
+              {
+                "v": "long",
+                "t": "long"
+              },
+              {
+                "v": "ponytail",
+                "t": "ponytail"
+              },
+              {
+                "v": "bun",
+                "t": "bun"
+              },
+              {
+                "v": "pigtails",
+                "t": "pigtails"
+              },
+              {
+                "v": "curly",
+                "t": "curly"
+              },
+              {
+                "v": "spiky",
+                "t": "spiky"
+              }
+            ]
+          },
+          {
+            "id": "bodyFit",
+            "n": 6,
+            "opts": [
+              {
+                "v": "",
+                "t": "— không đổi —"
+              },
+              {
+                "v": "child",
+                "t": "child"
+              },
+              {
+                "v": "teen",
+                "t": "teen"
+              },
+              {
+                "v": "adult",
+                "t": "adult"
+              },
+              {
+                "v": "tall",
+                "t": "tall"
+              },
+              {
+                "v": "stocky",
+                "t": "stocky"
+              }
+            ]
+          },
+          {
+            "id": "profile",
+            "n": 8,
+            "opts": [
+              {
+                "v": "chibi",
+                "t": "Chibi — Đầu rất to, thân và chân ngắn — giữ nguyên"
+              },
+              {
+                "v": "less_chibi",
+                "t": "Bớt chibi — Đầu nhỏ hơn, tay chân dài hơn nhưng vẫ"
+              },
+              {
+                "v": "adult",
+                "t": "Người trưởng thành — Bộ số người lớn chuẩn của run"
+              },
+              {
+                "v": "child",
+                "t": "Trẻ em — Bộ số trẻ em chuẩn (kit.bodies.child); kh"
+              },
+              {
+                "v": "elder",
+                "t": "Người cao tuổi — Cổ rụt, lưng hơi còng, chân ngắn "
+              },
+              {
+                "v": "slim",
+                "t": "Vóc dáng gầy — Thân hẹp, tay chân mảnh, đầu nhỏ hơ"
+              },
+              {
+                "v": "balanced",
+                "t": "Vóc dáng cân đối — Dáng đời thường ít chibi hơn ch"
+              },
+              {
+                "v": "stocky",
+                "t": "Vóc dáng đậm người — Thân to, tay chân dày. Giới h"
+              }
+            ]
+          },
+          {
+            "id": "species",
+            "n": 12,
+            "opts": [
+              {
+                "v": "dog",
+                "t": "Dog (golden puppy) · dog"
+              },
+              {
+                "v": "cat",
+                "t": "Cat (grey tabby) · cat"
+              },
+              {
+                "v": "shiba",
+                "t": "Dog (shiba) · dog"
+              },
+              {
+                "v": "orange_cat",
+                "t": "Cat (orange tabby) · cat"
+              },
+              {
+                "v": "rabbit",
+                "t": "Rabbit · rabbit"
+              },
+              {
+                "v": "corgi",
+                "t": "Dog (corgi) · dog"
+              },
+              {
+                "v": "poodle",
+                "t": "Dog (poodle) · dog"
+              },
+              {
+                "v": "husky",
+                "t": "Dog (husky) · dog"
+              },
+              {
+                "v": "black_dog",
+                "t": "Dog (black) · dog"
+              },
+              {
+                "v": "white_cat",
+                "t": "Cat (white) · cat"
+              }
+            ]
+          },
+          {
+            "id": "anthroProfile",
+            "n": 1,
+            "opts": [
+              {
+                "v": "capybara",
+                "t": "Capybara (QA biped) · B_geometry_extension"
+              }
+            ]
+          },
+          {
+            "id": "anthroOutfit",
+            "n": 10,
+            "opts": [
+              {
+                "v": "",
+                "t": "— không đổi —"
+              },
+              {
+                "v": "scrubs",
+                "t": "scrubs"
+              },
+              {
+                "v": "pawTunic",
+                "t": "pawTunic"
+              },
+              {
+                "v": "coat",
+                "t": "coat"
+              },
+              {
+                "v": "plainCoat",
+                "t": "plainCoat"
+              },
+              {
+                "v": "tee",
+                "t": "tee"
+              },
+              {
+                "v": "shirt",
+                "t": "shirt"
+              },
+              {
+                "v": "dress",
+                "t": "dress"
+              },
+              {
+                "v": "hoodie",
+                "t": "hoodie"
+              },
+              {
+                "v": "suit",
+                "t": "suit"
+              }
+            ]
+          }
+        ]
+      },
+      "actionClicked": {
+        "clicked": true,
+        "text": "wave",
+        "id": null
+      },
+      "screenshots": {
+        "before": {
+          "file": "builder_before.png",
+          "sha256": "0628bfe80adef47c8617691267d982fc49847eb7ae6542f88b19b3077e8d42ba"
+        },
+        "during": {
+          "file": "builder_during.png",
+          "sha256": "d1823188071b36d912faace6a53995acf193a345a926dc591248f0b544c246ec"
+        },
+        "after": {
+          "file": "builder_after.png",
+          "sha256": "1df271a5a023b66110cb57946054039bfe83409eb0298df57b3ac4e72583b0f2"
+        }
+      },
+      "stateBefore": {
+        "hasSvg": true,
+        "parts": [
+          {
+            "id": "rig1-momClip",
+            "t": ""
+          },
+          {
+            "id": "rig1-momClipP",
+            "t": ""
+          },
+          {
+            "id": "rig1-vaiCat",
+            "t": ""
+          },
+          {
+            "id": "rig1-vaiCatL",
+            "t": ""
+          },
+          {
+            "id": "rig1-vaiCatR",
+            "t": ""
+          },
+          {
+            "id": "rig1-phuKienClip",
+            "t": ""
+          },
+          {
+            "id": "rig1-phuKienRect",
+            "t": ""
+          },
+          {
+            "id": "rig1-xaMask",
+            "t": ""
+          },
+          {
+            "id": "rig1-xaMaskG",
+            "t": "translate(0 0)"
+          },
+          {
+            "id": "rig1-lowHairClip",
+            "t": ""
+          },
+          {
+            "id": "rig1-lowHairClipR",
+            "t": ""
+          },
+          {
+            "id": "rig1-matClip",
+            "t": ""
+          },
+          {
+            "id": "rig1-matClipP",
+            "t": ""
+          },
+          {
+            "id": "rig1-ring",
+            "t": ""
+          },
+          {
+            "id": "rig1-goc",
+            "t": "translate(0 24.523200000000003) translate(200 428) scale(1) translate(-200 -428)"
+          },
+          {
+            "id": "rig1-bong",
+            "t": "translate(200 433.4768) scale(1 1) translate(-200 -428)"
+          },
+          {
+            "id": "rig1-sauChan",
+            "t": "translate(200 262) rotate(0) scale(0.98 0.98) translate(0 0)"
+          },
+          {
+            "id": "rig1-chanG",
+            "t": "translate(200 262) scale(1 0.88)"
+          },
+          {
+            "id": "rig1-hongL",
+            "t": "translate(-14 0)"
+          },
+          {
+            "id": "rig1-chanL",
+            "t": "rotate(0) scale(1 1)"
+          },
+          {
+            "id": "rig1-duiHinhL",
+            "t": "scale(0.98 1.22)"
+          },
+          {
+            "id": "rig1-ongL",
+            "t": "translate(0 95.16) scale(1 1.0000) rotate(0)"
+          },
+          {
+            "id": "rig1-ongHinhL",
+            "t": "scale(0.98 1.15)"
+          },
+          {
+            "id": "rig1-banChanGL",
+            "t": "translate(0 89.69999999999999) scale(1) translate(0 -78)"
+          },
+          {
+            "id": "rig1-banL",
+            "t": "rotate(0 0 78) scale(1 1)"
+          },
+          {
+            "id": "rig1-banNgL",
+            "t": "rotate(0 0 78) scale(1 1)"
+          },
+          {
+            "id": "rig1-hongR",
+            "t": "translate(14 0)"
+          },
+          {
+            "id": "rig1-chanR",
+            "t": "rotate(0) scale(1 1)"
+          },
+          {
+            "id": "rig1-duiHinhR",
+            "t": "scale(0.98 1.22)"
+          },
+          {
+            "id": "rig1-ongR",
+            "t": "translate(0 95.16) scale(1 1.0000) rotate(0)"
+          },
+          {
+            "id": "rig1-ongHinhR",
+            "t": "scale(0.98 1.15)"
+          },
+          {
+            "id": "rig1-banChanGR",
+            "t": "translate(0 89.69999999999999) scale(1) translate(0 -78)"
+          },
+          {
+            "id": "rig1-banR",
+            "t": "rotate(0 0 78) scale(1 1)"
+          },
+          {
+            "id": "rig1-banNgR",
+            "t": "rotate(0 0 78) scale(1 1)"
+          },
+          {
+            "id": "rig1-than",
+            "t": "translate(200 262) rotate(0) scale(0.98 0.98)"
+          },
+          {
+            "id": "rig1-sau",
+            "t": "translate(0 0)"
+          },
+          {
+            "id": "rig1-ao",
+            "t": "translate(0 0) scale(1 1)"
+          },
+          {
+            "id": "rig1-vaiL",
+            "t": "translate(-33 -90) rotate(0 27 -8) scale(0.86 1)"
+          },
+          {
+            "id": "rig1-vaiR",
+            "t": "translate(33 -90) rotate(0 -27 -8) scale(0.86 1)"
+          },
+          {
+            "id": "rig1-mayVaiL",
+            "t": "translate(-33 -90) rotate(0 27 -8) scale(0.86 1)"
+          }
+        ],
+        "outerLen": 93826,
+        "gRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "stateDuring": {
+        "hasSvg": true,
+        "parts": [
+          {
+            "id": "rig1-momClip",
+            "t": ""
+          },
+          {
+            "id": "rig1-momClipP",
+            "t": ""
+          },
+          {
+            "id": "rig1-vaiCat",
+            "t": ""
+          },
+          {
+            "id": "rig1-vaiCatL",
+            "t": ""
+          },
+          {
+            "id": "rig1-vaiCatR",
+            "t": ""
+          },
+          {
+            "id": "rig1-phuKienClip",
+            "t": ""
+          },
+          {
+            "id": "rig1-phuKienRect",
+            "t": ""
+          },
+          {
+            "id": "rig1-xaMask",
+            "t": ""
+          },
+          {
+            "id": "rig1-xaMaskG",
+            "t": "translate(0 4.64786682358976)"
+          },
+          {
+            "id": "rig1-lowHairClip",
+            "t": ""
+          },
+          {
+            "id": "rig1-lowHairClipR",
+            "t": ""
+          },
+          {
+            "id": "rig1-matClip",
+            "t": ""
+          },
+          {
+            "id": "rig1-matClipP",
+            "t": ""
+          },
+          {
+            "id": "rig1-ring",
+            "t": ""
+          },
+          {
+            "id": "rig1-goc",
+            "t": "translate(0 24.523200000000003) translate(200 428) scale(1) translate(-200 -428)"
+          },
+          {
+            "id": "rig1-bong",
+            "t": "translate(200 433.4768) scale(1 1) translate(-200 -428)"
+          },
+          {
+            "id": "rig1-sauChan",
+            "t": "translate(200 262) rotate(-2.3005873823024263) scale(0.98 0.98) translate(0 -4.64786682358976)"
+          },
+          {
+            "id": "rig1-chanG",
+            "t": "translate(200 262) scale(1 0.88)"
+          },
+          {
+            "id": "rig1-hongL",
+            "t": "translate(-14 0)"
+          },
+          {
+            "id": "rig1-chanL",
+            "t": "rotate(0) scale(1 1)"
+          },
+          {
+            "id": "rig1-duiHinhL",
+            "t": "scale(0.98 1.22)"
+          },
+          {
+            "id": "rig1-ongL",
+            "t": "translate(0 95.16) scale(1 1.0000) rotate(0)"
+          },
+          {
+            "id": "rig1-ongHinhL",
+            "t": "scale(0.98 1.15)"
+          },
+          {
+            "id": "rig1-banChanGL",
+            "t": "translate(0 89.69999999999999) scale(1) translate(0 -78)"
+          },
+          {
+            "id": "rig1-banL",
+            "t": "rotate(0 0 78) scale(1 1)"
+          },
+          {
+            "id": "rig1-banNgL",
+            "t": "rotate(0 0 78) scale(1 1)"
+          },
+          {
+            "id": "rig1-hongR",
+            "t": "translate(14 0)"
+          },
+          {
+            "id": "rig1-chanR",
+            "t": "rotate(0) scale(1 1)"
+          },
+          {
+            "id": "rig1-duiHinhR",
+            "t": "scale(0.98 1.22)"
+          },
+          {
+            "id": "rig1-ongR",
+            "t": "translate(0 95.16) scale(1 1.0000) rotate(0)"
+          },
+          {
+            "id": "rig1-ongHinhR",
+            "t": "scale(0.98 1.15)"
+          },
+          {
+            "id": "rig1-banChanGR",
+            "t": "translate(0 89.69999999999999) scale(1) translate(0 -78)"
+          },
+          {
+            "id": "rig1-banR",
+            "t": "rotate(0 0 78) scale(1 1)"
+          },
+          {
+            "id": "rig1-banNgR",
+            "t": "rotate(0 0 78) scale(1 1)"
+          },
+          {
+            "id": "rig1-than",
+            "t": "translate(200 262) rotate(-2.3005873823024263) scale(0.98 0.98)"
+          },
+          {
+            "id": "rig1-sau",
+            "t": "translate(0 -4.64786682358976)"
+          },
+          {
+            "id": "rig1-ao",
+            "t": "translate(0 -4.64786682358976) scale(1.0197744018830772 1)"
+          },
+          {
+            "id": "rig1-vaiL",
+            "t": "translate(-33 -94.64786682358977) rotate(0 27 -8) scale(0.86 1)"
+          },
+          {
+            "id": "rig1-vaiR",
+            "t": "translate(33 -94.64786682358977) rotate(-13.904752147752525 -27 -8) scale(0.86 1)"
+          },
+          {
+            "id": "rig1-mayVaiL",
+            "t": "translate(-33 -94.64786682358977) rotate(0 27 -8) scale(0.86 1)"
+          }
+        ],
+        "outerLen": 94036,
+        "gRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "stateAfter": {
+        "hasSvg": true,
+        "parts": [
+          {
+            "id": "rig1-momClip",
+            "t": ""
+          },
+          {
+            "id": "rig1-momClipP",
+            "t": ""
+          },
+          {
+            "id": "rig1-vaiCat",
+            "t": ""
+          },
+          {
+            "id": "rig1-vaiCatL",
+            "t": ""
+          },
+          {
+            "id": "rig1-vaiCatR",
+            "t": ""
+          },
+          {
+            "id": "rig1-phuKienClip",
+            "t": ""
+          },
+          {
+            "id": "rig1-phuKienRect",
+            "t": ""
+          },
+          {
+            "id": "rig1-xaMask",
+            "t": ""
+          },
+          {
+            "id": "rig1-xaMaskG",
+            "t": "translate(0 0)"
+          },
+          {
+            "id": "rig1-lowHairClip",
+            "t": ""
+          },
+          {
+            "id": "rig1-lowHairClipR",
+            "t": ""
+          },
+          {
+            "id": "rig1-matClip",
+            "t": ""
+          },
+          {
+            "id": "rig1-matClipP",
+            "t": ""
+          },
+          {
+            "id": "rig1-ring",
+            "t": ""
+          },
+          {
+            "id": "rig1-goc",
+            "t": "translate(0 24.523200000000003) translate(200 428) scale(1) translate(-200 -428)"
+          },
+          {
+            "id": "rig1-bong",
+            "t": "translate(200 433.4768) scale(1 1) translate(-200 -428)"
+          },
+          {
+            "id": "rig1-sauChan",
+            "t": "translate(200 262) rotate(0) scale(0.98 0.98) translate(0 0)"
+          },
+          {
+            "id": "rig1-chanG",
+            "t": "translate(200 262) scale(1 0.88)"
+          },
+          {
+            "id": "rig1-hongL",
+            "t": "translate(-14 0)"
+          },
+          {
+            "id": "rig1-chanL",
+            "t": "rotate(0) scale(1 1)"
+          },
+          {
+            "id": "rig1-duiHinhL",
+            "t": "scale(0.98 1.22)"
+          },
+          {
+            "id": "rig1-ongL",
+            "t": "translate(0 95.16) scale(1 1.0000) rotate(0)"
+          },
+          {
+            "id": "rig1-ongHinhL",
+            "t": "scale(0.98 1.15)"
+          },
+          {
+            "id": "rig1-banChanGL",
+            "t": "translate(0 89.69999999999999) scale(1) translate(0 -78)"
+          },
+          {
+            "id": "rig1-banL",
+            "t": "rotate(0 0 78) scale(1 1)"
+          },
+          {
+            "id": "rig1-banNgL",
+            "t": "rotate(0 0 78) scale(1 1)"
+          },
+          {
+            "id": "rig1-hongR",
+            "t": "translate(14 0)"
+          },
+          {
+            "id": "rig1-chanR",
+            "t": "rotate(0) scale(1 1)"
+          },
+          {
+            "id": "rig1-duiHinhR",
+            "t": "scale(0.98 1.22)"
+          },
+          {
+            "id": "rig1-ongR",
+            "t": "translate(0 95.16) scale(1 1.0000) rotate(0)"
+          },
+          {
+            "id": "rig1-ongHinhR",
+            "t": "scale(0.98 1.15)"
+          },
+          {
+            "id": "rig1-banChanGR",
+            "t": "translate(0 89.69999999999999) scale(1) translate(0 -78)"
+          },
+          {
+            "id": "rig1-banR",
+            "t": "rotate(0 0 78) scale(1 1)"
+          },
+          {
+            "id": "rig1-banNgR",
+            "t": "rotate(0 0 78) scale(1 1)"
+          },
+          {
+            "id": "rig1-than",
+            "t": "translate(200 262) rotate(0) scale(0.98 0.98)"
+          },
+          {
+            "id": "rig1-sau",
+            "t": "translate(0 0)"
+          },
+          {
+            "id": "rig1-ao",
+            "t": "translate(0 0) scale(1 1)"
+          },
+          {
+            "id": "rig1-vaiL",
+            "t": "translate(-33 -90) rotate(0 27 -8) scale(0.86 1)"
+          },
+          {
+            "id": "rig1-vaiR",
+            "t": "translate(33 -90) rotate(0 -27 -8) scale(0.86 1)"
+          },
+          {
+            "id": "rig1-mayVaiL",
+            "t": "translate(-33 -90) rotate(0 27 -8) scale(0.86 1)"
+          }
+        ],
+        "outerLen": 93826,
+        "gRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "diffBeforeDuring": {
+        "comparable": true,
+        "changedPartCount": 8,
+        "changedIds": [
+          "rig1-xaMaskG",
+          "rig1-than",
+          "rig1-vaiR",
+          "rig1-ao",
+          "rig1-sau",
+          "rig1-sauChan",
+          "rig1-mayVaiL",
+          "rig1-vaiL"
+        ],
+        "outerLenBefore": 93826,
+        "outerLenAfter": 94036,
+        "rectBefore": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "rectAfter": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "diffDuringAfter": {
+        "comparable": true,
+        "changedPartCount": 8,
+        "changedIds": [
+          "rig1-xaMaskG",
+          "rig1-than",
+          "rig1-vaiR",
+          "rig1-ao",
+          "rig1-sau",
+          "rig1-sauChan",
+          "rig1-mayVaiL",
+          "rig1-vaiL"
+        ],
+        "outerLenBefore": 94036,
+        "outerLenAfter": 93826,
+        "rectBefore": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "rectAfter": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "diffBeforeAfter": {
+        "comparable": true,
+        "changedPartCount": 0,
+        "changedIds": [],
+        "outerLenBefore": 93826,
+        "outerLenAfter": 93826,
+        "rectBefore": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "rectAfter": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responses404": [],
+      "allResponseCount": 36
+    },
+    "scene": {
+      "url": "http://127.0.0.1:8392/v2/scene.html",
+      "inspect": {
+        "title": "DONE",
+        "btns": [
+          {
+            "i": 0,
+            "text": "☰",
+            "id": "shellMenuToggle",
+            "disabled": false
+          },
+          {
+            "i": 1,
+            "text": "Mới",
+            "id": "newBtn",
+            "disabled": false
+          },
+          {
+            "i": 2,
+            "text": "Mở",
+            "id": "openBtn",
+            "disabled": false
+          },
+          {
+            "i": 3,
+            "text": "Lưu",
+            "id": "saveBtn",
+            "disabled": false
+          },
+          {
+            "i": 4,
+            "text": "Import JSON",
+            "id": "importBtn",
+            "disabled": false
+          },
+          {
+            "i": 5,
+            "text": "Xuất Scene",
+            "id": "exportSceneBtn",
+            "disabled": false
+          },
+          {
+            "i": 6,
+            "text": "Xuất Project",
+            "id": "exportProjectBtn",
+            "disabled": false
+          },
+          {
+            "i": 7,
+            "text": "↶ Undo",
+            "id": "undoBtn",
+            "disabled": true
+          },
+          {
+            "i": 8,
+            "text": "↷ Redo",
+            "id": "redoBtn",
+            "disabled": true
+          },
+          {
+            "i": 9,
+            "text": "Kiểm tra",
+            "id": "validateBtn",
+            "disabled": false
+          },
+          {
+            "i": 10,
+            "text": "Dựng composition",
+            "id": "buildBtn",
+            "disabled": false
+          },
+          {
+            "i": 11,
+            "text": "Xem lại",
+            "id": "previewBtn",
+            "disabled": false
+          },
+          {
+            "i": 12,
+            "text": "Xuất MP4",
+            "id": "renderBtn",
+            "disabled": false
+          },
+          {
+            "i": 13,
+            "text": "Nhân vật",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 14,
+            "text": "Bối cảnh",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 15,
+            "text": "Đạo cụ",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 16,
+            "text": "Hành động",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 17,
+            "text": "Biểu cảm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 18,
+            "text": "me · mother\nID mother · x=1250 · height=760\n#1",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 19,
+            "text": "con · u_character_15f55ff6\nID u_character_15f55ff6 · x=640 · height=760\n#2",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 20,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 21,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 22,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 23,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 24,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 25,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 26,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 27,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 28,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 29,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 30,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 31,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 32,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 33,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 34,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 35,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 36,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 37,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 38,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 39,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 40,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 41,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 42,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 43,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 44,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 45,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 46,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 47,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 48,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 49,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 50,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 51,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 52,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 53,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 54,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 55,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 56,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 57,
+            "text": "+ Thêm",
+            "id": null,
+            "disabled": false
+          },
+          {
+            "i": 58,
+            "text": "▶ Phát",
+            "id": "playBtn",
+            "disabled": false
+          },
+          {
+            "i": 59,
+            "text": "❚❚ Tạm dừng",
+            "id": "pauseBtn",
+            "disabled": false
+          },
+          {
+            "i": 60,
+            "text": "■ Dừng",
+            "id": "stopBtn",
+            "disabled": false
+          },
+          {
+            "i": 61,
+            "text": "Fit",
+            "id": "fitBtn",
+            "disabled": false
+          },
+          {
+            "i": 62,
+            "text": "100%",
+            "id": "zoomBtn",
+            "disabled": false
+          },
+          {
+            "i": 63,
+            "text": "+ Shot",
+            "id": "addTurnBtn",
+            "disabled": false
+          },
+          {
+            "i": 64,
+            "text": "↑ Sequence",
+            "id": "moveTurnUpBtn",
+            "disabled": false
+          },
+          {
+            "i": 65,
+            "text": "↓ Sequence",
+            "id": "moveTurnDownBtn",
+            "disabled": false
+          },
+          {
+            "i": 66,
+            "text": "Xoá shot",
+            "id": "deleteTurnBtn",
+            "disabled": false
+          },
+          {
+            "i": 67,
+            "text": "Bắt đầu render",
+            "id": "startRenderBtn",
+            "disabled": false
+          },
+          {
+            "i": 68,
+            "text": "Huỵ",
+            "id": "cancelRenderBtn",
+            "disabled": true
+          },
+          {
+            "i": 69,
+            "text": "Đóng",
+            "id": "closeRenderBtn",
+            "disabled": false
+          }
+        ],
+        "hasSvg": false
+      },
+      "safeAction": {
+        "clicked": false,
+        "candidate": {
+          "text": "Xem lại",
+          "id": "previewBtn"
+        },
+        "reason": "play-candidate-found-but-not-clicked-without-scene-state-proof"
+      },
+      "screenshots": {
+        "before": {
+          "file": "scene_before.png",
+          "sha256": "0f2b8b19ab7d8626f94ab5962624bc9d7b6b093c2f121ff8003c670eb080d5fd"
+        },
+        "during": {
+          "file": "scene_during.png",
+          "sha256": "0f2b8b19ab7d8626f94ab5962624bc9d7b6b093c2f121ff8003c670eb080d5fd"
+        },
+        "after": {
+          "file": "scene_after.png",
+          "sha256": "0f2b8b19ab7d8626f94ab5962624bc9d7b6b093c2f121ff8003c670eb080d5fd"
+        }
+      },
+      "stateBefore": {
+        "hasSvg": false
+      },
+      "stateDuring": {
+        "hasSvg": false
+      },
+      "stateAfter": {
+        "hasSvg": false
+      },
+      "diffBeforeDuring": {
+        "comparable": false
+      },
+      "diffDuringAfter": {
+        "comparable": false
+      },
+      "diffBeforeAfter": {
+        "comparable": false
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "responses404": [],
+      "allResponseCount": 44
+    }
+  }
+}

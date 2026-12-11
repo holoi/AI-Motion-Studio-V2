@@ -1,0 +1,3 @@
+- Baseline captured before this pass. STAGE_ONLY_PATCH.diff is generated from BASELINE__ copies of touched files only (not a full git diff of dirty worktree).
+- QA temp root created under user temp: C:\Users\hophu\AppData\Local\Temp\AMS_QA_RUNTIME_20261208_041500 (not deleted).
+- Real Piper TTS executed. No VieNeu, no download, no FFmpeg, no render.

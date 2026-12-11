@@ -1,0 +1,202 @@
+{
+  "fps": 30,
+  "resolution": "1080x1920",
+  "frames": [
+    {
+      "name": "s1_start",
+      "time_s": 0.2,
+      "frame_approx": 6,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s1_start.png",
+      "exists": true,
+      "bytes": 252881,
+      "note": "scene 1 start / subtitle visible",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "s1_seg0_mid",
+      "time_s": 0.7,
+      "frame_approx": 21,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s1_seg0_mid.png",
+      "exists": true,
+      "bytes": 257919,
+      "note": "seg_0 mid (an)",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "s1_wave_start",
+      "time_s": 1.95,
+      "frame_approx": 58,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s1_wave_start.png",
+      "exists": true,
+      "bytes": 267421,
+      "note": "wave start (planned 1.943)",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "s1_wave_mid",
+      "time_s": 3.05,
+      "frame_approx": 92,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s1_wave_mid.png",
+      "exists": true,
+      "bytes": 286477,
+      "note": "wave mid",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "s1_wave_end",
+      "time_s": 4.15,
+      "frame_approx": 125,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s1_wave_end.png",
+      "exists": true,
+      "bytes": 281527,
+      "note": "wave end",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "s1_before_cut",
+      "time_s": 5.45,
+      "frame_approx": 164,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s1_before_cut.png",
+      "exists": true,
+      "bytes": 286066,
+      "note": "before cut to s2",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "s2_cut",
+      "time_s": 5.75,
+      "frame_approx": 172,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s2_cut.png",
+      "exists": true,
+      "bytes": 195814,
+      "note": "after cut to s2 (5.623)",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "s2_nod_start",
+      "time_s": 5.67,
+      "frame_approx": 170,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s2_nod_start.png",
+      "exists": true,
+      "bytes": 194638,
+      "note": "nod start (planned 5.65 actual 5.65)",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "s2_nod_mid",
+      "time_s": 6.35,
+      "frame_approx": 190,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s2_nod_mid.png",
+      "exists": true,
+      "bytes": 203222,
+      "note": "nod mid",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "s2_seg3_mid",
+      "time_s": 8.0,
+      "frame_approx": 240,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s2_seg3_mid.png",
+      "exists": true,
+      "bytes": 226739,
+      "note": "seg_3 mid (binh) during point",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "s2_point_start",
+      "time_s": 7.32,
+      "frame_approx": 220,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s2_point_start.png",
+      "exists": true,
+      "bytes": 217197,
+      "note": "point start (planned 7.30 actual 7.30)",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "s2_point_mid",
+      "time_s": 8.35,
+      "frame_approx": 250,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s2_point_mid.png",
+      "exists": true,
+      "bytes": 227575,
+      "note": "point mid",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "s2_point_end",
+      "time_s": 9.3,
+      "frame_approx": 279,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\s2_point_end.png",
+      "exists": true,
+      "bytes": 227802,
+      "note": "point end",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    },
+    {
+      "name": "final",
+      "time_s": 9.75,
+      "frame_approx": 292,
+      "file": "D:\\AI-Motion-Studio-V2\\docs\\qa\\stage-1b2-audio-layout\\20261210-031500\\FRAME_INDEX\\final.png",
+      "exists": true,
+      "bytes": 225724,
+      "note": "near final frame",
+      "detected_caption_band": {
+        "top_y": 1594,
+        "bottom_y": 1667,
+        "height_px": 74
+      }
+    }
+  ]
+}

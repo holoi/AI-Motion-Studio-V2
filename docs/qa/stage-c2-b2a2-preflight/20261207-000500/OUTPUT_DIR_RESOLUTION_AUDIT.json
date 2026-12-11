@@ -1,0 +1,114 @@
+{
+  "stage": "C2-B2A2-PREFLIGHT",
+  "audit": "OUTPUT_DIR_RESOLUTION_AUDIT",
+  "source_hashes": {
+    "modules/voice/backend/config.py": "0a85d04fecfdaa3513243ea0ae454a4eae6e8ded1c19eb6f121f343fa583b29a",
+    "modules/voice/backend/backend_paths.py": "a83b5a210ba8e3a139462b53f507a0cbf9c01104f5e762dbf015b93495395366",
+    "modules/voice/backend/main.py": "8870745a0f93dbd972b008c6b1e6c95cd8d0929f9826287b61465eecbfecc764",
+    "modules/voice/backend/tts_engine.py": "a5466eef2dc79f8fa1a3b093f72c11e3f4c69b7b8c9ed4007f668e9d4ed31acc",
+    "tools/path_manager.py": "d887e8a87a78b2363f72c02849ded77f8dd5648c63a50f9ff3c920a39c005abe"
+  },
+  "output_dir_sources": [
+    {
+      "file": "modules/voice/backend/config.py",
+      "line": 79,
+      "mode": "development default (no AMS_PATH_MODE)",
+      "expression": "output_dir = str(data_dir / 'audio') where data_dir=voice_root/data and voice_root=project_root/modules/voice",
+      "value": "<project_root>/modules/voice/data/audio",
+      "evidence": "static source"
+    },
+    {
+      "file": "modules/voice/backend/config.py",
+      "line": 104,
+      "mode": "explicit development",
+      "expression": "same as default",
+      "value": "<project_root>/modules/voice/data/audio",
+      "evidence": "static source"
+    },
+    {
+      "file": "modules/voice/backend/config.py",
+      "line": 140,
+      "mode": "qa",
+      "expression": "output_dir = pm.get('voice_audio_root') from PathManager.for_qa(project_root, qa_root, run_id)",
+      "value": "<qa_root>/<run_id>/modules/voice/data/audio (per PathManager._MUTABLE_REL_QA)",
+      "evidence": "static source + PathManager mapping"
+    },
+    {
+      "file": "modules/voice/backend/config.py",
+      "line": 168,
+      "mode": "all",
+      "expression": "OUTPUT_DIR = Path(_VOICE_PATHS['output_dir'])",
+      "value": "resolved from above at import time",
+      "evidence": "static source"
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 47,
+      "mode": "all",
+      "expression": "from config import ... OUTPUT_DIR ...",
+      "value": "import-time global",
+      "evidence": "static source"
+    },
+    {
+      "file": "modules/voice/backend/tts_engine.py",
+      "line": 19,
+      "mode": "all",
+      "expression": "from config import ... OUTPUT_DIR ...",
+      "value": "import-time global used by TaskManager",
+      "evidence": "static source"
+    }
+  ],
+  "path_manager_mapping": {
+    "voice_audio_root_dev": "modules/voice/data/audio (relative to project root)",
+    "voice_audio_root_qa": "modules/voice/data/audio (relative to <qa_root>/<run_id>)",
+    "source": "tools/path_manager.py lines 179 and 208"
+  },
+  "qa_config_behavior": {
+    "explicit_opt_in_required": true,
+    "required_env": [
+      "AMS_PATH_MODE=qa",
+      "AMS_QA_ROOT (absolute existing dir)",
+      "AMS_QA_RUN_ID"
+    ],
+    "partial_config_fail_closed": true,
+    "invalid_mode_fail_closed": true,
+    "invalid_qa_root_fail_closed": true,
+    "path_manager_validation_fail_closed": true,
+    "prod_fallback_on_invalid_qa": false,
+    "evidence": [
+      "config.py:65-68 partial config rejected",
+      "114-121 invalid mode/qa args rejected",
+      "124-127 PathManager.for_qa exception -> VoiceBackendPathError",
+      "151-157 resolve errors raised before side effects"
+    ]
+  },
+  "import_time_side_effects": {
+    "config_resolve_and_side_effects": true,
+    "details": [
+      "config.py resolves paths at import (151-157).",
+      "config.py applies _ensure_config_side_effects and setup_hf_env at import (323-324).",
+      "QA side effects mkdir custom_dict/output/cache/hf_cache/logs/trash/settings parent inside validated QA run root (189-199).",
+      "Dev side effects mkdir custom_dict/output (201-203)."
+    ],
+    "taskmanager_impact": "TaskManager uses OUTPUT_DIR global from config import; no own resolve. If config import fails, module import fails closed before TaskManager use."
+  },
+  "runtime_values": {
+    "development_OUTPUT_DIR": "RUNTIME_VALUE_NOT_VERIFIED (static: D:/AI-Motion-Studio-V2/modules/voice/data/audio expected)",
+    "qa_OUTPUT_DIR": "RUNTIME_VALUE_NOT_VERIFIED (static: <qa_root>/<run_id>/modules/voice/data/audio expected)",
+    "note": "No runtime import/execution performed because config import has side effects."
+  },
+  "global_capture_risks": [
+    "OUTPUT_DIR captured as module-global in config.py, main.py, tts_engine.py at import time.",
+    "TaskManager stores no root parameter; it reads OUTPUT_DIR global directly in _manifest_path.",
+    "backend_paths.resolve_backend_write_paths() exists and is used by main.py for log/preview/task_audio_root, but TaskManager does NOT use it.",
+    "main.py defines TASK_AUDIO_ROOT from _BACKEND_WRITE_PATHS (B2A1) separately from TaskManager OUTPUT_DIR; both derive from config/PathManager but through different code paths (consistency assumed, not runtime-proven)."
+  ],
+  "answers": {
+    "development_keeps_current_path": "YES_BY_STATIC_SOURCE (config returns voice_root/data/audio; PathManager maps voice_audio_root to modules/voice/data/audio)",
+    "qa_routes_under_qa_run_root": "YES_BY_STATIC_SOURCE when QA config valid (PathManager.for_qa + voice_audio_root mapping). RUNTIME_VALUE_NOT_VERIFIED.",
+    "invalid_qa_fails_closed": "YES_BY_STATIC_SOURCE (config raises VoiceBackendPathError; no fallback).",
+    "taskmanager_uses_backend_paths_or_pm": "NO",
+    "taskmanager_canonical_containment": "NO",
+    "production_fallback_on_invalid_qa": "NO (config). TaskManager has no fallback logic; it would use already-resolved OUTPUT_DIR or fail at import."
+  }
+}

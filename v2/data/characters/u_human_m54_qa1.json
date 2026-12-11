@@ -1,0 +1,28 @@
+{
+  "id": "u_human_m54_qa1",
+  "type": "human",
+  "name": "QA người M5.4",
+  "group": "Người dùng",
+  "definition": {
+    "outfit": "tee",
+    "hair": "crop",
+    "colors": {
+      "skin": "#f2cdb0"
+    }
+  },
+  "config": {},
+  "characterType": "human",
+  "rigFamily": "humanoid",
+  "runtimeRequirements": {
+    "runtime": "0.81.0",
+    "rig": "humanoid"
+  },
+  "base": "default",
+  "reviewStatus": "draft",
+  "source": "V2 Character Builder",
+  "license": "MIT (upstream-derived)",
+  "thumbnail": "/v2/data/characters/thumbs/u_human_m54_qa1.png",
+  "createdAt": "2026-11-29T03:47:24+00:00",
+  "updatedAt": "2026-11-29T03:47:24+00:00",
+  "version": 1
+}

@@ -1,0 +1,174 @@
+[scene] previewAction failed Error: [character] payByQR: the character is not holding a phone — give it one: createCharacter(host, { id, items: { R: "phone" } })
+    at #pay39 (http://127.0.0.1:8392/runtime/rig-svg.js:3586:19)
+    at RigSVG.payByQR (http://127.0.0.1:8392/runtime/rig-svg.js:3576:82)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] payByCard: the character is not holding a bank card — give it one: createCharacter(host, { id, items: { R: "card" } })
+    at #pay39 (http://127.0.0.1:8392/runtime/rig-svg.js:3586:19)
+    at RigSVG.payByCard (http://127.0.0.1:8392/runtime/rig-svg.js:3582:84)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] giveChange: this character is not holding banknotes — createCharacter(host, { id, items: { R: "cash" } })
+    at RigSVG.giveChange (http://127.0.0.1:8392/runtime/rig-svg.js:3737:19)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] stampCard: this character is not holding a stamp card — createCharacter(host, { id, items: { L: "stampcard" } })
+    at RigSVG.stampCard (http://127.0.0.1:8392/runtime/rig-svg.js:3782:19)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] stampCard: this character is not holding a stamp card — createCharacter(host, { id, items: { L: "stampcard" } })
+    at RigSVG.stampCard (http://127.0.0.1:8392/runtime/rig-svg.js:3782:19)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] pourDrink: this character is not holding a cup — createCharacter(host, { id, items: { L: "cup" } })
+    at RigSVG.pourDrink (http://127.0.0.1:8392/runtime/rig-svg.js:3836:20)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] handOver: this character is not holding an item — give it one with heldItemL / heldItemR, or createCharacter(host, { id, items: { R: "cup" } })
+    at RigSVG.handOver (http://127.0.0.1:8392/runtime/rig-svg.js:3464:40)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] take: this character has no put-away item to receive — create it with createCharacter(host, { id, items: { R: "cup" }, itemsHidden: true })
+    at RigSVG.take (http://127.0.0.1:8392/runtime/rig-svg.js:3481:42)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] phoneUp: the character is not holding anything in hand R — give it a phone: createCharacter(host, { id, items: { R: "phone" } })
+    at RigSVG.phoneUp (http://127.0.0.1:8392/runtime/rig-svg.js:4001:56)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] tapPhone: the character is not holding anything in hand R — give it a phone: createCharacter(host, { id, items: { R: "phone" } })
+    at RigSVG.tapPhone (http://127.0.0.1:8392/runtime/rig-svg.js:4304:56)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] takeSelfie: the character is not holding a phone — give it one: createCharacter(host, { id, items: { R: "phone" } })
+    at RigSVG.takeSelfie (http://127.0.0.1:8392/runtime/rig-svg.js:4218:34)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] takeSelfie: the character is not holding a phone — give it one: createCharacter(host, { id, items: { R: "phone" } })
+    at RigSVG.takeSelfie (http://127.0.0.1:8392/runtime/rig-svg.js:4218:34)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] takeSelfie: the character is not holding a phone — give it one: createCharacter(host, { id, items: { R: "phone" } })
+    at RigSVG.takeSelfie (http://127.0.0.1:8392/runtime/rig-svg.js:4218:34)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] notify: the character is not holding a phone — give it one: createCharacter(host, { id, items: { R: "phone" } })
+    at RigSVG.notify (http://127.0.0.1:8392/runtime/rig-svg.js:7410:108)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] notify: the character is not holding a phone — give it one: createCharacter(host, { id, items: { R: "phone" } })
+    at RigSVG.notify (http://127.0.0.1:8392/runtime/rig-svg.js:7410:108)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] inject: the character is not holding a syringe — give it one: createCharacter(host, { id, items: { R: "syringe" } })
+    at RigSVG.inject (http://127.0.0.1:8392/runtime/rig-svg.js:5456:19)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] inject: the character is not holding a syringe — give it one: createCharacter(host, { id, items: { R: "syringe" } })
+    at RigSVG.inject (http://127.0.0.1:8392/runtime/rig-svg.js:5456:19)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] carry(pet): pet must be a pet rig (createPet(...).rig)
+    at RigSVG.carry (http://127.0.0.1:8392/runtime/rig-svg.js:7538:120)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] carry(pet): pet must be a pet rig (createPet(...).rig)
+    at RigSVG.carry (http://127.0.0.1:8392/runtime/rig-svg.js:7538:120)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] weigh(pet, scale): pet must be a pet rig (createPet(...).rig)
+    at RigSVG.weigh (http://127.0.0.1:8392/runtime/rig-svg.js:5532:120)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] carry(pet): pet must be a pet rig (createPet(...).rig)
+    at RigSVG.carry (http://127.0.0.1:8392/runtime/rig-svg.js:7538:120)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] leash(pet): pet must be a pet rig (createPet(...).rig)
+    at RigSVG.leash (http://127.0.0.1:8392/runtime/rig-svg.js:5405:73)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] readChart: the character is not holding a clipboard — give it one: createCharacter(host, { id, items: { R: "clipboard" } })
+    at RigSVG.readChart (http://127.0.0.1:8392/runtime/rig-svg.js:6506:32)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction unsupported Object
+[scene] previewAction unsupported Object
+[scene] previewAction unsupported Object
+[scene] previewAction unsupported Object
+[scene] previewAction unsupported Object
+[scene] previewAction unsupported Object
+[scene] previewAction unsupported Object
+[scene] previewAction unsupported Object
+[scene] previewAction unsupported Object
+[scene] previewAction unsupported Object
+[scene] previewAction failed Error: [character] highFive(other): other must be another person rig (createCharacter(...).rig), not "string"
+    at #pair (http://127.0.0.1:8392/runtime/rig-svg.js:7004:61)
+    at RigSVG.highFive (http://127.0.0.1:8392/runtime/rig-svg.js:7079:28)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] highFive(other): other must be another person rig (createCharacter(...).rig), not "string"
+    at #pair (http://127.0.0.1:8392/runtime/rig-svg.js:7004:61)
+    at RigSVG.highFive (http://127.0.0.1:8392/runtime/rig-svg.js:7079:28)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] hug(other): other must be another person rig (createCharacter(...).rig), not "string"
+    at #pair (http://127.0.0.1:8392/runtime/rig-svg.js:7004:61)
+    at RigSVG.hug (http://127.0.0.1:8392/runtime/rig-svg.js:7145:28)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] hug(other): other must be another person rig (createCharacter(...).rig), not "string"
+    at #pair (http://127.0.0.1:8392/runtime/rig-svg.js:7004:61)
+    at RigSVG.hug (http://127.0.0.1:8392/runtime/rig-svg.js:7145:28)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] patShoulder(other): other must be another person rig (createCharacter(...).rig), not "string"
+    at #pair (http://127.0.0.1:8392/runtime/rig-svg.js:7004:61)
+    at RigSVG.patShoulder (http://127.0.0.1:8392/runtime/rig-svg.js:7199:28)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] whisper(other): other must be another person rig (createCharacter(...).rig), not "string"
+    at #pair (http://127.0.0.1:8392/runtime/rig-svg.js:7004:61)
+    at RigSVG.whisper (http://127.0.0.1:8392/runtime/rig-svg.js:7251:28)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] whisper(other): other must be another person rig (createCharacter(...).rig), not "string"
+    at #pair (http://127.0.0.1:8392/runtime/rig-svg.js:7004:61)
+    at RigSVG.whisper (http://127.0.0.1:8392/runtime/rig-svg.js:7251:28)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11
+[scene] previewAction failed Error: [character] handOverBag: this character is not holding a medicine bag — createCharacter(host, { id, items: { R: "bag" } })
+    at RigSVG.handOverBag (http://127.0.0.1:8392/runtime/rig-svg.js:7334:19)
+    at sequence (http://127.0.0.1:8392/runtime/index.js:498:28)
+    at Object.previewAction (http://127.0.0.1:8392/v2/scene.html?tab=actions:1229:16)
+    at async <anonymous>:37:11

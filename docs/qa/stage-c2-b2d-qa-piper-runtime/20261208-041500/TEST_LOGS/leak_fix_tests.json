@@ -1,0 +1,26 @@
+[
+  {
+    "name": "vieneu_downloaded_no_home_in_qa",
+    "rc": 0,
+    "stdout": "RESULT={\"downloaded\": false, \"home_calls\": 1, \"calls\": [\"HOME_CALLED\"]}\n",
+    "stderr": ""
+  },
+  {
+    "name": "catalog_offline_no_hf_sizes_in_qa",
+    "rc": 0,
+    "stdout": "RESULT={\"count\": 3, \"sizes_calls\": 0, \"ids\": [\"vieneu\", \"piper\", \"f5_voices\"], \"has_unverified\": true, \"vieneu_target\": \"QA_READ_ONLY_NOT_VERIFIED\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "load_model_vieneu_blocked_in_qa",
+    "rc": 0,
+    "stdout": "RESULT={\"status\": 403, \"body\": {\"detail\": \"QA mode: VieNeu load blocked (use existing Piper model only)\"}}\n",
+    "stderr": ""
+  },
+  {
+    "name": "start_download_blocked_in_qa",
+    "rc": 0,
+    "stdout": "RESULT={\"status\": 403, \"body\": {\"detail\": \"QA mode: model download is blocked (read-only shared model source)\"}}\n",
+    "stderr": ""
+  }
+]

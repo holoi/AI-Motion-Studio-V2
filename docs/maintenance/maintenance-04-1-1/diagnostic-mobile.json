@@ -1,0 +1,397 @@
+{
+  "requested": [
+    390,
+    844
+  ],
+  "document": {
+    "scrollWidth": 391,
+    "clientWidth": 375
+  },
+  "body": {
+    "scrollWidth": 391,
+    "clientWidth": 375,
+    "rect": {
+      "left": 0,
+      "right": 375,
+      "width": 375,
+      "height": 6398
+    }
+  },
+  "top": [
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "scrollWidth": 237,
+      "clientWidth": 109,
+      "offsetWidth": 109,
+      "rect": {
+        "left": 151,
+        "right": 260,
+        "width": 109,
+        "height": 42
+      },
+      "cssWidth": "109px",
+      "minWidth": "auto"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "scrollWidth": 225,
+      "clientWidth": 109,
+      "offsetWidth": 109,
+      "rect": {
+        "left": 151,
+        "right": 260,
+        "width": 109,
+        "height": 42
+      },
+      "cssWidth": "109px",
+      "minWidth": "auto"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "scrollWidth": 208,
+      "clientWidth": 109,
+      "offsetWidth": 109,
+      "rect": {
+        "left": 151,
+        "right": 260,
+        "width": 109,
+        "height": 42
+      },
+      "cssWidth": "109px",
+      "minWidth": "auto"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "scrollWidth": 204,
+      "clientWidth": 109,
+      "offsetWidth": 109,
+      "rect": {
+        "left": 151,
+        "right": 260,
+        "width": 109,
+        "height": 63
+      },
+      "cssWidth": "109px",
+      "minWidth": "auto"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "scrollWidth": 204,
+      "clientWidth": 109,
+      "offsetWidth": 109,
+      "rect": {
+        "left": 151,
+        "right": 260,
+        "width": 109,
+        "height": 63
+      },
+      "cssWidth": "109px",
+      "minWidth": "auto"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "scrollWidth": 204,
+      "clientWidth": 109,
+      "offsetWidth": 109,
+      "rect": {
+        "left": 151,
+        "right": 260,
+        "width": 109,
+        "height": 63
+      },
+      "cssWidth": "109px",
+      "minWidth": "auto"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "scrollWidth": 204,
+      "clientWidth": 109,
+      "offsetWidth": 109,
+      "rect": {
+        "left": 151,
+        "right": 260,
+        "width": 109,
+        "height": 84
+      },
+      "cssWidth": "109px",
+      "minWidth": "auto"
+    },
+    {
+      "tag": "DIV",
+      "cls": "",
+      "scrollWidth": 360,
+      "clientWidth": 313,
+      "offsetWidth": 313,
+      "rect": {
+        "left": 31,
+        "right": 344,
+        "width": 313,
+        "height": 398
+      },
+      "cssWidth": "313px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "timeline-row",
+      "scrollWidth": 360,
+      "clientWidth": 313,
+      "offsetWidth": 313,
+      "rect": {
+        "left": 31,
+        "right": 344,
+        "width": 313,
+        "height": 55
+      },
+      "cssWidth": "313px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "scrollWidth": 121,
+      "clientWidth": 74,
+      "offsetWidth": 74,
+      "rect": {
+        "left": 270,
+        "right": 344,
+        "width": 74,
+        "height": 33
+      },
+      "cssWidth": "74px",
+      "minWidth": "auto"
+    },
+    {
+      "tag": "DIV",
+      "cls": "",
+      "scrollWidth": 357,
+      "clientWidth": 313,
+      "offsetWidth": 313,
+      "rect": {
+        "left": 31,
+        "right": 344,
+        "width": 313,
+        "height": 513
+      },
+      "cssWidth": "313px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "timeline-row",
+      "scrollWidth": 357,
+      "clientWidth": 313,
+      "offsetWidth": 313,
+      "rect": {
+        "left": 31,
+        "right": 344,
+        "width": 313,
+        "height": 63
+      },
+      "cssWidth": "313px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "scrollWidth": 148,
+      "clientWidth": 109,
+      "offsetWidth": 109,
+      "rect": {
+        "left": 151,
+        "right": 260,
+        "width": 109,
+        "height": 21
+      },
+      "cssWidth": "109px",
+      "minWidth": "auto"
+    },
+    {
+      "tag": "DIV",
+      "cls": "timeline-row",
+      "scrollWidth": 345,
+      "clientWidth": 313,
+      "offsetWidth": 313,
+      "rect": {
+        "left": 31,
+        "right": 344,
+        "width": 313,
+        "height": 63
+      },
+      "cssWidth": "313px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "SECTION",
+      "cls": "m5-section",
+      "scrollWidth": 376,
+      "clientWidth": 345,
+      "offsetWidth": 347,
+      "rect": {
+        "left": 14,
+        "right": 361,
+        "width": 347,
+        "height": 571
+      },
+      "cssWidth": "347px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "SECTION",
+      "cls": "m5-section",
+      "scrollWidth": 373,
+      "clientWidth": 345,
+      "offsetWidth": 347,
+      "rect": {
+        "left": 14,
+        "right": 361,
+        "width": 347,
+        "height": 582
+      },
+      "cssWidth": "347px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "timeline-row",
+      "scrollWidth": 333,
+      "clientWidth": 313,
+      "offsetWidth": 313,
+      "rect": {
+        "left": 31,
+        "right": 344,
+        "width": 313,
+        "height": 55
+      },
+      "cssWidth": "313px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "scrollWidth": 94,
+      "clientWidth": 74,
+      "offsetWidth": 74,
+      "rect": {
+        "left": 270,
+        "right": 344,
+        "width": 74,
+        "height": 33
+      },
+      "cssWidth": "74px",
+      "minWidth": "auto"
+    },
+    {
+      "tag": "HTML",
+      "cls": "",
+      "scrollWidth": 391,
+      "clientWidth": 375,
+      "offsetWidth": 375,
+      "rect": {
+        "left": 0,
+        "right": 375,
+        "width": 375,
+        "height": 6398
+      },
+      "cssWidth": "375px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "BODY",
+      "cls": "",
+      "scrollWidth": 391,
+      "clientWidth": 375,
+      "offsetWidth": 375,
+      "rect": {
+        "left": 0,
+        "right": 375,
+        "width": 375,
+        "height": 6398
+      },
+      "cssWidth": "375px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "MAIN",
+      "cls": "shell-main",
+      "scrollWidth": 391,
+      "clientWidth": 375,
+      "offsetWidth": 375,
+      "rect": {
+        "left": 0,
+        "right": 375,
+        "width": 375,
+        "height": 6242
+      },
+      "cssWidth": "375px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "timeline-row",
+      "scrollWidth": 328,
+      "clientWidth": 313,
+      "offsetWidth": 313,
+      "rect": {
+        "left": 31,
+        "right": 344,
+        "width": 313,
+        "height": 63
+      },
+      "cssWidth": "313px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "timeline-row",
+      "scrollWidth": 324,
+      "clientWidth": 313,
+      "offsetWidth": 313,
+      "rect": {
+        "left": 31,
+        "right": 344,
+        "width": 313,
+        "height": 76
+      },
+      "cssWidth": "313px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "timeline-row",
+      "scrollWidth": 324,
+      "clientWidth": 313,
+      "offsetWidth": 313,
+      "rect": {
+        "left": 31,
+        "right": 344,
+        "width": 313,
+        "height": 76
+      },
+      "cssWidth": "313px",
+      "minWidth": "0px"
+    },
+    {
+      "tag": "DIV",
+      "cls": "timeline-row",
+      "scrollWidth": 324,
+      "clientWidth": 313,
+      "offsetWidth": 313,
+      "rect": {
+        "left": 31,
+        "right": 344,
+        "width": 313,
+        "height": 76
+      },
+      "cssWidth": "313px",
+      "minWidth": "0px"
+    }
+  ]
+}

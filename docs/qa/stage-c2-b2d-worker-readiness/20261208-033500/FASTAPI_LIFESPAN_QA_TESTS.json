@@ -1,0 +1,16 @@
+{
+  "run": "20261208-033500",
+  "tests": [
+    {
+      "name": "lifespan_equivalent_ensure_runtime_paths_qa",
+      "result": "PASS",
+      "detail": "ensure_runtime_paths() created custom_dict/output/cache/hf/logs/trash only under QA run root; settings/output/cache/hf paths resolved to QA root."
+    },
+    {
+      "name": "fastapi_testclient_lifespan_qa_mocked",
+      "result": "PASS",
+      "detail": "FastAPI TestClient lifespan triggered init (mocked background loader, no real TTS). After lifespan: custom_dict/output/logs existed in QA root. GET /tts/settings returned 200. No worker port bind, no TTS, no FFmpeg."
+    }
+  ],
+  "notes": "Real uvicorn worker process not started. Lifespan function was exercised via TestClient and direct ensure_runtime_paths() call. Background vieneu load mocked."
+}

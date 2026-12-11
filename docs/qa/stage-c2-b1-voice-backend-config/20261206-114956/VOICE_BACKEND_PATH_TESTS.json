@@ -1,0 +1,70 @@
+{
+  "stage": "C2-B1",
+  "command": "py -3 -m unittest -v tools.tests.test_c2b1_voice_backend_config",
+  "passed": true,
+  "cases": [
+    {
+      "id": "T01",
+      "name": "Development path compatibility (pure resolver)",
+      "status": "PASS",
+      "stdout_result": "OK",
+      "test_method": "test_T01_development_compatibility_pure"
+    },
+    {
+      "id": "T02",
+      "name": "QA path resolution / no side effect from resolve()",
+      "status": "PASS",
+      "stdout_result": "OK",
+      "test_method": "test_T02_qa_path_resolution_no_side_effect"
+    },
+    {
+      "id": "T03",
+      "name": "Missing QA env fail-closed",
+      "status": "PASS",
+      "stdout_result": "OK",
+      "test_method": "test_T03_qa_missing_env_fail_closed"
+    },
+    {
+      "id": "T04",
+      "name": "Invalid QA root/run_id fail-closed",
+      "status": "PASS",
+      "stdout_result": "OK",
+      "test_method": "test_T04_invalid_qa_root_or_run_id_fail_closed"
+    },
+    {
+      "id": "T05",
+      "name": "QA import creates only in QA root",
+      "status": "PASS",
+      "stdout_result": "OK",
+      "test_method": "test_T05_qa_import_creates_only_in_qa_root"
+    },
+    {
+      "id": "T06",
+      "name": "Invalid import no production side effect",
+      "status": "PASS",
+      "stdout_result": "OK",
+      "test_method": "test_T06_invalid_import_no_production_side_effect"
+    },
+    {
+      "id": "T07",
+      "name": "Settings/cache not production in QA",
+      "status": "PASS",
+      "stdout_result": "OK",
+      "test_method": "test_T07_settings_and_cache_not_production_in_qa"
+    },
+    {
+      "id": "T08",
+      "name": "Resolve pure no side effect",
+      "status": "PASS",
+      "stdout_result": "OK",
+      "test_method": "test_T08_resolve_pure_no_side_effect"
+    },
+    {
+      "id": "T09",
+      "name": "C2-A worker start block still intact",
+      "status": "PASS",
+      "stdout_result": "OK",
+      "test_method": "test_T09_c2a_worker_start_block_still_intact"
+    }
+  ]
+}

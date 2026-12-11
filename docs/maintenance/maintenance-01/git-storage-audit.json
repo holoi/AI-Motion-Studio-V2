@@ -1,0 +1,40 @@
+{
+ "countObjects": {
+  "count:": "941",
+  "size:": "182711",
+  "in-pack:": "544",
+  "packs:": "2",
+  "size-pack:": "66606",
+  "prune-packable:": "0",
+  "garbage:": "0",
+  "size-garbage:": "0"
+ },
+ "countObjectsTimeout": false,
+ "largestTrackedFiles": [
+  {
+   "path": "modules/voice/models/piper/minhquang.onnx",
+   "bytes": 63516050
+  },
+  {
+   "path": "modules/voice/models/piper/ngochuyen.onnx",
+   "bytes": 63516050
+  }
+ ],
+ "trackedGeneratedFiles": [],
+ "gitignore": ".DS_Store\n__pycache__/\n*.png\n!docs/*.png\n!docs/qa/screenshots/m5-1/*.png\n!docs/qa/m5-1-compile-hotfix/*.png\n!docs/qa/m5-1-compile-hotfix/screenshots/*.png\n!evidence/*.png\n!v2/data/characters/thumbs/*.png\nnode_modules/\n.hyperframes/\nexamples/scene*/*/\n!examples/scene*/voice/\n\n# V2 local runtime state\n.venv/\ntmp/\nrun/\n*.log\nmodules/voice/data/audio/\nmodules/voice/data/custom_dict/_history.json\n!docs/qa/m5-1-compile-hotfix/*.log\n\n# GitHub backup hygiene: generated / local-only artifacts.\n# Already-tracked evidence and source files are unaffected; nothing is deleted locally.\n.env\n.env.*\n!.env.example\n*.pid\n*.tmp\nv2/render/cache/\nv2/render/tmp/\nevidence/**/bin/\nevidence/**/reel-work/\n*.mp4\n*.wav\n*.mp3\n",
+ "historyDeletionWarning": "Deleting a tracked file from the working tree does not remove its blobs from Git history; no history rewrite proposed.",
+ "modelLicenseWarning": "Voice model license/NOTICE verification not performed in this read-only audit; models remain KEEP_REQUIRED.",
+ "largeBlobsInHistory": [
+  {
+   "sha": "2c8d0ce93a93977af52fe6e12ab4d62d99f28d98",
+   "bytes": 63516050,
+   "path": "modules/voice/models/piper/minhquang.onnx"
+  },
+  {
+   "sha": "f67c5ffe8d3e9fedf69e8853b2fd66d51706a550",
+   "bytes": 63516050,
+   "path": "modules/voice/models/piper/ngochuyen.onnx"
+  }
+ ],
+ "historyBlobStatus": "PASS"
+}

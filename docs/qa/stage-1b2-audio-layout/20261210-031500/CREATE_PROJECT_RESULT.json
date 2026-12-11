@@ -1,0 +1,28 @@
+{
+  "payload": {
+    "id": "s1b2_portrait_20261210",
+    "name": "Stage 1B.2 Portrait QA",
+    "orientation": "vertical",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30
+  },
+  "project": {
+    "id": "s1b2_portrait_20261210",
+    "name": "Stage 1B.2 Portrait QA",
+    "orientation": "vertical",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30,
+    "snapshots": {},
+    "createdAt": "2026-12-10T14:50:40+00:00",
+    "updatedAt": "2026-12-10T14:50:40+00:00",
+    "version": 1
+  },
+  "error": null,
+  "used_api": "v2_director.create_project normal flow"
+}

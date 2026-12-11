@@ -1,0 +1,15 @@
+[
+  { "wait": 1000 },
+  { "eval": "(()=>{document.getElementById('expressions').scrollIntoView(); return 'expressions';})()" },
+  { "wait": 1500 },
+  { "screenshot": "docs/qa/visual-review-01/screenshots/review-console-expressions.png" },
+  { "eval": "(()=>{document.getElementById('library').scrollIntoView(); return 'library';})()" },
+  { "wait": 1500 },
+  { "screenshot": "docs/qa/visual-review-01/screenshots/review-console-library.png" },
+  { "eval": "(()=>{document.getElementById('builder').scrollIntoView(); return 'builder';})()" },
+  { "wait": 1500 },
+  { "screenshot": "docs/qa/visual-review-01/screenshots/review-console-builder.png" },
+  { "eval": "(()=>{document.getElementById('review').scrollIntoView(); return 'review';})()" },
+  { "wait": 800 },
+  { "screenshot": "docs/qa/visual-review-01/screenshots/review-console-form.png" }
+]

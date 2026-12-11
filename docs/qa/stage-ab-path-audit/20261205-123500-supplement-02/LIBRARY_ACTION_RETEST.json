@@ -1,0 +1,1727 @@
+{
+  "url": "http://127.0.0.1:8392/v2/library.html",
+  "pickCharacter": {
+    "clicked": true,
+    "text": "Default (plain adult)\n      defaultUpstream\n      Con ngườidefault\n      upstreamv1 · upst"
+  },
+  "actionButtonsFound": {
+    "actionBtns": [
+      {
+        "text": "idle",
+        "id": null,
+        "disabled": false
+      },
+      {
+        "text": "wave",
+        "id": null,
+        "disabled": false
+      },
+      {
+        "text": "nod",
+        "id": null,
+        "disabled": false
+      },
+      {
+        "text": "speak",
+        "id": null,
+        "disabled": false
+      },
+      {
+        "text": "point",
+        "id": null,
+        "disabled": false
+      },
+      {
+        "text": "cheer",
+        "id": null,
+        "disabled": false
+      }
+    ],
+    "allCount": 60
+  },
+  "actions": {
+    "wave": {
+      "clicked": {
+        "clicked": true,
+        "text": "wave",
+        "id": null
+      },
+      "screenshots": {
+        "before": {
+          "file": "library_wave_before.png",
+          "sha256": "11456c627ae5454eeacfe48b358e23930190acf3ab998b8bed197ebce600ba69",
+          "size": 232985
+        },
+        "during": {
+          "file": "library_wave_during.png",
+          "sha256": "ed10bc1448c26f64af16fc3a6695230bbe78bf4d5a87818a5a33a7c637a5c240",
+          "size": 234017
+        },
+        "after": {
+          "file": "library_wave_after.png",
+          "sha256": "645da2e37d1652209f86f204b1f9c445c357613c36168deb32467b162ef647ac",
+          "size": 233106
+        }
+      },
+      "diffBeforeDuring": {
+        "comparable": true,
+        "changedPartCount": 9,
+        "changedIds": [
+          "rig25-sau",
+          "rig25-mayVaiL",
+          "rig25-than",
+          "rig25-sauChan",
+          "rig25-vaiL",
+          "rig25-momClipP",
+          "rig25-ao",
+          "rig25-xaMaskG",
+          "rig25-vaiR"
+        ],
+        "outerLenBefore": 92621,
+        "outerLenAfter": 92827
+      },
+      "diffDuringAfter": {
+        "comparable": true,
+        "changedPartCount": 9,
+        "changedIds": [
+          "rig25-sau",
+          "rig25-mayVaiL",
+          "rig25-than",
+          "rig25-sauChan",
+          "rig25-vaiL",
+          "rig25-momClipP",
+          "rig25-ao",
+          "rig25-xaMaskG",
+          "rig25-vaiR"
+        ],
+        "outerLenBefore": 92827,
+        "outerLenAfter": 92479
+      },
+      "diffBeforeAfter": {
+        "comparable": true,
+        "changedPartCount": 8,
+        "changedIds": [
+          "rig25-sau",
+          "rig25-mayVaiL",
+          "rig25-than",
+          "rig25-sauChan",
+          "rig25-vaiL",
+          "rig25-ao",
+          "rig25-xaMaskG",
+          "rig25-vaiR"
+        ],
+        "outerLenBefore": 92621,
+        "outerLenAfter": 92479
+      },
+      "stateBefore": {
+        "hasSvg": true,
+        "outerLen": 92621,
+        "parts": [
+          {
+            "id": "rig25-momClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-momClipP",
+            "t": "",
+            "d": "M -11 0 Q 0 2.4499999999999997 11 0 C 4.62 1.633333333333333"
+          },
+          {
+            "id": "rig25-vaiCat",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatL",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienRect",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMask",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMaskG",
+            "t": "translate(0 1.9063582335368103)",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClipR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClipP",
+            "t": "",
+            "d": "M 0.00 -44.00 L 1.82 -43.95 L 3.78 -43.80 L 5.79 -43.56 L 7."
+          },
+          {
+            "id": "rig25-ring",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-goc",
+            "t": "translate(0 30) translate(200 428) scale(1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-bong",
+            "t": "translate(200 428) scale(1 1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sauChan",
+            "t": "translate(200 262) rotate(0.9974210793146935) scale(1 1) translate(0 -1.9063582335368103)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanG",
+            "t": "translate(200 262) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongL",
+            "t": "translate(-14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanL",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-duiHinhL",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongL",
+            "t": "translate(0 78) scale(1 1.0000) rotate(0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongHinhL",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banChanGL",
+            "t": "translate(0 78) scale(1) translate(0 -78)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banL",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": "M -12 72 h 24 v 12 q 0 6 -6 6 h -16 q -8 0 -8 -8 z"
+          },
+          {
+            "id": "rig25-banNgL",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongR",
+            "t": "translate(14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanR",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-duiHinhR",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongR",
+            "t": "translate(0 78) scale(1 1.0000) rotate(0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongHinhR",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banChanGR",
+            "t": "translate(0 78) scale(1) translate(0 -78)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banR",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": "M -12 72 h 24 v 12 q 0 6 -6 6 h -16 q -8 0 -8 -8 z"
+          },
+          {
+            "id": "rig25-banNgR",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-than",
+            "t": "translate(200 262) rotate(0.9974210793146935) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sau",
+            "t": "translate(0 -1.9063582335368103)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ao",
+            "t": "translate(0 -1.9063582335368103) scale(1.0228762988024418 1)",
+            "d": "M -28 6 L -30 -40 Q -36 -78 -35 -88 Q -30 -97 -20 -101 Q -10"
+          },
+          {
+            "id": "rig25-vaiL",
+            "t": "translate(-33 -91.9063582335368) rotate(0 27 -8) scale(1 1)",
+            "d": "M 12 -5 Q 6 -8 -2 -6 Q -10 -4 -12 2 L -11 24 Q 0 24 11 18 Z"
+          },
+          {
+            "id": "rig25-vaiR",
+            "t": "translate(33 -91.9063582335368) rotate(0 -27 -8) scale(1 1)",
+            "d": "M -12 -5 Q -6 -8 2 -6 Q 10 -4 12 2 L 11 24 Q 0 24 -11 18 Z"
+          },
+          {
+            "id": "rig25-mayVaiL",
+            "t": "translate(-33 -91.9063582335368) rotate(0 27 -8) scale(1 1)",
+            "d": "M 13 -4 Q 15.5 8 12 18"
+          }
+        ]
+      },
+      "stateDuring": {
+        "hasSvg": true,
+        "outerLen": 92827,
+        "parts": [
+          {
+            "id": "rig25-momClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-momClipP",
+            "t": "",
+            "d": "M -11.3 0 Q 0 6.2122 11.3 0 C 4.746 6.161466666666667 -4.746"
+          },
+          {
+            "id": "rig25-vaiCat",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatL",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienRect",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMask",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMaskG",
+            "t": "translate(0 4.240222248523038)",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClipR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClipP",
+            "t": "",
+            "d": "M 0.00 -44.00 L 1.82 -43.95 L 3.78 -43.80 L 5.79 -43.56 L 7."
+          },
+          {
+            "id": "rig25-ring",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-goc",
+            "t": "translate(0 30) translate(200 428) scale(1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-bong",
+            "t": "translate(200 428) scale(1 1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sauChan",
+            "t": "translate(200 262) rotate(-2.3438136409577974) scale(1 1) translate(0 -4.240222248523038)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanG",
+            "t": "translate(200 262) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongL",
+            "t": "translate(-14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanL",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-duiHinhL",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongL",
+            "t": "translate(0 78) scale(1 1.0000) rotate(0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongHinhL",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banChanGL",
+            "t": "translate(0 78) scale(1) translate(0 -78)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banL",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": "M -12 72 h 24 v 12 q 0 6 -6 6 h -16 q -8 0 -8 -8 z"
+          },
+          {
+            "id": "rig25-banNgL",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongR",
+            "t": "translate(14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanR",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-duiHinhR",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongR",
+            "t": "translate(0 78) scale(1 1.0000) rotate(0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongHinhR",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banChanGR",
+            "t": "translate(0 78) scale(1) translate(0 -78)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banR",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": "M -12 72 h 24 v 12 q 0 6 -6 6 h -16 q -8 0 -8 -8 z"
+          },
+          {
+            "id": "rig25-banNgR",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-than",
+            "t": "translate(200 262) rotate(-2.3438136409577974) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sau",
+            "t": "translate(0 -4.240222248523038)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ao",
+            "t": "translate(0 -4.240222248523038) scale(1.0148826669822764 1)",
+            "d": "M -28 6 L -30 -40 Q -36 -78 -35 -88 Q -30 -97 -20 -101 Q -10"
+          },
+          {
+            "id": "rig25-vaiL",
+            "t": "translate(-33 -94.24022224852304) rotate(0 27 -8) scale(1 1)",
+            "d": "M 12 -5 Q 6 -8 -2 -6 Q -10 -4 -12 2 L -11 24 Q 0 24 11 18 Z"
+          },
+          {
+            "id": "rig25-vaiR",
+            "t": "translate(33 -94.24022224852304) rotate(-14.377819860771034 -27 -8) scale(1 1)",
+            "d": "M -12 -5 Q -6 -8 2 -6 Q 10 -4 12 2 L 12 6 Q 6 9 -5 9.5 Z"
+          },
+          {
+            "id": "rig25-mayVaiL",
+            "t": "translate(-33 -94.24022224852304) rotate(0 27 -8) scale(1 1)",
+            "d": "M 13 -4 Q 15.5 8 12 18"
+          }
+        ]
+      },
+      "stateAfter": {
+        "hasSvg": true,
+        "outerLen": 92479,
+        "parts": [
+          {
+            "id": "rig25-momClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-momClipP",
+            "t": "",
+            "d": "M -11 0 Q 0 2.4499999999999997 11 0 C 4.62 1.633333333333333"
+          },
+          {
+            "id": "rig25-vaiCat",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatL",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienRect",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMask",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMaskG",
+            "t": "translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClipR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClipP",
+            "t": "",
+            "d": "M 0.00 -44.00 L 1.82 -43.95 L 3.78 -43.80 L 5.79 -43.56 L 7."
+          },
+          {
+            "id": "rig25-ring",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-goc",
+            "t": "translate(0 30) translate(200 428) scale(1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-bong",
+            "t": "translate(200 428) scale(1 1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sauChan",
+            "t": "translate(200 262) rotate(0) scale(1 1) translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanG",
+            "t": "translate(200 262) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongL",
+            "t": "translate(-14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanL",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-duiHinhL",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongL",
+            "t": "translate(0 78) scale(1 1.0000) rotate(0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongHinhL",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banChanGL",
+            "t": "translate(0 78) scale(1) translate(0 -78)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banL",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": "M -12 72 h 24 v 12 q 0 6 -6 6 h -16 q -8 0 -8 -8 z"
+          },
+          {
+            "id": "rig25-banNgL",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongR",
+            "t": "translate(14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanR",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-duiHinhR",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongR",
+            "t": "translate(0 78) scale(1 1.0000) rotate(0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongHinhR",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banChanGR",
+            "t": "translate(0 78) scale(1) translate(0 -78)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banR",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": "M -12 72 h 24 v 12 q 0 6 -6 6 h -16 q -8 0 -8 -8 z"
+          },
+          {
+            "id": "rig25-banNgR",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-than",
+            "t": "translate(200 262) rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sau",
+            "t": "translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ao",
+            "t": "translate(0 0) scale(1 1)",
+            "d": "M -28 6 L -30 -40 Q -36 -78 -35 -88 Q -30 -97 -20 -101 Q -10"
+          },
+          {
+            "id": "rig25-vaiL",
+            "t": "translate(-33 -90) rotate(0 27 -8) scale(1 1)",
+            "d": "M 12 -5 Q 6 -8 -2 -6 Q -10 -4 -12 2 L -11 24 Q 0 24 11 18 Z"
+          },
+          {
+            "id": "rig25-vaiR",
+            "t": "translate(33 -90) rotate(0 -27 -8) scale(1 1)",
+            "d": "M -12 -5 Q -6 -8 2 -6 Q 10 -4 12 2 L 11 24 Q 0 24 -11 18 Z"
+          },
+          {
+            "id": "rig25-mayVaiL",
+            "t": "translate(-33 -90) rotate(0 27 -8) scale(1 1)",
+            "d": "M 13 -4 Q 15.5 8 12 18"
+          }
+        ]
+      },
+      "screenshotSha256Verification": {
+        "before": {
+          "file": "library_wave_before.png",
+          "recordedSha256": "11456c627ae5454eeacfe48b358e23930190acf3ab998b8bed197ebce600ba69",
+          "actualSha256": "11456c627ae5454eeacfe48b358e23930190acf3ab998b8bed197ebce600ba69",
+          "match": true,
+          "size": 232985
+        },
+        "during": {
+          "file": "library_wave_during.png",
+          "recordedSha256": "ed10bc1448c26f64af16fc3a6695230bbe78bf4d5a87818a5a33a7c637a5c240",
+          "actualSha256": "ed10bc1448c26f64af16fc3a6695230bbe78bf4d5a87818a5a33a7c637a5c240",
+          "match": true,
+          "size": 234017
+        },
+        "after": {
+          "file": "library_wave_after.png",
+          "recordedSha256": "645da2e37d1652209f86f204b1f9c445c357613c36168deb32467b162ef647ac",
+          "actualSha256": "645da2e37d1652209f86f204b1f9c445c357613c36168deb32467b162ef647ac",
+          "match": true,
+          "size": 233106
+        }
+      },
+      "pixelDiff": {
+        "before_vs_during": {
+          "comparable": true,
+          "size": [
+            1400,
+            900
+          ],
+          "changedPixels": 12034,
+          "totalPixels": 1260000,
+          "changedRatio": 0.009551,
+          "bbox": [
+            1108,
+            34,
+            1376,
+            649
+          ]
+        },
+        "during_vs_after": {
+          "comparable": true,
+          "size": [
+            1400,
+            900
+          ],
+          "changedPixels": 10936,
+          "totalPixels": 1260000,
+          "changedRatio": 0.008679,
+          "bbox": [
+            1108,
+            385,
+            1272,
+            650
+          ]
+        },
+        "before_vs_after": {
+          "comparable": true,
+          "size": [
+            1400,
+            900
+          ],
+          "changedPixels": 4564,
+          "totalPixels": 1260000,
+          "changedRatio": 0.003622,
+          "bbox": [
+            1119,
+            34,
+            1376,
+            650
+          ]
+        }
+      }
+    },
+    "nod": {
+      "clicked": {
+        "clicked": true,
+        "text": "nod",
+        "id": null
+      },
+      "screenshots": {
+        "before": {
+          "file": "library_nod_before.png",
+          "sha256": "70f6423992ace0eee94aa0ee443d0d3657ceda6bfa403b36a577ea256e11bd40",
+          "size": 233144
+        },
+        "during": {
+          "file": "library_nod_during.png",
+          "sha256": "9f8981c66ed40a87f18f8ebd40533d318473254041bbb1355a2e7689ff89b4df",
+          "size": 232906
+        },
+        "after": {
+          "file": "library_nod_after.png",
+          "sha256": "4e908611ef0cd29d36571fd5b9c87fc32d28611dee36c57c935ac7b59f99431f",
+          "size": 232941
+        }
+      },
+      "diffBeforeDuring": {
+        "comparable": true,
+        "changedPartCount": 9,
+        "changedIds": [
+          "rig25-sau",
+          "rig25-mayVaiL",
+          "rig25-than",
+          "rig25-sauChan",
+          "rig25-vaiL",
+          "rig25-momClipP",
+          "rig25-ao",
+          "rig25-xaMaskG",
+          "rig25-vaiR"
+        ],
+        "outerLenBefore": 92547,
+        "outerLenAfter": 92488
+      },
+      "diffDuringAfter": {
+        "comparable": true,
+        "changedPartCount": 1,
+        "changedIds": [
+          "rig25-momClipP"
+        ],
+        "outerLenBefore": 92488,
+        "outerLenAfter": 92479
+      },
+      "diffBeforeAfter": {
+        "comparable": true,
+        "changedPartCount": 8,
+        "changedIds": [
+          "rig25-sau",
+          "rig25-mayVaiL",
+          "rig25-than",
+          "rig25-sauChan",
+          "rig25-vaiL",
+          "rig25-ao",
+          "rig25-xaMaskG",
+          "rig25-vaiR"
+        ],
+        "outerLenBefore": 92547,
+        "outerLenAfter": 92479
+      },
+      "stateBefore": {
+        "hasSvg": true,
+        "outerLen": 92547,
+        "parts": [
+          {
+            "id": "rig25-momClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-momClipP",
+            "t": "",
+            "d": "M -11 0 Q 0 2.4499999999999997 11 0 C 4.62 1.633333333333333"
+          },
+          {
+            "id": "rig25-vaiCat",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatL",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienRect",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMask",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMaskG",
+            "t": "translate(0 2.5)",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClipR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClipP",
+            "t": "",
+            "d": "M 0.00 -44.00 L 1.82 -43.95 L 3.78 -43.80 L 5.79 -43.56 L 7."
+          },
+          {
+            "id": "rig25-ring",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-goc",
+            "t": "translate(0 30) translate(200 428) scale(1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-bong",
+            "t": "translate(200 428) scale(1 1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sauChan",
+            "t": "translate(200 262) rotate(1.7478464387331623) scale(1 1) translate(0 -2.5)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanG",
+            "t": "translate(200 262) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongL",
+            "t": "translate(-14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanL",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-duiHinhL",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongL",
+            "t": "translate(0 78) scale(1 1.0000) rotate(0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongHinhL",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banChanGL",
+            "t": "translate(0 78) scale(1) translate(0 -78)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banL",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": "M -12 72 h 24 v 12 q 0 6 -6 6 h -16 q -8 0 -8 -8 z"
+          },
+          {
+            "id": "rig25-banNgL",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongR",
+            "t": "translate(14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanR",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-duiHinhR",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongR",
+            "t": "translate(0 78) scale(1 1.0000) rotate(0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongHinhR",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banChanGR",
+            "t": "translate(0 78) scale(1) translate(0 -78)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banR",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": "M -12 72 h 24 v 12 q 0 6 -6 6 h -16 q -8 0 -8 -8 z"
+          },
+          {
+            "id": "rig25-banNgR",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-than",
+            "t": "translate(200 262) rotate(1.7478464387331623) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sau",
+            "t": "translate(0 -2.5)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ao",
+            "t": "translate(0 -2.5) scale(1.03 1)",
+            "d": "M -28 6 L -30 -40 Q -36 -78 -35 -88 Q -30 -97 -20 -101 Q -10"
+          },
+          {
+            "id": "rig25-vaiL",
+            "t": "translate(-33 -92.5) rotate(0 27 -8) scale(1 1)",
+            "d": "M 12 -5 Q 6 -8 -2 -6 Q -10 -4 -12 2 L -11 24 Q 0 24 11 18 Z"
+          },
+          {
+            "id": "rig25-vaiR",
+            "t": "translate(33 -92.5) rotate(0 -27 -8) scale(1 1)",
+            "d": "M -12 -5 Q -6 -8 2 -6 Q 10 -4 12 2 L 11 24 Q 0 24 -11 18 Z"
+          },
+          {
+            "id": "rig25-mayVaiL",
+            "t": "translate(-33 -92.5) rotate(0 27 -8) scale(1 1)",
+            "d": "M 13 -4 Q 15.5 8 12 18"
+          }
+        ]
+      },
+      "stateDuring": {
+        "hasSvg": true,
+        "outerLen": 92488,
+        "parts": [
+          {
+            "id": "rig25-momClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-momClipP",
+            "t": "",
+            "d": "M -11 0 Q 0 4.8999999999999995 11 0 C 4.62 3.266666666666666"
+          },
+          {
+            "id": "rig25-vaiCat",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatL",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienRect",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMask",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMaskG",
+            "t": "translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClipR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClipP",
+            "t": "",
+            "d": "M 0.00 -44.00 L 1.82 -43.95 L 3.78 -43.80 L 5.79 -43.56 L 7."
+          },
+          {
+            "id": "rig25-ring",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-goc",
+            "t": "translate(0 30) translate(200 428) scale(1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-bong",
+            "t": "translate(200 428) scale(1 1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sauChan",
+            "t": "translate(200 262) rotate(0) scale(1 1) translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanG",
+            "t": "translate(200 262) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongL",
+            "t": "translate(-14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanL",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-duiHinhL",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongL",
+            "t": "translate(0 78) scale(1 1.0000) rotate(0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongHinhL",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banChanGL",
+            "t": "translate(0 78) scale(1) translate(0 -78)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banL",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": "M -12 72 h 24 v 12 q 0 6 -6 6 h -16 q -8 0 -8 -8 z"
+          },
+          {
+            "id": "rig25-banNgL",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongR",
+            "t": "translate(14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanR",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-duiHinhR",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongR",
+            "t": "translate(0 78) scale(1 1.0000) rotate(0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongHinhR",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banChanGR",
+            "t": "translate(0 78) scale(1) translate(0 -78)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banR",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": "M -12 72 h 24 v 12 q 0 6 -6 6 h -16 q -8 0 -8 -8 z"
+          },
+          {
+            "id": "rig25-banNgR",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-than",
+            "t": "translate(200 262) rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sau",
+            "t": "translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ao",
+            "t": "translate(0 0) scale(1 1)",
+            "d": "M -28 6 L -30 -40 Q -36 -78 -35 -88 Q -30 -97 -20 -101 Q -10"
+          },
+          {
+            "id": "rig25-vaiL",
+            "t": "translate(-33 -90) rotate(0 27 -8) scale(1 1)",
+            "d": "M 12 -5 Q 6 -8 -2 -6 Q -10 -4 -12 2 L -11 24 Q 0 24 11 18 Z"
+          },
+          {
+            "id": "rig25-vaiR",
+            "t": "translate(33 -90) rotate(0 -27 -8) scale(1 1)",
+            "d": "M -12 -5 Q -6 -8 2 -6 Q 10 -4 12 2 L 11 24 Q 0 24 -11 18 Z"
+          },
+          {
+            "id": "rig25-mayVaiL",
+            "t": "translate(-33 -90) rotate(0 27 -8) scale(1 1)",
+            "d": "M 13 -4 Q 15.5 8 12 18"
+          }
+        ]
+      },
+      "stateAfter": {
+        "hasSvg": true,
+        "outerLen": 92479,
+        "parts": [
+          {
+            "id": "rig25-momClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-momClipP",
+            "t": "",
+            "d": "M -11 0 Q 0 2.4499999999999997 11 0 C 4.62 1.633333333333333"
+          },
+          {
+            "id": "rig25-vaiCat",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatL",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-vaiCatR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-phuKienRect",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMask",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-xaMaskG",
+            "t": "translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-lowHairClipR",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClip",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-matClipP",
+            "t": "",
+            "d": "M 0.00 -44.00 L 1.82 -43.95 L 3.78 -43.80 L 5.79 -43.56 L 7."
+          },
+          {
+            "id": "rig25-ring",
+            "t": "",
+            "d": ""
+          },
+          {
+            "id": "rig25-goc",
+            "t": "translate(0 30) translate(200 428) scale(1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-bong",
+            "t": "translate(200 428) scale(1 1) translate(-200 -428)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sauChan",
+            "t": "translate(200 262) rotate(0) scale(1 1) translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanG",
+            "t": "translate(200 262) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongL",
+            "t": "translate(-14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanL",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-duiHinhL",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongL",
+            "t": "translate(0 78) scale(1 1.0000) rotate(0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongHinhL",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banChanGL",
+            "t": "translate(0 78) scale(1) translate(0 -78)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banL",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": "M -12 72 h 24 v 12 q 0 6 -6 6 h -16 q -8 0 -8 -8 z"
+          },
+          {
+            "id": "rig25-banNgL",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-hongR",
+            "t": "translate(14 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-chanR",
+            "t": "rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-duiHinhR",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongR",
+            "t": "translate(0 78) scale(1 1.0000) rotate(0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ongHinhR",
+            "t": "scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banChanGR",
+            "t": "translate(0 78) scale(1) translate(0 -78)",
+            "d": ""
+          },
+          {
+            "id": "rig25-banR",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": "M -12 72 h 24 v 12 q 0 6 -6 6 h -16 q -8 0 -8 -8 z"
+          },
+          {
+            "id": "rig25-banNgR",
+            "t": "rotate(0 0 78) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-than",
+            "t": "translate(200 262) rotate(0) scale(1 1)",
+            "d": ""
+          },
+          {
+            "id": "rig25-sau",
+            "t": "translate(0 0)",
+            "d": ""
+          },
+          {
+            "id": "rig25-ao",
+            "t": "translate(0 0) scale(1 1)",
+            "d": "M -28 6 L -30 -40 Q -36 -78 -35 -88 Q -30 -97 -20 -101 Q -10"
+          },
+          {
+            "id": "rig25-vaiL",
+            "t": "translate(-33 -90) rotate(0 27 -8) scale(1 1)",
+            "d": "M 12 -5 Q 6 -8 -2 -6 Q -10 -4 -12 2 L -11 24 Q 0 24 11 18 Z"
+          },
+          {
+            "id": "rig25-vaiR",
+            "t": "translate(33 -90) rotate(0 -27 -8) scale(1 1)",
+            "d": "M -12 -5 Q -6 -8 2 -6 Q 10 -4 12 2 L 11 24 Q 0 24 -11 18 Z"
+          },
+          {
+            "id": "rig25-mayVaiL",
+            "t": "translate(-33 -90) rotate(0 27 -8) scale(1 1)",
+            "d": "M 13 -4 Q 15.5 8 12 18"
+          }
+        ]
+      },
+      "screenshotSha256Verification": {
+        "before": {
+          "file": "library_nod_before.png",
+          "recordedSha256": "70f6423992ace0eee94aa0ee443d0d3657ceda6bfa403b36a577ea256e11bd40",
+          "actualSha256": "70f6423992ace0eee94aa0ee443d0d3657ceda6bfa403b36a577ea256e11bd40",
+          "match": true,
+          "size": 233144
+        },
+        "during": {
+          "file": "library_nod_during.png",
+          "recordedSha256": "9f8981c66ed40a87f18f8ebd40533d318473254041bbb1355a2e7689ff89b4df",
+          "actualSha256": "9f8981c66ed40a87f18f8ebd40533d318473254041bbb1355a2e7689ff89b4df",
+          "match": true,
+          "size": 232906
+        },
+        "after": {
+          "file": "library_nod_after.png",
+          "recordedSha256": "4e908611ef0cd29d36571fd5b9c87fc32d28611dee36c57c935ac7b59f99431f",
+          "actualSha256": "4e908611ef0cd29d36571fd5b9c87fc32d28611dee36c57c935ac7b59f99431f",
+          "match": true,
+          "size": 232941
+        }
+      },
+      "pixelDiff": {
+        "before_vs_during": {
+          "comparable": true,
+          "size": [
+            1400,
+            900
+          ],
+          "changedPixels": 5146,
+          "totalPixels": 1260000,
+          "changedRatio": 0.004084,
+          "bbox": [
+            1119,
+            34,
+            1382,
+            651
+          ]
+        },
+        "during_vs_after": {
+          "comparable": true,
+          "size": [
+            1400,
+            900
+          ],
+          "changedPixels": 1717,
+          "totalPixels": 1260000,
+          "changedRatio": 0.001363,
+          "bbox": [
+            1119,
+            393,
+            1217,
+            651
+          ]
+        },
+        "before_vs_after": {
+          "comparable": true,
+          "size": [
+            1400,
+            900
+          ],
+          "changedPixels": 5093,
+          "totalPixels": 1260000,
+          "changedRatio": 0.004042,
+          "bbox": [
+            1119,
+            34,
+            1382,
+            650
+          ]
+        }
+      }
+    }
+  },
+  "consoleErrors": [
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/default.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/surgeon.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/vet.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/nurse.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/doctor.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/receptionist.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/barista.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/granny.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/grandpa.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/clerk.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/girl.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/manager.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/boy.json"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+      "url": "http://127.0.0.1:8392/configs/default.json"
+    }
+  ],
+  "pageErrors": [],
+  "responses404": [
+    {
+      "url": "http://127.0.0.1:8392/configs/default.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/surgeon.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/vet.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/nurse.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/doctor.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/receptionist.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/barista.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/granny.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/grandpa.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/clerk.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/girl.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/manager.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/boy.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:8392/configs/default.json",
+      "status": 404,
+      "mime": "text/html",
+      "type": "Fetch"
+    }
+  ],
+  "allResponseCount": 132,
+  "note": "No Save/Delete/Import/Compile/Render API triggered intentionally. Only page load + in-page button clicks."
+}

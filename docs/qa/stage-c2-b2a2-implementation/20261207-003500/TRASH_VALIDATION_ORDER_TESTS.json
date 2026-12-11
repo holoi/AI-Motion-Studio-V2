@@ -1,0 +1,20 @@
+{
+  "test_file": "tools/tests/test_c2b2a2_trash_validation_order.py",
+  "result": "PASS",
+  "exit_code": 0,
+  "ran": 2,
+  "failures": 0,
+  "errors": 0,
+  "cases": [
+    {
+      "id": "TR1",
+      "name": "trash validates before task_manager.get static AST order",
+      "result": "PASS"
+    },
+    {
+      "id": "TR2",
+      "name": "trash invalid id rejected before task_manager.get runtime seam",
+      "result": "PASS"
+    }
+  ]
+}

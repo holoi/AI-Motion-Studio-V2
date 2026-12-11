@@ -1,0 +1,321 @@
+{
+  "project": {
+    "id": "s1b2_portrait_20261210",
+    "name": "Stage 1B.2 Portrait QA",
+    "orientation": "vertical",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30,
+    "snapshots": {},
+    "createdAt": "2026-12-10T14:50:40+00:00",
+    "updatedAt": "2026-12-10T14:50:41+00:00",
+    "version": 2,
+    "narration": {
+      "source": "TaoGiongDoc 1999ddf23b6bB",
+      "audio": {
+        "duration": 9.944853,
+        "codec": "mp3",
+        "sampleRate": 22050,
+        "channels": 1,
+        "bitRate": 64000,
+        "format": "mp3",
+        "size": 80291,
+        "sha256": "d90ffb412f67daedb67c46cb77430975902e09d71301244fabde9e9f42731cc8",
+        "integrity": "PASS (ffprobe + full decode)",
+        "originalDuration": 9.944853,
+        "trimmedFrom": null
+      },
+      "duration": 9.944853,
+      "segments": [
+        {
+          "id": "seg_0",
+          "index": 0,
+          "text": "Chào bạn, mình là An.",
+          "start": 0.0,
+          "end": 1.393,
+          "duration": 1.393,
+          "pauseAfter": 0.35,
+          "audioName": "chunk_0.wav",
+          "audioRef": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\data\\director\\projects\\s1b2_portrait_20261210\\audio\\s1b2_portrait_20261210_chunk_0.wav",
+          "estimatedStart": null,
+          "estimatedEnd": null
+        },
+        {
+          "id": "seg_1",
+          "index": 1,
+          "text": "Chào An, mình là Bình. Rất vui được gặp bạn.",
+          "start": 1.743,
+          "end": 5.273,
+          "duration": 3.53,
+          "pauseAfter": 0.35,
+          "audioName": "chunk_1.wav",
+          "audioRef": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\data\\director\\projects\\s1b2_portrait_20261210\\audio\\s1b2_portrait_20261210_chunk_1.wav",
+          "estimatedStart": null,
+          "estimatedEnd": null
+        },
+        {
+          "id": "seg_2",
+          "index": 2,
+          "text": "Chúng ta cùng bắt đầu nhé.",
+          "start": 5.623,
+          "end": 6.737,
+          "duration": 1.114,
+          "pauseAfter": 0.35,
+          "audioName": "chunk_2.wav",
+          "audioRef": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\data\\director\\projects\\s1b2_portrait_20261210\\audio\\s1b2_portrait_20261210_chunk_2.wav",
+          "estimatedStart": null,
+          "estimatedEnd": null
+        },
+        {
+          "id": "seg_3",
+          "index": 3,
+          "text": "Được rồi, mình sẵn sàng.",
+          "start": 7.087,
+          "end": 8.945,
+          "duration": 1.858,
+          "pauseAfter": 1.0,
+          "audioName": "chunk_3.wav",
+          "audioRef": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\data\\director\\projects\\s1b2_portrait_20261210\\audio\\s1b2_portrait_20261210_chunk_3.wav",
+          "estimatedStart": null,
+          "estimatedEnd": null
+        }
+      ],
+      "subtitleCues": [
+        {
+          "index": 1,
+          "start": 0.0,
+          "end": 1.393,
+          "text": "Chào bạn, mình là An."
+        },
+        {
+          "index": 2,
+          "start": 1.743,
+          "end": 5.273,
+          "text": "Chào An, mình là Bình. Rất vui được gặp bạn."
+        },
+        {
+          "index": 3,
+          "start": 5.623,
+          "end": 6.737,
+          "text": "Chúng ta cùng bắt đầu nhé."
+        },
+        {
+          "index": 4,
+          "start": 7.087,
+          "end": 8.945,
+          "text": "Được rồi, mình sẵn sàng."
+        }
+      ],
+      "gapCount": 4,
+      "tailPadding": 0.999853,
+      "taskId": "1999ddf23b6bB",
+      "originalText": ""
+    },
+    "narrationImport": {
+      "sourceId": "1999ddf23b6bB",
+      "importedAt": "2026-12-10T14:50:41+00:00",
+      "maxSegments": null,
+      "truncated": false,
+      "trimEnd": 9.945,
+      "originalDuration": 9.944853,
+      "finalAudio": "../AMS_QA_STAGE1B2/20261210-031500/v2/data/director/projects/s1b2_portrait_20261210/audio/final.mp3",
+      "subtitleFile": "../AMS_QA_STAGE1B2/20261210-031500/v2/data/director/projects/s1b2_portrait_20261210/subtitles.srt"
+    }
+  },
+  "director_plan": {
+    "schemaVersion": "m4-director/1",
+    "projectId": "s1b2_portrait_20261210",
+    "name": "Stage 1B.2 Portrait QA - 9:16 subtitle/audio fix",
+    "catalogHash": "6307b00465a133630c5402ecc1e1651602a2544967de8af705ee97d947866600",
+    "narrationRef": {
+      "audioSha256": "d90ffb412f67daedb67c46cb77430975902e09d71301244fabde9e9f42731cc8",
+      "duration": 9.944853
+    },
+    "totalDuration": 9.944853,
+    "orientation": "vertical",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30,
+    "captions": true,
+    "casting": [
+      {
+        "instance": "an",
+        "characterId": "young_man",
+        "snapshotRef": "live",
+        "characterType": "human",
+        "rigFamily": "humanoid"
+      },
+      {
+        "instance": "binh",
+        "characterId": "young_woman",
+        "snapshotRef": "live",
+        "characterType": "human",
+        "rigFamily": "humanoid"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "s1",
+        "start": 0,
+        "end": 5.623,
+        "background": "living-room",
+        "characters": [
+          {
+            "instance": "an",
+            "assetId": "young_man",
+            "snapshotRef": "live",
+            "x": 330,
+            "height": 760,
+            "faces": "binh"
+          },
+          {
+            "instance": "binh",
+            "assetId": "young_woman",
+            "snapshotRef": "live",
+            "x": 760,
+            "height": 760,
+            "faces": "an"
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_0",
+            "character": "an",
+            "talking": true
+          },
+          {
+            "segmentId": "seg_1",
+            "character": "binh",
+            "talking": true
+          }
+        ],
+        "actions": [
+          {
+            "id": "s1_wave",
+            "at": 1.943,
+            "character": "an",
+            "action": "wave",
+            "duration": 2.25
+          }
+        ],
+        "transitions": []
+      },
+      {
+        "id": "s2",
+        "start": 5.623,
+        "end": 9.944853,
+        "background": "kitchen",
+        "characters": [
+          {
+            "instance": "an",
+            "assetId": "young_man",
+            "snapshotRef": "live",
+            "x": 330,
+            "height": 760,
+            "faces": "binh"
+          },
+          {
+            "instance": "binh",
+            "assetId": "young_woman",
+            "snapshotRef": "live",
+            "x": 760,
+            "height": 760,
+            "faces": "an"
+          }
+        ],
+        "dialogueSegments": [
+          {
+            "segmentId": "seg_2",
+            "character": "an",
+            "talking": true
+          },
+          {
+            "segmentId": "seg_3",
+            "character": "binh",
+            "talking": true
+          }
+        ],
+        "actions": [
+          {
+            "id": "s2_nod",
+            "at": 5.823,
+            "character": "binh",
+            "action": "nod",
+            "duration": 1.4
+          },
+          {
+            "id": "s2_point",
+            "at": 7.287,
+            "character": "an",
+            "action": "point",
+            "duration": 2.05
+          }
+        ],
+        "transitions": [
+          {
+            "type": "cut"
+          }
+        ]
+      }
+    ]
+  },
+  "narration_segments": [
+    {
+      "id": "seg_0",
+      "index": 0,
+      "text": "Chào bạn, mình là An.",
+      "start": 0.0,
+      "end": 1.393,
+      "duration": 1.393,
+      "pauseAfter": 0.35,
+      "audioName": "chunk_0.wav",
+      "audioRef": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\data\\director\\projects\\s1b2_portrait_20261210\\audio\\s1b2_portrait_20261210_chunk_0.wav",
+      "estimatedStart": null,
+      "estimatedEnd": null
+    },
+    {
+      "id": "seg_1",
+      "index": 1,
+      "text": "Chào An, mình là Bình. Rất vui được gặp bạn.",
+      "start": 1.743,
+      "end": 5.273,
+      "duration": 3.53,
+      "pauseAfter": 0.35,
+      "audioName": "chunk_1.wav",
+      "audioRef": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\data\\director\\projects\\s1b2_portrait_20261210\\audio\\s1b2_portrait_20261210_chunk_1.wav",
+      "estimatedStart": null,
+      "estimatedEnd": null
+    },
+    {
+      "id": "seg_2",
+      "index": 2,
+      "text": "Chúng ta cùng bắt đầu nhé.",
+      "start": 5.623,
+      "end": 6.737,
+      "duration": 1.114,
+      "pauseAfter": 0.35,
+      "audioName": "chunk_2.wav",
+      "audioRef": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\data\\director\\projects\\s1b2_portrait_20261210\\audio\\s1b2_portrait_20261210_chunk_2.wav",
+      "estimatedStart": null,
+      "estimatedEnd": null
+    },
+    {
+      "id": "seg_3",
+      "index": 3,
+      "text": "Được rồi, mình sẵn sàng.",
+      "start": 7.087,
+      "end": 8.945,
+      "duration": 1.858,
+      "pauseAfter": 1.0,
+      "audioName": "chunk_3.wav",
+      "audioRef": "D:\\AMS_QA_STAGE1B2\\20261210-031500\\v2\\data\\director\\projects\\s1b2_portrait_20261210\\audio\\s1b2_portrait_20261210_chunk_3.wav",
+      "estimatedStart": null,
+      "estimatedEnd": null
+    }
+  ],
+  "note": "Stage 1B.2: option B trimmed audio (120ms pad) + caption layout patched down to topPercent 83 for portrait."
+}

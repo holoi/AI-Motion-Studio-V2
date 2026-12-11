@@ -2,6 +2,17 @@
 
 Lớp Scene & Action Studio thực dụng trên nền `character-skill-build@0.81.0`. Milestone 1 import upstream đã duyệt và dựng lại toàn bộ evidence bằng V2; Milestone 2 thêm thư viện nhân vật, Builder dùng config runtime thật, catalog lấy số liệu trực tiếp từ runtime; Milestone 3 thêm Scene Studio dựng phân cảnh bằng Scene JSON thật (`tools/scene.py`), background/prop/action/expression/timeline/camera và render hai video nghiệm thu; Milestone 3.1 sửa preview/duration/subtitle/story/UI/render/cancel/offline. Milestone 4 thêm Director Studio: import narration thật từ TaoGiongDoc (chỉ đọc) → AI Context → Director JSON của ChatGPT Web → validate → compile nhiều scene → preview → MP4 có audio, với timeline tuyệt đối sai số dưới một khung 30 FPS. Milestone 5 gói lại thành một studio duy nhất: một launcher, một địa chỉ V2, một kho dự án, một engine giọng nội bộ và một luồng Director → Render. Không đổi runtime/upstream hay evidence M0–M4; không dùng lại mã V1, không đụng vào `D:\AI-Motion-Studio`, `D:\AI-Motion-Studio-Archive` hay `D:\TaoGiongDoc\CapCapTTS` (chỉ đọc audit). Không ChatGPT API/key, voice cloning hay per-video coding.
 
+## Full project release 2026-12-11
+
+- **Branch:** `release/v2-full-2026-12-11`, created from `master` at `a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d`.
+- **Scope:** the complete current project, not a Stage 1B.3-only release: application/backend, V2 frontend, Builder/Scene/Director, voice backend and registry, path manager/storage lifecycle, tests/fixtures, required assets, maintenance and QA evidence, and release documentation.
+- **Included stabilization:** manifest chunk path containment, route-level task-ID validation, 1280×720 compact landscape caption, audio trim/merge integration, and the existing Stage 1B.3 QA evidence.
+- **Required Python packages:** `.venv` plus `modules/voice/requirements.txt`. **Required Node tooling:** pinned offline `hyperframes@0.9.52`; **required media tooling:** FFmpeg/ffprobe. **Piper models:** `modules/voice/models/piper/{minhquang,ngochuyen}.onnx` and their `.onnx.json` files are tracked in this repository.
+- **Verification:** full `tools/tests` suite is green: **115 passed, 3 skipped, 0 failed** (94 subtests passed). Skips are Windows symlink-privilege limitations.
+- **Not required to run:** generated `v2/scenes/`, `v2/projects/`, `v2/render/jobs/`, `v2/data/director/`, `v2/data/scenes/`, local `tmp/`, `run/`, `.venv/`, media renders, and QA ZIP bundles. These remain local and are not part of the release commit.
+- **Pending human review:** `VISUAL_REVIEW_STATUS`, `AUDIO_LISTENING_STATUS`, and `USER_ACCEPTANCE_STATUS` remain `PENDING_USER`; this release does not claim them.
+- **Release report:** `docs/qa/PRE_RELEASE_READINESS_REPORT.md`.
+
 ## Trạng thái
 
 - Upstream: <https://github.com/tinhthanh/character-skill-build> · commit `f7f3512ea5a5b0d2e69469c90ca387e684803a1d`
@@ -21,7 +32,7 @@ Lớp Scene & Action Studio thực dụng trên nền `character-skill-build@0.8
 - M5 evidence: project 35/35, routes 30/30, endpoints 20/20, browser 9/9, director qualification 14/14, voice 20/20, security 34/34 technical, launcher 12/12, manifest 55 preserved + 13 M5
 - Trạng thái M5: kỹ thuật PASS; `VISUAL_REVIEW_STATUS` / `USER_ACCEPTANCE_STATUS` / host firewall / `check_scene.py` PARTIAL; `CHATGPT_WEB_PILOT_STATUS=USER_INPUT_REQUIRED`; video ngắn/dài chờ người dùng
 - Maintenance 03: scratch QA run-owned ngoài workspace; Storage Manager read-only tại `Hệ thống → Quản lý lưu trữ`; browser smoke `BLOCKED/NOT_RUN` trong phiên này
-- Chưa push; chỉ có Git local
+- Full release branch: `release/v2-full-2026-12-11` (base `a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d`); publication status and commit SHA are recorded in `docs/qa/PRE_RELEASE_READINESS_REPORT.md`
 
 ## Yêu cầu
 

@@ -1,0 +1,435 @@
+{
+  "type": "RESPONSIVE_VERIFICATION",
+  "generatedAt": "2026-12-01 19:15:53",
+  "status": "PASS",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "baseUrl": "http://127.0.0.1:8316",
+  "realBrowser": true,
+  "httpStatusIsNotAcceptance": true,
+  "profileCleaned": true,
+  "viewports": {
+    "mobile": {
+      "requested": [
+        390,
+        844
+      ],
+      "document": {
+        "scrollWidth": 375,
+        "clientWidth": 375
+      },
+      "body": {
+        "scrollWidth": 375,
+        "clientWidth": 375
+      },
+      "hasHorizontalOverflow": false,
+      "components": {
+        "header": {
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "height": 156,
+          "scrollWidth": 375,
+          "clientWidth": 375
+        },
+        "projectSelector": {
+          "left": 18,
+          "right": 268,
+          "width": 250,
+          "height": 60,
+          "scrollWidth": 250,
+          "clientWidth": 250
+        },
+        "runtimeStatus": {
+          "left": 259,
+          "right": 357,
+          "width": 98,
+          "height": 18,
+          "scrollWidth": 98,
+          "clientWidth": 98
+        },
+        "sidebar": {
+          "left": -224,
+          "right": 0,
+          "width": 224,
+          "height": 688,
+          "scrollWidth": 223,
+          "clientWidth": 223
+        },
+        "overviewGrid": {
+          "left": 31,
+          "right": 344,
+          "width": 313,
+          "height": 978,
+          "scrollWidth": 313,
+          "clientWidth": 313
+        },
+        "candidateCard": {
+          "left": 31,
+          "right": 344,
+          "width": 313,
+          "height": 347,
+          "scrollWidth": 311,
+          "clientWidth": 311
+        },
+        "archiveList": {
+          "left": 31,
+          "right": 344,
+          "width": 313,
+          "height": 2283,
+          "scrollWidth": 313,
+          "clientWidth": 313
+        },
+        "panel": {
+          "left": 14,
+          "right": 361,
+          "width": 347,
+          "height": 1209,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "section": {
+          "left": 14,
+          "right": 361,
+          "width": 347,
+          "height": 677,
+          "scrollWidth": 345,
+          "clientWidth": 345
+        },
+        "main": {
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "height": 6365,
+          "scrollWidth": 375,
+          "clientWidth": 375
+        }
+      },
+      "overflowElements": [],
+      "clippedText": [],
+      "status": "PASS"
+    },
+    "tablet": {
+      "requested": [
+        1024,
+        768
+      ],
+      "document": {
+        "scrollWidth": 1009,
+        "clientWidth": 1009
+      },
+      "body": {
+        "scrollWidth": 1009,
+        "clientWidth": 1009
+      },
+      "hasHorizontalOverflow": false,
+      "components": {
+        "header": {
+          "left": 0,
+          "right": 1009,
+          "width": 1009,
+          "height": 81,
+          "scrollWidth": 1009,
+          "clientWidth": 1009
+        },
+        "projectSelector": {
+          "left": 292,
+          "right": 542,
+          "width": 250,
+          "height": 60,
+          "scrollWidth": 250,
+          "clientWidth": 250
+        },
+        "runtimeStatus": {
+          "left": 893,
+          "right": 991,
+          "width": 98,
+          "height": 18,
+          "scrollWidth": 98,
+          "clientWidth": 98
+        },
+        "sidebar": {
+          "left": -224,
+          "right": 0,
+          "width": 224,
+          "height": 687,
+          "scrollWidth": 223,
+          "clientWidth": 223
+        },
+        "overviewGrid": {
+          "left": 31,
+          "right": 978,
+          "width": 947,
+          "height": 332,
+          "scrollWidth": 947,
+          "clientWidth": 947
+        },
+        "candidateCard": {
+          "left": 31,
+          "right": 978,
+          "width": 947,
+          "height": 178,
+          "scrollWidth": 945,
+          "clientWidth": 945
+        },
+        "archiveList": {
+          "left": 31,
+          "right": 978,
+          "width": 947,
+          "height": 960,
+          "scrollWidth": 947,
+          "clientWidth": 947
+        },
+        "panel": {
+          "left": 14,
+          "right": 995,
+          "width": 981,
+          "height": 493,
+          "scrollWidth": 979,
+          "clientWidth": 979
+        },
+        "section": {
+          "left": 14,
+          "right": 995,
+          "width": 981,
+          "height": 340,
+          "scrollWidth": 979,
+          "clientWidth": 979
+        },
+        "main": {
+          "left": 0,
+          "right": 1009,
+          "width": 1009,
+          "height": 3030,
+          "scrollWidth": 1009,
+          "clientWidth": 1009
+        }
+      },
+      "overflowElements": [],
+      "clippedText": [],
+      "status": "PASS"
+    },
+    "desktop": {
+      "requested": [
+        1440,
+        900
+      ],
+      "document": {
+        "scrollWidth": 1425,
+        "clientWidth": 1425
+      },
+      "body": {
+        "scrollWidth": 1425,
+        "clientWidth": 1425
+      },
+      "hasHorizontalOverflow": false,
+      "components": {
+        "header": {
+          "left": 0,
+          "right": 1425,
+          "width": 1425,
+          "height": 81,
+          "scrollWidth": 1425,
+          "clientWidth": 1425
+        },
+        "projectSelector": {
+          "left": 292,
+          "right": 542,
+          "width": 250,
+          "height": 60,
+          "scrollWidth": 250,
+          "clientWidth": 250
+        },
+        "runtimeStatus": {
+          "left": 1309,
+          "right": 1407,
+          "width": 98,
+          "height": 18,
+          "scrollWidth": 98,
+          "clientWidth": 98
+        },
+        "sidebar": {
+          "left": 0,
+          "right": 224,
+          "width": 224,
+          "height": 819,
+          "scrollWidth": 223,
+          "clientWidth": 223
+        },
+        "overviewGrid": {
+          "left": 263,
+          "right": 1386,
+          "width": 1123,
+          "height": 252,
+          "scrollWidth": 1123,
+          "clientWidth": 1123
+        },
+        "candidateCard": {
+          "left": 263,
+          "right": 1386,
+          "width": 1123,
+          "height": 178,
+          "scrollWidth": 1121,
+          "clientWidth": 1121
+        },
+        "archiveList": {
+          "left": 263,
+          "right": 1386,
+          "width": 1123,
+          "height": 960,
+          "scrollWidth": 1123,
+          "clientWidth": 1123
+        },
+        "panel": {
+          "left": 246,
+          "right": 1403,
+          "width": 1157,
+          "height": 393,
+          "scrollWidth": 1155,
+          "clientWidth": 1155
+        },
+        "section": {
+          "left": 246,
+          "right": 1403,
+          "width": 1157,
+          "height": 340,
+          "scrollWidth": 1155,
+          "clientWidth": 1155
+        },
+        "main": {
+          "left": 224,
+          "right": 1425,
+          "width": 1201,
+          "height": 2942,
+          "scrollWidth": 1201,
+          "clientWidth": 1201
+        }
+      },
+      "overflowElements": [],
+      "clippedText": [],
+      "status": "PASS"
+    }
+  },
+  "checks": [
+    {
+      "name": "api_summary",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "api_candidates",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "api_archives",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "api_history",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "api_lifecycle",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "api_summary",
+      "status": "PASS",
+      "evidence": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "console_no_fatal_errors",
+      "status": "PASS",
+      "evidence": {
+        "fatal": []
+      }
+    },
+    {
+      "name": "screenshot_mobile",
+      "status": "PASS",
+      "evidence": {
+        "path": "D:\\AI-Motion-Studio-V2\\docs\\maintenance\\maintenance-04-1-1\\mobile.png",
+        "bytes": 77872,
+        "note": "Chrome headless window has a ~500px minimum; exact 390px layout measured by probe iframe."
+      }
+    },
+    {
+      "name": "overflow_mobile",
+      "status": "PASS",
+      "evidence": {
+        "document": {
+          "scrollWidth": 375,
+          "clientWidth": 375
+        },
+        "body": {
+          "scrollWidth": 375,
+          "clientWidth": 375
+        },
+        "overflowElements": []
+      }
+    },
+    {
+      "name": "screenshot_tablet",
+      "status": "PASS",
+      "evidence": {
+        "path": "D:\\AI-Motion-Studio-V2\\docs\\maintenance\\maintenance-04-1-1\\tablet.png",
+        "bytes": 78557,
+        "note": "Chrome headless window has a ~500px minimum; exact 390px layout measured by probe iframe."
+      }
+    },
+    {
+      "name": "overflow_tablet",
+      "status": "PASS",
+      "evidence": {
+        "document": {
+          "scrollWidth": 1009,
+          "clientWidth": 1009
+        },
+        "body": {
+          "scrollWidth": 1009,
+          "clientWidth": 1009
+        },
+        "overflowElements": []
+      }
+    },
+    {
+      "name": "screenshot_desktop",
+      "status": "PASS",
+      "evidence": {
+        "path": "D:\\AI-Motion-Studio-V2\\docs\\maintenance\\maintenance-04-1-1\\desktop.png",
+        "bytes": 77872,
+        "note": "Chrome headless window has a ~500px minimum; exact 390px layout measured by probe iframe."
+      }
+    },
+    {
+      "name": "overflow_desktop",
+      "status": "PASS",
+      "evidence": {
+        "document": {
+          "scrollWidth": 1425,
+          "clientWidth": 1425
+        },
+        "body": {
+          "scrollWidth": 1425,
+          "clientWidth": 1425
+        },
+        "overflowElements": []
+      }
+    }
+  ]
+}

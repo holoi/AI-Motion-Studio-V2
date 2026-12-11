@@ -1,0 +1,95 @@
+{
+  "audit": "R04_TIMELINE_DURATION_AUDIT",
+  "generated_at": "2026-12-04",
+  "workspace": "D:\\AI-Motion-Studio-V2",
+  "sources_read": [
+    "v2/scene.html (previewAction, lines 1177-1241)",
+    "runtime/index.js (sequence, lines 471-537)",
+    "runtime/rig-svg.js (point, lines 3095-3112; speak, lines 7841-7871; #khep, lines 2672-2678)",
+    "tools/action-catalog.json (people/speak, people/point)",
+    "docs/qa/recovery-04-evidence-verification/action-speak-samples.json",
+    "docs/qa/recovery-04-evidence-verification/action-point-samples.json",
+    "docs/qa/recovery-04-evidence-verification/action-speak-analysis.json",
+    "docs/qa/recovery-04-evidence-verification/action-point-analysis.json"
+  ],
+  "handler_chain": {
+    "entry": "v2/scene.html: previewAction(id)",
+    "steps_source": "row.steps from state.library.actions, else people entry in tools/action-catalog.json",
+    "timeline_builder": "sequence(rig, steps, { gap: 0.08 })",
+    "playback": "state.actionPreviewTl = tl; tl.play()",
+    "note": "There is no buildSteps() function in the repository. RECOVERY-04's buildSteps description is not backed by source. The gap of 0.08 s is added after each step; with a single step it does not extend the timeline."
+  },
+  "speak": {
+    "catalog_steps": [["speak", "Xin chào các bạn, hôm nay chúng ta khám nhé.", 2.2]],
+    "source_duration_derivation": "speak(dur=2.2) schedules #khep(t, 0.5, dur + 0.05 = 2.25); 2.25 + 0.5 = 2.75 s.",
+    "sequence_steps": 1,
+    "sequence_gap_effect_s": 0,
+    "json_timeline_duration_s": 2.75,
+    "r04_reported_s": 2.75,
+    "verdict": "CONFIRMED",
+    "json_sample_times_s": [0, 0.6875, 1.375, 2.0625, 2.75],
+    "json_sample_progress": [0, 0.25, 0.5, 0.75, 1]
+  },
+  "point": {
+    "catalog_steps": [["point", {"x": 380, "y": 190}]],
+    "source_duration_derivation": "point() schedules #khep(t, 0.55, 1.5); 1.5 + 0.55 = 2.05 s.",
+    "sequence_steps": 1,
+    "sequence_gap_effect_s": 0,
+    "json_timeline_duration_s": 2.05,
+    "r04_reported_s": 2.2625,
+    "verdict": "R04_VALUE_UNSUPPORTED",
+    "json_sample_times_s": [0, 0.5125, 1.025, 1.5375, 2.05],
+    "json_sample_progress": [0, 0.25, 0.5, 0.7500000000000001, 1],
+    "2_2625_search": "Only occurrences are docs/qa/recovery-04-evidence-verification/ACTION_REVIEW_VERIFICATION.md, EVIDENCE_VERIFICATION_REPORT.md and the generator tools/_tmp_recovery04_reports.py. No runtime, catalog, or JSON sample contains 2.2625.",
+    "corrected_value_s": 2.05
+  },
+  "buildsteps_claim": {
+    "r04_claim": "speak returns rest 0.2 + express happy 0.8 + speak 2.2 + rest 0.4; point returns rest 0.15 + point + rest 0.35.",
+    "actual_catalog": "speak: one speak step; point: one point step.",
+    "arithmetic_check": "If the R04 speak chain existed with gap 0.08, its duration would be at least 0.2 + 0.8 + 2.75 + 0.4 + 0.24 = 4.39 s, not the observed 2.75 s. The observed duration is only consistent with a single speak step.",
+    "verdict": "FALSE_IN_R04",
+    "consequence": "The caution about attributing SVG changes to a rest→express→speak→rest chain cannot be applied to this handler; that chain does not exist in the evidence-producing code path. If such a chain is used elsewhere, it needs separate evidence."
+  },
+  "seek_vs_playback": {
+    "seek_samples": {
+      "paused": true,
+      "reason": "The capture deliberately pauses before tl.progress(pct); paused:true is the sampling mechanism, not evidence that the timeline cannot run.",
+      "verified_levels": [
+        "timeline created (hasTl:true)",
+        "timeline seeked to 0/25/50/75/100%",
+        "SVG attributes differ across those seeks",
+        "corrected capture shows pixels differ at 25/50/75%"
+      ]
+    },
+    "playback_samples": {
+      "speak": {"paused": false, "time_from_s": 0.244, "time_to_s": 0.411, "delta_s": 0.167, "duration_s": 2.75},
+      "point": {"paused": false, "time_from_s": 0.184, "time_to_s": 0.309, "delta_s": 0.125, "duration_s": 2.05},
+      "verified_level": "The timeline advanced in real time while paused:false. This does not prove a complete, smooth, or semantically correct playback."
+    },
+    "not_verified": [
+      "Full playback from 0 to end in one continuous observed run",
+      "Motion semantics and visual quality",
+      "User acceptance"
+    ]
+  },
+  "changed_elements": {
+    "speak": {
+      "r04_count": 26,
+      "recomputed_count": 26,
+      "recomputed_matches_analysis": true,
+      "elements_differing_start_vs_end": 8,
+      "elements_returning_to_start_by_100pct": 18,
+      "note": "Count includes mouth/face channels (mieng, moiTren, rang, momClipP, matL/matR, mayL/mayR) and body channels driven by the sequence breathing overlay (ao, suon, sau, than, sauChan, ...)."
+    },
+    "point": {
+      "r04_count": 24,
+      "recomputed_count": 24,
+      "recomputed_matches_analysis": true,
+      "elements_differing_start_vs_end": 2,
+      "elements_returning_to_start_by_100pct": 22,
+      "note": "Most point changes are mid-timeline and return to rest at 100%, consistent with an action that starts and ends at rest plus a breathing overlay."
+    },
+    "caveat": "SVG attribute changes do not equal visually good, semantically correct, or user-accepted motion. The sequence enables a breathing/sway overlay when duration > 1.5 s (runtime/index.js:551-555), so part of the changed set is not specific to speak() or point()."
+  },
+  "conclusion": "Speak duration 2.75 s and point duration 2.05 s are confirmed by source and JSON. RECOVERY-04's point duration 2.2625 s is unsupported and is corrected to 2.05 s. The claimed four-step speak chain and three-step point chain are not present in the catalog/handler."
+}

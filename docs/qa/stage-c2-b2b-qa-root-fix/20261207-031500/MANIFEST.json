@@ -1,0 +1,100 @@
+{
+  "stage": "C2-B2B-QA-ROOT-FIX",
+  "run": "20261207-031500",
+  "evidence_dir": "docs/qa/stage-c2-b2b-qa-root-fix/20261207-031500",
+  "files": [
+    {
+      "file": "GIT_AFTER.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-qa-root-fix/20261207-031500/GIT_AFTER.txt",
+      "bytes": 37014,
+      "sha256": "41185d9bd8e9ee60157967b0fe44f051b097fc2c537fcb4707944155083bed93"
+    },
+    {
+      "file": "GIT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-qa-root-fix/20261207-031500/GIT_BEFORE.txt",
+      "bytes": 37014,
+      "sha256": "41185d9bd8e9ee60157967b0fe44f051b097fc2c537fcb4707944155083bed93"
+    },
+    {
+      "file": "GIT_DIFF_STAT.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-qa-root-fix/20261207-031500/GIT_DIFF_STAT.txt",
+      "bytes": 2304,
+      "sha256": "edf5f55607a315361840a279f74dcee52d374034eed38b8d3729a189a60779ae"
+    },
+    {
+      "file": "IMPLEMENTATION_PATCH.diff",
+      "relative_path": "docs/qa/stage-c2-b2b-qa-root-fix/20261207-031500/IMPLEMENTATION_PATCH.diff",
+      "bytes": 31078,
+      "sha256": "e84864fcf6f215be77a113f49cff4acd114869ac8016de253715ca85da90cfc6"
+    },
+    {
+      "file": "QA_ROOT_ROUTING_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-b2b-qa-root-fix/20261207-031500/QA_ROOT_ROUTING_REPORT.md",
+      "bytes": 6832,
+      "sha256": "2284450b7c58108537e02918b4735af7898d8ad2febab8a7f3702bec36f18bef"
+    },
+    {
+      "file": "QA_SENTINEL_TESTS.json",
+      "relative_path": "docs/qa/stage-c2-b2b-qa-root-fix/20261207-031500/QA_SENTINEL_TESTS.json",
+      "bytes": 977,
+      "sha256": "b1a4815e18a3c0d52f9db16d0949f43207017e0642c447483f355acd658ad086"
+    },
+    {
+      "file": "SOURCE_EXCERPTS.md",
+      "relative_path": "docs/qa/stage-c2-b2b-qa-root-fix/20261207-031500/SOURCE_EXCERPTS.md",
+      "bytes": 16032,
+      "sha256": "972b7595285c428b5a655bb8cb50b486009bdffe2daa60bd23712e2e530e0917"
+    },
+    {
+      "file": "TRASH_CACHE_PATH_MATRIX.json",
+      "relative_path": "docs/qa/stage-c2-b2b-qa-root-fix/20261207-031500/TRASH_CACHE_PATH_MATRIX.json",
+      "bytes": 1900,
+      "sha256": "51e9bd4169a2d3084a169bde617cbee0326983e1d4149061bb61a85d14e23502"
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "relative_path": "modules/voice/backend/main.py",
+      "bytes": 87706,
+      "sha256": "2bf0a935745d5ccd073522d359c28bce42d1c7da3cf30e99f07a9b590a2af831",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "modules/voice/backend/config.py",
+      "relative_path": "modules/voice/backend/config.py",
+      "bytes": 12651,
+      "sha256": "0a85d04fecfdaa3513243ea0ae454a4eae6e8ded1c19eb6f121f343fa583b29a",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "tools/path_manager.py",
+      "relative_path": "tools/path_manager.py",
+      "bytes": 18427,
+      "sha256": "d887e8a87a78b2363f72c02849ded77f8dd5648c63a50f9ff3c920a39c005abe",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "tools/tests/test_c2b2b_qa_root_routing.py",
+      "relative_path": "tools/tests/test_c2b2b_qa_root_routing.py",
+      "bytes": 11515,
+      "sha256": "ca4f961597db9aa1efd40b0f8cb6ce74ea918af1667e378ff175e9fc126e0676",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "tools/tests/test_c2b2b_qa_root_routing_ops.py",
+      "relative_path": "tools/tests/test_c2b2b_qa_root_routing_ops.py",
+      "bytes": 9322,
+      "sha256": "ad1a46e07cbb7632be7ce08f1ed8352fd602f6792b166844422db81cdbacb526",
+      "note": "source/test reference hash"
+    },
+    {
+      "file": "tools/tests/test_c2b2a2_trash_validation_order.py",
+      "relative_path": "tools/tests/test_c2b2a2_trash_validation_order.py",
+      "bytes": 5672,
+      "sha256": "39f33ff84b54b75cd944e780a209a3d07d1b4a00855628a117c53a360e178a83",
+      "note": "source/test reference hash"
+    }
+  ],
+  "notes": [
+    "No production data touched. No worker/8130/TTS/FFmpeg/render. Temp roots only for tests."
+  ]
+}

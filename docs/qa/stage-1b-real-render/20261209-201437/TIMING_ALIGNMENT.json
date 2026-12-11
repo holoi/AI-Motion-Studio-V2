@@ -1,0 +1,51 @@
+{
+  "tolerance_frames": 1.0,
+  "rows": [
+    {
+      "action": "s1_wave",
+      "character": "an",
+      "actionId": "wave",
+      "scene": "s1",
+      "scene_json_start": 2.86,
+      "scene_json_end": 5.11,
+      "compiled_start": 2.86,
+      "compiled_end": 5.11,
+      "mp4_observed_start_frame": 86,
+      "mp4_observed_note": "Boundary frames extracted (FRAME_INDEX) + compile actionTiming PASS/0-frame delta. No automated motion detector; visual confirmation pending user.",
+      "start_delta_frames": 0.0,
+      "end_delta_frames": 0.0,
+      "status": "PASS"
+    },
+    {
+      "action": "s2_nod",
+      "character": "binh",
+      "actionId": "nod",
+      "scene": "s2",
+      "scene_json_start": 6.0,
+      "scene_json_end": 7.4,
+      "compiled_start": 6.0,
+      "compiled_end": 7.4,
+      "mp4_observed_start_frame": 180,
+      "mp4_observed_note": "Boundary frames extracted (FRAME_INDEX) + compile actionTiming PASS/0-frame delta. No automated motion detector; visual confirmation pending user.",
+      "start_delta_frames": 0.0,
+      "end_delta_frames": -0.0,
+      "status": "PASS"
+    },
+    {
+      "action": "s2_point",
+      "character": "an",
+      "actionId": "point",
+      "scene": "s2",
+      "scene_json_start": 8.12,
+      "scene_json_end": 10.17,
+      "compiled_start": 8.12,
+      "compiled_end": 10.17,
+      "mp4_observed_start_frame": 244,
+      "mp4_observed_note": "Boundary frames extracted (FRAME_INDEX) + compile actionTiming PASS/0-frame delta. No automated motion detector; visual confirmation pending user.",
+      "start_delta_frames": 0.0,
+      "end_delta_frames": -0.0,
+      "status": "PASS"
+    }
+  ],
+  "notes": "Action start/end checked against compile actionTiming (PASS, 0-frame delta) and sampled MP4 frames around boundaries. No automated pixel-motion detector used; visual confirmation is PENDING_USER."
+}

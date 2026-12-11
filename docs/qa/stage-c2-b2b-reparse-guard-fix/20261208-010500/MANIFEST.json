@@ -1,0 +1,116 @@
+{
+  "stage": "C2-B2B-REPARSE-GUARD-FIX",
+  "run": "20261208-010500",
+  "evidence_dir": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500",
+  "files": [
+    {
+      "file": "DELETE_MOVE_REGRESSION.json",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/DELETE_MOVE_REGRESSION.json",
+      "bytes": 1448,
+      "sha256": "0ada43cf3d3e0473545a7deb7fbe04b28955fe2fad9740cb8818f2c84400e7d6"
+    },
+    {
+      "file": "GIT_AFTER.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/GIT_AFTER.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "GIT_BEFORE.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/GIT_BEFORE.txt",
+      "bytes": 37264,
+      "sha256": "8f42c94ff737150cb5a5ffe92d21253bca7aa3cbf50b6cf85210781a638b5c28"
+    },
+    {
+      "file": "GIT_DIFF_STAT.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/GIT_DIFF_STAT.txt",
+      "bytes": 402,
+      "sha256": "51f6c50dbfd992356a7a64018862bd74f0139fef17fd4620f90b2703b3557c32"
+    },
+    {
+      "file": "IMPLEMENTATION_PATCH.diff",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/IMPLEMENTATION_PATCH.diff",
+      "bytes": 46360,
+      "sha256": "d54a2fbd99956923f02b0121f1c301c3afe4bdc441b57809a5cea257f9703730"
+    },
+    {
+      "file": "PRIOR_AUDIT_EVIDENCE_NOTES.md",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/PRIOR_AUDIT_EVIDENCE_NOTES.md",
+      "bytes": 951,
+      "sha256": "e1625ca69ec78ebe33c2e7c4eb1acf13de265d4a163a0fda7484c6a8d39ccb73"
+    },
+    {
+      "file": "REPARSE_GUARD_FIX_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/REPARSE_GUARD_FIX_REPORT.md",
+      "bytes": 5345,
+      "sha256": "cd6b1ba0d32761a4b5ec25c71f470c907f40f9681bd61705e3e8d020d284f2d7"
+    },
+    {
+      "file": "REPARSE_TEST_MATRIX.json",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/REPARSE_TEST_MATRIX.json",
+      "bytes": 1570,
+      "sha256": "5c611c6e4deff187dd761a257fbc0dc86db8430442be1d56c090f112e9b36955"
+    },
+    {
+      "file": "SOURCE_EXCERPTS.md",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/SOURCE_EXCERPTS.md",
+      "bytes": 18779,
+      "sha256": "fc245848e3c82d442fe8fb37f021cee9d1275968cf283188ae857ec056d1c81d"
+    },
+    {
+      "file": "test_c2b2a2_trash_validation_order.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/TEST_LOGS/test_c2b2a2_trash_validation_order.txt",
+      "bytes": 1730,
+      "sha256": "57c5e3fd60dec6d09e2fcf4ea78e3fe2648b9e07d237bce88cb801944eb64782"
+    },
+    {
+      "file": "test_c2b2b_qa_root_routing.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/TEST_LOGS/test_c2b2b_qa_root_routing.txt",
+      "bytes": 2078,
+      "sha256": "ce57d6c11c03ea2d6069386a8ce0f635de5e853859c82e175aa36d11b6bca2c5"
+    },
+    {
+      "file": "test_c2b2b_qa_root_routing_ops.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/TEST_LOGS/test_c2b2b_qa_root_routing_ops.txt",
+      "bytes": 1280,
+      "sha256": "8e851f9c4c09d4dcb4d83bdaadb82adeae3716732ab8700bd5cb2f9d4ae58741"
+    },
+    {
+      "file": "test_c2b2b_reparse_guard.txt",
+      "relative_path": "docs/qa/stage-c2-b2b-reparse-guard-fix/20261208-010500/TEST_LOGS/test_c2b2b_reparse_guard.txt",
+      "bytes": 3868,
+      "sha256": "0f14b02bbbc8eb6b0ff1e7492daf8c47d3f07c688c483c5eb60717c0008e51cb"
+    },
+    {
+      "file": "modules/voice/taogiongdoc/storage.py",
+      "relative_path": "modules/voice/taogiongdoc/storage.py",
+      "bytes": 6608,
+      "sha256": "49ded25be5b6b967b715e1dee8eb27b7583536d903734681d507e6270cd35ce7",
+      "note": "source/test/prior-audit reference hash"
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "relative_path": "modules/voice/backend/main.py",
+      "bytes": 89260,
+      "sha256": "20097fa563cc706ee274861b5552c239fe1d8e8ed1d2777d105789f84f7206e9",
+      "note": "source/test/prior-audit reference hash"
+    },
+    {
+      "file": "tools/tests/test_c2b2b_reparse_guard.py",
+      "relative_path": "tools/tests/test_c2b2b_reparse_guard.py",
+      "bytes": 13845,
+      "sha256": "229afcd9a45aea17d4ef739bbddb3e9c3d26037cc1f518c488dbb74a328e93e1",
+      "note": "source/test/prior-audit reference hash"
+    },
+    {
+      "file": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500/SYMLINK_JUNCTION_AUDIT_REPORT.md",
+      "relative_path": "docs/qa/stage-c2-b2b-symlink-audit/20261208-001500/SYMLINK_JUNCTION_AUDIT_REPORT.md",
+      "bytes": 6504,
+      "sha256": "5a4226dc497950a6488aa07bd9a2cfccbcad0b5ec0586a455770c965360074c4",
+      "note": "source/test/prior-audit reference hash"
+    }
+  ],
+  "notes": [
+    "Narrow hotfix. No production data touched. No API/worker/8130/TTS/FFmpeg/render. Symlink tests skipped due WinError 1314. Junction tests PASS on real Windows temp FS."
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "generated_at": "2026-12-04",
+  "workspace": "D:/AI-Motion-Studio-V2",
+  "branch": "master",
+  "head": "a0592ed1fcc88f7ac4313dc33a1d3bd5603cac7d",
+  "scope": "RECOVERY-05 evidence correction and roadmap handoff",
+  "source_code_modified": false,
+  "self_excluded": "MANIFEST.json",
+  "files": [
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/ACTION_REVIEW_CORRECTION.md",
+      "size_bytes": 7633,
+      "sha256": "960c5995da56b8395687b4b08359e60515f22b3fa07c298e7de506dc8700429c",
+      "purpose": "Correction of RECOVERY-04 Action Review claims (duration, screenshots, steps, console/network)",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/R04_PACKAGE_INTEGRITY.json",
+      "size_bytes": 1652,
+      "sha256": "952f481aa402ad1eb1abe07c661b542d73d08113822857c69a8694e20a31a2c8",
+      "purpose": "Read-only R04 ZIP CRC, entry, size and hash verification",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/R04_SCREENSHOT_HASH_AUDIT.json",
+      "size_bytes": 8245,
+      "sha256": "efe8f40c443709c3a3b8c483625c376465fd47f2a70270f106ca28656570a2d1",
+      "purpose": "Actual SHA-256 audit of R04 screenshots plus corrected seek capture results",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/R04_TIMELINE_DURATION_AUDIT.json",
+      "size_bytes": 5675,
+      "sha256": "05687689c3b5300d0c4dda26b654c35653c487f79860a4f078468fc31828e15a",
+      "purpose": "Source + JSON duration audit for speak/point, changed-element recomputation, seek vs playback",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/RECOVERY_05_REPORT.md",
+      "size_bytes": 8782,
+      "sha256": "54ba2a6cd887fb023c991d49f94c5a1abcfb32be06185e39489e569a83498d52",
+      "purpose": "Main RECOVERY-05 evidence-correction report",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/ROADMAP_HANDOFF.md",
+      "size_bytes": 6660,
+      "sha256": "38aef6caeffd0ddc1bbf6641fcee5c3d83c0406c907150ab1eb40d0531ee0d27",
+      "purpose": "Stage 0 input check, truthful status table, and single next action",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/package-audit/R04_ZIP_ENTRY_LIST.txt",
+      "size_bytes": 5362,
+      "sha256": "e3cdff8e5d1d040b270121e5786a778611aaa0dbbb3ba60218eb2538c243f020",
+      "purpose": "Entry-by-entry R04 ZIP list with sizes and SHA-256",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/pre-reconcile/PROJECT_STATUS.md",
+      "size_bytes": 8925,
+      "sha256": "321f56c12ae8ba0e323c81045e199cefa0456f70a64114befced81a7f89f4316",
+      "purpose": "Byte-identical pre-edit backup of docs/PROJECT_STATUS.md",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-000-corrected.png",
+      "size_bytes": 128806,
+      "sha256": "d6b3a30bf5174ffe09ea28f511b2f66f81937988117fbfb34e92c0b8b2f2a1df",
+      "purpose": "Corrected seek capture point at 0% (actionPreview visible)",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-025-corrected.png",
+      "size_bytes": 129077,
+      "sha256": "1bea0a2ae5659a1a089a9b884badb62e02ac748cdee93813bb9a3e3c7bc931f5",
+      "purpose": "Corrected seek capture point at 25% (actionPreview visible)",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-050-corrected.png",
+      "size_bytes": 128845,
+      "sha256": "26c74a55ccc9ad56bc4a53f3c74540d635b1bb166726a225bcc1810a8412c7b7",
+      "purpose": "Corrected seek capture point at 50% (actionPreview visible)",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-075-corrected.png",
+      "size_bytes": 128947,
+      "sha256": "8947e82dfc4770e61297783e2b3e6c6a1c9b26adea70214e03c59f6ed1911a1e",
+      "purpose": "Corrected seek capture point at 75% (actionPreview visible)",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/point/point-seek-100-corrected.png",
+      "size_bytes": 128806,
+      "sha256": "d6b3a30bf5174ffe09ea28f511b2f66f81937988117fbfb34e92c0b8b2f2a1df",
+      "purpose": "Corrected seek capture point at 100% (actionPreview visible)",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/r05_capture_console.errors.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "Console log for corrected capture (0 bytes = no console.error/uncaught exception recorded)",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/r05_capture_network.json",
+      "size_bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "purpose": "Network log for corrected capture ([] = Network domain not enabled; NOT_VERIFIED)",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/r05_seek_capture.stdout.txt",
+      "size_bytes": 1142,
+      "sha256": "f161a3e325ca9a6c9551bca62b1ff6d31d108c19b2797511454bda6f59b57417",
+      "purpose": "Browser stdout: seek times, durations, SVG state hashes",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/r05_seek_capture.steps.json",
+      "size_bytes": 7933,
+      "sha256": "4bc6686f5cd3188fd5b442e34dcbf6e01226779a2cfd5a6d41e884b8a0743e82",
+      "purpose": "Browser steps used for the corrected seek capture",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/r05_server.log",
+      "size_bytes": 76,
+      "sha256": "7b349caee8b705be00787012e07bd25b9e88d653ff153016f160115b0d20ef25",
+      "purpose": "QA-owned server startup log for port 8397",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-000-corrected.png",
+      "size_bytes": 128932,
+      "sha256": "4c2493ee0e07a4b25b46d0e6dc1bfd782510468617bd854e5ca1e922549d9ee4",
+      "purpose": "Corrected seek capture speak at 0% (actionPreview visible)",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-025-corrected.png",
+      "size_bytes": 129177,
+      "sha256": "1252bf603eb38e4f140d2f2fc240281aa55f3ac1b231ca248929d33cba106a92",
+      "purpose": "Corrected seek capture speak at 25% (actionPreview visible)",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-050-corrected.png",
+      "size_bytes": 129051,
+      "sha256": "073a3588492838c1cdab5eb4b493cb4d8b32fe7140103cd5183e94006e8bd4f2",
+      "purpose": "Corrected seek capture speak at 50% (actionPreview visible)",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-075-corrected.png",
+      "size_bytes": 129007,
+      "sha256": "de34fd6f62d4aff8f5fb4df7319c3d0760188c87fe40a09c806d0f72d3207cd4",
+      "purpose": "Corrected seek capture speak at 75% (actionPreview visible)",
+      "included_in_zip": true
+    },
+    {
+      "path": "docs/qa/recovery-05-evidence-correction/screenshots/speak/speak-seek-100-corrected.png",
+      "size_bytes": 128932,
+      "sha256": "4c2493ee0e07a4b25b46d0e6dc1bfd782510468617bd854e5ca1e922549d9ee4",
+      "purpose": "Corrected seek capture speak at 100% (actionPreview visible)",
+      "included_in_zip": true
+    }
+  ]
+}

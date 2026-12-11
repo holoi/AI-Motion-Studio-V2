@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0",
+  "action_id": "wave",
+  "character_id": "default",
+  "rig_public_id": "default",
+  "timeline_action": "wave",
+  "timeline_steps": [
+    "wave"
+  ],
+  "timeline_duration_seconds": 2.25,
+  "timeline_was_paused_at_capture": true,
+  "capture_method": "library card select, click action once via #actions, immediately tl.pause(); tl.progress(p); 2 rAF; screenshot",
+  "capture_source": "capture/library-wave.steps.json",
+  "viewport": {
+    "width": 1440,
+    "height": 1300,
+    "dpr": 1
+  },
+  "stage_rect": {
+    "x": 1015,
+    "y": 385.5,
+    "w": 386,
+    "h": 453.546875
+  },
+  "crop_rect": {
+    "x": 1015,
+    "y": 385,
+    "w": 386,
+    "h": 455
+  },
+  "frames": [
+    {
+      "action_id": "wave",
+      "character_id": "default",
+      "rig_public_id": "default",
+      "profile": "default",
+      "progress": 0,
+      "progress_label": "0%",
+      "timeline_time_seconds": 0,
+      "timeline_duration_seconds": 2.25,
+      "timeline_progress_actual": 0,
+      "timeline_paused": true,
+      "timeline_action": "wave",
+      "timeline_steps": [
+        "wave"
+      ],
+      "status_text": "● Đang diễn: wave",
+      "viewport": {
+        "width": 1440,
+        "height": 1300,
+        "dpr": 1
+      },
+      "capture_timestamp": "2026-12-04T13:56:58.049493+07:00",
+      "screenshot_path": "evidence/library/library-wave-000.png",
+      "screenshot_sha256": "54bf00049fff4b4147040b380793bf43b4ec302638df10de0862f5e0dfdba2ef",
+      "screenshot_size": {
+        "w": 386,
+        "h": 455
+      },
+      "source_full_screenshot_path": "capture/full/library-wave-000.full.png",
+      "source_full_sha256": "ce826837c28ceed88cd599799d3bc2fea517cf6e9462d4ead2f9df4de48b97aa",
+      "source_full_size": {
+        "w": 1440,
+        "h": 1300
+      },
+      "crop_rect": {
+        "x": 1015,
+        "y": 385,
+        "w": 386,
+        "h": 455
+      },
+      "svg_signature_sha256": "bc05267e67be62aa06213bc331c972b58c7887b649a6ebc5fc1e4a103bf9ae93",
+      "svg_signature_length": 4314,
+      "svg_signature_sample": "rig25-xaMaskG=translate(0 0)|rig25-goc=translate(0 30) translate(200 428) scale(1) translate(-200 -428)|rig25-bong=translate(200 428) scale(1 1) translate(-200 -428)|rig25-sauChan=translate(200 262) rotate(0) scale(1 1) translate(0 0)|rig25"
+    },
+    {
+      "action_id": "wave",
+      "character_id": "default",
+      "rig_public_id": "default",
+      "profile": "default",
+      "progress": 0.25,
+      "progress_label": "25%",
+      "timeline_time_seconds": 0.5625,
+      "timeline_duration_seconds": 2.25,
+      "timeline_progress_actual": 0.25,
+      "timeline_paused": true,
+      "timeline_action": "wave",
+      "timeline_steps": [
+        "wave"
+      ],
+      "status_text": "● Đang diễn: wave",
+      "viewport": {
+        "width": 1440,
+        "height": 1300,
+        "dpr": 1
+      },
+      "capture_timestamp": "2026-12-04T13:56:58.231960+07:00",
+      "screenshot_path": "evidence/library/library-wave-025.png",
+      "screenshot_sha256": "aee9d48074394a0585b28729a3c210dbfc4ceffa54fa89ff0ed7255559b04143",
+      "screenshot_size": {
+        "w": 386,
+        "h": 455
+      },
+      "source_full_screenshot_path": "capture/full/library-wave-025.full.png",
+      "source_full_sha256": "7c5b29da286cd0b279fcd37b90d871b16fc1d0b3b839e5b69b9c7a1b7237c210",
+      "source_full_size": {
+        "w": 1440,
+        "h": 1300
+      },
+      "crop_rect": {
+        "x": 1015,
+        "y": 385,
+        "w": 386,
+        "h": 455
+      },
+      "svg_signature_sha256": "f486dea6be011ab5d287d29b9a2e65920f9bde079e3d7ea4d2ecbd077c610503",
+      "svg_signature_length": 4713,
+      "svg_signature_sample": "rig25-xaMaskG=translate(0 3.4000673006730304)|rig25-goc=translate(0 30) translate(200 428) scale(1) translate(-200 -428)|rig25-bong=translate(200 428) scale(1 1) translate(-200 -428)|rig25-sauChan=translate(200 262) rotate(-2.60794688755762"
+    },
+    {
+      "action_id": "wave",
+      "character_id": "default",
+      "rig_public_id": "default",
+      "profile": "default",
+      "progress": 0.5,
+      "progress_label": "50%",
+      "timeline_time_seconds": 1.125,
+      "timeline_duration_seconds": 2.25,
+      "timeline_progress_actual": 0.5,
+      "timeline_paused": true,
+      "timeline_action": "wave",
+      "timeline_steps": [
+        "wave"
+      ],
+      "status_text": "● Đang diễn: wave",
+      "viewport": {
+        "width": 1440,
+        "height": 1300,
+        "dpr": 1
+      },
+      "capture_timestamp": "2026-12-04T13:56:58.430254+07:00",
+      "screenshot_path": "evidence/library/library-wave-050.png",
+      "screenshot_sha256": "1ccebe4fd4817cfc39c073e266b017015981c69f334a8d4d164a91d7165f06d0",
+      "screenshot_size": {
+        "w": 386,
+        "h": 455
+      },
+      "source_full_screenshot_path": "capture/full/library-wave-050.full.png",
+      "source_full_sha256": "c457f9826283e910a73ba639362292985b39cebfc02cfc05ac967b658b2b0962",
+      "source_full_size": {
+        "w": 1440,
+        "h": 1300
+      },
+      "crop_rect": {
+        "x": 1015,
+        "y": 385,
+        "w": 386,
+        "h": 455
+      },
+      "svg_signature_sha256": "afda0fc06176bfbe3cbd3bf7803fc452265339b3c55d2ebdebb5370c8a0718fb",
+      "svg_signature_length": 4689,
+      "svg_signature_sample": "rig25-xaMaskG=translate(0 4.300728431115754)|rig25-goc=translate(0 30) translate(200 428) scale(1) translate(-200 -428)|rig25-bong=translate(200 428) scale(1 1) translate(-200 -428)|rig25-sauChan=translate(200 262) rotate(-2.333086566639354"
+    },
+    {
+      "action_id": "wave",
+      "character_id": "default",
+      "rig_public_id": "default",
+      "profile": "default",
+      "progress": 0.75,
+      "progress_label": "75%",
+      "timeline_time_seconds": 1.6875,
+      "timeline_duration_seconds": 2.25,
+      "timeline_progress_actual": 0.75,
+      "timeline_paused": true,
+      "timeline_action": "wave",
+      "timeline_steps": [
+        "wave"
+      ],
+      "status_text": "● Đang diễn: wave",
+      "viewport": {
+        "width": 1440,
+        "height": 1300,
+        "dpr": 1
+      },
+      "capture_timestamp": "2026-12-04T13:56:58.614705+07:00",
+      "screenshot_path": "evidence/library/library-wave-075.png",
+      "screenshot_sha256": "bea478dc5e49e019e9add3d3da06cb8aec4c0901d418337ea6f586bddbc61782",
+      "screenshot_size": {
+        "w": 386,
+        "h": 455
+      },
+      "source_full_screenshot_path": "capture/full/library-wave-075.full.png",
+      "source_full_sha256": "ada2cdb67ca66418edc7033f1a72b5a2a93c9857ee03476811aca68b58040488",
+      "source_full_size": {
+        "w": 1440,
+        "h": 1300
+      },
+      "crop_rect": {
+        "x": 1015,
+        "y": 385,
+        "w": 386,
+        "h": 455
+      },
+      "svg_signature_sha256": "4371ecf54e5390b1a8d43eee993b94b3fe2ed5e0b9a99ecabaeb184a8f3dfd3e",
+      "svg_signature_length": 4651,
+      "svg_signature_sample": "rig25-xaMaskG=translate(0 4.640331045030679)|rig25-goc=translate(0 30) translate(200 428) scale(1) translate(-200 -428)|rig25-bong=translate(200 428) scale(1 1) translate(-200 -428)|rig25-sauChan=translate(200 262) rotate(-2.377596201371080"
+    },
+    {
+      "action_id": "wave",
+      "character_id": "default",
+      "rig_public_id": "default",
+      "profile": "default",
+      "progress": 1,
+      "progress_label": "100%",
+      "timeline_time_seconds": 2.25,
+      "timeline_duration_seconds": 2.25,
+      "timeline_progress_actual": 1,
+      "timeline_paused": true,
+      "timeline_action": "wave",
+      "timeline_steps": [
+        "wave"
+      ],
+      "status_text": "● Đang diễn: wave",
+      "viewport": {
+        "width": 1440,
+        "height": 1300,
+        "dpr": 1
+      },
+      "capture_timestamp": "2026-12-04T13:56:58.797052+07:00",
+      "screenshot_path": "evidence/library/library-wave-100.png",
+      "screenshot_sha256": "54bf00049fff4b4147040b380793bf43b4ec302638df10de0862f5e0dfdba2ef",
+      "screenshot_size": {
+        "w": 386,
+        "h": 455
+      },
+      "source_full_screenshot_path": "capture/full/library-wave-100.full.png",
+      "source_full_sha256": "ce826837c28ceed88cd599799d3bc2fea517cf6e9462d4ead2f9df4de48b97aa",
+      "source_full_size": {
+        "w": 1440,
+        "h": 1300
+      },
+      "crop_rect": {
+        "x": 1015,
+        "y": 385,
+        "w": 386,
+        "h": 455
+      },
+      "svg_signature_sha256": "bc05267e67be62aa06213bc331c972b58c7887b649a6ebc5fc1e4a103bf9ae93",
+      "svg_signature_length": 4314,
+      "svg_signature_sample": "rig25-xaMaskG=translate(0 0)|rig25-goc=translate(0 30) translate(200 428) scale(1) translate(-200 -428)|rig25-bong=translate(200 428) scale(1 1) translate(-200 -428)|rig25-sauChan=translate(200 262) rotate(0) scale(1 1) translate(0 0)|rig25"
+    }
+  ],
+  "pixel_difference_checks": [
+    {
+      "progress_label": "0%",
+      "changed_pixels_vs_000": 0,
+      "diff_bbox_vs_000": null
+    },
+    {
+      "progress_label": "25%",
+      "changed_pixels_vs_000": 11791,
+      "diff_bbox_vs_000": [
+        134,
+        73,
+        306,
+        335
+      ]
+    },
+    {
+      "progress_label": "50%",
+      "changed_pixels_vs_000": 11806,
+      "diff_bbox_vs_000": [
+        135,
+        74,
+        315,
+        335
+      ]
+    },
+    {
+      "progress_label": "75%",
+      "changed_pixels_vs_000": 11906,
+      "diff_bbox_vs_000": [
+        135,
+        73,
+        309,
+        335
+      ]
+    },
+    {
+      "progress_label": "100%",
+      "changed_pixels_vs_000": 0,
+      "diff_bbox_vs_000": null
+    }
+  ],
+  "notes": [
+    "Re-captured in the correction folder with exact timeline progress; original RECOVERY-02 files remain untouched.",
+    "Frame 000 and 100 may be identical when the action returns to rest."
+  ]
+}

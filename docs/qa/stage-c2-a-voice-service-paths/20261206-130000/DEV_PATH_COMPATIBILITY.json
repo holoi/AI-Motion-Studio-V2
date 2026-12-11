@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "T01",
+      "name": "Development compatibility",
+      "status": "OK",
+      "expected": {
+        "mode": "development",
+        "state_file": "D:\\AI-Motion-Studio-V2\\run\\voice-service.json",
+        "log_file": "D:\\AI-Motion-Studio-V2\\run\\voice.log",
+        "default_port": 8130
+      }
+    }
+  ]
+}

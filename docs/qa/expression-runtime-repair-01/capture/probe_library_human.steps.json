@@ -1,0 +1,8 @@
+[
+  {
+    "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<100&&!document.title.includes('DONE');i++)await sleep(100);const cards=[...document.querySelectorAll('.char-card')];(cards.find(c=>c.textContent.includes('default'))||cards[0]).click();for(let i=0;i<100&&!document.querySelector('#expressions button');i++)await sleep(100);const rig=document.querySelector('#preview')._rig;return {previewId:document.querySelector('#previewId').textContent, buttons:[...document.querySelectorAll('#expressions button')].map(b=>({t:b.textContent,disabled:b.disabled,active:b.classList.contains('active')})), ids:[...rig.svg.querySelectorAll('[id]')].map(e=>e.id).filter(x=>/mieng|may|mat|mieu/i.test(x))};})()"
+  },
+  {
+    "eval": "(async()=>{const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));const click=(id)=>[...document.querySelectorAll('#expressions button')].find(b=>b.dataset.expression===id).click();const rig=()=>document.querySelector('#preview')._rig;const snap=()=>{const r=rig();const get=(id)=>document.querySelector('#preview [id=\"'+r.id+'-'+id+'\"]');return {expr:r.expressionName,s:{matY:+r.s.matY.toFixed(3),cuoi:+r.s.cuoi.toFixed(3),mieng:+r.s.mieng.toFixed(3),mayL:+r.s.mayL.toFixed(3),mayR:+r.s.mayR.toFixed(3),chum:+r.s.chum.toFixed(3)},dom:{mieng:get('mieng')?.outerHTML||null,mayL:get('mayL')?.outerHTML||null,matL:get('matL')?.outerHTML||null}}};const out={neutral:snap()};click('happy');await sleep(500);out.happy=snap();click('sad');await sleep(500);out.sad=snap();click('angry');await sleep(500);out.angry=snap();click('surprised');await sleep(500);out.surprised=snap();click('neutral');await sleep(500);out.neutral_after=snap();return out;})()"
+  }
+]

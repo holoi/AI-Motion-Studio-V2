@@ -1,0 +1,39 @@
+{
+  "endpoint": "http://127.0.0.1:18139/tts/generate-plan",
+  "payload": {
+    "source_text": "Chào bạn, mình là An.Chào An, mình là Bình. Rất vui được gặp bạn.Chúng ta cùng bắt đầu nhé.Được rồi, mình sẵn sàng.",
+    "segments": [
+      {
+        "text": "Chào bạn, mình là An.",
+        "voice_id": "minhquang",
+        "speed": 1.0,
+        "pause_after": 0.45
+      },
+      {
+        "text": "Chào An, mình là Bình. Rất vui được gặp bạn.",
+        "voice_id": "ngochuyen",
+        "speed": 1.0,
+        "pause_after": 0.45
+      },
+      {
+        "text": "Chúng ta cùng bắt đầu nhé.",
+        "voice_id": "minhquang",
+        "speed": 1.0,
+        "pause_after": 0.45
+      },
+      {
+        "text": "Được rồi, mình sẵn sàng.",
+        "voice_id": "ngochuyen",
+        "speed": 1.0,
+        "pause_after": 0.45
+      }
+    ],
+    "voice_mode": "low",
+    "voice_id": "minhquang",
+    "output_format": "mp3",
+    "normalize": false,
+    "clean": false,
+    "normalize_audio": true,
+    "speed": 1.0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "question": "Are state/log paths duplicated and where are actual files? Any production path leak?",
+  "qa_root_input": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b",
+  "qa_run_id_input": "20261211-081500-gate-b",
+  "service_reported_paths": {
+    "stateFile": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice-service.json",
+    "logFile": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice.log",
+    "runRoot": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run",
+    "qaRoot": "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b"
+  },
+  "actual_files_observed_during_run_relative_to_qa_root": [
+    "20261211-081500-gate-b\\run\\voice-service.json",
+    "20261211-081500-gate-b\\run\\voice.log"
+  ],
+  "actual_files_observed_after_stop_relative_to_qa_root": [
+    "20261211-081500-gate-b/run/voice.log"
+  ],
+  "actual_filesystem_observed": [
+    "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\voice.log (file, 466 bytes, exists after stop)",
+    "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\ (dir)",
+    "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\modules\\voice\\data\\{audio,cache,custom_dict,huggingface/hub,trash} (empty dirs)",
+    "D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b\\20261211-081500-gate-b\\modules\\voice\\logs (empty dir)"
+  ],
+  "all_observed_paths_under_qa_root": true,
+  "production_paths_written": [],
+  "path_duplication": {
+    "present": true,
+    "description": "qa_root already includes run-id (D:\\AMS_QA_STAGE1B3\\20261211-081500-gate-b) and service/path manager also appended run-id again, yielding nested ...\\20261211-081500-gate-b\\20261211-081500-gate-b\\run\\...",
+    "impact": "Metadata/path duplication inside QA root; not a production leak. It can confuse operators and caused prior report to describe path as 'only under QA root' without noting nested duplication clearly.",
+    "state_file_actual_location_matches_reported_metadata": true,
+    "log_file_actual_location_matches_reported_metadata": true,
+    "state_file_removed_after_stop": true,
+    "log_file_retained_after_stop": true
+  },
+  "production_path_leak": false,
+  "classification": "Path duplication inside QA root (minor isolation/observability issue). No production path leak. No production snapshot changes."
+}

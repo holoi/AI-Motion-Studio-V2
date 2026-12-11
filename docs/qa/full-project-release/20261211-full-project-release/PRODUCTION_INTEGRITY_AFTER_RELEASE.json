@@ -1,0 +1,67 @@
+{
+  "runId": "20261211-full-project-release",
+  "baseline": "docs/qa/stage-1b3-production-integration/20261211-194039-full-qa/PRODUCTION_INTEGRITY.json",
+  "roots": [
+    {
+      "root": "run",
+      "baseline": 17,
+      "now": 17,
+      "unchanged": true
+    },
+    {
+      "root": "v2/data",
+      "baseline": 219,
+      "now": 219,
+      "unchanged": true
+    },
+    {
+      "root": "v2/scenes",
+      "baseline": 1978,
+      "now": 1978,
+      "unchanged": true
+    },
+    {
+      "root": "v2/render",
+      "baseline": 569,
+      "now": 569,
+      "unchanged": true
+    },
+    {
+      "root": "v2/output",
+      "baseline": 31,
+      "now": 31,
+      "unchanged": true
+    },
+    {
+      "root": "v2/projects",
+      "baseline": 773,
+      "now": 773,
+      "unchanged": true
+    },
+    {
+      "root": "modules/voice/data",
+      "baseline": 343,
+      "now": 343,
+      "unchanged": true
+    },
+    {
+      "root": "modules/voice/logs",
+      "baseline": 1,
+      "now": 1,
+      "unchanged": true
+    },
+    {
+      "root": "modules/voice/registry",
+      "baseline": 1,
+      "now": 1,
+      "unchanged": true
+    }
+  ],
+  "allUnchanged": true,
+  "workersStarted": false,
+  "portsChecked": [
+    "8130",
+    "18141"
+  ],
+  "portsListening": []
+}

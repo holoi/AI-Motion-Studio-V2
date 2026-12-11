@@ -1,0 +1,19 @@
+--- HEAD:tools/v2_scene_build.py
++++ CUR:tools/v2_scene_build.py
+@@ -57,10 +57,13 @@
+         'safeMargins': {'top': 60, 'right': 80, 'bottom': 48, 'left': 80},
+     },
+     'vertical': {
+-        'enabled': True, 'leftPercent': 50, 'widthPercent': 88, 'topPercent': 73,
+-        'bottomPercent': None, 'fontSize': 54, 'color': '#f5f8fa', 'outline': True,
++        # Stage 1B.3: moved below leg area for 1080x1920 portrait (QA 1B.2 evidence:
++        # top 73% => y~1402-1493 overlapped calves; top 83% => y~1594-1667, above 180px safe bottom).
++        # Portrait-only; landscape defaults unchanged.
++        'enabled': True, 'leftPercent': 50, 'widthPercent': 86, 'topPercent': 83,
++        'bottomPercent': None, 'fontSize': 46, 'color': '#f5f8fa', 'outline': True,
+         'background': True, 'align': 'center', 'maxChars': 24, 'maxLines': 2,
+-        'padding': 12, 'cameraFill': 0.58, 'cameraCenterY': 0.38,
++        'padding': 8, 'cameraFill': 0.58, 'cameraCenterY': 0.38,
+         'safeMargins': {'top': 96, 'right': 48, 'bottom': 180, 'left': 48},
+     },
+ }

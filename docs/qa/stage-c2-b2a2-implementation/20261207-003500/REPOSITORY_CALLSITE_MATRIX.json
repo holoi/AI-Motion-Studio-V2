@@ -1,0 +1,327 @@
+{
+  "stage": "C2-B2A2-IMPLEMENTATION",
+  "calls": [
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 555,
+      "text": "task_id = await task_manager.create(",
+      "classification": "SAFE_BY_CONSTRUCTION",
+      "notes": "TaskManager.create generates internal uuid hex[:12] ID."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 623,
+      "text": "task_id = await task_manager.create(",
+      "classification": "SAFE_BY_CONSTRUCTION",
+      "notes": "TaskManager.create generates internal uuid hex[:12] ID."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 636,
+      "text": "await task_manager.update(",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 667,
+      "text": "task = await task_manager.get(task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 679,
+      "text": "await task_manager.update(task_id, status=\"processing\", progress=0, stage=\"resuming\" if resume else \"splitting\", error=None)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 708,
+      "text": "await task_manager.update(task_id, status=\"error\", error=\"No text to process\")",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 710,
+      "text": "await task_manager.set_chunks(task_id, chunks_data)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 712,
+      "text": "await task_manager.update(task_id, status=\"processing\", progress=5, stage=\"generating\")",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 730,
+      "text": "await task_manager.update_chunk(task_id, i, status=\"generating\", error=None)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 739,
+      "text": "await task_manager.set_chunk_audio_with_quality(",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 746,
+      "text": "await task_manager.update_chunk(task_id, completed_index, speech_duration=chunk_dur, pause_baked_in=False)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 752,
+      "text": "await task_manager.set_chunk_error(task_id, i, f\"Không thể tạo WAV đoạn {i + 1}: {reason}\")",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 754,
+      "text": "await task_manager.recalc_progress(task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 760,
+      "text": "await task_manager.update(",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 771,
+      "text": "await task_manager.update(",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 785,
+      "text": "await task_manager.set_chunk_error(task_id, current_index, message)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 786,
+      "text": "await task_manager.update(task_id, status=\"error\", stage=\"failed\", error=message)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 792,
+      "text": "task = await task_manager.get(task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 804,
+      "text": "task = await task_manager.get(task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 855,
+      "text": "task = await task_manager.get(req.task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 890,
+      "text": "await task_manager.update_chunk(",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 895,
+      "text": "await task_manager.update(req.task_id, status=\"chunks_done\", stage=\"merge_required\", audio_url=None)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 903,
+      "text": "await task_manager.update_chunk(req.task_id, req.chunk_index, status=\"generating\", text=chunk_text, gen_text=chunk_gen_text, voice_id=voice_id, speed=speed, pause_after=pause_after, emotion=emotion, audio_path=None, pause_baked_in=False, audio_key=_segment_audio_key(chunk_text, voice_id, speed))",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 921,
+      "text": "await task_manager.set_chunk_audio_with_quality(req.task_id, req.chunk_index, f\"/tts/download_file?path={req.task_id}/{chunk_filename}\", duration=chunk_dur, quality=quality)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 922,
+      "text": "await task_manager.update_chunk(req.task_id, req.chunk_index, speech_duration=chunk_dur, pause_baked_in=False)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 923,
+      "text": "await task_manager.recalc_progress(req.task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 928,
+      "text": "await task_manager.set_chunk_error(req.task_id, req.chunk_index, str(e))",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 937,
+      "text": "task = await task_manager.get(task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 975,
+      "text": "await task_manager.set_chunks(task_id, chunks)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 976,
+      "text": "await task_manager.update(task_id, status=\"chunks_done\" if not invalidated else \"paused\", stage=\"settings_changed\", audio_url=None)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 990,
+      "text": "task = await task_manager.get(req.task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1007,
+      "text": "await task_manager.update(req.task_id, status=\"merging\", stage=\"merging\", error=None)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1059,
+      "text": "await task_manager.set_chunks(req.task_id, chunks)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1111,
+      "text": "await task_manager.update(req.task_id, status=\"chunks_done\", stage=\"merge_failed\", error=_public_generation_error(exc))",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1147,
+      "text": "await task_manager.update(req.task_id, status=\"chunks_done\", stage=\"merge_failed\", error=_public_generation_error(exc))",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1153,
+      "text": "await task_manager.update(",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1170,
+      "text": "task = await task_manager.get(task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1263,
+      "text": "task = await task_manager.get(req.task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1314,
+      "text": "task = await task_manager.get(task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1327,
+      "text": "await task_manager.reset(task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1759,
+      "text": "task = await task_manager.get(task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "internal/background/helper flow using generated/validated task_id; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1860,
+      "text": "task = await task_manager.get(task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1862,
+      "text": "await task_manager.update(task_id, display_name=req.display_name.strip()[:120])",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1873,
+      "text": "task = await task_manager.get(task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    },
+    {
+      "file": "modules/voice/backend/main.py",
+      "line": 1885,
+      "text": "await task_manager.reset(task_id)",
+      "classification": "SAFE_ONLY_AT_ENDPOINT_BOUNDARY",
+      "notes": "endpoint validates task_id before call; TaskManager now enforces own validation+containment too."
+    }
+  ],
+  "summary": {
+    "total": 45,
+    "safe_by_construction": 2,
+    "safe_only_at_endpoint_boundary": 43,
+    "qa_production_path_leak": 0,
+    "not_verified": 0
+  }
+}

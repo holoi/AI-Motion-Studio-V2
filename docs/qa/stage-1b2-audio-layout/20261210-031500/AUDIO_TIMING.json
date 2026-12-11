@@ -1,0 +1,189 @@
+{
+  "source_task": "1999ddf23b6b",
+  "root_cause": {
+    "piper_raw_contains_trailing_silence": true,
+    "pause_after_baked_in_chunk": false,
+    "merge_adds_pause_after_after_full_chunk": true,
+    "actual_end_equals_chunk_file_end_not_speech_endpoint": true,
+    "double_pause_mechanism": "trailing silence inside chunk WAV (counted in speech_duration/duration/actual_end) + pause_after silence appended by merge = perceived gap = trailing_silence + pause_after (+ leading silence of next chunk)",
+    "director_uses_full_chunk_span": "Director copies/trims by actual_start/actual_end span; when span == file duration it copies full chunk including trailing silence."
+  },
+  "before": {
+    "chunks": [
+      {
+        "index": 0,
+        "text": "Chào bạn, mình là An.",
+        "file_duration_s": 1.88,
+        "leading_silence_s": 0.0,
+        "trailing_silence_s": 0.6551,
+        "internal_silence_s": 0.5061,
+        "silence_ratio": 0.6177,
+        "pause_after_s": 0.45,
+        "gap_after_est_s": 1.2314,
+        "trailing_-40dB": 0.6479,
+        "trailing_-45dB": 0.6436
+      },
+      {
+        "index": 1,
+        "text": "Chào An, mình là Bình. Rất vui được gặp bạn.",
+        "file_duration_s": 4.09,
+        "leading_silence_s": 0.1263,
+        "trailing_silence_s": 0.7213,
+        "internal_silence_s": 1.159,
+        "silence_ratio": 0.4906,
+        "pause_after_s": 0.45,
+        "gap_after_est_s": 1.1713,
+        "trailing_-40dB": 0.7083,
+        "trailing_-45dB": 0.6878
+      },
+      {
+        "index": 2,
+        "text": "Chúng ta cùng bắt đầu nhé.",
+        "file_duration_s": 1.62,
+        "leading_silence_s": 0.0,
+        "trailing_silence_s": 0.6551,
+        "internal_silence_s": 0.0,
+        "silence_ratio": 0.4044,
+        "pause_after_s": 0.45,
+        "gap_after_est_s": 1.1051,
+        "trailing_-40dB": 0.6458,
+        "trailing_-45dB": 0.6393
+      },
+      {
+        "index": 3,
+        "text": "Được rồi, mình sẵn sàng.",
+        "file_duration_s": 2.32,
+        "leading_silence_s": 0.0,
+        "trailing_silence_s": 0.6145,
+        "internal_silence_s": 0.4502,
+        "silence_ratio": 0.4589,
+        "pause_after_s": 0.45,
+        "gap_after_est_s": 1.0645,
+        "trailing_-40dB": 0.604,
+        "trailing_-45dB": 0.5976
+      }
+    ],
+    "total_manifest_duration": 11.7
+  },
+  "optionA": {
+    "description": "Keep chunks unchanged; reduce pause_after from 0.45s to 0.15s. Does NOT fix trailing silence inside chunk or actual_end semantics.",
+    "pause_after_s": 0.15,
+    "chunks": [
+      {
+        "index": 0,
+        "text": "Chào bạn, mình là An.",
+        "file_duration_s": 1.88,
+        "leading_silence_s": 0.0,
+        "trailing_silence_s": 0.6551,
+        "internal_silence_s": 0.5061,
+        "silence_ratio": 0.6177,
+        "pause_after_s": 0.15,
+        "gap_after_est_s": 0.9314,
+        "trimmed": false,
+        "trimmed_trailing_s": null
+      },
+      {
+        "index": 1,
+        "text": "Chào An, mình là Bình. Rất vui được gặp bạn.",
+        "file_duration_s": 4.09,
+        "leading_silence_s": 0.1263,
+        "trailing_silence_s": 0.7213,
+        "internal_silence_s": 1.159,
+        "silence_ratio": 0.4906,
+        "pause_after_s": 0.15,
+        "gap_after_est_s": 0.8713,
+        "trimmed": false,
+        "trimmed_trailing_s": null
+      },
+      {
+        "index": 2,
+        "text": "Chúng ta cùng bắt đầu nhé.",
+        "file_duration_s": 1.62,
+        "leading_silence_s": 0.0,
+        "trailing_silence_s": 0.6551,
+        "internal_silence_s": 0.0,
+        "silence_ratio": 0.4044,
+        "pause_after_s": 0.15,
+        "gap_after_est_s": 0.8051,
+        "trimmed": false,
+        "trimmed_trailing_s": null
+      },
+      {
+        "index": 3,
+        "text": "Được rồi, mình sẵn sàng.",
+        "file_duration_s": 2.32,
+        "leading_silence_s": 0.0,
+        "trailing_silence_s": 0.6145,
+        "internal_silence_s": 0.4502,
+        "silence_ratio": 0.4589,
+        "pause_after_s": 0.15,
+        "gap_after_est_s": null,
+        "trimmed": false,
+        "trimmed_trailing_s": null
+      }
+    ],
+    "total_duration": 10.352
+  },
+  "optionB": {
+    "description": "Trim trailing silence at -35dB threshold with 120ms safety pad; set speech_duration/actual_end to trimmed duration; pause_after 0.35s. Keeps leading/internal speech untouched.",
+    "pad_s": 0.12,
+    "pause_after_s": 0.35,
+    "chunks": [
+      {
+        "index": 0,
+        "text": "Chào bạn, mình là An.",
+        "file_duration_s": 1.39,
+        "leading_silence_s": 0.0,
+        "trailing_silence_s": 0.1713,
+        "internal_silence_s": 0.5061,
+        "silence_ratio": 0.4873,
+        "pause_after_s": 0.35,
+        "gap_after_est_s": 0.6476,
+        "trimmed": true,
+        "trimmed_trailing_s": 0.4868
+      },
+      {
+        "index": 1,
+        "text": "Chào An, mình là Bình. Rất vui được gặp bạn.",
+        "file_duration_s": 3.53,
+        "leading_silence_s": 0.1263,
+        "trailing_silence_s": 0.1626,
+        "internal_silence_s": 1.159,
+        "silence_ratio": 0.4102,
+        "pause_after_s": 0.35,
+        "gap_after_est_s": 0.5126,
+        "trimmed": true,
+        "trimmed_trailing_s": 0.5606
+      },
+      {
+        "index": 2,
+        "text": "Chúng ta cùng bắt đầu nhé.",
+        "file_duration_s": 1.11,
+        "leading_silence_s": 0.0,
+        "trailing_silence_s": 0.1507,
+        "internal_silence_s": 0.0,
+        "silence_ratio": 0.1358,
+        "pause_after_s": 0.35,
+        "gap_after_est_s": 0.5007,
+        "trimmed": true,
+        "trimmed_trailing_s": 0.5054
+      },
+      {
+        "index": 3,
+        "text": "Được rồi, mình sẵn sàng.",
+        "file_duration_s": 1.86,
+        "leading_silence_s": 0.0,
+        "trailing_silence_s": 0.1539,
+        "internal_silence_s": 0.4502,
+        "silence_ratio": 0.3248,
+        "pause_after_s": 0.35,
+        "gap_after_est_s": null,
+        "trimmed": true,
+        "trimmed_trailing_s": 0.4624
+      }
+    ],
+    "total_duration": 8.945
+  },
+  "selected": "B",
+  "selection_reason": "Option B reduces measured trailing silence and removes double-pause mechanism (trimmed tail + explicit pause_after) while keeping 120ms pad; Option A leaves trailing silence inside segments. B is better by measured gap_after_est_s but still requires human listening for naturalness/cut safety."
+}

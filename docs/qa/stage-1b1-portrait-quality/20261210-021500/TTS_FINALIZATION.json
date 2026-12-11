@@ -1,0 +1,412 @@
+{
+  "task_id": "1999ddf23b6b",
+  "before_merge_status": "chunks_done",
+  "before_merge_progress": 85,
+  "before_merge_stage": "chunks_done",
+  "merge_http": 200,
+  "merge_response": {
+    "audio_url": "/tts/download_file?path=1999ddf23b6b/final.mp3",
+    "wav_url": "/tts/download_file?path=1999ddf23b6b/final.wav",
+    "mp3_url": "/tts/download_file?path=1999ddf23b6b/final.mp3",
+    "duration": 11.7,
+    "merge_mode": "in_memory"
+  },
+  "final_status": {
+    "task_id": "1999ddf23b6b",
+    "status": "done",
+    "text": "Chào bạn, mình là An.Chào An, mình là Bình. Rất vui được gặp bạn.Chúng ta cùng bắt đầu nhé.Được rồi, mình sẵn sàng.",
+    "voice_id": "minhquang",
+    "voice_mode": "low",
+    "progress": 100,
+    "stage": "done",
+    "audio_url": "/tts/download_file?path=1999ddf23b6b/final.mp3",
+    "duration": 11.7,
+    "error": null,
+    "pipeline": "timeline_plan",
+    "summary": {
+      "total": 4,
+      "done": 4,
+      "generating": 0,
+      "pending": 0,
+      "failed": 0,
+      "cache_skipped": 0,
+      "remaining": 0
+    },
+    "can_resume": false,
+    "chunks": [
+      {
+        "index": 0,
+        "text": "Chào bạn, mình là An.",
+        "gen_text": "Chào bạn, mình là An.",
+        "status": "done",
+        "audio_url": "/tts/download_file?path=1999ddf23b6b/chunk_0.wav",
+        "duration": 1.877,
+        "error": null,
+        "speech_duration": 1.877,
+        "pause_baked_in": false,
+        "warning": true,
+        "issues": [
+          {
+            "code": "EXCESSIVE_SILENCE",
+            "severity": "warning",
+            "message": "Silence detected",
+            "details": {
+              "silence_ratio": 0.6308
+            }
+          }
+        ],
+        "can_export": true,
+        "should_recommend_retry": true,
+        "voice_id": "minhquang",
+        "emotion": "tu_nhien",
+        "speed": 1.0,
+        "pause_after": 0.45,
+        "estimated_start": null,
+        "estimated_end": null,
+        "actual_start": 0,
+        "actual_end": 1.877
+      },
+      {
+        "index": 1,
+        "text": "Chào An, mình là Bình. Rất vui được gặp bạn.",
+        "gen_text": "Chào An, mình là Bình. Rất vui được gặp bạn.",
+        "status": "done",
+        "audio_url": "/tts/download_file?path=1999ddf23b6b/chunk_1.wav",
+        "duration": 4.088,
+        "error": null,
+        "speech_duration": 4.088,
+        "pause_baked_in": false,
+        "warning": true,
+        "issues": [
+          {
+            "code": "EXCESSIVE_SILENCE",
+            "severity": "warning",
+            "message": "Silence detected",
+            "details": {
+              "silence_ratio": 0.5616
+            }
+          }
+        ],
+        "can_export": true,
+        "should_recommend_retry": true,
+        "voice_id": "ngochuyen",
+        "emotion": "tu_nhien",
+        "speed": 1.0,
+        "pause_after": 0.45,
+        "estimated_start": null,
+        "estimated_end": null,
+        "actual_start": 2.327,
+        "actual_end": 6.415
+      },
+      {
+        "index": 2,
+        "text": "Chúng ta cùng bắt đầu nhé.",
+        "gen_text": "Chúng ta cùng bắt đầu nhé.",
+        "status": "done",
+        "audio_url": "/tts/download_file?path=1999ddf23b6b/chunk_2.wav",
+        "duration": 1.619,
+        "error": null,
+        "speech_duration": 1.619,
+        "pause_baked_in": false,
+        "warning": true,
+        "issues": [
+          {
+            "code": "EXCESSIVE_SILENCE",
+            "severity": "warning",
+            "message": "Silence detected",
+            "details": {
+              "silence_ratio": 0.4546
+            }
+          }
+        ],
+        "can_export": true,
+        "should_recommend_retry": true,
+        "voice_id": "minhquang",
+        "emotion": "tu_nhien",
+        "speed": 1.0,
+        "pause_after": 0.45,
+        "estimated_start": null,
+        "estimated_end": null,
+        "actual_start": 6.865,
+        "actual_end": 8.484
+      },
+      {
+        "index": 3,
+        "text": "Được rồi, mình sẵn sàng.",
+        "gen_text": "Được rồi, mình sẵn sàng.",
+        "status": "done",
+        "audio_url": "/tts/download_file?path=1999ddf23b6b/chunk_3.wav",
+        "duration": 2.318,
+        "error": null,
+        "speech_duration": 2.318,
+        "pause_baked_in": false,
+        "warning": true,
+        "issues": [
+          {
+            "code": "EXCESSIVE_SILENCE",
+            "severity": "warning",
+            "message": "Silence detected",
+            "details": {
+              "silence_ratio": 0.5134
+            }
+          }
+        ],
+        "can_export": true,
+        "should_recommend_retry": true,
+        "voice_id": "ngochuyen",
+        "emotion": "tu_nhien",
+        "speed": 1.0,
+        "pause_after": 0.45,
+        "estimated_start": null,
+        "estimated_end": null,
+        "actual_start": 8.934,
+        "actual_end": 11.252
+      }
+    ]
+  },
+  "manifest_path": "D:\\AMS_QA_STAGE1B1\\20261210-021500\\modules\\voice\\data\\audio\\1999ddf23b6b\\tts_task_manifest.json",
+  "manifest": {
+    "schema_version": 2,
+    "created_at": 1796910776.4685683,
+    "task_id": "1999ddf23b6b",
+    "text": "Chào bạn, mình là An.Chào An, mình là Bình. Rất vui được gặp bạn.Chúng ta cùng bắt đầu nhé.Được rồi, mình sẵn sàng.",
+    "voice_mode": "low",
+    "voice_id": "minhquang",
+    "output_format": "mp3",
+    "normalize": false,
+    "clean": false,
+    "normalize_audio": true,
+    "speed": 1.0,
+    "pitch": 0.0,
+    "volume": 0.0,
+    "split_segments": false,
+    "split_mode": "timeline",
+    "planned_segments": [
+      {
+        "text": "Chào bạn, mình là An.",
+        "voice_id": "minhquang",
+        "speed": 1.0,
+        "pause_after": 0.45,
+        "index": 0
+      },
+      {
+        "text": "Chào An, mình là Bình. Rất vui được gặp bạn.",
+        "voice_id": "ngochuyen",
+        "speed": 1.0,
+        "pause_after": 0.45,
+        "index": 1
+      },
+      {
+        "text": "Chúng ta cùng bắt đầu nhé.",
+        "voice_id": "minhquang",
+        "speed": 1.0,
+        "pause_after": 0.45,
+        "index": 2
+      },
+      {
+        "text": "Được rồi, mình sẵn sàng.",
+        "voice_id": "ngochuyen",
+        "speed": 1.0,
+        "pause_after": 0.45,
+        "index": 3
+      }
+    ],
+    "chunks": [
+      {
+        "index": 0,
+        "text": "Chào bạn, mình là An.",
+        "gen_text": "Chào bạn, mình là An.",
+        "new_paragraph": false,
+        "status": "done",
+        "audio_path": "/tts/download_file?path=1999ddf23b6b/chunk_0.wav",
+        "error": null,
+        "voice_id": "minhquang",
+        "emotion": "tu_nhien",
+        "speed": 1.0,
+        "pause_after": 0.45,
+        "pause_baked_in": false,
+        "audio_key": "e6c3b7dc786468c1ceeb566165965740e1aa8b9e2090fe152da22b84d607857c",
+        "estimated_start": null,
+        "estimated_end": null,
+        "duration": 1.877,
+        "issues": [
+          {
+            "code": "EXCESSIVE_SILENCE",
+            "severity": "warning",
+            "message": "Silence detected",
+            "details": {
+              "silence_ratio": 0.6308
+            }
+          }
+        ],
+        "quality_metrics": {
+          "duration_sec": 1.877,
+          "silence_ratio": 0.6308,
+          "leading_silence_sec": 0.0,
+          "trailing_silence_sec": 0.659,
+          "rms_db": -21.67,
+          "peak_db": -1.79,
+          "clipping_ratio": 0.0,
+          "start_edge_peak": 0.0164,
+          "end_edge_peak": 0.0
+        },
+        "can_export": true,
+        "should_recommend_retry": true,
+        "warning": true,
+        "speech_duration": 1.877,
+        "actual_start": 0,
+        "actual_end": 1.877
+      },
+      {
+        "index": 1,
+        "text": "Chào An, mình là Bình. Rất vui được gặp bạn.",
+        "gen_text": "Chào An, mình là Bình. Rất vui được gặp bạn.",
+        "new_paragraph": false,
+        "status": "done",
+        "audio_path": "/tts/download_file?path=1999ddf23b6b/chunk_1.wav",
+        "error": null,
+        "voice_id": "ngochuyen",
+        "emotion": "tu_nhien",
+        "speed": 1.0,
+        "pause_after": 0.45,
+        "pause_baked_in": false,
+        "audio_key": "5c5c104a93295d4d4bf5ddfaac0e9e571f75f13f7fd0694cf7824d767b8e988b",
+        "estimated_start": null,
+        "estimated_end": null,
+        "duration": 4.088,
+        "issues": [
+          {
+            "code": "EXCESSIVE_SILENCE",
+            "severity": "warning",
+            "message": "Silence detected",
+            "details": {
+              "silence_ratio": 0.5616
+            }
+          }
+        ],
+        "quality_metrics": {
+          "duration_sec": 4.088,
+          "silence_ratio": 0.5616,
+          "leading_silence_sec": 0.139,
+          "trailing_silence_sec": 0.725,
+          "rms_db": -21.22,
+          "peak_db": -5.32,
+          "clipping_ratio": 0.0,
+          "start_edge_peak": 0.0005,
+          "end_edge_peak": 0.0
+        },
+        "can_export": true,
+        "should_recommend_retry": true,
+        "warning": true,
+        "speech_duration": 4.088,
+        "actual_start": 2.327,
+        "actual_end": 6.415
+      },
+      {
+        "index": 2,
+        "text": "Chúng ta cùng bắt đầu nhé.",
+        "gen_text": "Chúng ta cùng bắt đầu nhé.",
+        "new_paragraph": false,
+        "status": "done",
+        "audio_path": "/tts/download_file?path=1999ddf23b6b/chunk_2.wav",
+        "error": null,
+        "voice_id": "minhquang",
+        "emotion": "tu_nhien",
+        "speed": 1.0,
+        "pause_after": 0.45,
+        "pause_baked_in": false,
+        "audio_key": "45bd6850b5c7df9e0a1e632acc13c2f23772253255d795707f508d944d59df66",
+        "estimated_start": null,
+        "estimated_end": null,
+        "duration": 1.619,
+        "issues": [
+          {
+            "code": "EXCESSIVE_SILENCE",
+            "severity": "warning",
+            "message": "Silence detected",
+            "details": {
+              "silence_ratio": 0.4546
+            }
+          }
+        ],
+        "quality_metrics": {
+          "duration_sec": 1.619,
+          "silence_ratio": 0.4546,
+          "leading_silence_sec": 0.0,
+          "trailing_silence_sec": 0.66,
+          "rms_db": -21.23,
+          "peak_db": -3.83,
+          "clipping_ratio": 0.0,
+          "start_edge_peak": 0.0132,
+          "end_edge_peak": 0.0
+        },
+        "can_export": true,
+        "should_recommend_retry": true,
+        "warning": true,
+        "speech_duration": 1.619,
+        "actual_start": 6.865,
+        "actual_end": 8.484
+      },
+      {
+        "index": 3,
+        "text": "Được rồi, mình sẵn sàng.",
+        "gen_text": "Được rồi, mình sẵn sàng.",
+        "new_paragraph": false,
+        "status": "done",
+        "audio_path": "/tts/download_file?path=1999ddf23b6b/chunk_3.wav",
+        "error": null,
+        "voice_id": "ngochuyen",
+        "emotion": "tu_nhien",
+        "speed": 1.0,
+        "pause_after": 0.45,
+        "pause_baked_in": false,
+        "audio_key": "a5c3748864773440d6cc147f8679adb5ae13cd47a5bf10c8d63d84acfe8bad80",
+        "estimated_start": null,
+        "estimated_end": null,
+        "duration": 2.318,
+        "issues": [
+          {
+            "code": "EXCESSIVE_SILENCE",
+            "severity": "warning",
+            "message": "Silence detected",
+            "details": {
+              "silence_ratio": 0.5134
+            }
+          }
+        ],
+        "quality_metrics": {
+          "duration_sec": 2.318,
+          "silence_ratio": 0.5134,
+          "leading_silence_sec": 0.108,
+          "trailing_silence_sec": 0.621,
+          "rms_db": -21.3,
+          "peak_db": -5.9,
+          "clipping_ratio": 0.0,
+          "start_edge_peak": 0.0002,
+          "end_edge_peak": 0.0
+        },
+        "can_export": true,
+        "should_recommend_retry": true,
+        "warning": true,
+        "speech_duration": 2.318,
+        "actual_start": 8.934,
+        "actual_end": 11.252
+      }
+    ],
+    "status": "done",
+    "progress": 100,
+    "stage": "done",
+    "audio_url": "/tts/download_file?path=1999ddf23b6b/final.mp3",
+    "duration": 11.7,
+    "error": null,
+    "pipeline": "timeline_plan",
+    "plan_limits": {
+      "characters": 50000,
+      "segments": 300,
+      "segment_characters": 1000
+    },
+    "cache_skipped": 0,
+    "merge_mode": "in_memory",
+    "done_at": 4385.75
+  }
+}

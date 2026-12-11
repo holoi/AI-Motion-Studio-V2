@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>V2 · Universal Character Builder</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="shell.css">
 <script src="../vendor/gsap-3.15.1.min.js"></script>
 </head>
@@ -11,9 +12,7 @@
 <main class="shell-main">
   <div class="page-head">
     <div>
-      <span class="eyebrow">Universal character builder</span>
-      <h1>Character Builder</h1>
-      <p>Mọi điều khiển ở đây ghi vào định nghĩa hoặc bộ số mà runtime <code>0.81.0</code> thật sự dùng. Người dùng <code>createCharacter()</code>; động vật dùng <code>createPet()</code> với <code>baseSpecies + config snapshot</code>. Geometry được mở rộng tại head/face slots đã định nghĩa; không thay skeleton, native animation engine hay scale toàn bộ nhân vật.</p>
+      <h1 title="Mọi điều khiển ghi vào định nghĩa hoặc bộ số mà runtime 0.81.0 thật sự dùng. Người dùng createCharacter(); động vật dùng createPet() với baseSpecies + config snapshot. Geometry mở rộng tại head/face slots đã định nghĩa; không thay skeleton, native animation engine hay scale toàn bộ nhân vật.">Character Builder</h1>
     </div>
     <div class="btn-row">
       <a class="btn" href="library.html">← Về thư viện</a>
@@ -44,10 +43,12 @@
           </div>
           <span class="muted mono" id="recordId">chưa lưu</span>
         </div>
-        <div class="group-title">Thử động tác / cảm xúc trên bản đang sửa</div>
+        <div class="group-title">Thử động tác</div>
         <div class="btn-row" id="actions"></div>
-        <div class="btn-row" style="margin-top:8px" id="moods"></div>
-        <p class="muted" id="actionNote" style="font-size:12px;margin:12px 0 0">Bộ động tác rút gọn đã kiểm tra trên các mẫu người M5.2.</p>
+        <div class="group-title">Biểu cảm</div>
+        <div class="btn-row expression-row" id="expressions"></div>
+        <p class="muted" style="font-size:12px;margin:6px 0 0">Biểu cảm chỉ là trạng thái xem trước, không lưu vào nhân vật.</p>
+        <p class="muted" id="actionNote" style="font-size:12px;margin:8px 0 0">Bộ động tác rút gọn đã kiểm tra trên các mẫu người M5.2.</p>
       </div>
     </section>
 
@@ -153,7 +154,7 @@
 </main>
 
 <script type="module">
-import { shell, api, post, put, esc, status, note, mount, mountPet, setView, play, pngOf } from './shared.js';
+import { shell, api, post, put, esc, status, note, mount, mountPet, setView, play, applyExpression, UI_EXPRESSIONS, EXPRESSION_LABELS, pngOf, stopRigTimeline } from './shared.js';
 import { registerV2 } from '../characters/v2-adapter.js';
 import { CONFIG_GROUPS, PET_SHAPE_KEYS } from '../runtime/schema.js';
 import { petTemplate, registerCharacter, createAnthropomorphic, anthroTemplate } from '../runtime/index.js';
@@ -182,7 +183,7 @@ const PET_COLOR_LABELS = { fur: 'Lông chính', furLight: 'Lông sáng', furDark
 const PET_ACTIONS = ['idle', 'walk', 'sit', 'lieDown', 'sleep', 'wagTail', 'bark', 'eat', 'drink', 'playBow', 'groomFace', 'binky'];
 const ACTIONS = ['idle', 'wave', 'nod', 'speak', 'point', 'cheer'];
 let profiles = [], profileById = new Map(), catalog = null, usersRes = null, record = null, rig = null;
-let mode = 'human', dirty = true, view = 'body', previewNo = 0, zoom = 1, templates = new Map();
+let mode = 'human', dirty = true, view = 'body', previewNo = 0, zoom = 1, templates = new Map(), expression = 'neutral';
 // M5.4 — animal dials come from the exported species config schema, not a hard-coded list.
 let capabilities = new Map();
 function schemaFor(species) {
@@ -336,9 +337,19 @@ async function loadRecord(source) {
   await renderPreview();
 }
 
+function renderExpressions() {
+  $('expressions').innerHTML = UI_EXPRESSIONS.map((id) => {
+    const ok = !!rig && (typeof rig.supportsExpression === 'function' ? rig.supportsExpression(id) : true);
+    const label = EXPRESSION_LABELS[id] || id;
+    const reason = ok ? `${label} · ${id}` : `Rig không hỗ trợ ${id}`;
+    return `<button class="btn small${expression === id ? ' active' : ''}" data-expression="${id}"${ok ? '' : ' disabled'} title="${esc(reason)}">${esc(label)}</button>`;
+  }).join('');
+}
+
 function setMode(next, keepRecord = false) {
   const kind = next === 'anthropomorphic' ? 'anthro' : next;
   mode = kind;
+  expression = 'neutral';
   if (!keepRecord) record = kind === 'animal' ? animalBlank($('species').value || 'dog') : kind === 'anthro' ? anthroBlank($('anthroProfile').value || 'capybara') : blank();
   $('charType').value = next;
   $('humanPanels').hidden = kind !== 'human';
@@ -378,7 +389,7 @@ function syncAnthroInputs() {
   $('anthroNote').textContent = `${template.name} · ${template.actions.length} action đã probe · ${template.expressions.length} biểu cảm · ${template.limits.join(' · ')}`;
   const actions = new Set(template.actions);
   $('actions').innerHTML = [...actions].map((a) => `<button class="btn small" data-action="${esc(a)}">${esc(a)}</button>`).join('');
-  $('moods').innerHTML = template.expressions.map((m) => `<button class="btn small" data-mood="${esc(m)}">${esc(m)}</button>`).join('');
+  renderExpressions();
 }
 
 function currentAnthroRecord() {
@@ -447,10 +458,18 @@ function syncAnimalInputs() {
   }
   const available = new Set(schema.actions.length ? schema.actions : template.actions);
   const actions = [...available].filter((a) => typeof a === 'string' && a.length);
-  $('actions').innerHTML = actions.map((a) => `<button class="btn small" data-action="${esc(a)}">${esc(a)}</button>`).join('')
-    + `<span class="tag">${template.group}</span>`;
-  $('moods').innerHTML = template.expressions.map((m) => `<button class="btn small" data-mood="${esc(m)}">express ${esc(m)}</button>`).join('');
-  $('speciesNote').textContent = `${template.name} · nhóm ${template.group} · ${template.actions.length} action runtime · ${template.expressions.length} cảm xúc · wear: ${template.wear.join(', ')}`;
+  const restSeated = template.group === 'cat' || template.group === 'rabbit';
+  const actionLock = (a) => restSeated && a === 'sitDown' ? 'Giống này nghỉ ở tư thế ngồi; sitDown không tạo thêm chuyển động.'
+    : !restSeated && a === 'standUp' ? 'Giống này nghỉ ở tư thế đứng; standUp không tạo thêm chuyển động.'
+    : a === 'pawAtCone' ? 'Cần đeo cone trước; bản xem trước chưa có wear cone.' : '';
+  const locked = actions.filter((a) => actionLock(a));
+  $('actions').innerHTML = actions.map((a) => {
+    const reason = actionLock(a);
+    return `<button class="btn small" data-action="${esc(a)}"${reason ? ` disabled title="${esc(reason)}"` : ''}>${esc(a)}</button>`;
+  }).join('') + `<span class="tag">${template.group}</span>`;
+  renderExpressions();
+  $('speciesNote').textContent = `${template.name} · nhóm ${template.group} · ${template.actions.length} action runtime · ${template.expressions.length} cảm xúc · wear: ${template.wear.join(', ')}`
+    + (locked.length ? ` · đã khoá ${locked.join(', ')} vì trùng dáng nghỉ` : '');
 }
 
 function currentRecord() {
@@ -508,6 +527,7 @@ function currentAnimalRecord() {
 
 async function renderPreview() {
   const id = 'preview_' + (++previewNo).toString(36);
+  stopRigTimeline(rig);
   try {
     if (mode === 'animal') {
       const candidate = currentAnimalRecord();
@@ -519,6 +539,7 @@ async function renderPreview() {
         id: 'u_anthro_preview', profile: candidate.geometryProfile, config: candidate.config, outfit: candidate.outfit,
       });
       rig = built.rig;
+      $('preview')._rig = rig;
       setView(rig, view);
     } else {
       const candidate = currentRecord();
@@ -527,6 +548,8 @@ async function renderPreview() {
       setView(rig, view);
     }
     zoom = 1;
+    if (expression !== 'neutral') applyExpression(rig, expression);
+    renderExpressions();
     note('');
     const deepAction = new URLSearchParams(location.search).get('action');
     if (deepAction && mode === 'animal' && templates.get($('species').value)?.actions.includes(deepAction)) {
@@ -574,7 +597,7 @@ $('name').oninput = () => setDirty(true);
 $('group').oninput = () => setDirty(true);
 $('colors').oninput = () => { setDirty(true); renderPreview(); };
 $('extras').onchange = () => { setDirty(true); renderPreview(); };
-$('species').onchange = () => { record = animalBlank($('species').value); syncAnimalInputs(); setDirty(true); renderPreview(); };
+$('species').onchange = () => { expression = 'neutral'; record = animalBlank($('species').value); syncAnimalInputs(); setDirty(true); renderPreview(); };
 $('animalName').oninput = () => setDirty(true);
 $('animalGroup').oninput = () => setDirty(true);
 $('animalColors').oninput = (event) => {
@@ -595,7 +618,7 @@ $('animalShapes').oninput = (event) => {
   setDirty(true); renderPreview();
 };
 $('animalWear').onchange = () => { setDirty(true); renderPreview(); };
-$('anthroProfile').onchange = () => { record = anthroBlank($('anthroProfile').value); syncAnthroInputs(); setDirty(true); renderPreview(); };
+$('anthroProfile').onchange = () => { expression = 'neutral'; record = anthroBlank($('anthroProfile').value); syncAnthroInputs(); setDirty(true); renderPreview(); };
 $('anthroName').oninput = () => setDirty(true);
 $('anthroGroup').oninput = () => setDirty(true);
 $('anthroOutfit').onchange = () => { setDirty(true); renderPreview(); };
@@ -642,13 +665,19 @@ $('actions').onclick = (event) => {
     } catch (e) { note(esc(e.message), 'warn'); }
   }
 };
-$('moods').onclick = (event) => {
-  const mood = event.target.dataset.mood;
-  if (!mood || !rig) return;
-  try { rig.express(mood, 1.6); status('Cảm xúc: ' + mood); }
-  catch (e) { note(esc(e.message), 'warn'); }
+$('expressions').onclick = (event) => {
+  const id = event.target.dataset.expression;
+  if (!id || !rig) return;
+  const stoppedAction = !!(rig._previewTl && typeof rig._previewTl.isActive === 'function' && rig._previewTl.isActive());
+  try {
+    applyExpression(rig, id);
+    expression = id;
+    renderExpressions();
+    status(`Biểu cảm: ${EXPRESSION_LABELS[id] || id}${stoppedAction ? ' · đã dừng action đang chạy' : ''}`);
+  } catch (e) { note(esc(e.message), 'warn'); }
 };
 $('newBtn').onclick = () => {
+  expression = 'neutral';
   record = mode === 'animal' ? animalBlank($('species').value || 'dog') : mode === 'anthro' ? anthroBlank($('anthroProfile').value || 'capybara') : blank();
   if (mode === 'human') { $('name').value = ''; $('group').value = 'Người dùng'; syncDefinitionInputs(); syncSliders(); }
   else if (mode === 'anthro') { $('anthroName').value = ''; $('anthroGroup').value = 'Động vật nhân hóa'; syncAnthroInputs(); }
