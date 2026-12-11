@@ -19,7 +19,7 @@ This report is committed in a follow-up documentation-only commit on the same br
 | Required config/data | 4 | QA character sample configs/data referenced by the tracked library |
 | Tests and fixtures | 37 | `tools/tests/` and `evidence/qa-fixtures/` |
 | Documentation / QA evidence | 1,080 | README, project docs, maintenance reports, QA reports/manifests/captures, Stage 1B.3 evidence |
-| Release metadata | 8 | Git snapshots, inventory, hashes, scope and audit files |
+| Release metadata | 17 | Git snapshots, inventory, hashes, scope/audit files, and final test/dependency/integrity evidence |
 | **Total staged** | **1,181** | **26,897,857 bytes; 424,358 insertions, 254 deletions** |
 
 The release includes the full current project: application/backend, V2 frontend, Character Library/Builder, Scene Studio, Director/timeline, animation runtime, dialogue/lip-sync, voice backend/registry, render manager, Storage Manager, tests/fixtures, required assets, documentation, and existing QA evidence.
