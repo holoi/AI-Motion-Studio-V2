@@ -11,6 +11,7 @@ Lớp Scene & Action Studio thực dụng trên nền `character-skill-build@0.8
 - **Verification:** full `tools/tests` suite is green: **115 passed, 3 skipped, 0 failed** (94 subtests passed). Skips are Windows symlink-privilege limitations.
 - **Not required to run:** generated `v2/scenes/`, `v2/projects/`, `v2/render/jobs/`, `v2/data/director/`, `v2/data/scenes/`, local `tmp/`, `run/`, `.venv/`, media renders, and QA ZIP bundles. These remain local and are not part of the release commit.
 - **Pending human review:** `VISUAL_REVIEW_STATUS`, `AUDIO_LISTENING_STATUS`, and `USER_ACCEPTANCE_STATUS` remain `PENDING_USER`; this release does not claim them.
+- **Publication:** `RELEASE_PUBLISHED` on [release/v2-full-2026-12-11](https://github.com/holoi/AI-Motion-Studio-V2/tree/release/v2-full-2026-12-11) at `b23506477c5dfaf12216eeca9204ee1fea9c7674`; no force push, backup and master unchanged.
 - **Release report:** `docs/qa/PRE_RELEASE_READINESS_REPORT.md`.
 
 ## Trạng thái

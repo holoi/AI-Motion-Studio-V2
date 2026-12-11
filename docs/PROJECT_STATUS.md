@@ -264,13 +264,13 @@ rig-svg.js EXPRESSIONS (gap catalog/UI/semantics). happy/sad/angry/surprised có
 | Required untracked dependencies | **RESOLVED** | `UNTRACKED_DEPENDENCY_VERIFICATION.json` | `backend_paths.py`, `path_manager.py`, `m4_storage_lifecycle.py` are imported by production code and included in the release. |
 | Full `tools/tests` suite | **PASS** | `logs/FULL_SUITE_AFTER_FIX.log` | 115 passed, 3 skipped, 0 failed (94 subtests passed). Stale QA-stop expectation and incomplete `pydub.silence` stubs were corrected in tests, not by changing production behavior. |
 | Stage 1B.3 containment/caption | **PASS (technical)** | `docs/qa/stage-1b3-pre-release/20261211-202112-pre-release-landscape/` | Real Gate C manifest accepted; landscape render 1280×720 PASS; portrait/1080p unchanged by tests. |
-| Production integrity | **PASS** | `PRODUCTION_INTEGRITY_AFTER.json` | Nine production roots unchanged; no worker listeners on 8130/18141. |
+| Production integrity | **PASS** | `PRODUCTION_INTEGRITY_AFTER_RELEASE.json` | Nine production roots unchanged; no worker listeners on 8130/18141. |
 | Security / secrets | **PASS (reviewed)** | `SECURITY_AUDIT.md` | No `.env`, private key, token or credential pattern found; QA ZIPs and local runtime/media excluded. |
 | Release documentation | **PASS** | `README.md`, `docs/RELEASE_NOTES.md`, `docs/qa/PRE_RELEASE_READINESS_REPORT.md` | Install, dependencies, entry points, tests, model requirements and exclusions documented. |
 | Visual Review | **PENDING_USER** | — | Agent frame inspection is not human visual acceptance. |
 | Audio Listening Review | **PENDING_USER** | — | Reused Gate C audio; no human listening verdict. |
 | User Acceptance | **PENDING_USER** | — | No human verdict. |
-| GitHub publication | **IN PROGRESS / VERIFY REPORT** | `docs/qa/PRE_RELEASE_READINESS_REPORT.md` | Push target is only `origin/release/v2-full-2026-12-11`; never backup or master. |
+| GitHub publication | **RELEASE_PUBLISHED** | `docs/qa/PRE_RELEASE_READINESS_REPORT.md` | `origin/release/v2-full-2026-12-11` at `b23506477c5dfaf12216eeca9204ee1fea9c7674`; local/remote SHA matched, backup and local master unchanged, no force push. |
 
 - **Excluded from Git (retained locally):** generated `v2/scenes/`, `v2/projects/`, `v2/render/jobs/`, `v2/data/director/`, `v2/data/scenes/`, `tmp/`, `run/`, `.venv/`, media renders, QA ZIP bundles, and `tools/_tmp_*` scratch scripts.
 - **Not claimed:** visual acceptance, audio acceptance, or user acceptance.
